@@ -4,9 +4,9 @@ my-mail is a mail program for Linux, Windows and macOS, with a calendar and cont
 Outlook.com, Gmail and Google Workspace, Yahoo, iCloud, Fastmail and any other mail server. If you come from Outlook, you
 will know your way around: the same three panes, and most of the same keys.
 
-> **my-mail is not released yet.** It has not been tried with real accounts so far. Do not use it for mail you cannot
-> afford to lose. This guide describes the first release. Where it names buttons on your provider's own pages, they may be
-> called something else by now.
+> **This is the first release.** It was used with real accounts at Microsoft 365 and Gmail; the other providers were tested against stand-ins and real
+> server programs, and the macOS version was not used on a Mac by anybody yet. Keep your provider's own web page at hand for mail that matters. Where the
+> guide names buttons on your provider's own pages, they may be called something else by now.
 
 ## Contents
 
@@ -50,9 +50,8 @@ What is on the server stays there. You can use Outlook and my-mail side by side 
 
 ## Installing
 
-There is no ready package yet. When my-mail is released, its packages will be on the project's
-[release page](https://github.com/dogusp/my-mail/releases) at GitHub, and nowhere else: not in Flathub, not in the stores of
-Microsoft and Apple. Until then you can build it yourself on Linux: see [the README](../README.md#building-it).
+The packages are on the project's [release page](https://github.com/dogusp/my-mail/releases/latest) at GitHub, and nowhere else: not in
+Flathub, not in the stores of Microsoft and Apple.
 
 | Your computer | Take |
 | --- | --- |
@@ -112,7 +111,7 @@ You need no administrator rights. my-mail is installed for you only.
 2. Windows says "Windows protected your PC". Press **More info**, then **Run anyway**.
 3. Follow the steps.
 
-<!-- screenshot: windows-smartscreen (the Windows message, with "More info" opened) -->
+![The message of Windows with "More info" opened: "Run anyway" is at the bottom](pictures/windows-smartscreen.png)
 
 **Why does Windows warn?** Because my-mail has no paid signature: Windows doesn't know who made it. The warning can come
 back with each new version. On a company's computer it may not let you go on. Then only your IT team can allow my-mail.
@@ -167,7 +166,10 @@ At the first start my-mail asks for **your email address**. Type it and press **
 choose where your mail is: Microsoft, Google, Yahoo, iCloud, Fastmail or Another server. Later accounts are added in Settings →
 Accounts → **Add an account**.
 
-<!-- screenshot: first-start (the address and the six kinds) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/first-start-dark.png">
+  <img src="pictures/first-start-light.png" alt="The first start: a field for the address, and six kinds of account">
+</picture>
 
 You can add several accounts. **All inboxes** shows their Inboxes together. The first time, my-mail gets the list of all your
 mail. In a large mailbox this takes a while. You can read what is already there meanwhile.
@@ -343,7 +345,10 @@ bottom shows. my-mail asks first when something would be lost, such as mail that
 
 ## The window
 
-<!-- screenshot: main-window (three panes, light and dark) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/main-window-dark.png">
+  <img src="pictures/main-window-light.png" alt="The three panes: folders, the list of messages, the open message">
+</picture>
 
 - **Left:** your folders. Favourites are on top. The buttons for Mail, Calendar and Contacts are at the bottom.
 - **Middle:** the list of messages.
@@ -411,7 +416,10 @@ server when you open it.
 Use the buttons over the message, the right mouse button, the keyboard, or the **command palette** (`Ctrl+K`). In the palette you type
 what you want: "archive", "dark", or the name of a folder.
 
-<!-- screenshot: command-palette -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/command-palette-dark.png">
+  <img src="pictures/command-palette-light.png" alt="The command palette, with the word "arch" typed">
+</picture>
 
 To select several messages, hold `Shift` or `Ctrl` while you click, or press **Select messages** over the list. `Ctrl+A` selects all.
 
@@ -500,7 +508,10 @@ In the calendar the same box looks for [events](#finding-an-event), and in the c
 - **New mail** (`Ctrl+N`) and **Forward** open a window of their own.
 - **Reply** and **Reply all** open over the message you answer. **Open in its own window** moves the answer out.
 
-<!-- screenshot: writing-window -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/answer-dark.png">
+  <img src="pictures/answer-light.png" alt="An answer being written above the message it answers">
+</picture>
 
 **People.** Type a name or an address. my-mail suggests your contacts and groups first, then people from the mail on this computer. The last line
 searches your company's directory, but only when you choose it: what you type goes nowhere by itself. The first time, the browser asks for the permission.
@@ -579,7 +590,7 @@ takes back both.
 **New rule…** has everything: conditions ("all of these" or "one of these"), exceptions, and what to do. A rule can move, copy, flag, give a
 category or a label, mark as read or as important, or delete. Deleted means moved to Deleted Items, never gone for good.
 
-<!-- screenshot: rules (the list, and the editor beside it) -->
+![The list of rules, each with what it looks for and what it does](pictures/rules.png)
 
 **The order counts**, except at Google. Rules go from top to bottom. Drag them, or press `Alt+Up` and `Alt+Down`. **Then no other rule** stops
 after this one.
@@ -607,7 +618,10 @@ concern you.
 
 `Ctrl+2` shows your calendar, `Ctrl+1` goes back to your mail. All accounts that have a calendar are in it together.
 
-<!-- screenshot: calendar-work-week -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/calendar-work-week-dark.png">
+  <img src="pictures/calendar-work-week-light.png" alt="The work week, with three calendars in their own colours">
+</picture>
 
 - **Views:** Day, Work week, Week, Month and Agenda, at the top right. The agenda is a list of the next days.
 - **Today** goes to the present day. A click in the small month at the left goes to that day. `Ctrl+G` goes to any date: type "4 jan",
@@ -751,7 +765,10 @@ you. At Google, a calendar that somebody shares with you comes into the list by 
 
 `Ctrl+3` shows your contacts. They come from your accounts and are the same on your phone.
 
-<!-- screenshot: contacts -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/contacts-dark.png">
+  <img src="pictures/contacts-light.png" alt="The list of contacts, and one of them opened">
+</picture>
 
 **If it asks for a permission.** For a Microsoft account, press **Allow contacts** the first time. Gmail needs your own Google client.
 

@@ -3,13 +3,19 @@
 All notable changes to my-mail are written down here, in words for the people who use it.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and my-mail uses
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Nothing has been released yet.
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-27
+
 The first release: mail, calendar and contacts for Microsoft 365, Outlook.com, Gmail and Google Workspace, Yahoo,
-iCloud, Fastmail and any other mail server, on Linux, Windows and macOS. It is written and tested on Linux. So far
-only mail has been tried much with real accounts, at Microsoft 365 and Gmail, so it is not for daily use.
+iCloud, Fastmail and any other mail server, on Linux, Windows and macOS.
+
+**Before you use it:** my-mail is written and tested on Linux, and was used there with real accounts at Microsoft 365 and Gmail. The Windows package was
+installed and tried by hand. The macOS package was only built and tried by GitHub's machines: nobody has used it on a Mac yet. Other providers were
+tested against stand-ins and real server programs, not against accounts of theirs. Windows and macOS warn before the first start, as the packages are not
+signed: the [guide](https://github.com/dogusp/my-mail/blob/main/docs/GUIDE.md#installing) says how to allow my-mail once.
 
 ### Added
 
@@ -169,4 +175,5 @@ only mail has been tried much with real accounts, at Microsoft 365 and Gmail, so
   your files but those you choose. Each file comes with a proof from GitHub that it was built from my-mail's public source.
 - A user guide: `docs/GUIDE.md`.
 
-[Unreleased]: https://github.com/dogusp/my-mail/commits/main
+[Unreleased]: https://github.com/dogusp/my-mail/compare/v1.0.0...main
+[1.0.0]: https://github.com/dogusp/my-mail/releases/tag/v1.0.0

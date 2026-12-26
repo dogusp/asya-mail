@@ -17,7 +17,7 @@ and this file says so. Windows and macOS follow from the same code (phase 4, 202
 | D1 | **Daily driver** · built; waits for the live run | the owner leaves Outlook for it: desktop notifications for new mail, local search over cached mail (SQLite FTS5), the next-meeting card and today's agenda (read-only then; phase 2 has the full calendar), keyboard shortcuts for everything built so far |
 | M6 | **Search** · built; waits for the live run | one search box over the local index and the server's search; filters (from, to, has attachment, date, unread, flagged) |
 | M7 | **Daily use** · built; waits for the live run | `mailto:` handling, automatic replies (out of office), settings, light and dark, keyboard shortcuts for everything |
-| R1 | **First release** · packages being prepared | only when the product is complete and the owner says so: the packages of phase 4 on GitHub's release page, user guide in `docs/GUIDE.md`, linked from the README |
+| R1 | **First release** · **1.0.0**, packages being prepared | only when the product is complete and the owner says so: the packages of phase 4 on GitHub's release page, user guide in `docs/GUIDE.md`, linked from the README |
 
 ### Where phase 1 stands (2026-12-26)
 

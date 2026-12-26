@@ -1,58 +1,105 @@
+<div align="center">
+
+<img src="packaging/flatpak/io.github.dogusp.my-mail.svg" width="112" alt="">
+
 # my-mail
 
-A native mail client for **Linux, Windows and macOS**, written in **Rust** with a **Qt Quick** interface. It is
-the same program on every system and every Linux desktop, and it is free and open source for good.
+**Your mail, calendar and contacts, on your own computer.**
 
-> **Status: in development. There is no release and nothing to download yet.** my-mail is tested against stand-ins for the
-> mail servers and has not run against real accounts, so do not use it for your daily mail. It is developed on Linux.
-> For Windows and macOS it is built and tried on GitHub's machines only. What is left is in [docs/ROADMAP.md](docs/ROADMAP.md).
+A fast, native mail client for Linux, Windows and macOS. Written in Rust, drawn with Qt Quick, free and open source for good.
+
+[**Download**](https://github.com/dogusp/my-mail/releases/latest) ·
+[User guide](docs/GUIDE.md) ·
+[What's new](CHANGELOG.md) ·
+[Report a problem](https://github.com/dogusp/my-mail/issues)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/main-window-dark.png">
+  <img src="docs/pictures/main-window-light.png" alt="The main window: folders on the left, the list of messages in the middle, the open message on the right">
+</picture>
+
+</div>
+
+## Why my-mail
+
+- **All your accounts in one window.** Microsoft 365 and Outlook.com, Gmail and Google Workspace, Yahoo, iCloud, Fastmail, and any server
+  with IMAP and SMTP.
+- **Nobody in between.** my-mail talks to your mail provider directly. There is no account with us, no server of ours, no telemetry and no ads.
+- **You take things back instead of confirming them.** Archive, delete, move, even send: `Ctrl+Z` undoes it. Deleting for good is the
+  one thing that can't be undone, and it asks first.
+- **Made for the keyboard, and for the mouse.** Everything has a key, and `Ctrl+K` finds every command.
+- **Safe with what strangers send.** Scripts in a message never run, and pictures from the web load only when you ask.
+- **The same everywhere.** GNOME, KDE Plasma, Xfce, Windows and macOS show the same program, light or dark.
+
+## Have a look
+
+|  |  |
+| --- | --- |
+| ![The calendar's work week, with three calendars in their own colours](docs/pictures/calendar-work-week-light.png) | ![The month](docs/pictures/calendar-month-dark.png) |
+| **Calendar.** Day, work week, week, month and agenda. Meetings, series, reminders, and invitations answered from the message. | **Light and dark.** It follows your system, or you choose. Messages with colours of their own are darkened too. |
+| ![A list of contacts and one of them opened](docs/pictures/contacts-dark.png) | ![The command palette, with the word "arch" typed](docs/pictures/command-palette-light.png) |
+| **Contacts.** One list for all accounts, with groups and favourites. Somebody who is in two accounts is one row. | **Every command, one key away.** Type a few letters of what you want to do. |
+| ![An answer being written above the message it answers](docs/pictures/answer-light.png) | ![The first start: an address, or one of six kinds of account](docs/pictures/first-start-dark.png) |
+| **Writing.** An answer opens above the message. Drafts save themselves, and you have ten seconds to take a mail back. | **Setting up.** Type your address, and my-mail finds out the rest. |
+
+The people and messages in these pictures are made up.
 
 ## What it does
 
-All of this is written, built and tested together on Linux. None of it has run against real accounts.
+| | |
+| --- | --- |
+| **Mail** | Folders, conversations, search, flags, categories and labels, snooze, signatures, attachments, an Outbox, automatic replies. What was fetched can be read offline. |
+| **Calendar** | Events and meetings with people, who is free, colleagues' calendars, series, reminders (Microsoft, Google, CalDAV). |
+| **Contacts** | Groups, favourites, your company's directory (Microsoft, Google, CardDAV). |
+| **Signed and encrypted mail** | OpenPGP and S/MIME, with one switch. |
+| **Rules** | At the server where it has them, otherwise on this computer. |
+| **Import and export** | Outlook's `.pst`, `.mbox`, `.eml`, `.ics` and `.vcf`. |
 
-- **Accounts:** Microsoft 365 and Outlook.com, Gmail and Google Workspace, Yahoo, iCloud, Fastmail, and any other server with IMAP and SMTP.
-  Several at once. Not every account can do everything; the [user guide](docs/GUIDE.md#what-works-with-which-account) says which can do what.
-- **Mail:** folders, conversations, writing with formatting and attachments, search, flags, categories and labels, snooze, signatures, an
-  Outbox, automatic replies, and mail that stays readable offline.
-- **Calendar:** day, week, month and agenda, events and meetings with people, series, reminders, and invitations answered from the message
-  (Microsoft, Google, CalDAV).
-- **Contacts:** one list for all accounts, with groups and favourites (Microsoft, Google, CardDAV).
-- **Signed and encrypted mail:** OpenPGP and S/MIME.
-- **Rules**, at the server where it has them, otherwise on this computer.
-- **Import and export:** Outlook's `.pst`, `.mbox`, `.eml`, `.ics` and `.vcf`.
-- **Undo** for what you do to your mail, sending included; permanent deletion cannot be taken back. A
-  command palette has every command, and everything can be done with the keyboard.
-- **Its own interface:** GNOME, KDE Plasma, Xfce or a bare Wayland compositor show the same window; Wayland first, X11 too.
-- **Safe with what strangers send:** HTML is sanitised, scripts never run, and remote pictures load only when you ask.
+Not every account can do everything: [what works with which account](docs/GUIDE.md#what-works-with-which-account).
 
-What is left before the first release: a run against real accounts of every kind, the end of the security review, Windows and macOS on real
-computers, and the owner's own trial. The [user guide](docs/GUIDE.md) describes that release.
+## Installing
 
-## Principles
+Take the package for your system from the [release page](https://github.com/dogusp/my-mail/releases/latest):
 
-- **Free and open source, forever.** GPL-3.0-or-later. No paid tier, no paid features, no ads.
-- **No server of ours.** The app talks to your mail provider directly. There is no account with us,
-  no telemetry, no analytics, no crash reporting that leaves your computer unless you send it.
-- **Your sign-in stays with your system.** Passwords and tokens live in the operating system's credential store
-  (Secret Service on Linux, Credential Manager on Windows, Keychain on macOS), never in our files or logs.
+| Your computer | Package |
+| --- | --- |
+| Debian 12 or 13, Ubuntu 24.04 or 26.04 | `.deb` |
+| Fedora 45 or later | `.rpm` |
+| Any other Linux, or for the strictest sandbox | `.flatpak` |
+| Linux, without installing anything | `.AppImage` |
+| Windows 11, or Windows 10 from version 1809 | `.exe` |
+| macOS 14.4 or later, Apple silicon or Intel | `.dmg` |
 
-## Technology
+The packages for Windows and macOS are not signed, as that costs money every year, so both systems warn before the first start. The
+[guide](docs/GUIDE.md#installing) shows how to allow my-mail once. Every release has checksums, and GitHub's proof that the packages were built
+from this source.
 
-Rust (core: accounts, sync, storage, search) · Qt 6 Qt Quick (interface, drawn by our own controls) ·
-`cxx-qt` (the bridge) · SQLite (local cache and FTS5 full-text search) · Qt WebEngine (showing
-HTML mail, sandboxed).
+> **This is the first release, 1.0.0.** It is developed on Linux and was used there with real accounts at Microsoft 365 and Gmail. On Windows the
+> package was installed and tried by hand. **On macOS it was only built and tried by GitHub's machines: nobody has used it on a Mac yet.** The other
+> providers were tested against stand-ins and real server programs, not against accounts of theirs. Keep your provider's own web page at hand for mail
+> that matters, and please [say what goes wrong](https://github.com/dogusp/my-mail/issues).
 
-The first release will be on the project's GitHub release page: a Flatpak, an AppImage, a `.deb` and an `.rpm` for Linux, an
-`.exe` for Windows and a `.dmg` for macOS, with their checksums and GitHub's proof that they were built from this source.
+## Privacy
 
-How it is made is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), how it looks and behaves in
-[docs/DESIGN.md](docs/DESIGN.md).
+- **Your sign-in stays with your system**, in its own credential store: Secret Service on Linux, Credential Manager on Windows, Keychain on
+  macOS. It is never in our files or logs.
+- **my-mail calls nobody by itself** but your providers. It looks for a new version only when you press the button. The guide has the
+  [whole list](docs/GUIDE.md#privacy).
+- **Free for good.** No paid version, no paid features.
+
+## Documentation
+
+| For | Read |
+| --- | --- |
+| Using my-mail | [User guide](docs/GUIDE.md) |
+| What changed, and what is to come | [Changelog](CHANGELOG.md), [roadmap](docs/ROADMAP.md) |
+| How it is built inside | [Architecture](docs/ARCHITECTURE.md) |
+| How it looks and behaves, and why | [Design](docs/DESIGN.md) |
+| Building, testing and packaging | [Development](docs/DEVELOPMENT.md) |
 
 ## Building it
 
-You need Rust (from [rustup](https://rustup.rs)), Qt 6.12 or newer with Qt WebEngine, and a C++ compiler. On
-Fedora 45 or newer:
+You need Rust (from [rustup](https://rustup.rs)), Qt 6.12 or newer with Qt WebEngine, and a C++ compiler. On Fedora 45 or newer:
 
 ```bash
 sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg qt6-qtwebengine-devel gcc-c++
@@ -64,6 +111,9 @@ cargo run --release -p my-mail
 Signing in needs a running keyring (GNOME Keyring, KWallet, or KeePassXC with Secret Service on).
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) has the rest: the tests, the packages for every system, and what they need.
 
+**Inside:** a Rust core (accounts, sync, storage, search) · Qt 6 Qt Quick with controls of our own · `cxx-qt` between the two · SQLite with
+full-text search · Qt WebEngine, sandboxed, for formatted messages.
+
 ## Licence
 
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+[GPL-3.0-or-later](LICENSE).

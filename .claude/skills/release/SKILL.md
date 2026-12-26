@@ -19,6 +19,20 @@ Only the owner decides when a release goes out, after testing the build on real 
 their word: no `vX.Y.Z` tag, no GitHub release, nothing published. Everything else in this file can
 be prepared in advance.
 
+## Trying a release (the owner's permanent rule, 2026-12-26)
+Before the draft is published, with the very files of the draft, and again with what the release page gives:
+- **Windows:** the virtual machine `my-mail-win` (`virsh -c qemu:///session`), a Windows Server 2025 of my-mail's own, never one of another
+  project. Go back to its snapshot `clean`, install the `.exe` as a user does, start it, add a made-up account, look at mail, calendar,
+  settings, light and dark, close it, start it again, remove it. Look at it with your own eyes (`virsh screenshot`).
+- **The owner's computer:** the Fedora package or the Flatpak, beside the owner's real data, which stays as it is.
+- What was seen is written into the release's notes to the owner, and what could not be tried is named in the release notes.
+- The machine lies in `~/.local/share/libvirt/images/my-mail-win/`, with its hands and eyes: `w.sh '<PowerShell>'` (over ssh), `ui.sh <program>`
+  (starts it on the desktop), `vm.py click x y [double] | key KEY_… | type … | shot file.png`. Mark the package as a download first
+  (`Zone.Identifier`), or Windows doesn't warn as it warns the user.
+- **It has no Visual C++ runtime, and must never get one:** on 2026-12-26 it showed that the locked-in helpers did not start on a fresh Windows,
+  which GitHub's machines can't show.
+- The machine's Windows is an evaluation of 180 days: when it ends, it is installed anew.
+
 ## Versions
 - Semantic Versioning, one version for the workspace. `CHANGELOG.md` in Keep a Changelog form:
   user-facing words, `Unreleased` on top.

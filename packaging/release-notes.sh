@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prints the CHANGELOG.md section of one version: the notes of its GitHub release.
 #
-#   packaging/release-notes.sh 0.1.0
+#   packaging/release-notes.sh 1.0.0
 #   packaging/release-notes.sh Unreleased     what is not released yet, for a trial
 #
 # Fails when the version has no section, or when the section is empty, so a release can never go

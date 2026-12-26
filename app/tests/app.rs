@@ -407,7 +407,7 @@ fn an_unknown_theme_in_the_environment_is_a_usage_error() {
 #[test]
 fn the_log_line_filter_tells_ours_from_qt() {
     assert!(is_our_log_line(
-        "2026-12-15T08:07:34.575995Z  INFO window created version=\"0.1.0\""
+        "2026-12-15T08:07:34.575995Z  INFO window created version=\"1.0.0\""
     ));
     assert!(!is_our_log_line(
         "qrc:/qt/qml/MyMail/qml/Main.qml:12: TypeError: x is undefined"

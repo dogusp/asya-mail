@@ -82,7 +82,7 @@ TestCase {
             width: 400
             index: 1; kind: "event"; title: "Stand-up"; start: "09:00"; end: "09:15"; place: "Room 4"; online: true
             overlap: "Overlaps with Design"; past: false; joinable: true; current: true; groupEnd: false
-            spokenName: "Stand-up"; focusShown: true; model: ({ shape: "circle", colour: "green" })
+            spokenName: "Stand-up"; focusShown: true; struck: false; shape: "circle"; colour: "green"; model: ({})
         }
     }
 
@@ -93,7 +93,7 @@ TestCase {
             width: 400
             index: 1; kind: "all-day"; title: "Offsite"; start: "All day"; end: ""; place: ""; online: false
             overlap: ""; past: false; joinable: false; current: true; groupEnd: false; spokenName: "Offsite"
-            focusShown: true; model: ({})
+            focusShown: true; struck: false; shape: "square"; colour: "blue"; model: ({})
         }
     }
 
@@ -148,10 +148,15 @@ TestCase {
         Session.dark = data.dark
         const row = createTemporaryObject(data.component, testCase, { windowActive: data.front })
         waitForRendering(row)
-        const fill = data.front ? Theme.accentFill : Theme.selectionInactive
+        // An event that lasts all day keeps its calendar's colour behind, and has the ring around it.
+        const own = data.component === allDayRow
+        const fill = data.front ? Theme.accentFill
+                   : own ? Theme.mix(Theme.pane, Theme.calendarColour("blue"), Theme.eventTint) : Theme.selectionInactive
         const names = ["rowSelection", "resultSelection", "outboxSelection", "contactSelection", "agendaSelection", "agendaBar"]
         const shape = names.map(name => findChild(row, name)).find(item => item)
         verify(Qt.colorEqual(shape.color, fill))
+        if (own)
+            verify(shape.border.width > 0 && Qt.colorEqual(shape.border.color, Theme.accent))
         // The line under a message stands on its own fill, which is the same.
         const found = marks(row, fill, [])
         verify(found.length >= 3, JSON.stringify(found))
