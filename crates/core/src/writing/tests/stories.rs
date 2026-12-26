@@ -462,10 +462,22 @@ pub(super) fn story_here() -> impl Strategy<Value = Vec<Step>> {
 /// What went wrong once without a connection.
 pub(super) fn cases_here() -> Vec<Vec<Step>> {
     use Step::{
-        Attach, Discard, Kill, Quit, Run, Send, TakeBack, Type, UndoTime, UndoUnheard, UntilClosed,
-        UntilKept, UntilOpened,
+        Attach, DeleteUnsent, Discard, Kill, Quit, Run, Send, TakeBack, Turn, Type, UndoDiscard,
+        UndoTime, UndoUnheard, UntilClosed, UntilKept, UntilOpened,
     };
     vec![
+        // Asked for after it was deleted, it doesn't open, and is back in the outbox with "Undo".
+        vec![
+            Type,
+            Attach,
+            Send,
+            Run(60),
+            Turn,
+            DeleteUnsent,
+            TakeBack,
+            UndoDiscard,
+            Quit,
+        ],
         // It ends while Send can still be undone, and at the next start nothing has to be written down.
         vec![UndoTime(true), Type, Attach, Send, Run(60), Kill],
         vec![UndoTime(true), Type, Attach, Send, Quit],

@@ -25,7 +25,7 @@
 //! too; it is no reason to stop.
 
 use my_mail_model::Timestamp;
-use serde_json::json;
+use serde_json::{Value, json};
 
 use super::draft::{EventChanges, EventDraft, TransactionId, has_link, moments, with_own_words};
 use super::list::CalendarPlace;
@@ -137,7 +137,29 @@ impl<T: AccessTokens> GraphClient<T> {
             .prefer(IMMUTABLE_IDS)
             .prefer(IN_UTC)
             .json(&body);
-        self.answer(&call, parse_record).await
+        self.written_event(calendar, &call).await
+    }
+
+    /// Sends an event and reads it from the answer. A meeting at Teams comes back in its own time zone, whatever was asked for: such
+    /// an answer says that it is done and which event it is, and the event itself is read once more.
+    async fn written_event(
+        &self,
+        calendar: &CalendarPlace,
+        call: &Call,
+    ) -> Result<EventRecord, GraphError> {
+        let answer = self.call(call).await?;
+        let event = answer.json().map_err(|error| call.failed(error))?;
+        let problem = match parse_record(&event) {
+            Ok(record) => return Ok(record),
+            Err(problem) => problem,
+        };
+        let id = event.get("id").and_then(Value::as_str);
+        if let Some(id) = id.and_then(EventId::from_stored)
+            && let Ok(Some(record)) = self.whole_event(calendar, &id).await
+        {
+            return Ok(record);
+        }
+        Err(call.failed(unexpected(answer.status, problem)))
     }
 
     /// Whether an event whose answer was lost was created after all: looks for its [`TransactionId`] where it
@@ -242,7 +264,7 @@ impl<T: AccessTokens> GraphClient<T> {
                 .prefer(IMMUTABLE_IDS)
                 .prefer(IN_UTC)
                 .json(&body);
-            match self.answer(&call, parse_record).await {
+            match self.written_event(calendar, &call).await {
                 Ok(record) => return Ok(ChangeOutcome::Changed(Box::new(record))),
                 Err(GraphError::CheckAgain) if look < LOOKS => {}
                 Err(error) if error.is_missing_item() => return Ok(ChangeOutcome::Gone),

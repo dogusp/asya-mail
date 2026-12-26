@@ -243,7 +243,13 @@ bool useNoIconTheme()
     const QStringList nowhere{QStringLiteral(":/my-mail/no-icon-theme")};
     QIcon::setThemeSearchPaths(nowhere);
     QIcon::setFallbackSearchPaths(nowhere);
-    return QIcon::themeSearchPaths() == nowhere && QIcon::fallbackSearchPaths() == nowhere && !QIcon::hasThemeIcon(QStringLiteral("folder"));
+    const bool isSet = QIcon::themeSearchPaths() == nowhere && QIcon::fallbackSearchPaths() == nowhere;
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+    // Qt draws such an icon with the system's own symbols there, and reads no folder for it.
+    return isSet;
+#else
+    return isSet && !QIcon::hasThemeIcon(QStringLiteral("folder"));
+#endif
 }
 
 QString qtVersion()

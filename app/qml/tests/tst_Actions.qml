@@ -73,12 +73,11 @@ TestCase {
     // top for the palette.
     function test_another_time_is_proposed_from_its_button_and_the_palette() {
         const w = open()
-        const panel = findChild(w.host, "proposalPanel") ?? w.host.proposalPanel
-        verify(panel)
         w.host.openProposal(w.reading, 0, w.anchor, true)
         compare(w.reading.calls, ["proposeTime 0"])
-        verify(!panel.visible)
+        compare(w.host.proposal, null, "nothing is built before there is something to show")
         w.commands.requested("propose-time")
+        const panel = w.host.proposal
         tryCompare(panel, "opened", true)
         verify(w.host.capturing)
         compare(panel.parent, w.anchor)
@@ -167,7 +166,6 @@ TestCase {
     function test_panel_from_a_menu_returns_the_focus() {
         const w = open()
         const menu = findChild(w.host, "messageMenu")
-        const panel = findChild(w.host, "folderPicker")
         w.host.openMessageMenu(w.anchor, null, true)
         tryCompare(menu, "opened", true)
         for (let at = 0; at < 5; ++at)
@@ -175,6 +173,7 @@ TestCase {
         keyClick(Qt.Key_Return)
         compare(w.commands.calls, ["move"])
         w.commands.requested("move")
+        const panel = w.host.folders
         tryCompare(panel, "opened", true)
         tryCompare(menu, "visible", false)
         const field = findChild(panel.contentItem, "folderField")
@@ -219,9 +218,9 @@ TestCase {
     // --- The source of a message --------------------------------------------------------------------
 
     function openSource(w: var): var {
-        const dialog = findChild(w.host, "messageSource")
         messageSourceOf(w).state = "loading"
         w.commands.requested("view-source")
+        const dialog = findChild(w.host, "messageSource")
         tryCompare(dialog, "opened", true)
         return dialog
     }

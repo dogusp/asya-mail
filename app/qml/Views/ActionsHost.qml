@@ -31,14 +31,20 @@ Item {
     readonly property alias drag: drag
     // Several windows have one of these: the one in front answers the commands.
     property bool listening: true
+    // What was opened once, `null` before.
+    readonly property PickersFolder folders: foldersLater.item as PickersFolder
+    readonly property PickersCategories categories: categoriesLater.item as PickersCategories
+    readonly property PickersTimes times: timesLater.item as PickersTimes
+    readonly property PickersProposal proposal: proposalLater.item as PickersProposal
     // One of the panels has the keys: the window's own shortcuts wait.
-    readonly property bool capturing: messageMenu.engaged || folderMenu.engaged || moreMenu.engaged || programMenu.engaged
-        || folders.engaged || categories.engaged || ((managementLoader.item as PickersManage)?.engaged ?? false) || times.engaged || proposal.engaged || panel.engaged
-        || sheet.engaged || source.engaged || question.engaged
+    readonly property bool capturing: [messageMenu, folderMenu, moreMenu, programMenu, folders, categories, times, proposal,
+                                       managementLater.item as PickersManage, panelLater.item as PalettePanel,
+                                       sheetLater.item as PaletteShortcuts, sourceLater.item as ActionsSource,
+                                       questionLater.item as ConfirmDialog].some(panel => panel?.engaged ?? false)
     // What the open menu or panel belongs to; null for one that belongs to nothing on screen.
     readonly property var over: [messageMenu, folderMenu, moreMenu, programMenu, folders, categories, times, proposal]
-        .find(panel => panel.engaged) ?? null
-    readonly property Item anchor: over === times ? times.anchorItem : over?.parent ?? null
+        .find(panel => panel?.engaged ?? false) ?? null
+    readonly property Item anchor: over !== null && over === times ? times.anchorItem : over?.parent ?? null
     // It was opened there with the pointer, whatever had the keyboard; with the keyboard it belongs to what had that.
     readonly property bool pointed: over !== null && !over.openedFromKeyboard
     // A command that came from the pointer moves the focus without showing it.
@@ -78,12 +84,12 @@ Item {
 
     // A right-click on the toolbar's flag: the dates.
     function openFlagDates(button: Item, byKeyboard: bool) {
-        times.show("flag", button, byKeyboard)
+        (timesLater.built() as PickersTimes).show("flag", button, byKeyboard)
     }
 
     // "Change" beside the time a message comes back.
     function openSnoozeTimes(button: Item, byKeyboard: bool) {
-        times.show("snooze", button, byKeyboard)
+        (timesLater.built() as PickersTimes).show("snooze", button, byKeyboard)
     }
 
     // "Propose a new time" of the invitation in this row of `reading`, which opens it once the core has
@@ -111,22 +117,22 @@ Item {
             const anchor = host.anchorFor(command)
             const byKeyboard = host.fromKeyboard
             switch (command) {
-            case "move": folders.show("move", anchor, byKeyboard); break
+            case "move": (foldersLater.built() as PickersFolder).show("move", anchor, byKeyboard); break
             // In the place of moving, for a message that is a file.
-            case "copy-to-folder": folders.show("copy", host.anchorFor("move"), byKeyboard); break
-            case "go-to-folder": folders.show("go-to", null, byKeyboard); break
-            case "categories": categories.show(anchor, byKeyboard); break
+            case "copy-to-folder": (foldersLater.built() as PickersFolder).show("copy", host.anchorFor("move"), byKeyboard); break
+            case "go-to-folder": (foldersLater.built() as PickersFolder).show("go-to", null, byKeyboard); break
+            case "categories": (categoriesLater.built() as PickersCategories).show(anchor, byKeyboard); break
             case "manage-categories": host.manageCategories(byKeyboard); break
-            case "flag-date": times.show("flag", anchor, byKeyboard); break
-            case "snooze": times.show("snooze", anchor, byKeyboard); break
-            case "snooze-date": times.showDate("snooze", anchor, byKeyboard); break
+            case "flag-date": (timesLater.built() as PickersTimes).show("flag", anchor, byKeyboard); break
+            case "snooze": (timesLater.built() as PickersTimes).show("snooze", anchor, byKeyboard); break
+            case "snooze-date": (timesLater.built() as PickersTimes).showDate("snooze", anchor, byKeyboard); break
             case "propose-time":
-                proposal.show(host.proposalAnchor, host.proposalAnchor ? host.proposalFromKeyboard : byKeyboard, null)
+                (proposalLater.built() as PickersProposal).show(host.proposalAnchor, host.proposalAnchor ? host.proposalFromKeyboard : byKeyboard, null)
                 host.proposalAnchor = null
                 break
-            case "command-palette": panel.show(); break
-            case "shortcuts": sheet.show(byKeyboard); break
-            case "view-source": source.show(byKeyboard); break
+            case "command-palette": (panelLater.built() as PalettePanel).show(); break
+            case "shortcuts": (sheetLater.built() as PaletteShortcuts).show(byKeyboard); break
+            case "view-source": (sourceLater.built() as ActionsSource).show(byKeyboard); break
             }
         }
     }
@@ -138,9 +144,9 @@ Item {
         // A question, or the answer to the last one gone with its folder or its messages.
         function onAskingChanged() {
             if (host.actions.asking)
-                question.openFromKeyboard()
+                (questionLater.built() as ConfirmDialog).openFromKeyboard()
             else
-                question.close()
+                (questionLater.item as ConfirmDialog)?.close()
         }
     }
 
@@ -184,26 +190,32 @@ Item {
         onChosen: (command) => host.actions.runOnFolder(command, row)
     }
 
-    PickersFolder {
-        id: folders
+    Later {
+        id: foldersLater
 
-        objectName: "folderPicker"
-        picker: host.folderPicker
+        sourceComponent: Component {
+            PickersFolder {
+                objectName: "folderPicker"
+                picker: host.folderPicker
+            }
+        }
     }
 
-    PickersCategories {
-        id: categories
+    Later {
+        id: categoriesLater
 
-        objectName: "categoryPicker"
-        picker: host.categoryPicker
-        onManageRequested: host.manageCategories(openedFromKeyboard)
+        sourceComponent: Component {
+            PickersCategories {
+                objectName: "categoryPicker"
+                picker: host.categoryPicker
+                onManageRequested: host.manageCategories(openedFromKeyboard)
+            }
+        }
     }
 
-    // Built when it is wanted first: most starts of my-mail end without it.
-    Loader {
-        id: managementLoader
+    Later {
+        id: managementLater
 
-        active: false
         sourceComponent: Component {
             PickersManage {
                 objectName: "manageCategories"
@@ -213,63 +225,85 @@ Item {
     }
 
     function manageCategories(byKeyboard: bool) {
-        managementLoader.active = true
-        const dialog = managementLoader.item as PickersManage
-        dialog.show(byKeyboard)
+        (managementLater.built() as PickersManage).show(byKeyboard)
     }
 
-    PickersTimes {
-        id: times
+    Later {
+        id: timesLater
 
-        objectName: "timePicker"
-        picker: host.timeChoices
-    }
-
-    PickersProposal {
-        id: proposal
-
-        proposal: host.meetingProposal
-    }
-
-    PalettePanel {
-        id: panel
-
-        objectName: "commandPalette"
-        commandPalette: host.commandPalette
-        commands: host.commands
-    }
-
-    PaletteShortcuts {
-        id: sheet
-
-        objectName: "shortcutSheet"
-        shortcuts: host.shortcuts
-    }
-
-    ActionsSource {
-        id: source
-
-        objectName: "messageSource"
-        source: host.messageSource
-    }
-
-    ConfirmDialog {
-        id: question
-
-        objectName: "question"
-        property bool answered: false
-
-        title: host.actions.questionTitle
-        message: host.actions.questionText
-        actionText: host.actions.questionAction
-        onAboutToShow: answered = false
-        onConfirmed: {
-            answered = true
-            host.actions.answer(true)
+        sourceComponent: Component {
+            PickersTimes {
+                objectName: "timePicker"
+                picker: host.timeChoices
+            }
         }
-        // Cancel, Esc, or the window took it away: nothing is deleted. `confirmed` comes after it
-        // has begun to close, so this waits until it has.
-        onClosed: if (!answered) host.actions.answer(false)
+    }
+
+    Later {
+        id: proposalLater
+
+        sourceComponent: Component {
+            PickersProposal {
+                proposal: host.meetingProposal
+            }
+        }
+    }
+
+    Later {
+        id: panelLater
+
+        sourceComponent: Component {
+            PalettePanel {
+                objectName: "commandPalette"
+                commandPalette: host.commandPalette
+                commands: host.commands
+            }
+        }
+    }
+
+    Later {
+        id: sheetLater
+
+        sourceComponent: Component {
+            PaletteShortcuts {
+                objectName: "shortcutSheet"
+                shortcuts: host.shortcuts
+            }
+        }
+    }
+
+    Later {
+        id: sourceLater
+
+        sourceComponent: Component {
+            ActionsSource {
+                objectName: "messageSource"
+                source: host.messageSource
+            }
+        }
+    }
+
+    Later {
+        id: questionLater
+
+        sourceComponent: Component {
+            ConfirmDialog {
+                objectName: "question"
+                property bool answered: false
+
+                title: host.actions.questionTitle
+                message: host.actions.questionText
+                actionText: host.actions.questionAction
+                onAboutToShow: answered = false
+                onConfirmed: {
+                    answered = true
+                    host.actions.answer(true)
+                }
+                // Cancel, Esc, or the window took it away: nothing is deleted. `confirmed` comes after it
+                // has begun to close, so this waits until it has.
+                onClosed: if (!answered) host.actions.answer(false)
+            }
+        }
     }
 
     ActionsDrag {

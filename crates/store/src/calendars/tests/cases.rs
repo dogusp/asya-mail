@@ -3153,6 +3153,11 @@ async fn an_event_is_found_by_its_uid_in_the_accounts_own_calendars() {
     for uid in ["far", "", "nobody"] {
         assert_eq!(of_uid(&world, uid).await, (vec![], true), "{uid}");
     }
+    // Everywhere is the other account's calendar, too.
+    for (uid, many) in [("far", 1), ("u", 1), ("", 0), ("nobody", 0)] {
+        let all = world.store.events_everywhere(uid.to_owned()).await;
+        assert_eq!(all.unwrap().len(), many, "{uid}");
+    }
     // In two calendars nobody can say which; a colleague's does not count.
     with_uid(&world, 1, "copy", "u").await;
     assert_eq!(of_uid(&world, "u").await, (vec![main, other], true));

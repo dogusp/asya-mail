@@ -12,16 +12,19 @@ Item {
     required property var editor
     required property var folderPicker
 
-    readonly property alias editorDialog: whole
-    readonly property alias likeDialog: like
-    readonly property alias warning: question
-    readonly property alias folders: folderList
+    // `null` until they are opened first.
+    readonly property RulesEditor editorDialog: wholeLater.item as RulesEditor
+    readonly property RulesLike likeDialog: likeLater.item as RulesLike
+    readonly property RulesWarning warning: questionLater.item as RulesWarning
+    readonly property PickersFolder folders: foldersLater.item as PickersFolder
     // One of them has the keys.
-    readonly property bool engaged: whole.engaged || like.engaged || question.engaged || folderList.engaged
+    readonly property bool engaged: (editorDialog?.engaged ?? false) || (likeDialog?.engaged ?? false)
+        || (warning?.engaged ?? false) || (folders?.engaged ?? false)
 
     function chooseFolder(line: int, anchor: Item, fromKeyboard: bool) {
+        const picker = foldersLater.built() as PickersFolder
         editor.chooseFolder(line)
-        folderList.show("choose", anchor, fromKeyboard)
+        picker.show("choose", anchor, fromKeyboard)
     }
 
     Connections {
@@ -29,21 +32,23 @@ Item {
 
         function onOpened() {
             if (host.editor.page === "like") {
-                like.openFromKeyboard()
+                (likeLater.built() as RulesLike).openFromKeyboard()
                 return
             }
+            const whole = wholeLater.built() as RulesEditor
+            const like = host.likeDialog
             // From the short form: it goes first, and what had the keyboard before it gets it back in the end.
-            const before = like.visible ? like.returnFocusTo : null
-            like.close()
+            const before = like?.visible ? like.returnFocusTo : null
+            like?.close()
             whole.openFromKeyboard()
             if (before)
                 whole.returnFocusTo = before
         }
 
         function onFinished() {
-            folderList.close()
-            whole.close()
-            like.close()
+            host.folders?.close()
+            host.editorDialog?.close()
+            host.likeDialog?.close()
         }
     }
 
@@ -51,37 +56,53 @@ Item {
         target: host.rules
 
         function onWarningAsked() {
-            question.openFromKeyboard()
+            (questionLater.built() as RulesWarning).openFromKeyboard()
         }
     }
 
-    RulesEditor {
-        id: whole
+    Later {
+        id: wholeLater
 
-        objectName: "ruleEditor"
-        editor: host.editor
-        onFolderRequested: (line, anchor, fromKeyboard) => host.chooseFolder(line, anchor, fromKeyboard)
+        sourceComponent: Component {
+            RulesEditor {
+                objectName: "ruleEditor"
+                editor: host.editor
+                onFolderRequested: (line, anchor, fromKeyboard) => host.chooseFolder(line, anchor, fromKeyboard)
+            }
+        }
     }
 
-    RulesLike {
-        id: like
+    Later {
+        id: likeLater
 
-        objectName: "ruleLike"
-        editor: host.editor
-        onFolderRequested: (line, anchor, fromKeyboard) => host.chooseFolder(line, anchor, fromKeyboard)
+        sourceComponent: Component {
+            RulesLike {
+                objectName: "ruleLike"
+                editor: host.editor
+                onFolderRequested: (line, anchor, fromKeyboard) => host.chooseFolder(line, anchor, fromKeyboard)
+            }
+        }
     }
 
-    PickersFolder {
-        id: folderList
+    Later {
+        id: foldersLater
 
-        objectName: "ruleFolders"
-        picker: host.folderPicker
+        sourceComponent: Component {
+            PickersFolder {
+                objectName: "ruleFolders"
+                picker: host.folderPicker
+            }
+        }
     }
 
-    RulesWarning {
-        id: question
+    Later {
+        id: questionLater
 
-        objectName: "rulesWarning"
-        onAnswered: (change) => host.rules.answer(change)
+        sourceComponent: Component {
+            RulesWarning {
+                objectName: "rulesWarning"
+                onAnswered: (change) => host.rules.answer(change)
+            }
+        }
     }
 }

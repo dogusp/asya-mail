@@ -117,27 +117,23 @@ OwnWindow {
     // Each is built when it is wanted first, and stays: the window with the mail in it is there sooner. `null` before.
     readonly property SettingsDialog settingsDialog: settingsLoader.item as SettingsDialog
     readonly property SignInDialog signInDialog: signInLoader.item as SignInDialog
-    readonly property alias folderRolesDialog: folderRolesPopup
-    readonly property alias filesDialog: filesPopup
-    readonly property alias saveFilesDialog: savePopup
+    readonly property FolderRolesDialog folderRolesDialog: folderRolesLater.item as FolderRolesDialog
+    readonly property FilesDialog filesDialog: filesLater.item as FilesDialog
+    readonly property SaveFilesDialog saveFilesDialog: saveLater.item as SaveFilesDialog
     readonly property AccountCard signInCard: (firstStartLoader.item as FirstStart)?.card ?? null
-    readonly property alias mailLinkHelp: mailLinkDialog
-    readonly property alias keychainCard: keychainPopup
+    readonly property MailLinkDialog mailLinkHelp: mailLinkLater.item as MailLinkDialog
+    readonly property KeychainDialog keychainCard: keychainLater.item as KeychainDialog
     readonly property alias keyDialog: keySteps
-    readonly property alias keyFinder: findKeyPopup
-    readonly property alias sharedDialog: sharedPopup
+    readonly property KeyFind keyFinder: findKeyLater.item as KeyFind
+    readonly property SharedCalendarDialog sharedDialog: sharedLater.item as SharedCalendarDialog
     readonly property alias writingWindows: draftWindows
     readonly property alias eventWindows: formWindows
     readonly property alias openedEventWindows: openedEvents
     readonly property alias ruleDialogs: rulesHost
     // The main screen's keys, F6 round the toast included, are off under a dialog.
-    readonly property bool mainScreenListens: window.shownScreen === "accounts"
-                                              && !(window.settingsDialog?.engaged ?? false)
-                                              && !(window.signInDialog?.engaged ?? false)
-                                              && !folderRolesPopup.engaged && !filesPopup.engaged && !savePopup.engaged
-                                              && !mailLinkDialog.engaged && !rulesHost.engaged
-                                              && !keySteps.engaged && !findKeyPopup.engaged
-                                              && !sharedPopup.engaged && !keychainPopup.engaged
+    readonly property bool mainScreenListens: window.shownScreen === "accounts" && !rulesHost.engaged && !keySteps.engaged
+        && ![window.settingsDialog, window.signInDialog, window.folderRolesDialog, window.filesDialog, window.saveFilesDialog,
+             window.mailLinkHelp, window.keyFinder, window.sharedDialog, window.keychainCard].some(dialog => dialog?.engaged ?? false)
 
     function theSettings(): SettingsDialog {
         settingsLoader.active = true
@@ -202,7 +198,7 @@ OwnWindow {
         if (what === "settings")
             window.openSetting("Encryption")
         else if (what === "find")
-            findKeyPopup.openFor(address, name, true)
+            (findKeyLater.built() as KeyFind).openFor(address, name, true)
         else if (what === "compare")
             window.peopleKeys.compare(address, key)
         else if (what === "person") {
@@ -378,7 +374,7 @@ OwnWindow {
 
         function onFinished(accountId: string) {
             // Asked for by an import: its own dialog goes on.
-            if (accountId.length === 0 || window.shownScreen !== "accounts" || filesPopup.visible)
+            if (accountId.length === 0 || window.shownScreen !== "accounts" || (window.filesDialog?.visible ?? false))
                 return
             if (window.settingsDialog?.visible)
                 window.theSettings().showAccount(accountId)
@@ -554,7 +550,7 @@ OwnWindow {
             commandsElsewhere: openedMessages.front.length > 0
             toastHost: toastLayer
             mailFiles: window.mailFiles
-            onMailLinkHelpRequested: mailLinkDialog.openFromKeyboard()
+            onMailLinkHelpRequested: (mailLinkLater.built() as MailLinkDialog).openFromKeyboard()
             listening: window.mainScreenListens
             onSettingsRequested: window.openSettings()
             onSettingRequested: (settingId) => window.openSetting(settingId)
@@ -626,8 +622,8 @@ OwnWindow {
                 shortcuts: window.shortcuts
                 about: window.about
                 licences: window.licences
-                onMailLinkHelpRequested: mailLinkDialog.openFromKeyboard()
-                onFindKeyRequested: (address, name, fromKeyboard) => findKeyPopup.openFor(address, name, fromKeyboard)
+                onMailLinkHelpRequested: (mailLinkLater.built() as MailLinkDialog).openFromKeyboard()
+                onFindKeyRequested: (address, name, fromKeyboard) => (findKeyLater.built() as KeyFind).openFor(address, name, fromKeyboard)
                 onPaletteRequested: {
                     settingsPopup.close()
                     window.commands.run("command-palette")
@@ -651,20 +647,29 @@ OwnWindow {
     }
 
     // --- How links to addresses open here (DESIGN §3.23) --------------------------------------
-    MailLinkDialog {
-        id: mailLinkDialog
+    Later {
+        id: mailLinkLater
 
-        objectName: "mailLinkHelp"
-        notices: window.notices
+        sourceComponent: Component {
+            MailLinkDialog {
+                objectName: "mailLinkHelp"
+                notices: window.notices
+            }
+        }
     }
 
     // --- Before macOS asks for the password after an update (DESIGN §3.46) ---
-    KeychainDialog {
-        id: keychainPopup
+    Later {
+        id: keychainLater
 
-        objectName: "keychainCard"
-        notices: window.notices
-        canShow: window.visible
+        wanted: window.visible && window.notices.warnsOfQuestion
+        sourceComponent: Component {
+            KeychainDialog {
+                objectName: "keychainCard"
+                notices: window.notices
+                canShow: window.visible
+            }
+        }
     }
 
     // --- The steps for a key, over Settings or the main window (DESIGN §3.41), and looking for somebody's (§3.40) ---
@@ -679,18 +684,27 @@ OwnWindow {
         objectName: "peopleKeySteps"
         people: window.peopleKeys
     }
-    KeyFind {
-        id: findKeyPopup
+    Later {
+        id: findKeyLater
 
-        objectName: "keyFinder"
-        search: window.keySearch
+        sourceComponent: Component {
+            KeyFind {
+                objectName: "keyFinder"
+                search: window.keySearch
+            }
+        }
     }
 
     // --- A colleague's calendar (DESIGN §3.27), from the menu of an account's row or the palette ---
-    SharedCalendarDialog {
-        id: sharedPopup
+    Later {
+        id: sharedLater
 
-        shared: window.sharedCalendar
+        wanted: window.sharedCalendar.state.length > 0
+        sourceComponent: Component {
+            SharedCalendarDialog {
+                shared: window.sharedCalendar
+            }
+        }
     }
 
     // What only the sign-in card can say goes on there.
@@ -725,31 +739,46 @@ OwnWindow {
     }
 
     // --- "Which folder is which?" (DESIGN §3.34), when the server doesn't say -------------------
-    FolderRolesDialog {
-        id: folderRolesPopup
+    Later {
+        id: folderRolesLater
 
-        roles: window.folderRoles
-        // It came by itself while the first mail was on its way: the keyboard goes on in the main part, not on what stood in
-        // for it. Over Settings it goes back to its button.
-        onClosed: Qt.callLater(() => {
-            if (window.mainScreen && window.mainScreenListens)
-                window.mainScreen.focusMain(Qt.TabFocusReason)
-        })
+        wanted: window.folderRoles.shown
+        sourceComponent: Component {
+            FolderRolesDialog {
+                roles: window.folderRoles
+                // It came by itself while the first mail was on its way: the keyboard goes on in the main part, not on what stood in
+                // for it. Over Settings it goes back to its button.
+                onClosed: Qt.callLater(() => {
+                    if (window.mainScreen && window.mainScreenListens)
+                        window.mainScreen.focusMain(Qt.TabFocusReason)
+                })
+            }
+        }
     }
 
     // --- Bringing in mail from files (DESIGN §3.43), from Settings, a row there or files dropped on a folder ---
-    FilesDialog {
-        id: filesPopup
+    Later {
+        id: filesLater
 
-        files: window.mailFiles
-        signIn: window.signIn
+        wanted: window.mailFiles.step.length > 0
+        sourceComponent: Component {
+            FilesDialog {
+                files: window.mailFiles
+                signIn: window.signIn
+            }
+        }
     }
 
     // Saving mail as files, from Settings.
-    SaveFilesDialog {
-        id: savePopup
+    Later {
+        id: saveLater
 
-        saving: window.mailSaving
+        wanted: window.mailSaving.step.length > 0
+        sourceComponent: Component {
+            SaveFilesDialog {
+                saving: window.mailSaving
+            }
+        }
     }
 
     Connections {

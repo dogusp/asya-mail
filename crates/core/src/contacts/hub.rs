@@ -662,6 +662,8 @@ impl<M: Mailbox, C: Clock> Hub<M, C> {
     // ----- The directory -----
 
     async fn asks(&mut self, request: u64, account: AccountId, words: String) {
+        // Only the user's press leads here: what the account may do is looked up anew, for it may have been allowed just now.
+        self.accounts_again = true;
         let asker = request >> 32;
         if let Some(before) = self.directory.remove(&asker) {
             before.abort();
@@ -683,11 +685,14 @@ impl<M: Mailbox, C: Clock> Hub<M, C> {
                 people: Vec::new(),
                 is_cut: false,
             },
-            Some(Directory::Here { .. }) => {
-                if let Some(client) = self.engines.client(account) {
+            Some(Directory::Here { .. }) => match trouble {
+                Some(trouble) if self.engines.client(account).is_none() => Found::Trouble(trouble),
+                // Right after its permission was given an account is made anew. That is over in a moment, and no reason to give up.
+                _ => {
+                    let client = self.engines.client_soon(account);
                     let answers = self.answers.clone();
                     let search = tokio::spawn(async move {
-                        let people = client.search_directory(&words);
+                        let people = async { client.await.search_directory(&words).await };
                         let found = match tokio::time::timeout(DIRECTORY_WAITS, people).await {
                             Ok(answer) => found(answer),
                             Err(_) => Found::Trouble(Trouble::NoAnswer),
@@ -701,8 +706,7 @@ impl<M: Mailbox, C: Clock> Hub<M, C> {
                     self.directory.insert(asker, search);
                     return;
                 }
-                Found::Trouble(trouble.unwrap_or(Trouble::NoAnswer))
-            }
+            },
         };
         self.emit(ContactsEvent::Directory {
             request,

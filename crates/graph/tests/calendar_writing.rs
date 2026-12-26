@@ -144,6 +144,54 @@ async fn an_invitation_is_created_once_under_its_own_name() {
     );
 }
 
+/// As Microsoft answers for a meeting at Teams, though UTC was asked for.
+fn in_its_own_zone(server: &MockServer) -> String {
+    let at = |hour: u8| value!({"dateTime": format!("2026-12-15T{hour}:00:00.0000000"), "timeZone": "Turkey Standard Time"});
+    changed(
+        server,
+        "calendar-event.json",
+        &value!({"start": at(15), "end": at(16)}),
+    )
+}
+
+#[tokio::test]
+async fn a_meeting_that_comes_back_in_its_own_time_zone_is_read_once_more() {
+    let server = MockServer::start().await;
+    answers(&server, "POST", EVENTS, 201, in_its_own_zone(&server)).await;
+    let whole = fixture("calendar-event.json", &server);
+    once(&server, "GET", EVENT, 200, whole.clone()).await;
+    let client = client(&server);
+    let record = client
+        .create_event(&MAIN, &invitation(), &transaction())
+        .await
+        .unwrap();
+    assert_eq!(record.event.id.as_str(), EVENT.rsplit('/').next().unwrap());
+    assert_eq!(sent(&server, "POST").await.len(), 1, "it is sent once");
+
+    // The same after a change.
+    once(&server, "GET", EVENT, 200, whole.clone()).await;
+    once(&server, "GET", EVENT, 200, whole).await;
+    answers(&server, "PATCH", EVENT, 200, in_its_own_zone(&server)).await;
+    let outcome = client
+        .change_event(&MAIN, &record, &other_title())
+        .await
+        .unwrap();
+    assert!(matches!(outcome, ChangeOutcome::Changed(_)), "{outcome:?}");
+}
+
+/// What can't be read a second time either stays open: it is looked for by its name, and never sent again blindly.
+#[tokio::test]
+async fn a_meeting_nobody_can_read_after_it_was_sent_stays_in_doubt() {
+    let server = MockServer::start().await;
+    answers(&server, "POST", EVENTS, 201, in_its_own_zone(&server)).await;
+    answers(&server, "GET", EVENT, 404, missing(&server)).await;
+    let error = client(&server)
+        .create_event(&MAIN, &invitation(), &transaction())
+        .await
+        .unwrap_err();
+    assert!(matches!(error, GraphError::OutcomeUnknown(_)), "{error:?}");
+}
+
 #[tokio::test]
 async fn an_event_is_created_in_another_calendar_or_a_colleagues() {
     let server = MockServer::start().await;

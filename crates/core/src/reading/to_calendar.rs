@@ -333,10 +333,10 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
     pub(super) fn calendars_for(
         &self,
         message: MessageId,
-    ) -> Option<(Calendars<M>, Option<my_mail_model::EventId>)> {
+    ) -> Option<(Calendars<M>, Vec<my_mail_model::EventId>)> {
         self.meeting_of(message)?;
         let calendar = self.cards.get(&message)?.calendar.as_ref()?;
-        Some((self.calendars.clone()?, calendar.side.event()))
+        Some((self.calendars.clone()?, calendar.side.itself()))
     }
 }
 

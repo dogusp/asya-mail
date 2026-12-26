@@ -163,6 +163,8 @@ fn a_rule_is_made_changed_switched_off_and_deleted() {
         rules.kept().changes.is_empty(),
         "nothing is sent after Cancel"
     );
+    // The editor hears of it one turn after the keyboard is back in it.
+    app.expect("the rule can be saved again");
     app.press(&[keysym::CONTROL, key(b's')]);
     app.focus("warningCancel");
     app.press(&[keysym::TAB]);

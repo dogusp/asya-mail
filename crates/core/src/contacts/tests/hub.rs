@@ -55,6 +55,8 @@ enum Where {
     Google(Arc<FakeGoogle>),
     Microsoft(Arc<FakeGraph>),
     Locked,
+    /// Its servers are being changed.
+    Changing,
 }
 
 struct Sign {
@@ -106,6 +108,7 @@ impl Mailbox for Tokens {
             )),
             Where::Microsoft(_) => Ok(ContactsAt::Microsoft),
             Where::Locked => Err(NoContacts::KeyringLocked),
+            Where::Changing => Err(NoContacts::Changing),
         })
     }
 }
@@ -167,7 +170,7 @@ impl Where {
                 }
                 return fake.mailbox().contacts().put(MAIN_FOLDER, &contact);
             }
-            Self::Locked => unreachable!(),
+            Self::Locked | Self::Changing => unreachable!(),
         }
         id.to_owned()
     }
@@ -177,7 +180,7 @@ impl Where {
             Self::Dav(fake, _) => fake.names("people").len(),
             Self::Google(fake) => fake.count_people(),
             Self::Microsoft(fake) => fake.mailbox().contacts().count(),
-            Self::Locked => 0,
+            Self::Locked | Self::Changing => 0,
         }
     }
 
@@ -190,7 +193,7 @@ impl Where {
                 asked.filter(|asked| !asked.line.starts_with("GET")).count()
             }
             Self::Microsoft(fake) => fake.mailbox().wrote("/"),
-            Self::Locked => 0,
+            Self::Locked | Self::Changing => 0,
         }
     }
 
@@ -200,7 +203,7 @@ impl Where {
             Self::Dav(fake, _) => fake.requests().len(),
             Self::Google(fake) => fake.asked().len(),
             Self::Microsoft(fake) => fake.mailbox().requests.len(),
-            Self::Locked => 0,
+            Self::Locked | Self::Changing => 0,
         }
     }
 
@@ -208,7 +211,7 @@ impl Where {
         match self {
             Self::Google(_) => Permissions::new(CONTACTS),
             Self::Microsoft(_) => Permissions::new(CONTACTS_PERMISSION),
-            Self::Dav(..) | Self::Locked => Permissions::default(),
+            Self::Dav(..) | Self::Locked | Self::Changing => Permissions::default(),
         }
     }
 }
@@ -256,7 +259,7 @@ async fn add_account(store: &Store, number: u8, place: &Where) -> AccountId {
             permissions: place.granted(),
             folders: ConfirmedFolders::default(),
         },
-        Where::Dav(..) | Where::Locked => {
+        Where::Dav(..) | Where::Locked | Where::Changing => {
             let (mail, dav) = servers(&format!("me{number}@example.com"));
             NewAccount {
                 identity: mail.mailbox().into(),
@@ -1620,6 +1623,56 @@ async fn the_directory_is_asked_only_when_the_user_presses_for_it() {
     let form = bench.form(|_| true).await;
     assert_eq!(form.places[0].place.account, account);
     assert_eq!(form.card.emails[0].value.address, "priya@example.com");
+    bench.stop().await;
+}
+
+/// Whoever allows it is asking for somebody already, while the account is made anew with what it may do now.
+#[tokio::test]
+async fn a_directory_asked_while_its_account_is_being_changed_answers_after_it() {
+    let place = microsoft().await;
+    let Where::Microsoft(fake) = &place else {
+        unreachable!();
+    };
+    fake.mailbox().directory().push(json!({
+        "id": "p1", "displayName": "Priya Shah", "mail": "priya@example.com",
+    }));
+    let mut bench = Bench::new(vec![place.clone()]).await;
+    let account = bench.account(0);
+    bench.show(Listing::Everybody);
+    bench.pane(|pane| !pane.accounts[0].is_loading).await;
+    bench.settle().await;
+    let ask = |request| ContactsCommand::AskDirectory {
+        request,
+        account,
+        words: "pri".to_owned(),
+    };
+    let answer = |event| match event {
+        ContactsEvent::Directory { request, found, .. } => Some((request, found)),
+        _ => None,
+    };
+    let has_her =
+        |found: &Found| matches!(found, Found::People { people, .. } if people.len() == 1);
+    // Nobody told the contacts yet that it is allowed now.
+    let both = format!("{CONTACTS_PERMISSION} {DIRECTORY_PERMISSION}");
+    let permitted = bench
+        .store
+        .set_permissions(account, Permissions::new(&both));
+    permitted.await.unwrap();
+    bench.send(ask(1));
+    let (request, found) = bench.until(answer).await;
+    assert!(request == 1 && has_her(&found), "{found:?}");
+
+    bench
+        .mailboxes
+        .send_modify(|all| all[0].1 = Tokens::at(Where::Changing));
+    bench.settle().await;
+    bench.send(ask(2));
+    bench.settle().await;
+    bench
+        .mailboxes
+        .send_modify(|all| all[0].1 = Tokens::at(place.clone()));
+    let (request, found) = bench.until(answer).await;
+    assert!(request == 2 && has_her(&found), "{found:?}");
     bench.stop().await;
 }
 

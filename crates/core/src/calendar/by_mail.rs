@@ -333,12 +333,13 @@ impl From<Beside> for BusyTime {
     }
 }
 
-/// What else takes the user's time then, by the calendars that are shown, of every account; `but` is the meeting itself. `None` when a
+/// What else takes the user's time then, by the calendars that are shown, of every account; `but` is the meeting itself, which can
+/// stand in the calendars of several. `None` when a
 /// calendar was not read for these days, or there is none: then nothing is said.
 pub(crate) async fn beside(
     store: &Store,
     (from, until): (Timestamp, Timestamp),
-    but: Option<EventId>,
+    but: &[EventId],
 ) -> Result<Option<Vec<Beside>>, StoreError> {
     if store.calendars().await?.iter().all(|one| one.is_hidden) {
         return Ok(None);
@@ -357,12 +358,15 @@ pub(crate) async fn beside(
     if !view.not_here.is_empty() || !view.from_agenda.is_empty() || view.is_cut_off {
         return Ok(None);
     }
-    let mut own = Vec::from_iter(but);
-    if let Some(but) = but {
+    let mut own = but.to_vec();
+    if !but.is_empty() {
         // One that differs from its series has a row of its own.
         for row in view.rows.iter().filter(|row| row.key.is_some()) {
             let open = store.open_event(row.event, row.key).await?;
-            if open.is_some_and(|open| open.series == Some(but)) {
+            if open
+                .and_then(|open| open.series)
+                .is_some_and(|series| but.contains(&series))
+            {
                 own.push(row.event);
             }
         }

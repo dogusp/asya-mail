@@ -15,7 +15,7 @@ use my_mail_store::Store;
 use my_mail_sync::{
     Backoff, CalendarConfig, Clock, Connectivity, ContactEngine, ContactNotice, ContactParts,
 };
-use tokio::sync::{mpsc, watch};
+use tokio::sync::{Notify, mpsc, watch};
 use tokio::task::JoinHandle;
 use tokio::time::Instant;
 
@@ -52,12 +52,34 @@ enum Tell<M> {
 type Tells<M> = mpsc::UnboundedSender<Tell<M>>;
 
 /// The clients of the accounts whose engines run.
-struct Running<M>(Mutex<BTreeMap<AccountId, Client<M>>>);
+struct Running<M> {
+    clients: Mutex<BTreeMap<AccountId, Client<M>>>,
+    /// Another one runs.
+    came: Notify,
+}
 
 impl<M> Running<M> {
     fn all(&self) -> MutexGuard<'_, BTreeMap<AccountId, Client<M>>> {
         // Every change is one call; the map is whole either way.
-        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+        self.clients.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    fn put(&self, account: AccountId, client: Client<M>) {
+        self.all().insert(account, client);
+        self.came.notify_waiters();
+    }
+
+    /// Its client, once its engine runs.
+    async fn once_it_runs(&self, account: AccountId) -> Client<M> {
+        loop {
+            // Heard from now on, so that one that comes right after the look is not missed.
+            let came = self.came.notified();
+            let client = self.all().get(&account).cloned();
+            if let Some(client) = client {
+                return client;
+            }
+            came.await;
+        }
     }
 }
 
@@ -107,7 +129,10 @@ impl<M: Mailbox> Engines<M> {
         let (heard, receiver) = mpsc::unbounded_channel();
         let engines = Self {
             common,
-            running: Arc::new(Running(Mutex::default())),
+            running: Arc::new(Running {
+                clients: Mutex::default(),
+                came: Notify::new(),
+            }),
             slots: BTreeMap::new(),
             leaving: Vec::new(),
             heard,
@@ -227,6 +252,15 @@ impl<M: Mailbox> Engines<M> {
     /// The contacts of an account whose engine runs.
     pub(super) fn client(&self, account: AccountId) -> Option<Client<M>> {
         self.running.all().get(&account).cloned()
+    }
+
+    /// The same, once it does: an account that is being changed is without one for a moment.
+    pub(super) fn client_soon(
+        &self,
+        account: AccountId,
+    ) -> impl Future<Output = Client<M>> + Send + use<M> {
+        let running = Arc::clone(&self.running);
+        async move { running.once_it_runs(account).await }
     }
 
     /// Ends all of them, and waits until none touches the store any more.
@@ -367,7 +401,7 @@ impl<M: Mailbox> Keeper<M> {
             config: self.common.config,
             clock: Arc::clone(&self.common.clock),
         });
-        self.running.all().insert(self.account, client);
+        self.running.put(self.account, client);
         // What was told since the client was made is told the engine now.
         let (next, before) = loop {
             tokio::select! {

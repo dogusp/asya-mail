@@ -89,6 +89,27 @@ impl Store {
             .await
     }
 
+    /// Every event with this `UID`, in whatever calendar of whatever account: the same meeting, as often as it stands on this computer.
+    ///
+    /// # Errors
+    ///
+    /// The read errors of [`Store::accounts`].
+    pub async fn events_everywhere(&self, uid: String) -> Result<Vec<EventId>, StoreError> {
+        self.call(move |connection, path| {
+            let db = Db::new(connection, path);
+            let found: Vec<i64> = db.all(
+                "SELECT event_id FROM event_texts WHERE uid = ?1 ORDER BY event_id",
+                [hash_of(&uid)],
+                |row| row.get(0),
+            )?;
+            found
+                .into_iter()
+                .map(|event| rows::event_id(db, event))
+                .collect()
+        })
+        .await
+    }
+
     /// Remembers a meeting that came by mail, in place of what was remembered of it; the answer the user gave stays when `meeting` has
     /// none. `false` when it is not: what the organiser's own mail said is never replaced by one that was not checked, and one with more
     /// than [`MAX_REMEMBERED`] bytes is not kept, nor is then what stood in its place. Nor is one that was not checked when the account

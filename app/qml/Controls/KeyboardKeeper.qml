@@ -14,7 +14,8 @@ QtObject {
     // None: it looks after nothing for now.
     required property Item place
     onPlaceChanged: {
-        if (place)
+        // As it goes with what it looks after there is nowhere to write to any more.
+        if (place || !held)
             return
         held = false
         last = null

@@ -466,7 +466,10 @@ impl<W: World> Desk<W> {
             WritingEvent::NotOpened { compose, problem } => {
                 // One that was taken back stays a draft: the user is told that it did not open.
                 if let Some((_, letter)) = self.coming.iter().find(|(id, _)| *id == compose) {
-                    self.letters[*letter].is_wanted_back = false;
+                    let letter = &mut self.letters[*letter];
+                    letter.is_wanted_back = false;
+                    // Nothing is taken back from an outbox it was deleted from: "Undo" brings it back there.
+                    letter.is_taken_back &= letter.deleted.is_none();
                 }
                 self.coming.retain(|(id, _)| *id != compose);
                 assert!(!problem.details.contains("UNIQUE"), "{problem:?}");

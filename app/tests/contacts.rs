@@ -13,7 +13,7 @@ mod desk;
 use std::net::Ipv4Addr;
 use std::num::NonZeroU16;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use common::{EVERYTHING, Fake};
 use desk::fake::MAIN_FOLDER;
@@ -274,6 +274,19 @@ fn write(app: &App, text: &str) {
             b'@' => app.press(&[keysym::SHIFT, key(b'2')]),
             _ => app.press(&[key(letter)]),
         }
+    }
+}
+
+/// Waits until a screen reader finds these words, and says what is there in their place when it never does.
+fn stands_there(desk: &Desk, eyes: &Eyes, words: &str) {
+    let deadline = Instant::now() + Duration::from_secs(40);
+    while !eyes.sees(desk, words) {
+        assert!(
+            Instant::now() < deadline,
+            "{words:?} is not in {:#?}",
+            eyes.names(desk)
+        );
+        std::thread::sleep(Duration::from_millis(50));
     }
 }
 
@@ -660,9 +673,7 @@ fn a_group_and_a_colleague_are_written_to_with_the_keyboard() {
     assert!(!eyes.sees(&desk, "Priya Shah"), "nobody asked it");
     app.press(&[keysym::DOWN]);
     app.press(&[keysym::RETURN]);
-    desk.wait_until("the colleague is found", |desk| {
-        eyes.sees(desk, "Priya Shah, priya@example.com, example.com")
-    });
+    stands_there(&desk, &eyes, "Priya Shah, priya@example.com, example.com");
     pictured(&desk, "write-directory");
     app.press(&[keysym::RETURN]);
     step(&mut app, &[keysym::LEFT], "toChip1");

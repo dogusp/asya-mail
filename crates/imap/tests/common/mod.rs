@@ -679,6 +679,12 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Talk<S> {
                 Some(Trick::Late(time)) => tokio::time::sleep(time).await,
                 None => {}
             }
+            // As Gmail does: `\` is no letter of a word, though it takes one where a label is given.
+            if given.starts_with("UID SEARCH") && has_bare_backslash(&given) {
+                self.say(&format!("{tag} BAD could not parse command\r\n"))
+                    .await?;
+                continue;
+            }
             let name = tokens[1].text().to_ascii_uppercase();
             match name.as_str() {
                 "IDLE" => {
@@ -1537,6 +1543,20 @@ fn portion<'a>(after: &str, content: &'a [u8]) -> (String, &'a [u8]) {
     let start = from.min(content.len());
     let end = (start + count).min(content.len());
     (format!("<{from}>"), &content[start..end])
+}
+
+/// Whether a command has a `\` outside quotation marks.
+fn has_bare_backslash(command: &str) -> bool {
+    let (mut quoted, mut letters) = (false, command.chars());
+    while let Some(letter) = letters.next() {
+        match letter {
+            '\\' if !quoted => return true,
+            '\\' => drop(letters.next()),
+            '"' => quoted = !quoted,
+            _ => {}
+        }
+    }
+    false
 }
 
 /// Splits a part of a command into tokens. A bracketed list is one token.

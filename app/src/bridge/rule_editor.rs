@@ -388,6 +388,7 @@ impl qobject::RuleEditor {
             view.not_sent();
             Vec::new()
         });
+        tracing::debug!("the rule can be saved again");
     }
 
     pub(crate) fn folder_chosen(self: Pin<&mut Self>, folder: FolderId, name: &str) {

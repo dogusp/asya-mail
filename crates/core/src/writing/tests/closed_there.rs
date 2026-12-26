@@ -9,6 +9,7 @@ use my_mail_store::{DraftCopyState, DraftRow, Protection};
 use super::super::*;
 use super::drafts_there::{Hand, MORE, is_asked};
 use super::google::Google;
+use super::handing::LONG;
 use super::hidden;
 use super::locks::{self, another, key};
 use super::office::Office;
@@ -445,7 +446,13 @@ async fn at_every_cut_it_is_saved_once() {
         Fault::Late,
     ] {
         for at in 0..8 {
-            let mut hand = Hand::<Graph>::new().await;
+            // One that comes late comes for certain, however slow this computer is: it is not given up before.
+            let mut hand = Hand::<Graph>::with(|config| {
+                if matches!(fault, Fault::Late) {
+                    config.late_patience = LONG;
+                }
+            })
+            .await;
             hand.bench.locks.with(&[SAM]);
             let (compose, _) = secret(&mut hand.bench).await;
             hand.as_there().await;

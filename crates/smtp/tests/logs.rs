@@ -35,6 +35,8 @@ async fn nothing_private_is_logged() {
     tracing_subscriber::fmt()
         .with_max_level(tracing_subscriber::filter::LevelFilter::TRACE)
         .with_ansi(false)
+        // The digits looked for below can be in a time.
+        .without_time()
         .with_writer(move || writer.clone())
         .init();
     let refusal = "550 5.1.1 no eve@example.org, secret plan\r\n";

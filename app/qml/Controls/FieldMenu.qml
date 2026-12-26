@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Templates as T
 import MyMail
@@ -14,8 +16,9 @@ Item {
 
     required property T.TextField target
     property bool spelling: false
-    readonly property alias menu: choices
-    readonly property bool taken: choices.taken
+    // `null` until it is opened first.
+    readonly property EditMenu menu: later.item as EditMenu
+    readonly property bool taken: menu?.taken ?? false
     readonly property alias lines: waves.lines
 
     // What was checked last, and the start and length of each wrong word in it. (`Array.from` below: Qt
@@ -32,6 +35,7 @@ Item {
         const misspelt = Spelling.misspeltAt(wrong, at)
         const start = misspelt.length > 0 ? misspelt[0] : 0
         const end = misspelt.length > 0 ? misspelt[1] : 0
+        const choices = later.built() as EditMenu
         choices.start = start
         choices.end = end
         choices.selected = target.selectedText.length > 0
@@ -174,21 +178,25 @@ Item {
         }
     }
 
-    EditMenu {
-        id: choices
+    Later {
+        id: later
 
-        property int start: 0
-        property int end: 0
+        objectName: "laterMenu"
+        sourceComponent: Component {
+            EditMenu {
+                id: choices
 
-        objectName: "fieldMenu"
-        onCutRequested: root.change(() => root.target.cut())
-        onCopyRequested: root.target.copy()
-        onPasteRequested: root.change(() => root.target.paste())
-        onSelectAllRequested: root.target.selectAll()
-        onReplaceRequested: (by) => root.change(() => {
-            root.target.remove(start, end)
-            root.target.insert(start, by)
-            root.target.cursorPosition = start + by.length
-        })
+                objectName: "fieldMenu"
+                onCutRequested: root.change(() => root.target.cut())
+                onCopyRequested: root.target.copy()
+                onPasteRequested: root.change(() => root.target.paste())
+                onSelectAllRequested: root.target.selectAll()
+                onReplaceRequested: (by) => root.change(() => {
+                    root.target.remove(start, end)
+                    root.target.insert(start, by)
+                    root.target.cursorPosition = start + by.length
+                })
+            }
+        }
     }
 }

@@ -184,8 +184,8 @@ TestCase {
 
     function test_pasting_from_the_menu() {
         const area = make(textComponent)
-        const menu = area.editMenu
         mouseClick(area, 10, 8, Qt.RightButton)
+        const menu = area.editMenu
         tryCompare(menu, "opened", true)
         chosen(menu, "pasteText")
         compare(Editor.calls.slice(-1), ["paste false false"])
@@ -267,7 +267,30 @@ TestCase {
         Editor.pictureOn = 2
         keyClick(Qt.Key_Menu)
         compare(pictureSpy.count, 1)
-        compare(area.editMenu.visible, false)
+        compare(area.editMenu, null, "it wasn't even built")
+    }
+
+    // Most texts are left without their menu ever being asked for.
+    function test_the_menu_is_built_when_it_is_wanted() {
+        const area = make(textComponent)
+        const field = make(subjectComponent)
+        area.forceActiveFocus()
+        keyClick(Qt.Key_A)
+        field.forceActiveFocus()
+        keyClick(Qt.Key_A)
+        compare(area.editMenu, null)
+        compare(field.tools.menu, null)
+        verify(!field.tools.taken)
+        keyClick(Qt.Key_Menu)
+        tryVerify(() => field.tools.menu?.opened)
+        verify(field.tools.taken)
+        const first = field.tools.menu
+        keyClick(Qt.Key_Escape)
+        tryCompare(first, "visible", false)
+        keyClick(Qt.Key_Menu)
+        tryCompare(first, "opened", true)
+        verify(field.tools.menu === first, "and it stays")
+        compare(area.editMenu, null)
     }
 
     function test_the_plain_fields_have_it_too_data() {
@@ -317,7 +340,7 @@ TestCase {
     function test_no_suggestions_leave_no_empty_row() {
         Spelling.meant = []
         const area = make(textComponent)
-        area.editMenu.openAt(Qt.point(0, 0), false, "teh", true, "teh")
+        findChild(area, "laterMenu").built().openAt(Qt.point(0, 0), false, "teh", true, "teh")
         tryCompare(area.editMenu, "opened", true)
         compare(rows(area.editMenu).slice(0, 3), ["Add to dictionary", "Ignore", "-"])
         Spelling.meant = ["there", "these"]
@@ -385,9 +408,9 @@ TestCase {
         const field = make(subjectComponent)
         field.text = "teh"
         tryVerify(() => field.tools.wrong.length === 2)
-        const menu = field.tools.menu
         const at = field.positionToRectangle(1)
         mouseClick(field, at.x, at.y + 4, Qt.RightButton)
+        const menu = field.tools.menu
         tryCompare(menu, "opened", true)
         chosen(menu, "ignoreWord")
         mouseClick(field, at.x, at.y + 4, Qt.RightButton)
@@ -405,7 +428,7 @@ TestCase {
 
     function test_the_menu_opens_without_suggestions_when_they_take_long() {
         const area = make(textComponent)
-        area.editMenu.openAt(Qt.point(0, 0), false, "teh", true, "teh")
+        findChild(area, "laterMenu").built().openAt(Qt.point(0, 0), false, "teh", true, "teh")
         area.editMenu.ticket = 999
         compare(area.editMenu.visible, false)
         tryCompare(area.editMenu, "opened", true, 2 * Theme.tooltipDelay)

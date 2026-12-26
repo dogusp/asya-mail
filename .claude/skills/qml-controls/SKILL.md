@@ -29,6 +29,11 @@ controls. The visual language (palette, type, icons, shapes) is in `docs/DESIGN.
 - Works in light and dark; text contrast WCAG AA or better.
 - Motion is short and calm (`Theme` durations); respect the system's reduced-motion setting.
 
+## Built when wanted
+- A dialog, picker or menu that most starts end without goes into `Later` (`Controls/Later.qml`): opened with
+  `(it.built() as Type).show(…)`, read with `it.item as Type`, which is `null` before. No line may begin with that `(` after a line
+  that could be called: write a `const` first.
+
 ## Fonts and icons
 - Fonts are bundled in `app/resources/fonts` and loaded at start (`FontLoader`), so text measures
   the same everywhere. Icons are our own SVG set in `app/resources/icons`, tinted from `Theme`.

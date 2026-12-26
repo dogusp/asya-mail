@@ -16,6 +16,7 @@ const QML_FILES: &[(&str, bool)] = &[
     ("qml/Theme.qml", true),
     ("qml/Controls/AccentGroup.qml", false),
     ("qml/Controls/RadioMark.qml", false),
+    ("qml/Controls/Later.qml", false),
     ("qml/Controls/BoxedNote.qml", false),
     ("qml/Controls/SettingRow.qml", false),
     ("qml/Controls/SettingsHeading.qml", false),

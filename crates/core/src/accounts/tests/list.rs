@@ -498,8 +498,12 @@ async fn an_undo_while_the_removal_is_being_finished_is_too_late() {
     assert_eq!(problem.action, AccountAction::Undo);
     assert_eq!(problem.account, accounts[0]);
     gate.send(()).unwrap();
+    // However long a busy computer takes for it.
+    until("the removal is finished", async || {
+        bench.rows().await.is_empty()
+    })
+    .await;
     bench.quiet().await;
-    assert_eq!(bench.rows().await.len(), 0);
     bench.stop().await;
 }
 

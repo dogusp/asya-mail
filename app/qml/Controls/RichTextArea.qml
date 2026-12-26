@@ -30,7 +30,8 @@ T.TextArea {
     property list<int> bars: []
     // Whether its words are checked (SpellingText).
     property bool spelling: false
-    readonly property alias editMenu: choices
+    // `null` until it is opened first.
+    readonly property EditMenu editMenu: later.item as EditMenu
 
     readonly property bool bold: formats.includes("bold")
     readonly property bool italic: formats.includes("italic")
@@ -116,6 +117,7 @@ T.TextArea {
         const paragraph = spelling ? Spelling.paragraph(textDocument, at) : ""
         const misspelt = spelling ? Spelling.wrongAt(textDocument, at) : []
         const start = spelling ? Spelling.paragraphStart(textDocument, at) : 0
+        const choices = later.built() as EditMenu
         choices.start = misspelt.length > 0 ? misspelt[0] : 0
         choices.end = misspelt.length > 0 ? misspelt[1] : 0
         choices.selected = selectionEnd > selectionStart
@@ -408,22 +410,25 @@ T.TextArea {
         }
     }
 
-    EditMenu {
-        id: choices
+    Later {
+        id: later
 
-        // Where the misspelt word is.
-        property int start: 0
-        property int end: 0
+        objectName: "laterMenu"
+        sourceComponent: Component {
+            EditMenu {
+                id: choices
 
-        objectName: "editMenu"
-        formatted: true
-        onCutRequested: area.cutSelection()
-        onCopyRequested: area.copySelection()
-        onPasteRequested: (plain) => area.pasteFrom(false, plain)
-        onSelectAllRequested: area.selectAll()
-        onReplaceRequested: (by) => {
-            Spelling.replace(area.textDocument, start, end, by)
-            area.cursorPosition = start + by.length
+                objectName: "editMenu"
+                formatted: true
+                onCutRequested: area.cutSelection()
+                onCopyRequested: area.copySelection()
+                onPasteRequested: (plain) => area.pasteFrom(false, plain)
+                onSelectAllRequested: area.selectAll()
+                onReplaceRequested: (by) => {
+                    Spelling.replace(area.textDocument, start, end, by)
+                    area.cursorPosition = start + by.length
+                }
+            }
         }
     }
 

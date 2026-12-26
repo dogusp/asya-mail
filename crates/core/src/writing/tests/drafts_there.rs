@@ -31,7 +31,7 @@ impl<W: World> Hand<W> {
     }
 
     /// With other times.
-    async fn with(change: impl FnOnce(&mut WritingConfig)) -> Self {
+    pub(super) async fn with(change: impl FnOnce(&mut WritingConfig)) -> Self {
         let (world, mut bench) = W::open().await;
         bench.stop().await;
         change(&mut bench.config);

@@ -7,6 +7,7 @@
 )]
 
 use std::collections::HashMap;
+use std::io;
 use std::net::{Ipv4Addr, SocketAddr};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -158,10 +159,20 @@ fn acceptor(issuer: &Issuer<'_, KeyPair>) -> TlsAcceptor {
     TlsAcceptor::from(Arc::new(config))
 }
 
+/// The next question. When whoever asked before went away without waiting for the answer, Windows says so here, and that is no end.
+async fn next_question(socket: &UdpSocket, buffer: &mut [u8]) -> io::Result<(usize, SocketAddr)> {
+    loop {
+        match socket.recv_from(buffer).await {
+            Err(error) if error.kind() == io::ErrorKind::ConnectionReset => {}
+            question => return question,
+        }
+    }
+}
+
 async fn answer_names(socket: UdpSocket, state: Arc<Mutex<State>>) {
     let mut buffer = [0; 1500];
     loop {
-        let (length, from): (usize, SocketAddr) = socket.recv_from(&mut buffer).await.unwrap();
+        let (length, from) = next_question(&socket, &mut buffer).await.unwrap();
         let question = &buffer[..length];
         let (mut at, mut labels) = (12, Vec::new());
         while question[at] != 0 {

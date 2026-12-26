@@ -14,7 +14,9 @@ fix it in the same change.
    tests and before every milestone is marked done:
    - a cold start shows the cached Inbox in under **1 second**;
    - a list of **100 000** messages scrolls at the display's refresh rate;
-   - idle memory stays under **150 MB** while no HTML message is open. Qt WebEngine (Chromium) is
+   - idle memory stays under **150 MB** while no HTML message is open, counted as the memory that is my-mail's alone and
+     that the system can't take back (`Private_Dirty`; its program code is read from the disk and shared). 141 MB with two real
+     accounts and 8 500 messages (2026-12-26). Qt WebEngine (Chromium) is
      loaded only when the first HTML message is shown, and only one instance exists.
 3. **Safe with untrusted input.** Every message is written by a stranger. Parsing happens in Rust,
    HTML is sanitised and shown with scripts off, remote content is blocked by default.
@@ -2329,9 +2331,11 @@ and suggestions while typing an address.
   which one shows: `Controls/PaneSteps.qml` keeps that, with where the keyboard came from, and draws nothing. A view binds the
   visibility of its halves to it, and its arrow, `Esc` and `Alt+Left` to `back()`. The settings, the signatures and the agenda use it;
   calendar, contacts and rules take the same. The buttons of a card that is too high stay in sight through `Controls/CardFoot.qml`.
-- **What a start does not need is built later** (2026-12-26). Settings, the sign-in card, the first-start page, the contact form and "Manage
-  categories" are in a `Loader` that is active from the first time they are wanted, and stay then. `Main.qml` reaches them through
-  `theSettings()` and `theSignIn()`; the properties `settingsDialog` and `signInDialog` are `null` before.
+- **What a start does not need is built later** (2026-12-26). Settings, the sign-in card, the first-start page, the contact form, every
+  dialog of `Main.qml`, the pickers, the palette, the questions, the rule editor and the menu of a text field are in a `Later`
+  (`Controls/Later.qml`, or a plain `Loader`), which builds them when they are wanted first and keeps them then. `built()` gives what is
+  in it; a dialog that opens by itself gives `wanted`, and looks at its own state when it is there. Whoever asks whether one is open reads a property
+  that is `null` before. The menu of a text field alone was half a megabyte for each field.
 - **No icon is looked for on the disk** (2026-12-26). Every icon is in the program, but Qt Quick's `IconImage` asks the icon theme too, and
   one without a picture at that moment searched every folder of every theme: 2.7 of the 4 seconds of a start. `useNoIconTheme`
   (`app/shims/desktop.cpp`) gives Qt a place with nothing in it.

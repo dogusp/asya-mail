@@ -851,7 +851,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         let Key::Stored { event, .. } = key else {
             return None;
         };
-        match by_mail::beside(&self.store, span, Some(*event)).await {
+        match by_mail::beside(&self.store, span, &[*event]).await {
             Ok(beside) => beside.map(|all| all.into_iter().map(BusyTime::from).collect()),
             Err(error) => {
                 tracing::warn!(%error, "what else is then cannot be read");

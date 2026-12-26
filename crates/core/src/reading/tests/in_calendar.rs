@@ -762,6 +762,8 @@ async fn two_meetings_of_one_number_leave_the_card_without_buttons() {
     both.dav.put("work", "again.ics", meeting().file());
     both.refresh();
     let card = both.card(|_, calendar| calendar.is_looking).await;
+    // Wherever it stands, as in the calendar of another account, it is not in its own way.
+    assert_eq!(card.availability, Availability::Free);
     let calendar = card.calendar.unwrap();
     assert!(!card.can_answer && calendar.event.is_none() && calendar.offer.is_none());
     both.answers(InvitationAnswer::Accepted);

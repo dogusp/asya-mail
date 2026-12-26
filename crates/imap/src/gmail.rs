@@ -90,9 +90,14 @@ impl GmailLabel {
         }
     }
 
-    /// The same, as the value of a search.
+    /// The same, as the value of a search. There Gmail refuses its own names without quotation marks (`BAD`, 2026-12-26), though it
+    /// takes them so where a label is given.
     pub(crate) fn search(&self, command: Command) -> Result<Command, ImapError> {
-        self.write(command.word("X-GM-LABELS").raw(" "))
+        let command = command.word("X-GM-LABELS");
+        match self.word() {
+            Some(word) => Ok(command.string(word.as_bytes())?),
+            None => self.write(command.raw(" ")),
+        }
     }
 
     /// The folder that shows it, for one of the user's.

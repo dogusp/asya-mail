@@ -24,6 +24,9 @@ Menu {
     // The word it is about: misspelt, or right because the user added it.
     property string word
     property bool wrong: false
+    // Where a misspelt word is.
+    property int start: 0
+    property int end: 0
     property bool added: false
     property list<string> suggestions: []
     // From the moment the menu takes the keyboard until the text has it back.

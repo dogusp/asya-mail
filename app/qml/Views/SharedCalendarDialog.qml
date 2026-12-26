@@ -41,13 +41,15 @@ Dialog {
         }
     }
 
-    onWantedChanged: {
+    function follow() {
         if (!wanted)
             close()
         else if (!visible)
             shared.byKeyboard ? openFromKeyboard() : openFromPointer()
     }
-    Component.onCompleted: if (wanted) open()
+
+    onWantedChanged: follow()
+    Component.onCompleted: if (wanted) follow()
     // Esc or Close, whatever step it was at.
     onClosed: if (wanted) shared.close()
 

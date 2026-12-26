@@ -78,9 +78,19 @@ fn labels(name: &str) -> Vec<u8> {
     bytes
 }
 
+/// The next question. When whoever asked before went away without waiting for the answer, Windows says so here, and that is no end.
+async fn next_question(socket: &UdpSocket, buffer: &mut [u8]) -> io::Result<(usize, SocketAddr)> {
+    loop {
+        match socket.recv_from(buffer).await {
+            Err(error) if error.kind() == io::ErrorKind::ConnectionReset => {}
+            question => return question,
+        }
+    }
+}
+
 async fn answer(socket: UdpSocket, records: Records) {
     let mut buffer = [0; 1500];
-    while let Ok((length, from)) = socket.recv_from(&mut buffer).await {
+    while let Ok((length, from)) = next_question(&socket, &mut buffer).await {
         let question = &buffer[..length];
         let mut at = 12;
         let mut names = Vec::new();

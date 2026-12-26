@@ -15,6 +15,10 @@ use crate::{StoreError, address, schema};
 /// [`StoreError::Busy`]. Writes are short; five seconds only passes when something is wrong.
 pub(crate) const BUSY_TIMEOUT: Duration = Duration::from_secs(5);
 
+/// The same while the database is brought up to date. Another process may be doing so already: one migration after the other, each
+/// taking the lock again at once, for as long as a slow disk and a large mailbox need.
+const MIGRATING_TIMEOUT: Duration = Duration::from_mins(1);
+
 /// How many prepared statements the connection keeps.
 const STATEMENT_CACHE: usize = 256;
 
@@ -138,7 +142,9 @@ fn open_prepared(
     }
     flush_as_needed(&connection, &mode).map_err(sqlite)?;
 
+    connection.busy_timeout(MIGRATING_TIMEOUT).map_err(sqlite)?;
     let version = schema::migrate(&mut connection, &path, migrations)?;
+    connection.busy_timeout(BUSY_TIMEOUT).map_err(sqlite)?;
     debug!(version, file = data.file_name(), "the database is open");
     Ok(connection)
 }
@@ -243,6 +249,27 @@ fn is_wal(mode: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Another process that takes longer for its migration than a statement usually waits is waited for.
+    #[test]
+    fn a_database_that_is_being_brought_up_to_date_is_waited_for() {
+        let directory = tempfile::tempdir().unwrap();
+        let (mut other, _) = open(directory.path(), &schema::MIGRATIONS[..1]).unwrap();
+        let (is_held, held) = std::sync::mpsc::channel();
+        let migrating = thread::spawn(move || {
+            let lock = other
+                .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)
+                .unwrap();
+            is_held.send(()).unwrap();
+            thread::sleep(BUSY_TIMEOUT + Duration::from_secs(1));
+            lock.rollback().unwrap();
+        });
+        held.recv().unwrap();
+        let begun = Instant::now();
+        assert!(open(directory.path(), schema::MIGRATIONS).is_ok());
+        assert!(begun.elapsed() >= BUSY_TIMEOUT);
+        migrating.join().unwrap();
+    }
 
     #[test]
     fn only_wal_is_wal() {

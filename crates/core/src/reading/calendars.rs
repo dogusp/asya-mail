@@ -104,6 +104,8 @@ pub(super) struct Side {
     offers: Offers,
     /// The meeting there.
     there: Option<Arc<There>>,
+    /// The same meeting in every calendar on this computer, those of other accounts too: it is never in its own way.
+    same: Vec<EventId>,
     /// How the mail is written into the calendar; `None` where it can't be.
     into: Option<Taking>,
     pub(super) availability: Availability,
@@ -115,6 +117,7 @@ impl Side {
         Self {
             offers: Offers::NONE,
             there: None,
+            same: Vec::new(),
             into: None,
             availability: Availability::Unknown,
         }
@@ -248,6 +251,11 @@ impl<M: Mailbox> Calendars<M> {
         let judged = aside(move || judge(account, &asked, looked, remembered.as_ref()));
         let (mut judged, learned) = judged.await?;
         if let Some(uid) = uid {
+            let same = self.store.events_everywhere(uid.clone()).await;
+            judged.side.same = same.unwrap_or_else(|error| {
+                log(&error, "where else a meeting stands could not be read");
+                Vec::new()
+            });
             if let Some(learned) = learned {
                 self.learn(account, uid.clone(), learned, has_calendar)
                     .await;
@@ -400,7 +408,7 @@ impl<M: Mailbox> Calendars<M> {
         let Some((from, until)) = card.times(Timestamp::now()) else {
             return Availability::Unknown;
         };
-        match self.beside((from, until), side.event()).await {
+        match self.beside((from, until), &side.itself()).await {
             Ok(Some(busy)) => Availability::among(&busy, from, until),
             Ok(None) | Err(_) => Availability::Unknown,
         }
@@ -410,7 +418,7 @@ impl<M: Mailbox> Calendars<M> {
     pub(super) async fn beside(
         &self,
         span: (Timestamp, Timestamp),
-        but: Option<EventId>,
+        but: &[EventId],
     ) -> Result<Option<Vec<BusyTime>>, Problem> {
         let beside = by_mail::beside(&self.store, span, but).await;
         let beside = beside.map_err(|error| {
@@ -703,6 +711,7 @@ fn judge(
     let side = Side {
         offers,
         there,
+        same: Vec::new(),
         into,
         availability: Availability::Unknown,
     };
@@ -940,6 +949,13 @@ pub(super) fn answer_progress(
 impl Side {
     pub(super) fn event(&self) -> Option<EventId> {
         self.there.as_ref().map(|there| there.event)
+    }
+
+    /// The meeting itself, wherever it stands.
+    pub(super) fn itself(&self) -> Vec<EventId> {
+        let mut all = self.same.clone();
+        all.extend(self.event().filter(|event| !self.same.contains(event)));
+        all
     }
 
     /// How an answer goes into the calendar; `None` when it is a mail alone. A meeting that isn't there is not put there to be declined.

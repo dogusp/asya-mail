@@ -393,7 +393,7 @@ TestCase {
             verify(!settings.visible)
         }
         const finder = findChild(window, "keyFinder")
-        compare(finder.visible, data.tag === "find")
+        compare(finder?.visible ?? false, data.tag === "find")
     }
 
     // "Show it", from a key that can't be removed yet: over the main window, too, where Settings isn't open.
@@ -942,6 +942,17 @@ TestCase {
         compare(window.settingsDialog.section, "Accounts")
         tryCompare(window.settingsDialog, "subPage", "account")
         compare(AccountPage.calls[AccountPage.calls.length - 1], "open a1")
+    }
+
+    // Most starts end without any of them (ARCHITECTURE §9): what is built then is only what is seen.
+    function test_what_nobody_opened_is_not_built() {
+        Session.screen = "accounts"
+        tryVerify(() => window.mainScreen)
+        const all = ["settingsDialog", "signInDialog", "folderRolesDialog", "filesDialog", "saveFilesDialog", "mailLinkHelp", "keychainCard",
+                     "keyFinder", "sharedDialog"]
+        compare(all.filter(name => window[name] !== null), [])
+        const rules = window.ruleDialogs
+        compare([rules.editorDialog, rules.likeDialog, rules.warning, rules.folders], [null, null, null, null])
     }
 
     // A colleague's calendar (DESIGN §3.27): the keys are the dialog's, and what only the sign-in card can say goes on there.

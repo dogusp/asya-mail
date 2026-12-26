@@ -2431,7 +2431,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
         if let Some((calendars, but)) = self.calendars_for(message) {
             let events = self.events.clone();
             self.tasks.spawn(async move {
-                let busy = calendars.beside((from, until), but).await;
+                let busy = calendars.beside((from, until), &but).await;
                 // Not known is not free.
                 let busy = busy.and_then(|busy| busy.ok_or_else(Problem::not_found));
                 events.emit(Event::Reading(ReadingEvent::Calendar { request, busy }));
