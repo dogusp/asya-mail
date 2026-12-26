@@ -438,7 +438,8 @@ Microsoft Graph; `MY_MAIL_TEST_PICTURE_SERVER`, a server for remote pictures; `M
 `CardDAV` servers; `MY_MAIL_TEST_SYSTEM`, the system whose windows it draws), and a
 release must never ship one. `cargo build --release -p my-mail`, which the manifest runs, does not
 enable the feature, and `packaging/check-release-binary.sh` proves it on the binary itself: it exits
-0 when the binary is clean, 1 when it contains a test hook or the wrong OpenSSL (`my-mail-seal` has ours, nothing else has any), and 2 when the path is missing, empty,
+0 when the binary is clean, 1 when it contains a test hook or the wrong OpenSSL (`my-mail-seal` has ours, nothing else has any) or is a
+helper for Windows that needs the libraries of Microsoft's compiler, and 2 when the path is missing, empty,
 unreadable or no program of Linux, Windows or macOS, so a wrong path never passes. With `--test-build` it is asked the
 opposite, about a test build: 0 when every hook of its `FORBIDDEN` list is in the binary, 1 when one is
 missing, 2 as before. It runs in these places:
@@ -577,7 +578,8 @@ missing or too many: `deb/depends.txt` (which Debian package has it) and `appima
 **Three programs, one folder.** `my-mail-seal` (signed and encrypted mail, with our own OpenSSL, `packaging/openssl`) and `my-mail-pst`
 (Outlook's files) stand beside `my-mail` in every package, for `my_mail_confine::Program::beside_this_one` looks there and nowhere else. The tests put two small programs beside them
 (`crates/seal/examples/seal_installed.rs`, `crates/pst-helper/examples/pst_installed.rs`) that find them in the same way and have them work; they print how well the kernel locks
-them in.
+them in. On Windows the two are linked with the compiler's runtime inside (`+crt-static`): locked in, they can't read the libraries that lie beside
+them. GitHub's machines have those in Windows' own folder too, so only a fresh Windows shows it (found there on 2026-12-26).
 
 **The `.rpm`** is linked to a part of Qt that belongs to one minor version (`Qt_6.12_PRIVATE_API`; the interface
 compiled ahead of time uses it), so it has to be built again when Fedora moves to the next. openSUSE Tumbleweed has the same Qt but names that

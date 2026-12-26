@@ -1,7 +1,7 @@
 #!/bin/sh
 # Refuses a program of a package that carries a test-only hook (docs/DEVELOPMENT.md, "The release
 # binary has no test hooks"), and one with the wrong OpenSSL: my-mail-seal has our own (packaging/openssl),
-# and no other program has any.
+# and no other program has any. On Windows it also refuses a helper that needs the libraries of Microsoft's compiler.
 #
 # Test builds of the app (anything built with the `test-endpoints` feature, which the app's
 # dev-dependencies turn on: `cargo test`, `cargo build --all-targets`) read test-only settings from
@@ -13,8 +13,9 @@
 #   packaging/check-release-binary.sh --test-build <path to my-mail>
 #
 # The first form is for what ships, and goes by the name of the file. Exit status: 0 every one is clean; 1 one
-# contains a test hook or the wrong OpenSSL; 2 one is missing, empty or no program of Linux (ELF), Windows (PE) or macOS
-# (Mach-O, for one processor or for several), or it could not be read (so a wrong path never passes).
+# contains a test hook, the wrong OpenSSL or needs a library it can't have; 2 one is missing, empty or no program of
+# Linux (ELF), Windows (PE) or macOS (Mach-O, for one processor or for several), or it could not be read (so a wrong
+# path never passes).
 #
 # The second form is for a test build, and proves that the list below is right: 0 every hook of the
 # list is in it, 1 one is missing (it was renamed or removed: correct the list), 2 as above.
@@ -111,6 +112,17 @@ for binary; do
                 echo "error: $binary contains OpenSSL, which belongs into my-mail-seal alone (packaging/openssl/README.md)" >&2
                 clean=0
             fi
+            ;;
+    esac
+    # The helpers are locked in before Windows looks for their libraries, and see Windows' own alone.
+    case ${binary##*/} in
+        my-mail-seal.exe | my-mail-pst.exe)
+            for library in vcruntime140 msvcp140 concrt140; do
+                if grep -qai -- "$library[_0-9a-z]*\.dll" "$binary"; then
+                    echo "error: $binary needs $library.dll, which it can't read where it is installed: build it with +crt-static" >&2
+                    clean=0
+                fi
+            done
             ;;
     esac
     if [ "$clean" -eq 1 ]; then

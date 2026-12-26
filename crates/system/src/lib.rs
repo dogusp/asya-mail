@@ -18,7 +18,7 @@
 //! | [`menu_bar`] | none | none | `NSMenu` |
 //! | `dock` | none | Qt's, on the taskbar | the number on the icon |
 //! | `taskbar` | the desktop entry | whose windows are ours, the tasks of the icon | the Dock's menu, in `menu_bar` |
-//! | `libraries` | nothing to do | `SetDefaultDllDirectories` | the hardened runtime (`packaging/macos`) |
+//! | `libraries` | nothing to do | `SetDefaultDllDirectories`, `SetErrorMode` | the hardened runtime (`packaging/macos`) |
 //!
 //! What Linux does over D-Bus is safe Rust and stays where it is used.
 

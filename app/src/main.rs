@@ -8,6 +8,8 @@ use std::process::ExitCode;
 
 fn main() -> ExitCode {
     #[cfg(windows)]
+    my_mail_system::libraries::errors_are_told_by_us();
+    #[cfg(windows)]
     if let Err(error) = my_mail_system::libraries::only_ours_and_the_systems() {
         eprintln!("my-mail: libraries could still be loaded from other folders: {error}");
     }

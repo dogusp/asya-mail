@@ -7,6 +7,9 @@ use std::io;
 use std::path::PathBuf;
 
 use windows::Win32::Foundation::HMODULE;
+use windows::Win32::System::Diagnostics::Debug::{
+    GetErrorMode, SEM_FAILCRITICALERRORS, SetErrorMode, THREAD_ERROR_MODE,
+};
 use windows::Win32::System::LibraryLoader::{
     AddDllDirectory, GetModuleFileNameW, GetModuleHandleW, LOAD_LIBRARY_SEARCH_DEFAULT_DIRS,
     SetDefaultDllDirectories,
@@ -44,6 +47,15 @@ pub fn only_ours_and_the_systems() -> io::Result<()> {
     Ok(())
 }
 
+/// Has a program that can't start fail, in place of a box of Windows' own that waits for the user: "The code execution cannot proceed
+/// because …". What my-mail starts takes this over, so a helper that can't start is an error my-mail tells of itself. Microsoft
+/// advises it to every program
+/// (<https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-seterrormode>).
+pub fn errors_are_told_by_us() {
+    // SAFETY: plain calls. Nobody else changes it between the two: this runs first thing.
+    unsafe { SetErrorMode(THREAD_ERROR_MODE(GetErrorMode()) | SEM_FAILCRITICALERRORS) };
+}
+
 /// The file a module was loaded from; the program without one.
 fn path_of(module: Option<HMODULE>) -> io::Result<PathBuf> {
     let mut path = vec![0; LONGEST];
@@ -61,6 +73,14 @@ fn path_of(module: Option<HMODULE>) -> io::Result<PathBuf> {
 mod tests {
     use super::*;
     use windows::Win32::System::LibraryLoader::LoadLibraryW;
+
+    #[test]
+    fn windows_asks_nothing_when_a_program_cannot_start() {
+        errors_are_told_by_us();
+        // SAFETY: a plain call.
+        let mode = unsafe { GetErrorMode() };
+        assert_ne!(mode & SEM_FAILCRITICALERRORS.0, 0);
+    }
 
     // One test: it changes the whole process.
     #[test]

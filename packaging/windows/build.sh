@@ -72,8 +72,11 @@ export CARGO_TARGET_DIR
 built=$root/target/release
 cargo rustc --release --locked -p my-mail --bin my-mail -- \
   -C "link-arg=$(windows "$work/my-mail.res")" -C link-arg=/MANIFEST:NO
-cargo build --release --locked -p my-mail-pst-helper --bin my-mail-pst
-cargo build --release --locked -p my-mail-seal-helper --features program --bin my-mail-seal
+# The two that are locked in may read nothing of the folder they are installed in, so Microsoft's libraries that lie there are not
+# there for them: they have the runtime inside. (A Windows with Visual C++'s runtime in its own folder, as GitHub's, hides it.)
+RUSTFLAGS="$RUSTFLAGS -C target-feature=+crt-static" cargo build --release --locked -p my-mail-pst-helper --bin my-mail-pst
+RUSTFLAGS="$RUSTFLAGS -C target-feature=+crt-static" \
+  cargo build --release --locked -p my-mail-seal-helper --features program --bin my-mail-seal
 cp "$built"/{my-mail,my-mail-pst,my-mail-seal}.exe "$bundle/"
 "$here/../check-release-binary.sh" "$bundle"/my-mail{,-pst,-seal}.exe
 
