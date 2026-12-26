@@ -4,4 +4,5 @@ Filters = [
   # An SPDX name that rpmlint's list does not have yet.
   "invalid-license Ubuntu-font-1.0",
   "spelling-error .*keyring",
+  "spelling-error .*iCloud",
 ]
