@@ -95,7 +95,7 @@ fn test_import_tree() -> PathBuf {
 
 /// The core's objects besides `Session` that Main.qml takes as `MyMail` singletons; the tests
 /// register their stand-ins (`qml/tests/mock/singletons/`) under the same names.
-const STAND_IN_SINGLETONS: [&str; 72] = [
+const STAND_IN_SINGLETONS: [&str; 71] = [
     "SharedCalendar",
     "KeyPage",
     "KeySearch",
@@ -150,7 +150,6 @@ const STAND_IN_SINGLETONS: [&str; 72] = [
     "Commands",
     "MainView",
     "Agenda",
-    "AgendaDetails",
     "CalendarView",
     "CalendarSearch",
     "CalendarDay",
@@ -1377,18 +1376,12 @@ fn the_writing_contract_is_kept() {
 }
 
 /// The parts of §9.10, as in [`WRITING`].
-const DAILY: [(&str, &[&str], &str, &str); 8] = [
+const DAILY: [(&str, &[&str], &str, &str); 7] = [
     (
         "Agenda",
         &["calls", "record", "item", "fill", "fillNothing", "page"],
         "Views/AgendaRow.qml",
         "Item {",
-    ),
-    (
-        "AgendaDetails",
-        &["calls", "record", "person", "fill"],
-        "",
-        "",
     ),
     (
         "NextMeeting",
@@ -1946,15 +1939,7 @@ const HANDED_ON: [(&str, &[&str]); 52] = [
     ("contacts", &["Contacts"]),
     ("date", &["CalendarDate"]),
     ("dates", &["SearchDates"]),
-    (
-        "details",
-        &[
-            "ContactDetails",
-            "EventDetails",
-            "AgendaDetails",
-            "PersonCard",
-        ],
-    ),
+    ("details", &["ContactDetails", "EventDetails", "PersonCard"]),
     ("draft", &["Draft"]),
     ("editor", &["RuleEditor"]),
     (

@@ -9,7 +9,7 @@ use proptest::prelude::*;
 
 use super::super::ahead::{
     Card, CardContent, Coming, Mark, Marks, Reminding, Ring, SnoozeBy, ToMark, card, next_change,
-    once, reminds, ringing, until,
+    once, reminds, ringing, today, until,
 };
 use super::super::days::tests::day;
 use super::super::shown::{Here, Listed, stored_row};
@@ -121,6 +121,50 @@ fn the_card_goes_through_the_day() {
     ] {
         assert_eq!(says(&events, time), expected, "{time}");
     }
+}
+
+/// How many meetings today has, how soon the next one is, and when it begins.
+#[test]
+fn what_today_holds() {
+    let holds = |events: &[Coming], time: &str| {
+        let here = at(time);
+        let today = today(events, &card(events, &here).0, &here);
+        let next = today.next.map(|next| {
+            let time = here.wall.at(next.at);
+            (next.ahead, time.minute / 60, time.minute % 60)
+        });
+        (today.meetings, today.starts_in, next)
+    };
+    let mut hidden = meeting(6, "Of a hidden calendar", "14:00", "15:00");
+    hidden.is_on_card = false;
+    let events = [
+        meeting(1, "Stand-up", "09:30", "10:00"),
+        meeting(2, "Planning", "11:00", "12:30"),
+        whole_days(3, "Release week", 21, 4),
+        changed(4, "Free", on("13:00", "14:00"), |stored| {
+            stored.show_as = ShowAs::Free;
+        }),
+        meeting(5, "Budget", "2026-12-23T09:30", "2026-12-23T10:00"),
+        hidden,
+    ];
+    for (time, expected) in [
+        ("08:00", (2, None, Some((0, 9, 30)))),
+        ("09:20", (2, Some(10), Some((0, 9, 30)))),
+        // While one goes on the next is told by its time.
+        ("09:40", (2, None, Some((0, 11, 0)))),
+        ("10:50", (2, Some(10), Some((0, 11, 0)))),
+        // Those that are over still count.
+        ("13:00", (2, None, Some((1, 9, 30)))),
+    ] {
+        assert_eq!(holds(&events, time), expected, "{time}");
+    }
+    assert_eq!(holds(&[], "08:00"), (0, None, None));
+    // A meeting from yesterday that ends today is one of today's, and one that begins at midnight is not.
+    let around = [
+        meeting(1, "Late", "2026-12-21T23:00", "2026-12-22T00:30"),
+        meeting(2, "Midnight", "2026-12-23T00:00", "2026-12-23T00:30"),
+    ];
+    assert_eq!(holds(&around, "08:00"), (1, None, Some((1, 0, 0))));
 }
 
 #[test]

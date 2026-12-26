@@ -2052,6 +2052,46 @@ TestCase {
         host.screen.focusBody(Qt.TabFocusReason)
         keyClick(Qt.Key_Return)
         tryVerify(() => event.activeFocus)
+        keyClick(Qt.Key_Escape)
+        verify(host.screen.list.rowsFocused)
+    }
+
+    // What the event's page does with a key, the row does too; what only a grid has does nothing here.
+    function test_the_keys_act_on_the_chosen_row_data() {
+        return [{ tag: "agenda", search: false }, { tag: "results", search: true }]
+    }
+    function test_the_keys_act_on_the_chosen_row(data) {
+        const host = agenda(false)
+        if (data.search) {
+            host.search.find()
+            host.search.selectRow(2)
+        }
+        host.screen.focusBody(Qt.TabFocusReason)
+        const list = host.screen.list
+        verify(list.rowsFocused)
+        host.details.calls = []
+        host.calendar.calls = []
+        keyClick(Qt.Key_Delete)
+        keyClick(Qt.Key_O, Qt.ControlModifier)
+        keyClick(Qt.Key_V, Qt.ControlModifier | Qt.ShiftModifier)
+        compare(host.details.calls, ["act delete", "act window", "moveToCalendar"])
+        keyClick(Qt.Key_F2)
+        compare(host.details.calls.length, 3)
+        compare(host.calendar.calls, [])
+        // Without a choice there is nothing to act on.
+        list.agenda.currentRow = -1
+        keyClick(Qt.Key_Delete)
+        compare(host.details.calls.length, 3)
+        compare(host.calendar.calls, [])
+    }
+
+    function test_the_agenda_goes_on_like_the_others() {
+        const host = agenda(false)
+        host.screen.focusBody(Qt.TabFocusReason)
+        host.calendar.calls = []
+        mouseClick(part(host, "calendarLater"))
+        mouseClick(part(host, "calendarEarlier"))
+        compare(host.calendar.calls, ["go 1", "go -1"])
     }
 
     function test_the_event_takes_the_narrow_agenda_s_place() {

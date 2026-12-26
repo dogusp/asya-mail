@@ -789,3 +789,67 @@ fn a_takeout_comes_into_an_account_with_a_calendar_server() {
     app.quit();
     assert_eq!(servers.imap.state().violations, [] as [String; 0]);
 }
+
+/// Agenda and all that can be done there is of every account's calendar, not only of Microsoft's: an event of a calendar server stands in it
+/// today, its details have the buttons of an event of one's own, `Delete` on its row deletes it there, and the status bar counts it no more.
+#[test]
+fn the_agenda_has_the_events_of_a_calendar_server() {
+    let Some(mut desk) = Desk::new() else {
+        return;
+    };
+    let dav = dav_beside(&mut desk);
+    let today = my_mail_model::Day::from_epoch_days(
+        my_mail_model::Timestamp::now()
+            .unix_millis()
+            .div_euclid(86_400_000),
+    )
+    .unwrap()
+    .to_string()
+    .replace('-', "");
+    for (name, title, from, until) in [
+        ("dentist", "Dentist", "09", "10"),
+        ("planning", "Planning", "13", "14"),
+    ] {
+        dav.put(
+            "work",
+            &format!("{name}.ics"),
+            format!(
+                "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//t\r\nBEGIN:VEVENT\r\nUID:{name}@example.com\r\n\
+                 DTSTAMP:20250101T000000Z\r\nDTSTART:{today}T{from}0000\r\nDTEND:{today}T{until}0000\r\n\
+                 SUMMARY:{title}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+            ),
+        );
+    }
+    let servers = servers(&desk);
+    let mut app = desk.app();
+    enter_servers(&mut app, &servers, PASSWORD);
+    app.press(&[keysym::RETURN]);
+    trust_both(&mut app);
+    app.expect("focus moved item=roleFolder0 ");
+    name_the_folders(&mut app);
+    use_dav(&desk, &mut app, &dav);
+    app.press(&[keysym::ESCAPE]);
+    app.press(&[keysym::CONTROL, u32::from(b'2')]);
+    app.focus("calendarHours");
+    app.press(&[keysym::CONTROL, keysym::ALT, u32::from(b'5')]);
+    app.focus("agendaControl");
+    app.press(&[keysym::HOME]);
+    app.expect("event details shown state=\"event\"");
+    desk.picture("dav-agenda");
+    app.press(&[keysym::DELETE]);
+    desk.wait_until("it is deleted there", |_| {
+        dav.names("work") == ["planning.ics"]
+    });
+    app.press(&[keysym::HOME]);
+    app.expect("event details shown state=\"event\"");
+    // Two weeks on there is nothing, and "Today" comes back.
+    app.press(&[keysym::CONTROL, keysym::RIGHT]);
+    app.press(&[keysym::CONTROL, keysym::RIGHT]);
+    app.expect("agenda shown state=\"rows\" rows=1 current=-1 now=false");
+    app.press(&[keysym::CONTROL, u32::from(b't')]);
+    app.expect("now=true");
+    app.assert_no_problems();
+    app.assert_log_keeps_secrets();
+    app.quit();
+    assert_eq!(servers.imap.state().violations, [] as [String; 0]);
+}

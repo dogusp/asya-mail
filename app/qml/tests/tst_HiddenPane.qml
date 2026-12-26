@@ -21,6 +21,7 @@ TestCase {
             id: host
 
             property int visibility: Window.Windowed
+            property alias eventDetails: eventDetails
             property alias folders: folders
             property alias messages: messages
             property alias reading: reading
@@ -67,7 +68,7 @@ TestCase {
             Core.SignIn { id: signIn }
             Core.Toasts { id: toasts }
             Core.Agenda { id: agenda }
-            Core.AgendaDetails { id: agendaDetails }
+            Core.EventDetails { id: eventDetails }
             Core.CalendarView { id: calendarView }
             Core.CalendarDay { id: calendarDay }
             Core.CalendarDate { id: calendarDate }
@@ -135,7 +136,7 @@ TestCase {
                 mainView: mainView
                 signIn: signIn
                 agenda: agenda
-                agendaDetails: agendaDetails
+                eventDetails: eventDetails
                 calendarView: calendarView
                 calendarDay: calendarDay
                 calendarDate: calendarDate
@@ -680,9 +681,10 @@ TestCase {
     function test_the_agenda_stays_and_the_mail_as_it_was(data) {
         const host = beside(data.mail)
         host.calendarView.view = "agenda"
+        host.eventDetails.show("standUp", true)
         host.commands.run("show-calendar")
         const agenda = find(host, "calendarAgenda")
-        const meeting = find(host, "meetingArea")
+        const meeting = find(host, "agendaEvent")
         tryVerify(() => find(host, "agendaControl").activeFocus)
         keyClick(Qt.Key_Down)
         if (data.meeting)
@@ -769,7 +771,7 @@ TestCase {
     }
 
     function test_the_agenda_stands_alone_in_a_narrow_window_data() {
-        return [{ tag: "arrow", back: host => mouseClick(find(host, "meetingBack")) },
+        return [{ tag: "arrow", back: host => mouseClick(find(host, "eventBack")) },
                 { tag: "Esc", back: () => keyClick(Qt.Key_Escape) },
                 { tag: "Alt+Left", back: () => keyClick(Qt.Key_Left, Qt.AltModifier) }]
     }
@@ -778,9 +780,10 @@ TestCase {
         const host = make({ width: 500 })
         host.agenda.fill()
         host.calendarView.view = "agenda"
+        host.eventDetails.show("standUp", true)
         host.commands.run("show-calendar")
         const agenda = find(host, "calendarAgenda")
-        const meeting = find(host, "meetingArea")
+        const meeting = find(host, "agendaEvent")
         tryVerify(() => find(host, "agendaControl").activeFocus)
         verify(agenda.visible && !meeting.visible && !find(host, "listSplitter").visible)
         compare(agenda.width, 500)
@@ -790,7 +793,7 @@ TestCase {
         keyClick(Qt.Key_Return)
         tryVerify(() => meeting.visible && !agenda.visible && meeting.activeFocus)
         compare(meeting.width, 500)
-        compare(find(host, "meetingBack").Accessible.name, "Back to Agenda")
+        compare(find(host, "eventBack").Accessible.name, "Back to Agenda")
         compare(find(meeting, "placeName").text, "Agenda")
         waitForRendering(meeting)
         data.back(host)
@@ -799,13 +802,14 @@ TestCase {
         compare(host.agenda.currentRow, chosen)
         // Wide again, both are there and nothing leads back.
         host.width = 1280
-        verify(agenda.visible && meeting.visible && !find(host, "meetingBack").visible)
+        verify(agenda.visible && meeting.visible && !find(host, "eventBack").visible)
     }
 
     function test_a_click_opens_a_meeting_in_a_narrow_window() {
         const host = make({ width: 500 })
         host.agenda.fill()
         host.calendarView.view = "agenda"
+        host.eventDetails.show("standUp", true)
         host.commands.run("show-calendar")
         const list = find(host, "agendaControl").contentItem
         list.forceLayout()
@@ -813,11 +817,11 @@ TestCase {
         while (host.agenda.get(at).kind !== "event")
             ++at
         mouseClick(list.itemAtIndex(at))
-        tryVerify(() => find(host, "meetingArea").visible)
+        tryVerify(() => find(host, "agendaEvent").visible)
         verify(!find(host, "calendarAgenda").visible)
         // Mail is as it was, and the agenda begins with its list again only when one goes back.
         host.commands.run("show-mail")
-        verify(find(host, "messageListPane").visible && !find(host, "meetingArea").visible)
+        verify(find(host, "messageListPane").visible && !find(host, "agendaEvent").visible)
     }
 
     // --- Search and outbox -----------------------------------------------------------------------------

@@ -380,7 +380,8 @@ impl Bench {
 fn is_ahead(event: &CalendarEvent) -> bool {
     matches!(
         event,
-        CalendarEvent::Card(_)
+        CalendarEvent::Today(_)
+            | CalendarEvent::Card(_)
             | CalendarEvent::Reminder(_)
             | CalendarEvent::Missed(_)
             | CalendarEvent::MoreReminders(_)

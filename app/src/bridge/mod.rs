@@ -24,8 +24,6 @@ pub(crate) mod add_account;
 mod adding_card;
 mod adding_view;
 pub(crate) mod agenda;
-pub(crate) mod agenda_details;
-mod agenda_details_view;
 mod agenda_text;
 mod agenda_view;
 pub(crate) mod beside_card;

@@ -1,4 +1,4 @@
-//! `Agenda`: the QML singleton list model of today and the next 7 days (ARCHITECTURE §9.10). What it
+//! `Agenda`: the QML singleton list model of the calendar's fifth view (ARCHITECTURE §9.10). What it
 //! shows and asks is worked out in `agenda_view.rs`; this object keeps the rows Qt sees and changes them
 //! range by range, never all at once.
 
@@ -8,11 +8,14 @@ use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant, QVector,
 };
-use my_mail_core::calendar::CalendarEvent;
-use my_mail_core::{AgendaCommand, AgendaEvent, Command, Event, EventKey, Timestamp};
+use my_mail_core::calendar::{CalendarCommand, CalendarEvent, Key as EventKey, Wall};
+use my_mail_core::{AgendaCommand, Command, Event, Timestamp};
 
 use super::agenda_view::{AgendaView, Effect, Face, Row, next};
 use super::desktop::parent_window;
+use super::event_desk::Opening;
+use super::event_details::qobject::EventDetails;
+use super::event_forms;
 use super::hub;
 use super::list_rows::{Step, plan};
 use super::sign_in::send;
@@ -75,11 +78,11 @@ pub mod qobject {
         #[qinvokable]
         fn next_row(self: &Agenda, row: i32, step: i32) -> i32;
 
-        /// Whether the row is "2 more".
+        /// Whether a press opens the row itself: "2 more", or what was written and not sent.
         #[qinvokable]
         fn is_more(self: &Agenda, row: i32) -> bool;
 
-        /// Puts the events behind "2 more" in its place.
+        /// Puts the events behind "2 more" in its place, or opens the form of what was written and not sent.
         #[qinvokable]
         fn show_more(self: Pin<&mut Agenda>, row: i32);
 
@@ -153,7 +156,7 @@ pub mod qobject {
 }
 
 /// The roles, from `Qt::UserRole` (256) on, with their QML names.
-const ROLES: [&str; 12] = [
+const ROLES: [&str; 15] = [
     "kind",
     "title",
     "start",
@@ -166,6 +169,9 @@ const ROLES: [&str; 12] = [
     "current",
     "groupEnd",
     "spokenName",
+    "struck",
+    "shape",
+    "colour",
 ];
 const FIRST_ROLE: i32 = 256;
 
@@ -220,19 +226,19 @@ impl cxx_qt::Initialize for qobject::Agenda {
             if !matches!(
                 event,
                 Event::Accounts(_)
-                    | Event::Calendar(CalendarEvent::Card(_) | CalendarEvent::LinkFailed { .. })
-                    | Event::Agenda(
-                        AgendaEvent::Agenda(_)
-                            | AgendaEvent::Now(_)
-                            | AgendaEvent::LinkFailed { .. }
+                    | Event::Calendar(
+                        CalendarEvent::Shown(_)
+                            | CalendarEvent::Today(_)
+                            | CalendarEvent::Calendars(_)
+                            | CalendarEvent::LinkFailed { .. }
                     )
             ) {
                 return Delivery::Delivered;
             }
             let event = event.clone();
             let shown = thread.queue(move |agenda| {
-                agenda.with(|view, calendar| {
-                    view.apply(&event, calendar);
+                agenda.with(|view, calendar, wall| {
+                    view.apply(&event, calendar, wall);
                 });
             });
             match shown {
@@ -241,7 +247,8 @@ impl cxx_qt::Initialize for qobject::Agenda {
             }
         }));
         send(Command::QueryAccounts);
-        send(Command::Agenda(AgendaCommand::Query));
+        // What today holds may have been said before this was there.
+        send(Command::Calendar(CalendarCommand::TellAhead));
     }
 }
 
@@ -251,10 +258,10 @@ fn qt_index(index: usize) -> i32 {
 
 impl qobject::Agenda {
     /// Lets the view logic do something, then shows what came of it.
-    fn with(mut self: Pin<&mut Self>, call: impl FnOnce(&mut AgendaView, &Calendar)) {
-        let calendar = Calendar::system(Timestamp::now());
-        call(&mut self.as_mut().rust_mut().view, &calendar);
-        self.show(&calendar);
+    fn with(mut self: Pin<&mut Self>, call: impl FnOnce(&mut AgendaView, &Calendar, &Wall)) {
+        let (calendar, wall) = (Calendar::system(Timestamp::now()), Wall::system());
+        call(&mut self.as_mut().rust_mut().view, &calendar, &wall);
+        self.show(&calendar, &wall);
     }
 
     fn row(&self, row: i32) -> Option<&Row> {
@@ -263,8 +270,8 @@ impl qobject::Agenda {
 
     /// Shows what the view logic has now: the rows, the properties, and last what it asks for, so
     /// that whoever hears of it sees everything in place.
-    fn show(mut self: Pin<&mut Self>, calendar: &Calendar) {
-        let new = self.view.rows(calendar);
+    fn show(mut self: Pin<&mut Self>, calendar: &Calendar, wall: &Wall) {
+        let new = self.view.rows(calendar, wall);
         for step in plan(&self.rows, &new, |row| row.key.clone()) {
             self.as_mut().replay(step);
         }
@@ -295,10 +302,15 @@ impl qobject::Agenda {
         let effects = self.as_mut().rust_mut().view.take_effects();
         for effect in effects {
             match effect {
-                Effect::Send(command) => send(Command::Agenda(command)),
-                Effect::Choose(event) => {
-                    hub::agenda_details(move |details| details.choose(event));
+                Effect::Send(command) => send(Command::Calendar(command)),
+                Effect::Covers(shown) => {
+                    send(Command::Agenda(AgendaCommand::Show { shown }));
                 }
+                Effect::Look(key) => {
+                    hub::event_details(move |details| details.look_in_full(key));
+                }
+                Effect::LookAway => hub::event_details(EventDetails::look_away),
+                Effect::Resume(draft) => event_forms::open(Opening::Resume(draft)),
                 Effect::Reveal(row) => {
                     // The view may be on its way to the screen: it hears of it when it is there.
                     let reveal = self.qt_thread().queue(move |agenda| {
@@ -373,16 +385,21 @@ impl qobject::Agenda {
     /// A minute went by: the clock's conventions or its time zone may be others now.
     pub(crate) fn minute(self: Pin<&mut Self>) {
         if self.open {
-            self.with(|_, _| {});
+            self.with(|_, _, _| {});
         }
     }
 
-    /// The card opened the agenda at this meeting.
-    pub(crate) fn open_at(self: Pin<&mut Self>, event: &EventKey) {
-        self.with(|view, calendar| view.open_at(event, calendar));
+    /// The card or a reminder opened the agenda at this meeting.
+    pub(crate) fn open_at(self: Pin<&mut Self>, event: EventKey) {
+        self.with(|view, calendar, wall| view.open_at(event, calendar, wall));
     }
 
-    /// The card opened the agenda at the present time.
+    /// A search over the agenda was closed: the details are the agenda's again.
+    pub(crate) fn look_again(self: Pin<&mut Self>) {
+        self.with(|view, _, _| view.look_again());
+    }
+
+    /// The agenda is opened at the present time, or goes back to it.
     pub(crate) fn open_today(self: Pin<&mut Self>) {
         self.with(AgendaView::open_today);
     }
@@ -390,22 +407,21 @@ impl qobject::Agenda {
     /// The calendar stands in the place of mail, in whichever view: no key acts on the mail behind it.
     pub(crate) fn calendar_open(mut self: Pin<&mut Self>, open: bool) {
         self.as_mut().rust_mut().open = open;
-        self.with(|view, _| view.set_open(open));
+        self.with(|view, _, _| view.set_open(open));
         hub::set_agenda_shown(open);
     }
 
     fn set_shown(self: Pin<&mut Self>, shown: bool) {
-        self.with(|view, calendar| view.set_shown(shown, calendar));
-        hub::agenda_details(move |details| details.set_seen(shown));
+        self.with(|view, calendar, wall| view.set_shown(shown, calendar, wall));
     }
 
     fn try_again(self: Pin<&mut Self>) {
-        self.with(|view, _| view.try_again());
+        self.with(|view, _, _| view.try_again());
     }
 
     fn select_row(self: Pin<&mut Self>, row: i32) {
         if let Some(key) = self.row(row).map(|row| row.key.clone()) {
-            self.with(|view, _| view.select(&key));
+            self.with(|view, _, _| view.select(&key));
         }
     }
 
@@ -414,18 +430,18 @@ impl qobject::Agenda {
     }
 
     fn is_more(&self, row: i32) -> bool {
-        self.row(row).is_some_and(|row| row.kind == "more")
+        self.row(row).is_some_and(|row| row.key.opens())
     }
 
     fn show_more(self: Pin<&mut Self>, row: i32) {
         if let Some(key) = self.row(row).map(|row| row.key.clone()) {
-            self.with(|view, _| view.show_more(&key));
+            self.with(|view, _, _| view.open_row(&key));
         }
     }
 
     fn join(self: Pin<&mut Self>, row: i32) {
         if let Some(row) = self.row(row).cloned() {
-            self.with(|view, _| view.join(&row, parent_window()));
+            self.with(|view, _, _| view.join(&row, parent_window()));
         }
     }
 
@@ -447,6 +463,9 @@ impl qobject::Agenda {
             9 => QVariant::from(&row.current),
             10 => QVariant::from(&row.group_end),
             11 => text(&row.spoken_name),
+            12 => QVariant::from(&row.struck),
+            13 => text(row.shape),
+            14 => text(row.colour),
             _ => QVariant::default(),
         }
     }

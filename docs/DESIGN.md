@@ -1939,12 +1939,13 @@ nothing is skipped.
 
 **The list** (384, `pane`): today and the next 7 days. Its own title line is gone, the view bar says "Agenda" and "From Tuesday 15 December":
 - **A day** (12/500 `muted`): "Today", "Tomorrow", "Thursday". Days without anything are left out, but today
-  is always there: "Nothing today" and when the next meeting is.
+  is always there: "Nothing today" and when the next meeting is. Where none of the eight days has anything it says "Nothing in these days", and
+  where a calendar isn't read that far, "Not all of these days are on this computer yet" or "Not all of today is on this computer yet".
 - **All day**: "All day" (12 `muted`) and a 26 px bar (`selectionInactive`, radius 6) for each; more than three
   fold into "2 more", which opens.
 - **A meeting**: start (13/500) over end (12 `muted`) in a 40 px column, the title (14/500), its place with a pin,
   or a camera when it is online (12 `muted`), and "Overlaps with Supplier call" with the `warning` triangle. One that is
-  over has its title in 400 `muted`. "Join" (primary, 30) is there from 15 minutes before the start to the end.
+  over has its title in 400 `muted`, one that was cancelled is struck through. "Join" (primary, 30) is there from 15 minutes before the start to the end.
 - **Now**: a 2 px `accent` line with the time (12/600). The agenda opens with it a third from the top.
 - Loading, offline before the first load, an error and no calendar are a page: a 32 px picture, a line (15/500),
   one that explains (13 `muted`) and "Try again" where it helps.
@@ -4487,8 +4488,9 @@ double-click) back to the first width.
 **In the reading pane**: arrows and `Page Up`/`Page Down`/`Space` scroll, `Tab` walks the header,
 invitation buttons, pictures bar, attachments and links. `Esc` returns to the list.
 
-**In the agenda**: `Up`/`Down`, `Page Up`/`Page Down`, `Home`/`End` move between events; `Enter` goes to the
-details (and opens "2 more"); `Esc` there returns.
+**In the agenda and among the events a search found**: `Up`/`Down`, `Page Up`/`Page Down`, `Home`/`End` move between events; `Enter` goes to the
+details (and opens "2 more", or the form of a draft); `Esc` there returns. `Delete`, `Ctrl+O` and `Ctrl+Shift+V` do to the chosen event what the
+buttons of its page do.
 
 **In search**: from the box `Down` goes to the results (as does `Enter`, once they are there; before that it searches at once),
 and `Up` on the first result goes back. `Enter` on a message goes to it, on a person takes "Mail from Mara". `Menu`/`Shift+F10`
@@ -4888,7 +4890,7 @@ The agenda, search and notifications (D1, M6):
 
 | Where | Strings |
 | --- | --- |
-| Agenda (§3.15) | "Agenda", "Today", "Tomorrow", "All day", "2 more", "Join", "Online", "Room 4 and online", "Online · not answered yet", "Overlaps with Supplier call", "Nothing today", "The next meeting is tomorrow at 09:30.", "Your agenda isn't on this computer yet", "It loads when you're back online.", "Try again" |
+| Agenda (§3.15) | "Agenda", "Today", "Tomorrow", "All day", "2 more", "Join", "Online", "Room 4 and online", "Online · not answered yet", "Overlaps with Supplier call", "Nothing today", "Nothing in these days", "Not all of these days are on this computer yet", "Not all of today is on this computer yet", "The next meeting is tomorrow at 09:30.", "Your agenda isn't on this computer yet", "It loads when you're back online.", "Try again" |
 | An event (§3.15) | "Mail everyone", "Open in Outlook on the web", "Today, 10:00–10:15 · in 12 min", "Online, Microsoft Teams", "Every weekday", "Copy the link", "Copied", "Mara Lindqvist invited 4 people", "You", "Organiser", "Accepted", "Maybe", "Declined", "No answer yet" |
 | The card (§3.15) | "Next · in 12 min", "Next · 11:30", "Now · ends in 9 min", "Supplier call overlaps", "All day · Release week 2.4", "Nothing else today", "Nothing today", "Tomorrow 09:30 · Online", "As of 08:30, you're offline" |
 | Search (§3.16) | "Recent searches", "Clear recent searches", "Clear the search", "Results for “budget”", "People", "Messages", "Mail from Mara", "From", "Date", "Folder", "Unread", "Flagged", "Has files", "From Nadia Torres", "Today", "Last 7 days", "Last 30 days", "This year", "Between two dates…", "Searched the mail on this computer, back to 15 September.", "Search on the server", "Searching Microsoft…", "On the server · 12", "You're offline, so only the mail on this computer was searched.", "No results for “bugdet”", "Check the spelling, try fewer words, or look further back.", "5 results for “budget”", "Esc goes back to Inbox" |

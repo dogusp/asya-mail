@@ -32,7 +32,6 @@ FocusScope {
     required property var mainView
     required property var signIn
     required property var agenda
-    required property var agendaDetails
     // `CalendarView`, `CalendarDay` and `CalendarDate`.
     required property var calendarView
     required property var calendarDay
@@ -1023,7 +1022,6 @@ FocusScope {
             calendarDay: screen.calendarDay
             date: screen.calendarDate
             agenda: screen.agenda
-            agendaDetails: screen.agendaDetails
             eventPointed: host.pointed && screen.within(host.anchor, calendarScreen.eventPane)
             details: screen.eventDetails
             question: screen.calendarQuestion

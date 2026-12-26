@@ -114,6 +114,26 @@ impl fmt::Debug for CardMeeting {
     }
 }
 
+/// What today holds, for the status bar and an agenda without anything: whether the user wants the card or not.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Today {
+    /// How many meetings it has, those over among them, without what lasts all day.
+    pub meetings: usize,
+    /// In how many minutes the next one begins, when none goes on and that is soon.
+    pub starts_in: Option<u8>,
+    /// The first meeting to begin from now on, today or in the next days.
+    pub next: Option<NextStart>,
+}
+
+/// When a meeting begins.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NextStart {
+    /// The time.
+    pub at: Timestamp,
+    /// How many days from today that is.
+    pub ahead: u8,
+}
+
 /// A reminder the user is to deal with, in place of the card. `Debug` shows neither title nor place.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Reminder {
@@ -510,15 +530,15 @@ pub(super) fn once(all: Vec<Coming>) -> Vec<Coming> {
 struct OnDay<'a> {
     /// What lasts all of it, meetings of several days among them.
     all_day: Vec<&'a Coming>,
-    /// Whether anything else on it is a meeting.
-    has_meeting: bool,
+    /// How many meetings there are beside that.
+    meetings: usize,
 }
 
 fn on_day<'a>(events: &[&'a Coming], day: Day, here: &Here) -> OnDay<'a> {
     let (from, until) = (here.wall.start_of(day), here.wall.start_of(day.plus(1)));
     let mut on = OnDay {
         all_day: Vec::new(),
-        has_meeting: false,
+        meetings: 0,
     };
     for event in events {
         match event.time {
@@ -531,8 +551,8 @@ fn on_day<'a>(events: &[&'a Coming], day: Day, here: &Here) -> OnDay<'a> {
                 on.all_day.push(event);
             }
             OccurrenceTime::Timed(start, end) => {
-                on.has_meeting |=
-                    event.meeting().is_some() && start < until && (end > from || start >= from);
+                let is_on = start < until && (end > from || start >= from);
+                on.meetings += usize::from(is_on && event.meeting().is_some());
             }
         }
     }
@@ -594,7 +614,7 @@ pub(super) fn card(events: &[Coming], here: &Here) -> (CardContent, Option<Span>
         };
         return (content, None);
     }
-    if today.has_meeting {
+    if today.meetings > 0 {
         return (CardContent::NothingElseToday, None);
     }
     let after = here.wall.start_of(here.today().plus(2));
@@ -605,6 +625,31 @@ pub(super) fn card(events: &[Coming], here: &Here) -> (CardContent, Option<Span>
         tomorrow: first.map(|(event, span)| on_card(event, *span, here, None)),
     };
     (content, first.map(|(_, span)| *span))
+}
+
+/// What today holds, by the same events as the card, which is `content`.
+pub(super) fn today(events: &[Coming], content: &CardContent, here: &Here) -> Today {
+    let shown: Vec<&Coming> = events.iter().filter(|event| event.is_on_card).collect();
+    let to_come = shown.iter().filter_map(|event| event.meeting());
+    let next = to_come.filter(|span| span.phase(here.now) == Phase::Ahead);
+    let next = next.map(|span| span.start).min();
+    Today {
+        meetings: on_day(&shown, here.today(), here).meetings,
+        starts_in: match content {
+            CardContent::Meeting(CardMeeting {
+                countdown: Countdown::StartsIn(minutes),
+                ..
+            }) => Some(*minutes),
+            _ => None,
+        },
+        next: next.and_then(|at| {
+            let ahead = here.wall.day_of(at).epoch_days() - here.today().epoch_days();
+            Some(NextStart {
+                at,
+                ahead: u8::try_from(ahead).ok()?,
+            })
+        }),
+    }
 }
 
 fn on_card(event: &Coming, span: Span, here: &Here, overlaps: Option<String>) -> CardMeeting {

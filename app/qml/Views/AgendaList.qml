@@ -4,12 +4,12 @@ import QtQuick
 import QtQuick.Templates as T
 import MyMail
 
-// The agenda, in the message list's place (DESIGN §3.15): today and the next 7 days from top to bottom.
+// The agenda, in the message list's place (DESIGN §3.15): eight days from top to bottom.
 // What is in it, which row is the present time and which meeting is chosen are the core's (`agenda`,
 // ARCHITECTURE §9.10), which changes them as time goes by; there is no timer here.
 //
 // Keys: Up, Down, Page Up, Page Down, Home and End move between what can be chosen; Enter goes to the
-// details, and on "2 more" shows them.
+// details, on "2 more" shows them, and on what was written and not sent opens its form.
 FocusScope {
     id: pane
 
@@ -18,6 +18,8 @@ FocusScope {
     property bool barred: false
 
     readonly property bool windowActive: Window.active
+    // The keys are on a row, and not on the filters over a search or on a page.
+    readonly property bool rowsFocused: listControl.activeFocus
 
     // What the list is, for screen readers, and what stands under its last row.
     property string name: "Agenda, " + agenda.dateText
@@ -305,7 +307,7 @@ FocusScope {
         return at
     }
 
-    // A click or Enter: "2 more" opens, anything else is chosen.
+    // A click or Enter: "2 more" and what was written and not sent open, anything else is chosen.
     function act(row: int, byKeyboard: bool) {
         if (row < 0)
             return

@@ -28,7 +28,6 @@ use super::actions::qobject::Actions;
 use super::actions_text::act;
 use super::add_account::qobject::AddAccount;
 use super::agenda::qobject::Agenda;
-use super::agenda_details::qobject::AgendaDetails;
 use super::beside_card::qobject::BesideCard;
 use super::calendar::qobject::CalendarView;
 use super::calendar_day::qobject::CalendarDay;
@@ -269,7 +268,6 @@ struct Hub {
     event_suggestions: Vec<CxxQtThread<EventSuggestions>>,
     event_repeats: Vec<CxxQtThread<EventRepeat>>,
     event_words: Vec<CxxQtThread<EventWords>>,
-    agenda_details: Vec<CxxQtThread<AgendaDetails>>,
     next_meetings: Vec<CxxQtThread<NextMeeting>>,
     meeting_reminders: Vec<CxxQtThread<MeetingReminder>>,
     missed_reminders: Vec<CxxQtThread<Reminders>>,
@@ -563,10 +561,6 @@ pub(crate) fn attach_event_repeat(thread: CxxQtThread<EventRepeat>) {
 
 pub(crate) fn attach_event_words(thread: CxxQtThread<EventWords>) {
     with(|hub| hub.event_words.push(thread));
-}
-
-pub(crate) fn attach_agenda_details(thread: CxxQtThread<AgendaDetails>) {
-    with(|hub| hub.agenda_details.push(thread));
 }
 
 pub(crate) fn attach_next_meeting(thread: CxxQtThread<NextMeeting>) {
@@ -1173,20 +1167,14 @@ pub(crate) fn step_over(step: i64) {
     post(|hub| &mut hub.toasts, move |toasts| toasts.step_over(step));
 }
 
-/// Calls `AgendaDetails` after the current call.
-pub(crate) fn agenda_details(call: impl FnOnce(Pin<&mut AgendaDetails>) + Clone + Send + 'static) {
-    post(|hub| &mut hub.agenda_details, call);
-}
-
 /// Calls `Notifications` after the current call.
 pub(crate) fn notifications(call: impl FnOnce(Pin<&mut Notifications>) + Clone + Send + 'static) {
     post(|hub| &mut hub.notifications, call);
 }
 
-/// The next minute: the agenda, its details, what was found among the events, the small month, the card and the reminders write their times again.
+/// The next minute: the agenda, what was found among the events, the small month, the card and the reminders write their times again.
 pub(crate) fn agenda_minute() {
     agenda(Agenda::minute);
-    agenda_details(AgendaDetails::minute);
     calendar_view(CalendarView::minute);
     event_details(EventDetails::minute);
     calendar_search(CalendarSearch::minute);

@@ -161,6 +161,16 @@ async fn the_card_is_there_without_the_calendar_and_goes_with_its_setting() {
     };
     bench.settings.send_modify(|all| all.next_meeting = false);
     bench.ahead(hidden).await;
+    // The status bar counts without it too.
+    bench.settle().await;
+    bench.ahead.clear();
+    bench.send(CalendarCommand::TellAhead);
+    let holds = |event: &CalendarEvent| match event {
+        CalendarEvent::Today(today) => Some(*today),
+        _ => None,
+    };
+    let today = bench.ahead(holds).await.expect("it is read");
+    assert_eq!(today.meetings, 2);
     bench.settings.send_modify(|all| all.next_meeting = true);
     bench.card("sooner").await;
     // Whoever comes late hears all of it.

@@ -16,7 +16,7 @@ use my_mail_provider::calendar::Colleague;
 use my_mail_store::{SeriesInPart, ToldGuests, UsedPlace};
 
 use super::acting::{Act, Agreed, Cannot, Question};
-use super::ahead::{Card, MissedReminder, RemindAct, Reminder};
+use super::ahead::{Card, MissedReminder, RemindAct, Reminder, Today};
 use super::days::{Direction, View, Wall, WallTime, WorkHours};
 use super::details::{After, Looked};
 use super::drag::Overlapped;
@@ -182,7 +182,7 @@ pub enum CalendarCommand {
     EndSearch,
     /// Something with the last searches. Answered with [`CalendarEvent::Recents`].
     Recents(RecentsAct),
-    /// Say what is ahead once more: [`CalendarEvent::Card`], [`CalendarEvent::Reminder`], [`CalendarEvent::Missed`] and
+    /// Say what is ahead once more: [`CalendarEvent::Today`], [`CalendarEvent::Card`], [`CalendarEvent::Reminder`], [`CalendarEvent::Missed`] and
     /// [`CalendarEvent::MoreReminders`].
     TellAhead,
     /// Say once more what was said when it changed, for whoever wasn't there then: [`CalendarEvent::Changes`], [`CalendarEvent::After`] and
@@ -570,6 +570,8 @@ pub enum CalendarEvent {
     /// Everything that was written and not sent, whenever it changes; whether the calendar is on the screen or not. Nothing is told as long as
     /// there never was any.
     Written(Vec<WrittenEvent>),
+    /// What today holds, whenever that is different; `None` as long as nothing is known. Whether the calendar is on the screen or not.
+    Today(Option<Today>),
     /// The card under the folders, whenever it says something else; whether the calendar is on the screen or not.
     Card(Card),
     /// The reminder that takes the card's place, whenever it says something else; `None` when there is none any more.
@@ -666,6 +668,7 @@ impl CalendarEvent {
             Self::Recents(_) => "Calendar.Recents",
             Self::ListAnswer { .. } => "Calendar.ListAnswer",
             Self::Shared { .. } => "Calendar.Shared",
+            Self::Today(_) => "Calendar.Today",
             Self::Card(_) => "Calendar.Card",
             Self::Reminder(_) => "Calendar.Reminder",
             Self::Missed(_) => "Calendar.Missed",

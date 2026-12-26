@@ -437,6 +437,11 @@ impl qobject::EventDetails {
         for tell in told {
             tell(self.as_mut());
         }
+        let sizes = |face: &Face| (face.state, face.actions.len(), face.people.len());
+        if sizes(&before) != sizes(&next) {
+            let (state, actions, people) = sizes(&next);
+            tracing::debug!(state, actions, people, "event details shown");
+        }
     }
 
     fn put_window_id(mut self: Pin<&mut Self>, id: QString) {

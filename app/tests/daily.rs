@@ -14,7 +14,6 @@ use std::sync::{Arc, Mutex};
 use desk::{App, Desk, Visit, first_sign_in, keysym};
 use my_mail_model::{Day, Timestamp};
 use serde_json::{Value, json};
-use wiremock::ResponseTemplate;
 use zbus::OwnedVariant;
 use zbus::object_server::SignalEmitter;
 
@@ -38,15 +37,14 @@ fn at(after: i64) -> String {
 
 fn event(id: &str, start: i64, end: i64) -> Value {
     json!({
-        "id": id,
         "subject": format!("Subject of {id}"),
         "isAllDay": false,
         "isCancelled": false,
         "showAs": "busy",
-        "type": "singleInstance",
+        "isOrganizer": false,
         "responseStatus": {"response": "accepted"},
+        "isOnlineMeeting": true,
         "onlineMeeting": {"joinUrl": TEAMS},
-        "webLink": "https://outlook.office365.com/owa/?itemid=1",
         "organizer": {"emailAddress": {"name": "Someone Else", "address": "someone@example.com"}},
         "attendees": [{
             "type": "required",
@@ -196,9 +194,9 @@ fn mail_comes(desk: &Desk, app: &App, id: &str) {
 fn fill(desk: &Desk) {
     let mut mailbox = desk.graph.mailbox();
     mailbox.fill("f-inbox", 5);
-    let events = [event("round", -5, 40), event("workshop", 60, 120)];
-    let view = ResponseTemplate::new(200).set_body_json(json!({ "value": events }));
-    mailbox.serve("GET /calendarView", view);
+    for event in [event("round", -5, 40), event("workshop", 60, 120)] {
+        mailbox.calendar().put("c-main", &event);
+    }
 }
 
 /// Settings → Notifications, with the keyboard: no notifications and no card.
@@ -240,7 +238,6 @@ fn a_day_with_meetings_and_mail() {
     // In any order with the sign-in, which may have read past them.
     for line in [
         "next meeting shown state=\"meeting\" joinable=true",
-        "agenda shown state=\"rows\" rows=3 current=-1 now=false joinable=1",
         "sync state shown state=\"synced\"",
     ] {
         if !app.seen.iter().any(|seen| seen.contains(line)) {
@@ -253,11 +250,15 @@ fn a_day_with_meetings_and_mail() {
     app.press(&[keysym::CONTROL, u32::from(b'2')]);
     app.focus("calendarHours");
     app.press(&[keysym::CONTROL, keysym::ALT, u32::from(b'5')]);
-    app.expect_each(&["focus moved item=agendaControl ", "agenda row revealed"]);
+    app.expect_each(&[
+        "focus moved item=agendaControl ",
+        "agenda shown state=\"rows\" rows=4 current=-1 now=true joinable=1",
+        "agenda row revealed",
+    ]);
     app.press(&[keysym::DOWN]);
     app.expect_each(&[
         "agenda shown state=\"rows\"",
-        "meeting shown state=\"event\" joinable=true people=2",
+        "event details shown state=\"event\" actions=2 people=2",
     ]);
 
     // "Join": the portal opens exactly the core's link. When it cannot, the toast has it.
@@ -270,9 +271,11 @@ fn a_day_with_meetings_and_mail() {
         });
     };
     app.press(&[keysym::RETURN]);
-    app.focus("detailsJoin");
+    app.focus("action-join");
+    // A press that comes at once may have been meant for the row, so the button leaves it out: a finger is slower.
+    std::thread::sleep(std::time::Duration::from_millis(400));
     join(&mut app, Visit::Stay, 1);
-    app.expected_warnings.push("could not open");
+    app.expected_warnings.push("could not be asked to open");
     join(&mut app, Visit::Fail, 2);
     app.expect("toast shown");
     app.press(&[keysym::ESCAPE]);
@@ -326,10 +329,11 @@ fn a_day_with_meetings_and_mail() {
 
     // The choice is kept: after another start there is no card either.
     let mut app = desk.app();
-    app.expect_each(&[
-        "sync state shown state=\"synced\"",
-        "agenda shown state=\"rows\"",
-    ]);
+    app.expect("sync state shown state=\"synced\"");
+    app.press(&[keysym::CONTROL, u32::from(b'2')]);
+    app.focus("calendarHours");
+    app.press(&[keysym::CONTROL, keysym::ALT, u32::from(b'5')]);
+    app.expect("agenda shown state=\"rows\"");
     app.drain();
     assert!(
         !app.seen

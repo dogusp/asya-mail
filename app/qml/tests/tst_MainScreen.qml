@@ -32,7 +32,6 @@ TestCase {
             property alias signIn: signIn
             property alias toasts: toasts
             property alias agenda: agenda
-            property alias agendaDetails: agendaDetails
             property alias contacts: contacts
             property alias contactsPane: contactsPane
             property alias contactDetails: contactDetails
@@ -77,7 +76,6 @@ TestCase {
             Core.SignIn { id: signIn }
             Core.Toasts { id: toasts }
             Core.Agenda { id: agenda }
-            Core.AgendaDetails { id: agendaDetails }
             Core.CalendarView { id: calendarView }
             Core.CalendarDay { id: calendarDay }
             Core.CalendarDate { id: calendarDate }
@@ -132,7 +130,6 @@ TestCase {
                 mainView: mainView
                 signIn: signIn
                 agenda: agenda
-                agendaDetails: agendaDetails
                 calendarView: calendarView
                 calendarDay: calendarDay
                 calendarDate: calendarDate
@@ -880,22 +877,22 @@ TestCase {
     function test_the_agenda_has_its_meeting_beside_it() {
         const host = make()
         host.agenda.fill()
-        host.agendaDetails.fill()
+        host.eventDetails.show("standUp", true)
         host.agenda.calls = []
         host.calendarView.view = "agenda"
         host.calendarView.state = "ready"
         keyClick(Qt.Key_2, Qt.ControlModifier)
         const agenda = find(host, "calendarAgenda")
-        const details = find(host, "meetingArea")
+        const details = find(host, "agendaEvent")
         verify(agenda.visible && details.visible)
         compare(host.agenda.calls, ["setShown true"])
         verify(find(host, "agendaControl").activeFocus)
-        // It has the coming days and no others.
-        verify(!find(host, "calendarEarlier").enabled && !find(host, "calendarLater").enabled)
+        // It goes on like the others.
+        verify(find(host, "calendarEarlier").enabled && find(host, "calendarLater").enabled)
         // Enter goes to the meeting, Esc back.
         keyClick(Qt.Key_Down)
         keyClick(Qt.Key_Return)
-        verify(find(host, "detailsJoin").activeFocus)
+        verify(find(host, "action-join").activeFocus)
         keyClick(Qt.Key_Escape)
         verify(find(host, "agendaControl").visualFocus)
         keyClick(Qt.Key_1, Qt.ControlModifier)
@@ -906,11 +903,11 @@ TestCase {
     function test_f6_goes_round_the_agenda() {
         const host = make()
         host.agenda.fill()
-        host.agendaDetails.fill()
+        host.eventDetails.show("standUp", true)
         host.calendarView.view = "agenda"
         host.calendarView.state = "ready"
         keyClick(Qt.Key_2, Qt.ControlModifier)
-        for (const name of ["meetingArea", "mainHeader", "calendarPane", "calendarAgenda"]) {
+        for (const name of ["agendaEvent", "mainHeader", "calendarPane", "calendarAgenda"]) {
             keyClick(Qt.Key_F6)
             verify(host.screen.within(host.screen.focusItem, find(host, name)), name)
         }

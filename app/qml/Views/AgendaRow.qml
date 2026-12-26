@@ -26,11 +26,13 @@ Item {
     required property bool current
     required property bool groupEnd
     required property string spokenName
+    // It was cancelled and stays until it is taken out of the calendar.
+    required property bool struck
+    // How its calendar looks (§3.27); empty for what is no event.
+    required property string shape
+    required property string colour
     required property var model
 
-    // How its calendar looks (§3.27): empty until calendars have a look, and then no sign is drawn.
-    readonly property string shape: model.shape ?? ""
-    readonly property string colour: model.colour ?? ""
     readonly property bool signed: shape.length > 0
     // What a search found in the title and the place, as `MatchText` takes it.
     readonly property string marks: model.marks ?? ""
@@ -164,6 +166,7 @@ Item {
                     horizontalAlignment: Text.AlignLeft
                     textStyle: Label.Md
                     color: row.ink
+                    font.strikeout: row.struck
                     text: row.title
                     elide: Text.ElideRight
                     maximumLineCount: 1
@@ -279,6 +282,7 @@ Item {
                             textStyle: Label.Base
                             weight: row.past ? Theme.weightRegular : Theme.weightMedium
                             color: row.lit ? Theme.accentOn : row.past && !row.current ? Theme.muted : Theme.text
+                            font.strikeout: row.struck
                             text: row.title
                             elide: Text.ElideRight
                             maximumLineCount: 1

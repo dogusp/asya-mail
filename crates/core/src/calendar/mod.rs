@@ -86,7 +86,8 @@ pub use crate::protection::Marked;
 pub use crate::settings::{CalendarChange, CalendarSettings, REMINDERS, ZoneName};
 pub use acting::{Act, Agreed, Cannot, Question, Shift, Which};
 pub use ahead::{
-    Card, CardContent, CardMeeting, MissedReminder, RemindAct, Reminder, Snooze, SnoozeBy,
+    Card, CardContent, CardMeeting, MissedReminder, NextStart, RemindAct, Reminder, Snooze,
+    SnoozeBy, Today,
 };
 pub(crate) use ahead::{Note, Ringing};
 pub use allowed::{Allowed, Deletes, Edits, Facts, Moves, NotNow, Times, allowed};

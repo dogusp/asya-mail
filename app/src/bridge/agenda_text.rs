@@ -2,19 +2,10 @@
 //! places and names are what others wrote; the core has cleaned them for one line.
 
 use my_mail_core::{
-    AsOf, CalendarAnswer, CalendarTime, Countdown, Day, MonthDay, Participant, Place,
-    RepeatPattern, Repeats, Timestamp,
+    AsOf, CalendarTime, Countdown, Day, MonthDay, Place, RepeatPattern, Repeats, Timestamp,
 };
 
-use super::message_text::letters;
-use super::reading_view::Cell;
 use super::when::Calendar;
-
-/// The roles of the people of a meeting.
-pub(crate) const PEOPLE: &[&str] = &["name", "initials", "answer", "answerText", "spokenName"];
-
-/// The most people listed; the rest are counted.
-const MAX_PEOPLE: usize = 100;
 
 /// An event's title, or what stands for it.
 pub(crate) fn title(title: &str, private: bool) -> String {
@@ -49,12 +40,11 @@ pub(crate) fn place_in_full(at: &Place) -> String {
 }
 
 /// "Online · not answered yet".
-pub(crate) fn place_and_answer(at: &Place, answer: CalendarAnswer) -> String {
-    let place = place(at);
-    match (answer, place.is_empty()) {
-        (CalendarAnswer::None, true) => "Not answered yet".to_owned(),
-        (CalendarAnswer::None, false) => format!("{place} · not answered yet"),
-        _ => place,
+pub(crate) fn place_and_answer(place: &str, is_open: bool) -> String {
+    match (is_open, place.is_empty()) {
+        (true, true) => "Not answered yet".to_owned(),
+        (true, false) => format!("{place} · not answered yet"),
+        (false, _) => place.to_owned(),
     }
 }
 
@@ -321,75 +311,6 @@ pub(crate) fn ordinal(day: u8) -> String {
     format!("{day}{ending}")
 }
 
-fn name(who: &Participant) -> String {
-    match who.mailbox.label() {
-        _ if who.you => "You".to_owned(),
-        "" => "(Unknown)".to_owned(),
-        label => label.to_owned(),
-    }
-}
-
-/// "Mara Lindqvist invited 4 people"; empty when nobody else is in it.
-pub(crate) fn invited(people: &[Participant]) -> String {
-    let organiser = people
-        .iter()
-        .find(|person| person.answer == Some(CalendarAnswer::Organiser));
-    let count = people.len() - usize::from(organiser.is_some());
-    let guests = match count {
-        0 => return String::new(),
-        1 => "1 person".to_owned(),
-        count => format!("{count} people"),
-    };
-    match organiser {
-        Some(organiser) => format!("{} invited {guests}", name(organiser)),
-        None if count == 1 => format!("{guests} is invited"),
-        None => format!("{guests} are invited"),
-    }
-}
-
-/// The rows of the people, with [`PEOPLE`]'s roles.
-pub(crate) fn people(people: &[Participant]) -> Vec<Vec<Cell>> {
-    let mut rows: Vec<Vec<Cell>> = people
-        .iter()
-        .take(MAX_PEOPLE)
-        .map(|person| {
-            let (answer, words) = match person.answer {
-                None => ("", ""),
-                Some(CalendarAnswer::Organiser) => ("organiser", "Organiser"),
-                Some(CalendarAnswer::Accepted) => ("accepted", "Accepted"),
-                Some(CalendarAnswer::Tentative) => ("tentative", "Maybe"),
-                Some(CalendarAnswer::Declined) => ("declined", "Declined"),
-                Some(CalendarAnswer::None) => ("none", "No answer yet"),
-            };
-            let name = name(person);
-            let spoken = if words.is_empty() {
-                name.clone()
-            } else {
-                format!("{name}, {words}")
-            };
-            vec![
-                name.into(),
-                letters(&person.mailbox).into(),
-                answer.into(),
-                words.into(),
-                spoken.into(),
-            ]
-        })
-        .collect();
-    let more = people.len().saturating_sub(MAX_PEOPLE);
-    if more > 0 {
-        let more = format!("{more} more");
-        rows.push(vec![
-            more.clone().into(),
-            "".into(),
-            "".into(),
-            "".into(),
-            more.into(),
-        ]);
-    }
-    rows
-}
-
 /// A line of parts for screen readers: without those that are empty, and with a pause for each dot.
 pub(crate) fn spoken<'a>(parts: impl IntoIterator<Item = &'a str>) -> String {
     let parts: Vec<&str> = parts.into_iter().filter(|part| !part.is_empty()).collect();
@@ -401,7 +322,6 @@ mod tests {
     use my_mail_core::MeetingService;
 
     use super::*;
-    use crate::bridge::message_text::tests::who;
     use crate::bridge::when::tests::{NOW, american, calendar};
 
     const MINUTE: i64 = 60_000;
@@ -459,8 +379,8 @@ mod tests {
             let at = somewhere(room, online);
             assert_eq!(place(&at), short);
             assert_eq!(place_in_full(&at), full);
-            assert_eq!(place_and_answer(&at, CalendarAnswer::None), open);
-            assert_eq!(place_and_answer(&at, CalendarAnswer::Tentative), short);
+            assert_eq!(place_and_answer(short, true), open);
+            assert_eq!(place_and_answer(short, false), short);
         }
     }
 
@@ -682,89 +602,6 @@ mod tests {
         }
         assert_eq!(the_weekday(3, &[0]), "the third Monday");
         assert_eq!(the_weekday(4, &[0, 1, 2, 3, 4]), "the fourth weekday");
-    }
-
-    fn person(name: &str, you: bool, answer: Option<CalendarAnswer>) -> Participant {
-        Participant {
-            mailbox: who(name, "someone@example.com"),
-            you,
-            optional: false,
-            answer,
-        }
-    }
-
-    #[test]
-    fn who_invited_whom() {
-        let mara = person("Mara Lindqvist", false, Some(CalendarAnswer::Organiser));
-        let you = person("Alex Morgan", true, Some(CalendarAnswer::Accepted));
-        let tom = person("Tom Becker", false, None);
-        assert_eq!(invited(&[]), "");
-        assert_eq!(invited(std::slice::from_ref(&mara)), "");
-        assert_eq!(
-            invited(&[mara.clone(), you.clone()]),
-            "Mara Lindqvist invited 1 person"
-        );
-        assert_eq!(
-            invited(&[mara, you.clone(), tom.clone()]),
-            "Mara Lindqvist invited 2 people"
-        );
-        let own = person("Alex Morgan", true, Some(CalendarAnswer::Organiser));
-        assert_eq!(invited(&[own, tom.clone()]), "You invited 1 person");
-        assert_eq!(invited(std::slice::from_ref(&tom)), "1 person is invited");
-        assert_eq!(invited(&[you, tom]), "2 people are invited");
-    }
-
-    #[test]
-    fn the_people_and_their_answers() {
-        let rows = people(&[
-            person("Mara Lindqvist", false, Some(CalendarAnswer::Organiser)),
-            person("Alex Morgan", true, Some(CalendarAnswer::Accepted)),
-            person("Lena Fischer", false, Some(CalendarAnswer::Tentative)),
-            person("Tom Becker", false, Some(CalendarAnswer::Declined)),
-            person("Sam Lee", false, Some(CalendarAnswer::None)),
-            person("Priya Raman", false, None),
-        ]);
-        let row = |cells: [&str; 5]| cells.map(Cell::from).to_vec();
-        assert_eq!(
-            rows,
-            [
-                row([
-                    "Mara Lindqvist",
-                    "ML",
-                    "organiser",
-                    "Organiser",
-                    "Mara Lindqvist, Organiser",
-                ]),
-                row(["You", "AM", "accepted", "Accepted", "You, Accepted"]),
-                row([
-                    "Lena Fischer",
-                    "LF",
-                    "tentative",
-                    "Maybe",
-                    "Lena Fischer, Maybe",
-                ]),
-                row([
-                    "Tom Becker",
-                    "TB",
-                    "declined",
-                    "Declined",
-                    "Tom Becker, Declined",
-                ]),
-                row([
-                    "Sam Lee",
-                    "SL",
-                    "none",
-                    "No answer yet",
-                    "Sam Lee, No answer yet"
-                ]),
-                row(["Priya Raman", "PR", "", "", "Priya Raman"]),
-            ]
-        );
-        let many = vec![person("Tom Becker", false, None); 114];
-        let rows = people(&many);
-        assert_eq!(rows.len(), 101);
-        assert_eq!(rows[100], row(["14 more", "", "", "", "14 more"]));
-        assert_eq!(people(&many[..100]).len(), 100);
     }
 
     #[test]

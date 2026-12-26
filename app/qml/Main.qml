@@ -54,7 +54,6 @@ OwnWindow {
     property var commands: Commands
     property var mainView: MainView
     property var agenda: Agenda
-    property var agendaDetails: AgendaDetails
     property var calendarView: CalendarView
     property var calendarDay: CalendarDay
     property var calendarDate: CalendarDate
@@ -510,7 +509,6 @@ OwnWindow {
             mainView: window.mainView
             signIn: window.signIn
             agenda: window.agenda
-            agendaDetails: window.agendaDetails
             calendarView: window.calendarView
             calendarDay: window.calendarDay
             calendarDate: window.calendarDate

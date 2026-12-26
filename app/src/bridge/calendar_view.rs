@@ -726,7 +726,7 @@ impl CalendarLogic {
     pub(crate) fn show_view(&mut self, id: &str) {
         if let Some(view) = words::view_of(id) {
             self.reveals = true;
-            // The agenda is always the coming days, whatever was shown before.
+            // The agenda begins with the coming days, whatever was shown before.
             let goal = if view == View::Agenda {
                 Goal::Today
             } else {
@@ -737,9 +737,6 @@ impl CalendarLogic {
     }
 
     pub(crate) fn go(&mut self, step: i32, by: By) {
-        if self.view == View::Agenda {
-            return;
-        }
         let direction = if step < 0 {
             Direction::Earlier
         } else {
@@ -753,15 +750,10 @@ impl CalendarLogic {
         self.ask(self.view, Goal::Today);
     }
 
-    /// Another day was named. The agenda has no other days: it gives way to the day.
+    /// Another day was named: the agenda begins with it.
     pub(crate) fn go_to(&mut self, day: Day) {
         self.reveals = true;
-        let view = if self.view == View::Agenda {
-            View::Day
-        } else {
-            self.view
-        };
-        self.ask(view, Goal::Day(day));
+        self.ask(self.view, Goal::Day(day));
     }
 
     /// Ctrl + and Ctrl -: false when it is as tall or as low as it gets.

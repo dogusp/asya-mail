@@ -149,7 +149,7 @@ fn look_at_the_calendar(app: &mut App, picture: &impl Fn(&str)) {
     app.press(&[keysym::END]);
     picture("calendar-agenda");
     app.press(&[keysym::RETURN]);
-    app.expect("focus moved item=agendaScroller ");
+    app.expect("focus moved item=tool-");
     picture("calendar-meeting");
     app.press(&[keysym::ALT, keysym::LEFT]);
     app.focus("agendaControl");

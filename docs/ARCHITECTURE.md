@@ -3824,12 +3824,16 @@ selected" come from §9.4.
 
 ### 9.9 The agenda and notifications: commands and events
 
-Behind `Agenda`, `AgendaDetails`, `NextMeeting` and `Notifications` (§9.10): `Command::Agenda(AgendaCommand)`,
+Behind `Notifications` and what notifies (§9.10): `Command::Agenda(AgendaCommand)`,
 `Event::Agenda(AgendaEvent)`, `Command::Notify(NotifyCommand)` and `Event::Notify(NotifyEvent)`, from
 `crates/core/src/agenda/` and `notify/` (`view.rs` in each). Each is a hub, a task beside the mail hub.
 
-**The bridge's side.** It writes the words and formats the times; it compares no time with now. It keeps an
-`EventKey` for each row.
+**The agenda on the screen stands on the calendar** (2026-12-26). `Agenda` and `NextMeeting` are drawn from `CalendarEvent::Shown` with `View::Agenda`,
+`Today` and `Card` (§9.14), for every account and with everything that can be done to an event; the events of `AgendaEvent` below are drawn by nothing.
+Of its commands the bridge sends `Show`, which tells the notifications that no mail is seen. The hub still reads Microsoft's coming weeks, for what
+is shown before a calendar was read for the first time.
+
+**The bridge's side.** It writes the words and formats the times; it compares no time with now. It keeps the event's `Key` for each row.
 
 | Command | Meaning |
 | --- | --- |
@@ -3875,7 +3879,7 @@ The settings are `Settings::next_meeting`, `notifications` and `notification_con
   A meeting that two accounts have is there once, in the one that organises or accepted it.
 - **The card and the reminders** are of every account's calendars, whether the calendar is on the screen or not (`calendar/ahead.rs`,
   `calendar/hub/ahead.rs`); of an account whose calendars were not read yet, of what the agenda had kept. They come as
-  `CalendarEvent::Card`, `Reminder`, `Missed`, `MoreReminders` and `LinkFailed`, and are answered with `CalendarCommand::TellAhead`, `Join`, `Remind`, `GotIt`,
+  `CalendarEvent::Today` (what the status bar says of today, whether the card is wanted or not), `Card`, `Reminder`, `Missed`, `MoreReminders` and `LinkFailed`, and are answered with `CalendarCommand::TellAhead`, `Join`, `Remind`, `GotIt`,
   `OpenMore` and `GotMore`.
 - **When it reminds.** At each of the event's own times before its start, or at it. Before whole days they count by the clock on the wall:
   "one day before, at nine" is at nine also when the clocks change in between. Reminders after the start, relative to the end, at a fixed
@@ -3934,8 +3938,8 @@ The settings are `Settings::next_meeting`, `notifications` and `notification_con
 Written on 2026-12-22 from the approved board (D1Daily; DESIGN §3.15–§3.17), before the bridge. The
 stand-ins in `app/qml/tests/mock/` have exactly this, `tests/qml.rs` (`the_daily_contract_is_kept`)
 compares these tables with them and with the views that draw the rows, and `tst_Agenda`, `tst_NextMeeting`,
-`tst_Search` and `tst_SettingsNotifications` define the behaviour the bridge keeps. `Agenda`,
-`AgendaDetails`, `NextMeeting` and `Notifications` stand on the agenda's commands and events (`agenda::view`),
+`tst_Search` and `tst_SettingsNotifications` define the behaviour the bridge keeps. `Agenda`
+and `NextMeeting` stand on the calendar's commands and events (`calendar::view`), `Notifications` on those of §9.9,
 `Search` and `SearchDates` on `my-mail-search`.
 
 Every sentence, date, time and countdown is written in Rust, in the user's clock, and is changed by the core
@@ -3943,11 +3947,11 @@ when the time makes it another one ("in 12 min"): one `dataChanged` or one prope
 only while it is seen. The interface has no clock. Titles, places, names and descriptions are what others
 wrote: untrusted, plain text, as in §9.5. Invokables given a row that does not exist do nothing.
 
-**`Agenda`** (`QAbstractListModel`): today and the next 7 days as one flat list.
+**`Agenda`** (`QAbstractListModel`): the calendar's fifth view, eight days as one flat list. `CalendarView` (§9.14) goes to other days.
 
 | Role | Type | Meaning |
 | --- | --- | --- |
-| `kind` | `QString` | `day` (a heading), `all-day`, `more` ("2 more", in place of the rest of more than three all-day events), `event`, `now` or `nothing` (a day without a meeting: only today has one). |
+| `kind` | `QString` | `day` (a heading), `all-day`, `more` ("2 more", in place of the rest of more than three all-day events), `event`, `now` or `nothing` (today without a meeting, or none of the days with anything). |
 | `title` | `QString` | The event, "Today", "Nothing today". An event whose title is private or empty has words of its own. |
 | `start`, `end` | `QString` | "10:00". The first all-day row of a day has "All day" as `start`, the others nothing; `now` has the time. |
 | `place` | `QString` | "Room 4", "Online · not answered yet"; under `nothing`, when the next meeting is. |
@@ -3956,36 +3960,22 @@ wrote: untrusted, plain text, as in §9.5. Invokables given a row that does not 
 | `past`, `joinable` | `bool` | It is over; "Join" is there: from 15 minutes before the start to the end, with a link that is safe to open. |
 | `current` | `bool` | The chosen one. |
 | `groupEnd` | `bool` | The last all-day row of its day. |
-| `spokenName` | `QString` | "Weekly stand-up, 10:00 to 10:15, online", "Now, 09:48". |
+| `spokenName` | `QString` | As in the calendar's other views (§9.14): "Not answered. Supplier call. Tuesday 15 December, 12:00 to 12:30. Online."; "Now, 09:48". |
+| `struck` | `bool` | It was cancelled. |
+| `shape`, `colour` | `QString` | How its calendar looks, as in `CalendarView`; empty for what is no event. |
 
 | Member | Kind | Meaning |
 | --- | --- | --- |
 | `state` | `QString` property | `rows`, or a page instead: `loading`, `offline`, `failed` or `none` (no account has a calendar). |
-| `dateText` | `QString` property | "Tuesday 15 December". |
+| `dateText` | `QString` property | The first day: "Tuesday 15 December". |
 | `pageTitle`, `pageNote`, `pageAction`, `tryAgain()` | `QString` properties, invokable | The words of that page and its button, empty for none. |
 | `widestTime` | `QString` property | The longest `start` this clock can show ("00:00", "10:00 AM"), for the width of the column. |
-| `currentRow`, `selectRow(row)` | `int` property, invokable | -1 for none. `AgendaDetails` shows it. |
+| `currentRow`, `selectRow(row)` | `int` property, invokable | -1 for none. `EventDetails` (§9.14) looks at it in full, as at a result of a search. |
 | `nextRow(row, step)` | invokable, `int` | The next row that can be chosen (`event`, `all-day`, `more`), up (-1) or down (1); -1 for none. |
-| `isMore(row)`, `showMore(row)` | invokables | `showMore` puts the folded all-day events in the place of the row. |
+| `isMore(row)`, `showMore(row)` | invokables | A press opens the row itself: `showMore` puts the folded all-day events in the place of "2 more", and opens the form of what was written and not sent. |
 | `join(row)` | invokable | |
 | `setShown(shown)` | invokable | Somebody sees the list. That the calendar is open at all is said by `CalendarView.setShown` (§9.14). |
-| `revealRequested(row)` | signal | The row goes a third from the top: the present time when the agenda opens and on "Today", the meeting when the card opened it. |
-| `announcement(text)` | signal | For screen readers. |
-
-**`AgendaDetails`** (`QObject`): the chosen event.
-
-| Member | Kind | Meaning |
-| --- | --- | --- |
-| `state` | `QString` property | `none`, `event` or `gone` (it was cancelled or deleted while it was shown). |
-| `title`, `whenText`, `placeText`, `repeatsText` | `QString` properties | "Today, 10:00–10:15 · in 12 min", "Online, Microsoft Teams", "Every weekday". An empty line is not shown. |
-| `online` | `bool` property | As in `Agenda`. |
-| `joinable`, `join()`, `copyLink()` | `bool` property, invokables | There is a link that is safe to open, whatever the time. |
-| `peopleText` | `QString` property | "Mara Lindqvist invited 4 people"; empty when nobody was invited. |
-| `people` | `QAbstractListModel` property | Roles `name`, `initials`, `answer` (`organiser`, `accepted`, `tentative`, `declined`, `none`, or empty), `answerText`, `spokenName`: strings. At most 100, then a row "14 more" without the rest. |
-| `preview` | `QString` property | The first words of the description. |
-| `canMailEveryone`, `mailEveryone()` | `bool` property, invokable | A new mail to all of them but the user. |
-| `canOpenInBrowser`, `openInBrowser()` | `bool` property, invokable | |
-| `replaced()` | signal | Another event is shown: it starts at its top. |
+| `revealRequested(row)` | signal | The row goes a third from the top: the present time when the agenda opens and on "Today", the meeting when the card opened it or one comes back to the list, else the top. |
 | `announcement(text)` | signal | For screen readers. |
 
 **`NextMeeting`** (`QObject`): the card under the folders.
@@ -4834,7 +4824,7 @@ An answer with a smaller request number than the last one is old and dropped; th
 the interface.
 
 `CalendarScreen` can stand without some of its objects (`null`), and their lines, keys and panels are not there then. Its stand-ins in `app/qml/tests/mock/` have more than the tables below for that reason, and
-`tests/qml.rs` names what. The agenda view shows `Agenda` and `AgendaDetails` (§9.10), whose rows are known by keys of their own.
+`tests/qml.rs` names what. The agenda view shows `Agenda` (§9.10) with `EventDetails` beside it.
 
 **A change** is one act (`calendar::Act`) with what the user agreed to so far. The core does it, asks something first or says why not, and the bridge
 (`calendar_change.rs`) keeps that conversation: one at a time, the others wait for their turn, and an answer to an older request is none. What was agreed
@@ -4925,6 +4915,7 @@ It is a search as the box and the filters know one (§9.10, `Search`), and a lis
 | `title`, `start`, `end`, `place`, `online`, `past`, `current`, `groupEnd`, `spokenName` | | As in `Agenda` (§9.10). An event that lasts several days stands under its first. |
 | `overlap`, `joinable` | `QString`, `bool` | Always empty and false: only the agenda says them. |
 | `shape`, `colour` | `QString` | How its calendar looks. |
+| `struck` | `bool` | As in `Agenda`. |
 | `marks`, `placeMarks` | `QString` | What matched in the title and the place, as `start+length` pairs in UTF-16 units. |
 
 | Member | Kind | Meaning |

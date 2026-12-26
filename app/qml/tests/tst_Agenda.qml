@@ -3,7 +3,7 @@ import QtTest
 import MyMail
 import "mock" as Core
 
-// The agenda and the chosen event (DESIGN §3.15; ARCHITECTURE §9.10).
+// The agenda's list (DESIGN §3.15; ARCHITECTURE §9.10). The event beside it is in tst_Calendar and tst_EventPage.
 TestCase {
     id: testCase
 
@@ -20,14 +20,11 @@ TestCase {
             id: host
 
             property alias agenda: agenda
-            property alias details: details
             property alias list: list
             property alias pane: pane
             property int wanted: 0
-            property int backs: 0
 
             Core.Agenda { id: agenda }
-            Core.AgendaDetails { id: details }
             AgendaList {
                 id: list
 
@@ -36,13 +33,12 @@ TestCase {
                 agenda: agenda
                 onDetailsRequested: host.wanted += 1
             }
-            AgendaMeeting {
+            // What stands beside it.
+            Item {
                 id: pane
 
                 width: 640
                 height: 720
-                details: details
-                onBackRequested: host.backs += 1
             }
         }
     }
@@ -94,6 +90,17 @@ TestCase {
         verify(Qt.colorEqual(part(row(host, 3), "agendaNow").color, Theme.accent))
         compare(row(host, 3).Accessible.name, "Now, 09:48")
         compare(row(host, 0).Accessible.role, Accessible.Heading)
+    }
+
+    // A meeting that was cancelled is struck through as long as it is there, and so is one that lasts all day.
+    function test_what_was_cancelled() {
+        const host = make()
+        for (const at of [1, 4]) {
+            const title = part(row(host, at), "agendaTitle")
+            verify(!title.font.strikeout)
+            host.agenda.setProperty(at, "struck", true)
+            verify(title.font.strikeout)
+        }
     }
 
     // The times have one column, and a longer clock makes it wider in every row.
@@ -260,23 +267,10 @@ TestCase {
         host.agenda.page("failed")
         tryVerify(() => part(host.list, "emptyPictureAction").activeFocus)
         // Not when it was somewhere else.
-        host.pane.focusPane(Qt.TabFocusReason)
+        host.pane.forceActiveFocus(Qt.TabFocusReason)
         host.agenda.fill()
         wait(0)
         verify(host.pane.activeFocus && !list.activeFocus)
-    }
-
-    function test_the_details_of_nothing_have_the_keyboard_in_sight() {
-        const host = make()
-        host.pane.focusPane(Qt.TabFocusReason)
-        const words = part(host.pane, "agendaMeetingWords")
-        verify(words.visible && words.activeFocus && part(words, "focusRing").visible)
-        compare(words.Accessible.name, "Select a meeting to see its details")
-        host.details.fill()
-        tryVerify(() => part(host.pane, "detailsJoin").activeFocus || part(host.pane, "agendaScroller").activeFocus)
-        host.details.state = "gone"
-        tryVerify(() => words.activeFocus)
-        compare(words.Accessible.name, "This meeting isn't in your calendar any more.")
     }
 
     // The core tells the time only while the agenda is seen.
@@ -285,87 +279,6 @@ TestCase {
         host.list.visible = false
         host.list.visible = true
         compare(host.agenda.calls, ["setShown false", "setShown true"])
-    }
-
-    function test_the_details() {
-        const host = make()
-        verify(part(host.pane, "agendaNoEvent").visible)
-        verify(!part(host.pane, "agendaScroller").visible)
-        host.details.fill()
-        waitForRendering(host.pane)
-        verify(!part(host.pane, "agendaNoEvent").visible)
-        compare(part(host.pane, "agendaDetailsTitle").text, "Weekly stand-up")
-        compare(part(part(host.pane, "detailsWhen"), "factWords").text, "Today, 10:00–10:15 · in 12 min")
-        compare(part(host.pane, "detailsPlace").glyph, "video")
-        host.details.repeatsText = ""
-        verify(!part(host.pane, "detailsRepeats").visible)
-        compare(part(host.pane, "personAnswer").text, "Organiser")
-        host.details.state = "gone"
-        compare(part(host.pane, "agendaNoEvent").text, "This meeting isn't in your calendar any more.")
-    }
-
-    function test_the_acts_of_the_details() {
-        const host = make()
-        host.details.fill()
-        waitForRendering(host.pane)
-        host.pane.focusPane(Qt.TabFocusReason)
-        verify(part(host.pane, "detailsJoin").activeFocus)
-        keyClick(Qt.Key_Return)
-        tryCompare(host.details, "calls", ["join"])
-        const copy = part(host.pane, "detailsCopyLink")
-        const width = copy.width
-        mouseClick(copy)
-        compare(copy.text, "Copied")
-        compare(copy.width, width)
-        mouseClick(part(host.pane, "mailEveryone"))
-        mouseClick(part(host.pane, "openInBrowser"))
-        compare(host.details.calls, ["join", "copyLink", "mailEveryone", "openInBrowser"])
-        keyClick(Qt.Key_Escape)
-        compare(host.backs, 1)
-    }
-
-    // Nobody was invited, so nothing stands at the left of the bar.
-    function test_the_button_at_the_right_stands_in_the_middle_alone_too() {
-        const host = make()
-        host.details.fill()
-        const bar = part(host.pane, "agendaToolbar")
-        const button = part(host.pane, "openInBrowser")
-        const middle = () => button.mapToItem(bar, 0, button.height / 2).y
-        for (const several of [true, false]) {
-            host.details.canMailEveryone = several
-            waitForRendering(host.pane)
-            compare(part(host.pane, "mailEveryone").visible, several)
-            fuzzyCompare(middle(), bar.height / 2, 0.5)
-        }
-    }
-
-    function test_narrow_details() {
-        const host = make()
-        host.details.fill()
-        host.pane.width = 260
-        waitForRendering(host.pane)
-        verify(!part(host.pane, "openInBrowser").visible)
-        verify(part(host.pane, "openInBrowserIcon").visible)
-        const name = part(host.pane, "personName")
-        verify(name.width > 40)
-        verify(!part(host.pane, "agendaDetailsTitle").truncated)
-    }
-
-    function test_the_details_scroll_with_the_keys() {
-        const host = make()
-        host.details.fill()
-        host.details.joinable = false
-        host.pane.height = 240
-        waitForRendering(host.pane)
-        const scroller = part(host.pane, "agendaScroller")
-        host.pane.focusPane(Qt.TabFocusReason)
-        verify(scroller.activeFocus)
-        keyClick(Qt.Key_Down)
-        compare(scroller.contentY, Theme.space40)
-        keyClick(Qt.Key_End)
-        compare(scroller.contentY, scroller.contentHeight - scroller.height)
-        host.details.replaced()
-        compare(scroller.contentY, 0)
     }
 
     function test_long_and_right_to_left_titles() {

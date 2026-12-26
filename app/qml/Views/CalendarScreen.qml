@@ -16,9 +16,8 @@ FocusScope {
     required property var agenda
     required property var date
     // The other parts are there with what they stand for: without one, its lines, keys and panels aren't either.
-    // `EventDetails` of the chosen event, or `AgendaDetails` for the agenda alone; `CalendarZones` and `CalendarTarget`.
+    // `EventDetails` of the chosen event; `CalendarZones` and `CalendarTarget`.
     property var details: null
-    property var agendaDetails: null
     property var zones: null
     property var target: null
     // `MeetingProposal`: another time for somebody else's meeting.
@@ -154,7 +153,6 @@ FocusScope {
         height: implicitHeight
         calendar: screen.calendar
         narrow: screen.narrow
-        goes: !screen.isAgenda || screen.agendaDetails === null
         hasZones: screen.zones !== null
         hasSettings: screen.hasSettings
         onDateRequested: (button, byKeyboard) => datePanel.show(button, byKeyboard)
@@ -264,8 +262,7 @@ FocusScope {
             readonly property bool lastByKeyboard: (item as EventPage)?.lastByKeyboard ?? false
 
             function focusPage(reason: int) {
-                (item as EventPage)?.focusPage(reason);
-                (item as AgendaMeeting)?.focusPane(reason)
+                (item as EventPage)?.focusPage(reason)
             }
             function goBack() {
                 if (!screen.goBack(Qt.TabFocusReason))
@@ -277,8 +274,10 @@ FocusScope {
             anchors.right: parent.right
             width: screen.agendaBeside ? parent.width - agendaList.width - Theme.borderWidth : parent.width
             visible: screen.isList && steps.secondShown
-            // The agenda's own rows have details of their own.
-            sourceComponent: screen.agendaDetails !== null && !screen.isSearch ? meetingPage : screen.details !== null ? eventPage : null
+            sourceComponent: screen.details !== null ? eventPage : null
+
+            // Beside its list the page has no way back of its own: `Esc` goes to the list all the same.
+            Keys.onEscapePressed: goBack()
         }
     }
     Component {
@@ -294,18 +293,6 @@ FocusScope {
             onBackRequested: agendaEvent.goBack()
         }
     }
-    Component {
-        id: meetingPage
-
-        AgendaMeeting {
-            objectName: "meetingArea"
-            focus: true
-            details: screen.agendaDetails
-            backText: screen.canGoBack ? "Back to Agenda" : ""
-            onBackRequested: agendaEvent.goBack()
-        }
-    }
-
     EmptyPicture {
         id: page
 
@@ -555,6 +542,23 @@ FocusScope {
         return false
     }
 
+    // The keys that act on the event a row of the agenda or of the results stands for: as its page beside them does.
+    readonly property bool isOnListed: isList && details !== null && list.rowsFocused && list.agenda.currentRow >= 0
+    readonly property list<string> listedActions: ["delete", "move-to-calendar", "open-window"]
+    function runInList(action: string): bool {
+        if (!editable || !listedActions.includes(action))
+            return false
+        // What it asks opens over the list, not at the button of the page that was pressed last.
+        const page = agendaEvent.item as EventPage
+        if (page)
+            page.lastButton = null
+        if (action === "move-to-calendar")
+            details.moveToCalendar()
+        else
+            details.act(action === "delete" ? "delete" : "window")
+        return true
+    }
+
     // `Enter` put down what was held last, and it is still pressed: what opens because of that waits for another one.
     property bool droppedByEnter: false
     property bool enterIsDown: false
@@ -577,6 +581,8 @@ FocusScope {
         const calendar = screen.calendar
         const plain = event.modifiers & ~Qt.KeypadModifier
         const grid = hours.activeFocus || month.activeFocus
+        if (isOnListed)
+            return runInList(actionOf(event))
         if (!grid)
             return false
         const action = actionOf(event)
@@ -619,6 +625,8 @@ FocusScope {
         const action = actionOf(event)
         if (action === "new-event" || action === "new-meeting")
             return editable
+        if (isOnListed && editable && listedActions.includes(action))
+            return true
         return action !== "" && (hours.activeFocus || month.activeFocus || isAnywhere(action))
     }
 

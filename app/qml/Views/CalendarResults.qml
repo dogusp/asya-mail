@@ -13,6 +13,8 @@ FocusScope {
     required property var dates
 
     readonly property alias start: filterRow
+    readonly property alias rowsFocused: list.rowsFocused
+    readonly property var agenda: search
 
     signal boxRequested()
     // The search was closed: the view is back, and the keyboard with it.

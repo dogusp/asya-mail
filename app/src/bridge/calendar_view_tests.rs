@@ -133,13 +133,17 @@ fn every_step_is_a_request_of_its_own() {
     assert_eq!(run.asked(), Some((5, View::WorkWeek, Goal::Day(day(24)))));
     run.logic.show_view("nonsense");
     assert_eq!(run.asked(), None);
-    // The agenda has the coming days and no others.
+    // The agenda begins with today, goes on like the others and to a day that is named.
     run.logic.show_view("agenda");
     assert_eq!(run.asked(), Some((6, View::Agenda, Goal::Today)));
     run.logic.go(1, By::View);
-    assert_eq!(run.asked(), None);
+    let later = Goal::Go {
+        direction: Direction::Later,
+        by: By::View,
+    };
+    assert_eq!(run.asked(), Some((7, View::Agenda, later)));
     run.logic.go_to(day(24));
-    assert_eq!(run.asked(), Some((7, View::Day, Goal::Day(day(24)))));
+    assert_eq!(run.asked(), Some((8, View::Agenda, Goal::Day(day(24)))));
 }
 
 #[test]

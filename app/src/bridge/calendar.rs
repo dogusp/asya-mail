@@ -10,6 +10,7 @@ use cxx_qt_lib::{
 use my_mail_core::calendar::{Act, By, CalendarChange, CalendarCommand, Key, Wall};
 use my_mail_core::{CalendarId, Command, Day, Event, SettingChange, Timestamp};
 
+use super::agenda::qobject::Agenda;
 use super::calendar_change_text::Doing;
 use super::calendar_rows::{DayFace, Piece};
 use super::calendar_search::qobject::CalendarSearch;
@@ -659,9 +660,9 @@ macro_rules! show {
 /// Shows an event the user came to from outside of the calendar: the card, or a reminder.
 pub(crate) fn show_event(key: Key, day: Option<Day>) {
     match (key, day) {
-        (Key::Old(event), _) => {
+        (key @ Key::Old(_), _) => {
             hub::calendar_view(qobject::CalendarView::show_agenda);
-            hub::agenda(move |agenda| agenda.open_at(&event));
+            hub::agenda(move |agenda| agenda.open_at(key));
         }
         (key, Some(day)) => hub::calendar_view(move |view| view.show_chosen(key, day)),
         (_, None) => hub::calendar_view(qobject::CalendarView::show_agenda),
@@ -912,6 +913,9 @@ impl qobject::CalendarView {
     fn show_view(self: Pin<&mut Self>, view: &QString) {
         let view = view.to_string();
         self.leave_for(|logic| logic.show_view(&view));
+        if view == "agenda" {
+            hub::agenda(Agenda::open_today);
+        }
     }
 
     fn go(self: Pin<&mut Self>, step: i32) {
@@ -929,6 +933,8 @@ impl qobject::CalendarView {
 
     fn go_today(self: Pin<&mut Self>) {
         self.leave_for(CalendarLogic::go_today);
+        // These days may be the ones on the screen: the agenda goes back to the present time all the same.
+        hub::agenda(Agenda::open_today);
     }
 
     fn taller_hours(self: Pin<&mut Self>, step: i32) {

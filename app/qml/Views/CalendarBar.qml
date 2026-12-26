@@ -14,8 +14,6 @@ Item {
     property bool narrow: false
 
     // What other parts of the calendar show.
-    // The days can go on; the agenda's are the coming ones where the core knows no others.
-    property bool goes: true
     // There is a second time zone to choose, and a week to set.
     property bool hasZones: true
     property bool hasSettings: true
@@ -76,7 +74,6 @@ Item {
         iconName: "chevron-left"
         text: "Earlier"
         shortcut: Session.placeKey("calendar", "earlier")
-        enabled: bar.goes
         onClicked: bar.calendar.go(-1)
     }
     IconButton {
@@ -89,7 +86,6 @@ Item {
         iconName: "chevron-right"
         text: "Later"
         shortcut: Session.placeKey("calendar", "later")
-        enabled: bar.goes
         onClicked: bar.calendar.go(1)
     }
 

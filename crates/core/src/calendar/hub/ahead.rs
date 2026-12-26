@@ -19,7 +19,7 @@ use crate::agenda::clock::Clock;
 use crate::agenda::{AsOf, Known, LinkText, join, kept_events};
 use crate::calendar::ahead::{
     self, Card, CardContent, Coming, Held, Mark, Marks, MissedReminder, Note, RemindAct, Reminder,
-    Reminding, Ring, ToMark,
+    Reminding, Ring, ToMark, Today,
 };
 use crate::calendar::clients::Client;
 use crate::calendar::shown::{self, Here};
@@ -110,6 +110,7 @@ pub(super) struct Ahead {
     told_at: Vec<Timestamp>,
     /// What rings and the desktop was only told the number of.
     left: Vec<u64>,
+    today: Option<Today>,
     card: Option<Card>,
     reminder: Option<Reminder>,
     missed: Vec<MissedReminder>,
@@ -141,6 +142,7 @@ impl Ahead {
             on_desktop: Vec::new(),
             told_at: Vec::new(),
             left: Vec::new(),
+            today: None,
             card: None,
             reminder: None,
             missed: Vec::new(),
@@ -250,10 +252,17 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         state.tell_desktop(&rang, here);
         let known = self.known(&self.ahead.not_here, &self.ahead.kept_at, here.now);
         let shows = matches!(known, Known::Current | Known::AsOf { .. });
-        let (content, counted) = if shows && shows_card {
+        // The status bar counts with the card, also for whoever doesn't want that one.
+        let (content, counted) = if shows {
             ahead::card(&self.ahead.events, here)
         } else {
             (CardContent::Hidden, None)
+        };
+        let today = shows.then(|| ahead::today(&self.ahead.events, &content, here));
+        let content = if shows_card {
+            content
+        } else {
+            CardContent::Hidden
         };
         let card = Card {
             as_of: match known {
@@ -275,6 +284,10 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
             next = next.min(Timestamp::from_unix_millis(minute * MINUTE));
         }
         let mut news = Vec::new();
+        if state.today != today {
+            state.today = today;
+            news.push(CalendarEvent::Today(today));
+        }
         if state.card.as_ref() != Some(&card) {
             state.card = Some(card.clone());
             news.push(CalendarEvent::Card(card));
@@ -307,6 +320,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         });
         let (reminder, missed) = (state.reminder.clone(), state.missed.clone());
         let more = state.more.clone();
+        self.emit(CalendarEvent::Today(state.today));
         self.emit(CalendarEvent::Card(card));
         self.emit(CalendarEvent::Reminder(reminder.map(Box::new)));
         self.emit(CalendarEvent::Missed(missed));

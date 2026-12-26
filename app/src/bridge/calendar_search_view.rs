@@ -2,7 +2,7 @@
 
 use my_mail_core::calendar::{
     CalendarCommand, CalendarEvent, EventDates, EventSearch, EventsFound, FoundRow, Key,
-    ListedCalendar, RecentsAct, View, Wall,
+    ListedCalendar, Meaning, RecentsAct, View, Wall,
 };
 use my_mail_core::{CalendarId, Day, Event, EventPhase, OccurrenceTime};
 
@@ -65,6 +65,7 @@ pub(crate) struct Line {
     pub(crate) colour: &'static str,
     pub(crate) marks: String,
     pub(crate) place_marks: String,
+    pub(crate) struck: bool,
 }
 
 impl Line {
@@ -89,6 +90,7 @@ impl Line {
             colour: "",
             marks: String::new(),
             place_marks: String::new(),
+            struck: false,
         }
     }
 
@@ -335,8 +337,13 @@ impl CalendarSearchView {
         }
         let is_same = text.trim() == self.text.trim();
         text.clone_into(&mut self.text);
+        let begins = !self.runs;
         if !is_same {
             self.ask();
+        }
+        if begins && self.runs {
+            // The event beside the agenda is none of the results.
+            self.effects.push(Effect::LookAway);
         }
     }
 
@@ -526,6 +533,7 @@ impl CalendarSearchView {
             colour: row.look.colour(),
             marks: found.title_marks.clone(),
             place_marks: found.place_marks.clone(),
+            struck: row.meaning == Meaning::Cancelled,
             id,
         }
     }

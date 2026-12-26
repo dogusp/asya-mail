@@ -8,6 +8,7 @@ use cxx_qt_lib::{QString, QStringList, QVariant};
 use my_mail_core::calendar::{CalendarEvent, Wall};
 use my_mail_core::{Command, Day, Event, Timestamp};
 
+use super::agenda::qobject::Agenda;
 use super::calendar::qt_index;
 use super::calendar_search_view::{CalendarSearchView, Effect, FILTER_IDS, Face, Line};
 use super::event_details::qobject::EventDetails;
@@ -197,7 +198,7 @@ pub mod qobject {
 }
 
 /// Those of the agenda, then how its calendar looks and what matched.
-const ROLES: [&str; 16] = [
+const ROLES: [&str; 17] = [
     "kind",
     "title",
     "start",
@@ -214,6 +215,7 @@ const ROLES: [&str; 16] = [
     "colour",
     "marks",
     "placeMarks",
+    "struck",
 ];
 
 fn cell(line: &Line, role: &str) -> QVariant {
@@ -235,6 +237,7 @@ fn cell(line: &Line, role: &str) -> QVariant {
         "colour" => text(line.colour),
         "marks" => text(&line.marks),
         "placeMarks" => text(&line.place_marks),
+        "struck" => QVariant::from(&line.struck),
         _ => QVariant::default(),
     }
 }
@@ -358,7 +361,11 @@ impl qobject::CalendarSearch {
                 Effect::Look(key) => {
                     hub::event_details(move |details| details.look_in_full(key));
                 }
-                Effect::LookAway => hub::event_details(EventDetails::look_away),
+                Effect::LookAway => {
+                    hub::event_details(EventDetails::look_away);
+                    // Under a search that is over the agenda has its own choice again.
+                    hub::agenda(Agenda::look_again);
+                }
                 Effect::FromTheTop => self.as_mut().reveal_requested(0),
                 Effect::Announce(words) => self.as_mut().announcement(QString::from(&words)),
             }
