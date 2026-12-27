@@ -35,7 +35,7 @@ export MACOSX_DEPLOYMENT_TARGET=14.4
 python=${PYTHON:-python3}
 
 work=$out/work
-app=$work/image/Asya Mail.app
+app="$work/image/Asya Mail.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 
 # No path of this machine in the programs.
