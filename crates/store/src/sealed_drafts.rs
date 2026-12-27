@@ -192,8 +192,10 @@ pub(crate) fn leave_behind(
     )?;
     for file in &row.files {
         if file.server_id.is_some() || file.asked {
-            // Only its content tells whether one that arrives is this one. Of a draft that is encrypted now no readable copy stays for that.
-            let kept = !is_secret && file.server_id.is_none();
+            // Only its content tells whether one that arrives is this one. Of a draft that is encrypted now no readable copy stays for that:
+            // its sum has to do.
+            let is_unknown = file.server_id.is_none();
+            let kept = !is_secret && is_unknown;
             db.run(
                 "INSERT INTO draft_files (draft_id, name, media_type, size, content_id, server_id, asked, stored, sha256) \
                  VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
@@ -206,7 +208,7 @@ pub(crate) fn leave_behind(
                     file.server_id.as_ref().map(my_mail_model::ServerId::as_str),
                     file.asked,
                     file.stored.as_ref().filter(|_| kept),
-                    file.sha256.filter(|_| kept)
+                    file.sha256.filter(|_| is_unknown)
                 ],
             )?;
         }
@@ -217,8 +219,8 @@ pub(crate) fn leave_behind(
     Ok(Some(left))
 }
 
-/// What was left behind of this draft before keeps no readable copy of a file any more; the names of the copies. Without them one that
-/// arrives at the server after all may not be known as ours: then the draft there stays, and the user is told.
+/// What was left behind of this draft before keeps no readable copy of a file any more; the names of the copies. Their sums stay: by them
+/// one that arrives at the server after all is known as ours, and goes from there with its draft.
 fn forget_files_left(db: Db<'_>, id: DraftId) -> Result<Vec<String>, StoreError> {
     let of_them = "draft_id IN (SELECT id FROM drafts WHERE left_for = ?1 AND dropped = 1) AND stored IS NOT NULL";
     let gone = db.all(
@@ -227,7 +229,7 @@ fn forget_files_left(db: Db<'_>, id: DraftId) -> Result<Vec<String>, StoreError>
         |row| row.get(0),
     )?;
     db.run(
-        &format!("UPDATE draft_files SET stored = NULL, sha256 = NULL WHERE {of_them}"),
+        &format!("UPDATE draft_files SET stored = NULL WHERE {of_them}"),
         [id.raw()],
     )?;
     Ok(gone)

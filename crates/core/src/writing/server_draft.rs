@@ -1235,7 +1235,11 @@ impl<M: Mailbox> Courier<M> {
             return Ok(false);
         }
         let own = file.server_id.as_ref();
-        let ours = if let Some(stored) = file.stored.clone() {
+        // What was sent was compared with this sum. The copy goes when the draft is encrypted, perhaps at this moment, and the sum stays.
+        let sum = file.sha256.filter(|_| file.sealed_size.is_none());
+        let ours = if sum.is_some() {
+            sum
+        } else if let Some(stored) = file.stored.clone() {
             let store = self.store.clone();
             blocking(move || {
                 let mut hash = Sha256::new();

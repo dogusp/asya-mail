@@ -112,6 +112,82 @@ async fn moved_to_another_account_and_encrypted_then_nothing_readable_stays_ther
     nothing_on_disk(&bench);
 }
 
+/// The file is there and its answer is still under way when "Encrypt" is pressed: nobody here knows which attachment it became, and
+/// its readable copy is gone from here.
+#[tokio::test]
+async fn encrypted_while_a_file_is_on_its_way_nothing_readable_stays_there() {
+    let mut bench = Bench::new().await;
+    bench.locks.with(&[SAM]);
+    let compose = bench.written(WORDS).await;
+    bench.saved(compose).await;
+    let upload = "POST /messages/m1/attachments";
+    bench.graph.fail(upload, Fault::DoneAndSilent);
+    bench.attach(compose, "plan.txt", FILE);
+    bench.graph.struck(upload).await;
+    protect(&bench, compose, MailProtection::Encrypted);
+    kept_here(&mut bench, compose).await;
+    is_erased(&bench, 1).await;
+    nothing_on_disk(&bench);
+}
+
+/// A file of the same name that another device put into it meanwhile is not ours: the draft stays there, and the user is told.
+#[tokio::test]
+async fn encrypted_while_a_file_is_on_its_way_what_somebody_else_added_stays() {
+    let mut bench = Bench::new().await;
+    bench.locks.with(&[SAM]);
+    let compose = bench.written(WORDS).await;
+    bench.saved(compose).await;
+    let upload = "POST /messages/m1/attachments";
+    bench.graph.fail(upload, Fault::DoneAndSilent);
+    bench.attach(compose, "plan.txt", FILE);
+    bench.graph.struck(upload).await;
+    bench.graph.elsewhere(|mails| {
+        for mail in mails.values_mut() {
+            for file in &mut mail.files {
+                file.bytes = b"theirs".to_vec();
+            }
+        }
+    });
+    protect(&bench, compose, MailProtection::Encrypted);
+    bench
+        .find(|event| matches!(event, WritingEvent::Notice(Notice::OtherKept { .. })).then_some(()))
+        .await;
+    assert!(bench.graph.mails().iter().all(|mail| !mail.is_gone));
+}
+
+/// The same for what stays at the first account: the copy of the file here goes while the draft there is looked at.
+#[tokio::test]
+async fn moved_while_a_file_is_on_its_way_and_encrypted_nothing_readable_stays_there() {
+    let mut bench = Bench::new().await;
+    bench.locks.with(&[SAM]);
+    let second = bench.second_account().await;
+    let compose = bench.written(WORDS).await;
+    bench.saved(compose).await;
+    let upload = "POST /messages/m1/attachments";
+    bench.graph.fail(upload, Fault::DoneAndSilent);
+    bench.attach(compose, "plan.txt", FILE);
+    bench.graph.struck(upload).await;
+    bench
+        .graph
+        .slow("GET /messages/m1", std::time::Duration::from_secs(1));
+    bench.send(WritingCommand::SetAccount {
+        compose,
+        account: second,
+    });
+    bench.state(compose, |state| state.account == second).await;
+    protect(&bench, compose, MailProtection::Encrypted);
+    kept_here(&mut bench, compose).await;
+    let is_so = async || {
+        let mails = bench.graph.mails();
+        let mut readable = mails.iter().filter(|mail| inside(mail).is_none());
+        readable.all(|mail| mail.is_gone)
+    };
+    bench
+        .until("nothing readable is there any more", is_so)
+        .await;
+    nothing_on_disk(&bench);
+}
+
 /// Another device put it into Deleted Items before. It is as readable there.
 #[tokio::test]
 async fn what_lies_in_deleted_items_is_erased_too() {

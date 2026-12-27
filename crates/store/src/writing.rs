@@ -177,7 +177,8 @@ pub struct DraftFile {
     pub content_id: Option<String>,
     /// The copy on this computer ([`Store::open_draft_file`]).
     pub stored: Option<String>,
-    /// The sum of the copy's bytes when it was made ([`Copied::sha256`]); `None` for one that is older than these sums.
+    /// The sum of the copy's bytes when it was made ([`Copied::sha256`]); `None` for one that is older than these sums. It may outlive
+    /// the copy in a draft that was left behind when an encrypted one took its place.
     pub sha256: Option<[u8; 32]>,
     /// The attachment on the server.
     pub server_id: Option<ServerId>,

@@ -1,5 +1,6 @@
 use my_mail_model::{AccountId, DisplayName, SafeFileName, ServerId};
 use rusqlite::Connection;
+use sha2::{Digest, Sha256};
 use tempfile::TempDir;
 
 use super::*;
@@ -229,6 +230,25 @@ async fn the_readable_copy_at_the_server_is_left_to_be_deleted_for_good_once() {
     assert_eq!(again.await.unwrap().unwrap().left, None);
 }
 
+/// An upload that had no answer yet when it was encrypted: its content is gone from here, and its sum tells which one it is.
+#[tokio::test]
+async fn of_a_file_that_may_arrive_only_the_sum_stays() {
+    let (_root, store, id) = draft(Some("m1")).await;
+    let one = store.add_draft_file(id, file(Some(copy(&store, b"secret")), false));
+    let one = one.await.unwrap().unwrap();
+    store.draft_file_asked(one).await.unwrap();
+    let new = sealed(b"closed", vec![sealed_file(&store, one, b"shut")]);
+    let written = store.write_protected(id, new).await.unwrap().unwrap();
+    let left = store.draft(written.left.unwrap()).await.unwrap().unwrap();
+    let [file] = left.files.as_slice() else {
+        panic!("{:?}", left.files);
+    };
+    let sum = Some(Sha256::digest(b"secret").into());
+    assert!(file.asked && file.server_id.is_none());
+    assert_eq!((&file.stored, file.sha256), (&None, sum));
+    assert_eq!(with_bytes(&store, "secret"), Vec::<String>::new());
+}
+
 #[tokio::test]
 async fn a_new_one_can_be_encrypted_before_anything_was_written() {
     let (_root, store, id) = draft(None).await;
@@ -319,7 +339,8 @@ async fn what_a_signed_one_left_behind_keeps_nothing_readable_once_it_is_encrypt
     store.write_protected(id, new).await.unwrap().unwrap();
     let row = store.draft(left).await.unwrap().unwrap();
     assert!(row.dropped && row.erase);
-    assert!(row.files[0].stored.is_none() && row.files[0].sha256.is_none());
+    let sum = Some(Sha256::digest(b"secret").into());
+    assert_eq!((&row.files[0].stored, row.files[0].sha256), (&None, sum));
     assert_eq!(with_bytes(&store, "secret"), Vec::<String>::new());
 }
 
