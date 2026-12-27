@@ -681,6 +681,8 @@ async fn the_user_can_pause_and_stop_it() {
     bench.ends(other, ImportState::Done).await;
     let sent = server.state().puts;
     assert!(sent < 20, "{sent}");
+    // Two may have come before the pause: the second is not taken for one that comes after it.
+    let _ = tokio::time::timeout(Duration::ZERO, server.reached.notified()).await;
     server.state().is_held = true;
     bench.send(ImportCommand::GoOn(import));
     server.reached.notified().await;
