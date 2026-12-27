@@ -53,9 +53,9 @@ looks and works the same on every desktop, on Wayland and on X11. It works with
 Microsoft 365 and Outlook.com, Gmail and Google Workspace, Yahoo, iCloud,
 Fastmail, and any other server with IMAP and SMTP.
 
-Asya Mail talks to your mail provider directly: no server of ours, no telemetry,
-no ads. Your sign-in stays in your system's keyring. Formatted mail is cleaned
-before it is shown, and shown inside a sandbox.
+Asya Mail talks to your mail provider directly: no server of ours, no
+telemetry, no ads. Your sign-in stays in your system's keyring. Formatted mail
+is cleaned before it is shown, and shown inside a sandbox.
 
 %prep
 %autosetup -c
