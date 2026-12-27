@@ -32,7 +32,7 @@ QtObject {
             return
         record("leaveKeyring")
         warnsOfQuestion = false
-        keyringText = "Your system's keyring is locked, so my-mail can't sign in. What is on this computer can be read; changes are kept."
+        keyringText = "Your system's keyring is locked, so Asya Mail can't sign in. What is on this computer can be read; changes are kept."
     }
     // The system's window was closed again.
     function actOnKeyring() {

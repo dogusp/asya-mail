@@ -78,7 +78,7 @@ Dialog {
             textStyle: Label.Paragraph
             tone: Label.Soft
             wrapMode: Text.Wrap
-            text: "Microsoft warns that changing rules outside Outlook can delete two kinds of rules. my-mail isn't shown them, so it can't keep them for you:"
+            text: "Microsoft warns that changing rules outside Outlook can delete two kinds of rules. Asya Mail isn't shown them, so it can't keep them for you:"
         }
 
         Point {

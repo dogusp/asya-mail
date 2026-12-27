@@ -64,7 +64,7 @@ ListModel {
         spoken = groups.map(line => line.join(", "))
         groupsNote = long ? "Another program may group them differently. The letters and digits are the same." : ""
         title = long ? "Trust Example Ltd's certificate?" : next === "show" ? "Mateo's key" : "Is this Mateo's key?"
-        message = long ? "my-mail then trusts every certificate Example Ltd has issued: who signed, and who can read what you encrypt. "
+        message = long ? "Asya Mail then trusts every certificate Example Ltd has issued: who signed, and who can read what you encrypt. "
                          + "Do this only if your company gave you this file, and compare the groups with the ones it tells you."
                 : next === "show" ? "Compared on 20 October, used until 3 December"
                 : "Call Mateo and read the ten groups to each other. They see the same in their program, under “fingerprint”."
@@ -94,7 +94,7 @@ ListModel {
         personNote = "2 keys"
         personKeys = [{ name: "New key", text: "First seen today at 09:41", icon: "key", action: "Compare…" },
                       { name: "Older key", text: "Compared on 20 October, used until 3 December", icon: "check", action: "Show" }]
-        personHint = "Until you compare the new key, my-mail asks before it encrypts to Mateo."
+        personHint = "Until you compare the new key, Asya Mail asks before it encrypts to Mateo."
         alwaysText = "Always encrypt to Mateo"
         always = false
         person = get(row).name

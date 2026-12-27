@@ -215,7 +215,7 @@ jobs:
       - name: Check them
         run: cd dist && sha256sum --check --strict SHA256SUMS
 
-      # That these files came out of this workflow, at this commit. Anybody can ask: gh attestation verify <file> --repo dogusp/my-mail
+      # That these files came out of this workflow, at this commit. Anybody can ask: gh attestation verify <file> --repo dogusp/asya-mail
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-checksums: dist/SHA256SUMS
@@ -226,5 +226,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
-            --title "my-mail ${GITHUB_REF_NAME#v}" --notes-file notes.md \
-            dist/my-mail* dist/SHA256SUMS
+            --title "Asya Mail ${GITHUB_REF_NAME#v}" --notes-file notes.md \
+            dist/asya-mail* dist/SHA256SUMS

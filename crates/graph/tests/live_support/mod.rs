@@ -17,7 +17,7 @@ use my_mail_graph::{AccessTokens, GraphClient, GraphConfig};
 use serde_json::{Value, json};
 use url::Url;
 
-pub(crate) const PREFIX: &str = "my-mail live test";
+pub(crate) const PREFIX: &str = "Asya Mail live test";
 pub(crate) const GRAPH: &str = "https://graph.microsoft.com/v1.0";
 
 /// Whether live tests were asked for.

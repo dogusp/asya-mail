@@ -206,7 +206,7 @@ TestCase {
         verify(!open.visible && !box.visible && !sign.visible)
         mouseClick(find(h, "askNewest"))
         compare(h.about.calls, ["enter", "ask"])
-        h.about.show("news", "my-mail 1.1.0 is out, released on 14 February 2027",
+        h.about.show("news", "Asya Mail 1.1.0 is out, released on 14 February 2027",
                      "Download the .deb there and open it with your software app. Your accounts and mail stay.",
                      "Check again", "Open its page")
         verify(open.visible && box.visible && sign.visible)

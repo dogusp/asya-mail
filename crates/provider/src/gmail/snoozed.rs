@@ -26,8 +26,8 @@ const NAMES: u32 = 20;
 
 /// The names for the label, the best first. The second kind says whose it is, as it stands beside another of the first.
 pub(crate) fn names() -> impl Iterator<Item = String> {
-    let others = (2..=NAMES).map(|number| format!("{SNOOZED} (my-mail {number})"));
-    [SNOOZED.to_owned(), format!("{SNOOZED} (my-mail)")]
+    let others = (2..=NAMES).map(|number| format!("{SNOOZED} (Asya Mail {number})"));
+    [SNOOZED.to_owned(), format!("{SNOOZED} (Asya Mail)")]
         .into_iter()
         .chain(others)
 }

@@ -40,7 +40,7 @@ use my_mail_google::{
 use my_mail_ical::{CalendarTime, Email, Frequency, Label, Rule};
 use my_mail_model::Timestamp;
 
-const PREFIX: &str = "my-mail live test";
+const PREFIX: &str = "Asya Mail live test";
 const ZONE: &str = "Europe/Berlin";
 
 /// The refresh token stays in memory.

@@ -544,7 +544,7 @@ fn what_cannot_be_read_is_never_a_form() {
     bench.told(failed);
     let face = bench.face();
     assert_eq!(face.state, "not-allowed");
-    assert_eq!(face.page_title, "Work doesn't let my-mail change this");
+    assert_eq!(face.page_title, "Work doesn't let Asya Mail change this");
     assert_eq!(face.page_action, "Open Outlook on the web");
     let window = ParentWindow::none();
     assert_eq!(
@@ -707,7 +707,7 @@ fn what_became_of_a_save_is_not_claimed_before_it_is_known() {
     bench.told(page(|_| {}));
     assert_eq!(bench.view.save().len(), 1);
     bench.told(page(|page| page.saving = true));
-    let unsure = "my-mail isn't sure your last change was saved.";
+    let unsure = "Asya Mail isn't sure your last change was saved.";
     let effects = bench.told(page(|page| page.in_doubt = true));
     assert_eq!(effects, [Effect::Announce(unsure.to_owned())]);
     let face = bench.face();

@@ -57,7 +57,7 @@ pub(crate) fn place_maximise(window: u64, [left, top, width, height]: [i32; 4]) 
 /// The taskbar puts our windows under the icon of the Start menu.
 pub(crate) fn name_program() {
     if let Err(error) = my_mail_system::taskbar::name_program(crate::APP_ID) {
-        tracing::warn!(%error, "the taskbar has another name for my-mail");
+        tracing::warn!(%error, "the taskbar has another name for Asya Mail");
     }
 }
 

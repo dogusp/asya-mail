@@ -351,7 +351,7 @@ async fn messages(slot: LiveTestSlot) {
             "/me/messages",
             json!({
                 "subject": subject,
-                "body": { "contentType": "Text", "content": "my-mail live test" },
+                "body": { "contentType": "Text", "content": "Asya Mail live test" },
                 "toRecipients": [{ "emailAddress": { "address": "nobody@example.com" } }]
             }),
         )

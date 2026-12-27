@@ -116,7 +116,7 @@ async fn run(slot: LiveTestSlot) -> Result<(), String> {
         .await
         .map_err(|error| error.to_string())?;
     println!(
-        "Signed in. The {slot} live-test credential is in your keyring (\"my-mail live test: {slot}\")."
+        "Signed in. The {slot} live-test credential is in your keyring (\"Asya Mail live test: {slot}\")."
     );
     Ok(())
 }

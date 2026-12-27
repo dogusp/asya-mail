@@ -24,8 +24,8 @@ rpmbuild -bb /packaging/rpm/my-mail.spec \
   --define "openssl /build/openssl/built" --define "openssl_version ${version#openssl-}" \
   --define "_buildhost my-mail" --define "use_source_date_epoch_as_buildtime 1" \
   --define "clamp_mtime_to_source_date_epoch 1" --define "source_date_epoch_from_changelog 0"
-cp "$top"/RPMS/x86_64/my-mail-*.rpm /packages/
-rpmlint --config /packaging/rpm/rpmlint.toml /packages/my-mail-*.rpm
+cp "$top"/RPMS/x86_64/asya-mail-*.rpm /packages/
+rpmlint --config /packaging/rpm/rpmlint.toml /packages/asya-mail-*.rpm
 
 if [[ ${WITH_TESTS:-0} == 1 ]]; then
   # In a folder of their own: they build the app with its test hooks.

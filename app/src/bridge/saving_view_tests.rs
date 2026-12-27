@@ -468,7 +468,7 @@ fn a_row_says_how_it_stands() {
         (
             waits,
             Some(ExportReason::Blocked),
-            format!("Microsoft doesn't let my-mail in. {count}"),
+            format!("Microsoft doesn't let Asya Mail in. {count}"),
             "warning",
             go_on.clone(),
         ),
@@ -730,7 +730,7 @@ fn what_goes_wrong_is_told() {
         ),
         (
             ExportEvent::Failed("disk I/O error".to_owned()),
-            "my-mail couldn't write to its data on this computer; the disk may be full.",
+            "Asya Mail couldn't write to its data on this computer; the disk may be full.",
         ),
     ] {
         let effects = bench.view.apply(&told(event));

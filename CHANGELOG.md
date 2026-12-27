@@ -1,11 +1,31 @@
 # Changelog
 
-All notable changes to my-mail are written down here, in words for the people who use it.
+All notable changes to Asya Mail are written down here, in words for the people who use it.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and my-mail uses
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Asya Mail uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-27
+
+**my-mail is now called Asya Mail.** It is the same program with a new name. Your accounts, mail, settings, keys and sign-ins stay where they are.
+
+**Before you use it:** Asya Mail is written and tested on Linux, and was used there with real accounts at Microsoft 365 and Gmail. The Windows package was
+installed and tried by hand, also over 1.0.0. The macOS package was only built and tried by GitHub's machines: nobody has used it on a Mac yet. Windows and
+macOS warn before the first start, as the packages are not signed: the
+[guide](https://github.com/dogusp/asya-mail/blob/main/docs/GUIDE.md#installing) says how to allow Asya Mail once.
+
+### Changed
+
+- The new name is in the window, the menus, the notifications, the packages and the guide.
+- **Linux:** the packages are called `asya-mail`, and the `.deb` and the `.rpm` take the place of `my-mail` when you install them. The command is
+  `asya-mail`; `my-mail` goes on working. An AppImage of 1.0.0 doesn't find this version by itself: download it once.
+- **Windows:** install it over 1.0.0. There is one program afterwards, called Asya Mail.
+- **macOS:** drag Asya Mail to Applications, then move the old my-mail to the Trash. Your mail stays.
+- The project's address is now [github.com/dogusp/asya-mail](https://github.com/dogusp/asya-mail). The old one leads there.
+- What stays as it was, so that nothing is lost: the folders your mail is in, the entries in your keyring, and the Flatpak's id,
+  `io.github.dogusp.my-mail`.
 
 ## [1.0.0] - 2026-12-27
 

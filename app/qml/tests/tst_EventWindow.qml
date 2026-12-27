@@ -34,7 +34,7 @@ TestCase {
 
         CalendarNotice {
             width: 280
-            notice: ({ icon: "warning", title: "Were the others told?", text: "my-mail isn't sure." })
+            notice: ({ icon: "warning", title: "Were the others told?", text: "Asya Mail isn't sure." })
         }
     }
     Component {
@@ -298,10 +298,10 @@ TestCase {
         window.details.show("beingMoved", true)
         const notice = part(window, "calendarNotice")
         verify(notice.visible)
-        compare(notice.Accessible.name, "Still being moved. Other devices may show it in both calendars. my-mail goes on by itself.")
+        compare(notice.Accessible.name, "Still being moved. Other devices may show it in both calendars. Asya Mail goes on by itself.")
         verify(!part(notice, "calendarNoticeActions").visible)
         window.details.show("movedLate", true)
-        verify(notice.Accessible.name.startsWith("Not moved completely my-mail keeps trying."))
+        verify(notice.Accessible.name.startsWith("Not moved completely Asya Mail keeps trying."))
         waitForRendering(window.page)
         part(notice, "action-got-it").click()
         verify(window.details.calls.includes("act got-it"))
@@ -354,7 +354,7 @@ TestCase {
         const details = window.details
         details.show("review", true)
         details.files = [
-            details.file("drawings.pdf", "2.4 MB", "ready"), details.file("setup.sh", "3 KB · my-mail doesn't open programs", "program"),
+            details.file("drawings.pdf", "2.4 MB", "ready"), details.file("setup.sh", "3 KB · Asya Mail doesn't open programs", "program"),
             details.file("Plan", "Link to a file · opens drive.example.com", "link"), details.file("Lunch", "Can't be opened from here", "elsewhere"),
             details.file("photos.zip", "Downloading… 4.1 of 12 MB", "downloading", 0.34), details.file("notes.docx", "Couldn't download.", "failed")
         ]

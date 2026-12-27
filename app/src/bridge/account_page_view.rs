@@ -33,7 +33,7 @@ pub(crate) const INVITATIONS: &str = "invitations";
 /// What its menu offers, and what each means.
 const TELLS: [(&str, Option<TellingChoice>); 3] = [
     ("Ask each time", None),
-    ("By mail from my-mail", Some(TellingChoice::ByMail)),
+    ("By mail from Asya Mail", Some(TellingChoice::ByMail)),
     ("Tell nobody", Some(TellingChoice::Nobody)),
 ];
 
@@ -81,7 +81,7 @@ pub(crate) struct PageNotice {
 
 const GUESSED: PageNotice = PageNotice {
     title: "Which folder is which?",
-    text: "The server doesn't say. my-mail guessed for sent mail, drafts, deleted mail and junk, and nobody has looked at it \
+    text: "The server doesn't say. Asya Mail guessed for sent mail, drafts, deleted mail and junk, and nobody has looked at it \
            yet.",
     action: FOLDERS,
     button: "Look at them…",
@@ -219,7 +219,7 @@ fn invitations((server, choice): (Option<Invitations>, Option<TellingChoice>)) -
         }
         (Some(Invitations::ByServer), Some(TellingChoice::Nobody)) => {
             "This server now sends them itself. New meetings are saved without telling anybody. Before a change to one it already has, \
-             my-mail asks."
+             Asya Mail asks."
         }
         (Some(Invitations::ByMail), Some(_)) => "This server now says that it sends none.",
         // It is being asked, or doesn't answer.
@@ -423,7 +423,7 @@ impl AccountPageView {
                 title: "A copy of what you send",
                 // Only what the mails showed that went out there; before the first one nobody knows.
                 line: if page.sent_copies.seen == Some(SentCopy::Ours) {
-                    "my-mail found out that this server keeps none.".to_owned()
+                    "Asya Mail found out that this server keeps none.".to_owned()
                 } else {
                     String::new()
                 },
@@ -479,12 +479,12 @@ impl AccountPageView {
                     face.question = about_leaving(&page.leaving);
                 }
                 if let Some(details) = &page.not_saved {
-                    face.problem = "my-mail couldn't write to its data on this computer; the disk may be full.";
+                    face.problem = "Asya Mail couldn't write to its data on this computer; the disk may be full.";
                     face.details.clone_from(details);
                 }
             }
             Some(Err(details)) => {
-                face.problem = "my-mail couldn't read its data on this computer.";
+                face.problem = "Asya Mail couldn't read its data on this computer.";
                 face.details.clone_from(details);
             }
             None => {}
@@ -559,18 +559,18 @@ mod tests {
         let open = "This server doesn't say who sends them.";
         for (server, choice, line, value) in [
             (Some(Undecided), None, open, "Ask each time"),
-            (Some(Undecided), mail, open, "By mail from my-mail"),
+            (Some(Undecided), mail, open, "By mail from Asya Mail"),
             (Some(Undecided), nobody, open, "Tell nobody"),
             (
                 Some(ByServer),
                 mail,
                 "This server now sends them itself. Meetings you invited to by mail stay by mail.",
-                "By mail from my-mail",
+                "By mail from Asya Mail",
             ),
             (
                 Some(ByServer),
                 nobody,
-                "This server now sends them itself. New meetings are saved without telling anybody. Before a change to one it already has, my-mail asks.",
+                "This server now sends them itself. New meetings are saved without telling anybody. Before a change to one it already has, Asya Mail asks.",
                 "Tell nobody",
             ),
             (
@@ -579,7 +579,7 @@ mod tests {
                 "This server now says that it sends none.",
                 "Tell nobody",
             ),
-            (Some(Unknown), mail, "", "By mail from my-mail"),
+            (Some(Unknown), mail, "", "By mail from Asya Mail"),
             (None, nobody, "", "Tell nobody"),
         ] {
             let row = row(server, choice).expect("a row");
@@ -587,7 +587,7 @@ mod tests {
             assert_eq!((row.title, row.control), ("Invitations", Control::Choice));
             assert_eq!(
                 row.choices,
-                ["Ask each time", "By mail from my-mail", "Tell nobody"]
+                ["Ask each time", "By mail from Asya Mail", "Tell nobody"]
             );
         }
     }
@@ -685,7 +685,7 @@ mod tests {
             (face.rows[3].line.clone(), face.rows[3].checked)
         };
         let (ours, server) = (SentCopy::Ours, SentCopy::Server);
-        let found = "my-mail found out that this server keeps none.".to_owned();
+        let found = "Asya Mail found out that this server keeps none.".to_owned();
         assert_eq!(line(Some(ours), None, ours), (found.clone(), true));
         assert_eq!(line(Some(ours), Some(server), server), (found, false));
         assert_eq!(line(Some(server), None, server), (String::new(), false));

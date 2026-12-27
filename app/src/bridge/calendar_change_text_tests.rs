@@ -77,7 +77,7 @@ fn a_toast_says_what_was_done_and_who_hears_of_it() {
             5,
             true,
             Some(5),
-            "Saved “Design review”. my-mail told nobody.",
+            "Saved “Design review”. Asya Mail told nobody.",
         ),
         (
             &time,
@@ -210,7 +210,7 @@ fn what_cant_be_done_has_a_reason_only_where_one_is_known() {
     );
     assert_eq!(
         said(Cannot::NotRead, What::Move),
-        "“Lunch” can't be moved: my-mail couldn't read all of it."
+        "“Lunch” can't be moved: Asya Mail couldn't read all of it."
     );
     assert!(said(Cannot::Offline, What::Move).starts_with("You're offline."));
     assert!(said(Cannot::Offline, What::Single).ends_with("Try again when you're online."));
@@ -225,7 +225,7 @@ fn what_cant_be_done_has_a_reason_only_where_one_is_known() {
     );
     assert_eq!(
         said(Cannot::NotWritten, What::Move),
-        "Couldn't move “Lunch”. It is still in Work · Holidays. my-mail couldn't write its data on this computer."
+        "Couldn't move “Lunch”. It is still in Work · Holidays. Asya Mail couldn't write its data on this computer."
     );
     assert_eq!(said(Cannot::NotRead, What::Open), "Couldn't open “Lunch”.");
     // One without a title is not named, and a reason that has words of its own keeps them.
@@ -249,7 +249,7 @@ fn what_cant_be_done_has_a_reason_only_where_one_is_known() {
     );
     assert_eq!(
         said(Cannot::NotRead, What::Single),
-        "Couldn't save “Lunch”. my-mail hasn't read all of it yet. Try again in a moment."
+        "Couldn't save “Lunch”. Asya Mail hasn't read all of it yet. Try again in a moment."
     );
 }
 
@@ -265,7 +265,7 @@ fn every_reason_is_said() {
         ),
         (
             said(Cannot::NotNow(NotNow::KeptAsItIs)),
-            "Couldn't save “Lunch”. my-mail can't change this one.",
+            "Couldn't save “Lunch”. Asya Mail can't change this one.",
         ),
         (
             said(Cannot::TooLate),
@@ -285,7 +285,7 @@ fn every_reason_is_said() {
         ),
         (
             said(Cannot::NotWritten),
-            "Couldn't save “Lunch”. my-mail couldn't write its data on this computer.",
+            "Couldn't save “Lunch”. Asya Mail couldn't write its data on this computer.",
         ),
         (
             said(Cannot::Refused(WhyNot::NoAnswer)),
@@ -447,7 +447,7 @@ fn a_server_that_didnt_take_it_is_said_with_its_reason() {
         (WhyNot::BothStay, " It is in both calendars."),
         (
             WhyNot::NotSeen,
-            " my-mail couldn't check it, so it may be there all the same.",
+            " Asya Mail couldn't check it, so it may be there all the same.",
         ),
         (WhyNot::NotInvited, " You aren't invited by name."),
         (WhyNot::Refused, " The server refused it."),
@@ -455,7 +455,7 @@ fn a_server_that_didnt_take_it_is_said_with_its_reason() {
         (WhyNot::CalendarGone, " Its calendar isn't there any more."),
         (
             WhyNot::FileGone,
-            " my-mail's copy of an attached file is damaged or gone. Attach the file again.",
+            " Asya Mail's copy of an attached file is damaged or gone. Attach the file again.",
         ),
         (
             WhyNot::ProposalPassed,
@@ -465,7 +465,7 @@ fn a_server_that_didnt_take_it_is_said_with_its_reason() {
         (WhyNot::MainCalendar, " It is the account's main calendar."),
         (
             WhyNot::LostHere,
-            " my-mail's copy of it is damaged or gone. Try again to read it anew.",
+            " Asya Mail's copy of it is damaged or gone. Try again to read it anew.",
         ),
     ] {
         assert_eq!(why_not(why, "Google"), words);
@@ -507,7 +507,10 @@ fn a_change_that_waits_for_the_user_says_why() {
             " The series was moved, and it isn't clear which meeting was meant.",
         ),
         (Asks::MailedInstead, " Your answer goes out by mail."),
-        (Asks::Unknown, " A newer my-mail stopped it and knows why."),
+        (
+            Asks::Unknown,
+            " A newer Asya Mail stopped it and knows why.",
+        ),
     ] {
         assert_eq!(why_stopped(asks, Deed::Change), words);
     }
@@ -594,7 +597,7 @@ fn what_the_later_meetings_lose_is_named_one_by_one() {
             "4 people are asked again",
             "There is a new Teams link",
             "2 files don't come along",
-            "Something my-mail doesn't know goes too",
+            "Something Asya Mail doesn't know goes too",
         ]
     );
     let days = &lines[0].days;
@@ -946,7 +949,7 @@ fn the_notice_of_a_move_says_why_and_where_the_event_is() {
     assert_eq!(title, "Not moved completely");
     let toast = not_moved("Lunch", change.stands, &moved, &route);
     assert!(toast.contains("may be in both calendars"));
-    assert!(words.starts_with("my-mail couldn't find out how far the move came, so it may be in both calendars. Try again,"));
+    assert!(words.starts_with("Asya Mail couldn't find out how far the move came, so it may be in both calendars. Try again,"));
     assert!(words.ends_with(
         " To end it yourself, delete the one you don't want in the provider's own app."
     ));
@@ -963,7 +966,7 @@ fn the_notice_of_a_move_says_why_and_where_the_event_is() {
     assert_eq!(title, "Not moved completely");
     assert_eq!(
         words,
-        "Somebody changed the new one while it was being moved, so my-mail deleted neither, and it is in both calendars. Delete the one you don't want, then try again, and my-mail goes on from there."
+        "Somebody changed the new one while it was being moved, so Asya Mail deleted neither, and it is in both calendars. Delete the one you don't want, then try again, and Asya Mail goes on from there."
     );
 }
 
@@ -993,17 +996,17 @@ fn an_event_on_its_way_says_where_it_can_be() {
     assert_eq!(title, "");
     assert_eq!(
         words,
-        "Still being moved. Other devices may show it in both calendars. my-mail goes on by itself."
+        "Still being moved. Other devices may show it in both calendars. Asya Mail goes on by itself."
     );
     moved.has_begun = false;
     assert_eq!(
         on_its_way(&moved).1,
-        "Still being moved. my-mail goes on by itself."
+        "Still being moved. Asya Mail goes on by itself."
     );
     (moved.has_begun, moved.is_late) = (true, true);
     let (title, words) = on_its_way(&moved);
     assert_eq!(title, "Not moved completely");
-    assert!(words.starts_with("my-mail keeps trying. To end it yourself,"));
+    assert!(words.starts_with("Asya Mail keeps trying. To end it yourself,"));
 }
 
 #[test]

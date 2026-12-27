@@ -31,11 +31,11 @@ pub enum CoreError {
 
     /// my-mail runs already; it took over what this start was asked to open. This is not a failure:
     /// the process ends with success.
-    #[error("my-mail is running already and took over")]
+    #[error("Asya Mail is running already and took over")]
     HandedOver,
 
     /// my-mail runs already, and does not answer.
-    #[error("my-mail is running already, and does not answer")]
+    #[error("Asya Mail is running already, and does not answer")]
     NotAnswering,
 
     /// The core has shut down and accepts no more commands.
@@ -85,12 +85,12 @@ mod tests {
             (
                 CoreError::HandedOver,
                 "HandedOver",
-                "my-mail is running already and took over",
+                "Asya Mail is running already and took over",
             ),
             (
                 CoreError::NotAnswering,
                 "NotAnswering",
-                "my-mail is running already, and does not answer",
+                "Asya Mail is running already, and does not answer",
             ),
             (CoreError::Stopped, "Stopped", "the core has stopped"),
             (

@@ -93,7 +93,7 @@ pub(crate) fn done(
     let soon = seconds.map_or_else(String::new, |seconds| format!(" in {seconds} s"));
     let (who, are) = (people(tells), if tells == 1 { "is" } else { "are" });
     if silent && matches!(doing, Doing::Make(_) | Doing::Time(_) | Doing::Change) {
-        return format!("Saved {title}. my-mail told nobody.");
+        return format!("Saved {title}. Asya Mail told nobody.");
     }
     match doing {
         Doing::Make(when) if tells == 0 => format!("Saved {title} for {when}"),
@@ -143,7 +143,7 @@ pub(crate) fn not_told(after: &After) -> Option<String> {
             Told::Cancellation => "Cancelled",
             Told::Invitation | Told::Change | Told::Answer => "Saved",
         };
-        return Some(format!("{done} {title}. my-mail told nobody."));
+        return Some(format!("{done} {title}. Asya Mail told nobody."));
     }
     missed(after)
 }
@@ -271,7 +271,7 @@ pub(crate) fn would_be_readable(marked: &Marked) -> String {
         format!("You always encrypt to {names}, but mails about meetings can't be encrypted.")
     } else {
         format!(
-            "my-mail can't find out whether you always encrypt to {names}, and mails about meetings can't be encrypted."
+            "Asya Mail can't find out whether you always encrypt to {names}, and mails about meetings can't be encrypted."
         )
     }
 }
@@ -293,7 +293,7 @@ pub(crate) fn held_back(after: &After) -> Option<String> {
     let why = if marked.is_certain {
         "You always encrypt to them"
     } else {
-        "my-mail can't find out whether you always encrypt to them"
+        "Asya Mail can't find out whether you always encrypt to them"
     };
     Some(format!(
         "{} {were} told {of}. {why}, and mails about meetings can't be encrypted.",
@@ -363,7 +363,7 @@ pub(crate) fn not_sure(told: Told, title: &str) -> String {
         Told::Cancellation => format!("the cancellation of {title}"),
         Told::Answer => format!("your answer to {title}"),
     };
-    format!("my-mail isn't sure {what} was sent.")
+    format!("Asya Mail isn't sure {what} was sent.")
 }
 
 /// The same over the event: the title of the notice, and its words. `organiser` is who holds the meeting, for one's own answer.
@@ -467,20 +467,20 @@ pub(crate) fn cannot(why: Cannot, title: &str, calendar: &str, what: What) -> St
             format!("{calendar} can only be read.")
         }
         Cannot::StillMoving | Cannot::NotNow(NotNow::StillMoving) => {
-            "Still being moved. Other devices may show it in both calendars. my-mail goes on by itself."
+            "Still being moved. Other devices may show it in both calendars. Asya Mail goes on by itself."
                 .to_owned()
         }
         Cannot::NotNow(NotNow::KeptAsItIs) | Cannot::NotRead if is_move => {
-            format!("{named} can't be moved: my-mail couldn't read all of it.")
+            format!("{named} can't be moved: Asya Mail couldn't read all of it.")
         }
-        Cannot::NotNow(NotNow::KeptAsItIs) => because("my-mail can't change this one."),
+        Cannot::NotNow(NotNow::KeptAsItIs) => because("Asya Mail can't change this one."),
         // "Couldn't open" says it already.
         Cannot::NotRead if what == What::Open => couldnt,
-        Cannot::NotRead => because("my-mail hasn't read all of it yet. Try again in a moment."),
+        Cannot::NotRead => because("Asya Mail hasn't read all of it yet. Try again in a moment."),
         Cannot::Offline if is_move => {
             "You're offline. An event can be moved to another calendar when you're back.".to_owned()
         }
-        Cannot::Offline => "my-mail can't see yet which meetings differ, so nothing was changed. \
+        Cannot::Offline => "Asya Mail can't see yet which meetings differ, so nothing was changed. \
              Try again when you're online."
             .to_owned(),
         Cannot::Changed if is_move => {
@@ -529,19 +529,21 @@ pub(crate) fn why_not(why: WhyNot, provider: &str) -> String {
         WhyNot::NotAllowed => " You may not add events there.",
         WhyNot::NotSupported => " This calendar can't keep that.",
         WhyNot::Unsettled => " Others keep changing it.",
-        WhyNot::NotSeen => " my-mail couldn't check it, so it may be there all the same.",
+        WhyNot::NotSeen => " Asya Mail couldn't check it, so it may be there all the same.",
         WhyNot::BothStay => " It is in both calendars.",
         WhyNot::NotInvited => " You aren't invited by name.",
         WhyNot::Refused => " The server refused it.",
         WhyNot::ProposalPassed => " The time you proposed is over by now.",
         WhyNot::FileGone => {
-            " my-mail's copy of an attached file is damaged or gone. Attach the file again."
+            " Asya Mail's copy of an attached file is damaged or gone. Attach the file again."
         }
         WhyNot::Gone => " It isn't there any more.",
         WhyNot::CalendarGone => " Its calendar isn't there any more.",
         WhyNot::NotYours => " It is somebody else's meeting.",
         WhyNot::MainCalendar => " It is the account's main calendar.",
-        WhyNot::LostHere => " my-mail's copy of it is damaged or gone. Try again to read it anew.",
+        WhyNot::LostHere => {
+            " Asya Mail's copy of it is damaged or gone. Try again to read it anew."
+        }
     }
     .to_owned()
 }
@@ -581,7 +583,7 @@ pub(crate) const fn why_stopped(asks: Asks, deed: Deed) -> &'static str {
         Asks::WouldComeBack => " Meetings that were called off would come back.",
         Asks::WhichMeeting => " The series was moved, and it isn't clear which meeting was meant.",
         Asks::MailedInstead => " Your answer goes out by mail.",
-        Asks::Unknown => " A newer my-mail stopped it and knows why.",
+        Asks::Unknown => " A newer Asya Mail stopped it and knows why.",
         // The question says it.
         Asks::WhoTells { .. } => "",
     }
@@ -646,7 +648,7 @@ pub(crate) const fn stayed(moved: &Moving) -> bool {
 /// The toast of a move that goes on for a day.
 pub(crate) fn late(title: &str) -> String {
     format!(
-        "{} may be in both calendars. my-mail couldn't finish moving it yet.",
+        "{} may be in both calendars. Asya Mail couldn't finish moving it yet.",
         quoted(title)
     )
 }
@@ -668,7 +670,7 @@ pub(crate) fn not_moved(title: &str, stands: Stands, moved: &Moving, route: &Rou
         ),
         _ if stayed(moved) => format!("Couldn't move {title}. {}.", route.still()),
         _ => format!(
-            "{title} may be in both calendars. my-mail couldn't find out how far the move came."
+            "{title} may be in both calendars. Asya Mail couldn't find out how far the move came."
         ),
     }
 }
@@ -686,7 +688,7 @@ pub(crate) fn on_its_way(moved: &Moving) -> (&'static str, String) {
     if moved.is_late {
         return (
             NOT_COMPLETELY,
-            "my-mail keeps trying. To end it yourself, delete the one you don't want in the provider's own app."
+            "Asya Mail keeps trying. To end it yourself, delete the one you don't want in the provider's own app."
                 .to_owned(),
         );
     }
@@ -697,7 +699,7 @@ pub(crate) fn on_its_way(moved: &Moving) -> (&'static str, String) {
     };
     (
         "",
-        format!("Still being moved.{both} my-mail goes on by itself."),
+        format!("Still being moved.{both} Asya Mail goes on by itself."),
     )
 }
 
@@ -713,15 +715,15 @@ pub(crate) fn why_not_moved(
     if change.stands == Stands::Failed(WhyNot::BothStay) {
         return (
             NOT_COMPLETELY,
-            "Somebody changed the new one while it was being moved, so my-mail deleted neither, and it is in both calendars. Delete the one you \
-             don't want, then try again, and my-mail goes on from there."
+            "Somebody changed the new one while it was being moved, so Asya Mail deleted neither, and it is in both calendars. Delete the one you \
+             don't want, then try again, and Asya Mail goes on from there."
                 .to_owned(),
         );
     }
     if !stayed(moved) {
         return (
             NOT_COMPLETELY,
-            "my-mail couldn't find out how far the move came, so it may be in both calendars. Try again, and my-mail goes on from there. To end \
+            "Asya Mail couldn't find out how far the move came, so it may be in both calendars. Try again, and Asya Mail goes on from there. To end \
              it yourself, delete the one you don't want in the provider's own app."
                 .to_owned(),
         );
@@ -1039,11 +1041,11 @@ fn common(losses: &CutLosses, at: At, microsoft: bool) -> Vec<Line> {
                 || "The link can't be made anew there.".to_owned(),
                 |service| match at {
                     At::Cut => format!(
-                        "The link and the phone number are from {}, and my-mail can't make new ones there.",
+                        "The link and the phone number are from {}, and Asya Mail can't make new ones there.",
                         service.name()
                     ),
                     At::Move => format!(
-                        "The link is from {}, and my-mail can't make a new one there.",
+                        "The link is from {}, and Asya Mail can't make a new one there.",
                         service.name()
                     ),
                 },
@@ -1097,7 +1099,7 @@ fn common(losses: &CutLosses, at: At, microsoft: bool) -> Vec<Line> {
         let count = losses.other.len();
         lines.push(Line {
             icon: "info",
-            title: "Something my-mail doesn't know goes too".to_owned(),
+            title: "Something Asya Mail doesn't know goes too".to_owned(),
             words: format!(
                 "{count} unknown {}",
                 if count == 1 { "field" } else { "fields" }

@@ -161,7 +161,7 @@ pub enum CredentialStoreError {
     CorruptKey,
 
     /// A newer my-mail wrote the item. Nothing is wrong with it, and it must not be written over.
-    #[error("a newer version of my-mail saved this sign-in: use that version")]
+    #[error("a newer version of Asya Mail saved this sign-in: use that version")]
     TooNew,
 
     /// The keyring failed in another way.
@@ -170,10 +170,10 @@ pub enum CredentialStoreError {
 }
 
 /// The label a password manager shows for every account but Microsoft's ([`CredentialStore::save_secret`]).
-const LABEL: &str = "my-mail: sign-in of an account";
+const LABEL: &str = "Asya Mail: sign-in of an account";
 
 /// The label a password manager shows for the passphrase of a private key: nothing of whose it is.
-const KEY_LABEL: &str = "my-mail: a key";
+const KEY_LABEL: &str = "Asya Mail: a key";
 
 /// What is unreadable for a key is no sign-in.
 fn of_key(error: CredentialStoreError) -> CredentialStoreError {
@@ -190,7 +190,7 @@ fn label(account: &AccountIdentity) -> String {
         .as_deref()
         .or(account.display_name.as_deref())
         .map_or_else(|| account.id.keyring_key(), str::to_owned);
-    format!("my-mail: {name}")
+    format!("Asya Mail: {name}")
 }
 
 /// The text of what was kept.
@@ -498,7 +498,7 @@ impl CredentialStore {
         self.system
             .save(
                 Place::LiveTest(slot),
-                &format!("my-mail live test: {slot}"),
+                &format!("Asya Mail live test: {slot}"),
                 Some(&account.keyring_key()),
                 token.expose_secret(),
                 Ask::User,
@@ -560,13 +560,16 @@ mod tests {
     fn the_label_names_the_account() {
         assert_eq!(
             label(&account(Some("a@example.com"), Some("A"))),
-            "my-mail: a@example.com"
+            "Asya Mail: a@example.com"
         );
-        assert_eq!(label(&account(None, Some("A Person"))), "my-mail: A Person");
+        assert_eq!(
+            label(&account(None, Some("A Person"))),
+            "Asya Mail: A Person"
+        );
         let anonymous = account(None, None);
         assert_eq!(
             label(&anonymous),
-            format!("my-mail: {}", anonymous.id.keyring_key())
+            format!("Asya Mail: {}", anonymous.id.keyring_key())
         );
     }
 

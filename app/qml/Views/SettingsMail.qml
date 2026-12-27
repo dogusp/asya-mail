@@ -209,7 +209,7 @@ SettingsPage {
     SettingRow {
         width: parent.width
         settingId: "mail-links"
-        name: "Open them in my-mail"
+        name: "Open them in Asya Mail"
         note: "Your desktop decides which app opens them."
         last: true
 

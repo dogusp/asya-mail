@@ -182,7 +182,7 @@ pub(crate) fn stop(
             "The text is too long for a message. Shorten it, or attach it as a file.".to_owned(),
         ),
         SendBlocker::NotKept(problem) => Stop::Said(format!(
-            "my-mail couldn't put this message in the Outbox. {}",
+            "Asya Mail couldn't put this message in the Outbox. {}",
             reason(problem.reason, whose)
         )),
         _ => Stop::Said("This message can't be sent as it is.".to_owned()),
@@ -664,13 +664,13 @@ fn why(reason: FailureReason, account: &str, place: &str) -> String {
 /// What is wrong with my-mail's copies of the files `names`; without one, of a file nobody knows.
 fn damaged(names: &[SafeFileName]) -> String {
     match names {
-        [] => "my-mail's copy of a file is damaged or gone".to_owned(),
+        [] => "Asya Mail's copy of a file is damaged or gone".to_owned(),
         [one] => format!(
-            "my-mail's copy of {} is damaged or gone",
+            "Asya Mail's copy of {} is damaged or gone",
             clean(one.as_str())
         ),
         several => format!(
-            "my-mail's copies of {} files are damaged or gone",
+            "Asya Mail's copies of {} files are damaged or gone",
             several.len()
         ),
     }
@@ -795,7 +795,7 @@ pub(crate) fn notice(notice: &Notice, account: &str, place: &str) -> String {
             format!("Couldn't send {}: {why}.", named(subject))
         }
         Notice::Unsure { subject, .. } => {
-            format!("my-mail isn't sure {} was sent.", named(subject))
+            format!("Asya Mail isn't sure {} was sent.", named(subject))
         }
         Notice::MeetingSending { about, left, .. } => {
             let seconds = (*left > 0).then_some(*left);
@@ -817,7 +817,7 @@ pub(crate) fn notice(notice: &Notice, account: &str, place: &str) -> String {
                 MeetingMailKind::Change if !title.is_empty() => format!("the change to{title}"),
                 _ => named(&about.title),
             };
-            format!("my-mail isn't sure {what} was sent.")
+            format!("Asya Mail isn't sure {what} was sent.")
         }
         Notice::AlreadySent { subject, .. } => {
             format!(
@@ -875,7 +875,7 @@ pub(crate) fn notice(notice: &Notice, account: &str, place: &str) -> String {
                 named(subject)
             };
             format!(
-                "{what} wasn't sent: my-mail was closed before it knew whether to encrypt it. It is in Drafts."
+                "{what} wasn't sent: Asya Mail was closed before it knew whether to encrypt it. It is in Drafts."
             )
         }
         _ => String::new(),
@@ -1031,7 +1031,7 @@ pub(crate) fn explained_at(
     else {
         return card;
     };
-    let broke = format!("The connection to {place} broke at the last moment. my-mail");
+    let broke = format!("The connection to {place} broke at the last moment. Asya Mail");
     match told_apart(state) {
         OutboxState::Unsure => {
             "We don't know if this was sent".clone_into(&mut card.title);
@@ -1056,7 +1056,7 @@ pub(crate) fn explained_at(
         }
         OutboxState::NotSentAgain { .. } if *keeps_copy => {
             card.text = format!(
-                "The first one may have been sent. my-mail did not find it in Sent, where {place} keeps a copy, so it \
+                "The first one may have been sent. Asya Mail did not find it in Sent, where {place} keeps a copy, so it \
                  was probably not sent. Sending again could still deliver it twice."
             );
         }
@@ -1083,7 +1083,7 @@ pub(crate) fn explained_at(
         OutboxState::PartlySent { .. } => card.text = partly_sent(state, account, place),
         OutboxState::Later { at } => {
             card.text = format!(
-                "{} didn't take it yet. my-mail tries again at {}.",
+                "{} didn't take it yet. Asya Mail tries again at {}.",
                 upper(place),
                 calendar.time(*at)
             );
@@ -1139,7 +1139,7 @@ pub(crate) fn explained(state: &OutboxState, account: &str, calendar: &Calendar)
     }
     match told_apart(state) {
         OutboxState::Unsure => say(
-            "my-mail isn't sure this was sent",
+            "Asya Mail isn't sure this was sent",
             "The connection broke while Microsoft was taking it, and it isn't in Sent Items. If it did go \
              out, sending it again delivers it twice.",
             &[
@@ -1217,7 +1217,7 @@ pub(crate) fn explained(state: &OutboxState, account: &str, calendar: &Calendar)
         OutboxState::Later { at } => say(
             "Waiting to be sent",
             &format!(
-                "Microsoft didn't take it yet. my-mail tries again at {}.",
+                "Microsoft didn't take it yet. Asya Mail tries again at {}.",
                 calendar.time(*at)
             ),
             &[],
@@ -1225,7 +1225,7 @@ pub(crate) fn explained(state: &OutboxState, account: &str, calendar: &Calendar)
         OutboxState::Sending => say("Sending…", "It is on its way.", &[]),
         OutboxState::Checking => say(
             "Looking in Sent Items…",
-            "The connection broke while Microsoft was taking it. my-mail looks whether it went out.",
+            "The connection broke while Microsoft was taking it. Asya Mail looks whether it went out.",
             &[],
         ),
         OutboxState::Held => say(
@@ -1379,7 +1379,7 @@ fn refused_again(reason: FailureReason) -> Explained {
     };
     Explained {
         title: "Couldn't send it again".to_owned(),
-        text: "The first one may have been sent. my-mail did not find it in Sent, but this server may not keep a copy."
+        text: "The first one may have been sent. Asya Mail did not find it in Sent, but this server may not keep a copy."
             .to_owned(),
         progress: -1.0,
         actions: vec![

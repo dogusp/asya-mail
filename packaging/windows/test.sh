@@ -14,7 +14,7 @@ source "$here/../tell-errors.sh"
 packages=$(cd "$1" && pwd)
 mkdir -p "$2"
 kept=$(cd "$2" && pwd)
-setup=$(echo "$packages"/my-mail-*-setup.exe)
+setup=$(echo "$packages"/asya-mail-*-setup.exe)
 local=$(cygpath -u "${LOCALAPPDATA:?}")
 place=$local/Programs/my-mail
 data=$local/my-mail
@@ -91,7 +91,7 @@ for key in 'Classes\my-mail.Url.mailto\shell\open\command' 'my-mail\Capabilities
 done
 reg.exe query 'HKCU\Software\RegisteredApplications' /v my-mail
 reg.exe query 'HKCU\Software\Classes\.eml\OpenWithProgids' /v my-mail.File.eml
-test -s "$(cygpath -u "$APPDATA")/Microsoft/Windows/Start Menu/Programs/my-mail.lnk"
+test -s "$(cygpath -u "$APPDATA")/Microsoft/Windows/Start Menu/Programs/Asya Mail.lnk"
 if reg.exe query 'HKLM\Software\my-mail' > /dev/null 2>&1; then
   echo "error: it wrote to the whole machine" >&2
   exit 1
@@ -106,7 +106,7 @@ unset QT QMAKE
 say "starts and closes"
 version=$("$place/my-mail.exe" --version | tr -d '\r')
 echo "$version"
-[[ $version == my-mail\ * ]]
+[[ $version == Asya\ Mail\ * ]]
 "$here/../tests/start-installed.sh" "$place/my-mail.exe" "$kept"
 test -d "$data"
 

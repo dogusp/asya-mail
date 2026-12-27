@@ -530,7 +530,7 @@ impl MessagesView {
             face.state = "empty";
             face.empty_kind = "folder";
             face.empty_title = format!("Couldn't show {}", face.title);
-            face.empty_note = "my-mail couldn't read its data on this computer.";
+            face.empty_note = "Asya Mail couldn't read its data on this computer.";
             "Try again".clone_into(&mut face.empty_action);
         } else if self.rows.rows().len() > 0 {
             face.state = "rows";

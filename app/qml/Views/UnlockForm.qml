@@ -55,7 +55,7 @@ Column {
         x: -Math.round((targetSize - Theme.checkBoxSize) / 2)
         width: parent.width - x
         showText: true
-        text: "Keep it unlocked until my-mail closes"
+        text: "Keep it unlocked until Asya Mail closes"
         onToggleRequested: value = value === CheckMark.On ? CheckMark.Off : CheckMark.On
     }
 

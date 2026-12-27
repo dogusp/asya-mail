@@ -135,7 +135,7 @@ Item {
         MenuNote {
             visible: times.snoozing
             height: visible ? implicitHeight : 0
-            text: "my-mail brings it back while it is open, or the next time it starts."
+            text: "Asya Mail brings it back while it is open, or the next time it starts."
         }
     }
 

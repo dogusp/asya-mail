@@ -75,7 +75,7 @@ TestCase {
         verify(notice.visible)
         compare(host.notifications.calls, ["askRefused"])
         compare([notice.title, notice.text],
-                ["macOS doesn't let my-mail show notifications", "Until they are allowed you see new mail only here, in my-mail."])
+                ["macOS doesn't let Asya Mail show notifications", "Until they are allowed you see new mail only here, in Asya Mail."])
         const button = findChild(host, "openSystemSettings")
         button.forceActiveFocus(Qt.TabFocusReason)
         keyClick(Qt.Key_Space)

@@ -516,7 +516,7 @@ pub(crate) const fn not_done(why: NotDone) -> Option<&'static str> {
         NotDone::NoName => "Give the group a name.",
         NotDone::NoAddress => "That is no email address.",
         NotDone::NoRoom => "The account can't keep this.",
-        NotDone::Disk => "my-mail couldn't write this on your computer.",
+        NotDone::Disk => "Asya Mail couldn't write this on your computer.",
     })
 }
 

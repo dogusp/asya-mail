@@ -430,7 +430,7 @@ async fn the_screen_shows_no_more_than_the_setting_allows() {
     let shown = bench.shown(2).await.pop().unwrap();
     assert_eq!(
         (shown.title.as_str(), shown.body.as_str()),
-        ("New mail", "Open my-mail to read it")
+        ("New mail", "Open Asya Mail to read it")
     );
     assert_eq!(shown.actions, ["default", "Open"]);
     bench.stop().await;

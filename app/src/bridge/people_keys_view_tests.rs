@@ -264,7 +264,7 @@ fn nobody_and_not_knowing_are_two_things() {
     assert_eq!(shown.state, "failed");
     assert_eq!(
         shown.failure,
-        "my-mail couldn't read its data on this computer."
+        "Asya Mail couldn't read its data on this computer."
     );
     // Who is here is shown whatever doesn't work.
     let problem = Some(KeyTrouble::NotHere("no landlock".to_owned()));
@@ -295,7 +295,7 @@ fn a_person_has_his_keys_with_what_is_known() {
     assert_eq!(shown.always_text, "Always encrypt to Mateo");
     assert_eq!(
         shown.person_hint,
-        "Until you compare the new key, my-mail asks before it encrypts to Mateo."
+        "Until you compare the new key, Asya Mail asks before it encrypts to Mateo."
     );
     let lines: Vec<_> = shown
         .person_keys

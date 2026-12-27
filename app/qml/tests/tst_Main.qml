@@ -89,7 +89,7 @@ TestCase {
     // --- The window ------------------------------------------------------------------------------
 
     function test_a_frameless_window_with_its_own_title_bar() {
-        compare(window.title, "my-mail")
+        compare(window.title, "Asya Mail")
         verify(window.flags & Qt.FramelessWindowHint)
         compare(window.color.a, 0, "see-through outside the rounded frame")
         compare(window.width, Theme.windowWidth)
@@ -162,7 +162,7 @@ TestCase {
 
     function test_header_shows_the_name_centred_and_muted() {
         const title = find("headerTitle")
-        compare(title.text, "my-mail")
+        compare(title.text, "Asya Mail")
         compare(title.font.pixelSize, Theme.textMd)
         compare(title.width, Theme.headerTitleWidth)
         compare(title.horizontalAlignment, Text.AlignHCenter)
@@ -840,7 +840,7 @@ TestCase {
     function test_the_title_is_a_title_bar_and_clear_of_the_buttons() {
         const title = find("headerTitle")
         compare(title.Accessible.role, Accessible.TitleBar)
-        compare(title.Accessible.name, "my-mail")
+        compare(title.Accessible.name, "Asya Mail")
         verify(title.mapToItem(null, title.width, 0).x < find("minimiseButton").mapToItem(null, 0, 0).x)
     }
 
@@ -1238,7 +1238,7 @@ TestCase {
     function test_the_toast_floats_over_every_screen() {
         for (const screen of ["first-start", "accounts"]) {
             Session.screen = screen
-            Toasts.show("Removed sam.lee@example.org from my-mail. Its mail stays on the server.", "Undo",
+            Toasts.show("Removed sam.lee@example.org from Asya Mail. Its mail stays on the server.", "Undo",
                         false, true, null)
             const toast = findChild(window, "toastHost").toast
             tryVerify(() => toast.opened)
@@ -1300,7 +1300,7 @@ TestCase {
             tryVerify(() => window.settingsDialog.opened)
         }
         if (data.toast) {
-            Toasts.show("Removed a@example.com from my-mail. Its mail stays on the server.", "Undo", false, true, null)
+            Toasts.show("Removed a@example.com from Asya Mail. Its mail stays on the server.", "Undo", false, true, null)
             tryVerify(() => findChild(window, "toastHost").toast.opened)
         }
         if (data.focusToast) {

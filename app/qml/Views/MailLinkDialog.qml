@@ -12,9 +12,9 @@ Dialog {
     required property var notices
 
     readonly property var steps: [["Open your desktop's settings."], ["Find ", "Default applications", "."],
-                                  ["For ", "Mail", ", choose ", "my-mail", "."]]
+                                  ["For ", "Mail", ", choose ", "Asya Mail", "."]]
 
-    title: "Open mail links in my-mail"
+    title: "Open mail links in Asya Mail"
     preferredWidth: Theme.mailLinkWidth
     header: null
     initialFocusItem: done

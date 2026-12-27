@@ -83,7 +83,7 @@ kinds! {
     /// Folders beyond the most there can be.
     MoreFolders = "more_folders", ["1 folder too many: its messages are in the folder above it", "{n} folders too many: their messages are in the folder above them", "too many folders: their messages are in the folder above them"];
     /// The numbers of the first look do not add up.
-    NotCounted = "not_counted", ["my-mail can't say what became of 1 message", "my-mail can't say what became of {n} messages", "my-mail can't say what became of {n} messages"];
+    NotCounted = "not_counted", ["Asya Mail can't say what became of 1 message", "Asya Mail can't say what became of {n} messages", "Asya Mail can't say what became of {n} messages"];
 
     // Of a message.
     /// The file is damaged there.
@@ -210,7 +210,7 @@ impl ImportLossKind {
             .replace("{n}", &number)
             .replace("{server}", server.unwrap_or("the server"));
         if is_unknown {
-            words + ", my-mail can't tell how many"
+            words + ", Asya Mail can't tell how many"
         } else {
             words
         }
@@ -514,9 +514,7 @@ impl ImportLossRow {
                 .replace("this attached file", "an attached file")
                 .replace("this file", "a file");
         }
-        // The name of the program has no capital, wherever it stands.
         if parts.is_empty()
-            && !words.starts_with("my-mail")
             && let Some(first) = words.get_mut(..1)
         {
             first.make_ascii_uppercase();
@@ -599,7 +597,7 @@ pub(super) async fn save(
     let stored = |error: StoreError| FileProblem::Write(error.to_string());
     let (_, more) = store.import_loss_numbers(import).await.map_err(stored)?;
     let mut text = format!(
-        "What is missing from {}, brought in with my-mail\n\n",
+        "What is missing from {}, brought in with Asya Mail\n\n",
         plain(source.as_str())
     );
     let mut noticed = String::new();
@@ -720,7 +718,7 @@ mod tests {
         tasks.count = None;
         assert_eq!(
             tasks.text(&zone),
-            "Tasks weren't brought in, my-mail can't tell how many"
+            "Tasks weren't brought in, Asya Mail can't tell how many"
         );
         // A name cannot make a line of its own or turn the others round.
         tasks.name = Some(FileText::new("a\n\u{202e}b\u{7}".to_owned()));
@@ -801,7 +799,7 @@ mod tests {
                 Some(2),
                 None,
                 None,
-                "my-mail can't say what became of 2 messages",
+                "Asya Mail can't say what became of 2 messages",
             ),
             (Is::Rest, None, None, None, "The rest couldn't be read"),
             (
@@ -823,7 +821,7 @@ mod tests {
                 None,
                 None,
                 None,
-                "Some files couldn't be opened, my-mail can't tell how many",
+                "Some files couldn't be opened, Asya Mail can't tell how many",
             ),
         ] {
             assert_eq!(text(kind, count, name, server), expected);

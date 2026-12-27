@@ -98,7 +98,7 @@ ListModel {
         const address = account.address
         model.remove(row, 1)
         if (toasts)
-            toasts.show("Removed " + address + " from my-mail. Its mail stays on the server.", "Undo", false, true,
+            toasts.show("Removed " + address + " from Asya Mail. Its mail stays on the server.", "Undo", false, true,
                         () => model.undoRemove())
         accountRemoved(row)
     }

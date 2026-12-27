@@ -93,14 +93,14 @@ const fn step(text: &'static str, more: Option<&'static str>, open: Option<&'sta
 
 const GOOGLE: Help = Help {
     title: "Gmail needs an app password",
-    why: "It is a password for my-mail alone. Your own Google password stays between you and Google.",
+    why: "It is a password for Asya Mail alone. Your own Google password stays between you and Google.",
     steps: &[
         step(
             "Open Google’s app password page",
             Some("Sign in with the same Gmail address if it asks."),
             Some("https://myaccount.google.com/apppasswords"),
         ),
-        step("Type the name my-mail and press Create", None, None),
+        step("Type the name Asya Mail and press Create", None, None),
         step("Copy the 16 letters and paste them here", None, None),
     ],
     label: "App password",
@@ -111,7 +111,7 @@ const GOOGLE: Help = Help {
 
 const YAHOO: Help = Help {
     title: "Yahoo needs an app password",
-    why: "It is a password for my-mail alone, and you can take it back at Yahoo whenever you like.",
+    why: "It is a password for Asya Mail alone, and you can take it back at Yahoo whenever you like.",
     steps: &[
         step(
             "Open Yahoo’s Account Security page",
@@ -120,7 +120,7 @@ const YAHOO: Help = Help {
         ),
         step(
             "Under External connections, press Create app password",
-            Some("Name it my-mail, then press Generate password."),
+            Some("Name it Asya Mail, then press Generate password."),
             None,
         ),
         step("Copy it and paste it here", None, None),
@@ -128,12 +128,12 @@ const YAHOO: Help = Help {
     label: "App password",
     hint: "16 letters, spaces don’t matter",
     note: "Yahoo doesn’t offer it to every account, and sometimes only after some days in the same \
-           browser. my-mail can’t change that.",
+           browser. Asya Mail can’t change that.",
 };
 
 const AOL: Help = Help {
     title: "AOL needs an app password",
-    why: "It is a password for my-mail alone, and you can take it back at AOL whenever you like.",
+    why: "It is a password for Asya Mail alone, and you can take it back at AOL whenever you like.",
     steps: &[
         step(
             "Open AOL’s Account Security page",
@@ -142,7 +142,7 @@ const AOL: Help = Help {
         ),
         step(
             "Under External connections, press Create app password",
-            Some("Name it my-mail, then press Generate password."),
+            Some("Name it Asya Mail, then press Generate password."),
             None,
         ),
         step("Copy it and paste it here", None, None),
@@ -150,12 +150,12 @@ const AOL: Help = Help {
     label: "App password",
     hint: "16 letters, spaces don’t matter",
     note: "AOL doesn’t offer it to every account, and sometimes only after some days in the same \
-           browser. my-mail can’t change that.",
+           browser. Asya Mail can’t change that.",
 };
 
 const ICLOUD: Help = Help {
     title: "iCloud needs an app-specific password",
-    why: "It is a password for my-mail alone. Apple gives one only with two-factor authentication turned \
+    why: "It is a password for Asya Mail alone. Apple gives one only with two-factor authentication turned \
           on.",
     steps: &[
         step(
@@ -165,18 +165,18 @@ const ICLOUD: Help = Help {
         ),
         step(
             "Go to Sign-In and Security, then App-Specific Passwords",
-            Some("Generate one and name it my-mail."),
+            Some("Generate one and name it Asya Mail."),
             None,
         ),
         step("Copy it and paste it here", None, None),
     ],
     label: "App-specific password",
     hint: "xxxx-xxxx-xxxx-xxxx",
-    note: "Changing your Apple password ends all of these. my-mail then asks for a new one.",
+    note: "Changing your Apple password ends all of these. Asya Mail then asks for a new one.",
 };
 
 const GMX: Help = Help {
-    title: "Allow my-mail at GMX first",
+    title: "Allow Asya Mail at GMX first",
     why: "GMX keeps access for mail apps switched off until you allow it. This is done once.",
     steps: &[
         step(
@@ -197,7 +197,7 @@ const GMX: Help = Help {
 };
 
 const GMX_COM: Help = Help {
-    title: "Allow my-mail at GMX first",
+    title: "Allow Asya Mail at GMX first",
     why: "GMX keeps access for mail apps switched off until you allow it. This is done once.",
     steps: &[
         step(
@@ -218,7 +218,7 @@ const GMX_COM: Help = Help {
 };
 
 const WEB_DE: Help = Help {
-    title: "Allow my-mail at WEB.DE first",
+    title: "Allow Asya Mail at WEB.DE first",
     why: "WEB.DE keeps access for mail apps switched off until you allow it. This is done once.",
     steps: &[
         step(

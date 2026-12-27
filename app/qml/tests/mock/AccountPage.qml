@@ -39,7 +39,7 @@ QtObject {
         rows = [row("name", "Your name", "What others see as the sender.", { control: "text", button: "", value: "Club" }),
                 row("servers", "Servers and password", "imap and smtp at mail.example.org, encrypted"),
                 row("folders", "Folders", "Sent mail in Gesendet, deleted mail in Papierkorb"),
-                row("sent-copy", "A copy of what you send", "my-mail found out that this server keeps none.",
+                row("sent-copy", "A copy of what you send", "Asya Mail found out that this server keeps none.",
                     { control: "check", button: "", value: "Put one into Sent", checked: true }),
                 row("calendar", "Calendar", "At dav.example.net, with a password of its own"),
                 row("contacts", "Contacts", "example.org names a server for them. Is it yours?",
@@ -49,21 +49,21 @@ QtObject {
     // Nobody has looked at the guesses.
     function guess() {
         notice = { title: "Which folder is which?", action: "folders", button: "Look at them…",
-                   text: "The server doesn't say. my-mail guessed for sent mail, drafts, deleted mail and junk, and nobody has looked at it yet." }
+                   text: "The server doesn't say. Asya Mail guessed for sent mail, drafts, deleted mail and junk, and nobody has looked at it yet." }
     }
     // An app password at Gmail; `asks`: with a calendar and contacts of one's own beside it.
     function appPassword(asks: bool) {
         notice = { title: "Your own Google client adds the calendar, contacts and automatic replies.", action: "own-client",
                    button: "Set it up…", text: "Your mail here stays as it is." }
-        question = asks ? { title: "Your other calendars leave my-mail", act: "Set it up anyway…",
-                            text: "This account's calendars and contacts come from dav.example.org. With your own Google client they come from Google. Nothing is deleted at dav.example.org, but my-mail doesn't show it in this account any more. 2 stars that are only on this computer go with them." }
+        question = asks ? { title: "Your other calendars leave Asya Mail", act: "Set it up anyway…",
+                            text: "This account's calendars and contacts come from dav.example.org. With your own Google client they come from Google. Nothing is deleted at dav.example.org, but Asya Mail doesn't show it in this account any more. 2 stars that are only on this computer go with them." }
                         : { title: "", text: "", act: "" }
     }
     // Its calendar server doesn't say who sends the invitations.
     function undecided() {
         rows = rows.concat([row("invitations", "Invitations", "This server doesn't say who sends them.",
                                 { control: "choice", button: "", value: "Ask each time",
-                                  choices: ["Ask each time", "By mail from my-mail", "Tell nobody"] })])
+                                  choices: ["Ask each time", "By mail from Asya Mail", "Tell nobody"] })])
     }
     function choose(action: string, index: int) {
         record("choose " + action + " " + index)

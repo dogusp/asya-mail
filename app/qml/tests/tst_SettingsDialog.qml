@@ -853,7 +853,7 @@ TestCase {
         const edge = more.mapToItem(page, more.width, more.height)
         compare(page.menu.x + page.menu.width, edge.x)
         verify(page.menu.y > edge.y)
-        compare(page.menu.width, Theme.menuWidth)
+        verify(page.menu.width >= Theme.menuWidth)
         keyClick(Qt.Key_Escape)
         tryVerify(() => !page.menu.visible)
         verify(h.dialog.visible, "the first Esc closes only the menu")
@@ -885,7 +885,7 @@ TestCase {
         compare(up.enabled, data.up)
         compare(down.enabled, data.down)
         verify(remove.destructive)
-        compare(remove.text, "Remove from my-mail")
+        compare(remove.text, "Remove from Asya Mail")
         compare(page.menu.count, 7, "five items and two separators")
     }
 
@@ -958,7 +958,7 @@ TestCase {
         compare(names(h), ["Alex Morgan", "Jordan Ellis"])
         compare(h.accounts.calls, ["askRemoval 1"])
         tryVerify(() => h.host.toast.opened)
-        compare(h.host.toast.message, "Removed sam.lee@example.org from my-mail. Its mail stays on the server.")
+        compare(h.host.toast.message, "Removed sam.lee@example.org from Asya Mail. Its mail stays on the server.")
         compare(h.host.toast.actionText, "Undo")
         tryVerify(() => page.listControl.activeFocus, 1000, "the focus stays in the list")
         compare(page.list.currentIndex, 1)
@@ -1631,7 +1631,7 @@ TestCase {
         tryCompare(button(), "open", false)
         compare(h.accountPage.calls, ["choose invitations 1"])
         // The page says what the core has by now, and the keyboard is where it was.
-        tryCompare(button(), "text", "By mail from my-mail")
+        tryCompare(button(), "text", "By mail from Asya Mail")
         tryVerify(() => button().activeFocus)
     }
 

@@ -107,8 +107,8 @@ ListModel {
         const [title, note, action] = {
             loading: ["", "Loading your agenda…", ""],
             offline: ["Your agenda isn't on this computer yet", "It loads when you're back online.", "Try again"],
-            failed: ["Couldn't load your agenda", "Microsoft didn't answer. my-mail keeps trying.", "Try again"],
-            none: ["No calendar", "None of your accounts has one that my-mail can read.", ""]
+            failed: ["Couldn't load your agenda", "Microsoft didn't answer. Asya Mail keeps trying.", "Try again"],
+            none: ["No calendar", "None of your accounts has one that Asya Mail can read.", ""]
         }[kind]
         pageTitle = title
         pageNote = note

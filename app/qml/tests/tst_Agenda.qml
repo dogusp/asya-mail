@@ -238,7 +238,7 @@ TestCase {
             verify(words.visible && words.activeFocus)
             verify(part(words, "focusRing").visible)
             compare(words.Accessible.name, data.tag === "none"
-                ? "No calendar. None of your accounts has one that my-mail can read." : "Loading your agenda…")
+                ? "No calendar. None of your accounts has one that Asya Mail can read." : "Loading your agenda…")
         }
         compare(page.glyph, data.tag === "offline" ? "empty-offline" : "empty-agenda")
     }

@@ -349,7 +349,7 @@ fn a_click_opens_and_a_double_click_leaves_the_list() {
     app.focus("messageList");
     let lines = eyes.place(&desk, "Main menu");
     click(&app, lines);
-    desk.wait_until("the menu shows", |desk| eyes.sees(desk, "About my-mail"));
+    desk.wait_until("the menu shows", |desk| eyes.sees(desk, "About Asya Mail"));
     app.press(&[keysym::END]);
     app.focus("menu-about");
     app.press(&[keysym::RETURN]);

@@ -814,7 +814,7 @@ fn duplicates_are_decided_one_after_the_other() {
     );
     assert_eq!(
         face.loss_text,
-        "There is no room for everything. The card that goes takes with it: the nickname and the note. Some details that my-mail can't show are only on \
+        "There is no room for everything. The card that goes takes with it: the nickname and the note. Some details that Asya Mail can't show are only on \
          the card that goes. They are deleted with it."
     );
     view.keep_apart();

@@ -68,7 +68,7 @@ pub(super) fn text(facts: &Facts<'_>, now: Timestamp, zone: &TimeZone) -> String
         .package
         .map_or_else(String::new, |package| format!(" ({})", package.name()));
     format!(
-        "my-mail {}{}\nQt {} \u{b7} {} \u{b7} {}, {}% text\nDesktop: {}\nAccounts: {accounts}\nLast problem: {problem}\n",
+        "Asya Mail {}{}\nQt {} \u{b7} {} \u{b7} {}, {}% text\nDesktop: {}\nAccounts: {accounts}\nLast problem: {problem}\n",
         crate::VERSION,
         package,
         word(facts.qt),
@@ -127,7 +127,7 @@ mod tests {
     fn the_text_is_as_drawn() {
         let now = moment("2026-12-22T12:00:00Z");
         let expected = format!(
-            "my-mail {} (Flatpak)\nQt 6.12.0 \u{b7} Wayland \u{b7} dark, 100% text\nDesktop: GNOME\n\
+            "Asya Mail {} (Flatpak)\nQt 6.12.0 \u{b7} Wayland \u{b7} dark, 100% text\nDesktop: GNOME\n\
              Accounts: 1 work, 1 personal\nLast problem: none\n",
             crate::VERSION
         );

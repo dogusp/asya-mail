@@ -149,7 +149,7 @@ fn where_it_runs_is_said_when_it_changes() {
     let face = one.face();
     assert_eq!(
         face.runs_text,
-        "Runs on this computer, while my-mail is running."
+        "Runs on this computer, while Asya Mail is running."
     );
     assert_eq!(face.notice_action, "Remove this line");
     assert_eq!(said, [Effect::Announce(face.notice)]);

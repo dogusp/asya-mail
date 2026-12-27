@@ -292,7 +292,7 @@ fn missing(who: &[Recipient]) -> Said {
         _ => "they".to_owned(),
     };
     let text = format!(
-        "my-mail has no key for {}, so {them} couldn't read this.",
+        "Asya Mail has no key for {}, so {them} couldn't read this.",
         some(&names)
     );
     said("warning", text, &[FIND, READABLE])
@@ -371,7 +371,7 @@ fn own_key(
             busy,
             ..said(
                 "warning",
-                format!("{to}my-mail needs your system's keyring, and it is locked."),
+                format!("{to}Asya Mail needs your system's keyring, and it is locked."),
                 &[(Act::UnlockKeyring, "Unlock…"), without],
             )
         },
@@ -379,7 +379,7 @@ fn own_key(
             busy,
             ..said(
                 "warning",
-                format!("{to}my-mail needs your system's keyring, and none is running."),
+                format!("{to}Asya Mail needs your system's keyring, and none is running."),
                 &[AGAIN, without],
             )
         },
@@ -467,19 +467,19 @@ fn bar(shown: &WritingProtection, around: &Around<'_>, calendar: &Calendar) -> S
         }
         ProtectionBar::KeysSilent => said(
             "warning",
-            "my-mail can't look at your keys now, so this can't be signed.",
+            "Asya Mail can't look at your keys now, so this can't be signed.",
             &[AGAIN, UNSIGNED],
         ),
         ProtectionBar::NotSaved => said(
             "warning",
-            "Your latest changes aren't saved: my-mail can't encrypt this draft now, and doesn't save it readable. They are only in \
+            "Your latest changes aren't saved: Asya Mail can't encrypt this draft now, and doesn't save it readable. They are only in \
              this window, so keep it open.",
             &[AGAIN],
         ),
         ProtectionBar::ReadableStillThere => said(
             "warning",
             format!(
-                "An earlier version of this draft, not encrypted, is still in Drafts at {}. my-mail removes it as soon as it can.",
+                "An earlier version of this draft, not encrypted, is still in Drafts at {}. Asya Mail removes it as soon as it can.",
                 around.place
             ),
             &[],

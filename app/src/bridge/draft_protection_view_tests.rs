@@ -140,7 +140,7 @@ fn a_missing_key_offers_to_look_or_to_send_it_readable() {
     let said = bar(ProtectionBar::Missing(vec![paul()]));
     assert_eq!(
         said.text,
-        "my-mail has no key for Paul Novak, so Paul couldn't read this."
+        "Asya Mail has no key for Paul Novak, so Paul couldn't read this."
     );
     assert_eq!(
         acts(&said),
@@ -152,7 +152,7 @@ fn a_missing_key_offers_to_look_or_to_send_it_readable() {
     let nameless = person("", "paul.novak@example.com");
     assert_eq!(
         bar(ProtectionBar::Missing(vec![nameless])).text,
-        "my-mail has no key for paul.novak@example.com, so they couldn't read this."
+        "Asya Mail has no key for paul.novak@example.com, so they couldn't read this."
     );
     assert_eq!(
         bar(ProtectionBar::Missing(vec![
@@ -162,7 +162,7 @@ fn a_missing_key_offers_to_look_or_to_send_it_readable() {
             priya()
         ]))
         .text,
-        "my-mail has no key for Paul Novak, Lena Fischer and 2 more, so they couldn't read this."
+        "Asya Mail has no key for Paul Novak, Lena Fischer and 2 more, so they couldn't read this."
     );
 }
 
@@ -226,7 +226,7 @@ fn our_own_key_says_what_it_needs() {
     let locked = key(OwnKeyTrouble::StoreLocked);
     assert_eq!(
         locked.text,
-        "To encrypt, my-mail needs your system's keyring, and it is locked."
+        "To encrypt, Asya Mail needs your system's keyring, and it is locked."
     );
     assert_eq!(acts(&locked)[0], ("unlock-keyring", "Unlock…"));
     let none = key(OwnKeyTrouble::NoStore);

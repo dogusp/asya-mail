@@ -12,10 +12,10 @@ Column {
         ["send", "Hide blind copies from your own mail server. The copy in your Sent folder can name them too."],
         ["mail", "Hide the subject in every program. With a key it is hidden, with a certificate it isn't."],
         ["people", "Protect what the others do with it. They can pass it on."],
-        ["key", "Help when a key is lost. Without its backup, encrypted mail stays closed, for my-mail too."],
+        ["key", "Help when a key is lost. Without its backup, encrypted mail stays closed, for Asya Mail too."],
         ["search", "Be found by its text, unless you allow that here."],
         ["phone", "Be read on your phone or in the browser, unless your key is there as well."],
-        ["save", "What you wrote before you switched Encrypt on may stay on this computer's disk for a while, though my-mail deletes it."],
+        ["save", "What you wrote before you switched Encrypt on may stay on this computer's disk for a while, though Asya Mail deletes it."],
         ["calendar", "Mails about meetings, such as invitations and answers, can't be encrypted."]
     ]
 

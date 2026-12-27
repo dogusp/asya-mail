@@ -47,7 +47,7 @@ QtObject {
     signal announcement(string text)
 
     readonly property list<string> notes: ["Nobody gets an automatic reply. Your last text is kept for the next time.",
-        "On until you turn it off. my-mail reminds you in the main window.", ""]
+        "On until you turn it off. Asya Mail reminds you in the main window.", ""]
     property var texts: ["Hello,<br>I am away until Monday 4 January. Mara Lindqvist (mara.lindqvist@example.com) looks after the deploys meanwhile.<br>Alex",
         "Hello,<br>Thank you for your message. I am away and answer from Monday 4 January.<br>Alex Morgan"]
     property var calls: []
@@ -83,7 +83,7 @@ QtObject {
             pageAction = "Try again"
         } else if (what === "not-allowed") {
             state = "not-allowed"
-            pageTitle = "Work doesn't let my-mail change this"
+            pageTitle = "Work doesn't let Asya Mail change this"
             pageNote = "Your organisation decides that. You can set automatic replies\nin Outlook on the web."
             pageAction = "Open Outlook on the web"
         } else if (what === "offline") {

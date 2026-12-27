@@ -123,7 +123,7 @@ fn network(reach: SystemReach, captive: bool, metered: bool) -> SystemNetwork {
 }
 
 pub(crate) fn no_system_network() {
-    tracing::warn!("Qt cannot say whether there is a network; my-mail finds out by trying");
+    tracing::warn!("Qt cannot say whether there is a network; Asya Mail finds out by trying");
 }
 
 #[cfg(test)]

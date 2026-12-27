@@ -103,7 +103,7 @@ impl TwinsView {
             ));
         }
         if pair.holds_more != Some(false) {
-            losses.push("Some details that my-mail can't show are only on the card that goes. They are deleted with it.".to_owned());
+            losses.push("Some details that Asya Mail can't show are only on the card that goes. They are deleted with it.".to_owned());
         }
         Face {
             title,

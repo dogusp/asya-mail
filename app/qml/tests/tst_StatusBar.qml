@@ -62,14 +62,14 @@ TestCase {
         verify(words.visible && !words.activeFocusOnTab)
         words.forceActiveFocus(Qt.TabFocusReason)
         verify(!tip.visible)
-        host.status.waitingTip = "Rowing club: waiting since yesterday, 09:41. my-mail goes on trying."
+        host.status.waitingTip = "Rowing club: waiting since yesterday, 09:41. Asya Mail goes on trying."
         verify(words.activeFocusOnTab)
         tryCompare(tip, "opened", true)
         compare(tip.text, host.status.waitingTip)
         compare(words.Accessible.description, host.status.waitingTip)
         host.status.waitingTip = ""
         tryCompare(tip, "visible", false)
-        host.status.waitingTip = "Rowing club: waiting since yesterday, 09:41. my-mail goes on trying."
+        host.status.waitingTip = "Rowing club: waiting since yesterday, 09:41. Asya Mail goes on trying."
         host.bar.forceActiveFocus()
         findChild(host, "statusText").forceActiveFocus()
         tryCompare(tip, "visible", false)
@@ -90,7 +90,7 @@ TestCase {
                       { tag: "needs sign-in, " + look, dark: dark, state: "needs-sign-in", colour: "negative",
                         text: "Work needs you to sign in again" },
                       { tag: "problem, " + look, dark: dark, state: "problem", colour: "negative",
-                        text: "my-mail couldn't save mail on this computer" },
+                        text: "Asya Mail couldn't save mail on this computer" },
                       { tag: "first load, " + look, dark: dark, state: "first-load", colour: "accent",
                         text: "Getting your mail…" })
         }
@@ -127,11 +127,11 @@ TestCase {
         const spy = createTemporaryObject(spyComponent, testCase, { target: h.bar, signalName: "ageRequested" })
         const age = findChild(h.bar, "statusAge")
         verify(!age.visible)
-        h.status.ageText = "my-mail is 3 months old"
+        h.status.ageText = "Asya Mail is 3 months old"
         verify(age.visible)
         const folder = findChild(h.bar, "statusFolder")
         verify(folder.x >= age.x + age.width, "beside each other")
-        verify(h.bar.Accessible.name.includes("my-mail is 3 months old"))
+        verify(h.bar.Accessible.name.includes("Asya Mail is 3 months old"))
         mouseClick(age)
         compare(spy.count, 1)
         verify(!age.visible, "seen")
@@ -143,7 +143,7 @@ TestCase {
         const link = findChild(h.bar, "statusImport")
         verify(!link.visible)
         h.status.importText = "Bringing in mail · 38%"
-        h.status.ageText = "my-mail is 3 months old"
+        h.status.ageText = "Asya Mail is 3 months old"
         verify(link.visible)
         verify(findChild(h.bar, "statusAge").x >= link.x + link.width, "beside each other")
         verify(h.bar.Accessible.name.includes("Bringing in mail · 38%"))
@@ -165,7 +165,7 @@ TestCase {
         host.status.show("offline")
         host.status.outboxText = "2 messages waiting to send · 2 need you"
         host.status.importText = "Bringing in mail · 38%"
-        host.status.ageText = "my-mail is 3 months old"
+        host.status.ageText = "Asya Mail is 3 months old"
         waitForRendering(host)
         const links = ["statusOutbox", "statusImport", "statusAge"].map(name => findChild(host, name))
         let end = 0
@@ -199,7 +199,7 @@ TestCase {
     function test_a_link_that_goes_hands_the_keyboard_on() {
         const host = createTemporaryObject(hostComponent, testCase)
         host.status.importText = "Bringing in mail · 38%"
-        host.status.ageText = "my-mail is 3 months old"
+        host.status.ageText = "Asya Mail is 3 months old"
         const spy = createTemporaryObject(spyComponent, testCase, { target: host.bar, signalName: "focusLeft" })
         const age = findChild(host, "statusAge")
         findChild(host, "statusImport").forceActiveFocus(Qt.TabFocusReason)

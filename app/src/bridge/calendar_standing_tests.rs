@@ -134,7 +134,7 @@ fn every_trouble_has_its_words() {
         (
             Trouble::Forbidden,
             "problem",
-            "Work doesn't let my-mail use its calendar: your organisation decides that",
+            "Work doesn't let Asya Mail use its calendar: your organisation decides that",
         ),
         (
             Trouble::NoAnswer,

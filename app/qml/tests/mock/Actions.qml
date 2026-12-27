@@ -85,7 +85,7 @@ QtObject {
                 line(2, "open-settings", "Settings", "Ctrl+,", "settings", true),
                 line(2, "shortcuts", "Keyboard shortcuts", "?", "keyboard", true),
                 line(3, "new-version", "Check for a new version…", "", "new-version", true),
-                line(3, "about", "About my-mail", "", "info", true)]
+                line(3, "about", "About Asya Mail", "", "info", true)]
     }
 
     function messageEntries(): var {

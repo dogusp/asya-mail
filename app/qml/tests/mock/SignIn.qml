@@ -17,11 +17,11 @@ QtObject {
     property string accountInitials: "AM"
     property string accountKind: "Work"
     // The message for the IT team, its words as the real object has them (one place: Rust).
-    readonly property string consentLead: "Hello, I would like to use my-mail, a free and open-source mail program, with my work account. It needs an administrator's approval in Microsoft Entra ID, once for our organisation. You can read what it asks for and approve it here:"
+    readonly property string consentLead: "Hello, I would like to use Asya Mail, a free and open-source mail program, with my work account. It needs an administrator's approval in Microsoft Entra ID, once for our organisation. You can read what it asks for and approve it here:"
     property string consentLink: "https://login.microsoftonline.com/organizations/adminconsent?client_id=" + clientId
     readonly property string consentAsks: "It signs me in and keeps me signed in, and reads my profile. It reads and writes my mail, calendar and contacts, sends mail as me, changes my mailbox settings, and finds names and addresses in our directory. It acts only for the person who signs in. The mail goes from Microsoft to that person's computer and nowhere else."
     readonly property string consentIdLabel: "Application (client) ID: "
-    readonly property string consentClose: "Source code: github.com/dogusp/my-mail\nThank you."
+    readonly property string consentClose: "Source code: github.com/dogusp/asya-mail\nThank you."
     property string consentMessage: [consentLead, consentLink, consentAsks, consentIdLabel + clientId, consentClose].join("\n")
     // What the last copy invokable put on the clipboard (the real core writes the clipboard).
     property string copied

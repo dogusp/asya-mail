@@ -12,7 +12,7 @@ PickerPopup {
         ["Gmail, Google Workspace",
          "At Google. What Google can't do runs on this computer. Names, and rules that are off, are only on this computer."],
         ["Every other account",
-         "On this computer, while my-mail is running. Mail that came meanwhile is sorted at the next start."]
+         "On this computer, while Asya Mail is running. Mail that came meanwhile is sorted at the next start."]
     ]
 
     objectName: "rulesWhereNote"

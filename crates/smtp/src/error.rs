@@ -131,7 +131,7 @@ impl OpenError {
 #[non_exhaustive]
 pub enum SignInError {
     /// The server offers no way to sign in that fits the credential.
-    #[error("the server offers no way to sign in that my-mail knows")]
+    #[error("the server offers no way to sign in that Asya Mail knows")]
     NoMechanism,
     /// The server refused. `535` says that the user name, password or token is wrong; a temporary
     /// code ([`Reply::is_temporary`]) says nothing about them.

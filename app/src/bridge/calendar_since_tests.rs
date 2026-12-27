@@ -191,7 +191,7 @@ fn what_the_new_series_doesnt_have_is_named_line_by_line() {
     assert!(face.lines.iter().all(|line| line.above.is_empty()));
     assert_eq!(
         face.remark,
-        "There may be more: look over the later meetings. my-mail changes none of this by itself, because people would be told."
+        "There may be more: look over the later meetings. Asya Mail changes none of this by itself, because people would be told."
     );
     assert_eq!(
         (face.act, face.back, face.focused, face.other),
@@ -238,7 +238,7 @@ fn several_have_their_words_once_and_one_has_them_beside_its_day() {
     );
     assert_eq!(
         face.remark,
-        "my-mail changes none of this by itself, because people would be told."
+        "Asya Mail changes none of this by itself, because people would be told."
     );
 }
 
@@ -269,7 +269,7 @@ fn earlier_meetings_that_were_set_back_are_said_with_microsofts_name() {
         rows(back),
         [(
             "Tue 8 December",
-            "It is in your calendar again, and perhaps in the others'. Microsoft didn't let my-mail call it off. Try it in Outlook."
+            "It is in your calendar again, and perhaps in the others'. Microsoft didn't let Asya Mail call it off. Try it in Outlook."
         )]
     );
     assert_eq!(
@@ -289,7 +289,7 @@ fn earlier_meetings_that_were_set_back_are_said_with_microsofts_name() {
     );
     assert_eq!(
         face.remark,
-        "my-mail changes none of this by itself, because people would be told."
+        "Asya Mail changes none of this by itself, because people would be told."
     );
     // The first of them, whichever line it is in.
     assert_eq!(shows(&one), Some((meeting_of(1, 1), day(1))));
@@ -308,7 +308,7 @@ fn earlier_meetings_that_were_set_back_are_said_with_microsofts_name() {
         (face.lines[0].title.as_str(), face.lines[0].words.as_str()),
         (
             "2 meetings that were called off are back",
-            "They are in your calendar again, and perhaps in the others'. Microsoft didn't let my-mail call them off. Try it in Outlook."
+            "They are in your calendar again, and perhaps in the others'. Microsoft didn't let Asya Mail call them off. Try it in Outlook."
         )
     );
     // Several that were set back each say what is gone.
@@ -496,7 +496,7 @@ fn what_the_server_says_in_words_of_its_own_and_who_answered_are_named() {
     };
     assert_eq!(
         series.title,
-        "The old series has a new description, another time, another way to repeat, other people, another way to join and something my-mail doesn't know"
+        "The old series has a new description, another time, another way to repeat, other people, another way to join and something Asya Mail doesn't know"
     );
     // Neither its title nor its place is new.
     assert_eq!(series.words, "");

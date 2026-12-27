@@ -1432,11 +1432,11 @@ fn a_message_that_was_held_back_when_my_mail_ended_opens_from_its_toast() {
     for (subject, text) in [
         (
             "Lunch",
-            "“Lunch” wasn't sent: my-mail was closed before it knew whether to encrypt it. It is in Drafts.",
+            "“Lunch” wasn't sent: Asya Mail was closed before it knew whether to encrypt it. It is in Drafts.",
         ),
         (
             "  ",
-            "A message wasn't sent: my-mail was closed before it knew whether to encrypt it. It is in Drafts.",
+            "A message wasn't sent: Asya Mail was closed before it knew whether to encrypt it. It is in Drafts.",
         ),
     ] {
         bench.hear(WritingEvent::Notice(Notice::HeldBack {
@@ -1661,7 +1661,7 @@ fn trouble_with_a_mail_about_a_meeting_leads_to_the_outbox() {
             about: about(kind, title),
         }));
         let told = bench.told();
-        assert_eq!(told.text, format!("my-mail isn't sure {words} was sent."));
+        assert_eq!(told.text, format!("Asya Mail isn't sure {words} was sent."));
         assert!(told.held && told.kind == "warning");
         assert_eq!(told.offer, show);
     }
@@ -1811,7 +1811,7 @@ fn a_draft_of_another_program_that_is_encrypted_says_why_it_stays_closed() {
     assert!(told.error);
     assert_eq!(
         told.text,
-        "This draft was encrypted by another program, so my-mail can't open it for writing."
+        "This draft was encrypted by another program, so Asya Mail can't open it for writing."
     );
 }
 

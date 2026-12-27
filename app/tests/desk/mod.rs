@@ -107,7 +107,7 @@ pub(crate) fn helper() -> Option<PathBuf> {
     if helper.exists() {
         return Some(helper);
     }
-    let missing = "my-mail-seal isn't beside my-mail (packaging/openssl/helper.sh system build)";
+    let missing = "my-mail-seal isn't beside Asya Mail (packaging/openssl/helper.sh system build)";
     assert!(std::env::var_os("CI").is_none(), "{missing}");
     eprintln!("skipped: {missing}");
     None

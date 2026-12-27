@@ -26,7 +26,7 @@ TestCase {
             Toast {
                 id: toast
 
-                message: "Removed sam.lee@example.org from my-mail. Its mail stays on the server."
+                message: "Removed sam.lee@example.org from Asya Mail. Its mail stays on the server."
                 actionText: "Undo"
                 undoable: true
             }
@@ -250,11 +250,11 @@ TestCase {
     function test_the_host_shows_the_core_toast() {
         const h = makeHost()
         verify(!h.host.toast.visible)
-        h.toasts.show("Removed sam.lee@example.org from my-mail. Its mail stays on the server.",
+        h.toasts.show("Removed sam.lee@example.org from Asya Mail. Its mail stays on the server.",
                       "Undo", false, true)
         tryVerify(() => h.host.toast.opened)
         compare(h.host.toast.message,
-                "Removed sam.lee@example.org from my-mail. Its mail stays on the server.")
+                "Removed sam.lee@example.org from Asya Mail. Its mail stays on the server.")
         mouseClick(h.host.toast.dismissButton)
         compare(h.toasts.calls, ["dismiss"])
         tryVerify(() => !h.host.toast.visible)
@@ -277,7 +277,7 @@ TestCase {
     function test_ctrl_z_runs_undo() {
         const h = makeHost()
         let undone = 0
-        h.toasts.show("Removed sam.lee@example.org from my-mail.", "Undo", false, true,
+        h.toasts.show("Removed sam.lee@example.org from Asya Mail.", "Undo", false, true,
                       () => undone++)
         tryVerify(() => h.host.toast.opened)
         keySequence("Ctrl+Z")
@@ -299,7 +299,7 @@ TestCase {
     function test_f6_moves_the_focus_in_and_back() {
         const h = makeHost()
         h.field.forceActiveFocus(Qt.TabFocusReason)
-        h.toasts.show("Removed sam.lee@example.org from my-mail.", "Undo", false, true)
+        h.toasts.show("Removed sam.lee@example.org from Asya Mail.", "Undo", false, true)
         tryVerify(() => h.host.toast.opened)
         verify(h.field.activeFocus, "showing does not take the focus")
         keyClick(Qt.Key_F6)

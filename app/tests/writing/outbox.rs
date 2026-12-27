@@ -196,7 +196,7 @@ fn a_mail_nobody_knows_the_end_of_is_sent_again_only_by_the_user() {
     mailbox.write_fails("/send", 1, Trouble::DoneAndNowhere);
     drop(mailbox);
     send(&mut app);
-    desk.wait_up_to(Duration::from_mins(7), "my-mail gives up looking", |_| {
+    desk.wait_up_to(Duration::from_mins(7), "Asya Mail gives up looking", |_| {
         let lines = app.drain();
         lines
             .iter()

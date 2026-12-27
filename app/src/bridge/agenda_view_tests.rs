@@ -699,7 +699,7 @@ fn a_meeting_without_a_link_says_where_to_look() {
         link: None,
     }));
     let notice = Notice {
-        text: "This meeting has no link that my-mail knows. Open the event to see its text."
+        text: "This meeting has no link that Asya Mail knows. Open the event to see its text."
             .to_owned(),
         offer: None,
         error: true,
@@ -772,7 +772,7 @@ fn a_page_says_why_there_are_no_days() {
             ],
         ),
     ] {
-        let keeps = format!("{whose} didn't answer. my-mail keeps trying.");
+        let keeps = format!("{whose} didn't answer. Asya Mail keeps trying.");
         assert_eq!(
             shown(failed, troubles),
             words("failed", title, &keeps, "Try again")
@@ -795,7 +795,7 @@ fn a_page_says_why_there_are_no_days() {
         words(
             "none",
             "No calendar",
-            "None of your accounts has one that my-mail can read.",
+            "None of your accounts has one that Asya Mail can read.",
             ""
         )
     );
@@ -814,7 +814,7 @@ fn a_page_is_said_once_and_only_while_it_is_seen() {
         .into_iter()
         .filter(|effect| matches!(effect, Effect::Announce(_)))
         .collect();
-    let words = "No calendar. None of your accounts has one that my-mail can read.";
+    let words = "No calendar. None of your accounts has one that Asya Mail can read.";
     assert_eq!(said, [Effect::Announce(words.to_owned())]);
     // The days come at last: they open at the present time.
     run.told(week());

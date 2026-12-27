@@ -242,7 +242,7 @@ async fn main() {
     }
     let (inbox, archive, drafts, other_inbox) = (ids[0], ids[1], ids[2], ids[3]);
 
-    println!("my-mail store benchmark: windows of 100 rows, times in ms");
+    println!("Asya Mail store benchmark: windows of 100 rows, times in ms");
     let took = fill(&store, inbox, "I", 100_000, &me).await;
     println!(
         "{:<52} {:>8.0} ms  ({:.0} messages/s)",

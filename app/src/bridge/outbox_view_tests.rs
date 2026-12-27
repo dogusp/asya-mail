@@ -394,7 +394,7 @@ fn a_mail_server_proves_less_and_the_words_say_so() {
     let card_unsure = card(&unsure(), bench.work.id);
     assert_eq!(
         card_unsure.text,
-        "The connection to iCloud broke at the last moment. my-mail did not find it in Sent, but this server may not keep \
+        "The connection to iCloud broke at the last moment. Asya Mail did not find it in Sent, but this server may not keep \
          a copy. Sending again could deliver it twice."
     );
     assert_eq!(card_unsure.actions[0], ("look", "Look in Sent again"));

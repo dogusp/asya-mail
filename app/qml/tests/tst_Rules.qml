@@ -183,10 +183,10 @@ TestCase {
         const dialog = h.host.editorDialog
         const notice = find(dialog, "ruleNotice")
         verify(!notice.visible)
-        h.editor.notice = "Google can give only one label in a rule. So this one runs on this computer, while my-mail is running."
+        h.editor.notice = "Google can give only one label in a rule. So this one runs on this computer, while Asya Mail is running."
         h.editor.noticeAction = "Take one label away"
         h.editor.runsAtServer = false
-        h.editor.runsText = "Runs on this computer, while my-mail is running."
+        h.editor.runsText = "Runs on this computer, while Asya Mail is running."
         verify(notice.visible)
         verify(!find(dialog, "ruleRunsIcon").visible)
         notice.acted()

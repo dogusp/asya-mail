@@ -270,7 +270,7 @@ impl MailData {
             (None, None) => format!("The server of {} now leads", self.name(id)),
         };
         let words = format!(
-            "{begin} into the network you are in. my-mail tries again by itself. No password was sent."
+            "{begin} into the network you are in. Asya Mail tries again by itself. No password was sent."
         );
         Some((words, provider.is_none() && account.server.is_some()))
     }

@@ -137,7 +137,7 @@ impl Toasts {
         let replaced = self.replace();
         self.removal = Some(account);
         self.show(
-            format!("Removed {address} from my-mail. Its mail stays on the server.{stopped}"),
+            format!("Removed {address} from Asya Mail. Its mail stays on the server.{stopped}"),
             "Undo",
             false,
             true,
@@ -510,10 +510,10 @@ pub(crate) fn problem_message(problem: &AccountsProblem, listed: bool) -> String
             format!("Couldn't move {address}. The list is back as it was.")
         }
         AccountAction::Remove if listed => {
-            format!("Couldn't remove {address}. It's still in my-mail; try again.")
+            format!("Couldn't remove {address}. It's still in Asya Mail; try again.")
         }
         AccountAction::Remove => format!(
-            "Couldn't finish removing {address}. my-mail finishes it the next time it starts."
+            "Couldn't finish removing {address}. Asya Mail finishes it the next time it starts."
         ),
         AccountAction::Undo => format!("Couldn't bring back {address}. It stays removed."),
     }
@@ -1003,7 +1003,7 @@ mod tests {
         toasts.removed(AccountId::random(), "sam.lee@example.org", stopped);
         assert_eq!(
             toasts.view.message,
-            "Removed sam.lee@example.org from my-mail. Its mail stays on the server. Bringing in old-mail.pst has stopped."
+            "Removed sam.lee@example.org from Asya Mail. Its mail stays on the server. Bringing in old-mail.pst has stopped."
         );
     }
 
@@ -1015,8 +1015,9 @@ mod tests {
         assert_eq!(
             toasts.view,
             ToastView {
-                message: "Removed sam.lee@example.org from my-mail. Its mail stays on the server."
-                    .into(),
+                message:
+                    "Removed sam.lee@example.org from Asya Mail. Its mail stays on the server."
+                        .into(),
                 action_text: "Undo".into(),
                 second_action_text: String::new(),
                 error: false,
@@ -1395,11 +1396,11 @@ mod tests {
         );
         assert_eq!(
             problem_message(&problem(AccountAction::Remove), true),
-            "Couldn't remove sam.lee@example.org. It's still in my-mail; try again."
+            "Couldn't remove sam.lee@example.org. It's still in Asya Mail; try again."
         );
         assert_eq!(
             problem_message(&problem(AccountAction::Remove), false),
-            "Couldn't finish removing sam.lee@example.org. my-mail finishes it the next time it \
+            "Couldn't finish removing sam.lee@example.org. Asya Mail finishes it the next time it \
              starts."
         );
         assert_eq!(

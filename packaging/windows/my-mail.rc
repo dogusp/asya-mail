@@ -19,11 +19,11 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "CompanyName", "dogusp"
-      VALUE "FileDescription", "my-mail"
+      VALUE "FileDescription", "Asya Mail"
       VALUE "FileVersion", VERSION_TEXT
       VALUE "LegalCopyright", "GPL-3.0-or-later"
       VALUE "OriginalFilename", "my-mail.exe"
-      VALUE "ProductName", "my-mail"
+      VALUE "ProductName", "Asya Mail"
       VALUE "ProductVersion", VERSION_TEXT
     END
   END

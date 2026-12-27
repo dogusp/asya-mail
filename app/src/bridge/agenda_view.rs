@@ -227,7 +227,7 @@ impl AgendaView {
                         Some(("Copy the link", Offer::Copy(link.0.clone()))),
                     ),
                     None => (
-                        "This meeting has no link that my-mail knows. Open the event to see its text.",
+                        "This meeting has no link that Asya Mail knows. Open the event to see its text.",
                         None,
                     ),
                 };
@@ -383,7 +383,7 @@ impl AgendaView {
             Known::NoCalendar => {
                 face.state = "none";
                 "No calendar".clone_into(&mut face.page_title);
-                "None of your accounts has one that my-mail can read."
+                "None of your accounts has one that Asya Mail can read."
                     .clone_into(&mut face.page_note);
             }
         }
@@ -413,7 +413,7 @@ impl AgendaView {
         let silent: Vec<_> = silent.map(|one| one.account).collect();
         let whose = self.data.company(&silent);
         (
-            format!("{whose} didn't answer. my-mail keeps trying."),
+            format!("{whose} didn't answer. Asya Mail keeps trying."),
             "Try again",
         )
     }

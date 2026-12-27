@@ -8,7 +8,7 @@ import QtQuick
 // one, its properties are writable so tests can play the core's part: this is how a test puts
 // Theme in dark, higher-contrast, reduced-motion, compact or scaled mode.
 QtObject {
-    property string appName: "my-mail"
+    property string appName: "Asya Mail"
     property string version: "0.0.0-test"
     property string statusText: "Ready"
     property bool ready: true
@@ -137,7 +137,7 @@ QtObject {
 
     // Back to the values above; every test's cleanup() calls it.
     function reset() {
-        appName = "my-mail"
+        appName = "Asya Mail"
         version = "0.0.0-test"
         statusText = "Ready"
         ready = true

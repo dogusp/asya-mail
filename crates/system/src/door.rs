@@ -102,7 +102,7 @@ pub fn let_come_forward(pipe: &NamedPipeClient) {
         unsafe { AllowSetForegroundWindow(process) }
     });
     if allowed.is_err() {
-        tracing::debug!("the running my-mail may only blink in the taskbar");
+        tracing::debug!("the running Asya Mail may only blink in the taskbar");
     }
 }
 

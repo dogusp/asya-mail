@@ -25,12 +25,12 @@ const ID_ENDING: &str = ".apps.googleusercontent.com";
 pub enum ClientError {
     /// It is for a web site.
     #[error(
-        "this is a client for a web application; my-mail needs one of the type \"Desktop app\""
+        "this is a client for a web application; Asya Mail needs one of the type \"Desktop app\""
     )]
     WebClient,
     /// It is the key of a service account.
     #[error(
-        "this is the key of a service account; my-mail needs an OAuth client of the type \"Desktop app\""
+        "this is the key of a service account; Asya Mail needs an OAuth client of the type \"Desktop app\""
     )]
     ServiceAccount,
     /// It is not a file of Google's.

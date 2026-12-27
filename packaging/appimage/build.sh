@@ -45,13 +45,13 @@ find "$app" -type d -exec chmod 755 {} +
 find "$app" -exec touch --no-dereference --date="@$SOURCE_DATE_EPOCH" {} +
 
 # `~` has no place in the name of a download.
-name=my-mail-${VERSION//\~/-}-x86_64.AppImage
+name=asya-mail-${VERSION//\~/-}-x86_64.AppImage
 cd /packages
 # The address is for tools such as AppImageUpdate, which ask it when the user starts them. my-mail never does.
 ARCH=x86_64 /opt/appimagetool --no-appstream --comp zstd \
   --mksquashfs-opt -Xcompression-level --mksquashfs-opt 22 --mksquashfs-opt -b --mksquashfs-opt 1M \
   --runtime-file /opt/appimage-runtime \
-  --updateinformation "gh-releases-zsync|dogusp|my-mail|latest|my-mail-*-x86_64.AppImage.zsync" \
+  --updateinformation "gh-releases-zsync|dogusp|asya-mail|latest|asya-mail-*-x86_64.AppImage.zsync" \
   "$app" "$name"
 # Made again, for the first one says when it was made.
 touch --date="@$SOURCE_DATE_EPOCH" "$name"

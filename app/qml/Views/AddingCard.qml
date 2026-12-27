@@ -209,7 +209,7 @@ FocusScope {
                 visible: card.asksAddress && card.framed
                 textStyle: Label.Lg
                 tone: Label.Soft
-                text: "my-mail talks to your mail provider directly. There is no account with us and nothing is tracked."
+                text: "Asya Mail talks to your mail provider directly. There is no account with us and nothing is tracked."
                 wrapMode: Text.Wrap
             }
 

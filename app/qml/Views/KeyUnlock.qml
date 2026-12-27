@@ -35,7 +35,7 @@ KeyStep {
         objectName: "keyKept"
         width: parent.width
         showText: true
-        text: "Keep it unlocked until my-mail closes"
+        text: "Keep it unlocked until Asya Mail closes"
         value: step.kept ? CheckMark.On : CheckMark.Off
         onToggleRequested: step.kept = !step.kept
     }

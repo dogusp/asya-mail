@@ -557,7 +557,7 @@ impl RepliesView {
             }
             Some(RepliesState::NotAllowed) => {
                 face.state = "not-allowed";
-                face.page_title = format!("{name} doesn't let my-mail change this");
+                face.page_title = format!("{name} doesn't let Asya Mail change this");
                 let place = if self.is_at_google() {
                     face.page_action = "Open Gmail on the web";
                     "Gmail"
@@ -634,7 +634,9 @@ impl RepliesView {
             RepliesMode::Off => {
                 "Nobody gets an automatic reply. Your last text is kept for the next time."
             }
-            RepliesMode::On => "On until you turn it off. my-mail reminds you in the main window.",
+            RepliesMode::On => {
+                "On until you turn it off. Asya Mail reminds you in the main window."
+            }
             RepliesMode::Between => "",
         };
         let unheard = self.everyone_else && form.outside == Outside::Nobody;

@@ -918,7 +918,7 @@ impl ContactsView {
             },
             "no-account" => words(
                 "None of your accounts keeps contacts",
-                "my-mail still suggests the people you write to. They come from your mail on this computer.",
+                "Asya Mail still suggests the people you write to. They come from your mail on this computer.",
                 "Add a contacts account",
             ),
             "offline" if let Some(account) = self.signed_out() => {
@@ -968,7 +968,9 @@ impl ContactsView {
         let name = self.directory_of().map_or("", |(name, _)| name);
         let (text, action) = match &self.looking {
             Looking::Not => ("Type a name and press Enter.".to_owned(), ""),
-            Looking::Permission(_) => (format!("my-mail may not search {name} yet."), "Try again"),
+            Looking::Permission(_) => {
+                (format!("Asya Mail may not search {name} yet."), "Try again")
+            }
             Looking::Asked => (format!("Searching {name}…"), ""),
             Looking::Found { .. } if self.directory.is_empty() => {
                 (format!("Nobody at {name} matches"), "")
@@ -1761,7 +1763,7 @@ fn permission_words(data: &MailData, account: AccountId) -> (&'static str, Strin
     (
         "Your contacts are not here yet",
         format!(
-            "my-mail needs one more permission from {server} to show your contacts. Your mail goes on as before."
+            "Asya Mail needs one more permission from {server} to show your contacts. Your mail goes on as before."
         ),
     )
 }

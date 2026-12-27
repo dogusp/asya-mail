@@ -208,7 +208,7 @@ impl Application {
         let read =
             tokio::task::spawn_blocking(move || Note::open(directory.as_deref(), Timestamp::now()));
         let (note, stopped) = read.await.unwrap_or_else(|_| {
-            tracing::error!("what my-mail remembers of its runs could not be read");
+            tracing::error!("what Asya Mail remembers of its runs could not be read");
             Note::open(None, Timestamp::now())
         });
         let hub = hub::Hub::new(Parts {

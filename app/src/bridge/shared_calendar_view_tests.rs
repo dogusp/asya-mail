@@ -716,7 +716,7 @@ fn the_directory_says_why_nobody_is_there() {
         (
             Found::NotAllowed,
             "ask-directory",
-            "my-mail may not search Example Ltd yet.",
+            "Asya Mail may not search Example Ltd yet.",
             "Try again",
         ),
         (
@@ -809,7 +809,7 @@ fn without_the_directory_s_permission_the_question_stays() {
         run.rows(),
         [(
             "ask-directory",
-            "my-mail may not search Example Ltd yet.".to_owned()
+            "Asya Mail may not search Example Ltd yet.".to_owned()
         )]
     );
     // Esc puts the rows away, and the browser is not waited for behind them.

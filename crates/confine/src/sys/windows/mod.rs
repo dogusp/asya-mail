@@ -74,7 +74,7 @@ const MORE_THAN_READING: u32 =
 /// The name of the container. There is one for all helpers: without capabilities and with a token that is allowed nothing,
 /// they can't reach each other either.
 const CONTAINER: &str = "my-mail.helper";
-const ABOUT: &str = "my-mail: reads encrypted mail and Outlook's files";
+const ABOUT: &str = "Asya Mail: reads encrypted mail and Outlook's files";
 
 /// What a process does without from its start: the bits of `PROCESS_CREATION_MITIGATION_POLICY`.
 mod without {

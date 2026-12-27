@@ -307,7 +307,7 @@ pub enum ImapError {
     Protocol(#[from] Malformed),
 
     /// The server speaks no IMAP that my-mail knows.
-    #[error("the server is no IMAP server my-mail can use")]
+    #[error("the server is no IMAP server Asya Mail can use")]
     NotImap,
 
     /// A command that changes something was given and no result came: the connection broke, or the

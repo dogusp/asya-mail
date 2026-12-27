@@ -147,7 +147,7 @@ impl Center {
         center.setDelegate(Some(ProtocolObject::from_ref(&*delegate)));
         let answered = RcBlock::new(|allowed: Bool, error: *mut NSError| {
             if !allowed.as_bool() {
-                tracing::info!("the user wants no notifications of my-mail");
+                tracing::info!("the user wants no notifications of Asya Mail");
             }
             failed("the user could not be asked about notifications", error);
         });

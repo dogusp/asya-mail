@@ -11,7 +11,7 @@ fn main() -> ExitCode {
     my_mail_system::libraries::errors_are_told_by_us();
     #[cfg(windows)]
     if let Err(error) = my_mail_system::libraries::only_ours_and_the_systems() {
-        eprintln!("my-mail: libraries could still be loaded from other folders: {error}");
+        eprintln!("Asya Mail: libraries could still be loaded from other folders: {error}");
     }
     // Recorded before it is replaced, so that a process the application ever starts gets the
     // user's own value back (ARCHITECTURE.md §7).

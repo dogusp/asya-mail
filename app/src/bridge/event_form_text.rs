@@ -62,7 +62,7 @@ pub(crate) const NO_ADDRESS: &str = "This isn't a valid address";
 const GONE: &str = "This event is gone. Somebody deleted it meanwhile.";
 const PUBLIC: &str =
     "Events in this calendar can't be private. Everybody who sees the calendar would see it.";
-const NOT_READ: &str = "my-mail couldn't read all of this event yet, so nothing can be saved. It tries again by itself.";
+const NOT_READ: &str = "Asya Mail couldn't read all of this event yet, so nothing can be saved. It tries again by itself.";
 const PICTURES: &str = "The pictures in this text would be lost when you change it.";
 
 pub(crate) fn window_title(title: &str, is_change: bool) -> String {

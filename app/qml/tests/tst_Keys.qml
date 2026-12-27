@@ -136,7 +136,7 @@ TestCase {
         compare(findAll(h.dialog.contentItem, "keyLimit")[1].text, "Hide blind copies from your own mail server. The copy in your Sent "
                 + "folder can name them too.")
         compare(findAll(h.dialog.contentItem, "keyLimit")[7].text, "What you wrote before you switched Encrypt on may stay on this "
-                + "computer's disk for a while, though my-mail deletes it.")
+                + "computer's disk for a while, though Asya Mail deletes it.")
         compare(findAll(h.dialog.contentItem, "keyLimit")[8].text, "Mails about meetings, such as invitations and answers, can't be encrypted.")
         verify(part(h, "keyContinue").visualFocus, "opened from the keyboard")
         // The key is here meanwhile: its row changes, and the button stays the one the keyboard was on.
@@ -222,7 +222,7 @@ TestCase {
         const trouble = findChild(h.page, "encryptionTrouble")
         verify(!trouble.visible)
         h.keys.canWork = false
-        h.keys.failure = "The part of my-mail that opens, signs and encrypts messages couldn't start."
+        h.keys.failure = "The part of Asya Mail that opens, signs and encrypts messages couldn't start."
         h.keys.failureDetails = "seccomp: ENOSYS"
         verify(trouble.visible)
         const buttons = findAll(h.page.contentItem, "encryptionAct")
@@ -466,7 +466,7 @@ TestCase {
         const keep = part(h, "keyKeep")
         verify(keep.visualFocus)
         const words = part(h, "keyMessage")
-        compare(words.text, "Without its backup, encrypted mail stays closed, for my-mail too.")
+        compare(words.text, "Without its backup, encrypted mail stays closed, for Asya Mail too.")
         said.target = h.dialog.shown
         verify(said.valid)
         compare(said.count, 0)
@@ -491,7 +491,7 @@ TestCase {
         const h = at("remove", false)
         said.target = h.dialog.shown
         h.keys.counted(0)
-        verify(part(h, "keyMessage").text.startsWith("my-mail found no message that needs this key"))
+        verify(part(h, "keyMessage").text.startsWith("Asya Mail found no message that needs this key"))
         compare(said.count, 1)
     }
 
@@ -542,7 +542,7 @@ TestCase {
         h.keys.damagedFiles = 1
         verify(notice.visible)
         compare(notice.title, "A damaged file with keys is kept")
-        compare(notice.text, "my-mail couldn't read all of it and went on with what it could. If a key is missing here, bring it in "
+        compare(notice.text, "Asya Mail couldn't read all of it and went on with what it could. If a key is missing here, bring it in "
                 + "from its backup before you delete the file.")
         compare(notice.glyph, "info")
         const bring = findChild(notice, "damagedBringIn")

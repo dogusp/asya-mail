@@ -94,7 +94,7 @@ SettingsPage {
         inkColor: Theme.muted
         title: count > 1 ? count + " damaged files with keys are kept" : "A damaged file with keys is kept"
         textName: "damagedKeysText"
-        text: "my-mail couldn't read all of " + (count > 1 ? "them" : "it") + " and went on with what it could. If a key is missing "
+        text: "Asya Mail couldn't read all of " + (count > 1 ? "them" : "it") + " and went on with what it could. If a key is missing "
               + "here, bring it in from its backup before you delete the file" + (count > 1 ? "s." : ".")
         buttons: [
             Button {
@@ -217,7 +217,7 @@ SettingsPage {
             menuWidth: Theme.scaled(Theme.settingMenuWide)
             implicitWidth: Theme.scaled(Theme.settingChoiceWidth)
             name: "Ask for the passphrase"
-            choices: ["Never", "After 15 minutes", "When my-mail starts", "Every time"]
+            choices: ["Never", "After 15 minutes", "When Asya Mail starts", "Every time"]
             currentIndex: page.keys.askWhen
             onChosen: (index) => page.keys.setAskWhen(index)
         }
@@ -275,6 +275,6 @@ SettingsPage {
         textStyle: Label.Sm
         tone: Label.Muted
         wrapMode: Text.Wrap
-        text: "my-mail can't use smart cards, security keys or keys that stay in GnuPG; a key saved as a file can be brought in. Microsoft's own encryption opens in your browser, and certificates aren't looked up in your company's directory."
+        text: "Asya Mail can't use smart cards, security keys or keys that stay in GnuPG; a key saved as a file can be brought in. Microsoft's own encryption opens in your browser, and certificates aren't looked up in your company's directory."
     }
 }

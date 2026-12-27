@@ -1061,7 +1061,7 @@ impl PeopleKeysView {
         face.always_text = format!("Always encrypt to {}", whose.first);
         if person.state == PersonState::New {
             face.person_hint = format!(
-                "Until you compare the new key, my-mail asks before it encrypts to {}.",
+                "Until you compare the new key, Asya Mail asks before it encrypts to {}.",
                 whose.first
             );
         }
@@ -1082,7 +1082,7 @@ impl PeopleKeysView {
                 face.step = "trust";
                 face.title = format!("Trust {name}'s certificate?");
                 face.message = format!(
-                    "my-mail then trusts every certificate {name} has issued: who signed, and who can read what you encrypt. Do this \
+                    "Asya Mail then trusts every certificate {name} has issued: who signed, and who can read what you encrypt. Do this \
                      only if your company gave you this file, and compare the groups with the ones it tells you."
                 );
                 one.groups.clone()

@@ -122,7 +122,7 @@ pub(crate) async fn claim(
             Ok(Ok(())) => return Claimed::HandedOver,
             // It went away meanwhile, or has just not started to serve.
             Ok(Err(error)) => {
-                tracing::debug!(name = ?error.name(), "the running my-mail did not take over");
+                tracing::debug!(name = ?error.name(), "the running Asya Mail did not take over");
                 tokio::time::sleep(Duration::from_millis(100)).await;
             }
             Err(_) => return Claimed::NotAnswering,

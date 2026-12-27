@@ -994,7 +994,7 @@ fn facts(details: &Details, calendar: &Calendar, wall: &Wall) -> Vec<Fact> {
     if details.is_first_only {
         fact(
             "warning",
-            "This repeats in a way my-mail can't work out. Only the first day is shown, and there are no reminders for the others."
+            "This repeats in a way Asya Mail can't work out. Only the first day is shown, and there are no reminders for the others."
                 .to_owned(),
             "warning",
         );

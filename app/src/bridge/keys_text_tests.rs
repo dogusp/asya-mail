@@ -82,7 +82,7 @@ fn what_came_of_looking_is_said_as_designed() {
         ),
         (
             silent(&[(Domain, Unexpected)]),
-            "example.com sent an answer my-mail can't use. There may still be a key for Paul.",
+            "example.com sent an answer Asya Mail can't use. There may still be a key for Paul.",
         ),
         (
             over(&[(Domain, KeyOver::Ended(FIRST))]),
@@ -112,7 +112,7 @@ fn what_came_of_looking_is_said_as_designed() {
                 unclear: Some(PublicList),
                 ..over(&[(Domain, KeyOver::Ended(FIRST))])
             },
-            "Paul's key at example.com ended on 1 December. keys.openpgp.org has a copy that hasn't ended, and my-mail can't \
+            "Paul's key at example.com ended on 1 December. keys.openpgp.org has a copy that hasn't ended, and Asya Mail can't \
              tell which is newer. Ask Paul.",
         ),
         (
@@ -221,15 +221,15 @@ fn troubles_are_said_as_designed() {
         // 17 is DSA (RFC 9580, 9.1).
         (
             KeyTrouble::Unusable(vec![17]),
-            "my-mail can't use this kind of key (DSA).",
+            "Asya Mail can't use this kind of key (DSA).",
         ),
         (
             KeyTrouble::Unusable(Vec::new()),
-            "my-mail can't use this kind of key.",
+            "Asya Mail can't use this kind of key.",
         ),
         (
             KeyTrouble::Unusable(vec![250]),
-            "my-mail can't use this kind of key.",
+            "Asya Mail can't use this kind of key.",
         ),
         (KeyTrouble::Failed, "Try again in a moment."),
     ] {
@@ -257,7 +257,7 @@ fn how_many_messages_need_a_key_is_said_as_the_least_there_are() {
     let said = [
         (
             0,
-            "my-mail found no message that needs this key, but there may be some that you haven't opened here.",
+            "Asya Mail found no message that needs this key, but there may be some that you haven't opened here.",
         ),
         (
             1,
@@ -281,7 +281,7 @@ fn what_a_file_left_out_is_said_with_its_reason() {
         one,
         [(
             "Your key is here, without one of its parts".to_owned(),
-            "my-mail can't use that part (ElGamal). A backup made here doesn't have it, so keep the old file.".to_owned()
+            "Asya Mail can't use that part (ElGamal). A backup made here doesn't have it, so keep the old file.".to_owned()
         )]
     );
     let two = left_out(&[LeftOut::Part(16), LeftOut::Part(250)], true);

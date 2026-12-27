@@ -28,11 +28,11 @@ case $package in
     program=/opt/my-mail/bin/my-mail
     apt-get update -qq
     add() { apt-get install -y -qq "$@" > /tmp/install.log 2>&1 || { cat /tmp/install.log; exit 1; }; }
-    take_away() { apt-get purge -y -qq my-mail > /dev/null; } ;;
+    take_away() { apt-get purge -y -qq asya-mail > /dev/null; } ;;
   *.rpm)
     program=/usr/bin/my-mail
     add() { dnf -y -q install "$@" > /tmp/install.log 2>&1 || { cat /tmp/install.log; exit 1; }; }
-    take_away() { dnf -y -q remove my-mail > /dev/null; }
+    take_away() { dnf -y -q remove asya-mail > /dev/null; }
     # For this script.
     add util-linux findutils ;;
   *.AppImage)
@@ -126,7 +126,9 @@ else
   grep -q '^MimeType=x-scheme-handler/mailto;message/rfc822;$' "$entry"
   test -s /usr/share/metainfo/io.github.dogusp.my-mail.metainfo.xml
   test -s /usr/share/icons/hicolor/scalable/apps/io.github.dogusp.my-mail.svg
-  test -x "$(command -v my-mail)"
+  test -x "$(command -v asya-mail)"
+  # Its name before it was called Asya Mail goes on.
+  [[ $(readlink -f "$(command -v my-mail)") == "$(readlink -f "$(command -v asya-mail)")" ]]
 
   if [[ -n $newer ]]; then
     before=$(my-mail --version; stat -c %i "$(readlink -f "$(command -v my-mail)")")
@@ -181,7 +183,7 @@ fi
 if [[ $package != *.AppImage ]]; then
   take_away
   say "removed"
-  left=$(find /opt/my-mail /usr/bin /usr/share /etc/apparmor.d -name '*my-mail*' 2> /dev/null || true)
+  left=$(find /opt/my-mail /usr/bin /usr/share /etc/apparmor.d \( -name '*my-mail*' -o -name '*asya-mail*' \) 2> /dev/null || true)
   [[ -z $left ]] || { echo "error: left behind: $left"; exit 1; }
   [[ $(cat "$kept") == mail ]]
   echo "the user's mail is still there"

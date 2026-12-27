@@ -161,7 +161,7 @@ impl<'a> Held<'a> {
 impl Drop for Held<'_> {
     fn drop(&mut self) {
         if let Err(error) = self.0.unlock() {
-            warn!(%error, "the copy of the keys stays locked until my-mail ends");
+            warn!(%error, "the copy of the keys stays locked until Asya Mail ends");
         }
     }
 }
@@ -284,7 +284,7 @@ fn until_free(
             Err(TryLockError::WouldBlock) if started.elapsed() >= BUSY_TIMEOUT => {
                 return Err(StoreError::Busy {
                     path: data.given_database(),
-                    source: "another my-mail uses the file of the keys".into(),
+                    source: "another Asya Mail uses the file of the keys".into(),
                 });
             }
             Err(TryLockError::WouldBlock) => thread::sleep(Duration::from_millis(10)),

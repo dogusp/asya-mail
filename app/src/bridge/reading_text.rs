@@ -264,16 +264,16 @@ pub(crate) fn reason(reason: ProblemReason, whose: &str) -> String {
         }
         ProblemReason::NotFound => "It isn't in the mailbox any more.",
         ProblemReason::NotAllowed => {
-            "This account doesn't let my-mail do that: your organisation decides it."
+            "This account doesn't let Asya Mail do that: your organisation decides it."
         }
         ProblemReason::PermissionMissing => {
-            "my-mail needs one more permission for this. Sign in again and allow what is asked."
+            "Asya Mail needs one more permission for this. Sign in again and allow what is asked."
         }
         ProblemReason::ApiDisabled => {
             "The Gmail API is off. Press Enable on its page at Google, wait a minute, then try again."
         }
         ProblemReason::PrivateServer => {
-            "Your mail server can't be reached safely from this network. my-mail tries again by itself; another network may help."
+            "Your mail server can't be reached safely from this network. Asya Mail tries again by itself; another network may help."
         }
         ProblemReason::NotSecure => {
             "There is no secure connection to your mail server, so nothing was sent. Try again later, or in another network."
@@ -282,10 +282,10 @@ pub(crate) fn reason(reason: ProblemReason, whose: &str) -> String {
             "The organiser takes no other time for this meeting. You can still answer it."
         }
         ProblemReason::ProposalPassed => "The time you proposed is over by now.",
-        ProblemReason::MailboxUnavailable => "This account has no mailbox my-mail can reach.",
-        ProblemReason::Storage => "my-mail couldn't read its data on this computer.",
+        ProblemReason::MailboxUnavailable => "This account has no mailbox Asya Mail can reach.",
+        ProblemReason::Storage => "Asya Mail couldn't read its data on this computer.",
         ProblemReason::EncryptedElsewhere => {
-            "This draft was encrypted by another program, so my-mail can't open it for writing."
+            "This draft was encrypted by another program, so Asya Mail can't open it for writing."
         }
         _ => "Something unexpected went wrong. Trying again usually helps.",
     };
@@ -386,7 +386,7 @@ pub(crate) fn file_line(
     let still = match kind {
         FileKind::File if encrypted => format!("{} · encrypted too", size(bytes)),
         FileKind::File => size(bytes),
-        FileKind::Program => format!("{} · my-mail doesn't open programs", size(bytes)),
+        FileKind::Program => format!("{} · Asya Mail doesn't open programs", size(bytes)),
         // Its name is what somebody else wrote.
         FileKind::CloudLink => host.map_or_else(
             || "Link to a file".to_owned(),
@@ -410,7 +410,7 @@ pub(crate) fn file_line(
             (note, "downloading", part(*received, total))
         }
         Some(FileState::Failed(FileProblem::Program)) => {
-            ("my-mail doesn't open programs".to_owned(), "program", 0.0)
+            ("Asya Mail doesn't open programs".to_owned(), "program", 0.0)
         }
         Some(FileState::Failed(problem)) => (file_problem(problem).to_owned(), "failed", 0.0),
         _ => (still, rest, 0.0),
@@ -696,7 +696,8 @@ fn doubt(invitation: &Invitation) -> (&'static str, String) {
                     }
                     _ => format!(". {UNCHANGED}"),
                 };
-                let words = format!("my-mail can't tell whether this really came from {who}{rest}");
+                let words =
+                    format!("Asya Mail can't tell whether this really came from {who}{rest}");
                 hints.push(words);
                 continue;
             }
@@ -799,13 +800,13 @@ fn sender_failed(person: Option<&Mailbox>, calendar: Option<&str>) -> Vec<String
 fn calendar_hint(invitation: &Invitation) -> Option<String> {
     let calendar = invitation.calendar.as_ref()?;
     if calendar.is_looking {
-        let looking = "my-mail is still looking whether this is in your calendar. The buttons come right after.";
+        let looking = "Asya Mail is still looking whether this is in your calendar. The buttons come right after.";
         return Some(looking.to_owned());
     }
     let guest = calendar.guest.as_ref().filter(|guest| !guest.is_on_list)?;
     let who = named(&guest.person, false);
     Some(format!(
-        "my-mail can't tell for certain that this came from {who}, so you add it to the guest list yourself."
+        "Asya Mail can't tell for certain that this came from {who}, so you add it to the guest list yourself."
     ))
 }
 

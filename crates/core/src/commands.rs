@@ -263,7 +263,7 @@ commands! {
     OpenSettings "open-settings" "Settings" Window Window "settings" ["Ctrl+,"] ["preferences", "options"];
     Shortcuts "shortcuts" "Keyboard shortcuts" Window Window "keyboard" ["?", "Ctrl+?", "F1"] ["keys", "help", "hotkeys"];
     NewVersion "new-version" "Check for a new version…" Window Window "new-version" [] ["update", "upgrade", "newer"];
-    About "about" "About my-mail" Window Window "info" [] ["version", "licence", "license", "help"];
+    About "about" "About Asya Mail" Window Window "info" [] ["version", "licence", "license", "help"];
     AddAccount "add-account" "Add an account" Window Window "person" [] ["sign in", "log in"];
     DarkTheme "dark-theme" "Use the dark theme" Window Window "appearance" [] ["night", "black", "appearance"];
     LightTheme "light-theme" "Use the light theme" Window Window "appearance" [] ["day", "white", "dark", "appearance"];
@@ -1485,7 +1485,7 @@ mod tests {
                 (2, "Settings", "Ctrl+,", "settings"),
                 (2, "Keyboard shortcuts", "?", "keyboard"),
                 (3, "Check for a new version…", "", "new-version"),
-                (3, "About my-mail", "", "info"),
+                (3, "About Asya Mail", "", "info"),
             ]
         );
         assert!(lines.iter().all(|line| line.available && !line.destructive));

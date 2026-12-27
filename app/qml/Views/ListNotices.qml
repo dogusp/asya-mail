@@ -73,7 +73,7 @@ Column {
         width: parent.width
         iconName: "link"
         iconColor: Theme.accent
-        message: "Open mail links from other apps in my-mail?"
+        message: "Open mail links from other apps in Asya Mail?"
         boxed: true
         actionText: "Show me how"
         dismissText: "Don't ask again"

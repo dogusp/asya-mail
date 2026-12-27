@@ -96,7 +96,7 @@ pub enum Closed {
     #[error("the message was made in a way only GnuPG reads")]
     OnlyGnuPg,
     /// It was made in a way my-mail does not read.
-    #[error("the message was made in a way my-mail does not read")]
+    #[error("the message was made in a way Asya Mail does not read")]
     Unsupported,
     /// It is larger than what is opened.
     #[error("the message is too large to be opened")]

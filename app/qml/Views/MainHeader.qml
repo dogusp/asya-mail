@@ -1,11 +1,11 @@
 import QtQuick
 import MyMail
 
-// The main window's header (DESIGN §3.1): the folder list's button, "my-mail", the search field centred in
+// The main window's header (DESIGN §3.1): the folder list's button, "Asya Mail", the search field centred in
 // what is left, the reading pane's button, the main menu's and the window buttons, over a 1 px line. Its
 // empty space drags the window.
 //
-// Below `onePaneBelow` there is one pane anyway: "my-mail" and the reading pane's button go. Where the search
+// Below `onePaneBelow` there is one pane anyway: "Asya Mail" and the reading pane's button go. Where the search
 // field has no room to be read, a button stands in its place; pressed, the field covers the whole header.
 FocusScope {
     id: header

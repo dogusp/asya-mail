@@ -136,7 +136,7 @@ T.Button {
         id: toolTip
 
         objectName: "attachmentToolTip"
-        text: "my-mail doesn't open programs. Save it if you trust it."
+        text: "Asya Mail doesn't open programs. Save it if you trust it."
         visible: card.program && card.hovered && !actionButton.hovered
     }
 

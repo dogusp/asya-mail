@@ -303,7 +303,7 @@ ListModel {
                 file("notes-tuesday.pdf", "212 KB", "ready", 0),
                 file("site-photos.zip", "Downloading… 4.1 of 12 MB", "downloading", 0.34),
                 file("budget-2027.xlsx", "Couldn't download.", "failed", 0),
-                file("install.sh", "3 KB · my-mail doesn't open programs", "program", 0)] }])
+                file("install.sh", "3 KB · Asya Mail doesn't open programs", "program", 0)] }])
             break
         case "conversation":
             show("Re: Release checklist for 2.4", [
@@ -344,20 +344,20 @@ ListModel {
             show("Changed: Q1 planning", [invited({
                 availability: "", availabilityText: "", canAnswer: false, canPropose: false,
                 differences: "instead of Thursday 17 December, 13:00–14:00\nRoom 4 instead of Room 2", doubt: "info",
-                doubtText: "my-mail can't tell whether this really came from Priya. Your calendar was not changed." })])
+                doubtText: "Asya Mail can't tell whether this really came from Priya. Your calendar was not changed." })])
             break
         case "another-room":
             show("Changed: Q1 planning", [invited({
                 availability: "", availabilityText: "", canAnswer: false, canPropose: false, answer: "accepted",
                 differences: "Room 2 instead of Room 4", stays: "You accepted, and that stays", offer: "Update my calendar",
-                doubt: "info", doubtText: "my-mail can't tell whether this really came from Priya, so your calendar still has "
+                doubt: "info", doubtText: "Asya Mail can't tell whether this really came from Priya, so your calendar still has "
                                           + "Room 4." })])
             break
         case "guest":
             show("Declined: Q1 planning", [invited({
                 availability: "", availabilityText: "", canAnswer: false, canPropose: false, guest: "declined",
                 guestText: "Lena declined: “I'm travelling, please send me the notes.”", offer: "Add to the guest list",
-                doubt: "info", doubtText: "my-mail can't tell for certain that this came from Lena, so you add it to the "
+                doubt: "info", doubtText: "Asya Mail can't tell for certain that this came from Lena, so you add it to the "
                                           + "guest list yourself." })])
             break
         case "not-in-calendar":
@@ -451,7 +451,7 @@ ListModel {
         case "which-key":
             show("Dinner on Saturday", [closed({
                 icon: "key",
-                text: "This message doesn't say which of your keys it is for. Which one should my-mail try?",
+                text: "This message doesn't say which of your keys it is for. Which one should Asya Mail try?",
                 choices: [{ name: "Club · alex@example.net", note: "Made on 3 December 2026", groups: "" },
                           { name: "Club · alex@example.net", note: "Older key, until 1 May 2026", groups: "9A7E 41C0" },
                           { name: "Work · alex@example.com", note: "Made on 3 December 2026", groups: "" }]

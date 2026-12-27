@@ -1757,7 +1757,7 @@ impl ChangeLogic {
                     size: "large",
                     title: "Change this one and all later ones?".to_owned(),
                     words: vec![format!(
-                        "{} can't do this inside one series. my-mail ends the old one before {from} and starts a new one that day. This doesn't come along:",
+                        "{} can't do this inside one series. Asya Mail ends the old one before {from} and starts a new one that day. This doesn't come along:",
                         words::provider(kind)
                     )],
                     lines: words::cut_lines(losses, kind, calendar),
@@ -1845,11 +1845,11 @@ impl ChangeLogic {
                 .filter(|(from, to)| from.account != to.account);
             said.push(match another {
                 Some((_, to)) => format!(
-                    "{} is another account. my-mail makes it anew there and deletes it here.",
+                    "{} is another account. Asya Mail makes it anew there and deletes it here.",
                     self.data.name(to.account)
                 ),
                 None => format!(
-                    "{} can't move an event from one calendar to another. my-mail makes it anew there and deletes it here.",
+                    "{} can't move an event from one calendar to another. Asya Mail makes it anew there and deletes it here.",
                     words::provider(kind)
                 ),
             });
@@ -1892,7 +1892,7 @@ impl ChangeLogic {
             Doing::Answer(_, organiser) | Doing::Propose(organiser) => vec![
                 card(
                     BY_MAIL,
-                    "Answer by mail from my-mail",
+                    "Answer by mail from Asya Mail",
                     format!("{organiser} gets your answer."),
                 ),
                 card(
@@ -1904,7 +1904,7 @@ impl ChangeLogic {
             _ if cancels => vec![
                 card(
                     BY_MAIL,
-                    "Tell them by mail from my-mail",
+                    "Tell them by mail from Asya Mail",
                     format!("{who} {get} a mail that it is cancelled."),
                 ),
                 card(
@@ -1916,7 +1916,7 @@ impl ChangeLogic {
             Doing::Make(_) => vec![
                 card(
                     BY_MAIL,
-                    "Invite by mail from my-mail",
+                    "Invite by mail from Asya Mail",
                     format!("{who} {get} a mail from {address}."),
                 ),
                 card(
@@ -1928,7 +1928,7 @@ impl ChangeLogic {
             Doing::Move { .. } => vec![
                 card(
                     BY_MAIL,
-                    "Tell them by mail from my-mail",
+                    "Tell them by mail from Asya Mail",
                     format!("{who} {get} a mail from {address}."),
                 ),
                 card(
@@ -1940,7 +1940,7 @@ impl ChangeLogic {
             _ => vec![
                 card(
                     BY_MAIL,
-                    "Tell them by mail from my-mail",
+                    "Tell them by mail from Asya Mail",
                     format!("{who} {get} a mail from {address}."),
                 ),
                 card(
@@ -1960,7 +1960,7 @@ impl ChangeLogic {
             size: "large",
             title: "Who should tell the others?".to_owned(),
             words: vec![
-                "This server doesn't say who sends the invitations: it or my-mail.".to_owned(),
+                "This server doesn't say who sends the invitations: it or Asya Mail.".to_owned(),
             ],
             cards,
             card: match self.card {

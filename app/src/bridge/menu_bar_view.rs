@@ -209,7 +209,7 @@ pub(crate) fn menus(acting: &Acting, around: Around) -> Vec<Menu> {
         plain(
             my_mail_core::APP_NAME,
             grouped([
-                vec![ours(C::About, "About my-mail")],
+                vec![ours(C::About, "About Asya Mail")],
                 vec![
                     ours(C::OpenSettings, "Settings…"),
                     ours(C::AutomaticReplies, "Automatic Replies…"),
@@ -218,11 +218,11 @@ pub(crate) fn menus(acting: &Acting, around: Around) -> Vec<Menu> {
                 vec![ours(C::AddAccount, "Add an Account…")],
                 vec![system(System::Services, "Services")],
                 vec![
-                    system(System::Hide, "Hide my-mail"),
+                    system(System::Hide, "Hide Asya Mail"),
                     system(System::HideOthers, "Hide Others"),
                     system(System::ShowAll, "Show All"),
                 ],
-                vec![system(System::Quit, "Quit my-mail")],
+                vec![system(System::Quit, "Quit Asya Mail")],
             ]),
         ),
         plain(
@@ -445,7 +445,7 @@ mod tests {
         let start = design.find("### 3.46").unwrap();
         design[start..]
             .lines()
-            .skip_while(|line| !line.trim_start().starts_with("| my-mail |"))
+            .skip_while(|line| !line.trim_start().starts_with("| Asya Mail |"))
             .take_while(|line| line.trim_start().starts_with('|'))
             .map(|line| {
                 let mut cells = line.trim().trim_matches('|').split(" | ");

@@ -25,10 +25,10 @@ const VERSION: u64 = 1;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub(super) enum Unreadable {
     /// It, or the account asked for, is not what my-mail writes.
-    #[error("the entry is not one my-mail wrote")]
+    #[error("the entry is not one Asya Mail wrote")]
     Broken,
     /// It must not be written over.
-    #[error("a newer my-mail wrote the entry")]
+    #[error("a newer Asya Mail wrote the entry")]
     TooNew,
 }
 

@@ -286,7 +286,7 @@ impl FilterAction {
     fn json(&self) -> Result<Value, GmailError> {
         if self.forward.is_some() {
             return Err(GmailError::InvalidInput(
-                "my-mail makes no filter that forwards",
+                "Asya Mail makes no filter that forwards",
             ));
         }
         if self.add.is_empty() && self.remove.is_empty() {

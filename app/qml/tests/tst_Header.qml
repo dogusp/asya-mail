@@ -259,7 +259,7 @@ TestCase {
             compare(findChild(item, "itemIcon").glyph, item.entry.icon)
         }
         compare(texts, ["Sync now", "Command palette…", "Automatic replies…", "Import and export…", "Settings", "Keyboard shortcuts",
-                        "Check for a new version…", "About my-mail"])
+                        "Check for a new version…", "About Asya Mail"])
         mouseClick(button)
         tryVerify(() => !menu.visible)
         verify(!button.down)

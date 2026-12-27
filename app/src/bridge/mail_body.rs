@@ -25,16 +25,16 @@ impl Failure {
     pub(crate) const fn reason(self) -> &'static str {
         match self {
             Self::Crashed => {
-                "Something in it stopped the part of my-mail that shows formatted messages. Trying \
+                "Something in it stopped the part of Asya Mail that shows formatted messages. Trying \
                  again usually helps."
             }
             Self::NotLoaded => "It couldn't be prepared for showing. Trying again usually helps.",
             Self::Engine(EngineProblem::Sandbox) => {
-                "my-mail shows formatted messages only inside a sandbox, and this system doesn't \
+                "Asya Mail shows formatted messages only inside a sandbox, and this system doesn't \
                  allow one."
             }
             Self::Engine(EngineProblem::Environment | EngineProblem::Profile) => {
-                "The part of my-mail that shows formatted messages couldn't be started safely."
+                "The part of Asya Mail that shows formatted messages couldn't be started safely."
             }
         }
     }

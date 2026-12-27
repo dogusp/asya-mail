@@ -208,7 +208,7 @@ async fn the_label_of_snoozed_messages_is_a_folder_and_no_category() {
 async fn a_label_of_that_name_is_left_alone() {
     let gmail = FakeGmail::start().await;
     let users = gmail.add_label("snoozed");
-    gmail.add_label("Snoozed (my-mail)");
+    gmail.add_label("Snoozed (Asya Mail)");
     let mailbox = mailbox(&gmail);
     let folder = made(&mailbox).await;
     assert_ne!(folder.server_id.as_str(), users.as_str());
@@ -217,7 +217,7 @@ async fn a_label_of_that_name_is_left_alone() {
     let labels = mailbox.client.labels().await.unwrap();
     assert_eq!(
         names(&gmail, &labels),
-        ["snoozed", "Snoozed (my-mail)", "Snoozed (my-mail 2)"]
+        ["snoozed", "Snoozed (Asya Mail)", "Snoozed (Asya Mail 2)"]
     );
     assert_eq!(mailbox.categories().await.unwrap().len(), 2);
 }
@@ -230,7 +230,7 @@ async fn a_name_that_is_refused_is_not_the_last() {
     gmail.fail("POST labels", 1, Fault::status(400, "invalidArgument"));
     made(&mailbox).await;
     let labels = mailbox.client.labels().await.unwrap();
-    assert_eq!(names(&gmail, &labels), ["Snoozed (my-mail)"]);
+    assert_eq!(names(&gmail, &labels), ["Snoozed (Asya Mail)"]);
 
     gmail.fail("POST labels", 99, Fault::status(409, "aborted"));
     let refused = mailbox.change_folder(&to_make(None, SNOOZED)).await;
@@ -256,7 +256,7 @@ async fn a_label_whose_answer_was_lost_is_ours() {
     assert_eq!(error.kind(), ErrorKind::OutcomeUnknown);
     let folder = made(&mailbox).await;
     let labels = mailbox.client.labels().await.unwrap();
-    assert_eq!(names(&gmail, &labels), ["Snoozed", "Snoozed (my-mail)"]);
+    assert_eq!(names(&gmail, &labels), ["Snoozed", "Snoozed (Asya Mail)"]);
     assert_eq!(
         folder.server_id.as_str(),
         labels.last().unwrap().id.as_str()

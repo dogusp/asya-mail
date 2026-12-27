@@ -17,9 +17,11 @@ chmod 755 "$root"
 # checked against, without which my-mail does not start, and the time zones.
 depends=$(python3 "$HERE/depends.py" "$HERE/depends.txt" /out/outside.txt)
 
-mkdir -p "$root"/{DEBIAN,opt,usr/bin,usr/share/doc/my-mail}
+mkdir -p "$root"/{DEBIAN,opt,usr/bin,usr/share/doc/asya-mail}
 cp -a /out/bundle "$root/opt/my-mail"
-ln -s /opt/my-mail/bin/my-mail "$root/usr/bin/my-mail"
+# Two names for it: the package's own, and the one it had before it was called Asya Mail.
+ln -s /opt/my-mail/bin/my-mail "$root/usr/bin/asya-mail"
+ln -s asya-mail "$root/usr/bin/my-mail"
 install -Dm644 /packaging/apparmor/my-mail "$root/opt/my-mail/share/apparmor/my-mail"
 # Which package this copy came with, for whoever asks: one word, at the same place in every package.
 mkdir -p "$root/opt/my-mail/share/my-mail"
@@ -30,10 +32,10 @@ install -Dm644 "/src/packaging/flatpak/$APP_ID.svg" -t "$root/usr/share/icons/hi
 # Inside the program for the interface; here for the engine's page process, which finds fonts through
 # fontconfig only.
 install -Dm644 /src/app/resources/fonts/*.ttf -t "$root/usr/share/fonts/truetype/my-mail"
-install -m644 "$HERE/copyright" "$root/usr/share/doc/my-mail/copyright"
-gzip -9n < /src/CHANGELOG.md > "$root/usr/share/doc/my-mail/changelog.gz"
-gzip -9n > "$root/usr/share/doc/my-mail/changelog.Debian.gz" <<CHANGES
-my-mail ($VERSION-1) stable; urgency=medium
+install -m644 "$HERE/copyright" "$root/usr/share/doc/asya-mail/copyright"
+gzip -9n < /src/CHANGELOG.md > "$root/usr/share/doc/asya-mail/changelog.gz"
+gzip -9n > "$root/usr/share/doc/asya-mail/changelog.Debian.gz" <<CHANGES
+asya-mail ($VERSION-1) stable; urgency=medium
 
   * What is new in this version: changelog.gz.
 
@@ -47,23 +49,26 @@ appstreamcli validate --no-net "$root/usr/share/metainfo/$APP_ID.metainfo.xml"
 find "$root/usr" "$root/opt" -type d -exec chmod 755 {} +
 size=$(du --apparent-size -sk "$root/usr" "$root/opt" | awk '{ sum += $1 } END { print sum }')
 cat > "$root/DEBIAN/control" <<CONTROL
-Package: my-mail
+Package: asya-mail
 Version: $VERSION-1
 Architecture: amd64
 Maintainer: $MAINTAINER
 Installed-Size: $size
 Depends: ca-certificates, tzdata, $depends
 Recommends: hunspell-en-us | hunspell-dictionary, gnome-keyring | org.freedesktop.secrets, xdg-desktop-portal
+Provides: my-mail
+Conflicts: my-mail
+Replaces: my-mail
 Section: mail
 Priority: optional
-Homepage: https://github.com/dogusp/my-mail
+Homepage: https://github.com/dogusp/asya-mail
 Description: mail, calendar and contacts
  A native mail client written in Rust with a Qt Quick interface. It looks and
  works the same on every desktop, on Wayland and on X11. It works with Microsoft
  365 and Outlook.com, Gmail and Google Workspace, Yahoo, iCloud, Fastmail, and
  any other server with IMAP and SMTP.
  .
- my-mail talks to your mail provider directly: no server of ours, no telemetry,
+ Asya Mail talks to your mail provider directly: no server of ours, no telemetry,
  no ads. Your sign-in stays in your system's keyring. Formatted mail is cleaned
  before it is shown, and shown inside a sandbox.
  .
@@ -75,7 +80,7 @@ for script in postinst prerm postrm; do install -m755 "$HERE/$script" "$root/DEB
 (cd "$root" && find usr opt -type f -print0 | sort -z | xargs -0 md5sum) > "$root/DEBIAN/md5sums"
 
 find "$root" -exec touch --no-dereference --date="@$SOURCE_DATE_EPOCH" {} +
-package=/packages/my-mail_${VERSION}-1_amd64.deb
+package=/packages/asya-mail_${VERSION}-1_amd64.deb
 # xz, which every dpkg reads.
 dpkg-deb --root-owner-group -Zxz --build "$root" "$package"
 

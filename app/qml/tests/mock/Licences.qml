@@ -22,7 +22,7 @@ ListModel {
             + "This licence allows the licensed software to be used, studied, modified and redistributed freely.\n".repeat(12)
     }
 
-    Component.onCompleted: append([["my-mail", "GPL 3 or later"], ["Qt", "LGPL 3"], ["Qt WebEngine", "LGPL 3, BSD"],
+    Component.onCompleted: append([["Asya Mail", "GPL 3 or later"], ["Qt", "LGPL 3"], ["Qt WebEngine", "LGPL 3, BSD"],
         ["SQLite", "Public domain"], ["Ubuntu Sans", "Ubuntu Font Licence"], ["Ubuntu Sans Mono", "Ubuntu Font Licence"],
         ["ammonia", "MIT, Apache 2.0"], ["reqwest", "MIT, Apache 2.0"], ["rusqlite", "MIT"], ["serde", "MIT, Apache 2.0"],
         ["tokio", "MIT"]].map(([name, licence]) => ({ name: name, licence: licence })))

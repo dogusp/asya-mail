@@ -55,7 +55,7 @@ macro_rules! static_page {
         concat!(
             "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">",
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
-            "<title>my-mail: ",
+            "<title>Asya Mail: ",
             $title,
             "</title><style>",
             "body{font-family:sans-serif;max-width:32rem;margin:15vh auto;padding:0 1.5rem;",
@@ -74,12 +74,12 @@ macro_rules! static_page {
 /// The page for a sign-in that came back. The page has no script, no link and loads nothing.
 const PAGE_DONE: &str = static_page!(
     "Signed in",
-    "my-mail has your sign-in. You can close this tab and go back to my-mail."
+    "Asya Mail has your sign-in. You can close this tab and go back to Asya Mail."
 );
 /// The page for an answer with an error.
 const PAGE_ERROR: &str = static_page!(
     "Sign-in didn't finish",
-    "Go back to my-mail to see what happened. You can close this tab."
+    "Go back to Asya Mail to see what happened. You can close this tab."
 );
 /// The page for a second answer after the first was taken.
 const PAGE_ALREADY: &str = static_page!(
@@ -89,7 +89,7 @@ const PAGE_ALREADY: &str = static_page!(
 /// The page for any other request.
 const PAGE_OTHER: &str = static_page!(
     "Nothing here",
-    "This address only receives the answer to a sign-in started in my-mail."
+    "This address only receives the answer to a sign-in started in Asya Mail."
 );
 
 /// The Content-Security-Policy of every page: nothing may load or run; only the page's own

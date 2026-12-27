@@ -23,7 +23,7 @@ SettingsPage {
         textStyle: Label.Note
         tone: Label.Muted
         wrapMode: Text.Wrap
-        text: "The software my-mail is made with. Each keeps its own licence."
+        text: "The software Asya Mail is made with. Each keeps its own licence."
     }
 
     Item {

@@ -623,11 +623,11 @@ fn a_series_that_repeats_very_often_says_how_far_it_is_shown() {
     for (missing, words) in [
         (
             MissingMeetings::After(timed(29, 9, 1)),
-            "This repeats very often. my-mail shows it only up to Tue 29 December.",
+            "This repeats very often. Asya Mail shows it only up to Tue 29 December.",
         ),
         (
             MissingMeetings::Among(key(1), key(9)),
-            "This repeats very often. my-mail doesn't show all of it.",
+            "This repeats very often. Asya Mail doesn't show all of it.",
         ),
     ] {
         let details = Details {
@@ -663,7 +663,7 @@ fn what_overlaps_and_what_cant_be_worked_out_is_a_warning() {
     assert!(
         warnings[0]
             .text
-            .starts_with("This repeats in a way my-mail can't work out.")
+            .starts_with("This repeats in a way Asya Mail can't work out.")
     );
     assert!(
         warnings[1].text == "Overlaps with Lunch",
@@ -800,7 +800,7 @@ fn a_change_that_stopped_has_a_notice_and_its_ways_out() {
         ),
         (
             Stands::Asks(Asks::Unknown),
-            " A newer my-mail stopped it and knows why.",
+            " A newer Asya Mail stopped it and knows why.",
             "let-go",
         ),
     ] {
@@ -845,7 +845,7 @@ fn a_change_that_stopped_has_a_notice_and_its_ways_out() {
     let unseen = shows(Deed::DeleteLater, Stands::Failed(WhyNot::NotSeen));
     assert_eq!(
         unseen.text,
-        "Nobody can say whether “Design review” was cancelled. my-mail couldn't check it, so it may be there all the same."
+        "Nobody can say whether “Design review” was cancelled. Asya Mail couldn't check it, so it may be there all the same."
     );
     let on_its_way = Stands::OnItsWay {
         undo_until: None,

@@ -462,7 +462,7 @@ async fn a_snoozed_message_waits_under_a_label_of_ours() {
     }
     bench.sent().await;
     let (ours, name) = snoozed_label(&bench).await;
-    assert_eq!(name, "Snoozed (my-mail)");
+    assert_eq!(name, "Snoozed (Asya Mail)");
     assert_eq!(
         labels(&bench, &ids[0]),
         [ours.clone(), users.as_str().to_owned(), "UNREAD".to_owned()]

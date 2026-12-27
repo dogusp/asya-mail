@@ -218,7 +218,7 @@ impl Session {
                             .any(|name| matches!(name.as_str(), "UTF8=ACCEPT" | "IMAP4REV2"));
                     }
                     Untagged::Unknown => {
-                        tracing::trace!("an answer my-mail does not know was passed over");
+                        tracing::trace!("an answer Asya Mail does not know was passed over");
                     }
                     _ => {}
                 }

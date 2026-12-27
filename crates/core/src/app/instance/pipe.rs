@@ -73,17 +73,19 @@ pub(crate) async fn claim(
                     Ok(Ok(())) => return Claimed::HandedOver,
                     // It went away meanwhile.
                     Ok(Err(error)) => {
-                        tracing::debug!(kind = ?error.kind(), "the running my-mail did not take over");
+                        tracing::debug!(kind = ?error.kind(), "the running Asya Mail did not take over");
                     }
                     Err(_) => return Claimed::NotAnswering,
                 }
             }
             Err(error) if error.kind() == ErrorKind::PermissionDenied => {
-                tracing::warn!("somebody else has my-mail's name; a second start is not noticed");
+                tracing::warn!("somebody else has Asya Mail's name; a second start is not noticed");
                 return Claimed::NoBus;
             }
             // It went away, or serves another start.
-            Err(error) => tracing::debug!(kind = ?error.kind(), "the running my-mail is not free"),
+            Err(error) => {
+                tracing::debug!(kind = ?error.kind(), "the running Asya Mail is not free")
+            }
         }
         tokio::time::sleep(PAUSE).await;
     }
@@ -112,7 +114,7 @@ async fn listen(door: Door, mut pipe: NamedPipeServer, inputs: mpsc::UnboundedSe
             words::heard(&mut serving).await
         });
         if !matches!(served.await, Ok(Ok(()))) {
-            tracing::debug!("a start of my-mail did not say what it wants");
+            tracing::debug!("a start of Asya Mail did not say what it wants");
         }
     }
 }

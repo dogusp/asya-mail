@@ -54,7 +54,7 @@ pub enum Reaction {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum NotShown {
     /// The user, or whoever looks after the computer, allows my-mail none.
-    #[error("notifications are turned off for my-mail")]
+    #[error("notifications are turned off for Asya Mail")]
     NotAllowed,
     /// The system has none for a program that is not installed.
     #[error("the system shows no notifications of this program")]

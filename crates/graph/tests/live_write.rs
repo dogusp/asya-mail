@@ -38,7 +38,7 @@ use serde_json::json;
 fn draft(subject: &str, to: Vec<Mailbox>) -> Draft {
     Draft {
         subject: subject.to_owned(),
-        body: BodyContent::Html("<p>A test of my-mail.</p>".into()),
+        body: BodyContent::Html("<p>A test of Asya Mail.</p>".into()),
         to,
         cc: vec![],
         bcc: vec![],
@@ -332,7 +332,7 @@ async fn writing(slot: LiveTestSlot) {
         .or_else(|| me["userPrincipalName"].as_str())
         .unwrap();
     let myself = Mailbox {
-        name: "my-mail test".into(),
+        name: "Asya Mail test".into(),
         address: address.to_owned(),
     };
 
@@ -490,7 +490,7 @@ async fn settings(slot: LiveTestSlot) {
             end: WallTime::new((2035, 1, 2), (9, 0, 0), "UTC").unwrap(),
         },
         outside: OutsideAudience::Nobody,
-        inside_reply: "<p>my-mail live test</p>".into(),
+        inside_reply: "<p>Asya Mail live test</p>".into(),
         outside_reply: String::new(),
     };
     let set = graph.change_automatic_replies(&wanted.clone().into()).await;
@@ -510,7 +510,7 @@ async fn settings(slot: LiveTestSlot) {
             ..AutomaticRepliesChange::default()
         },
         AutomaticRepliesChange {
-            outside_reply: Some("<p>my-mail live test, outside</p>".into()),
+            outside_reply: Some("<p>Asya Mail live test, outside</p>".into()),
             ..AutomaticRepliesChange::default()
         },
     ];
@@ -531,7 +531,7 @@ async fn settings(slot: LiveTestSlot) {
     assert_eq!(set.unwrap().period, wanted.period, "{slot}");
     let read = read.unwrap();
     assert_eq!(read.period, wanted.period, "{slot}");
-    assert!(read.inside_reply.contains("my-mail live test"), "{slot}");
+    assert!(read.inside_reply.contains("Asya Mail live test"), "{slot}");
     let mut expected = read;
     for (part, answer, stored) in after {
         if let Some(period) = &part.period {

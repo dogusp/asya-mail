@@ -1356,7 +1356,7 @@ fn files_say_what_can_be_done_with_them() {
     let run = with_files();
     let expected = [
         ("212 KB", "ready"),
-        ("3 KB · my-mail doesn't open programs", "program"),
+        ("3 KB · Asya Mail doesn't open programs", "program"),
         ("Link to a file · opens outlook.example.com", "link"),
     ];
     assert_eq!(notes(&run), expected.map(|(a, b)| (a.into(), b.into())));
@@ -1883,7 +1883,7 @@ fn a_change_nobody_can_check_says_so_quietly() {
             ".",
         ),
     ] {
-        let words = format!("my-mail can't tell whether this really came from Priya{rest}");
+        let words = format!("Asya Mail can't tell whether this really came from Priya{rest}");
         let expected: [Cell; 3] = [differences.into(), "info".into(), words.into()];
         assert_eq!(lines(change), expected);
     }
@@ -1898,7 +1898,7 @@ fn a_change_nobody_can_check_says_so_quietly() {
     });
     assert_eq!(
         words,
-        "my-mail can't tell whether this really came from the organiser.".into()
+        "Asya Mail can't tell whether this really came from the organiser.".into()
     );
 }
 
@@ -2304,7 +2304,7 @@ fn a_change_that_leaves_the_answer_is_brought_in_with_one_press() {
 fn a_guests_answer_is_added_by_hand_and_can_be_undone() {
     let mut run = Run::reading(read(1));
     invite(&mut run, 1, from_lena(false));
-    let hint = "my-mail can't tell for certain that this came from Lena, so you add it to the guest list yourself.";
+    let hint = "Asya Mail can't tell for certain that this came from Lena, so you add it to the guest list yourself.";
     let expected = [
         ("guest", "declined"),
         ("guestText", "Lena declined: “I'm travelling.”"),
@@ -2405,8 +2405,7 @@ fn the_buttons_come_once_it_is_known_what_is_there() {
         }),
         ..by_mail(None, AnswerProgress::None)
     };
-    let words =
-        "my-mail is still looking whether this is in your calendar. The buttons come right after.";
+    let words = "Asya Mail is still looking whether this is in your calendar. The buttons come right after.";
     assert_eq!(lines(looking), ["", "info", words].map(Cell::from));
 }
 
@@ -2815,7 +2814,7 @@ fn an_answer_that_did_not_arrive_is_said_wherever_the_user_is() {
         ),
         (
             AnswerProgress::Unknown,
-            "my-mail isn't sure your answer “Q1 planning” was sent.",
+            "Asya Mail isn't sure your answer “Q1 planning” was sent.",
         ),
     ] {
         let mut run = Run::reading(read(1));

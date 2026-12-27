@@ -231,7 +231,7 @@ fn what_came_while_it_was_closed() {
         stand_up,
         missed("", timed(17, 17, 1), Ahead),
     ]);
-    assert_eq!(view.title(), "3 reminders came while my-mail was closed");
+    assert_eq!(view.title(), "3 reminders came while Asya Mail was closed");
     let rows = view.rows(&calendar(NOW));
     let said: Vec<_> = rows
         .iter()
@@ -310,7 +310,7 @@ fn those_without_a_notification_of_their_own() {
     assert_eq!(view.title(), "1 more reminder");
     // The other list is there again.
     view.told_more(Vec::new());
-    assert_eq!(view.title(), "1 reminder came while my-mail was closed");
+    assert_eq!(view.title(), "1 reminder came while Asya Mail was closed");
     assert_eq!(view.rows(&here)[0].title, "Dentist");
     assert_eq!(view.got_it(), CalendarCommand::GotIt);
 }
@@ -325,6 +325,6 @@ fn a_list_of_one_and_of_none() {
     );
     assert_eq!(none.day(at(0), &calendar(NOW)), None);
     let one = list(vec![missed("Dentist", timed(17, 17, 1), EventPhase::Ahead)]);
-    assert_eq!(one.title(), "1 reminder came while my-mail was closed");
+    assert_eq!(one.title(), "1 reminder came while Asya Mail was closed");
     assert_eq!(one.rows(&calendar(NOW)).len(), 1);
 }

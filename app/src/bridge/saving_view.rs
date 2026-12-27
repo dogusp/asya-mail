@@ -156,7 +156,7 @@ impl SavingView {
                 error("Couldn't open the folder.".to_owned())
             }
             ExportEvent::Failed(_) => error(
-                "my-mail couldn't write to its data on this computer; the disk may be full."
+                "Asya Mail couldn't write to its data on this computer; the disk may be full."
                     .to_owned(),
             ),
             _ => Vec::new(),
@@ -752,7 +752,7 @@ fn waiting(row: &ExportRow, so_far: String, data: &MailData, calendar: &Calendar
         Some(ExportReason::PlaceFull) => place("The disk is full."),
         Some(ExportReason::PlaceClosed) => place("You may not write to that folder."),
         Some(ExportReason::Blocked) => place(&format!(
-            "{} doesn't let my-mail in.",
+            "{} doesn't let Asya Mail in.",
             server(data, row.account)
         )),
         Some(ExportReason::Refusing) => place(&format!(

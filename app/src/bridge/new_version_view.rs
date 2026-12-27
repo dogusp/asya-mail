@@ -117,7 +117,7 @@ impl NewVersionView {
                         || BUILT.to_owned(),
                         |day| format!("Released on {}", date(day)),
                     ),
-                    "my-mail never looks for a newer version by itself.",
+                    "Asya Mail never looks for a newer version by itself.",
                     ASK,
                 ),
             },
@@ -153,9 +153,9 @@ impl NewVersionView {
                 ..face(
                     match released {
                         Some(day) => {
-                            format!("my-mail {version} is out, released on {}", date(*day))
+                            format!("Asya Mail {version} is out, released on {}", date(*day))
                         }
-                        None => format!("my-mail {version} is out"),
+                        None => format!("Asya Mail {version} is out"),
                     },
                     &package.map(how_to_install).unwrap_or_default(),
                     AGAIN,
@@ -178,7 +178,7 @@ fn how_to_install(package: Package) -> String {
             "open it. Your accounts and mail stay. Windows may warn again; the guide says why."
         }
         Package::MacOs => {
-            "drag my-mail to Applications. macOS then has to be told once more that you trust it."
+            "drag Asya Mail to Applications. macOS then has to be told once more that you trust it."
         }
         Package::Flatpak => {
             "open it with your software app. The web engine is updated by your system already."
@@ -192,7 +192,7 @@ fn how_to_install(package: Package) -> String {
 
 /// "my-mail is 3 months old", at the foot of the window.
 pub(crate) fn age(months: u32) -> String {
-    format!("my-mail is {months} months old")
+    format!("Asya Mail is {months} months old")
 }
 
 #[cfg(test)]
@@ -262,10 +262,10 @@ mod tests {
         let dated = out(Day::new(2027, 2, 14));
         assert_eq!(
             dated.title,
-            "my-mail 1.1.0 is out, released on (2027, 2, 14)"
+            "Asya Mail 1.1.0 is out, released on (2027, 2, 14)"
         );
         assert_eq!((dated.sign, dated.page), (Sign::News, "Open its page"));
-        assert_eq!(out(None).title, "my-mail 1.1.0 is out");
+        assert_eq!(out(None).title, "Asya Mail 1.1.0 is out");
     }
 
     #[test]
@@ -284,7 +284,7 @@ mod tests {
             released: None,
         });
         view.leave();
-        assert_eq!(face(&view, Some(0)).title, "my-mail 1.1.0 is out");
+        assert_eq!(face(&view, Some(0)).title, "Asya Mail 1.1.0 is out");
     }
 
     #[test]
@@ -293,7 +293,7 @@ mod tests {
             (Package::Windows, "Download the .exe there and open it. "),
             (
                 Package::MacOs,
-                "Download the .dmg there and drag my-mail to Applications. ",
+                "Download the .dmg there and drag Asya Mail to Applications. ",
             ),
             (
                 Package::Flatpak,
@@ -316,6 +316,6 @@ mod tests {
             assert!(sentence.starts_with(start), "{sentence}");
             assert!(sentence.ends_with('.'));
         }
-        assert_eq!(age(3), "my-mail is 3 months old");
+        assert_eq!(age(3), "Asya Mail is 3 months old");
     }
 }

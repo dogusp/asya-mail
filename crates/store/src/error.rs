@@ -78,7 +78,7 @@ pub enum StoreError {
     },
 
     /// The file is an SQLite database, but not my-mail's. Nothing was changed.
-    #[error("the file is a database, but not my-mail's")]
+    #[error("the file is a database, but not Asya Mail's")]
     NotMyMail {
         /// The database file.
         path: PathBuf,
@@ -87,7 +87,7 @@ pub enum StoreError {
     /// The database was written by a newer my-mail, whose schema this version does not know.
     /// Nothing was changed; the newer version can still open it.
     #[error(
-        "the mail database is from a newer my-mail (schema {found}; this version knows up to {supported})"
+        "the mail database is from a newer Asya Mail (schema {found}; this version knows up to {supported})"
     )]
     TooNew {
         /// The database file.
@@ -100,7 +100,7 @@ pub enum StoreError {
 
     /// my-mail was built with an SQLite of its system that is too old (`LIBSQLITE3_SYS_USE_PKG_CONFIG`), in place of the
     /// one it brings. The database was not opened.
-    #[error("SQLite {found} is too old for my-mail, which needs 3.53 or later")]
+    #[error("SQLite {found} is too old for Asya Mail, which needs 3.53 or later")]
     SqliteTooOld {
         /// The version there is.
         found: &'static str,
@@ -149,7 +149,7 @@ pub enum StoreError {
 
     /// The account being added is already there (the same directory and user, see
     /// [`IdentityKey`](my_mail_model::IdentityKey)).
-    #[error("this account is already in my-mail")]
+    #[error("this account is already in Asya Mail")]
     AlreadyAdded {
         /// The account that is already there.
         existing: AccountId,
@@ -671,7 +671,7 @@ mod tests {
         }
         assert_eq!(
             errors[9].to_string(),
-            "the mail database is from a newer my-mail (schema 9; this version knows up to 1)"
+            "the mail database is from a newer Asya Mail (schema 9; this version knows up to 1)"
         );
         assert_eq!(
             errors[10].to_string(),

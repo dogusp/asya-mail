@@ -1,4 +1,4 @@
-# my-mail
+# Asya Mail (inside: my-mail)
 
 The owner's own mail client: **Rust core, Qt Quick interface, for Linux** (any distribution,
 any desktop). Windows and macOS follow from the same code (2026-12-23). Phase 1 supports only Microsoft
@@ -337,3 +337,7 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
   my-mail's copy of an attached file is damaged or gone. Attach the file again." and "Can't be opened from here". With them the owner's rule that words are not asked about
   any more (see "How to work").
 - **JMAP comes after the first release** (the owner, 2026-12-25): Fastmail works through IMAP, SMTP, CalDAV and CardDAV in the first one.
+- **The product is called Asya Mail** (the owner, 2026-12-27, from 1.1.0; it replaces the name of 2026-12-14). Everything a user reads says "Asya Mail" (`APP_NAME`);
+  the repository is `dogusp/asya-mail`, the packages are `asya-mail`. **The name inside stays `my-mail`** (`PROGRAM`): the program's file, crates, `MY_MAIL_*`, the
+  folders with mail and settings, the keyring's entries, `io.github.dogusp.my-mail`, the schemes and marks written into mail. Changing one of these loses
+  somebody's mail or sign-ins. Comments may say either.

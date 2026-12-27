@@ -3,7 +3,7 @@
 #
 #   packaging/macos/build.sh [--test-build] <folder>
 #
-# <folder> must not exist. It receives my-mail-<version>-universal.dmg with its SHA256SUMS, and with --test-build also
+# <folder> must not exist. It receives asya-mail-<version>-universal.dmg with its SHA256SUMS, and with --test-build also
 # tests/: the test build of my-mail and the tests that packaging/macos/test.sh runs where it is installed.
 #
 #   QT, QMAKE   Qt with Qt WebEngine for both processors, and its qmake (.github/ports/qt.txt)
@@ -35,7 +35,7 @@ export MACOSX_DEPLOYMENT_TARGET=14.4
 python=${PYTHON:-python3}
 
 work=$out/work
-app=$work/image/my-mail.app
+app=$work/image/Asya Mail.app
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 
 # No path of this machine in the programs.
@@ -135,8 +135,8 @@ done
 echo "== the image"
 # Dragging one onto the other installs it.
 ln -s /Applications "$work/image/Applications"
-image=$out/my-mail-$LABEL-universal.dmg
-hdiutil create -volname my-mail -srcfolder "$work/image" -fs HFS+ -format ULFO "$image"
+image=$out/asya-mail-$LABEL-universal.dmg
+hdiutil create -volname 'Asya Mail' -srcfolder "$work/image" -fs HFS+ -format ULFO "$image"
 (cd "$out" && shasum -a 256 -- *.dmg > SHA256SUMS && cat SHA256SUMS)
 
 if ((tests)); then

@@ -10,7 +10,7 @@ pub(super) fn set(path: &Path) -> io::Result<()> {
     let now = SystemTime::now().duration_since(UNIX_EPOCH);
     let seconds = now.map_or(0, |since| since.as_secs());
     // Flags (0081: downloaded, and the user has not agreed to it yet), the time, the program, and no event's id.
-    let value = format!("0081;{seconds:08x};my-mail;");
+    let value = format!("0081;{seconds:08x};Asya Mail;");
     setxattr(
         path,
         "com.apple.quarantine",

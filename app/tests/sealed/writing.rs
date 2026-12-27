@@ -121,7 +121,7 @@ async fn opened(keys: &Path, backup: &Path, helper: &Path, whole: &str) -> Strin
 /// pressed, and Send once more.
 #[test]
 fn a_mail_to_somebody_without_a_key_waits_for_the_user() {
-    const NO_KEY: &str = "my-mail has no key for sam@example.org, so they couldn't read this.";
+    const NO_KEY: &str = "Asya Mail has no key for sam@example.org, so they couldn't read this.";
     let Some((desk, eyes)) = desk_aloud() else {
         return;
     };
@@ -273,7 +273,7 @@ fn hold_the_keyring(desk: &Desk, is_held: bool) {
 #[test]
 fn a_mail_nobody_knew_how_to_send_is_told_of_at_the_next_start() {
     const TOLD: &str =
-        "wasn't sent: my-mail was closed before it knew whether to encrypt it. It is in Drafts.";
+        "wasn't sent: Asya Mail was closed before it knew whether to encrypt it. It is in Drafts.";
     let Some((desk, eyes)) = desk_aloud() else {
         return;
     };

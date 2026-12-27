@@ -319,7 +319,7 @@ SettingsPage {
         width: parent.width
         settingId: "contacts"
         name: "Contacts"
-        note: "Show this account's contacts in my-mail. When this is off, they stay on the server."
+        note: "Show this account's contacts in Asya Mail. When this is off, they stay on the server."
         last: true
 
         Switch {
@@ -417,6 +417,6 @@ SettingsPage {
         textStyle: Label.Note
         tone: Label.Muted
         wrapMode: Text.Wrap
-        text: "What isn't there is what the server doesn't offer. my-mail leaves those parts out for this account."
+        text: "What isn't there is what the server doesn't offer. Asya Mail leaves those parts out for this account."
     }
 }

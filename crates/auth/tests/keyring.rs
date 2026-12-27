@@ -229,7 +229,7 @@ async fn a_refresh_token_is_saved_loaded_replaced_and_deleted() {
     assert_eq!(items.len(), 1);
     assert_eq!(
         items[0].label().await.unwrap(),
-        "my-mail: person@example.com"
+        "Asya Mail: person@example.com"
     );
     let attributes = items[0].attributes().await.unwrap();
     assert_eq!(
@@ -361,11 +361,11 @@ async fn accounts_and_live_test_credentials_stay_apart() {
         labels
     };
     assert!(
-        labels.contains(&"my-mail live test: work".to_owned()),
+        labels.contains(&"Asya Mail live test: work".to_owned()),
         "{labels:?}"
     );
     assert!(
-        labels.contains(&format!("my-mail: {}", b.id.keyring_key())),
+        labels.contains(&format!("Asya Mail: {}", b.id.keyring_key())),
         "{labels:?}"
     );
 
@@ -831,7 +831,7 @@ async fn the_passphrase_of_a_key_has_an_entry_that_names_nobody() {
             continue;
         }
         keys += 1;
-        assert_eq!(item.label().await.unwrap(), "my-mail: a key");
+        assert_eq!(item.label().await.unwrap(), "Asya Mail: a key");
         assert_eq!(attributes.len(), 3, "{attributes:?}");
         let number = &attributes["entry"];
         assert!([KEY.to_string(), other.to_string()].contains(number));

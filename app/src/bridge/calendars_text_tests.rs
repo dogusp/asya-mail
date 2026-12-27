@@ -187,7 +187,7 @@ fn what_is_wrong_with_a_name() {
     );
     assert_eq!(
         said(ListCannot::NotWritten).as_deref(),
-        Some("my-mail couldn't write its data on this computer.")
+        Some("Asya Mail couldn't write its data on this computer.")
     );
     assert_eq!(said(ListCannot::Gone), None);
 }

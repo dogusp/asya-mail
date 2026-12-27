@@ -60,7 +60,7 @@ impl FakeServer {
         if screen.broken {
             return Err(zbus::fdo::Error::Failed("no".into()));
         }
-        assert_eq!(app_name, "my-mail");
+        assert_eq!(app_name, "Asya Mail");
         assert_eq!((app_icon, expire_timeout), (APP_ID, -1));
         let id = if replaces_id == 0 {
             // As if other programs had shown some.

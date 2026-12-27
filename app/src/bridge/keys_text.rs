@@ -83,10 +83,10 @@ pub(crate) fn trouble(why: &KeyTrouble, asked: Asked) -> String {
             "The private key isn't in this file. It is kept somewhere else, perhaps on a smart card."
         }
         KeyTrouble::TooLarge => {
-            "This file asks for far more than a key needs, so my-mail stopped. Nothing was taken from it."
+            "This file asks for far more than a key needs, so Asya Mail stopped. Nothing was taken from it."
         }
         KeyTrouble::Unusable(all) => {
-            return format!("my-mail can't use this kind of key{}.", kinds(all));
+            return format!("Asya Mail can't use this kind of key{}.", kinds(all));
         }
         KeyTrouble::NoAuthority => {
             "This certificate can't vouch for others. Ask your company for the one that does."
@@ -103,7 +103,7 @@ pub(crate) fn trouble(why: &KeyTrouble, asked: Asked) -> String {
             "keys.openpgp.org was asked too often. Look again in a few minutes."
         }
         KeyTrouble::List(PlaceTrouble::Unexpected) => {
-            "keys.openpgp.org sent an answer my-mail can't use."
+            "keys.openpgp.org sent an answer Asya Mail can't use."
         }
         // Changed meanwhile, or something the log says more about; the core's list can grow, too.
         _ => "Try again in a moment.",
@@ -125,9 +125,9 @@ pub(crate) const BLOCKED: &str = "The key can't be removed yet";
 /// Why a key can't be removed while damaged files are kept, this many.
 pub(crate) fn blocked(files: usize) -> String {
     let words = if files > 1 {
-        "It may also be in one of the damaged files that my-mail keeps. Delete those files first, then remove the key."
+        "It may also be in one of the damaged files that Asya Mail keeps. Delete those files first, then remove the key."
     } else {
-        "It may also be in a damaged file that my-mail keeps. Delete that file first, then remove the key."
+        "It may also be in a damaged file that Asya Mail keeps. Delete that file first, then remove the key."
     };
     words.to_owned()
 }
@@ -149,7 +149,7 @@ pub(crate) fn lost_with_key(count: usize) -> String {
 /// computer doesn't say which key it needs, so it is never the whole number.
 pub(crate) fn needed_by_messages(count: u32) -> String {
     match count {
-        0 => "my-mail found no message that needs this key, but there may be some that you haven't opened here."
+        0 => "Asya Mail found no message that needs this key, but there may be some that you haven't opened here."
             .to_owned(),
         1 => "At least 1 encrypted message can be read only with this key. There may be more that you haven't opened here. Without it, it \
               stays closed, on this computer and everywhere else."
@@ -176,7 +176,7 @@ pub(crate) fn not_deleted(why: &KeyTrouble, files: usize) -> String {
 }
 
 pub(crate) const NOT_HERE: &str = "Encryption doesn't work on this computer";
-pub(crate) const NO_DATA: &str = "my-mail couldn't read its data on this computer.";
+pub(crate) const NO_DATA: &str = "Asya Mail couldn't read its data on this computer.";
 pub(crate) const PASSPHRASE_GONE: &str =
     "Your key can't be unlocked: its passphrase is no longer in your system's keyring.";
 const ADVICE: &str = "Use four or five words that don't belong together.";
@@ -215,7 +215,7 @@ pub(crate) fn left_out(all: &[LeftOut], took_any: bool) -> Vec<(String, String)>
         said.push((
             title,
             format!(
-                "my-mail can't use {them}{}. A backup made here doesn't have {has_them}, so keep the old file.",
+                "Asya Mail can't use {them}{}. A backup made here doesn't have {has_them}, so keep the old file.",
                 kinds(&parts)
             ),
         ));
@@ -433,7 +433,7 @@ fn over(looked: &Looked, whose: &Whose, calendar: &Calendar) -> Option<String> {
         let ended = format!("{first}'s key at {} ended on {when}.", place(at));
         return Some(match looked.unclear {
             Some(other) => format!(
-                "{ended} {} has a copy that hasn't ended, and my-mail can't tell which is newer. Ask {first}.",
+                "{ended} {} has a copy that hasn't ended, and Asya Mail can't tell which is newer. Ask {first}.",
                 place(other)
             ),
             None => format!("{ended} Ask {first} for a newer one."),
@@ -462,7 +462,7 @@ fn nothing(looked: &Looked, whose: &Whose) -> String {
     }
     if let Some(at) = of(PlaceTrouble::Unexpected) {
         return format!(
-            "{} sent an answer my-mail can't use. There may still be a key for {first}.",
+            "{} sent an answer Asya Mail can't use. There may still be a key for {first}.",
             place(at)
         );
     }

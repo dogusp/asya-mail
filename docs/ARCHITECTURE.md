@@ -14,7 +14,7 @@ fix it in the same change.
    tests and before every milestone is marked done:
    - a cold start shows the cached Inbox in under **1 second**;
    - a list of **100 000** messages scrolls at the display's refresh rate;
-   - idle memory stays under **150 MB** while no HTML message is open, counted as the memory that is my-mail's alone and
+   - idle memory stays under **150 MB** while no HTML message is open, counted as the memory that is Asya Mail's alone and
      that the system can't take back (`Private_Dirty`; its program code is read from the disk and shared). 141 MB with two real
      accounts and 8 500 messages (2026-12-26). Qt WebEngine (Chromium) is
      loaded only when the first HTML message is shown, and only one instance exists.
@@ -147,7 +147,7 @@ stays off: the authorisation code flow with PKCE does not need it (only device c
   for "an administrator must approve this app", and `AADSTS65004` for "the user declined consent".
   When an organisation requires admin approval, the browser shows Microsoft's page and the user can
   press "return to the application"; whether that redirect carries 90094/65001 (shown as "your
-  organisation needs to approve my-mail") or 65004 (shown as "sign-in was cancelled") is not
+  organisation needs to approve Asya Mail") or 65004 (shown as "sign-in was cancelled") is not
   documented, and has not been seen yet: it needs a test tenant with user consent turned off. Both
   answers are classified (the unit test `a_cancel_is_told_by_its_code_its_subcode_or_a_bare_access_denied`
   covers each), and a known consent code wins over `error_subcode=cancel`. If the live run shows
@@ -268,9 +268,9 @@ stays off: the authorisation code flow with PKCE does not need it (only device c
   service (its account removed, or being signed in anew) gives a waiting engine no answer at all,
   because that engine is about to be stopped or replaced and an error would show a problem that is
   not one.
-- *Not yet*: the core cannot list the keyring's my-mail entries (auth's credential store has no
-  search), so an entry whose database row was lost outside my-mail (the database deleted by hand)
-  stays in the keyring; every path through my-mail itself is covered by the pending row.
+- *Not yet*: the core cannot list the keyring's Asya Mail entries (auth's credential store has no
+  search), so an entry whose database row was lost outside Asya Mail (the database deleted by hand)
+  stays in the keyring; every path through Asya Mail itself is covered by the pending row.
 
 **Sync**
 - Folders: `GET /me/mailFolders/delta`.
@@ -414,13 +414,13 @@ mailboxes (ROADMAP, "Things the owner has to do by hand").
   message names, also of mail that never came. Whoever sends mail chooses these ids, and what is done to a conversation is done to all of it, so two conversations become one
   only when everybody in both has the same subject (without `Re:`), and a message that others named before it came is let in only where everybody has its subject or names it.
   Apart is harmless, together is not. What a server says of conversations always holds.
-- **Snooze.** Graph has no snooze. my-mail moves a snoozed message to a folder of its own
+- **Snooze.** Graph has no snooze. Asya Mail moves a snoozed message to a folder of its own
   ("Snoozed", made with the first one) on the server, so it leaves the Inbox on every device. The time is
   kept here, in `snoozes`, by the message's Graph id (decided 2026-12-22; first planned as an extended
   property of the message: writing one is a second request that can fail alone, and another client moving
-  the message would leave it behind). While my-mail runs, or at its next start, the message goes back to the
+  the message would leave it behind). While Asya Mail runs, or at its next start, the message goes back to the
   Inbox, unread and on top. Moved out of Snoozed by anybody, it is not snoozed any more. The price: another
-  computer's my-mail shows the folder but does not wake what was snoozed here. A server can give a message another id without anybody
+  computer's Asya Mail shows the folder but does not wake what was snoozed here. A server can give a message another id without anybody
   hearing of it, so a snooze also notes by what the message is known again (`Message-ID`, date and size, migration 22): when the id dies, the
   time waits, and the message takes it up again under its new id. A time is never dropped in silence.
   Nothing lies in the Snoozed folder without a time that wakes it, whatever failed, was undone or tried again: a message that could not
@@ -512,7 +512,7 @@ actions, undo, pages, failures and restarts that must end with both sides equal.
 - *Merging.* A field has one waiting value: the last. A change taken back before it was sent equals the
   shadow and is never sent. The order between messages is the order of the user's steps.
 - *An answer that never came.* Before anything is sent the shadow is marked **unsure**, in the
-  transaction that hands out the work. When no answer is stored (the network went, my-mail was
+  transaction that hands out the work. When no answer is stored (the network went, Asya Mail was
   stopped, `OutcomeUnknown`, `Skipped`), the message is asked for before anything about it is sent again;
   then what is still missing is sent. So a crash between any two steps repeats nothing. Every change sets
   a state (nothing here copies or sends), so asking and sending the rest is safe also after `Skipped`.
@@ -648,7 +648,7 @@ listed again. The writing hub tells the mail hub of each (`Input::Touched`).
 
 *A draft that is only on this computer* (the owner's decision, 2026-12-23) is in Drafts too: not saved yet, written offline, or refused by
 the server. It has a row in `messages` like any other, so lists, counts, conversations, sorting, filters, windows and the search index need
-no second way. Its `server_id` is one my-mail makes, `my-mail:draft:<DraftId>` (`ServerId::of_draft`), which no server gives out.
+no second way. Its `server_id` is one Asya Mail makes, `my-mail:draft:<DraftId>` (`ServerId::of_draft`), which no server gives out.
 - *Written:* triggers note in `drafts_to_list` every draft that changed, in the transaction of the change; the mail hub works that off
   whenever the store was written to, and at its start. So a crash forgets nothing, drafts from before get their rows, and the writing
   hub has nothing to call. The core reads subject, people and text from the draft; the row stands at the time of its last change. One that
@@ -783,7 +783,7 @@ and v1.0's `$metadata`; the live tests (`tests/live_reading.rs`) are written and
 
 **Writing and sending in the core** (`crates/core/src/writing/`; its commands and events are §9.12). The
 rules are `crates/compose` (§8.1), the requests `crates/graph`; this puts them together, with two
-promises that hold whatever fails and whenever my-mail ends:
+promises that hold whatever fails and whenever Asya Mail ends:
 
 The hub never asks which provider an account is at, only which **way** a mail leaves it (`courier.rs`, `Way`): the server has the
 draft and sends it (`server_draft.rs`, Microsoft), or the message is made here and handed over whole (mail servers and Gmail). The way says when a file is where it has to be: with the server, or on this computer. What follows is about the first.
@@ -799,7 +799,7 @@ draft and sends it (`server_draft.rs`, Microsoft), or the message is made here a
   read of a mail from outside. It comes back whole: the limits for mail from outside (elements, lines, work) are not for what was written
   here (`SavedBody::read_own`). A longer one is said to be kept nowhere (`CannotKeep`) while it is still in the editor, and what
   was kept before stays. Should a stored text ever not be readable whole, it is not opened, since the next saving would write the
-  rest over it. *A file* has its place in the stored draft before it is copied, so whatever ends my-mail, the
+  rest over it. *A file* has its place in the stored draft before it is copied, so whatever ends Asya Mail, the
   draft shows it as one to attach again; a disk that refuses even that says so on the file's row at once.
 - **No message is sent twice by itself.** An attempt is in the database before the request is made, and is
   not made when it cannot be written there. One without an answer is only looked for (`settle_send`, once by
@@ -813,13 +813,13 @@ version is the whole message with all its files. At a mail server it is another 
 
 - **Every version is noted before it goes** (`draft_copies`: asked, there, leaving). One without an answer is looked for before another goes up beside it, so a crash or a lost answer leaves neither two drafts nor none.
 - The answer to a new draft is lost, and another device writes in that draft before it was looked for: when the new message kept our `Message-ID`, that name says that ours was there, and the user is told as below. One case is left: a program
-  that gives it another name, as at Gmail. Nothing says then whose it was. my-mail doesn't guess: ours goes up beside it, and both stay.
+  that gives it another name, as at Gmail. Nothing says then whose it was. Asya Mail doesn't guess: ours goes up beside it, and both stay.
 - The version before is removed only when the new one was seen there. One that another device changed is not ours any more, even if it kept our `Message-ID` (its size says so): it stays, both are kept, and the user is told, also when all that is known is that ours is gone.
-- **When**: when the window closes or my-mail ends, and while writing at most once a minute; with more than 5 MB of files only then, as each version uploads all of them. The words are on this computer all the time, and the window says where they are.
+- **When**: when the window closes or Asya Mail ends, and while writing at most once a minute; with more than 5 MB of files only then, as each version uploads all of them. The words are on this computer all the time, and the window says where they are.
 - A file that only a version there has (a draft another program wrote) is fetched before that version is replaced. A message without a `Message-ID` or size, or one too long to show whole, is opened as a copy.
 - Before a mail goes, it is looked once more how its draft there stands. Is it gone, another device may have sent it: the user is asked ("This draft is no longer on the server"). Was it changed, both are kept: ours goes, theirs stays in Drafts, and a toast says so, as at Microsoft.
   If the server can't be asked, the mail goes after a few tries: that is what the user wants.
-- **That a version was gone without us is written down of the draft** (`drafts.was_gone`), in the step in which that version is forgotten or a new one takes its place. So it survives a crash and a normal end. It is said while my-mail runs, and
+- **That a version was gone without us is written down of the draft** (`drafts.was_gone`), in the step in which that version is forgotten or a new one takes its place. So it survives a crash and a normal end. It is said while Asya Mail runs, and
   forgotten only once it was said where the mail is open, or the user answered in the outbox ("Send anyway", "Open as a draft"): a mail on its way out is asked about before that. What else the server may have of the draft stays noted, and goes with it.
 - After a mail server numbered its folder anew, a draft it does not show is not taken for one that is gone: it is looked for again for a while (`OldDraft::Unseen`).
 - To another account a draft moves as at Microsoft: the new row has the words, and the old one stays behind until every version of it is gone there.
@@ -831,7 +831,7 @@ version is the whole message with all its files. At a mail server it is another 
   not opened. What the message can't say (that it quotes an encrypted one, how many files it has) goes along inside, without anything of this computer. Opened on another
   computer it is written down there encrypted as well. One of which a file is missing isn't opened, as the next version would take its place.
   The mark proves nothing: whoever can write into the mailbox can lay a draft there that is encrypted for its owner. It is opened by the owner, read, and sent by nobody else.
-- **The copy in Sent of an encrypted mail names Bcc outside** where my-mail lays it there itself (accounts at mail servers): its server had these addresses when it sent the mail, and nobody else gets that copy.
+- **The copy in Sent of an encrypted mail names Bcc outside** where Asya Mail lays it there itself (accounts at mail servers): its server had these addresses when it sent the mail, and nobody else gets that copy.
 - **At Microsoft** an encrypted draft is a whole message laid into Drafts, while every other draft there is changed in parts. Exchange may write its frame in other words, so what is encrypted in it says whether it is still ours;
   visible text, other recipients or another number of files mean that another device changed it, and both stay. Graph takes a whole message of about 3 MB (`LARGEST_WHOLE`): a larger one stays on this computer, and the window says so.
   A draft that is only signed stays on this computer at every provider.
@@ -894,7 +894,7 @@ then hands it to the outgoing server. This way is for accounts at mail servers a
   then every hour, and that is no try (`Wait::Reached`); neither is what this side stopped (`Outcome::NotMade`).
 - An answer names what it answers itself (`record::Thread`): from the original's header, or, when only its text is kept, by its own `Message-ID`.
 
-*Mails about meetings* (2026-12-25; `writing/meeting.rs`, `crates/store/src/meeting_orders.rs`). my-mail writes them by itself, from `crates/meeting-mail`: an answer to an
+*Mails about meetings* (2026-12-25; `writing/meeting.rs`, `crates/store/src/meeting_orders.rs`). Asya Mail writes them by itself, from `crates/meeting-mail`: an answer to an
 invitation that came by mail.
 - **An order is a draft nobody sees** (`drafts.purpose = 'meeting'`): the whole mail in `drafts.meeting`, in the outbox from its first moment, in one transaction with
   the answer it gives (`meeting_replies`). It is never in Drafts, here or at a server, never opens in a window, and always goes as a parcel, with everything that
@@ -923,7 +923,7 @@ outbox, whatever is cut off. What is in them follows from the event before (kept
   writing hub (`MeetingTask::Tell`), where they have the time for Undo. They are one press: they are taken back together or not at all, and then the question is there again.
   `notice_mails` keeps the press after the question is over: once one of its mails is out, the others can't be taken back. One that was thrown away doesn't come back by Undo
   when another press, or "Leave it", settled its question meanwhile (`StoreError::Overtaken`).
-- **What can't be written** (the calendar text can't be read) leaves its notice, and the user hears that my-mail told nobody. The change itself is saved all the same.
+- **What can't be written** (the calendar text can't be read) leaves its notice, and the user hears that Asya Mail told nobody. The change itself is saved all the same.
 - **Who has no mail address** is counted while the mails are written (`Written::no_address`) and stored with the outcome in its notice, as the others' mails go: rooms
   are not counted, nor are people the server named by their addresses. On "Send it by mail" nothing of it is said, as the server may have told them.
 - **Whoever is marked "Always encrypt"** gets no mail by itself. The others get theirs, and a notice of its own (`Afterwards::held`, by account, as a
@@ -961,7 +961,7 @@ outbox, whatever is cut off. What is in them follows from the event before (kept
 - `guard.rs` finds out while it is written what could be done, and what the bar says. Send waits for the answer that belongs to what stands there now.
 - **An error never means readable.** When the keys can't be asked, whoever may be marked "Always encrypt" counts as marked (`Unsure`, `WithoutKeys`), so
   Encrypt goes on by itself, and off again once it is known better. A mail whose way isn't known, or whose newest text isn't kept in that way yet, is
-  not put into the outbox; when my-mail quits in that moment it stays a draft. That Send was pressed when its way wasn't known is written down of it
+  not put into the outbox; when Asya Mail quits in that moment it stays a draft. That Send was pressed when its way wasn't known is written down of it
   (`drafts.held_back`, migration 47, `held_back.rs`), and the user is told once at the next start.
 - **Nothing is told before somebody hears it** (`listening.rs`): the core reads what was left at the last end before there is a window. Every notice waits for
   `WritingCommand::Listen`, which `Compose` sends once it is attached, and what is said only once counts as told only then. The other hubs do the same in
@@ -998,7 +998,7 @@ server did it or not.
   Items, or gone for 30 s): it is not sent and waits under "Needs you" until the user says that it goes all the same. **Sent there**:
   it waits there too, and there is no way to send it again, only to open what is written here as a new draft. Between this
   look and the request there is only the writing down of the attempt.
-- **What is next follows from what is stored** (`parcels.rs`), so it makes no difference where my-mail
+- **What is next follows from what is stored** (`parcels.rs`), so it makes no difference where Asya Mail
   ended: throw away on the server, look for, save the text, upload or remove files, compare, send. When the
   accounts or the drafts cannot be read at the start they are read again every 15 s, since nothing would go on without them. Text and files go side by
   side; a message is sent only when the server has all of it.
@@ -1028,7 +1028,7 @@ server did it or not.
   waits for the user. A file the user refused stays refused: "Try again" sends without it, and `Failed` names it as long as it is still there.
 - *What the user takes back wins over the disk.* When a message must not go any more and the outbox cannot be told (the disk is full), it is
   noted a second time in the name of a file, which needs no room (`withheld/`, §6), and the outbox is tried again every 5 s. After a restart what is noted there is
-  not sent and waits under "Needs you"; while the note cannot be read, nothing is sent. A disk on which not even a file can be renamed until my-mail ends
+  not sent and waits under "Needs you"; while the note cannot be read, nothing is sent. A disk on which not even a file can be renamed until Asya Mail ends
   is the one case left: then the order stays as it was written.
 - *Files* are copied beside the database at once (`drafts/`, §6), so that what is sent is what was
   attached, whatever happens to the file. A file whose upload got no answer is looked for in the draft's list first,
@@ -1081,7 +1081,7 @@ provider: it works with `Calendars` (`crates/provider`) and the store, and never
 - **How a change ends.** Only a refusal at the first try proves that nothing was done, and only that ends a change without an answer. After
   any other error it is asked for again, and the provider looks first whether it was done. Whether it is the first try is the store's word; the engine never decides it.
   Trouble of the account counts no try against a change.
-- **An outcome is never lost.** When the store cannot take it (the disk is full), it is kept and stored before anything else is asked for. When my-mail ends in between,
+- **An outcome is never lost.** When the store cannot take it (the disk is full), it is kept and stored before anything else is asked for. When Asya Mail ends in between,
   the change is asked for again at the next start, as one that may have been done.
 - **Changed elsewhere**: nothing is written over it. The change waits as a question, and the event is read again at once.
 - **What is left to do** after a change that went through (people the server did not tell, wishes it did not take, single meetings a cut could not carry over) is kept with it as
@@ -1155,10 +1155,10 @@ of calendars and windows (2026-12-24).
   asked, nothing is kept.
 - **A move between two accounts can write two mails, and each follows its own account.** The invitation goes by what always holds for the account it goes to
   (`MoveCall::telling`), the cancellation by what holds for the one it leaves (`MoveCall::called_off`). One question is asked at most, about an account whose server leaves it
-  open and that has no answer; where a server certainly tells nobody my-mail writes itself, and nobody is asked. An answer that the others are told is for the accounts whose
+  open and that has no answer; where a server certainly tells nobody Asya Mail writes itself, and nobody is asked. An answer that the others are told is for the accounts whose
   servers leave it open. **"Nobody" is for the whole move**: no mail goes from either account, but where "Always do this" says otherwise. The same holds when the question comes
   only later (`MoveCall::told_by`). Where a server can't keep quiet, the user is asked whether people may hear of it.
-  That yes is for such a server: an account of which "nobody" always holds stays silent everywhere else (`Telling::ByServerOnly`), and my-mail writes nothing from it, also
+  That yes is for such a server: an account of which "nobody" always holds stays silent everywhere else (`Telling::ByServerOnly`), and Asya Mail writes nothing from it, also
   not to people the server says it did not reach. This holds for a move as for every other change.
 - **A whole series loses at Microsoft only what the user was shown.** What they agreed to goes along in the call (`EventWork::Change::loses`), and the server is looked at once more right before the
   change. Is it something else by then, nothing is written, and the question comes with what it is now (`EventOutcome::WouldLose`). Exchange has no condition for all meetings of a series
@@ -1178,7 +1178,7 @@ of calendars and windows (2026-12-24).
 - **Why a change failed is one of a few reasons** (`WhyNot`), taken from the first word of the problem in the store. That word is the refusal's own name where there is one, else
   the kind of the error.
 - **A form is held in the core** (`form.rs` without any reading or writing, `hub/forms.rs`, 2026-12-25): the interface sets one field after the other and shows what comes back.
-  It is on the disk a second after the last change, on closing, before it is sent and when my-mail ends. **Sending stores the change and forgets the draft in one transaction**
+  It is on the disk a second after the last change, on closing, before it is sent and when Asya Mail ends. **Sending stores the change and forgets the draft in one transaction**
   (`Store::send_event_draft`), and Undo takes the change back and brings the draft in one (`Store::undo_sent_draft`), also after a new start: until the change is handed out the draft waits beside it (`sent_step`): whatever breaks off in between, it is there once, and nobody
   is invited twice.
 - **Only what differs is sent.** The form keeps the event as the user was shown it beside what they made of it. What somebody else changes meanwhile is told, and until the user has said whether
@@ -1220,7 +1220,7 @@ of calendars and windows (2026-12-24).
   those of events, without Undo. What may be done with a calendar comes with it (`Offers`), so no rule of it stands in the interface.
 - **A calendar is deleted only by somebody who was told what goes with it.** The deletion carries what the user was shown (`Goes`), and is asked about again when more would go by then. What waits in
   it is given up in the same transaction (`Store::delete_calendar`), as the question says, and none of it is sent first; what the server was asked for already has its end before that.
-- **A colleague's calendar is closed here and nowhere else.** The way back is the hub's memory until my-mail ends: it is opened anew, with the look it had.
+- **A colleague's calendar is closed here and nowhere else.** The way back is the hub's memory until Asya Mail ends: it is opened anew, with the look it had.
 - **A colleague's calendar is opened by one command** (`shared.rs`, `hub/shared.rs`, 2026-12-25): `CalendarCommand::Shared`, at work and school accounts of Microsoft only.
   - *The permission is asked for only when it is used.* The hub looks into what the account granted before it sends anything and answers `NeedsPermission`; the browser is the interface's, and
     the same command comes again after the sign-in. One that is in the list is shown without the permission and without a network.
@@ -1253,7 +1253,7 @@ of calendars and windows (2026-12-24).
   creates are `0700`, the database and its `-wal`/`-shm` files `0600`; an existing `my-mail`
   directory and existing files lose any access for others, while a directory the caller only
   pointed the store at keeps its mode (the store changes no permission it did not set). The
-  directory and the database must belong to the user running my-mail (the effective uid), and the
+  directory and the database must belong to the user running Asya Mail (the effective uid), and the
   database and its side files are never symbolic links (`O_NOFOLLOW`, `SQLITE_OPEN_NOFOLLOW`);
   both are typed errors and nothing is changed. The directory, or one above it, may be a link (a home on
   another disk): it is resolved once when the store opens, and the database, its side files and the
@@ -1274,7 +1274,7 @@ of calendars and windows (2026-12-24).
   SQLite's defensive mode and an untrusted schema. The schema version is `PRAGMA user_version`
   and `PRAGMA application_id` marks the file as ours ("myML"); each migration runs in its own
   transaction with the version it sets. A file that is not SQLite or is damaged, another
-  program's database, or one from a newer my-mail is refused with a typed error carrying its
+  program's database, or one from a newer Asya Mail is refused with a typed error carrying its
   path and is never changed; the interface offers to move a damaged or foreign file aside, and
   the store never deletes anything by itself. Read-only and full disks are typed errors too. A full quota is one: SQLite names only a full disk so, so after a write that failed the store tries whether anything more can be written there (`error.rs`).
   Accounts are keyed by a random id of ours (a GUID that keys everything the database keeps about
@@ -1301,10 +1301,10 @@ of calendars and windows (2026-12-24).
   design's), `folder_pane_shown`, `reading_pane_shown`, `density` (`comfortable`, `compact`), `previews`, `conversations`,
   and more like them; those of the calendar are an object of their own under `calendar`, in words too (`"work_from": "08:00"`).
   It is read before the first frame, forgivingly: a value that is missing or makes no sense is the
-  default, and an unknown one is kept when the file is written, so an older my-mail does not lose a
+  default, and an unknown one is kept when the file is written, so an older Asya Mail does not lose a
   newer one's. A change is written half a second later (dragging a pane writes once) and at the
   latest when the core stops, to a new file renamed over the old one; a symbolic link stays a link.
-  A file that cannot be read, or is not a JSON object, is kept as `settings.json.old`. No fault here stops my-mail: it is
+  A file that cannot be read, or is not a JSON object, is kept as `settings.json.old`. No fault here stops Asya Mail: it is
   logged without the path, and the settings last until the core stops. The sort of a list is not
   kept: DESIGN asks for it nowhere, so every list opens newest first.
 - **Folders and messages** (migration 2, 2026-12-15). Every new table is `STRICT`; everything an
@@ -1403,7 +1403,7 @@ of calendars and windows (2026-12-24).
     IMAP doesn't tell their colours: those are the user's, on this computer, and a new list doesn't take them away.
   - **A move is a change of labels.** Only into Spam and the bin, and out of them, is a message moved (`MOVE`), and gets another id. A label is put on before another is taken off.
     Nothing is ever expunged in All Mail, where what that does is a setting of the user's. Deleting for good goes through the bin. That is
-    written down before the first step (`message_deletions.begun`, with `X-GM-MSGID`, which is the same in every folder), so whatever ends it in between, my-mail's own end too,
+    written down before the first step (`message_deletions.begun`, with `X-GM-MSGID`, which is the same in every folder), so whatever ends it in between, Asya Mail's own end too,
     it goes on in the bin. A page that says that the message left its folder doesn't end such a deletion, and it is reported as done only when the message is in none of the three.
   - **Google promises no change number for a label**, so beside `CONDSTORE` the labels of the newest 500 messages are compared once an hour, and after a start.
   - **It needs `MOVE`, `UIDPLUS` and the six folders.** The user can hide each of them from IMAP. Then nobody could say where a message is, and the account is followed folder by
@@ -1412,7 +1412,7 @@ of calendars and windows (2026-12-24).
     is asked for and gets its id of now. The adapter says which folder became which label (`FolderChange::BecameLabel`), and in the same transaction a change that waited on a copy in
     such a folder is said in the new words, for the message in All Mail; it is unsure until the server was asked where that is. Rules of this computer name the label from then on. A
     deletion for good under such a folder's id isn't carried out: the user is told that the message was elsewhere, as nobody saw what else it is in.
-  - **"Snoozed" is ours only when my-mail made it or mail sleeps in it** (`snoozed_folders`, `folders.made_here`); a label of the user's with that name is a label like any other. Names
+  - **"Snoozed" is ours only when Asya Mail made it or mail sleeps in it** (`snoozed_folders`, `folders.made_here`); a label of the user's with that name is a label like any other. Names
     that begin with a backslash are Gmail's own and never a label of the user's.
   - **An import still makes folders** there, which are labels at Gmail; the labels of old mail beyond that one are named as a loss, as before.
 - **From an app password to one's own Google client** (`own_client.rs`; "Set it up…", DESIGN §3.36). The mailbox stays the same, and everything has another name: at IMAP a mail is a row for each
@@ -1449,8 +1449,8 @@ of calendars and windows (2026-12-24).
 - **The top of a mailbox** is what the Inbox lies in: a folder at Microsoft, nothing at the others (`NewParent::Top`).
 - **Snoozed mail at Gmail** (`provider/src/gmail/snoozed.rs`). Gmail's API has no label for its own snoozes, so the first snooze makes one of ours, called "Snoozed". Snoozing puts it on and takes
   INBOX off in one request, waking does the reverse. **It is ours by its id alone, which the store keeps with the folder** (`Client::learn_folders`): a label of that name without
-  that note is the user's, stays a category and is left alone, and ours is then called "Snoozed (my-mail)", "Snoozed (my-mail 2)" and so on; in my-mail its folder is always "Snoozed". Another
-  computer's my-mail, or a new installation, therefore makes its own. When the answer to its making is lost, the new label of that name is ours; only when my-mail is killed
+  that note is the user's, stays a category and is left alone, and ours is then called "Snoozed (Asya Mail)", "Snoozed (Asya Mail 2)" and so on; in Asya Mail its folder is always "Snoozed". Another
+  computer's Asya Mail, or a new installation, therefore makes its own. When the answer to its making is lost, the new label of that name is ours; only when Asya Mail is killed
   at that moment does an empty label stay behind. When somebody deletes the label at Gmail, nothing would bring its messages back any more: they are woken at once and put into the Inbox, there too
   (`labels::keep_messages`); those in the bin stay there. Only this label's end does that, never that of another folder or one that Gmail refused to make.
 - **What the text says of a meeting** (`Store::mark_meeting`) stays with the message: Gmail's list does not know it, so a page that says nothing of it takes nothing away.
@@ -1534,12 +1534,12 @@ of calendars and windows (2026-12-24).
   another computer, takes nothing away: only the user's own removal does, and what was removed is wiped from both. A damaged file is made
   anew from what can be read and is kept (`keys.damaged-1.db`) until the user lets it go. Private keys are sealed under their
   passphrase; that is in the credential store or asked for, never here.
-  A file that can't be read in full is never deleted, only put aside. Removing my-mail with everything takes this folder only if the user was
+  A file that can't be read in full is never deleted, only put aside. Removing Asya Mail with everything takes this folder only if the user was
   told of the keys, or if it is certain that there are none (`has_own_keys`).
   A backup (`crates/core/src/keys/backup.rs`) is written beside its place, read again and opened, and only then renamed, so an older one
   goes only for a good one. Where nothing may be made beside it, it is written directly into an empty file, never over an older backup.
-  What a killed my-mail left there (`.my-mail-key-….part`) goes at the next backup into that folder, unless it is locked.
-  Where files can't be locked (a folder of the document portal), it stays: it is under the passphrase, and another my-mail could be
+  What a killed Asya Mail left there (`.my-mail-key-….part`) goes at the next backup into that folder, unless it is locked.
+  Where files can't be locked (a folder of the document portal), it stays: it is under the passphrase, and another Asya Mail could be
   writing it.
 - **Others' keys that come by themselves** (with a mail, unasked) are used without a word only when they are the first of their address.
   Whoever can write in somebody's name could otherwise put his own key in the place of the right one, and a mail would be encrypted for
@@ -1552,7 +1552,7 @@ of calendars and windows (2026-12-24).
   neighbours are never asked, also not by a redirect; servers of the company's network are, as companies keep their lists there.
   **What comes is no answer until it was checked** (`Judge::sift`): anybody on the way can give another file, or an old one that was right once. A
   list or an answer is taken only if it is by whoever may say it of that certificate and isn't older than the one that is here; otherwise the
-  look-up failed, and it is said so. The files are in memory until my-mail ends. **That a certificate was taken back for good is written down**, of
+  look-up failed, and it is said so. The files are in memory until Asya Mail ends. **That a certificate was taken back for good is written down**, of
   those above it too (`KeyStore::withdraw_key`, `KeySource::Authority`), and counts from then on for what is read and for whom one writes to; no list that comes
   later takes it away. One that is only held back (`certificateHold`) is not written down, as its issuer can allow it again, and one that was only
   retired still counts for what it signed before. Only where its issuer says that somebody else
@@ -1713,7 +1713,7 @@ The target, first results within 50 ms on a quiet machine, holds here for all bu
 word with `is:unread`. Both are mended since 2026-12-24 (migration 34).
 
 **The index of migration 34.** The prefix index of an FTS5 table that keeps no text can't be changed or built anew. So the migration empties the index and queues
-every message again; what waited already goes on waiting. Opening the database takes no longer for it: the index fills while my-mail runs, the newest mail first, and
+every message again; what waited already goes on waiting. Opening the database takes no longer for it: the index fills while Asya Mail runs, the newest mail first, and
 meanwhile a search finds what is in it so far, as after the first sync.
 
 Measured on 2026-12-24 with 200 000 made-up messages, medians in milliseconds, both at a load of about 50 on 24 threads, so far from quiet:
@@ -1782,10 +1782,10 @@ in, and the folders' names at the server). How far it is, is in the store (`crat
 
 - **Never sent twice, never lost untold.** A message is `asked` on the disk before a byte of it goes out. An answer that never comes, a crash or a
   power cut leaves it so, and it is looked for at the server: at once after a restart, then after 10 seconds, 1 minute and 5 minutes, and once more at the
-  end. **It is not sent again when it isn't seen**: a server can still be taking it in long after my-mail was paused or closed, and then it would be in
+  end. **It is not sent again when it isn't seen**: a server can still be taking it in long after Asya Mail was paused or closed, and then it would be in
   twice. What the server never shows ends as not certain; only what went with its folder goes again. A message that was written down and had not left
-  yet when my-mail was cut off is among those: nobody can tell the two apart. After twenty in a row the import waits (`Refusing`). A server
-  can take one message in twice by itself: more than one of a message whose answer never came is told. **None of them is taken out**: no server says which one my-mail put there, and the user can have marked, moved or answered either.
+  yet when Asya Mail was cut off is among those: nobody can tell the two apart. After twenty in a row the import waits (`Refusing`). A server
+  can take one message in twice by itself: more than one of a message whose answer never came is told. **None of them is taken out**: no server says which one Asya Mail put there, and the user can have marked, moved or answered either.
   A refusal, or a full mailbox, leaves no doubt (`doubt` and `holds` beside `tries`). Every message ends as in, there before, failed with its reason,
   or **not certain**: the server has one with its number and other bytes (`Unsure`), it didn't answer and
   doesn't show it (`NotShown`), or nobody could look (`NotLooked`). That one is never sent again, never taken out, and
@@ -1813,7 +1813,7 @@ in, and the folders' names at the server). How far it is, is in the store (`crat
   on its way there. "There before" needs the number and the date to agree: a number alone is a stranger's word.
 - **A refusal is about the message or about everything.** What is about the account holds the import and costs the message nothing. Twenty refusals in a
   row are taken for the server's fault: those messages wait again, and so does the import.
-- **Removing the account suspends it** and changes nothing it keeps, so Undo has nothing to put back, also when my-mail ended in between. When the
+- **Removing the account suspends it** and changes nothing it keeps, so Undo has nothing to put back, also when Asya Mail ended in between. When the
   removal is final, the import is dropped at once and its rows are deleted in short steps.
 - **The dialog** (`hub.rs`) looks through the files in a task of its own (`look.rs`) and puts what it finds into the store in portions, as an import
   that is `new`: it ends with the dialog, or at the next start. "Bring in" writes the choice, the record of the files and what the source lacks in one
@@ -1823,7 +1823,7 @@ in, and the folders' names at the server). How far it is, is in the store (`crat
 - **The password of a file** is in memory alone. After a restart the import waits until it is given again.
 - **One import runs at a time**, the oldest first, in one task (`run.rs`); one that waits for the user holds nobody up. The task can be cut off
   between any two steps at the server: what it was about to do is in the store first, so the next run finds the folder it had made and looks for the
-  message whose answer it never got. A test ends my-mail at each of these steps, before the server acted and after it.
+  message whose answer it never got. A test ends Asya Mail at each of these steps, before the server acted and after it.
 - **What comes in is looked at again** (`check.rs`): each message once, by its id or by its number and bytes, and each folder is counted. What
   is gone, changed or can't be found for certain goes into the list of what is missing; nothing is sent twice for it. "Not found" is never "there",
   also when the user removed the folder: then all that was in it is told as missing.
@@ -1868,13 +1868,13 @@ for them.
 #### Outlook files
 
 `crates/pst` reads Outlook's data files (`.pst`) after Microsoft's open descriptions. It runs in the helper `my-mail-pst` (`crates/pst-helper`), a program
-without rights that is handed the one open file and can only read it, compute and answer; my-mail checks every answer. Nothing is ever written into the file.
-How much may come out in all is counted on both sides, and my-mail ends the program that goes beyond it. An appointment or a contact, which goes into my-mail's
+without rights that is handed the one open file and can only read it, compute and answer; Asya Mail checks every answer. Nothing is ever written into the file.
+How much may come out in all is counted on both sides, and Asya Mail ends the program that goes beyond it. An appointment or a contact, which goes into Asya Mail's
 memory, has at most 64 MB on both sides (`MAX_ITEM_BYTES`).
 
 - A message comes out as it travelled where Outlook kept that, otherwise it is made again; what is lost is named.
 - **An appointment comes out as iCalendar, a contact or a list of contacts as vCard** (`Pst::write_item`), so they go on as any other calendar or address
-  file, read by `crates/ical` as a stranger's. Tasks, notes and journals are only counted: my-mail has no place for them.
+  file, read by `crates/ical` as a stranger's. Tasks, notes and journals are only counted: Asya Mail has no place for them.
 - **Time zones.** A series goes by the clock of the zone it was made in, so that ten o'clock stays ten o'clock when summer begins. The zone gets its IANA name when it is one
   that is known by its name, unless the file gives other rules for it; then those rules are written with it. The helper cannot
   read the system's zones, so it only writes names and rules, and never converts by them. A single appointment is in UTC, with its zone beside it.
@@ -1906,7 +1906,7 @@ contacts, a shelf gives its items one by one. A file is gone through once in pie
 
 **Saving them** (`items/save.rs`, `crates/ical/src/gather.rs`): one `.ics` for each calendar, one `.vcf` for contacts.
 
-- Events and contacts are written as they are handed over, so what an `.ics` or `.vcf` of a server says and my-mail has no place for is not lost.
+- Events and contacts are written as they are handed over, so what an `.ics` or `.vcf` of a server says and Asya Mail has no place for is not lost.
   Microsoft's and Google's events are no iCalendar and are made into it first (`Calendars::read_whole`).
 - Every zone is described once, before the events. Two events can mean different zones by one name: the second zone gets another name, and
   so does one that isn't described, as nobody knows which it is.
@@ -1920,7 +1920,7 @@ contacts, a shelf gives its items one by one. A file is gone through once in pie
   it; how, and what is decided there, is in §7.1.
 - It is rendered by **Qt WebEngine** in a dedicated profile: JavaScript off, plugins off, no local
   file access, a strict Content-Security-Policy, and no way to the network at all: the pictures the
-  user allowed for this message or sender are fetched by my-mail (§7.2).
+  user allowed for this message or sender are fetched by Asya Mail (§7.2).
 - Links show their real target before opening and open in the system browser.
 - Attachments are never opened automatically.
 - **Everything else the interface shows is plain text.** Every QML element that shows text sets
@@ -1972,7 +1972,7 @@ the text is shown.
 **The viewer's part** (M3): load `Sanitized::page` (it carries its own Content-Security-Policy),
 answer `my-mail-cid:` URLs (`content_id_of`) from the parts of the message shown and nothing else, let
 the request interceptor refuse everything but that scheme, `data:` pictures and, when allowed,
-`https:` (which my-mail fetches itself, §7.2), and treat every navigation as a request to open the link in the browser. The page's policy
+`https:` (which Asya Mail fetches itself, §7.2), and treat every navigation as a request to open the link in the browser. The page's policy
 alone is not enough for the last two (checked in Chrome): under it a `<meta http-equiv="refresh">` still
 navigates and the host of an `<iframe>` still gets as far as setting up a connection. The sanitiser
 removes both elements; the interceptor and the navigation handler must refuse them as well, so that
@@ -2047,7 +2047,7 @@ left gets nothing. Nothing is cached, so the same Content-ID in the next message
 | Our own scheme, not `loadHtml` | `loadHtml` turns the page into a `data:` address, which ends at 2 MB (mail reaches 8 MiB) and has no origin to tell loads apart by. A scheme also carries response headers: the CSP again, with `sandbox` (no scripts, no forms, no `<meta refresh>`), `no-referrer`, `nosniff`, no DNS prefetch. |
 | **The engine has no network.** It runs with `--host-resolver-rules="MAP * ~NOTFOUND"`; an allowed picture's request is redirected to an address of ours and answered with bytes that `crates/pictures` fetched | An interceptor is not enough: `<link rel="preconnect">` opens a connection without asking it (measured), for a host name and for an IP address. It also keeps cookies, `User-Agent`, TLS and the check for private addresses in our hands, and every picture is checked before Chromium decodes it. |
 | Everything is refused in two places at least: by the sanitiser, and by the engine's settings, the page's policy, the interceptor and the navigation handler | Neither depends on the other. The tests show the hostile corpus unsanitised too. |
-| `main` sets the engine's environment before any thread starts (`web_engine.rs`) and removes `QTWEBENGINE_DISABLE_SANDBOX` and `QTWEBENGINE_REMOTE_DEBUGGING`; an engine whose environment is not ours is not started | Chromium takes its switches from there, the user's as well. `LaunchEnvironment` gives the user's values back to what my-mail starts. |
+| `main` sets the engine's environment before any thread starts (`web_engine.rs`) and removes `QTWEBENGINE_DISABLE_SANDBOX` and `QTWEBENGINE_REMOTE_DEBUGGING`; an engine whose environment is not ours is not started | Chromium takes its switches from there, the user's as well. `LaunchEnvironment` gives the user's values back to what Asya Mail starts. |
 | Without a sandbox no HTML is shown, and the view says why | Chromium's sandbox needs unprivileged user namespaces, which some systems forbid. It would end the application; so it is tried first in a short-lived child. On Windows the child is our own program with the token and the job the engine uses, suspended, and what Windows then says of its rights counts; on macOS it is a system tool under Seatbelt that must fail to read a file. The answer is never "yes" because of the system's name. |
 | The engine starts with the first HTML message; the library is linked | Linking costs 11 MB and 10 to 20 ms at the start; the engine's processes come later, and only for who needs them. |
 | As high as the message up to `maximumHeight` (the window's height), then it scrolls inside | Every 1000 px of view cost about 7 MB of memory at 900 px wide (measured offscreen), and textures end at 16 384 px. In a view no higher than the window, Tab and find bring what they reach on screen by themselves. At either end, and when the message fits, the wheel goes on to the pane (the shim decides it, the engine would keep it); `scrollPage` lets the pane's keys do the same. `scrollTo` goes to a place, for a screen reader: the engine only moves by a distance and answers later, so one move is made at a time and checked when it has ended. |
@@ -2122,7 +2122,7 @@ frozen runs show exactly these two waits. Qt's own `qml` program does it as well
 - Not cures: one view after the other (any page that is drawn meanwhile is enough), `QSG_RENDER_LOOP=basic` (froze
   too), `QTWEBENGINE_FORCE_USE_GBM=1` with NVIDIA (Qt: "for debugging purposes only", pictures can be wrong). Drawing the window with
   Vulkan and `--disable-gpu-compositing` did not freeze in one run each, which proves nothing.
-  my-mail unsets `QTWEBENGINE_FORCE_USE_GBM`, which would undo the choice.
+  Asya Mail unsets `QTWEBENGINE_FORCE_USE_GBM`, which would undo the choice.
 - The sandbox is the same either way (looked at in the running processes): Qt runs the engine's graphics thread in our process, there
   never is a process for it, and the process that reads a message has no card, no network and no privileges in both cases.
   `/sys` says the driver in Flatpak too; where it says nothing, the card is not used.
@@ -2157,7 +2157,7 @@ was waited for, is another object with the keyboard, which is read from its star
 Qt lays a paragraph out whole at every change. Without a screen reader there is neither item, text nor thread. (Qt says that one runs for any program that
 asks for the accessibility tree, a test tool too.)
 
-*A message cannot speak for my-mail.* What it says stands between "Message text begins, amber." and "Message text ends, amber."
+*A message cannot speak for Asya Mail.* What it says stands between "Message text begins, amber." and "Message text ends, amber."
 The word is chosen by chance from forty, one that is in nothing of what is shown. A sender could list the others and so choose it. So when
 several of them are there, or the message speaks of a "message text" or its end, the mark is six digits by chance instead ("4 8 2 9 1 7", from the
 system's random numbers), which nobody can know. A line that speaks of the "message text" begins with "The message says:". Compared is what is
@@ -2182,7 +2182,7 @@ bytes to print. A message is printed as it is shown, so for paper it is shown wi
 **In Flatpak** (measured 2026-12-23 on the 6.12 runtime) Chromium cannot make its own sandbox inside
 Flatpak's, so the runtime's WebEngine is patched to ask Flatpak's portal (`org.freedesktop.portal.Flatpak`) for one.
 The process that reads a message then runs in a second Flatpak instance (`sandbox=true`) with its own mount and process
-namespaces: no session bus, no display, no GPU, and not my-mail's data folder; Chromium's system call filter comes on top
+namespaces: no session bus, no display, no GPU, and not Asya Mail's data folder; Chromium's system call filter comes on top
 of Flatpak's. Two things differ from outside Flatpak: it shares the app's user namespace, and its network
 namespace, so there only the system call filter keeps it from opening a socket. The runtime brings the engine, so neither a
 base app nor `QTWEBENGINEPROCESS_PATH` nor a further QML directory is needed. Our fonts are installed under
@@ -2275,7 +2275,7 @@ the rest is written in `<style>` elements of at most 8192 bytes: Gmail drops a l
 picture in it. What a rule hides is marked `display:none` on the element too, for programs that read no
 sheet; what only some screens hide is not, for the answer may be read on a telephone, where the other of two blocks is shown. Pictures inside the HTML (`data:`), which Gmail and Outlook do not show, become parts of the message.
 Pictures on the web stay in it as addresses, for the recipient's
-program to block or show; tracking pixels do not. my-mail itself loads none of them: the interface shows a
+program to block or show; tracking pixels do not. Asya Mail itself loads none of them: the interface shows a
 quote through the sanitiser with remote content blocked, like any message.
 
 | Decision | Why |
@@ -2449,12 +2449,12 @@ for every later one.
 | `errorSummary` | `QString` | State 7: the AADSTS code and Microsoft's short description, "AADSTS53003 · Access blocked by Conditional Access". |
 | `details` | `QString` | States 8, 13, 14: the technical lines, `\n`-separated: endpoint and HTTP status, OAuth error, AADSTS code and message, trace and correlation ids, UTC time; the keyring's or the database's error. No token, code or secret ever. |
 | `accountName`, `accountAddress`, `accountInitials`, `accountKind` | `QString` | The account a state is about: state 3 (signed in), 5 (already here), 11 (the account the sign-in was for), 12 (the account "Sign in again" was started for; empty after an add or a held sign-in that met a removal, and the card then says "This account"); `accountKind` is "Work" or "Personal". Shown as plain text: state 3 draws "Signed in as", the name (500 `text`) and "<address>." as separate plain runs; nothing the server sends is ever markup. |
-| `clientId` | `QString` | The application (client) id the administrator approves in the consent card: the one the core's `AdminApprovalNeeded` names, which is my-mail's own or the organisation's own registration. my-mail's own before any. |
+| `clientId` | `QString` | The application (client) id the administrator approves in the consent card: the one the core's `AdminApprovalNeeded` names, which is Asya Mail's own or the organisation's own registration. Asya Mail's own before any. |
 | `consentMessage` | `QString` | The message for the IT team with `clientId` (DESIGN §3.3), what `copyMessage` copies. |
 | `consentLink` | `QString` | The page where an administrator approves `clientId` for the whole organisation. |
 | `consentLead`, `consentAsks`, `consentIdLabel`, `consentClose` | `QString`, constant | The message's fixed parts, so the card draws the same words with the page and the id in `mono`: lead, `consentLink`, asks, id label with `clientId`, close, a line each, are `consentMessage` (the words are written once, in Rust; `tst_SignInCard` checks shown = copied). |
 | `finished(accountId)` | signal | The sign-in shown is over, decided by the core's states: signed in (the account), "Go to it" (the account already here), or back to `first-start` from any other state (empty). The sign-in dialog closes on it; with an account, the window (`Main.qml`, its only handler) makes it the current row of Settings → Accounts when that is open, and after Add an account in the folder pane opens its Inbox (`Folders.showAccount`). |
-| `start()` | invokable | Sign in with my-mail's registration: Add a Microsoft account (first start), Settings → Add an account, Add another account, Add it again (12). Shows `waiting` without links before it returns, so a view that opens the sign-in dialog right after never shows first start's words in it. Names no account (an earlier sign-in's account is cleared). |
+| `start()` | invokable | Sign in with Asya Mail's registration: Add a Microsoft account (first start), Settings → Add an account, Add another account, Add it again (12). Shows `waiting` without links before it returns, so a view that opens the sign-in dialog right after never shows first start's words in it. Names no account (an earlier sign-in's account is cleared). |
 | `signInAgain(accountId)` | invokable | "Sign in again" for that account (a row of Settings → Accounts): `SignInAgain`, `waiting` at once, and the account is remembered with the start, so states 11 and 12 name it, also after "Try again". An id not in the core's last list starts nothing. |
 | `allowImport(accountId, what)` | invokable | Asks in the browser for a permission an import waits for, `old-mail`, `calendars` or `contacts` (`PermissionCommand::Allow`, §9.16): `waiting` at once. When it was given before, no browser opens and `finished` follows. |
 | `startWith(clientId, tenant)` | invokable | Sign in with the organisation's own registration. Both values are checked again in Rust; unchecked values start nothing. |
@@ -2472,7 +2472,7 @@ itself; the core has nothing to stop, so no command is sent.
 
 The browser is opened by the core, through the `OpenURI` portal. Its `parent_window` is
 `x11:<window id>` on X11 (the shim reads the active window's id); on Wayland it is empty, because
-an `xdg-foreign` handle needs Qt's private Wayland API, which my-mail does not use: the portal then
+an `xdg-foreign` handle needs Qt's private Wayland API, which Asya Mail does not use: the portal then
 opens the browser without putting it in front of a particular window.
 
 **`Accounts`** (`QAbstractListModel`, in the order of the folder pane). Each list the core sends
@@ -2515,10 +2515,10 @@ other accounts in it (one added or removed meanwhile) is shown at once.
 | `serial` | `int` | Changes with every new toast, even with the same words; the view restarts its time and announces it. |
 | `act()`, `dismiss()`, `expire()` | invokables | What became of it: its action, Dismiss, or its time ran out. On a removal toast, `act()` sends `UndoRemoveAccount`; `dismiss()`, `expire()` or a newer toast replacing it send `FinishRemovingAccount`. A late report about a toast that is gone does nothing. |
 
-The core raises: `AccountRemoved` → "Removed <address> from my-mail. Its mail stays on the
+The core raises: `AccountRemoved` → "Removed <address> from Asya Mail. Its mail stays on the
 server." with Undo; `AccountsProblem` → an error toast in plain words (DESIGN §6): "Couldn't move
-<address>. The list is back as it was.", "Couldn't remove <address>. It's still in my-mail; try
-again." (still listed), "Couldn't finish removing <address>. my-mail finishes it the next time it
+<address>. The list is back as it was.", "Couldn't remove <address>. It's still in Asya Mail; try
+again." (still listed), "Couldn't finish removing <address>. Asya Mail finishes it the next time it
 starts." (hidden), "Couldn't bring back <address>. It stays removed." The technical cause is in
 the core's log, not in the toast.
 
@@ -2570,11 +2570,11 @@ that was on the card.
 - `labels` (`{name, depth, label, colour, shown, marks, spokenName}`) and `labelsEmpty`: what "Choose…" of "Labels in the folder list" lists, there only
   for an account with labels. `findLabels(text)` filters, `toggleLabel(row)` shows one in the folder pane or hides it, `showLabels(shown)` all that
   are listed; each holds at once.
-- `contactsOffered` and `contactsShown`: the switch "Contacts", there as soon as my-mail may read them (`setContactsShown(shown)`).
+- `contactsOffered` and `contactsShown`: the switch "Contacts", there as soon as Asya Mail may read them (`setContactsShown(shown)`).
 - `open(accountId)`, `press(action)`, `rename(name)`, `check(action, checked)`, `choose(action, index)`, `close()`; `wanted(accountId)`: the page is asked for from
   outside Settings, by the toast about a calendar and contacts.
 
-It closes itself when the account goes. Opening it ends "Not now" of the question for the contacts' permission. "my-mail found out that this server keeps none" is said only once the store knows it.
+It closes itself when the account goes. Opening it ends "Not now" of the question for the contacts' permission. "Asya Mail found out that this server keeps none" is said only once the store knows it.
 
 **`BesideCard`** (QObject; DESIGN §3.35): the cards about the calendar and the contacts beside a mail server, opened by their rows on the
 page. `shown`, `state`, `sign`, `title`, `text`, `words`, `note`, `busyText`, `details`, `lines`, `buttons`, `links`, `fieldLabel`,
@@ -2599,7 +2599,7 @@ removed."
 | Member | Kind | Meaning |
 | --- | --- | --- |
 | `sections` | `QStringList` | The titles of the sections, in order (DESIGN §3.9). The palette finds them and their settings: `SettingPlace::id` is the section, or the section and the row ("Mail/keep"). |
-| `section` | `int` | The section shown; kept between openings while my-mail runs. |
+| `section` | `int` | The section shown; kept between openings while Asya Mail runs. |
 | `showSection(index)` | invokable | Shows that section (out of range does nothing). |
 
 **Asking before an account is removed** (the owner's decision, 2026-12-22). The core's
@@ -2656,7 +2656,7 @@ until nobody reads it. The test `losses::tests::somebody_decided_about_every_tab
 | `parcel_ids` | no | Which mail of ours an answer from somebody in Bcc belongs to. The answers go with the account. |
 | `draft_copies` | no | Which versions of a draft are on the server. |
 | `account_sending` | no | What was learned about the outgoing server. It is asked again. |
-| `snoozes` | `snoozed` | Only my-mail knows when a message comes back. Counted when the server has it in the Snoozed folder, and not when it waits to be deleted for good; before that the snooze is a step, and when that is lost the message is where it was. |
+| `snoozes` | `snoozed` | Only Asya Mail knows when a message comes back. Counted when the server has it in the Snoozed folder, and not when it waits to be deleted for good; before that the snooze is a step, and when that is lost the message is where it was. |
 | `snoozed_folders` | no | Which folder is the Snoozed one; found again by its name. |
 | `accounts`, `account_addresses` | no | From the sign-in. The name, colour, place and "Focused/Other" (`sorts_focused`) of an account are how it is shown; who tells people of a meeting (`telling`, "Always do this") is asked again. The keyring's token is replaced by signing in. |
 | `folders`, `messages`, `recipients`, `message_categories`, `message_shadows`, `message_arrivals`, `message_refs`, `thread_ids`, `missing_messages` | no | The server's mail, or what it said last; conversations are made anew from the headers. |
@@ -2671,7 +2671,7 @@ until nobody reads it. The test `losses::tests::somebody_decided_about_every_tab
 | `calendars`, `calendar_windows`, `events`, `event_texts`, `event_left_out`, `occurrences`, `event_index` | no | The server's calendars, and what is worked out from them. The colour, the shape and "hidden" of a calendar on this computer are how it is shown. |
 | `contact_places`, `contacts`, `contact_texts`, `contact_addresses`, `contact_groups`, `contact_group_says`, `group_members`, `group_members_sought`, `contact_deletions`, `contact_index` | no | The server's address books, and what is worked out from them. Stars that a server doesn't know are how contacts are shown here; before another contacts server is taken the user is told how many there are (`Losses.stars`). |
 | `contacts_apart` | no | Which contacts the user said are different people: how they are shown. |
-| `contact_accounts` | no | Whether an account's contacts are shown, and whether the user wants to be asked for them later: how my-mail shows them. |
+| `contact_accounts` | no | Whether an account's contacts are shown, and whether the user wants to be asked for them later: how Asya Mail shows them. |
 | `reminder_marks` | no | Which reminders were put off or are done, each for the time it was shown for: an event that is moved is reminded of anew. `minutes` says up to which of an event's reminders. |
 | `opened_texts` | no | The text of encrypted messages that were opened, for searching, while the user wants that. Opening them again keeps it again. |
 | `opened_text_rule` | no | Whether it is kept: "Find encrypted mail by its text", which is off at first. A choice about this computer, and no account's. |
@@ -2681,7 +2681,7 @@ until nobody reads it. The test `losses::tests::somebody_decided_about_every_tab
 | `account_dav_servers`, `account_dav_hosts` | no | Where its calendars and contacts are, and the further hosts the user agreed to. Found or typed again as well. |
 | `account_dav_declined` | no | That the user wants no calendar or no contacts beside the mail ("Don't use it"). Asked again. |
 | `account_capabilities`, `account_permissions` | no | What the servers announced or the user permitted; asked again. |
-| `confirmed_folders` | no | Which folder is which, where the server doesn't say. my-mail asks again. |
+| `confirmed_folders` | no | Which folder is which, where the server doesn't say. Asya Mail asks again. |
 | `favourite_folders`, `collapsed_accounts`, `collapsed_folders`, `recent_folders`, `labels` | no | How the folder pane looks. |
 | `picture_senders` | no | Whose pictures are always shown. Without it they are blocked again, which is the safe side, and one click allows them. |
 | `signature_choices` | no | Which signature an account starts with. The signatures stay. |
@@ -2715,7 +2715,7 @@ rule for pictures stays, and any other private address is refused as always.
 meant for Google and for `CardDAV` and `CalDAV` servers to made-up ones on this computer; an address that is not a loopback one is refused, and the app does not start.
 `MY_MAIL_TEST_SYSTEM` (`windows` or `macos`) has a test build draw its windows and write its keys as there (§9.17); it does nothing else.
 
-**Logging.** `MY_MAIL_DEBUG=1` turns on debug lines for my-mail's own code only (every `my_mail*`
+**Logging.** `MY_MAIL_DEBUG=1` turns on debug lines for Asya Mail's own code only (every `my_mail*`
 target) and keeps every other library at warnings, so their debug output (request headers and
 bodies) never reaches the log. Nothing secret is logged at any level: the end-to-end test checks
 every app's log for tokens, the authorisation code, ID tokens (`eyJ`) and the people's names and
@@ -2853,7 +2853,7 @@ read completely; until then its list is whole.
 **`MailStatus`** (QObject): the status bar, from every account's `MailEvent::Sync`, and while the calendar is shown also from
 the core's `Status`, `Changes`, `Calendars` and `Shown` (`calendar_standing.rs`, 2026-12-25; DESIGN §3.30). `News::of` takes from an event only what the bar needs, on the
 dispatcher's side; `None` is an event the bar isn't handed. The most pressing state of mail and calendars is shown, of two alike the calendar's.
-While my-mail reads what would come along with an event that is moved, `text` says so while the calendar is shown (`mail_status::show_checking`, from `CalendarQuestion`).
+While Asya Mail reads what would come along with an event that is moved, `text` says so while the calendar is shown (`mail_status::show_checking`, from `CalendarQuestion`).
 
 | Member | Kind | Meaning |
 | --- | --- | --- |
@@ -2861,9 +2861,9 @@ While my-mail reads what would come along with an event that is moved, `text` sa
 | `text` | `QString` property | What it says; empty before the core has answered (no dot then). |
 | `folderText` | `QString` property | "Inbox · 214 messages, 7 unread"; empty during the first load. With one pane at a time "Inbox · 7 unread", and "1 of 214" while a message is open. While the calendar is shown, in any view: "Today · 5 meetings, next in 12 min", or "Nothing this week" when that is what the view has. Among the contacts: "All contacts · 214". |
 | `waitingText` | `QString` property | "3 changes waiting", while they cannot be sent; `text` says "Syncing 3 changes…" when they are. In the calendar also "1 change waiting · 1 change not saved": those of its changes that can't be sent now, and those a server didn't take. Also what has waited for more than a day, though everything is up to date. |
-| `waitingTip` | `QString` property | For those: "Rowing club: waiting since yesterday, 09:41. my-mail goes on trying.", under the pointer or with the focus on it. |
+| `waitingTip` | `QString` property | For those: "Rowing club: waiting since yesterday, 09:41. Asya Mail goes on trying.", under the pointer or with the focus on it. |
 | `outboxText` | `QString` property | "2 messages waiting to send · 2 need you", empty for none: a link to the outbox (§9.7). |
-| `ageText` | `QString` property | "my-mail is 3 months old", once a month from three months after the release on (DESIGN §3.47); else empty. A click opens Settings → About. |
+| `ageText` | `QString` property | "Asya Mail is 3 months old", once a month from three months after the release on (DESIGN §3.47); else empty. A click opens Settings → About. |
 | `importText` | `QString` property | "Bringing in mail · 38%", while mail comes in from files (§9.16); else empty. A click opens Settings → Import and export. |
 | `ageSeen()` | invokable | It was clicked: it goes until next month. |
 | `hint` | `QString` property | "Esc goes back to Inbox" while the results of a search are shown, else empty; empty too while one of them is open in their place. |
@@ -3030,7 +3030,7 @@ body that arrives, an answer or a download changes the row it belongs to.
 | `beginAloud()` | invokable, `QString` | All that is shown as one text, to be read from its start. |
 | `readAt(position)` | invokable, `QPointF` | The screen reader is there: in this row (x, -1 for none), and how far into it (y, 0 to 1). |
 | `setOpen(row, open)` | invokable | Folds or unfolds a message of a conversation. |
-| `setDarkened(row, on)` | invokable | Shows a message with colours of its own darkened, or as it was sent, while my-mail runs; a new value of the setting ends that. |
+| `setDarkened(row, on)` | invokable | Shows a message with colours of its own darkened, or as it was sent, while Asya Mail runs; a new value of the setting ends that. |
 | `showMore(row)` | invokable | Unfolds up to 100 of the messages a line stands for. Their rows come in its place. |
 | `turnRound()` | invokable | The oldest at the top, or the newest again, from the top of the pane. It is of this showing: the next conversation begins with its newest. |
 | `tryAgain(row)` | invokable | Asks for the body again. |
@@ -3051,7 +3051,7 @@ body that arrives, an answer or a download changes the row it belongs to.
 | `tryCalendarAgain(row)` | invokable | Writes the answer into the calendar once more, which didn't take it. |
 | `showInCalendar(row)` | invokable | Shows the meeting where the calendar has it. |
 | `actOnProtection(row, part, action)` | invokable | A button of `protection`, of the message (`part` empty) or of one of its frames. An action the message doesn't offer does no harm: the core asks for a passphrase or a key only where it is wanted. |
-| `unlockKey(row, part, passphrase, kept)` | invokable | The passphrase of the key a notice asks for, `kept` until my-mail closes. The Rust side wipes its copy. Then the message opens by itself. |
+| `unlockKey(row, part, passphrase, kept)` | invokable | The passphrase of the key a notice asks for, `kept` until Asya Mail closes. The Rust side wipes its copy. Then the message opens by itself. |
 | `tryKey(row, part, choice)` | invokable | Tries the key at this place of the notice's `choices`, that one only. |
 | `openLink(row, url)` | invokable | The core checks the link and opens it, or asks first when its words name another address. |
 | `pointAtLink(url)` | invokable | The link under the pointer or the keyboard, for the status bar; empty when there is none any more. |
@@ -3090,7 +3090,7 @@ a last row "… more" without an address.
 | Role | Type | Meaning |
 | --- | --- | --- |
 | `name` | `QString` | The file's name, one line. |
-| `note` | `QString` | Under it: the size, "Downloading… 4.1 of 12 MB", "Couldn't download.", "3 KB · my-mail doesn't open programs". |
+| `note` | `QString` | Under it: the size, "Downloading… 4.1 of 12 MB", "Couldn't download.", "3 KB · Asya Mail doesn't open programs". |
 | `status` | `QString` | `ready`, `downloading`, `failed`, `program` (it can be saved, never opened) or `link` (a file in the cloud: it opens in the browser, there is nothing to save, and `note` names the host it leads to). When the files could not be listed, one `failed` row says so. |
 | `progress` | `real` | 0 to 1 while `downloading`. |
 
@@ -3179,7 +3179,7 @@ place. `ReadingPane` decides it with every quarter of a screen and whenever the 
   Otherwise the sender would be told of the scrolling, and offline they would be lost. What is beyond the 64 MB is shown
   once; a view that comes back without it has the bar and its button too, and only that fetches it again.
 - *Measured* on 2026-12-23 (debug build, X11 in KWin, 1400 × 900; all processes together, proportional set size,
-  of which my-mail alone is about 300 MB):
+  of which Asya Mail alone is about 300 MB):
 
   | Conversation | Before | After |
   | --- | --- | --- |
@@ -3209,7 +3209,7 @@ touched, so mail the user has not seen is never archived or deleted by a selecti
 | Command | Meaning |
 | --- | --- |
 | `DescribeSelection{request, selection}` | Answered with `Selection`. Ask when the selection changes, and again after `ListChanged` while several are selected. |
-| `NameMessages{request, selection}` | Answered with `MessagesNamed { request, messages }`, to drag them out of my-mail (`ReadingCommand::DragOut`): none when they are more than 100, when one is only on this computer, or when the list is not open. |
+| `NameMessages{request, selection}` | Answered with `MessagesNamed { request, messages }`, to drag them out of Asya Mail (`ReadingCommand::DragOut`): none when they are more than 100, when one is only on this computer, or when the list is not open. |
 | `Act{selection, action}` | Does a `MailAction` (below): at once here, then on the server. Answered with `Done`, `Ask` or `Failed`, or nothing when it changes nothing. |
 | `Undo{step}` | Takes back the step, or with `None` the newest one (`Ctrl+Z`). Answered with `Undone`; nothing happens when the step is not in the history any more. |
 | `TryAgain{failure}` | Does again what a `Failed` could not. |
@@ -3366,7 +3366,7 @@ through the portal's file chooser and `SaveMessage { message, to }`, whole or no
 **Messages dragged out of the window** (2026-12-25, DESIGN §3.43) are files for any other program. From the start of a drag the core fetches them into the
 private folder for copies (`ReadingCommand::DragOut`, answered with `DragOut`, ended with `EndDragOut { taken }`), four at a time, all or none, under the names saved
 mail has (§9.16). Once all are there the drag becomes the system's own (`Drag.startDrag` of Qt Quick, copying only), inside of the window too, as another window may lie
-over ours; until then it stays my-mail's and nothing leaves. So nobody gets a part of them without being told. Over our own folders (`FilesDrop`) they stay
+over ours; until then it stays Asya Mail's and nothing leaves. So nobody gets a part of them without being told. Over our own folders (`FilesDrop`) they stay
 messages, and move. The other way, for the keyboard, is "Save as file…".
 
 **`CommandPalette`** (`QAbstractListModel`; roles `heading`, `icon`, `name`, `marks`, `detail`, `keys`, `available`, `spokenName`): `search(text)`, `moveMark(step)`, `run(row)`,
@@ -3581,7 +3581,7 @@ fetches it, so only the last 64 are kept. Lists of words are flat: start and len
 | Member | Kind | Meaning |
 | --- | --- | --- |
 | `on`, `setOn(on)` | `bool` property, invokable | |
-| `languages`, `marked`, `canChoose`, `choose(index)` | `QStringList`, `QList<bool>`, `QList<bool>` properties, invokable | The first row leaves the choice to my-mail; the others are turned on and off. `languages` is empty with no dictionary. |
+| `languages`, `marked`, `canChoose`, `choose(index)` | `QStringList`, `QList<bool>`, `QList<bool>` properties, invokable | The first row leaves the choice to Asya Mail; the others are turned on and off. `languages` is empty with no dictionary. |
 | `chosenText`, `note`, `warning` | `QString` properties | "Turkish, English (United States)"; where a missing dictionary comes from; that one is damaged. |
 | `lookAgain()` | invokable | The page is seen: a dictionary may have been installed. |
 | `outdated()` | signal | Other languages, or a word was added, taken away or ignored: everything is to be checked again. |
@@ -3640,7 +3640,7 @@ without a question), checks and suggests; Qt's thread only sends it text.
   `myspell` folders. Fedora has `hunspell-en`, `hunspell-tr` and so on. The Flatpak runtime
   (`org.freedesktop.Platform`) has English and, for every other language, a link into its Locale
   extension, which leads nowhere unless Flatpak is set to that language (`flatpak config --user --set languages "en;tr"`,
-  then `flatpak update`); such links are passed over. None is shipped with my-mail: they would add
+  then `flatpak update`); such links are passed over. None is shipped with Asya Mail: they would add
   tens of megabytes for each language and grow old.
 - *Marks* are kept beside the paragraphs (`QTextBlockUserData`, `app/shims/spelling.cpp`) and drawn over the text by
   `SpellingWaves`, only where it is seen. So they are in neither the text, its undo nor the mail, and a mark moves
@@ -3749,7 +3749,7 @@ selected" come from §9.4.
   when it starts, and the reading pane's `Reading` alone keeps the list and shows the toast.
 - **The card** is kept with the body, so it shows offline, then without what the calendar has at that time. Only a
   meeting the calendar still calls cancelled is taken out of it.
-- **Invitations by mail** (a mail server, Gmail; `reading/meeting/by_mail.rs`): nobody judged them, so my-mail does. The provider gives the
+- **Invitations by mail** (a mail server, Gmail; `reading/meeting/by_mail.rs`): nobody judged them, so Asya Mail does. The provider gives the
   calendar texts of the mail (`Body::invitation`: `text/calendar` with a `method`, of the mail itself and not of one attached or signed inside it,
   at most 20 and 4 MiB together; what is larger is a file) and what the mail proves of its sender. **The texts are kept, not the verdict**: what a card says
   depends on the calendar of the moment, so it is judged each time the mail is shown, by `crates/ical`. A text that could not be had is not
@@ -3767,7 +3767,7 @@ selected" come from §9.4.
   - Several different invitations in one mail have no card: `SeveralInvitations` says how many, and all of them are among the files.
   - **An answer is made of a press and of nothing else** (`reply.rs`), only for a card that offers one, and goes to the organiser the invitation
     names. `reading/mailed.rs` makes the mail and hands it to the writing hub, which alone writes the outbox ("Mails about meetings" in §5) and tells how
-    it goes (`Input::Order`); my-mail ends only once a press is in the outbox. **What was answered is what the store says** (`meeting_replies`), for this
+    it goes (`Input::Order`); Asya Mail ends only once a press is in the outbox. **What was answered is what the store says** (`meeting_replies`), for this
     meeting, this occurrence and this time (`MeetingKey`): every mail about it shows the same, a new time is asked about again, and an answer that
     was taken back was never given. `Invitation::by_mail` says whom it goes to, as whom, and which mail of the outbox it is (`draft`).
   - Where nobody sends (a message that is a file, or no writing hub) such a card has no buttons.
@@ -3790,7 +3790,7 @@ selected" come from §9.4.
   - **Nobody is told twice.** With the mail in the outbox the refused change becomes a silent one (`Telling::Nobody`, no note), in the same
     transaction. A server that put the meeting there itself can't be silent, so there is no "Try again" (`NotTakenForGood`,
     `WaitingItem::is_mailed_instead`). Where the server tells the organiser (`server_tells`), a try that ended without an answer, or was cut off by
-    the end of my-mail, is remembered (`is_doubted`): a refusal after it queues no mail, and the change is a question (`FATE_UNKNOWN`).
+    the end of Asya Mail, is remembered (`is_doubted`): a refusal after it queues no mail, and the change is a question (`FATE_UNKNOWN`).
   - **An answer by mail alone is the last word.** The transaction that queues it takes out the answers to the same meeting and occurrence that
     stopped on their way into the calendar, or that no server was asked for.
   - A later answer doesn't take an earlier one out of the outbox. Its `DTSTAMP` is later, by which the organiser's side goes.
@@ -3798,7 +3798,7 @@ selected" come from §9.4.
   - **A guest's answer** (`InvitationState::Guest`) has a card where it isn't written down by itself; its button writes it beside their name, in
     silence. From another address, or with a failed check, it has none.
   - **At Google** (`calendar/by_mail.rs`, `Served`; `meeting/by_mail/google.rs`) the calendar has its own copy of such mails, judges them itself and
-    puts the meetings there, often before my-mail reads it. So my-mail writes nothing of the mail there, and compares it with what Google has
+    puts the meetings there, often before Asya Mail reads it. So Asya Mail writes nothing of the mail there, and compares it with what Google has
     (`google_meeting`) only for what the card says.
     - *Not there* is believed only after Google was asked, also when all was read. Then the answer is a mail alone, and the meeting is not put there.
     - When the mail says more than this computer has, Google is asked whether it has the same version. If not, the card says "still looking" and the
@@ -3842,7 +3842,7 @@ is shown before a calendar was read for the first time.
 | `Refresh` | "Try again", "Sync now": every calendar is read now. It is also what asks for a locked keyring again. |
 | `OpenDetails{event}`, `CloseDetails` | Answered with `Details`, again whenever they change, or `DetailsGone`. |
 | `Join{event, window}`, `OpenInBrowser{event, window}` | Opens the link through the portal; `LinkFailed` gives it back to be copied, `DetailsGone` when there is no such event. |
-| `Notify`: `WindowActive{active}` | Whether my-mail's window is the active one. |
+| `Notify`: `WindowActive{active}` | Whether Asya Mail's window is the active one. |
 | `Notify`: `Unsent{count}` | How many messages wait in the Outbox because they could not be sent. |
 | `Notify`: `Clock{twelve_hours, month_first}` | How the desktop writes times and days, for "10:00–10:15" in a reminder. |
 
@@ -3892,7 +3892,7 @@ The settings are `Settings::next_meeting`, `notifications` and `notification_con
 - **Nothing is lost and nothing comes twice.** What rang is held until the user is done with it or the event is over, or a later reminder of
   the same event takes its place. Only what the user did is written to the store ("Done", a snooze, "Join", "Got it", another device's
   word), by the occurrence, its time and which of its reminders: so an event that is moved rings anew, and what rang and was left alone
-  when my-mail ended is in the list after the start, with what came due meanwhile. An event that comes to this computer after it began does not
+  when Asya Mail ended is in the list after the start, with what came due meanwhile. An event that comes to this computer after it began does not
   ring. The same meeting in two accounts is one: it rings whenever either copy reminds, and what is done with it is marked for both.
 - **On the desktop** at most three reminders are told of within a minute, those of what begins soonest. All others that still ring have one notification together, which
   says how many they are (`Note::More`): it is shown anew when there are more of them, and goes with the last one. When there are fewer (`Note::Fewer`) the number in it changes
@@ -3916,12 +3916,12 @@ The settings are `Settings::next_meeting`, `notifications` and `notification_con
 
 - **A reminder** is a notification of its own with "Join", "Snooze 5 min" and "Open", taken away when it is dealt with anywhere. Where
   notifications don't say everything, it says neither title nor place and has no buttons (`Settings::reminders` turns all of them off).
-- **What is told of:** new, unread, Focused mail in an Inbox, from somebody else, received since my-mail started (5 minutes for the
+- **What is told of:** new, unread, Focused mail in an Inbox, from somebody else, received since Asya Mail started (5 minutes for the
   clocks), that did not come with a first load or a pass started over (`MessageChanges::in_full_pass`), was not moved
   there, and is not coming into the list somebody looks at in the active window.
 - **Together:** what comes within 1.5 s (5 s at most) is one notification, whatever the folder and account. It is
   looked at again before it is shown: a rule or a phone may have been quicker.
-- **Taken away** when all of its mail is read, moved or gone, wherever that was done, and when my-mail quits, as its buttons would do nothing then.
+- **Taken away** when all of its mail is read, moved or gone, wherever that was done, and when Asya Mail quits, as its buttons would do nothing then.
 - **The way:** inside Flatpak the portal (`org.freedesktop.portal.Notification`), outside the desktop's server
   (`org.freedesktop.Notifications`); the other one where the first does not exist. Neither is no error. Text is escaped only for a
   server that says it reads markup. Signals for numbers that are not ours are ignored, and the portal's ids are different in
@@ -3997,11 +3997,11 @@ wrote: untrusted, plain text, as in §9.5. Invokables given a row that does not 
 | `snoozes` | `QVariant` property | The menu of "Snooze": `{ id, text, note }`, only what is still of use ("When it starts" is gone once it began). |
 | `snooze(id)`, `done()` | invokables | `CalendarCommand::Remind`. The card goes back to the meeting when the core says so. |
 
-**`Reminders`** (`QObject`): those that came while my-mail was closed, or those that are left when many came at once, one list at the lower left (2026-12-25).
+**`Reminders`** (`QObject`): those that came while Asya Mail was closed, or those that are left when many came at once, one list at the lower left (2026-12-25).
 
 | Member | Kind | Meaning |
 | --- | --- | --- |
-| `title` | `QString` property | "3 reminders came while my-mail was closed", "5 more reminders". |
+| `title` | `QString` property | "3 reminders came while Asya Mail was closed", "5 more reminders". |
 | `kind` | `QString` property | `missed` or `more`: the second comes first, and the other one is there again after it. It is read out when it changes. |
 | `rows` | `QVariant` property | `{ shape, colour, title, time, joinable }`. Without rows there is no list. What is over goes by itself. |
 | `join(row)` | invokable | The reminder is done with then. |
@@ -4017,7 +4017,7 @@ wrote: untrusted, plain text, as in §9.5. Invokables given a row that does not 
 | `showReminders`, `setShowReminders(show)` | `bool` property, invokable | `Settings::reminders`. |
 | `showIconNumber`, `setShowIconNumber(show)` | `bool` property, invokable | `Settings::icon_number`; the row is not there on Linux, which has no number. |
 | `unread` | `int` property | The unread mail of all inboxes, which the number is. |
-| `isRefused`, `askRefused()` | `bool` property, invokable | Whether the user told macOS that my-mail may show none, as of when it was asked last (`system::notice_rights`). Always `false` elsewhere. |
+| `isRefused`, `askRefused()` | `bool` property, invokable | Whether the user told macOS that Asya Mail may show none, as of when it was asked last (`system::notice_rights`). Always `false` elsewhere. |
 | `openSystemSettings()` | invokable | The page of the Mac's settings where they are allowed. |
 
 **`Search`** (`QAbstractListModel`): the results, people first. It is a window onto what was found, as
@@ -4271,7 +4271,7 @@ that cannot be changed here), `problem` (`Refused`, `FolderGone`, `ChangedElsewh
 - **At Google "off" is a filter that is not there**, kept here. A locked filter can't be switched off: it could not be made again.
 - **Rules here act once for each message.** The page of the sync that brings a message into the Inbox notes it (`rule_mail`) in the same transaction, when a rule here is on and the message was received since the rule was
   made or switched on, by the server's times. What the rules do, the end of the waiting and a mark (`rule_marks`) are one transaction as well. The mark is the server's id at Microsoft and Google, and at
-  mail servers a hash of Message-ID, time and size; it outlives the message's row by 400 days. So nothing comes round again after a restart, a folder that is numbered anew, or a message somebody puts back, and two computers with my-mail can't move a message in a circle. When an account becomes another mailbox (its server or login changed), the rules here stay and begin anew with what is received from then on.
+  mail servers a hash of Message-ID, time and size; it outlives the message's row by 400 days. So nothing comes round again after a restart, a folder that is numbered anew, or a message somebody puts back, and two computers with Asya Mail can't move a message in a circle. When an account becomes another mailbox (its server or login changed), the rules here stay and begin anew with what is received from then on.
 - **From top to bottom.** The first rule that moves or deletes a message settles where it goes; later ones still flag, mark or categorise it, until one says "Then no other rule".
   When nobody can tell whether a rule fits, nothing is done from there on: that rule might have kept the message from those after it. A text is read only when it decides. While the server can't be asked, the
   message waits; when it fails to give the text three times, or the text is longer than is looked at and what was read decides nothing, the message stays where it is and the rule says so.
@@ -4292,7 +4292,7 @@ that cannot be changed here), `problem` (`Refused`, `FolderGone`, `ChangedElsewh
 | --- | --- |
 | `Ready` | The interface can take events. Send it once, before the first window is shown. Answered with `Started`, then the links that wait. |
 | `WindowsOpen { drafts, messages }` | All drafts and messages that have a window now, whenever that changes. They come back after a crash. |
-| `TryMailLink { window }` | "Try a mail link": the desktop is asked to open one, as a browser would. When it chooses my-mail, `Write` comes; `TryMailLinkFailed` when it cannot be asked. |
+| `TryMailLink { window }` | "Try a mail link": the desktop is asked to open one, as a browser would. When it chooses Asya Mail, `Write` comes; `TryMailLinkFailed` when it cannot be asked. |
 | `MailLinksAnswered` | "Show me how" or × in the bar. It never comes again. |
 | `ShortcutUsed(TaughtKey)`, `GotIt` | The five keys of the first days. |
 | `OpenLink { url, window }` | A link in a mail being written (§9.7): a web page opens in the browser, a mail address in a new mail (`Write`). Anything else is refused, and what did not open is told by `LinkFailed`. |
@@ -4300,15 +4300,15 @@ that cannot be changed here), `problem` (`Refused`, `FolderGone`, `ChangedElsewh
 
 | Event | Meaning |
 | --- | --- |
-| `Started(Started)` | `only_writing`: my-mail was started by a mail link, or for a message that is a file, and only that window opens (the main one when there is no account yet). `stopped: Option<Stopped>`: the last run ended unexpectedly: `at` (without a signal, when it was last known to run), `signal` ("SIGSEGV"; none for a power cut, a kill or a session that ended without a word), and the `drafts` and `messages` that were open. `teach_keys`. |
+| `Started(Started)` | `only_writing`: Asya Mail was started by a mail link, or for a message that is a file, and only that window opens (the main one when there is no account yet). `stopped: Option<Stopped>`: the last run ended unexpectedly: `at` (without a signal, when it was last known to run), `signal` ("SIGSEGV"; none for a power cut, a kill or a session that ended without a word), and the `drafts` and `messages` that were open. `teach_keys`. |
 | `Write { link: MailLink, activation }` | Open the writing window: `to`, `cc`, `bcc` (`Recipient`), `subject`, `body` (plain text), `wanted_file`. `activation` is the XDG token to raise it with. It comes only when there is an account; until then `LinkWaits { to }`. |
-| `OpenFile { path, activation }` | my-mail was started for a file. `Notices` asks for it with `ReadingCommand::TakeFile`; see below. |
+| `OpenFile { path, activation }` | Asya Mail was started for a file. `Notices` asks for it with `ReadingCommand::TakeFile`; see below. |
 | `BadLink { activation }` | The link could not be read. The main window comes to the front; nothing else. |
-| `Raise { activation }` | my-mail was started a second time. |
+| `Raise { activation }` | Asya Mail was started a second time. |
 | `AskAboutMailLinks`, `KeysLearned` | The bar appears; the lesson goes. |
 
 `my_mail_core::licences()` gives `&'static [Licence]`: `name`, `version` (empty where the build does not know it), `licence` (an SPDX expression, or "Public domain"), `text`.
-my-mail itself is the first, then what is not a Rust package, then the packages by name.
+Asya Mail itself is the first, then what is not a Rust package, then the packages by name.
 
 **Reading** (§9.8), new: `OpenWindow { pane, target }` shows a message beside the pane, as many as wanted, each with its own
 `PaneId` until `CloseWindow { pane }`. `Open` and `Close` are the pane's alone. Everything else already names its pane or message.
@@ -4341,7 +4341,7 @@ unfolds up to 100 of one, the newest. `total`, `unread`, `people` (up to three, 
   (<https://learn.microsoft.com/graph/api/user-update-mailboxsettings>), and its first example sends the status and the times alone; the live test asks whether that is so for each part.
   A draft remembers what the user changed; the rest of the form follows the server. The start and the end are apart in that: where the user changed one, another device's other end stays, and they are sent together, as the server takes them (2026-12-23). Whether they go out, and the zone, are changes of both. An answer that has not all parts is not taken for the whole: they are read. An answer that says "done" and has the times or the audience as
   they were is told as failed (for turning off and Undo only on or off counts, as in a reading); a text in it is taken as it is there, for Exchange writes texts in its own way.
-  *When my-mail quits* (2026-12-23), what is on its way is waited for for at most 2 s, and what still waits for that is not sent any more: a change that goes out while the window closes could fail without anybody being told. A form stays kept and is there, not saved, at the next start; turning off that still waited is not done, and the reminder says at the next start that they are on. What was open is not kept either: they are read at the start.
+  *When Asya Mail quits* (2026-12-23), what is on its way is waited for for at most 2 s, and what still waits for that is not sent any more: a change that goes out while the window closes could fail without anybody being told. A form stays kept and is there, not saved, at the next start; turning off that still waited is not done, and the reminder says at the next start that they are on. What was open is not kept either: they are read at the start.
   A page whose account is not here (yet) is told so, and told again when it comes.
   Times are sent as UTC moments, computed with this computer's zone rules, because Microsoft knows zones by Windows' names; the zone that was
   chosen is kept here and shown again. The mailbox's own zone comes through CLDR's table. Turning off asks nothing; what it had is kept, so Undo gives back
@@ -4357,18 +4357,18 @@ unfolds up to 100 of one, the newest. `total`, `unread`, `people` (up to three, 
   to or else the first; `CommandId::Move` is "Copy to a folder…" there (`ImportCommand::Take`). Signed or encrypted, it opens as any other (§9.8): the
   key of its signature is kept as that of any mail, so that it can be compared, and nothing else; it arrived when it was opened, whatever it says; there is no "Move to Junk". A file that is no message is `NoMessage`, and the dialog of §9.16 says so.
   After a crash its window does not come back.
-- **One my-mail.** The running one owns `io.github.dogusp.my-mail` on the session bus and serves `org.freedesktop.Application`
+- **One Asya Mail.** The running one owns `io.github.dogusp.my-mail` on the session bus and serves `org.freedesktop.Application`
   (Desktop Entry Specification, D-Bus activation). A second start hands over its link and its activation token and ends with success, before the database is opened.
   `DBusActivatable` is not set: a start by the desktop then has its link as an argument (`Exec=my-mail %u`) before the first window, which is how `only_writing` is known. Without a bus
   every start is its own, as before.
-- **After a crash.** While it runs, my-mail holds a lock and a note (`$XDG_STATE_HOME/my-mail/`, readable by the user alone) with the ids of what is open and
+- **After a crash.** While it runs, Asya Mail holds a lock and a note (`$XDG_STATE_HOME/my-mail/`, readable by the user alone) with the ids of what is open and
   nothing else. A note without an end is a crash or a power cut. A signal handler writes the number and the time, and lets the signal go on, so the
   system's own report is made as before. Nothing is sent anywhere. On Windows it is the filter for unhandled exceptions, and the number is the
   exception's code. A process that breaks down may not open a file there, so the note is open from the start and marked to be deleted at the end,
   which only a crash takes back. What Windows ends without asking (`__fastfail`, a corrupted heap) leaves no code; the next start still
   sees that the run did not end.
-- **The system's own reports of a crash** are the user's setting, not ours: what is kept or sent is decided in Windows and macOS, and my-mail itself sends
-  nothing. On Windows my-mail asks for its reports without the heap (`WerSetFlags`), where open messages and tokens are; the stack stays in them, and
+- **The system's own reports of a crash** are the user's setting, not ours: what is kept or sent is decided in Windows and macOS, and Asya Mail itself sends
+  nothing. On Windows Asya Mail asks for its reports without the heap (`WerSetFlags`), where open messages and tokens are; the stack stays in them, and
   the engine's processes, which are not ours to ask for, make theirs as Windows does for every program. On macOS a report has the stack's calls and the
   processor's state and never the heap, and on Linux there is no dump (`core_dumps.rs`), so both are left as they are. The helpers, which hold keys, leave no
   report at all (`crates/confine`).
@@ -4377,7 +4377,7 @@ unfolds up to 100 of one, the newest. `total`, `unread`, `people` (up to three, 
 - **Links in a message** that are `mailto:` open the writing window (`Write`) and not the desktop. Files that are kept open without a connection.
 - **"Copy details"** has versions, Flatpak or not, Qt, Wayland or X11, the theme and text size, the desktop's name, how many accounts of which kind,
   and the last problem. Never an address, a name, a folder or a path.
-- **Licences** come from what was really linked: `crates/core/build.rs` asks Cargo for the packages of this build, those of the two programs beside my-mail (§10) among them, and reads the licence files they
+- **Licences** come from what was really linked: `crates/core/build.rs` asks Cargo for the packages of this build, those of the two programs beside Asya Mail (§10) among them, and reads the licence files they
   ship; where a package may be used under MIT alone, that text is shown. One without a text stops the build, so none is forgotten. What Cargo does not know (Qt,
   Qt WebEngine, OpenSSL, SQLite, the fonts, CLDR) is listed by hand in `src/licences.rs`, its texts in `crates/core/licences/`.
 
@@ -4440,7 +4440,7 @@ Five states have a sentence of their own, all among those that need the user. Tw
 | `DeletedElsewhere` | It was deleted there, so it was not sent. | `SendAgain` ("Send anyway"), `TakeBack`, `DeleteUnsent`. |
 
 They look like the other rows of "Needs you" and have a sentence of their own: "Already sent from another device" and "Deleted on another device, not
-sent". A file with `FileFault::CutOff` was still being copied when my-mail was closed or the draft was thrown away: "This wasn't copied completely. Attach it again."
+sent". A file with `FileFault::CutOff` was still being copied when Asya Mail was closed or the draft was thrown away: "This wasn't copied completely. Attach it again."
 What is unsent in an account, for the question before it is removed, is the rows of `Outbox` with that `account`; drafts and changes that wait for the server are not counted
 there. A mail about a meeting has `MeetingSending`, `MeetingWaits`, `MeetingFailed`, `MeetingUnsure` and, whatever became of it,
 `MeetingOver`; it is among the messages of the outbox only when it needs the user (`is_about_meeting`), and `TakeMeetingBack` is its Undo.
@@ -4504,7 +4504,7 @@ How much that test sees was measured on 2026-12-23 by putting back 22 defects th
 of their own: a kept body that says "no files", files that change while a draft is being opened, the other version opened in two ways at once, a half-typed address when the disk is
 full, and an account removed for good with a mail open. Nothing we write leads to the sixth, a stored draft that cannot be read whole, so only its refusal is there.
 
-| What waits | The user goes on (typing, a button) | Another device | A second opening | my-mail ends | The account goes |
+| What waits | The user goes on (typing, a button) | Another device | A second opening | Asya Mail ends | The account goes |
 | --- | --- | --- | --- | --- | --- |
 | The editor's text (`ContentWanted`) | Heard; asked again before the window goes. | - | `Raise` | The interface gives it before it quits. After a crash: what was written down last. | The window goes on with another account. |
 | Writing down (the store) | Heard after it, before the window goes. The writing that closes the window is the last: the window takes no keys during it. | - | `Raise` | Done or not done, never half. | As above. |
@@ -4521,7 +4521,7 @@ What a task finds out is told to the hub before the task asks for anything else.
 that made the new draft of it was turned away, and with the task went the knowledge, so the next attempt sent it a second time. The hub writes down
 what follows ("Already sent from another device") first, and only then parts the draft from the server's copy. `ChangedElsewhere` is said as soon as this computer has ours as a draft of its own, before
 the server has it: the other version is untouched by then, `SaveState` says where ours is, and a toast that waited for the upload would be lost if
-my-mail ended before it.
+Asya Mail ended before it.
 
 `DraftState::copying` names the files Send and Close wait for. While there are any the window can be written in; without one
 the next text is the last, so from the moment of Send, Close or Discard its fields take no more keys until the core says that the mail
@@ -4584,7 +4584,7 @@ untrusted, plain text. Invokables given a row or a place that does not exist do 
 | `conversations`, `setConversations(on)`, `previews`, `setPreviews(on)` | `bool` properties, invokables | The same settings as in Sort and view. |
 | `markRead`, `setMarkRead(index)` | `int` property, invokable | When it is opened, after 3 seconds, never by itself. |
 | `afterMove`, `setAfterMove(index)` | `int` property, invokable | The next message, the one before, the list. |
-| `focusedAccounts`, `focusedAddresses`, `focusedOn`, `setFocused(account, on)` | lists, one entry for each account that can have it, invokable | It is a setting of my-mail, so it never waits for a connection. |
+| `focusedAccounts`, `focusedAddresses`, `focusedOn`, `setFocused(account, on)` | lists, one entry for each account that can have it, invokable | It is a setting of Asya Mail, so it never waits for a connection. |
 | `sendersText` | `QString` property | "3 people or addresses". |
 | `keepFor`, `setKeepFor(index)` | `int` property, invokable | 1 month, 3 months, 1 year, everything. |
 | `keepText` | `QString` property | What opens without a connection: newer mail; after "Free up space", what came after that, until a time is chosen or the time kept has passed. |
@@ -4619,13 +4619,13 @@ in front, only the keys that work there.
 | --- | --- | --- |
 | `versionText`, `sourceText`, `madeWithText` | `QString` properties | "Version 1.0.0 · Flatpak", or "Version 1.0.0" alone where how it was installed is not known; the address without "https://"; "Qt, SQLite, Ubuntu Sans and 214 Rust libraries". |
 | `newsSign`, `newsTitle`, `newsText`, `askText`, `urgent`, `pageText` | `QString`, `bool` properties | The row about new versions: its sign and words, those of its button, whether an old version is spoken of, and the button that leads to the new one's page. |
-| `ask()`, `cancel()`, `openNewest()` | invokable | GitHub is asked (`https://api.github.com/repos/dogusp/my-mail/releases/latest`) **on this press and at no other time**; nothing is sent but the request, and nothing is downloaded. How old a version is needs no question: the day of its release is built in (`RELEASED`). |
+| `ask()`, `cancel()`, `openNewest()` | invokable | GitHub is asked (`https://api.github.com/repos/dogusp/asya-mail/releases/latest`) **on this press and at no other time**; nothing is sent but the request, and nothing is downloaded. How old a version is needs no question: the day of its release is built in (`RELEASED`). |
 | `announcement(text)` | signal | What came of it, for a screen reader. |
 | `enter()`, `leave()` | invokable | The page is shown, or left. |
 | `copyDetails()` | invokable | `AppCommand::QueryDetails`, onto the clipboard. |
 | `openSource()`, `openReport()` | invokables | In the browser; the report carries nothing but the empty form. |
 
-**`Licences`** (`QAbstractListModel`): my-mail's own licence and those of what it is made with.
+**`Licences`** (`QAbstractListModel`): Asya Mail's own licence and those of what it is made with.
 
 | Role | Type | Meaning |
 | --- | --- | --- |
@@ -4634,7 +4634,7 @@ in front, only the keys that work there.
 | Member | Kind | Meaning |
 | --- | --- | --- |
 | `currentRow`, `selectRow(row)`, `text` | `int` property, invokable, `QString` property | The one whose text is shown. |
-| `show(own)` | invokable | Before the page opens: my-mail's own licence, or the list from its top. |
+| `show(own)` | invokable | Before the page opens: Asya Mail's own licence, or the list from its top. |
 
 **`Replies`** (`QObject`): Settings → Automatic replies, for one account at a time.
 
@@ -4653,7 +4653,7 @@ in front, only the keys that work there.
 | `html`, `setHtml(text)`, `contentReplaced()` | `QString` property, invokable, signal | The text. The editor loads it when `contentReplaced` says so and never after its own change, nor when a reading changed only something else (2026-12-23); where another device changed this text, the caret stays at its place. What is typed at that moment stands, and is handed over (`setHtml`), which is taken whatever the page shows. |
 | `leaving()` | signal | Another account comes now: the editor hands over what was typed (`setHtml`) before that. |
 | `audience`, `setAudience(index)`, `unheardText` | `int` property, invokable, `QString` property | Anyone, only contacts, nobody; the sentence in place of the text when nobody gets it. |
-| `narrowedText` | `QString` property | Whom Google narrows the replies to; empty otherwise. It is set there, and my-mail leaves it as it is. |
+| `narrowedText` | `QString` property | Whom Google narrows the replies to; empty otherwise. It is set there, and Asya Mail leaves it as it is. |
 | `canCopyOther`, `copyOther()` | `bool` property, invokable | The organisation's text for everyone else. |
 | `textMissing`, `pastedInPart()` | `QString` property, invokable | As in `Draft`. |
 | `saveText`, `canSave`, `save()`, `saving` | `QString` and `bool` properties, invokable | "Turn on" or "Save changes"; empty when there is nothing to save. "Off" is saved at once by `setMode(0)`, as the reminder's "Turn off" is. |
@@ -4706,7 +4706,7 @@ chosen.
 | `warnsOfQuestion`, `leaveKeyring()` | `bool` property, invokable | The card before macOS asks for the password after an update (`KeychainDialog`, DESIGN §3.46). "Continue" is `actOnKeyring()`, everything else "Not now". The credential store of the system says that it would ask (`asks_about_new_version`): its keychain is open and our entry can't be read without a question, as macOS knows a program without a paid signature by the hash of its code. The core then tells `KeyringState::NewVersion` in place of `Locked`; nothing brings the question up before "Continue". Never on Linux and Windows. |
 | `repliesText`, `repliesAction`, `actOnReplies()` | `QString` properties, invokable | "Automatic replies on until Thu 08:00" and "Turn off"; with several accounts "Automatic replies are on in Work and Personal." and "Show". Empty: no bar. |
 | `showReplies()`, `repliesPageRequested()` | invokable, signal | The words, and "Show": the core chooses the account and the window opens Settings there. |
-| `mainWindow` | `bool` property | The main window is wanted: not while only a mail link's writing window is, which started my-mail. |
+| `mainWindow` | `bool` property | The main window is wanted: not while only a mail link's writing window is, which started Asya Mail. |
 | `keyText`, `keyAction`, `keyCanWait`, `actOnKey()`, `keyLater()` | `QString` and `bool` properties, invokables | The bar about a key without a backup, or one that ends: its words, its button, and whether "In a month" is offered. |
 | `askMailLinks`, `answerMailLinks()` | `bool` property, invokable | The question; "Show me how" and × both answer it for good. |
 | `linkCommand`, `copyLinkCommand()`, `tryMailLink()` | `QString` property, invokables | |
@@ -4763,7 +4763,7 @@ through it, the editor's too: the first one at Microsoft is answered with `Warn`
 | `problem` | `QString` | What is wrong with it, under it. |
 | `spokenText` | `QString` | "Travel, rule 1 of 5, from Green Line Travel, move to Travel, on". |
 | `isOn`, `canSwitch` | `bool` | Its switch. |
-| `isLocked` | `bool` | Made elsewhere, with parts my-mail can't show: a lock in place of the grip, "On" in place of the switch. |
+| `isLocked` | `bool` | Made elsewhere, with parts Asya Mail can't show: a lock in place of the grip, "On" in place of the switch. |
 | `canMove`, `canMoveUp`, `canMoveDown` | `bool` | It has an order. Rules at the server stay before those that run here, and at Google there is none. |
 | `canEdit`, `canRun`, `canDelete` | `bool` | The entries of its menu. |
 
@@ -4832,7 +4832,7 @@ to holds for the change that was asked about and is never sent by itself. **Undo
 grant. A dropped event stands where it was dropped until the core answered, also while a question is open, and goes back when nothing came of it. Where a
 drag would lead is worked out by the functions that carry it out (`calendar::pulled`, `nudged`), so that it lands where it was shown.
 
-**Nobody is said to be told who isn't** (2026-12-25). Where the calendar's server certainly tells nobody, nothing is asked: my-mail writes to the guests itself
+**Nobody is said to be told who isn't** (2026-12-25). Where the calendar's server certainly tells nobody, nothing is asked: Asya Mail writes to the guests itself
 ("The mails to guests" in §5). Asked is only where the server doesn't say who does it (`telling.rs`). Where nobody can say whether the server told them, `CalendarEvent::After`
 says so with `Told::Unknown`: a toast leads to the event, which keeps the sign `warning` (`Row::is_untold`) and a notice with two ways on (`event_details_view.rs`).
 "Send it by mail" is `CalendarCommand::TellByMail`, answered with `NotMailed` when nothing could be queued; "Leave it" is `Seen`, which leaves what is still to be said of a cut series, or `LeaveUntold` where
@@ -5423,7 +5423,7 @@ How the core saves (`crates/core/src/export`):
   its draft is. Those two columns are the only place of the question, and no server keeps it. So the file is in no version of the draft at a server
   before the answer (`DraftFile::asks`, `FileProgress::Held`, `versions::files_in`), readable or encrypted, or another computer would send it unasked;
   and a draft with an open question is neither tidied away nor replaced by the server's (`versions::has_more_here`). Taking them out makes a new copy and puts it in the place of the old one in one step (`Store::put_without_hidden`). What lies in
-  my-mail's own folder for opened and dragged messages (`reading::files::Copies`) loses its Bcc without a question, and so do the files of events.
+  Asya Mail's own folder for opened and dragged messages (`reading::files::Copies`) loses its Bcc without a question, and so do the files of events.
 - **Before it begins**, the room is compared with what is needed (with 256 MiB to spare), and the list of the messages has to be complete.
 - A mailbox file ends before 4 GB on a disk that takes no larger ones and goes on as "Inbox 2.mbox".
 - Drafts that exist only on this computer are not saved.
@@ -5435,7 +5435,7 @@ How the core saves (`crates/core/src/export`):
   - What a file can't hold is counted and named in `export_losses` (at most 10,000 names for one file; the number is always whole), and so are events that could not be read,
     changes that the server does not have yet (an event on its way in from another account too, which waits there), and which address book a contact was in. A calendar that is gone, refused or not at its server yet has no
     file and says why.
-  - A meeting that was called off is left out of the file (`EXDATE`), also where my-mail can't read the series' rule. Where that can't be written it is
+  - A meeting that was called off is left out of the file (`EXDATE`), also where Asya Mail can't read the series' rule. Where that can't be written it is
     counted (`CalledOff`), as it stands in the file as if it took place. What a contact at Google has beside the card, such as `sipAddresses`, is asked for
     to be named. Under which name a contact is filed (`fileAses`) Google gives to nobody: that is named once for the whole file.
   - The user's own calendars are chosen at first; a colleague's, and one that was subscribed to, are not.
@@ -5444,7 +5444,7 @@ How the core saves (`crates/core/src/export`):
 
 Everything that is another thing on each system stands behind an interface that names none, with one file for each system behind it, chosen by
 `#[path]` at one place. Logic has no `cfg`. "Linux" stands for its relatives too: a file is chosen for Windows, for macOS, or for everything else.
-Neither Windows nor macOS counts as supported yet: my-mail has not run there.
+Neither Windows nor macOS counts as supported yet: Asya Mail has not run there.
 
 | What | Interface | Linux | Windows | macOS |
 | --- | --- | --- | --- | --- |
@@ -5456,7 +5456,7 @@ Neither Windows nor macOS counts as supported yet: my-mail has not run there.
 | Links and files | `core/src/accounts/portal/` | the `OpenURI` portal | `ShellExecuteExW` | `NSWorkspace` |
 | File dialogs | `core/src/chooser/` | the `FileChooser` portal | the system's, by `rfd` | the same |
 | Notifications | `core/src/notify/` (`server`, `center`) | portal or D-Bus | WinRT toasts; the installer registers name and icon | `UNUserNotificationCenter`, in a bundle only |
-| One my-mail | `core/src/app/instance/` | the name on the bus | a named pipe | a lock and a socket |
+| One Asya Mail | `core/src/app/instance/` | the name on the bus | a named pipe | a lock and a socket |
 | Links from outside | `core/src/app/`, `app/shims/links.h` | a start with the link, handed over | the same | Qt's `QFileOpenEvent`, `AppCommand::LinkArrived` |
 | Spelling | `crates/spell/src/here/`, `my_mail_system::speller` | Hunspell's files | `ISpellChecker` | `NSSpellChecker` |
 | Asked to end | `core/src/signals/` | SIGTERM, SIGINT | the console's events | as Linux |
@@ -5472,16 +5472,16 @@ Neither Windows nor macOS counts as supported yet: my-mail has not run there.
 | The number of unread mail | `app/src/chrome/` | none: no way that every desktop has | Qt, on the taskbar | `NSDockTile` |
 | Tasks at the icon | `app/src/chrome/`, `my_mail_system::{taskbar, menu_bar}` | none | a jump list, by options of the command line | the Dock's menu |
 | The menu bar | `my_mail_system::menu_bar`, `app/src/bridge/menu_bar_view.rs` | none | none | `NSMenu` |
-| The last window is closed | `app/shims/desktop.h` (`stayWithoutWindows`) | my-mail ends | my-mail ends | it goes on, and the Dock brings the window back |
+| The last window is closed | `app/shims/desktop.h` (`stayWithoutWindows`) | Asya Mail ends | Asya Mail ends | it goes on, and the Dock brings the window back |
 | Keys | `core/src/commands/mac.rs`, `OwnKeys.qml` | the list of §9.1 | the same, and Windows' own for its windows | the Mac's |
 
 - **What Linux does over D-Bus stays in `core`**: it is safe Rust and belongs to what uses it. `crates/system` has what needs `unsafe`, which the
   workspace forbids: it is refused there too, and allowed in the files that call Windows or Apple's frameworks, each with its reason. A build for Linux
   has none of it.
-- **The database's rights on Windows.** What is found open to others when the store opens is closed, by the same rule as on Linux: my-mail's own folder and
+- **The database's rights on Windows.** What is found open to others when the store opens is closed, by the same rule as on Linux: Asya Mail's own folder and
   the database's files. It is looked at first, because closing a folder goes through all that is in it. A file that belongs to the
   administrators counts as the user's: Windows gives them what an administrator makes. Files that SQLite makes beside the database have the folder's rights, so in a folder that is
-  not my-mail's own, which only a test chooses, they are as open as that folder.
+  not Asya Mail's own, which only a test chooses, they are as open as that folder.
   These files are looked at in a way that keeps them from being deleted meanwhile (`open_beside`): Windows keeps the name of a deleted file until everybody has closed it, and
   a journal that is still there makes the next connection undo a change that was done.
 - **The pipe** has the user's id and the session's in its name. Only the user may open it, and whoever knocks makes sure that it is the user's before a word
@@ -5492,15 +5492,15 @@ Neither Windows nor macOS counts as supported yet: my-mail has not run there.
   around is unknown too and not offline: companies often forbid the question by which Windows finds the internet, and mail would stop there.
 - **Only `https`, `http` and `mailto` are opened as links**, on every system: to `ShellExecuteExW` anything else may be a program.
 - **Programs among attachments** are known by one list for all systems (`core/src/reading/files.rs`), as a file is carried from one to another.
-- **One my-mail on macOS.** The system starts a bundle once and gives the running one its links as events, for which the bundle's `Info.plist` has to name
+- **One Asya Mail on macOS.** The system starts a bundle once and gives the running one its links as events, for which the bundle's `Info.plist` has to name
   `mailto` (`CFBundleURLTypes`) and mail messages (`CFBundleDocumentTypes`). A second one still starts from a terminal or from a copy of the bundle, and two would write to one database. So the
-  running one holds a lock (`running.lock`) in the folder for its state, which is the user's alone, and the kernel lets it go however my-mail ends; who
+  running one holds a lock (`running.lock`) in the folder for its state, which is the user's alone, and the kernel lets it go however Asya Mail ends; who
   doesn't get it says at the socket beside it what it was started with. The lock decides and never the socket, which a crash leaves behind. macOS gives a link only once the
   event loop runs. So a start that is about to hand over runs one without a window first, for at most a second, and hands its link over with it; and a start by a link shows the main window as well as the writing window; Linux and Windows show the writing window alone.
 - **The systems' spell checkers** say what is a word and what was meant; everything else is ours, as with Hunspell's files (§9.7): what a word is, the
   Turkish letters, the order of the suggestions, up to four languages at once and the user's words, which are not taught to the system. They don't say with which letters a language
   is written, which is what tells a foreign word from a mistake: that comes from Unicode's lists (`icu_locale`, Unicode-3.0). `NSSpellChecker` is
-  asked on the main thread, a word at a time, as `AppKit` promises nothing for others; my-mail's thread waits for it, and the main thread never waits for that one.
+  asked on the main thread, a word at a time, as `AppKit` promises nothing for others; Asya Mail's thread waits for it, and the main thread never waits for that one.
 - **Which system it is** is one word, `Session.system` (`linux`, `windows`, `macos`), for what QML draws in another way. A test build takes it from
   `MY_MAIL_TEST_SYSTEM`, so that the two other looks can be seen and tested on Linux.
 - **Windows' title area.** The window has no frame for Qt. `title_bar` gives its style the frame back, for which Windows draws shadow and corners and runs
@@ -5517,7 +5517,7 @@ Neither Windows nor macOS counts as supported yet: my-mail has not run there.
   change, their words and whether they can be done do, when a menu opens. **Keys stay the windows'**: each key has one owner, and what it does depends on where the
   keyboard is, which the bar can't know. So the bar shows the keys and answers them only while no window has the keyboard. "Copy", "Bold" and their like press
   their own key. A command of the main window that is chosen while another one is in front waits until the main one has come to the front, five seconds at most.
-- **The tasks in Windows' taskbar** start `my-mail --new-mail` and `my-mail --search`. The option goes the way of a link: to the my-mail that runs, or into the start.
+- **The tasks in Windows' taskbar** start `my-mail --new-mail` and `my-mail --search`. The option goes the way of a link: to the Asya Mail that runs, or into the start.
 - **What is not real yet, and in no package before it is**, is listed in the plan of the ports.
 
 ### 9.18 The interface of keys (Settings → Encryption, and looking for a key)
@@ -5545,7 +5545,7 @@ Qt's own text in a field is freed but can't be wiped for certain.
 | --- | --- | --- |
 | `rows`, `act(row)` | `var` property, invokable | A row for each account, then keys that fit none: `{ name, address, icon, text, warning, action }`. The button sets a key up, manages it, or brings it in again. |
 | `people` | `QString` property | How many people's keys are here: "6 people". |
-| `askWhen`, `setAskWhen(index)` | `int` property, invokable | Never, After 15 minutes, When my-mail starts, Every time. |
+| `askWhen`, `setAskWhen(index)` | `int` property, invokable | Never, After 15 minutes, When Asya Mail starts, Every time. |
 | `inside`, `findInside(on)` | `var` property, invokable | "Find encrypted mail by its text": `{ on, ready, text, problem }`. Between a change and its end it isn't `ready`, and nothing more is asked. |
 | `signs`, `offers`, `setSignsAll(on)`, `setOffersEncryption(on)` | `bool` properties, invokables | "Sign every message" and "Offer to encrypt when everybody can read it" (`Settings::sign_mail`, `Settings::offer_encryption`). |
 | `canWork`, `failure`, `failureDetails`, `copyDetails()` | `bool` and `QString` properties, invokable | Whether encryption works on this computer, and why not. |
@@ -5625,7 +5625,7 @@ only supplies Qt, WebEngine included (6.12, DEVELOPMENT.md, "Flatpak"); nothing 
 from their packagers; `my-mail` itself needs nothing beyond `cargo` and Qt.
 
 Every package has **three programs in one folder**: `my-mail`, and the two it starts without rights, `my-mail-seal` for signed and encrypted mail
-and `my-mail-pst` for Outlook's files. They are found by standing beside my-mail and in no other way: a path from a setting or the
+and `my-mail-pst` for Outlook's files. They are found by standing beside Asya Mail and in no other way: a path from a setting or the
 environment could name a stranger's program. In the `.rpm` that folder is `/usr/bin`; started by hand they do nothing. `my-mail-seal` alone has our own OpenSSL in it
 (`packaging/openssl`), built with the package from a source with a checksum. Their lock (Landlock and seccomp) needs no privilege and no permission, and holds
 **inside Flatpak's sandbox** as it does outside.

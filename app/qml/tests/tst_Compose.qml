@@ -1175,7 +1175,7 @@ TestCase {
         const text = part(view, "composeText")
         waitForRendering(view)
         const alone = text.height
-        notes.recoveredText = "my-mail stopped unexpectedly. This is your text as of 09:51."
+        notes.recoveredText = "Asya Mail stopped unexpectedly. This is your text as of 09:51."
         const bar = part(view, "recoveredBar")
         tryVerify(() => text.height < alone && text.mapToItem(view, 0, 0).y >= bar.mapToItem(view, 0, bar.height).y,
                   1000, "over the text, not on it")

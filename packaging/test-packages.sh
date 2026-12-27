@@ -34,7 +34,7 @@ tumbleweed-appimage registry.opensuse.org/opensuse/tumbleweed:latest AppImage"
 failed=()
 while read -r name image kind; do
   if (($#)) && [[ " $* " != *" $name "* ]]; then continue; fi
-  package=$(basename "$work"/packages/my-mail*."$kind")
+  package=$(basename "$work"/packages/asya-mail*."$kind")
   [[ -f $work/packages/$package ]] || continue
   # The engine makes its sandbox with user namespaces, which a container forbids by its own rules.
   options=(--rm --security-opt label=disable --security-opt seccomp=unconfined --security-opt unmask=ALL --shm-size 1g)
@@ -43,7 +43,7 @@ while read -r name image kind; do
   arguments=("/packages/$package")
   if [[ -n $newer && $kind != AppImage ]]; then
     options+=(-v "$newer/packages:/newer:ro")
-    arguments+=("/newer/$(basename "$newer"/packages/my-mail*."$kind")")
+    arguments+=("/newer/$(basename "$newer"/packages/asya-mail*."$kind")")
   fi
   built=$work/build
   [[ $kind != rpm ]] || built=$work/build-rpm

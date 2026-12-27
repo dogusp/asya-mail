@@ -1,6 +1,6 @@
 # Design
 
-How my-mail looks and behaves. The owner approved **design D** on 2026-12-15: the main screen (dark
+How Asya Mail looks and behaves. The owner approved **design D** on 2026-12-15: the main screen (dark
 and light), the writing window, and first start with sign-in (including the admin-consent case and the
 organisation's own app registration). Every other screen of the product followed until 2026-12-23. This file turns
 those drawings into rules that `qml-ui` builds from. Every value here belongs in `app/qml/Theme.qml` and nowhere else.
@@ -10,7 +10,7 @@ the owner before any interface code is written for it. Anything below marked **(
 decided in words only. It gets drawn and approved before it is built. What has no drawing yet is listed in §3.11.
 
 The visual language comes from the owner's my-kde theme, since 2026-12-23 in its version 2.9: neutral greys, the eight accent
-colours of macOS, round window buttons, Ubuntu Sans and thin stroke icons. my-mail shares no code with my-kde. The values it uses
+colours of macOS, round window buttons, Ubuntu Sans and thin stroke icons. Asya Mail shares no code with my-kde. The values it uses
 are restated here, and the few places where it differs are called out.
 
 ---
@@ -87,7 +87,7 @@ Header2Colours). The accent-derived rows are computed by the rule in §2.3.
 | `focusRing` | = `accent` | = `accent` | 2 px keyboard focus ring; inside a row that is `accentFill` it is `accentOn` |
 | `positive` | `#55d976` | `#207a37` | "You are free then", the synced dot, the lock on first start |
 | `warning` | `#ffde33` | `#685200` | flag, conflict, offline dot, sign-in warning and lock circles; as **text** only for the account warning line in Settings → Accounts |
-| `negative` | `#ff7577` | `#7d1b1e` | errors, high importance, failed sending, invalid recipient, destructive menu items ("Remove from my-mail") |
+| `negative` | `#ff7577` | `#7d1b1e` | errors, high importance, failed sending, invalid recipient, destructive menu items ("Remove from Asya Mail") |
 | `negativeHover` | `#ff9ea0` | `#7d1b1e` | a destructive menu item under the pointer (dark: `mix(negative, white, 0.30)`, §2.2; light: unchanged) |
 | `scrimTint` | `window` at 0.45 | `window` at 0.45 | first scrim layer behind a modal dialog: it dims the window toward its own ground (the drawing shows the window at 55 %) |
 | `scrim` | `rgba(0,0,0,0.40)` | `rgba(36,36,36,0.20)` | second scrim layer, over `scrimTint` |
@@ -199,7 +199,7 @@ table disagree, the test is right and the table gets corrected. All eight accent
 | dark `accent` on `accentFill`: ring, dot and links on a chosen row | 2.7 (light 1.1) | everything on it is `accentOn` (6.3 / 5.4), the focus ring inside the row too |
 | light `warning` on `accentFill`: the flag of a chosen row | 1.4 (dark 4.7) | it is `accentOn` there in both themes; its shape says what it is |
 | **state** of what is selected against its ground (WCAG 1.4.11): `accentFill` on `pane`; `selection` on `window` | 2.6 dark, 5.4 light; 1.4 dark, 1.1 light | the fill stays, and a second cue comes with it: for a row or folder the title or the message beside it (its strip went on 2026-12-26, §2.1), for a chip or segment the 1 px `accent` outline |
-| dark `negative` on a menu row under the pointer ("Remove from my-mail") | 3.7 | it turns `negativeHover` (5.0 there). Light `negative` passes (8.8) and stays |
+| dark `negative` on a menu row under the pointer ("Remove from Asya Mail") | 3.7 | it turns `negativeHover` (5.0 there). Light `negative` passes (8.8) and stays |
 | `muted` and `accent` on `selection` and `selectionInactive` | 4.0 to 4.6 | `textSoft` and `text`, in both themes and also where one of them would just pass: one rule |
 
 **The window buttons** (icons, 3:1), `text` on their circle over `window`: at rest 7.6 dark, 11.1 light; under the pointer 6.3 and 9.7; pressed 5.7 and
@@ -225,7 +225,7 @@ down in steps of 0.002, its hue stays, and it keeps as much of its chroma as sRG
 
 1. **accent** = `mix(base, white, t)` in dark, `mix(base, black, t)` in light, for the smallest `t` in 0.00, 0.01 … 1.00 with contrast ≥ 4.8 against
    both `window` and `pane`,
-2. and with the **guard (my-mail's addition)**: ≥ 4.5 on `raised`, on `avatar`, and on `text` at 18/255 over `window` and over `pane` (the dark `hover`; light
+2. and with the **guard (Asya Mail's addition)**: ≥ 4.5 on `raised`, on `avatar`, and on `text` at 18/255 over `window` and over `pane` (the dark `hover`; light
    uses the same, though its own is a little weaker), measured before it is rounded to 8 bits. Without this a folder's unread count fails when the pointer is over it.
 3. **accentHover** = `mix(accent, white, 0.25)` in dark, `mix(accent, black, 0.22)` in light.
 4. **accentFill** = `base`, deepened until white on it reads at 6.27 in dark, 5.37 in light. Those are the contrasts of macOS's own selection.
@@ -506,7 +506,7 @@ File icons are 18 px with a 1.3 px stroke. Idle icons are `muted`. Under the poi
 **The app icon** (chosen by the owner, 2026-12-23) is a letter coming out of its envelope, flat, on a tile with a radius
 of 25 %. `packaging/flatpak/io.github.dogusp.my-mail.svg` is the one file with colours in it: the blue `#005db9` it was chosen with, which stayed when the accents changed.
 Desktops find it by the application id; the running windows carry the same file as well, for a desktop that asks the
-window (X11) or where my-mail is not installed. Windows needs it in 16, 24, 32, 48 and 256 px at least; macOS gets the same drawing as square
+window (X11) or where Asya Mail is not installed. Windows needs it in 16, 24, 32, 48 and 256 px at least; macOS gets the same drawing as square
 layers and cuts the corners itself, with a dark variant on `#12304f` (§3.46). Inside the app the same drawing is the **app mark** (`AppMark`), coloured
 by the theme: the tile and the letter's lines `accentFill`, the letter `accentOn`, the envelope `appMarkEnvelope`, halfway
 between the two in sRGB. That keeps it apart from both with every accent (lowest contrast 2.3 and 2.2 in dark, 2.1 and 2.1
@@ -543,7 +543,7 @@ These values appear in §3 but belong in `Theme` too, so the 1:1 test covers the
 | `hoverOpacity` | 0.07 dark / 0.06 light | the `hover` overlay's alpha (of `text`). Primary buttons have fills of their own instead (§2.1) |
 | `pressOpacity` | 0.11 dark / 0.10 light | the `press` overlay's alpha (of `text`) |
 | `scrimTintOpacity` | 0.45 | `scrimTint`'s alpha of `window` |
-| `headerTitleWidth` | 190 | the "my-mail" zone in the header |
+| `headerTitleWidth` | 190 | the "Asya Mail" zone in the header |
 | `searchWidth` / `searchMinWidth` | 460 / 240 | header search field |
 | `windowButtonsZone` | 236 | right header zone, keeps search centred |
 | `paletteWidth` / `paletteTop` / `paletteRows` / `paletteRowHeight` | 560 / 72 / 8 / 36 | command palette |
@@ -882,7 +882,7 @@ as unread (§3.1).
 
 ```
 ┌ header 44 ───────────────────────────────────────────────────────────────────────┐
-│ [◧] my-mail          [ 🔍 Search mail and people       Ctrl E ]  [◫][≡] (–)(□)(×) │
+│ [◧] Asya Mail        [ 🔍 Search mail and people       Ctrl E ]  [◫][≡] (–)(□)(×) │
 ├ folders 240 ─────┬ list 384 (pane) ─────────┬ reading (rest) ─────────────────────┤
 │ [ ✎ New mail   ] │ Inbox  Work      [☑][≡]  │ Reply  Reply all  Forward │ ▣ 🗑 ↦ ⚑ ✉ … │
 │ Favourites       │ (Focused  Other)          ├─────────────────────────────────────┤
@@ -926,7 +926,7 @@ The round window buttons, the reading pane's button and the main menu: drawn and
 | Part | Behaviour |
 | --- | --- |
 | Folder toggle (32 icon button `sidebar`, left) | Hides or shows the folder pane (`Ctrl+B`). Its name follows its state: "Hide the folder list" / "Show the folder list". |
-| "my-mail" (13 `muted`; with the folder toggle a zone of 236) | App name. The area is also a drag handle. |
+| "Asya Mail" (13 `muted`; with the folder toggle a zone of 236) | App name. The area is also a drag handle. |
 | Search field (460 × 30, centred, `pane` fill, `border`, radius 6) | Search icon, placeholder "Search mail and people" (`muted`; "Search the calendar" and "Search contacts" there), and a `kbd` hint "Ctrl E" that hides once there is text. It shrinks down to 240 px. `Ctrl+E` or `F3` focuses it. Results update as you type (150 ms after the last key) and replace the list (§3.1 List, "Search"). `Esc` clears it and returns to the folder and the message that was open. All of it is in §3.16. |
 | Reading pane (32 icon button `panes`) | Hides or shows the reading pane (`Ctrl+Shift+B`). "Hide the reading pane" / "Show the reading pane". Below. |
 | Main menu (32 icon button `lines`, 2 px further) | "Main menu", `F10`. While its menu is open the button has the `press` overlay. Below. |
@@ -991,7 +991,7 @@ and has no other place:
 | Keyboard shortcuts | `keyboard` | `?` | §3.14 |
 | – | | | |
 | Check for a new version… | `new-version` | | Settings → About, with the row about new versions chosen (§3.47). It asks nobody by itself: the button there does |
-| About my-mail | `info` | | Settings → About (§3.21) |
+| About Asya Mail | `info` | | Settings → About (§3.21) |
 
 - An entry that is off is `faint`, and the arrows pass over it (§2.1). The others are never off: what they open says itself what can't be done now,
   for example offline.
@@ -1000,7 +1000,7 @@ and has no other place:
 - It is the same in Mail, Calendar and Contacts. Settings has no other button: the gear in the bottom bar and the hint about the keys in the status
   bar went when it came.
 
-**When there is little room.** Below 740 "my-mail" and the reading pane's button go and the field is 300 at most; at 500 px it still has 292. Only
+**When there is little room.** Below 740 "Asya Mail" and the reading pane's button go and the field is 300 at most; at 500 px it still has 292. Only
 where less than `searchMinWidth` (240) is left, for example at 500 px with text at 150 %, a 32 px button `search` ("Search", `Ctrl+E`) stands in its
 place, before the main menu. Pressed, the field covers the whole header, with a back arrow ("Close the search") at its left and the focus in it; the
 arrow or `Esc` closes it, clears it, and brings back the list as before the search. While something is searched for it stays.
@@ -1008,7 +1008,7 @@ arrow or `Esc` closes it, clears it, and brings back the list as before the sear
 **Other windows** (writing, a message, an event, first start) have their title in the middle and the round buttons, nothing else: search, panes and
 the main menu belong to the main window. `F10` does nothing there.
 
-**Window decorations on Linux** (Windows: §3.45, macOS: §3.46). my-mail draws its own title bar (client-side decorations) **by default on
+**Window decorations on Linux** (Windows: §3.45, macOS: §3.46). Asya Mail draws its own title bar (client-side decorations) **by default on
 every Linux desktop, on Wayland and on X11**. That keeps it the same product everywhere.
 - Empty header space drags the window (`QWindow::startSystemMove`). Double-click maximises or
   restores. Snapping, tiling and Super-drag stay the compositor's.
@@ -1033,7 +1033,7 @@ every Linux desktop, on Wayland and on X11**. That keeps it the same product eve
   compositors that offer server-side decorations (`zxdg_decoration_manager_v1`, e.g. KDE Plasma,
   Sway). It is hidden where the compositor draws none (GNOME). When it is on, the desktop draws
   the frame and buttons. Our header stays as a 44 px toolbar with the folder toggle, the search, the
-  reading pane's button and the main menu, the last at the right edge, without "my-mail" or the window buttons.
+  reading pane's button and the main menu, the last at the right edge, without "Asya Mail" or the window buttons.
 
 #### Folder pane (240, `window`, padding 12 8 8)
 
@@ -1186,32 +1186,32 @@ this row (§3.39).
   time they propose, and "Said maybe and proposes this time instead of Thursday 17 December, 14:00–15:00" (or
   "Declined and proposes…"). The mail itself says no time anywhere.
 
-**Invitations my-mail judges by itself** (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small3; accounts at a mail server and Gmail; at
+**Invitations Asya Mail judges by itself** (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small3; accounts at a mail server and Gmail; at
 Microsoft Exchange judges). The same card. At most mail servers it can't be told for certain who sent a mail. That is the usual case, so it is said
 quietly (info icon, 13 `muted`) and one click is enough; the `warning` icon stands only where something doesn't fit. Every line has an icon of 14.
 
 | When | What the card says | Buttons |
 | --- | --- | --- |
-| A change with another time, sender not certain | "instead of Thursday 17 December, 14:00–15:00" · the availability · "my-mail can't tell whether this really came from Priya, so your calendar changes only when you answer." | the approved four |
-| A cancellation, sender not certain | "This meeting was cancelled" · "my-mail can't tell whether this really came from Priya, so it is still in your calendar." | Remove from calendar |
-| A change that leaves the time as it was, sender not certain | "Room 2 instead of Room 4" · "You accepted, and that stays" · "my-mail can't tell whether this really came from Priya, so your calendar still has Room 4." Afterwards "Your calendar is up to date" and "You accepted" with Change | **Update my calendar**: nobody gets a mail |
+| A change with another time, sender not certain | "instead of Thursday 17 December, 14:00–15:00" · the availability · "Asya Mail can't tell whether this really came from Priya, so your calendar changes only when you answer." | the approved four |
+| A cancellation, sender not certain | "This meeting was cancelled" · "Asya Mail can't tell whether this really came from Priya, so it is still in your calendar." | Remove from calendar |
+| A change that leaves the time as it was, sender not certain | "Room 2 instead of Room 4" · "You accepted, and that stays" · "Asya Mail can't tell whether this really came from Priya, so your calendar still has Room 4." Afterwards "Your calendar is up to date" and "You accepted" with Change | **Update my calendar**: nobody gets a mail |
 | A change from somebody else than the organiser | `warning` "Priya Raman organises this meeting, but this mail came from sam.lee@example.net. Your calendar was not changed. If in doubt, ask Priya." · "In your calendar: Thursday 17 December, 14:00–15:00" | Show in calendar |
 | A cancellation from somebody else | the same, with "The meeting is still in your calendar." in place of the second sentence | Show in calendar |
 | The sender didn't pass the check | `warning` "This may not be from Priya: the sender of this mail didn't pass the check. The meeting is still in your calendar. If in doubt, ask Priya, by phone and not by answering." (without the second sentence when it isn't there; for a change "Your calendar was not changed.") | Show in calendar, when it is there |
 | Somebody's proposal of another time, not from their own address | `warning` "This is an answer for Lena Fischer, but it came from sam.lee@example.net. Your guest list was not changed. If in doubt, ask Lena." | – |
 | Another meeting with the same `UID` is in the calendar | the availability · "Your calendar already has “Winter party” from sam.lee@example.net under the same number, so this one can't be added beside it. Your answer goes to Priya by mail." | Accept, Maybe, Decline, "Show the other one" |
-| It isn't clear yet whether it is in the calendar | "my-mail is still looking whether this is in your calendar. The buttons come right after." It is asked again by itself | – |
+| It isn't clear yet whether it is in the calendar | "Asya Mail is still looking whether this is in your calendar. The buttons come right after." It is asked again by itself | – |
 | The organiser left no mail address | the availability · "The organiser left no mail address, so nobody can get an answer." | Add to calendar; none without a calendar |
 | The user isn't named in it (a list, forwarded) | the availability · "You aren't on the guest list. Your answer goes out as club@example.org." | the approved four |
 
 A `warning` stands under the time and before what the calendar has ("In your calendar: …"); what is only not certain comes last, before the buttons.
-As long as my-mail hasn't looked into the calendar, everything about the calendar is left out of these sentences: "my-mail can't tell whether this
+As long as Asya Mail hasn't looked into the calendar, everything about the calendar is left out of these sentences: "Asya Mail can't tell whether this
 really came from Priya." is all. A name that shows another address is never used, the address stands there. A mail that names no organiser says "This
 mail came from sam.lee@example.net." or "The sender of this mail didn't pass the check.", without whom to ask.
 
 **A guest's answer to one's own meeting** has the card too, when it can't be told for certain who sent it: "Lena accepted" (check, `positive`), "Lena
 said maybe" (info) or "Lena declined" (×, `negative`), with the note in quotes ("Lena declined: “I'm travelling, please send me the notes.”"), and
-"my-mail can't tell for certain that this came from Lena, so you add it to the guest list yourself." · **Add to the guest list** (primary). It writes
+"Asya Mail can't tell for certain that this came from Lena, so you add it to the guest list yourself." · **Add to the guest list** (primary). It writes
 the answer and the note into the meeting, and the toast says "Lena is on your guest list as accepted" (Undo). Afterwards the line is "On your guest
 list", with "Show in calendar". From another address: `warning` "This is an answer for Lena Fischer, but it came from sam.lee@example.net. Your guest
 list was not changed. If in doubt, ask Lena." · Show in calendar. When the sender didn't pass the check, the sentence of the table, with "Your guest
@@ -1242,7 +1242,7 @@ gaps): 18 px file icon `muted`, name 13 `text`, size 12 `muted`, and a Save icon
 chooser through the portal). Clicking the card opens the file with the default app through the
 portal. That is a request, so it is allowed. Program files (`.desktop`, `.sh`, `.AppImage`, `.exe`,
 `.flatpakref`, `.jar`, scripts) are never opened: the card shows only Save, its size line says
-"3 KB · my-mail doesn't open programs" (that is what everybody can read), and its tooltip "my-mail doesn't open programs. Save it if you
+"3 KB · Asya Mail doesn't open programs" (that is what everybody can read), and its tooltip "Asya Mail doesn't open programs. Save it if you
 trust it." With more than 3 attachments a "Save all" text button follows them. Downloading
 ("Downloading… 4.1 of 12 MB") shows a 3 px progress bar in the card. Failure: the size line becomes
 "Couldn't download." in `negative`, with a "Try again" button. (Drawn and approved on 2026-12-22.)
@@ -1258,10 +1258,10 @@ as the sender made it, on a white "paper" area (radius 8, padding 20 24, at most
 **dark theme** it is darkened, and its paper with it (`paperDark`; approved by the owner without a drawing, 2026-12-26): the web engine turns light
 grounds dark and dark words light, keeps the hues, and leaves pictures as they are. A sign that is black on nothing can be lost that way, so the
 sender's row has a 32 px button (`appearance`, before the arrow of the details): "Show original colours", and then "Show in dark colours". It counts for
-this message while my-mail runs; Settings → Appearance has "Darken messages" for all (§3.18). The dark paper is not the pane's ground, so a message
-cannot pass for a part of my-mail on it either. Contrast themes darken nothing. So is every
+this message while Asya Mail runs; Settings → Appearance has "Darken messages" for all (§3.18). The dark paper is not the pane's ground, so a message
+cannot pass for a part of Asya Mail on it either. Contrast themes darken nothing. So is every
 message that is more than text, lists, links, quotes and plain tables: with a border, a line or a picture it could pass
-for a part of my-mail on our own ground (approved on 2026-12-23 for boxes; the short list of what stays is in
+for a part of Asya Mail on our own ground (approved on 2026-12-23 for boxes; the short list of what stays is in
 ARCHITECTURE §7.2). On the theme's ground a quote has our own 2 px `borderStrong` bar, as in plain text. Links are `link` and always underlined in bodies. Pointing at one shows its real address
 in the status bar. Clicking opens the system browser. `Ctrl` `+`/`−`/`0` zoom the body (50–200 %,
 remembered).
@@ -1297,8 +1297,8 @@ real address while one is pointed at, otherwise nothing (the hint about the keys
 | Server slow (throttled or retrying for more than 2 min) | `warning` | "Microsoft is slow to answer · trying again in 1 min", with the name of the account's server: "Google", "iCloud", "mail.example.org", or "The server" |
 | Account needs sign-in | `negative` | "Work needs you to sign in again" with a "Sign in" link; with a password "iCloud needs a new password" with "Enter it" |
 | Bringing mail in, or saving it | – | "Bringing in mail · 38%" (a second item; click opens the page, §3.43) |
-| The version is three months old | – | "my-mail is 3 months old", once a month (a link to About, §3.47) |
-| A change has waited for more than a day, though the account is up to date (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2) | as the state | "3 changes waiting" (a second item, beside "Synced 5 min ago"). Under the pointer or with the focus on it: "Rowing club: waiting since yesterday, 09:41. my-mail goes on trying." It goes once the server has taken them |
+| The version is three months old | – | "Asya Mail is 3 months old", once a month (a link to About, §3.47) |
+| A change has waited for more than a day, though the account is up to date (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2) | as the state | "3 changes waiting" (a second item, beside "Synced 5 min ago"). Under the pointer or with the focus on it: "Rowing club: waiting since yesterday, 09:41. Asya Mail goes on trying." It goes once the server has taken them |
 | Outbox not empty | – | "1 message waiting to send" (a second item; click opens Outbox) |
 
 Too narrow for all of it, the counts give way first, then what the state says, which keeps a third of the bar; the links stay, in a window of
@@ -1364,7 +1364,7 @@ half of the window.
   while the cursor is at its end after typing. Not checked: the signature, quotes, links, addresses and
   paths, words with a digit, an underscore or a capital inside (names of things and abbreviations, as in Outlook), other
   alphabets, and a paragraph of eight words or more that is mostly unknown, which is in another language. The
-  menu on such a word starts with at most five suggestions (600), then a line, Add to dictionary, Ignore (until my-mail
+  menu on such a word starts with at most five suggestions (600), then a line, Add to dictionary, Ignore (until Asya Mail
   is closed), and a line. A word the user added has Remove from dictionary there. A suggestion keeps the
   word's format and is one step of undo.
 
@@ -1388,7 +1388,7 @@ icon), "Couldn't save the draft online · kept on this computer" (`warning`), "C
   unchanged." Send with the bar unanswered sends nothing and goes to it: "**Not sent yet.** offer.eml still names 2 people in Bcc.", "Take them out and
   send", "Send as it is". When the message inside is signed (not drawn), there is no "Take them out": "It is signed, so they can't be taken out
   without breaking the signature.", "Leave them in", "Remove the file"; after Send "Send as it is" and "Remove the file". A file dropped on the window
-  is treated the same; a message attached from inside my-mail never carries Bcc.
+  is treated the same; a message attached from inside Asya Mail never carries Bcc.
   The rest of its words (2026-12-25): one person is "1 person", with "Whoever gets this mail could read the address." and "It is signed, so the
   address can't be taken out without breaking the signature."; "people" opens who they are where there are several files, each under its own heading;
   after Send "2 files still name people in Bcc." with "Send as they are"; several signed ones "They are signed, so nobody can be taken out without
@@ -1422,14 +1422,14 @@ lose it" or "Keep writing", which has the focus. **Discard draft** shows "Draft 
 The address comes first since 2026-12-23 (board Acc1Adding); this section has the first start and Microsoft's sign-in, §3.32 to §3.34 have every
 other provider.
 
-One screen in the `window` surface, with a centred header (44: "my-mail" 13 `muted`, window buttons,
+One screen in the `window` surface, with a centred header (44: "Asya Mail" 13 `muted`, window buttons,
 no border). The page shows **one** card, 540 wide, centred, `pane`, `border`, radius 12. The two
 cards drawn side by side are two states of this card.
 
 **First start** (540 × 560 or more, padding 32 36, gap 14):
 - the app mark (§2.11), 56 px;
 - "Your mail, on your own computer" (26/600);
-- "my-mail talks to your mail provider directly. There is no account with us and nothing is
+- "Asya Mail talks to your mail provider directly. There is no account with us and nothing is
   tracked." (15/1.55 `textSoft`);
 - "Your email address" (label 12/500 `muted`), a field (36) with the placeholder "name@example.com" and the focus, and
   **Continue** (primary, 36, 14/600) beside it. `Enter` presses it. An address of Microsoft's, or of a domain whose mail is there, opens the browser
@@ -1478,21 +1478,21 @@ and a 14 px gap (`space14`) between blocks. The buttons sit at the bottom, after
 
 | # | State | Circle | Title | Content (exact words) | Buttons |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Waiting for the browser | – | "Finish signing in in your browser" | "Microsoft's sign-in page is open in your browser. When it says you can close it, come back here; my-mail waits as long as you need." Spinner: "Waiting for Microsoft…". At the bottom, two text buttons stacked (gap 2, pulled 8 px left): "Didn't see a page? Open it again", "Copy the link to use another browser". | Cancel (secondary) |
+| 1 | Waiting for the browser | – | "Finish signing in in your browser" | "Microsoft's sign-in page is open in your browser. When it says you can close it, come back here; Asya Mail waits as long as you need." Spinner: "Waiting for Microsoft…". At the bottom, two text buttons stacked (gap 2, pulled 8 px left): "Didn't see a page? Open it again", "Copy the link to use another browser". | Cancel (secondary) |
 | 2 | The browser couldn't be opened | warning | "Couldn't open your browser" | "Open this link in any browser on this computer and sign in there:" Copy box with the full sign-in link (ellipsised in the middle of the query is fine; Copy takes it whole). Spinner: "Waiting for Microsoft…". | Try the browser again (primary), Cancel |
 | 3 | Signed in | ok | "Getting your mail…" | "Signed in as **Alex Morgan** <alex.morgan@example.com>. The main window opens in a moment and fills as mail arrives." (the name in 14/500 `text`). Spinner: "Getting your folders…". No Back. | none |
 | 4 | Cancelled in the browser | info | "Sign-in was cancelled" | "Nothing was added. You can start again whenever you like." | Try again (primary) |
-| 5 | The account is already here | info | "This account is already in my-mail" | A box (copy-box style, padding 12 14) with the account: 32 px avatar (initials 13/600 `textSoft`), name 14/500 `text`, then "alex.morgan@example.com · Work" 13 `muted`. Then "To add a different account, choose "Use another account" on Microsoft's page." | Go to it (primary), Add another account |
-| 6 | Offline, and the system reports the connection (the NetworkMonitor portal is available and the automatic retry is armed) | offline | "You're offline" | "Connect to the internet to add an account. my-mail tries again by itself when the connection is back." | Try again (primary) |
+| 5 | The account is already here | info | "This account is already in Asya Mail" | A box (copy-box style, padding 12 14) with the account: 32 px avatar (initials 13/600 `textSoft`), name 14/500 `text`, then "alex.morgan@example.com · Work" 13 `muted`. Then "To add a different account, choose "Use another account" on Microsoft's page." | Go to it (primary), Add another account |
+| 6 | Offline, and the system reports the connection (the NetworkMonitor portal is available and the automatic retry is armed) | offline | "You're offline" | "Connect to the internet to add an account. Asya Mail tries again by itself when the connection is back." | Try again (primary) |
 | 6b | Offline, and the system can't report the connection (no NetworkMonitor portal, so there is no automatic retry and none is promised) | offline | "You're offline" | "Connect to the internet, then try again." | Try again (primary) |
 | 7 | Blocked by the organisation's rules (conditional access and the like) | warning | "Your organisation's rules don't allow signing in from here" | "This is a rule set by your IT team (for example, sign-in only from managed devices or certain networks). Ask them; this code helps them:" Copy box: "AADSTS53003 · Access blocked by Conditional Access" (the real code and Microsoft's short description). | Try again (primary) |
 | 8 | Anything else | negative | "Couldn't sign in" | "Microsoft's sign-in service didn't answer as expected. Trying again usually helps." Then a **Details** disclosure: a text button in `textSoft` with a 12 px chevron (pointing right when closed, down when open), pulled 8 px left, 8 px above its box. Open, it shows a copy box laid out as a column (gap 8, top-aligned) holding the technical lines in `mono` 13, line height 1.5, wrapping (endpoint and HTTP status, OAuth error, AADSTS code and message, trace and correlation ids, UTC time), then **Copy details** (compact). Closed by default. | Try again (primary) |
-| 9 | The keyring is locked | lock | "Unlock your keyring to finish" | "my-mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your system shows, then continue." Note: "You signed in successfully; nothing is lost while you wait." | Continue (primary), Cancel |
-| 10 | No keyring on this system | lock | "my-mail needs a keyring" | "my-mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a file. None is running on this computer." Note: "GNOME Keyring, KWallet and KeePassXC (with Secret Service on) all work. Start or install one, then try again." | Try again (primary) |
+| 9 | The keyring is locked | lock | "Unlock your keyring to finish" | "Asya Mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your system shows, then continue." Note: "You signed in successfully; nothing is lost while you wait." | Continue (primary), Cancel |
+| 10 | No keyring on this system | lock | "Asya Mail needs a keyring" | "Asya Mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a file. None is running on this computer." Note: "GNOME Keyring, KWallet and KeePassXC (with Secret Service on) all work. Start or install one, then try again." | Try again (primary) |
 | 11 | Signed in with a different account (while signing in again to an existing one) | warning | "That was a different account" | "This sign-in is for this account. On Microsoft's page, choose it, or "Use another account" and enter its address." Then the expected account in a box exactly as in state 5: 32 px avatar, name 14/500 `text`, "alex.morgan@example.com · Work" 13 `muted`. Note: "Nothing was changed." | Try again (primary) |
-| 12 | The account was removed meanwhile (removed in Settings while its sign-in-again was in the browser) | info | "This account was removed" | "Alex Morgan was removed from my-mail while you were signing in, so the sign-in wasn't kept." (the account's display name, or its address when it has none) | Add it again (primary) |
+| 12 | The account was removed meanwhile (removed in Settings while its sign-in-again was in the browser) | info | "This account was removed" | "Alex Morgan was removed from Asya Mail while you were signing in, so the sign-in wasn't kept." (the account's display name, or its address when it has none) | Add it again (primary) |
 | 13 | The keyring refused the sign-in | negative | "Couldn't save your sign-in" | "Your keyring didn't accept it, so the account wasn't added. Your Microsoft sign-in itself worked." Then the **Details** disclosure as in state 8, **closed** (chevron pointing right). Open, it shows the keyring's error with Copy details. | Try again (primary) |
-| 14 | my-mail couldn't write its data | negative | "Couldn't save the account" | "my-mail couldn't write to its data on this computer; the disk may be full. The account wasn't added." Then the **Details** disclosure, **closed**, as in state 13. Open, it shows the storage error with Copy details. | Try again (primary) |
+| 14 | Asya Mail couldn't write its data | negative | "Couldn't save the account" | "Asya Mail couldn't write to its data on this computer; the disk may be full. The account wasn't added." Then the **Details** disclosure, **closed**, as in state 13. Open, it shows the storage error with Copy details. | Try again (primary) |
 
 *Behaviour:*
 - **States 1 and 2** wait as long as needed. There is no timeout, and the loopback listener stays
@@ -1523,19 +1523,19 @@ and a 14 px gap (`space14`) between blocks. The buttons sit at the bottom, after
 **When the organisation must approve the app** (`AADSTS65001`, `AADSTS90094` and their kin; its message corrected and approved on 2026-12-23, board
 Small1Corrections; padding 32 36, gap 14). It is not state 7: an approval would not lift a rule that blocks the sign-in.
 - 36 px circle (`avatar` fill) with the `warning` sign, and "Your organisation needs to approve
-  my-mail first" (20/600, line height 1.3);
+  Asya Mail first" (20/600, line height 1.3);
 - "Only an administrator can allow a new app for this work account. Nothing is wrong with your
   account. Send this to your IT team:" (14/1.5 `textSoft`);
 - the message (`window` fill, `border`, radius 8, padding 12 14, 13/1.5 `textSoft`, selectable), as
   drawn, with the real client id in `mono` where the drawing has the placeholder:
-  > Hello, I would like to use my-mail, a free and open-source mail program, with my work account. It needs an administrator's approval in
+  > Hello, I would like to use Asya Mail, a free and open-source mail program, with my work account. It needs an administrator's approval in
   > Microsoft Entra ID, once for our organisation. You can read what it asks for and approve it here:
   > `https://login.microsoftonline.com/organizations/adminconsent?client_id=<client id>`
   > It signs me in and keeps me signed in, and reads my profile. It reads and writes my mail, calendar and contacts, sends mail as me, changes my
   > mailbox settings, and finds names and addresses in our directory. It acts only for the person who signs in. The mail goes from Microsoft
   > to that person's computer and nowhere else.
   > Application (client) ID: `<client id>`
-  > Source code: github.com/dogusp/my-mail
+  > Source code: github.com/dogusp/asya-mail
   > Thank you.
 
   What it lists must be what the app asks for when it is built. Where the administrator lands after approving is to be tried;- **Copy message** (primary, 36) shows "Copied" for 2 s. **Try again** (secondary) restarts sign-in;
@@ -1576,7 +1576,7 @@ or the account context menu. It shows the card with the address field (title "Ad
 
 - Where: the reading toolbar's clock button, the message menu, the palette, and `Ctrl+H`.
 - A menu, 280 wide: **Later today**, **Tomorrow**, **This weekend**, **Next week**, each with its exact time
-  at the far edge ("Wed 08:00"); a line; **Choose a date and time…** (§3.13). A note at the foot: "my-mail
+  at the far edge ("Wed 08:00"); a line; **Choose a date and time…** (§3.13). A note at the foot: "Asya Mail
   brings it back while it is open, or the next time it starts." The core leaves out what does not make sense
   now (Later today in the evening, This weekend on a weekend).
 - The message leaves the list at once, with an Undo toast. It lives in the account's **Snoozed** folder (a
@@ -1668,7 +1668,7 @@ are kept.
   `toastInfoDuration`. The delay is a setting (§3.9). Quitting with a message in its undo time sends it right
   away; offline it stays in the Outbox for the next start.
 - **Other ends**: "Will send when you're back online" and "Will send when photos.zip is uploaded" (Undo);
-  "Couldn't send “Site plan”: it is too large for Work." (error, Open draft, stays); "my-mail isn't sure
+  "Couldn't send “Site plan”: it is too large for Work." (error, Open draft, stays); "Asya Mail isn't sure
   “Offer for the workshop” was sent." (`warning`, Show); "Draft discarded" (Undo); "Draft kept in Drafts",
   "Draft kept on this computer" (Open).
 - In the narrowest toast (320) the action and Dismiss stay at the right edge.
@@ -1677,8 +1677,8 @@ are kept.
 the messages under "Needs you" first, then "Goes by itself"; rows are 78 with whom it is for, the subject
 and its state with an icon (13). The message shows a card (`window`, `border`, radius 8, padding 14 16) with what
 is wrong or what it waits for and what can be done, the best first:
-- "We don't know if this was sent" (one title for every provider since 2026-12-23, before that "my-mail isn't sure this was sent"): "Look in Sent
-  again", "Send again", "It was sent, remove it" (the folder by its own name). my-mail never sends twice by itself. What it does before it asks, and the
+- "We don't know if this was sent" (one title for every provider since 2026-12-23, before that "Asya Mail isn't sure this was sent"): "Look in Sent
+  again", "Send again", "It was sent, remove it" (the folder by its own name). Asya Mail never sends twice by itself. What it does before it asks, and the
   words for other servers: §3.35.
 - "Couldn't send this message", with the reason: Edit and send, Try again.
 - "Work needs you to sign in again": Sign in again.
@@ -1691,7 +1691,7 @@ is wrong or what it waits for and what can be done, the best first:
 | The draft is gone from the server (mail servers only) | `warning` "This draft is no longer on the server" · "It may have been sent or deleted on another device. If it was sent, sending it here delivers it twice." | Send anyway, Open as a draft (both secondary, as nothing is certain) |
 | Some got it | `negative` "Paul didn't get it" ("2 people didn't get it") · "Sent to Priya and Lena. Paul (Bcc) did not get it: mail.example.org refused paul.novak@example.com." | Send to Paul again ("Send to them again"): it goes only to those who didn't get it |
 | An address the server can't take | `negative` "Couldn't send this message" · "mail.example.org can't send to jörg@example.net: it doesn't take the letter “ö” in an address. Nobody received the message." | Edit and send |
-| Refused after an earlier one that may be out | `warning` "Couldn't send it again" · "The first one may have been sent. my-mail did not find it in Sent, but this server may not keep a copy." (where it keeps copies, §3.35's words for that) | Look in Sent again, Send again, It was sent, remove it |
+| Refused after an earlier one that may be out | `warning` "Couldn't send it again" · "The first one may have been sent. Asya Mail did not find it in Sent, but this server may not keep a copy." (where it keeps copies, §3.35's words for that) | Look in Sent again, Send again, It was sent, remove it |
 
 Whoever didn't get it is named only for encrypted mail, where everybody in Bcc gets a letter of their own: a server that refuses one recipient of any
 other mail takes it for nobody. The toast says it too: "Paul didn't get “Plan”: iCloud refused the address." with "Show". Such a message can't be edited,
@@ -1769,7 +1769,7 @@ Appearance: §3.18. Mail: §3.19. Keyboard: §3.20. About: §3.21 and §3.47. Au
 - **Add an account** (primary, 36), 16 px below the list. It opens the sign-in card (§3.3) in a
   dialog on top of Settings;
 - a flexible gap;
-- the closing note (`note`, `muted`): "Removing an account deletes only what my-mail keeps on this
+- the closing note (`note`, `muted`): "Removing an account deletes only what Asya Mail keeps on this
   computer: its cached mail and its sign-in in your keyring. Nothing changes on the server."
 
 **Account row** (padding 12 10 12 8, gap 12, items centred; the `hover` overlay over the whole row,
@@ -1792,7 +1792,7 @@ square):
 - **Move up** with the `kbd` "Alt+Up", and **Move down** with "Alt+Down". They are disabled (§2.1)
   on the first and last row;
 - a separator: 1 px `border`, 4 px above and below;
-- **Remove from my-mail**, in `negative` (`negativeHover` under the pointer, §2.1), with the `kbd`
+- **Remove from Asya Mail**, in `negative` (`negativeHover` under the pointer, §2.1), with the `kbd`
   "Delete": `Delete` on the current row removes it the same way (2026-12-15, the key every mail
   and file manager uses; undoable, so it does not ask).
 
@@ -1800,9 +1800,9 @@ Menu rows are 32 tall (`menuRowHeight`), padding 0 10, radius 6, 14 `text`, with
 right. This is the menu style for the whole app.
 
 **Removing an account** (undo; a question only when something would be lost):
-- **Remove from my-mail** hides the account at once, from this list, the folder pane and
+- **Remove from Asya Mail** hides the account at once, from this list, the folder pane and
   Favourites. Its sync stops.
-- The toast says "Removed sam.lee@example.org from my-mail. Its mail stays on the server." with
+- The toast says "Removed sam.lee@example.org from Asya Mail. Its mail stays on the server." with
   **Undo**. The address is used because two accounts may share a name.
 - **Undo** (or `Ctrl+Z` while the toast shows) brings it back exactly where it was.
 - The account's cache and its keyring entry are deleted only when the toast goes without Undo:
@@ -1826,7 +1826,7 @@ right. This is the menu style for the whole app.
     moment, offline too. `Delete` again, or held down, does nothing more. Going to another section, closing Settings
     or starting a sign-in withdraws the removal: no question appears later.
   - When it cannot be found out, the account stays and the toast says "Couldn't remove
-    sam.lee@example.org. It's still in my-mail; try again."
+    sam.lee@example.org. It's still in Asya Mail; try again."
   - An account that disappears meanwhile takes its question with it.
 - Removing the last account returns to first start once the toast has gone.
 
@@ -1911,7 +1911,7 @@ else; which key), §3.43 (labels from Google Takeout). What comes up later is li
   In the calendar it is the same panel (2026-12-25): from the quick look, which closes first, at the event; from the bar of its own window or of its
   page, at the button. Dragging somebody else's meeting opens it with the time already chosen (§3.29); a dragged edge proposes that length, and one
   dropped at a time that is over begins at the meeting's own time. What was written stays when the same meeting is dropped once more, and when
-  my-mail couldn't take the proposal. The `Enter` that dropped the meeting never proposes, however long it is held, nor does one right after it: it
+  Asya Mail couldn't take the proposal. The `Enter` that dropped the meeting never proposes, however long it is held, nor does one right after it: it
   has to be pressed anew. A meeting that is over has no other time, here and in a message, and one that the keys took back to its own time opens nothing.
 - **Flagged and Snoozed by date** (board M4Pickers): the soonest first. Flagged is in "Overdue", "Today", "Tomorrow", "This week", "Later" and
   "No date"; Snoozed in "Back today", "Back tomorrow", "Back this week" and "Back later". A week is the calendar's. The sort menu says
@@ -2037,7 +2037,7 @@ mark in `accentOn`.
 When less than 220 is left for the words, the control goes below them. A group starts with a 14/600 heading and a note.
 
 - **Theme**: three pictures (132 × 54) of the app in it: System (half dark, half light), Light, Dark; the chosen one has a 2 px `accent`
-  ring. Under them what System gives now: "Your desktop is dark now, and my-mail follows it."
+  ring. Under them what System gives now: "Your desktop is dark now, and Asya Mail follows it."
 - **Accent colour**: System (a wheel of four colours) and the eight of §2.3 as circles in their base colour, in the order Blue, Purple,
   Pink, Red, Orange, Yellow, Green, Graphite; the name of the chosen one beside "Accent colour". Whoever had one of the five that are gone finds the
   nearest chosen (§2.3).
@@ -2051,7 +2051,7 @@ Everything applies at once, in this dialog too.
 
 - **Reading**: Show as conversations, Show previews (switches), Mark as read ("When I open it", "After 3 seconds", "Only when I mark
   it"), and what opens after archiving, deleting or moving.
-- **Focused and Other**: a switch for each account that has them. my-mail does the sorting into tabs itself, so it works offline too.
+- **Focused and Other**: a switch for each account that has them. Asya Mail does the sorting into tabs itself, so it works offline too.
 - **Pictures from the internet**: "Allowed senders" with their number and Show. That page has a way back, a search field once there are many,
   and for each sender the name, the address, the day and Remove (Undo in the toast). Without any it says how to add one.
 - **Mail on this computer**: "Every message is in the list, always. The text and files of older ones come from the server when you open them." How long text and files are kept (1 month, 3 months, 1 year, everything; first 3 months), and what they take with Free up
@@ -2067,7 +2067,7 @@ was found the row says it ("also: mark"). The sentence above leads to the palett
 ### 3.21 Settings → About (M7, drawn and approved on 2026-12-22)
 
 The app mark (§2.11), the version with how it was installed ("Version 1.0.0 · Windows, installed") and Copy details; the row about new versions (§3.47); "**Nothing is
-tracked.** my-mail has no server and sends no statistics or crash reports. It talks to your mail providers, and to others only for what you ask for: a sender's
+tracked.** Asya Mail has no server and sends no statistics or crash reports. It talks to your mail providers, and to others only for what you ask for: a sender's
 pictures, a key, a new version." (corrected on 2026-12-23); the licence, the source code, a report, and what it is made
 with. "Show their licences" has a list (250) with the text beside it; in a narrow dialog the text is below. The browser is opened by the core only.
 
@@ -2092,10 +2092,10 @@ for all, at Microsoft too.
 | the foot, with "Off" chosen | "Changes here are the same in Outlook." | all: "Every app that uses this account shows the same." |
 | the foot, before they are turned on | "Each person gets it once, however often they write." | Microsoft: the same. Gmail: "Each person gets it once, and again if they still write after four days." |
 | the note under "My contacts" | "Only people in your Outlook contacts" | all: "Only people in this account's contacts" |
-| why something failed | "Microsoft is slow to answer", "Microsoft didn't answer as expected" | the name of the account's server, everywhere in my-mail where a reason is given: "Google is slow to answer", "iCloud didn't answer as expected", "mail.example.org didn't answer as expected"; "The server …" where none is known, or where the accounts it may be about have none in common. A calendar or an address book can be at another server than the mail, so there it is Microsoft, Google or "The server" |
+| why something failed | "Microsoft is slow to answer", "Microsoft didn't answer as expected" | the name of the account's server, everywhere in Asya Mail where a reason is given: "Google is slow to answer", "iCloud didn't answer as expected", "mail.example.org didn't answer as expected"; "The server …" where none is known, or where the accounts it may be about have none in common. A calendar or an address book can be at another server than the mail, so there it is Microsoft, Google or "The server" |
 | the organisation doesn't allow it | "Your organisation decides that. You can set automatic replies in Outlook on the web." · Open Outlook on the web | Gmail: "Your organisation decides that. You can set automatic replies in Gmail on the web. If another account opens, switch to alex@example.com there." (Google has no documented link that names the account) · Open Gmail on the web |
 
-Gmail has one text for everybody, as a personal account has. Who gets it can be narrowed at Google only; my-mail keeps that and says so in one line
+Gmail has one text for everybody, as a personal account has. Who gets it can be narrowed at Google only; Asya Mail keeps that and says so in one line
 under the text (12 `muted`): "At Google it is set that only your contacts get this.", "… only people in your organisation get this." or "… only your
 contacts in your organisation get this."
 
@@ -2106,19 +2106,19 @@ text the buttons go below the words.
 
 - **"Automatic replies on until Thu 08:00"** with "Turn off", which works at once (Undo in the toast). The words lead to the page. With several
   accounts "Automatic replies are on in Work and Personal." with "Show". It cannot be dismissed: it stays while people get them.
-- **"Open mail links from other apps in my-mail?"** with "Show me how" and × ("Don't ask again"): once, after the first day, and never when a link has already come.
+- **"Open mail links from other apps in Asya Mail?"** with "Show me how" and × ("Don't ask again"): once, after the first day, and never when a link has already come.
 
 **"Show me how"** (520): that the desktop decides, three steps, the command with Copy (whole, it wraps), "Try a mail link" and Done.
 
 **A link opened** fills the writing window. Without an account the first start says "Your message to … opens when an account is added." When the link wanted to
-attach a file, a bar over the text says that my-mail doesn't let links do that.
+attach a file, a bar over the text says that Asya Mail doesn't let links do that.
 
 ### 3.24 The first days, crashes and the folder pane's menus (M7, drawn and approved on 2026-12-22)
 
 - **Faster with the keyboard**: a card (360) under "Select a message to read it" with five keys, "All shortcuts" and "Got it". It is gone for good after "Got it" or
   when three of the five were used.
-- **After a crash**: a draft that was open opens again with "my-mail stopped unexpectedly. This is your text as of 09:51.", which goes when typing goes on.
-  Several: a toast that stays, "my-mail stopped unexpectedly. 3 drafts were open." with "Open them". Mail that waits: "1 message is still
+- **After a crash**: a draft that was open opens again with "Asya Mail stopped unexpectedly. This is your text as of 09:51.", which goes when typing goes on.
+  Several: a toast that stays, "Asya Mail stopped unexpectedly. 3 drafts were open." with "Open them". Mail that waits: "1 message is still
   waiting to send" with "Show".
 - **Changed on another device too**: a `warning` bar over the text with "Show the other" and "Keep this one", which stays until one is chosen.
 - **Menus**: an account (Collapse, Mark all as read, New folder… · Automatic replies…, Sign in again · Move up, Move down · Account settings…), a favourite
@@ -2175,7 +2175,7 @@ This can't be undone.", then, 13/19 `textSoft`, only what is so:
 
 | When | Added |
 | --- | --- |
-| something is still to come | "The next one is “Offsite”, Fri 18 December, 10:00." There is no number, as my-mail doesn't have every event |
+| something is still to come | "The next one is “Offsite”, Fri 18 December, 10:00." There is no number, as Asya Mail doesn't have every event |
 | the user invited people to something still to come | "You invited people to “Offsite” and 2 more. They may not be told. Cancel those first if they should know." |
 | changes in it haven't reached the server | "2 changes that aren't saved online yet are lost." |
 | new events go there | "New events go to Work · Calendar from then on." |
@@ -2183,7 +2183,7 @@ This can't be undone.", then, 13/19 `textSoft`, only what is so:
 
 - **The number of events** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24). It takes
   the place of "Its events are deleted too.", and "This can't be undone." follows as before. A series counts as one event.
-  - *my-mail has the whole calendar*: "Its 214 events are deleted too."; one: "Its only event is deleted too."; none: "It has no events."
+  - *Asya Mail has the whole calendar*: "Its 214 events are deleted too."; one: "Its only event is deleted too."; none: "It has no events."
   - *It has only a part*, as at Microsoft, where it keeps a span of time, or before the first reading is done: "Its events are deleted too, at least
     214 of them.", with one "at least 1 of them". With none here the approved sentence stays: "It has no events" could be wrong.
 - **Buttons**: **Delete calendar** (`negative` words), then **Cancel**, which has the focus; `Esc` cancels. An empty calendar asks too, because
@@ -2210,13 +2210,13 @@ its server allows.
 **"Open a shared calendar…"** (drawn and approved on 2026-12-23, board Last2SharedAndMac; in the palette too). A dialog (480, radius 12, padding 20
 22): the title and Close; "Account" with a drop-down, only with two work accounts or more; "Whose calendar?", a field ("Name or address") with the
 suggestions of the writing window (§3.38) and "Search Example Ltd for “ma”" at their end; until the permission is given a notice with the lock: "The
-first time, Microsoft asks for one more permission in the browser: to read and change calendars that others share with you. my-mail uses it only for
+first time, Microsoft asks for one more permission in the browser: to read and change calendars that others share with you. Asya Mail uses it only for
 those you open here."; **Open** (primary), Cancel; at the foot, 12 `muted`: "Other calendars that a colleague shares, beside their main one, come here
 by themselves once you accept them in Outlook." The focus is in the field. What follows are dialogs of 364:
 
 | Case | Title and words | Buttons |
 | --- | --- | --- |
-| the permission | "Finish in your browser" · "Microsoft asks there whether my-mail may also use calendars that others share with you. Come back here afterwards." · spinner, "Waiting for Microsoft…" | Cancel, "Open the page again" |
+| the permission | "Finish in your browser" · "Microsoft asks there whether Asya Mail may also use calendars that others share with you. Come back here afterwards." · spinner, "Waiting for Microsoft…" | Cancel, "Open the page again" |
 | only busy times are shared, often a company's default | "Only when they are busy" · avatar, name, address · "Mara shares only when they are busy. You would see blocks without titles or places." | **Show that**, "Ask Mara for more…" |
 | not shared, or no such address; Microsoft doesn't say which | "That calendar can't be opened" · "Microsoft says no for paul.novak@example.com. Paul hasn't shared the calendar with you, or the address isn't right." | **Ask Paul…**, "Change the address" |
 
@@ -2226,7 +2226,7 @@ by themselves once you accept them in Outlook." The focus is in the field. What 
   switched on and its row takes the focus. Offline, under the field: "You're offline. A calendar can be opened when you're back."; an address without
   its end: "The end is missing: it looks like name@example.com."
 - What else can be in the way stands under the field too (approved without a drawing, 2026-12-25): "Work has to be signed in again first.", "The
-  keyring is locked. Unlock it and try again.", "Your organisation doesn't let my-mail open calendars of others.", "Microsoft doesn't answer. Try again
+  keyring is locked. Unlock it and try again.", "Your organisation doesn't let Asya Mail open calendars of others.", "Microsoft doesn't answer. Try again
   in a moment.", "Couldn't save this on your computer. Try again."; under the field, and in place of the toast's Undo: "Changes in Mara's calendar aren't
   saved online yet. Try again when they are."
 - While the server is asked, the dialog stays as it is, with the spinner and "Waiting for Microsoft…"; other letters in the field, another account or
@@ -2366,16 +2366,16 @@ change?" (after a drag "Move which ones to 11:00?"), then in rows of 44 **"Only 
 later ones" ("From 15 December on; the earlier ones stay") and "The whole series" ("Every second Tuesday since 6 October"); after a drag also "Leave
 it where it was" (`Esc`).
 
-**Series my-mail can't show in full** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24).
-- **Very many meetings** (more than 5,000 in the time that is kept here): my-mail shows them up to a day. In the quick look and in the event's window
-  under how it repeats, with the info sign: "This repeats very often. my-mail shows it only up to Tue 9 March." When days after that are on screen,
+**Series Asya Mail can't show in full** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24).
+- **Very many meetings** (more than 5,000 in the time that is kept here): Asya Mail shows them up to a day. In the quick look and in the event's window
+  under how it repeats, with the info sign: "This repeats very often. Asya Mail shows it only up to Tue 9 March." When days after that are on screen,
   also a bar under the view bar, like the one for signing in: "“Backup check” isn't shown after Tue 9 March, because it repeats very often." with
   "Show event"; several: "3 series aren't shown in full, because they repeat very often." with "Show which", a menu of their titles.
-  Where a server's series has more changed meetings than my-mail keeps (1,000), only some between two days are missing, and no day is named
-  (2026-12-25): "This repeats very often. my-mail doesn't show all of it.", and the bar, while such a day is on screen, "“Backup check” isn't shown in
+  Where a server's series has more changed meetings than Asya Mail keeps (1,000), only some between two days are missing, and no day is named
+  (2026-12-25): "This repeats very often. Asya Mail doesn't show all of it.", and the bar, while such a day is on screen, "“Backup check” isn't shown in
   full, because it repeats very often." "Show event" and a line of the menu open the series in its window.
-- **Only the first day is known**: my-mail can't work out how it repeats. In place of how it repeats, with the `warning` sign: "This repeats in a way
-  my-mail can't work out. Only the first day is shown, and there are no reminders for the others." In the grid it has the sign for repeating. *Heard
+- **Only the first day is known**: Asya Mail can't work out how it repeats. In place of how it repeats, with the `warning` sign: "This repeats in a way
+  Asya Mail can't work out. Only the first day is shown, and there are no reminders for the others." In the grid it has the sign for repeating. *Heard
   as*: "Repeats, only the first day is known." In the form the row Repeat says "Stays as it is" (`muted`) and can't be changed; the question which
   ones are meant offers only "The whole series".
 
@@ -2383,7 +2383,7 @@ it where it was" (`Esc`).
 December, 10:30–11:30", "instead of Today, 13:00–14:00", "You and 3 others are free then", "Moving it tells all 5 people.", **Move it** (primary),
 Keep the time.
 
-**Reminders** come while my-mail runs, or at its next start.
+**Reminders** come while Asya Mail runs, or at its next start.
 - *The notification*, drawn by the system: "Platform stand-up", "10:00–10:15 · in 15 min · Online", with Join (only with a link), "Snooze 5 min" and
   Open.
 - *In the window* the next-meeting card turns into the reminder: 1 px `accent` outline, "Starts in 15 min" (12/500 `text`) and "Today", title, time,
@@ -2392,16 +2392,16 @@ Keep the time.
   **How far it is** (approved without a drawing, 2026-12-25): for whole days "Starts tomorrow", "Today", "Starts on Thursday" (a week on with its date).
   An event with a time that begins in more than an hour: "Starts at 15:00", "Starts tomorrow at 10:00", "Starts on Thursday at 10:00". A screen reader hears
   "Opens the event in the calendar" of the card. An event on another day has the day in its line: "Tomorrow 10:00–10:15". Once it began it says what the card says: "Now · ends in 9 min".
-- *After a start* there is one list (372, floating at the lower left, never several notifications): "3 reminders came while my-mail was closed"
+- *After a start* there is one list (372, floating at the lower left, never several notifications): "3 reminders came while Asya Mail was closed"
   (16/600), a row for each with shape, title and time ("Now, until 10:15", "All day, until Friday"), Join where it is time, "Show the day" and **Got
-  it**. What is over is left out. One alone: "1 reminder came while my-mail was closed" (approved without a drawing, 2026-12-25).
+  it**. What is over is left out. One alone: "1 reminder came while Asya Mail was closed" (approved without a drawing, 2026-12-25).
 - *Where notifications don't show everything*, with "Sender only" too, a reminder says "An event starts in 15 minutes", "An event has started" or
-  "Reminder of an event", each with "Open my-mail to see it" (approved without a drawing, 2026-12-25).
+  "Reminder of an event", each with "Open Asya Mail to see it" (approved without a drawing, 2026-12-25).
 - *More than three within a minute* (after a sleep, or many birthdays at nine; approved without a drawing, 2026-12-25): the three that begin soonest
   have a notification each, and all others together one: "5 more reminders", "1 more reminder", with Open. It says the same whatever notifications
   show. Open, or a click on it, brings the window to the front with the list of them: the one of a start, with the notification's words as its title,
   Join, "Show the day" and **Got it**. If the list of a start is still there, it comes back after that.
-- *Join without a link my-mail knows*, a toast (`negative`): "This meeting has no link that my-mail knows. Open the event to see its text." (approved
+- *Join without a link Asya Mail knows*, a toast (`negative`): "This meeting has no link that Asya Mail knows. Open the event to see its text." (approved
   without a drawing, 2026-12-25).
 - **Hidden calendars** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24): one's own reminds also while it is
   hidden, as hiding only clears the view. A colleague's calendar or one that is subscribed to never reminds, hidden or not.
@@ -2428,7 +2428,7 @@ none).
 - **"When everybody can"** (340, `pane`, `border` on its left): three suggested times as rows of 44 ("Wed 16 December, 11:00–12:00", "All free · Sam
   Lee isn't known", "Lena Fischer is away"), the chosen one in `selection` with an accent outline; then the day with "Previous day" and "Next day" and
   a column for each person (28 px initials over it, hours of 40; the initials are one `Tab` stop, "Whose column is whose", where
-  `Left`, `Right`, `Home` and `End` go from person to person and the tooltip says the name, 2026-12-26). my-mail works the suggestions out of the free times itself, inside the working
+  `Left`, `Right`, `Home` and `End` go from person to person and the tooltip says the name, 2026-12-26). Asya Mail works the suggestions out of the free times itself, inside the working
   hours, times that suit everybody first. The event's own time lies over all columns as a frame of 2 px `accent` with its time in it; click or drag
   there changes it. In the columns: filled = Busy, stripes = Maybe, an outlined block with the sign = Away, "?" on `window` = not known (another
   organisation, or a service that doesn't say), nothing = free. Free time is never coloured. Without people the panel has one's own day; so too where
@@ -2453,9 +2453,9 @@ none).
 | The event was called off or deleted while it was written to | "This event is gone. Somebody deleted it meanwhile." | "Save as a new event", "Discard" |
 | "Save as a new event", when it had guests or was one meeting of a series | "This makes a new event. Everybody in it gets a new invitation." (without guests only the first sentence) | "Go on", "Go back" |
 | Changed elsewhere, as above. What is different is said when all of it can be; another day only as "changed" | "…, at 09:41: it is at 14:00–15:00 now.", on another day "…: it is on Thursday 17 December, 14:00–15:00 now." (whole days: "Thursday 17 December, all day"), "…: it is called “Offsite in Bergen” now.", "…: its people are others now.", several: "…: its time, place and text are others now."; seen on another day: "This meeting was also changed, on 14 December: it is in Room 2 now." | "Take that over", "Keep mine" |
-| The rest of the event can't be read from the server now; Save is off | "my-mail couldn't read all of this event yet, so nothing can be saved. It tries again by itself." | |
+| The rest of the event can't be read from the server now; Save is off | "Asya Mail couldn't read all of this event yet, so nothing can be saved. It tries again by itself." | |
 | Opened again after it was closed | "Your changes from 09:41 aren't sent yet."; from another day "from 14 December" | "Go on", "Discard" |
-| The text has pictures, which my-mail doesn't write | "The pictures in this text would be lost when you change it." | |
+| The text has pictures, which Asya Mail doesn't write | "The pictures in this text would be lost when you change it." | |
 
 - **What the calendar can't keep** stands under When: "Events in this calendar can't be private. Everybody who sees the calendar would see it."
   (`negative`; it stops Save, and the focus goes to the calendar), "This calendar can't keep the category.", "This calendar can't keep how the event
@@ -2500,7 +2500,7 @@ the new time in 10 s" (with "Add a message"), "Telling 5 people about the change
 toast goes on counting without that button, and Undo stays (as built, 2026-12-26: no server takes words along with another time). With Undo send off it goes at once and there is no Undo. Without people: "Moved “Focus time” to Thu 17 December, 14:00",
 "Deleted “Pick up the car”", "Saved “Lunch with Sam” for Fri 18 December, 12:30" (Undo). An event that is deleted while nobody was told of it yet goes to no
 server at all: there is no invitation and no cancellation. An invitation whose fate is not known is never sent again by
-itself: the calendar is asked first, then "my-mail isn't sure the invitation “Offsite” was sent." (Show). When Undo comes as the change is leaving:
+itself: the calendar is asked first, then "Asya Mail isn't sure the invitation “Offsite” was sent." (Show). When Undo comes as the change is leaving:
 "Too late to take that back: “Design review” is saved.", "… “Design review” is cancelled.", "… your answer to “Design review” is sent." (approved without a drawing, 2026-12-25).
 
 **Cancelling a meeting with people is the one question**, because one may want to add something: a dialog (378, radius 12, padding 20) "Cancel “Design
@@ -2508,16 +2508,16 @@ review”?", "5 people are told, and it leaves their calendars.", "Message (opti
 The focus is in the message; `Esc` keeps the meeting. `Delete` declines somebody else's meeting and deletes one's own without people, both with Undo.
 
 **A server that doesn't say who sends the invitations** (CalDAV; accepted by the owner without a drawing, 2026-12-23). Some servers write to people as
-soon as a meeting is saved, some never do, and a few don't say. my-mail asks such a server once more; if it still doesn't say, a dialog (480, padding
+soon as a meeting is saved, some never do, and a few don't say. Asya Mail asks such a server once more; if it still doesn't say, a dialog (480, padding
 20 22) comes at Send, at a drop, on cancelling and on answering. Events without other people never ask.
-- **Words**: "Who should tell the others?" (16/600), "This server doesn't say who sends the invitations: it or my-mail." Then two choice cards as in
+- **Words**: "Who should tell the others?" (16/600), "This server doesn't say who sends the invitations: it or Asya Mail." Then two choice cards as in
   §3.41, **neither of them chosen**:
 
 | At | The first card | The second card |
 | --- | --- | --- |
-| a new meeting, a change | "Invite by mail from my-mail" · "4 people get a mail from alex@example.net." (for a change "Tell them by mail from my-mail") | "Save without telling anybody" · "It is only in your calendar. You can still invite them later." (for a change "Save without telling anybody" · "The others keep the old time until you tell them.") |
-| cancelling | "Tell them by mail from my-mail" · "4 people get a mail that it is cancelled." | "Cancel without telling anybody" · "It stays in the others' calendars." |
-| one's answer to an invitation | "Answer by mail from my-mail" · "Priya Raman gets your answer." | "Save my answer without telling anybody" · "Priya Raman doesn't hear of it." |
+| a new meeting, a change | "Invite by mail from Asya Mail" · "4 people get a mail from alex@example.net." (for a change "Tell them by mail from Asya Mail") | "Save without telling anybody" · "It is only in your calendar. You can still invite them later." (for a change "Save without telling anybody" · "The others keep the old time until you tell them.") |
+| cancelling | "Tell them by mail from Asya Mail" · "4 people get a mail that it is cancelled." | "Cancel without telling anybody" · "It stays in the others' calendars." |
+| one's answer to an invitation | "Answer by mail from Asya Mail" · "Priya Raman gets your answer." | "Save my answer without telling anybody" · "Priya Raman doesn't hear of it." |
 
 - **What can't be promised is said**, 13 `muted` under the cards, where people are in the meeting already and the server wasn't told to leave them
   alone: "If the server writes to people by itself, they may hear of this from it as well." A new meeting is saved so that the server leaves its
@@ -2526,11 +2526,11 @@ soon as a meeting is saved, some never do, and a few don't say. my-mail asks suc
 - **Continue** (primary, disabled until a card is chosen; until then "Choose one first" stands over the buttons, 13 `muted`, and its
   room stays, so that nothing moves) and "Go back", which returns to the form, or puts a
   dragged event back.
-- **Afterwards** as always: "Sending “Release retrospective” to 4 people in 10 s", or "Saved “Release retrospective”. my-mail told nobody." with Undo,
+- **Afterwards** as always: "Sending “Release retrospective” to 4 people in 10 s", or "Saved “Release retrospective”. Asya Mail told nobody." with Undo,
   also when the choice was remembered.
 - **Chosen is whether people are told; who does it is found out again each time**, also when the choice was remembered. When the server says later
   that it invites by itself:
-  - *"By mail"*: the server tells the people of new meetings and of those it holds, and no mail goes out beside it. **Meetings my-mail has already
+  - *"By mail"*: the server tells the people of new meetings and of those it holds, and no mail goes out beside it. **Meetings Asya Mail has already
     invited to by mail stay by mail**, as the server was told to leave their people alone. Only when somebody is added to one does the server take it
     over, and tells everybody in it.
   - *"Without telling anybody"*: new meetings, and those saved that way before, stay silent. **A change to a meeting the server holds isn't made**,
@@ -2540,12 +2540,12 @@ soon as a meeting is saved, some never do, and a few don't say. my-mail asks suc
     answer**, with "If your answer is saved, Priya Raman may hear of it." The Undo time follows as always, and the remembered choice stays. One's own
     reminder, category and "shows as" are saved without a question, and an invitation can be deleted silently.
 - **Keys**: the focus starts on the first card without choosing it; `Up` and `Down` move, `Space` chooses, `Enter` chooses too and never goes on by
-  itself; `Ctrl+Enter` is Continue once a card is chosen; `Esc` goes back. *Heard as*: title and sentence, then "Invite by mail from my-mail. 4 people
+  itself; `Ctrl+Enter` is Continue once a card is chosen; `Esc` goes back. *Heard as*: title and sentence, then "Invite by mail from Asya Mail. 4 people
   get a mail from alex@example.net. Not chosen, 1 of 2."
 - **Below 740** it keeps 12 at each side; the cards stand below each other there as here.
 
-**The mails others get** (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small3), where my-mail tells them and not the server. Plain text
-beside the invitation itself, always English, clear without my-mail and without its name, no signature. First who did what, then a note or message in
+**The mails others get** (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small3), where Asya Mail tells them and not the server. Plain text
+beside the invitation itself, always English, clear without Asya Mail and without its name, no signature. First who did what, then a note or message in
 quotes, then the title and the lines "When: Thursday 17 December 2026, 14:00–15:00 (Berlin time, UTC+1)" and "Where: Room 4" (not in answers).
 
 | Mail | Subject | Text |
@@ -2562,8 +2562,8 @@ quotes, then the title and the lines "When: Thursday 17 December 2026, 14:00–1
 
 **Saved, but nobody knows whether the others were told** (`Told::Unknown`, CalDAV; 2026-12-23, not drawn, approved by the owner, 2026-12-24, built
 from approved parts). The answer to the saving was lost, and what the server has doesn't show whether it wrote to people. The meeting is saved;
-my-mail sends nothing more by itself, because they could be told twice.
-- **At once** the toast "my-mail isn't sure the invitation “Offsite” was sent." with **Show** (for a change "…the change to “Offsite” was sent.", for
+Asya Mail sends nothing more by itself, because they could be told twice.
+- **At once** the toast "Asya Mail isn't sure the invitation “Offsite” was sent." with **Show** (for a change "…the change to “Offsite” was sent.", for
   an answer "…your answer to “Offsite” was sent.", for a cancellation "…the cancellation of “Offsite” was sent."). The event keeps the `warning` sign until the user decides, also after a restart.
 - **Show** opens the event in its own window. A notice stands over its rows (§2.16, `warning` icon): **"Were the others told?"** "“Offsite” is saved,
   but the server's answer was lost. It may have told the 4 people already, or not. If one of them has answered, it has." (the last sentence only for a
@@ -2573,7 +2573,7 @@ my-mail sends nothing more by itself, because they could be told twice.
 
 | Button | What it leads to |
 | --- | --- |
-| "Send it by mail" (tooltip and description: "They may get it twice.") | a mail from my-mail to everybody in it, after the Undo send time: "Sending “Offsite” to 4 people in 10 s" (Undo, which brings the notice back) |
+| "Send it by mail" (tooltip and description: "They may get it twice.") | a mail from Asya Mail to everybody in it, after the Undo send time: "Sending “Offsite” to 4 people in 10 s" (Undo, which brings the notice back) |
 | "Leave it" (tooltip and description: "If the server didn't tell them, they don't know.") | nothing is sent; the notice and the sign go. "Mail everyone" stays in the event's toolbar |
 
 - When nobody is in the meeting any more, because all were uninvited, the notice says "It may have told them already, or not."
@@ -2589,17 +2589,17 @@ decide. Two of these are one toast, one sentence after the other.
 
 | When | Toast |
 | --- | --- |
-| Some guests have no mail address, and my-mail tells the guests; the others get their mail | "2 people have no mail address and weren't told."; one: "1 person has no mail address and wasn't told." Rooms are not counted. |
-| The server says whom it couldn't tell, and my-mail couldn't write to them either | "2 people couldn't be told of “Offsite”."; one: "1 person couldn't be told of “Offsite”." |
-| The mails to everybody couldn't be written | "Saved “Offsite”. my-mail told nobody."; for a meeting that was called off "Cancelled “Offsite”. my-mail told nobody." |
+| Some guests have no mail address, and Asya Mail tells the guests; the others get their mail | "2 people have no mail address and weren't told."; one: "1 person has no mail address and wasn't told." Rooms are not counted. |
+| The server says whom it couldn't tell, and Asya Mail couldn't write to them either | "2 people couldn't be told of “Offsite”."; one: "1 person couldn't be told of “Offsite”." |
+| The mails to everybody couldn't be written | "Saved “Offsite”. Asya Mail told nobody."; for a meeting that was called off "Cancelled “Offsite”. Asya Mail told nobody." |
 
 **Saved, and its files may be others** (not drawn, 2026-12-25). A file the user took out could not go, or the guests could not be told of the files:
 "Saved “Offsite”, but its files may not be as you wanted." with **Show**, which leads to the event, where its files are listed. Once, as above, and in one toast with what
 stands there. This is so also when a file was taken out for the whole series that only the one meeting has, and when a file of a new event was refused after somebody
-had changed the event elsewhere: then it stays, and where it has guests "my-mail isn't sure the invitation “Offsite” was sent." comes first. When it was a guest who was refused, that sentence
+had changed the event elsewhere: then it stays, and where it has guests "Asya Mail isn't sure the invitation “Offsite” was sent." comes first. When it was a guest who was refused, that sentence
 stands alone, as its files are there; not when somebody else changed the event itself.
 
-**Somebody who is marked "Always encrypt" was not told** (approved by the owner without a drawing, 2026-12-25; the rule is in §3.40). The mails my-mail
+**Somebody who is marked "Always encrypt" was not told** (approved by the owner without a drawing, 2026-12-25; the rule is in §3.40). The mails Asya Mail
 writes to guests by itself go to everybody else. A toast names who got none, and why. It is said in turn (§3.8) for each event,
 and comes again at each start until the user has decided; the event itself has no sign in the calendar.
 
@@ -2609,7 +2609,7 @@ and comes again at each start until the user has decided; the event itself has n
 | It was called off | "Mateo Silva wasn't told that “Offsite” is cancelled. …" |
 | One's own answer | "Priya Raman wasn't told of your answer to “Offsite”. …" |
 | Several | "Mateo Silva and Lena Fischer weren't told of “Offsite”. …"; more than three "Mateo Silva, Lena Fischer and 2 more weren't told of …" |
-| my-mail can't find out whether they are marked | "… my-mail can't find out whether you always encrypt to them, and mails about meetings can't be encrypted." |
+| Asya Mail can't find out whether they are marked | "… Asya Mail can't find out whether you always encrypt to them, and mails about meetings can't be encrypted." |
 
 - **In the event's window** and its other places the same sentence is a notice with "Send anyway" and "Leave it", which sends nothing and ends it. Whether the
   others were told (above) is asked first.
@@ -2617,7 +2617,7 @@ and comes again at each start until the user has decided; the event itself has n
 - Several changes of one event are one notice.
 
 **"The whole series" at Microsoft** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24). When the time of a series
-or how it repeats is changed, Microsoft puts back every meeting that differs from the others. So my-mail counts them and asks first, in the dialog of
+or how it repeats is changed, Microsoft puts back every meeting that differs from the others. So Asya Mail counts them and asks first, in the dialog of
 "This one and all later ones" below, also when that was chosen from the first meeting on, which changes the whole series. When none differs, or only
 the title, the place or the words are changed, nothing is asked. Google and CalDAV servers keep what differs, so they never ask.
 On a CalDAV server a meeting that differs takes on what is changed for the whole series, or for this one and all later ones, where it had nothing of its
@@ -2632,14 +2632,14 @@ nothing is said.
 | pencil | "3 meetings lose what is different in them"; one: "1 meeting loses what is different in it" | a row for each day, as below; past days count too and stand last, `muted` |
 | `warning` | "2 called-off meetings may come back"; one: "1 called-off meeting may come back" | "Tue 12 January and Tue 26 January. The people in them could be invited again." Only until a live run shows what Microsoft does; if they never come back, the line goes |
 
-- *How many can't be found out* (offline, or Microsoft doesn't answer): nothing is changed, and the form stays open with "my-mail can't see yet which
+- *How many can't be found out* (offline, or Microsoft doesn't answer): nothing is changed, and the form stays open with "Asya Mail can't see yet which
   meetings differ, so nothing was changed. Try again when you're online."
 
 **"This one and all later ones"** ends the series and starts another, at every provider. **Something can be lost by that**, and then a question comes
 first (drawn and approved on 2026-12-23, board Last1Questions, there for Google; the same dialog at every provider since the model was settled that
 day), after Save, Send or a drop. **With nothing lost nothing is asked**; nor from the first meeting on, which changes the whole series (at Microsoft
 that has the question above), nor when all later ones are deleted, which only ends it. A dialog (480, radius 12, padding 20 22): "Change this one and
-all later ones?" (16/600), "Google can't do this inside one series. my-mail ends the old one before Tuesday 15 December and starts a new one that day.
+all later ones?" (16/600), "Google can't do this inside one series. Asya Mail ends the old one before Tuesday 15 December and starts a new one that day.
 This doesn't come along:" (14/21 `textSoft`), with the provider's name in place of Google ("Microsoft", "iCloud"; "This server" where it has none),
 then a line for each thing that goes, only where there is some, in this order. A line has a `border` above it, padding 10 0, an icon (16 `muted`), a
 title 14/500 and words 13/19 `textSoft`:
@@ -2649,9 +2649,9 @@ title 14/500 and words 13/19 `textSoft`:
 | pencil | "3 later meetings lose what is different in them" | a row for each day (13, the day 122 wide, what goes in `muted`): "Tue 29 December" "other time, other place"; "Tue 12 January" "its own description, Paul Novak invited, 2 answers to this day only"; "Tue 26 January" "another way to join, and something else" |
 | people | "4 people are asked again" | "Their answers go: 3 had said yes, 1 maybe."; when somebody wrote words or brings guests, a row for each person instead: avatar 24, name, answer, "“I'll be five minutes late”", "brings 2 more" |
 | video | "There is a new Meet link" ("Teams link") | "The old link and phone numbers don't lead to the later meetings."; at Microsoft also "Its chat and notes stay with the old one." |
-| `warning` | "The later meetings have no way to join" | "The link and the phone number are from Zoom, and my-mail can't make new ones there. Go back to type a link under Where." with the service's own name |
+| `warning` | "The later meetings have no way to join" | "The link and the phone number are from Zoom, and Asya Mail can't make new ones there. Go back to type a link under Where." with the service's own name |
 | attachment | "2 files don't come along" | "agenda.pdf and budget.xlsx stay with the old series. Attach them to the new one if they are needed." |
-| info | "Something my-mail doesn't know goes too" | "1 reminder of an unknown kind, 1 unknown field", under it Google's names for them (12 `mono`, `muted`) |
+| info | "Something Asya Mail doesn't know goes too" | "1 reminder of an unknown kind, 1 unknown field", under it Google's names for them (12 `mono`, `muted`) |
 
 Which lines can come where:
 
@@ -2663,7 +2663,7 @@ Which lines can come where:
 | Files | yes | no, they come along | no, they come along |
 | Something unknown | no | yes | no |
 
-**Called-off meetings** stay called off everywhere, so there is no line for them. At Microsoft my-mail has to call them off again in the new series.
+**Called-off meetings** stay called off everywhere, so there is no line for them. At Microsoft Asya Mail has to call them off again in the new series.
 **Where that can't be done, the change isn't made**, and a dialog (378, like the one before cancelling) takes the place of the question: "This can't
 be changed from here on", "2 later meetings were called off: Tue 12 January and Tue 26 January. At Microsoft they would come back in a new series, so
 nothing was changed.", "You can change only this one. Or open the first meeting after Tue 26 January and change it with all later ones." **Go back**
@@ -2689,7 +2689,7 @@ on CalDAV servers a change made meanwhile is looked for before the old series en
   series has a new title and another place" ("“Design review, long” · Room 7"); "2 meetings were called off, but are in the new series" (their days,
   "Cancel them there…", the question about cancelling below); "1 meeting is gone, perhaps called off" ("Tue 9 February. It is in the new series."); "1
   meeting was changed or answered on its own" ("Tue 23 February. In the new series it is like the others."); "Lena Fischer and Sam Lee answered
-  meanwhile" ("They are asked again."). At the end, 13 `muted`: "There may be more: look over the later meetings." (only where that is so) "my-mail
+  meanwhile" ("They are asked again."). At the end, 13 `muted`: "There may be more: look over the later meetings." (only where that is so) "Asya Mail
   changes none of this by itself, because people would be told." **Show the new series** (primary), Got it.
 
 **Earlier meetings changed by the server** (`put_back`, `came_back`; Microsoft; 2026-12-23, not drawn, approved by the owner, 2026-12-24, built from
@@ -2700,10 +2700,10 @@ before Tuesday 15 December. This is in your calendar now:", with these lines, ea
 
 | Icon | Title | Words |
 | --- | --- | --- |
-| `warning` | "1 meeting that was called off is back" | "Tue 17 November. It is in your calendar again, and perhaps in the others'. Microsoft didn't let my-mail call it off. Try it in Outlook." |
+| `warning` | "1 meeting that was called off is back" | "Tue 17 November. It is in your calendar again, and perhaps in the others'. Microsoft didn't let Asya Mail call it off. Try it in Outlook." |
 | pencil | "1 meeting is like the others again" | "Tue 1 December: its own title and time are gone. Open it to change it again." |
 
-- A press on a day opens that meeting; more than three days as above. At the end, 13 `muted`: "my-mail changes none of this by itself, because people
+- A press on a day opens that meeting; more than three days as above. At the end, 13 `muted`: "Asya Mail changes none of this by itself, because people
   would be told." (only with the second line). **Show the old series** (primary, focused), Got it.
 - If somebody else changed something in the same moment, there is one bar, the one above, and its dialog has these lines at the end under "Microsoft
   changed earlier meetings too:".
@@ -2713,10 +2713,10 @@ before Tuesday 15 December. This is in your calendar now:", with these lines, ea
 - **Several meetings in a line**: what is true of all of them stands once under the title, and the days below it. "2 meetings are gone, perhaps
   called off" "They are in the new series."; "2 meetings were changed or answered on their own" "In the new series they are like the others.", each
   day with what is different in it; "2 meetings that were called off are back" "They are in your calendar again, and perhaps in the others'. Microsoft
-  didn't let my-mail call them off. Try it in Outlook."; "2 meetings are like the others again" "Open them to change them again." For what is gone:
+  didn't let Asya Mail call them off. Try it in Outlook."; "2 meetings are like the others again" "Open them to change them again." For what is gone:
   "Its own title and time are gone.", "Its own place is gone.", and where nobody knows what it was "What was different in it is gone."
 - **The old series** can also have "a new description", "another time", "another way to repeat", "other people", "another way to join" and "something
-  my-mail doesn't know". Where the day is unknown the dialog begins with "The new series doesn't have this:", and the toast says "“Design review” has a
+  Asya Mail doesn't know". Where the day is unknown the dialog begins with "The new series doesn't have this:", and the toast says "“Design review” has a
   new series. A change that somebody made in the same moment may be missing."
 - **"Cancel it there…"** ("Cancel them there…") stands under its line and leads to the question about cancelling, which names the meeting: "Cancel
   “Design review” on Tue 22 December?" It is only there when every one of the meetings was found in the new series
@@ -2737,7 +2737,7 @@ stops nothing: the toast with Undo comes, and what has to be asked is asked in t
   it is (CalDAV, inside one account).
 - **A series goes as a whole**: one meeting of it can't be moved alone. The label beside the pointer says "Move the whole series to **Personal**", for
   a single event "Move to **Personal**".
-- my-mail first reads what would come along. The event stays where it is meanwhile, and the status bar says "Checking what comes along…". Offline
+- Asya Mail first reads what would come along. The event stays where it is meanwhile, and the status bar says "Checking what comes along…". Offline
   nothing is moved: "You're offline. An event can be moved to another calendar when you're back."
   (The words stand in the status bar while the calendar is shown, and go when the question comes, the move begins or fails; as built, 2026-12-25.)
 - Google and CalDAV servers move an event inside one account themselves, and it stays what it is. **Everywhere else, and always at Microsoft, it is
@@ -2746,16 +2746,16 @@ stops nothing: the toast with Undo comes, and what has to be asked is asked in t
 | The event | What comes |
 | --- | --- |
 | nobody else in it, nothing lost | no question: "Moved “Focus time” to Personal · Calendar" (Undo); for a series "Moved the series “Focus time” to Personal · Calendar" |
-| moved by the server itself, also with guests | no question, the same toast. my-mail asks the server to tell nobody, as nothing changes for the guests (to try at Google) |
+| moved by the server itself, also with guests | no question, the same toast. Asya Mail asks the server to tell nobody, as nothing changes for the guests (to try at Google) |
 | made anew, with guests or with something lost | the question below |
 
 **Undo keeps its promise because nothing was done yet**: the event stands in the new calendar at once, but the first request leaves only when the
-toast has gone, or when my-mail quits. Moving it back afterwards would make it anew a second time. Later there is no Undo; it can be moved back like
+toast has gone, or when Asya Mail quits. Moving it back afterwards would make it anew a second time. Later there is no Undo; it can be moved back like
 any event.
 
 *The question* is the dialog above (480): "Move “Design review” to Personal · Calendar?" ("Move the series “Design review” to Personal · Calendar?"),
-then "Microsoft can't move an event from one calendar to another. my-mail makes it anew there and deletes it here.", or between two accounts "Personal
-is another account. my-mail makes it anew there and deletes it here." With guests the first line is always:
+then "Microsoft can't move an event from one calendar to another. Asya Mail makes it anew there and deletes it here.", or between two accounts "Personal
+is another account. Asya Mail makes it anew there and deletes it here." With guests the first line is always:
 
 | Icon | Title | Words |
 | --- | --- | --- |
@@ -2768,11 +2768,11 @@ Then "This doesn't come along:" and a line for each thing that goes, only where 
 | --- | --- | --- |
 | pencil | "3 meetings lose what is different in them" | the days, as above. With guests everything of its own goes, as each would be one more mail to everybody |
 | video | "There is a new Meet link" | "The old link and phone numbers don't lead to the new meeting."; from Microsoft also "Its chat and notes stay with the old one." |
-| `warning` | "The new meeting has no way to join" | "The link is from Zoom, and my-mail can't make a new one there. Go back to type a link under Where: it comes along." |
+| `warning` | "The new meeting has no way to join" | "The link is from Zoom, and Asya Mail can't make a new one there. Go back to type a link under Where: it comes along." |
 | attachment | "2 files are deleted with the old event" | "agenda.pdf and budget.xlsx. Go back to save them first if they are needed." |
 | `warning` | "It isn't private there" | "That calendar has no private events. Whoever can see it sees what this is." |
 | info | "Some things are different there" | a row for each, as for the days: "Text" "without formatting"; "Categories" "none"; "Reminders" "only the one 15 minutes before" ("none"); "Shows as" "not “Away”; the calendar decides"; "Time" "always Berlin time, not the time where you are"; "Short months" "left out" ("on their last day") |
-| info | "Something my-mail doesn't know goes too" | as above |
+| info | "Something Asya Mail doesn't know goes too" | as above |
 
 (As built, 2026-12-25: a server says that something is lost, not always how much. Then the rows say "Reminders" "not all of them", "Shows as" "the
 calendar decides", "Time" "in one fixed time zone", "Short months" "left out, or on their last day"; and for what is too long for that calendar "Title"
@@ -2782,12 +2782,12 @@ and "Place" "cut short".)
   focus, because the Undo time follows. With guests and Undo send off there is no Undo, so there **Go back** has it. `Tab` changes between them,
   `Enter` presses, `Esc` goes back.
 - **Afterwards**: "Moving “Design review”: 4 people are told in 10 s" (Undo), without guests the toast of the table above.
-- **Where a server doesn't say who tells the others**, "Who should tell the others?" (above) comes first, with "Tell them by mail from my-mail" and
+- **Where a server doesn't say who tells the others**, "Who should tell the others?" (above) comes first, with "Tell them by mail from Asya Mail" and
   "Save without telling anybody" · "It stays in the others' calendars." After the second choice the first line is "4 people aren't told", "The old
   meeting stays in their calendars, and they don't know of the new one.", and the button is **Move**.
 - **Changed by somebody meanwhile**: the question comes again with the notice on top, as above.
-- **It can't be moved at all**, an error toast: "“Design review” can't be moved: my-mail couldn't read all of it." or "“Stand-up” can't be moved:
-  my-mail can't repeat it the same way there."
+- **It can't be moved at all**, an error toast: "“Design review” can't be moved: Asya Mail couldn't read all of it." or "“Stand-up” can't be moved:
+  Asya Mail can't repeat it the same way there."
 - *Heard as*: title and sentence, each line as one, then the focused button. **Below 740** it keeps 12 at each side.
 
 *When the move doesn't end at once.* Making it anew takes several steps, and the old event is deleted last: it can be in both calendars for a while,
@@ -2795,8 +2795,8 @@ never in none.
 
 | What happened | What shows |
 | --- | --- |
-| **half-way**: a connection or a server failed. my-mail goes on by itself, also after a restart | no toast. The event stands once, in the new calendar, with the sign of what waits, and the status bar says "1 change waiting". The quick look: "Still being moved. Other devices may show it in both calendars. my-mail goes on by itself." Edit and Delete are off until it is done |
-| **still not done after a day** | an error toast, "“Design review” may be in both calendars. my-mail couldn't finish moving it yet." (Show). The notice in its window: **"Not moved completely"** "my-mail keeps trying. To end it yourself, delete the one you don't want in the provider's own app." |
+| **half-way**: a connection or a server failed. Asya Mail goes on by itself, also after a restart | no toast. The event stands once, in the new calendar, with the sign of what waits, and the status bar says "1 change waiting". The quick look: "Still being moved. Other devices may show it in both calendars. Asya Mail goes on by itself." Edit and Delete are off until it is done |
+| **still not done after a day** | an error toast, "“Design review” may be in both calendars. Asya Mail couldn't finish moving it yet." (Show). The notice in its window: **"Not moved completely"** "Asya Mail keeps trying. To end it yourself, delete the one you don't want in the provider's own app." |
 | **called-off days would come back** (`WouldComeBack`) | an error toast, "“Stand-up” wasn't moved: 2 called-off meetings would come back." (Show). The notice: **"This series wasn't moved"** "Tue 12 January and Tue 26 January were called off, and Personal · Calendar would bring them back. The series is still in Work · Calendar, as it was." More than three days as above |
 | **refused for good** | an error toast, "Couldn't move “Design review”. It is still in Work · Calendar." (Show, Try again). The notice: **"This event wasn't moved"** "Google refused it. It is still in Work · Calendar, as it was. Nothing of it is left in Personal." For the first sentence also "It is too large for that calendar.", "There is no room left in Personal.", "You may not add events there." |
 | **changed by somebody during the move** | an error toast, "“Design review” was changed by somebody else, so it wasn't moved." (Show, Try again) |
@@ -2808,18 +2808,18 @@ never in none.
 - **The notice** (§2.16, `warning` icon) stands over the rows of the event's own window until **Got it**; the event keeps the `warning` sign as long.
   **Try again** begins anew, with the question. Not sure whether they were told: "Were the others told?" above.
 - *As built, with the words the table doesn't show* (2026-12-26). **Who should tell the others** is asked first, as what the move comes to depends on
-  it. **Not begun yet**, the event says "Still being moved. my-mail goes on by itself." **Refused by one of two providers**, where nobody can say by which:
+  it. **Not begun yet**, the event says "Still being moved. Asya Mail goes on by itself." **Refused by one of two providers**, where nobody can say by which:
   "The server refused it." **Changed by somebody**: "Somebody else changed it while it was being moved. It is still in Work · Calendar. Nothing of it is
   left in Personal." **Where nobody knows which days would come back**: "Some of its meetings were called off, and Personal · Calendar would bring them
   back."; a single one "… was called off, and Personal · Calendar would bring it back." **When nobody can say how far it came**: the toast "“Design
-  review” may be in both calendars. my-mail couldn't find out how far the move came." (Show, Try again) and the notice **"Not moved completely"**
-  "my-mail couldn't find out how far the move came, so it may be in both calendars. Try again, and my-mail goes on from there. To end it yourself,
+  review” may be in both calendars. Asya Mail couldn't find out how far the move came." (Show, Try again) and the notice **"Not moved completely"**
+  "Asya Mail couldn't find out how far the move came, so it may be in both calendars. Try again, and Asya Mail goes on from there. To end it yourself,
   delete the one you don't want in the provider's own app."; here Try again goes on with the same move and asks nothing. Show and Open lead to the
   event's own window, where the notice is. After a day the toast says it once, also over a restart; the notice stays until **Got it**,
   which ends the notice, not the move. **When somebody changed the new one while it was being moved**, neither is deleted: the toast "“Design review” is
   in both calendars: somebody changed the new one while it was being moved." (Show, Try again) and the notice **"Not moved completely"** "Somebody
-  changed the new one while it was being moved, so my-mail deleted neither, and it is in both calendars. Delete the one you don't want, then try
-  again, and my-mail goes on from there." Try again never makes a third one. **Within one account** the calendar that has nothing left is named, not
+  changed the new one while it was being moved, so Asya Mail deleted neither, and it is in both calendars. Delete the one you don't want, then try
+  again, and Asya Mail goes on from there." Try again never makes a third one. **Within one account** the calendar that has nothing left is named, not
   the account: "Nothing of it is left in Work · Team." What a search finds says "Still being moved." and "Wasn't moved." too. **When nobody can say whether the later
   meetings are gone**: "Nobody can say whether “Design review” was cancelled." with Try again, never "It is still in the calendar."
 - **Keys**: `F6` reaches the toast, Show has the first place in it; in the window `Tab` reaches the notice before the rows. *Heard as*: the toast at
@@ -2853,13 +2853,13 @@ The grid is always there; blocks, notices and signs come over it.
 | First load | the grid with static grey blocks (`selectionInactive`); status bar "Getting your calendars… · Work, 2 of 4": the second is on its way; without the numbers until they are known |
 | Nothing planned | a line in the all-day row: "Nothing this week. Click a time to add something, or press Enter there." (a month: "Nothing this month. Click a day to add something, or press Enter there."; only the first sentence where no calendar takes new events, and in a narrow month, where a day opens its list); status bar "Nothing this week" ("Nothing this month") in place of today's meetings |
 | Offline | everything known is there and can be changed; what waits has the offline sign; "Offline · changes are kept and sync when you're back" and "1 change waiting" |
-| Couldn't be saved | the event keeps its red sign; an error toast "Couldn't save “Site visit”. Microsoft didn't answer." with Open and Try again; "1 change not saved" in the status bar. In place of the second sentence also (approved without a drawing, 2026-12-25): "Sign in again in Settings.", "There is no room left for it.", "This calendar can't keep that.", "Others keep changing it.", "my-mail couldn't check it, so it may be there all the same." (it was refused halfway, and the server let my-mail neither look at what is there nor take it back), "You aren't invited by name.", "The server refused it.", "my-mail's copy of an attached file is damaged or gone. Attach the file again." |
+| Couldn't be saved | the event keeps its red sign; an error toast "Couldn't save “Site visit”. Microsoft didn't answer." with Open and Try again; "1 change not saved" in the status bar. In place of the second sentence also (approved without a drawing, 2026-12-25): "Sign in again in Settings.", "There is no room left for it.", "This calendar can't keep that.", "Others keep changing it.", "Asya Mail couldn't check it, so it may be there all the same." (it was refused halfway, and the server let Asya Mail neither look at what is there nor take it back), "You aren't invited by name.", "The server refused it.", "Asya Mail's copy of an attached file is damaged or gone. Attach the file again." |
 | What was decided about a change that stopped came too late (2026-12-25) | a toast: "Too late to take that back: “Site visit” isn't waiting for you any more." after Let it go, "“Site visit” isn't waiting for you any more, so nothing was done." after the other buttons; without a title "Too late to take that back." and "That change isn't waiting for you any more, so nothing was done." |
 | What was decided couldn't be stored on this computer (2026-12-25) | an error toast: "Couldn't save “Site visit”." ("Couldn't save that change.") with Try again, which does the same once more |
 | Saved, but not quite as wished (2026-12-25) | a toast: "“Offsite” is saved, but the server keeps something about it in another way." with Show; for a calendar "Your calendar is saved, but …" |
-| Why something can't be done (2026-12-25) | the reason after "Couldn't save “Site visit”." and its like, one sentence: "It isn't there any more.", "Its calendar isn't there any more.", "Its calendar can only be read.", "It is somebody else's meeting.", "This is somebody else's meeting. Only they can change its time.", "It is an invitation: decline it instead.", "It is the account's main calendar.", "my-mail can't change this one.", "my-mail hasn't read all of it yet. Try again in a moment.", "This calendar can't do that.", "It can't repeat like that. Choose again how it repeats.", "That calendar has no private events.", "One of its files isn't there.", "One of its files is still being copied.", "my-mail's copy of it is damaged or gone. Try again to read it anew.", "A newer my-mail stopped it and knows why." Of calendars: "That calendar isn't there any more.", "That calendar can't do that.", "Changes in this calendar aren't saved online yet. Try again when they are." |
+| Why something can't be done (2026-12-25) | the reason after "Couldn't save “Site visit”." and its like, one sentence: "It isn't there any more.", "Its calendar isn't there any more.", "Its calendar can only be read.", "It is somebody else's meeting.", "This is somebody else's meeting. Only they can change its time.", "It is an invitation: decline it instead.", "It is the account's main calendar.", "Asya Mail can't change this one.", "Asya Mail hasn't read all of it yet. Try again in a moment.", "This calendar can't do that.", "It can't repeat like that. Choose again how it repeats.", "That calendar has no private events.", "One of its files isn't there.", "One of its files is still being copied.", "Asya Mail's copy of it is damaged or gone. Try again to read it anew.", "A newer Asya Mail stopped it and knows why." Of calendars: "That calendar isn't there any more.", "That calendar can't do that.", "Changes in this calendar aren't saved online yet. Try again when they are." |
 | The calendar's server doesn't answer before the first load (2026-12-25) | the page "Your calendar isn't on this computer yet": "The calendar server of Work doesn't answer.", Try again |
-| A calendar can't be brought up to date (2026-12-25) | status bar, while the calendar is shown: "Work needs you to sign in again", "Unlock your system's keyring to update Work", "Work doesn't let my-mail use its calendar: your organisation decides that", "Couldn't update the calendars of Work". The most pressing of mail and calendar is said, of two alike the calendar's |
+| A calendar can't be brought up to date (2026-12-25) | status bar, while the calendar is shown: "Work needs you to sign in again", "Unlock your system's keyring to update Work", "Work doesn't let Asya Mail use its calendar: your organisation decides that", "Couldn't update the calendars of Work". The most pressing of mail and calendar is said, of two alike the calendar's |
 | A colleague's time that is only known as taken | a double click and `Ctrl+O` show the quick look: there is nothing to fill a window with |
 | An account needs sign-in | a bar under the view bar: "Sign in again to keep the calendars of Work up to date. This is as of 08:30." with Sign in; the other accounts go on |
 | Offline before the first load | a page: "Your calendar isn't on this computer yet", "It loads when you're back online.", Try again |
@@ -2901,7 +2901,7 @@ Escape to put it back." A calendar is a check box, "Team events, Work, shown"; a
 form "Jonas Weber: busy 13:00 to 14:30." and for the chosen time "11:00 to 12:00: three free, one not known." Shapes and stripes are never read, only
 what they mean.
 
-**The organisation forbids it** (approved without a drawing, 2026-12-24): "Work doesn't let my-mail use its calendar: your
+**The organisation forbids it** (approved without a drawing, 2026-12-24): "Work doesn't let Asya Mail use its calendar: your
 organisation decides that." It covers reading and changing, and follows the status bar's sentence for mail.
 
 ### 3.31 Settings → Calendar (drawn and approved on 2026-12-23, board Cal4States)
@@ -2934,8 +2934,8 @@ name@example.com." (12 `negative`, the field's border `negative`). Looking start
 | Gmail, or a domain at Google Workspace | "How do you want to connect Gmail?" (§3.33) |
 | Yahoo, AOL, iCloud, GMX, Web.de | the app password card with that provider's steps (§3.33) |
 | Fastmail | the browser card in Fastmail's name; at the bottom also "Use an app password instead" |
-| another provider my-mail knows | its password (§3.34) |
-| anything else | **Looking**: "Looking for the mail settings of example.org…" with the spinner, "my-mail asks only example.org itself, and never sends your address or a password for this.", Cancel, "Enter the servers myself" |
+| another provider Asya Mail knows | its password (§3.34) |
+| anything else | **Looking**: "Looking for the mail settings of example.org…" with the spinner, "Asya Mail asks only example.org itself, and never sends your address or a password for this.", Cancel, "Enter the servers myself" |
 
 **Kept only when it works.** An account is added when both servers have let one in; until then nothing is written. Passwords go into the system's
 store like sign-ins, never into a file. **There is no connection without encryption**, and no "continue anyway".
@@ -2959,7 +2959,7 @@ password to copy."; "With your own Google client", "A few more steps, done once.
 of 30) with the columns "App password" and "Own client": Mail, labels and search (both), Calendar and contacts (own client only), Automatic replies
 (own client only); a check in `positive` or "–", read as "yes" and "no". **Continue**, and the text button "Why isn't it one click?", which opens a
 note under it (326, floating): "Google lets an app sign in with one click only after it has checked it. That check takes weeks and is renewed every
-year." "my-mail hasn't been checked yet. Both ways here are Google's own and safe; they only take a few more steps." A Workspace address gets the same
+year." "Asya Mail hasn't been checked yet. Both ways here are Google's own and safe; they only take a few more steps." A Workspace address gets the same
 card.
 
 **The app password card** is one card for all: a title, why, numbered steps (§2.16) in the provider's own words, one password field, **Add account**
@@ -2968,23 +2968,23 @@ was your own Yahoo password. Yahoo keeps that for its own pages and gives apps o
 
 | Provider | Title and why | Steps | Below |
 | --- | --- | --- | --- |
-| Gmail | "Gmail needs an app password" · "It is a password for my-mail alone. Your own Google password stays between you and Google." | 1 "Open Google's app password page" (Open; "Sign in with the same Gmail address if it asks.") · 2 "Type the name **my-mail** and press Create" · 3 "Copy the 16 letters and paste them here" | "No such page? Turn on 2-Step Verification first. With a work account or Advanced Protection there may be none: use your own Google client." (two links) |
-| Yahoo; AOL with its own names | "Yahoo needs an app password" · "It is a password for my-mail alone, and you can take it back at Yahoo whenever you like." | 1 "Open Yahoo's Account Security page" (Open; "In the browser you usually read your mail with.") · 2 "Under External connections, press Create app password" ("Name it **my-mail**, then press Generate password.") · 3 "Copy it and paste it here" | placeholder "16 letters, spaces don't matter"; "Yahoo doesn't offer it to every account, and sometimes only after some days in the same browser. my-mail can't change that." |
-| iCloud | "iCloud needs an app-specific password" · "It is a password for my-mail alone. Apple gives one only with two-factor authentication turned on." | 1 "Open your Apple Account" (Open; "account.apple.com") · 2 "Go to Sign-In and Security, then App-Specific Passwords" ("Generate one and name it **my-mail**.") | field "App-specific password", placeholder "xxxx-xxxx-xxxx-xxxx"; "Changing your Apple password ends all of these. my-mail then asks for a new one." |
-| GMX and Web.de | "Allow my-mail at GMX first" · "GMX keeps access for mail apps switched off until you allow it. This is done once." | 1 "Open your GMX mailbox" (Open; "Go to E-Mail-Einstellungen, then POP3/IMAP.") · 2 "Turn on “POP3- und IMAP-Zugriff erlauben”" · 3 "Type your GMX password here" ("With two-factor sign-in, make an application-specific password at GMX instead.") | "GMX turns it off again when no app has used it for a long time." |
+| Gmail | "Gmail needs an app password" · "It is a password for Asya Mail alone. Your own Google password stays between you and Google." | 1 "Open Google's app password page" (Open; "Sign in with the same Gmail address if it asks.") · 2 "Type the name **Asya Mail** and press Create" · 3 "Copy the 16 letters and paste them here" | "No such page? Turn on 2-Step Verification first. With a work account or Advanced Protection there may be none: use your own Google client." (two links) |
+| Yahoo; AOL with its own names | "Yahoo needs an app password" · "It is a password for Asya Mail alone, and you can take it back at Yahoo whenever you like." | 1 "Open Yahoo's Account Security page" (Open; "In the browser you usually read your mail with.") · 2 "Under External connections, press Create app password" ("Name it **Asya Mail**, then press Generate password.") · 3 "Copy it and paste it here" | placeholder "16 letters, spaces don't matter"; "Yahoo doesn't offer it to every account, and sometimes only after some days in the same browser. Asya Mail can't change that." |
+| iCloud | "iCloud needs an app-specific password" · "It is a password for Asya Mail alone. Apple gives one only with two-factor authentication turned on." | 1 "Open your Apple Account" (Open; "account.apple.com") · 2 "Go to Sign-In and Security, then App-Specific Passwords" ("Generate one and name it **Asya Mail**.") | field "App-specific password", placeholder "xxxx-xxxx-xxxx-xxxx"; "Changing your Apple password ends all of these. Asya Mail then asks for a new one." |
+| GMX and Web.de | "Allow Asya Mail at GMX first" · "GMX keeps access for mail apps switched off until you allow it. This is done once." | 1 "Open your GMX mailbox" (Open; "Go to E-Mail-Einstellungen, then POP3/IMAP.") · 2 "Turn on “POP3- und IMAP-Zugriff erlauben”" · 3 "Type your GMX password here" ("With two-factor sign-in, make an application-specific password at GMX instead.") | "GMX turns it off again when no app has used it for a long time." |
 
 The names inside Google's app password page ("Create") are to be checked there before this is built, and every step of every provider with a test
 account.
 
-**One's own Google client** (650 high): "Make your own Google client", "Google wants every app registered. You register my-mail for yourself: free,
+**One's own Google client** (650 high): "Make your own Google client", "Google wants every app registered. You register Asya Mail for yourself: free,
 for this one account, with no waiting." Steps: 1 "Open Google's page for personal use" (Open; "Sign in with the same address: only it can use the
 client.") · 2 "Choose **Desktop app**, accept the terms, press **Continue**" · 3 "Press **Download JSON**" ("Google shows it only this once.") · 4
-"Turn on the Gmail API" (Open; "On its page, press Enable. The same for Calendar and People, if you want them.") · 5 "Give my-mail the file": the drop
+"Turn on the Gmail API" (Open; "On its page, press Enable. The same for Calendar and People, if you want them.") · 5 "Give Asya Mail the file": the drop
 field, and "Paste the id and the secret instead", which opens a card with two fields ("Paste your Google client", "Both stand in the window Google
-shows after Continue, each with a copy button.", "Client ID", "Client secret"). my-mail reads the file and keeps its values in the system's store, not
+shows after Continue, each with a copy button.", "Client ID", "Client secret"). Asya Mail reads the file and keeps its values in the system's store, not
 the file.
 
-Then **"Your Google client is ready"**: the client's id with a check and Change; "In your browser, Google now asks whether my-mail may:" "read, sort
+Then **"Your Google client is ready"**: the client's id with a check and Change; "In your browser, Google now asks whether Asya Mail may:" "read, sort
 and send your mail, so that you can do it here", "change your automatic reply", "read and change your calendar and contacts"; "Leave every box ticked;
 what is unticked won't work here. Everything stays between Google and this computer: there is no server of ours, and nobody else reads it." **Sign in
 with Google** opens the browser card.
@@ -2992,18 +2992,18 @@ with Google** opens the browser card.
 | It didn't go as expected | Title and words | Buttons |
 | --- | --- | --- |
 | a box was left unticked (info) | "Google didn't allow everything" · "Your mail works. The calendar and contacts were left unticked, so they stay empty here." | Go to my mail, Ask Google again |
-| the wrong file | "That file isn't a desktop client" · "my-mail needs the file Google gives for “Desktop app”. This one is for a web application. Go back to Google's page and choose Desktop app." | Choose another file…, Open Google's page |
+| the wrong file | "That file isn't a desktop client" · "Asya Mail needs the file Google gives for “Desktop app”. This one is for a web application. Go back to Google's page and choose Desktop app." | Choose another file…, Open Google's page |
 | a part isn't turned on | "The Gmail API is still off" · "You are signed in, but Google doesn't let your client read mail yet. Open the page, press Enable, wait a minute and try again." · "Nothing is lost: the client and the sign-in are kept." | Open the page, Try again |
 | the other account | "That client belongs to another Google account" · "Your client was made by a different Google account, and Google lets only that one in. Sign in with it, or make a client for this one." | Make a client, Sign in again |
-| the organisation has to allow it | "Your organisation needs to allow my-mail first" · "Only an administrator can do this. Nothing is wrong with your account. Send this to your IT team:" · a message: "Hello, I would like to use my-mail, a free and open-source mail client, with my work account. Please mark this client as trusted under Security, API controls, App access control:", the client's id, "Thank you." | Copy message, Try again |
-| mail was left unticked (`warning`; drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2, with the next three) | "Google didn't allow your mail" · "The box for mail was left unticked, and without it my-mail can't show this account. Sign in once more and leave that box ticked." · "The account wasn't added. Your Google client is still here." | Ask Google again, Cancel |
+| the organisation has to allow it | "Your organisation needs to allow Asya Mail first" · "Only an administrator can do this. Nothing is wrong with your account. Send this to your IT team:" · a message: "Hello, I would like to use Asya Mail, a free and open-source mail client, with my work account. Please mark this client as trusted under Security, API controls, App access control:", the client's id, "Thank you." | Copy message, Try again |
+| mail was left unticked (`warning`; drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2, with the next three) | "Google didn't allow your mail" · "The box for mail was left unticked, and without it Asya Mail can't show this account. Sign in once more and leave that box ticked." · "The account wasn't added. Your Google client is still here." | Ask Google again, Cancel |
 | declined at Google (info) | "The sign-in was declined" · "Google says that somebody pressed Cancel or No on its page. If that was a mistake, sign in once more." · "The account wasn't added. Your Google client is still here." · "Use an app password instead" | Sign in with Google, Cancel |
 | a pasted id or secret that can't be one | on the card "Paste your Google client", under the field in `negative`: "This isn't a client ID. One ends in “.apps.googleusercontent.com”.", "This can't be a client secret: it has no spaces. Copy it once more." The other field stays as typed | Continue, Cancel |
-| a service account's key in place of the file (info) | "That file is a service account's key" · "It is made for programs that run without a person, and it can't open your mailbox. my-mail needs the file Google gives for “Desktop app”." · "my-mail kept nothing from it. Whoever has this file can use that service account: if you don't need it, delete the key at Google." | Choose another file…, Open Google's page |
+| a service account's key in place of the file (info) | "That file is a service account's key" · "It is made for programs that run without a person, and it can't open your mailbox. Asya Mail needs the file Google gives for “Desktop app”." · "Asya Mail kept nothing from it. Whoever has this file can use that service account: if you don't need it, delete the key at Google." | Choose another file…, Open Google's page |
 
 ### 3.34 Mail servers (drawn and approved on 2026-12-23, board Acc2Servers)
 
-- **A provider my-mail knows**: "Your password for example.org", "my-mail knows this provider's servers. Nothing else is needed.", the field "Password
+- **A provider Asya Mail knows**: "Your password for example.org", "Asya Mail knows this provider's servers. Nothing else is needed.", the field "Password
   for alex@example.org", "With two-factor sign-in, most providers want an app password here: look for that word in your account's security settings.",
   the note with the lock "The password stays in your system's keyring and goes only to example.org, always encrypted." **Add account**, Cancel,
   "Change the servers".
@@ -3019,39 +3019,39 @@ with Google** opens the browser card.
   mail, Outgoing mail, Your folders, each with a check, the spinner or a dot, and its state at the right ("signed in", "signing in…"). Cancel.
 - **By hand** (600 high): "Your mail servers"; "Incoming mail (IMAP)": Server, Port (993), Encryption ("From the start"; the other choice, STARTTLS,
   has no drawn words yet, and there is no third), User name, Password; "Outgoing mail (SMTP)": Server, Port (465), Encryption, the check box "Same
-  user name and password"; "There is no choice without encryption: a password never travels in the open." my-mail tries the other usual port and says
+  user name and password"; "There is no choice without encryption: a password never travels in the open." Asya Mail tries the other usual port and says
   what it found, under the field: "Nothing answers there. Port 587 does." It changes nothing by itself.
 - **Folders without a role**, once at the end and only when the server doesn't say: "Which folder is which?", "The server doesn't say. These are
-  my-mail's guesses; nothing is moved before you have looked.", a drop-down each for Sent mail, Drafts, Deleted mail, Junk and Archive ("Make a new
+  Asya Mail's guesses; nothing is moved before you have looked.", a drop-down each for Sent mail, Drafts, Deleted mail, Junk and Archive ("Make a new
   one: Archive"), **Looks right**.
 
 | It didn't work | Sign | Title and words | Buttons |
 | --- | --- | --- | --- |
 | Wrong password | – | "example.net didn't accept the password" · "Check it and try once more. If you use two-factor sign-in, it may want an app password instead of your usual one."; under the field "Not accepted for this user name"; Details | Try again, Cancel |
-| No encrypted connection | negative | "This server doesn't offer an encrypted connection" · "my-mail doesn't send passwords in the open, so it stopped before sending yours. Ask your provider for the encrypted address of the server." Details | Change the servers, Cancel |
+| No encrypted connection | negative | "This server doesn't offer an encrypted connection" · "Asya Mail doesn't send passwords in the open, so it stopped before sending yours. Ask your provider for the encrypted address of the server." Details | Change the servers, Cancel |
 | No answer | warning | "mail.example.org didn't answer" · "The name exists, but nothing answers on port 993. The server may be down, or this network may block it." Details | Try again, Change the servers |
 | A certificate for another name in the same domain | warning | "The server has another name" · "You entered mail.example.org, but the server proves to be host7.example.org. That is usual where many share one server." · "The new name is used from now on, and only that one." Offered only while setting up | Use host7.example.org, Change the servers |
-| A certificate nobody vouches for | negative | "my-mail can't be sure this is your server" · "Its certificate was signed by “Example Ltd Root”, which this computer doesn't know. If that is your company, ask your IT team to install it on this computer." Details · "Nothing was sent." | Try again, Change the servers |
-| A mail program on this computer | lock | "Trust the mail program on this computer?" · "127.0.0.1 is this computer: Proton Mail Bridge or something like it. It made its own certificate, so compare this with the one in its window:" the fingerprint with Copy · "my-mail then accepts only this one. If it changes, you are asked again. For servers elsewhere this isn't offered." | Trust it, Cancel |
+| A certificate nobody vouches for | negative | "Asya Mail can't be sure this is your server" · "Its certificate was signed by “Example Ltd Root”, which this computer doesn't know. If that is your company, ask your IT team to install it on this computer." Details · "Nothing was sent." | Try again, Change the servers |
+| A mail program on this computer | lock | "Trust the mail program on this computer?" · "127.0.0.1 is this computer: Proton Mail Bridge or something like it. It made its own certificate, so compare this with the one in its window:" the fingerprint with Copy · "Asya Mail then accepts only this one. If it changes, you are asked again. For servers elsewhere this isn't offered." | Trust it, Cancel |
 
 **A server inside the user's own network** (on the same card; drawn and approved on 2026-12-23, board Last1Questions). A domain can name a server that
-leads to a private address: a company's own, or a trap. my-mail can't tell them apart, so it never goes there on a domain's word, and the card has no
+leads to a private address: a company's own, or a trap. Asya Mail can't tell them apart, so it never goes there on a domain's word, and the card has no
 "continue anyway". The way in is to enter the server oneself.
 
 | Where | Title and words | Buttons |
 | --- | --- | --- |
-| Looking found it (info) | "This mail server is inside your network" · "example.org says that its mail is at these names. Here they lead to a computer in the network you are in now, not on the internet." · a box with Incoming and Outgoing, the names in 600 and "your network" · "In an office, over a VPN or with a server of your own, that can be right. In a café or a hotel it can be a trap, and my-mail can't tell the two apart. So it asks you to enter the server yourself." · 13 `muted` "Nothing was sent to it, neither your password nor your address." | **Enter the servers**, Try again, Cancel |
+| Looking found it (info) | "This mail server is inside your network" · "example.org says that its mail is at these names. Here they lead to a computer in the network you are in now, not on the internet." · a box with Incoming and Outgoing, the names in 600 and "your network" · "In an office, over a VPN or with a server of your own, that can be right. In a café or a hotel it can be a trap, and Asya Mail can't tell the two apart. So it asks you to enter the server yourself." · 13 `muted` "Nothing was sent to it, neither your password nor your address." | **Enter the servers**, Try again, Cancel |
 | The check found it for one of the two (info) | "The outgoing server is inside your network" · "Incoming mail works. For outgoing mail example.org names **smtp.example.org**, and here that leads to a computer in the network you are in now." · the box, "checked" beside the other one · "If this is your company's server, enter it yourself. If not, leave it: a stranger's network can answer with any name." · "Your password went to neither server." | **Enter the server**, Try again, Cancel |
 
 - **Enter the servers** opens "Your mail servers" (620 high), filled in only now, with a notice above the fields: "Compare these names with what your
-  company gave you. my-mail goes into your own network only for servers that you entered."
+  company gave you. Asya Mail goes into your own network only for servers that you entered."
 - **An account that is already there**: the approved bar over the list (`selectionInactive`, `warning` icon), "mail.example.org now leads into the
-  network you are in. my-mail tries again by itself. No password was sent." with "Server settings", which opens the fields; saving them there allows
-  this server in this network. For a provider my-mail knows the bar has no button ("Fastmail's server leads into the network you are in. …"): it is on
+  network you are in. Asya Mail tries again by itself. No password was sent." with "Server settings", which opens the fields; saving them there allows
+  this server in this network. For a provider Asya Mail knows the bar has no button ("Fastmail's server leads into the network you are in. …"): it is on
   the internet, so somebody else is answering here. The status bar says "Club: the server leads into this network". In the Outbox: "Waiting: “Winter
   training plan”", "mail.example.org leads into this network. It is sent as soon as the server answers again."
 - A network that asks for a sign-in of its own is asked about first.
-- **Refused as everywhere**: a connection without encryption, a certificate nobody vouches for, a private address for a provider my-mail knows, and
+- **Refused as everywhere**: a connection without encryption, a certificate nobody vouches for, a private address for a provider Asya Mail knows, and
   pictures in mail from the user's own network.
 
 Being offline and an account that is already here are §3.3's states.
@@ -3060,41 +3060,41 @@ Being offline and an account that is already here are §3.3's states.
 
 **Account settings…** in the menu of a row or of an account opens a page inside Settings → Accounts: the way back "Accounts" above the title, the
 account's name (20/600), a line 13 `muted` ("club@example.org · Mail server · mail.example.org"), then rows as in §3.18:
-- *any account*: "Your name" ("What others see as the sender."; my-mail fills it in once from the mail the user has sent, when the server doesn't say it), and **"What works with this account"** (14/600), two columns of lines with a check or
+- *any account*: "Your name" ("What others see as the sender."; Asya Mail fills it in once from the mail the user has sent, when the server doesn't say it), and **"What works with this account"** (14/600), two columns of lines with a check or
   a dash ("Mail, folders and flags", "Search on the server", "New mail at once" · "Focused and Other", "Automatic replies", "Calendar and contacts")
-  and "What isn't there is what the server doesn't offer. my-mail leaves those parts out for this account." Where the account has contacts, a switch
-  "Contacts", under it "Show this account's contacts in my-mail. When this is off, they stay on the server." (written with the owner's agreement,
+  and "What isn't there is what the server doesn't offer. Asya Mail leaves those parts out for this account." Where the account has contacts, a switch
+  "Contacts", under it "Show this account's contacts in Asya Mail. When this is off, they stay on the server." (written with the owner's agreement,
   2026-12-24);
 - *a calendar server that doesn't say who sends the invitations* (§3.29; not drawn): "Invitations" ("This server doesn't say who sends them.") with a
-  menu: "Ask each time", "By mail from my-mail", "Tell nobody". If the server says later that it sends them, the row stays while a choice is
+  menu: "Ask each time", "By mail from Asya Mail", "Tell nobody". If the server says later that it sends them, the row stays while a choice is
   remembered, and its line says what the choice means now: "This server now sends them itself. Meetings you invited to by mail stay by mail.", or with
-  "Tell nobody" "This server now sends them itself. New meetings are saved without telling anybody. Before a change to one it already has, my-mail
+  "Tell nobody" "This server now sends them itself. New meetings are saved without telling anybody. Before a change to one it already has, Asya Mail
   asks." If it says that it sends none, "This server now says that it sends none."; while it is being asked or doesn't answer, there is no line under
   a choice that is remembered;
 - *a mail server*: "Servers and password" ("imap and smtp at mail.example.org, encrypted") Change…; "Folders" ("Sent mail in Gesendet, deleted mail in
-  Papierkorb") Change…; "A copy of what you send" with "Put one into Sent" ("my-mail found out that this server keeps none.");
+  Papierkorb") Change…; "A copy of what you send" with "Put one into Sent" ("Asya Mail found out that this server keeps none.");
 - *Gmail*: "Sign-in" ("With an app password") Change…; "Labels in the folder list" ("14 labels, 12 shown") Choose… (its panel: a field "Find a label", the labels
   with their boxes, and under them "Show all" and "Hide all" for those that are listed, disabled where they would change nothing); without an own client a notice:
   "Your own Google client adds the calendar, contacts and automatic replies. Your mail here stays as it is." with "Set it up…". It opens the five
   steps; the account keeps its mail, labels and place, and if it doesn't work out the app password stays.
   - **When the account has a calendar or contacts at a server of its own** (approved by the owner without a drawing, 2026-12-25), the confirmation
-    dialog of §3.12 asks before the steps: **"Your other calendars leave my-mail"** "This account's calendars and contacts come from dav.example.org.
-    With your own Google client they come from Google. Nothing is deleted at dav.example.org, but my-mail doesn't show it in this account any more."
+    dialog of §3.12 asks before the steps: **"Your other calendars leave Asya Mail"** "This account's calendars and contacts come from dav.example.org.
+    With your own Google client they come from Google. Nothing is deleted at dav.example.org, but Asya Mail doesn't show it in this account any more."
     The buttons are **Set it up anyway…** (`negative` text) and **Cancel** (focused; `Esc` too). With only one of the two there (written by the same rules, not yet seen by the owner), title and words name
-    that one ("Your other contacts leave my-mail", "This account's contacts come from …"); at two servers "This account's calendars come from
+    that one ("Your other contacts leave Asya Mail", "This account's contacts come from …"); at two servers "This account's calendars come from
     dav.example.org, and its contacts from cards.example.net. … Nothing is deleted at dav.example.org and cards.example.net, …". Stars that only this computer keeps go with those contacts, and the
     text ends with them when there are some: "2 stars that are only on this computer go with them." ("1 star that is only on this computer goes with
     them."; approved by the owner without a drawing, 2026-12-25). A server or a star that came
     after the answer is asked about at the end of the steps, on a card with the same words (`warning`; Cancel first and focused, no primary button).
-  - **When the change has to wait** (approved by the owner without a drawing, 2026-12-25): my-mail tries by itself for half a minute while the card
+  - **When the change has to wait** (approved by the owner without a drawing, 2026-12-25): Asya Mail tries by itself for half a minute while the card
     says that it is looking at Gmail. Then the card (`info`): **"Not just yet"** "A mail is still on its way, or a change hasn't reached Gmail yet.
-    my-mail changes nothing until that is done." and under it "Nothing was changed. Your app password is still used." The buttons are **Try again**
+    Asya Mail changes nothing until that is done." and under it "Nothing was changed. Your app password is still used." The buttons are **Try again**
     (with the same sign-in) and **Cancel**. A change to the account's own calendars or contacts that hasn't reached their server waits in the same way, and
-    the card names that server: "A change to your calendar or contacts hasn't reached dav.example.org yet. my-mail changes nothing until that is done."
+    the card names that server: "A change to your calendar or contacts hasn't reached dav.example.org yet. Asya Mail changes nothing until that is done."
     (approved by the owner without a drawing, 2026-12-25).
 
 **Calendar and contacts beside a mail server** (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2). After such an account was added,
-my-mail looks for both by itself, without the address and without a password. It asks only when a password would go somewhere new. One toast, once,
+Asya Mail looks for both by itself, without the address and without a password. It asks only when a password would go somewhere new. One toast, once,
 when a server was found that needs a yes: "Rowing club may have a calendar and contacts" (Show). The cards have the size of §3.32's.
 
 | Card | Title and words | Buttons |
@@ -3102,7 +3102,7 @@ when a server was found that needs a yes: "Rowing club may have a calendar and c
 | A server the domain names | "Are your calendar and contacts here?" · "example.org says that they are at **dav.example.net**. Go on only if you know that name: the password of your mail goes there." · a box with Calendar and Contacts, as in §3.34 · "Nothing was sent there yet. Your mail works either way." | Use dav.example.net, Don't use it, "Enter another server" |
 | It doesn't take the mail's password | "dav.example.net wants its own password" · "It didn't accept the password of your mail. Some providers want an app password for the calendar and contacts: look for that word in your account's security settings." · User name, "Password for dav.example.net" · with the lock "The password stays in your system's keyring and goes only to dav.example.net, always encrypted." | Connect, Not now, "Change the server" |
 | Typing a server | "Your calendar and contacts" · "The names stand in your provider's help, under CalDAV and CardDAV." · "Calendar server (CalDAV)", the check box "Contacts are on the same server" (without it the same fields for contacts), User name, Password (placeholder "The one of your mail": empty means that one) · "There is no choice without encryption: a password never travels in the open." | Connect, Cancel |
-| The server sends on to another | "The server names another one" · "dav.example.org sends my-mail on to **cal.example.com**. Go on only if you know that name: your password goes there too." · the box · "Nothing was sent to cal.example.com yet." | Use cal.example.com, Don't use it, "Enter another server" |
+| The server sends on to another | "The server names another one" · "dav.example.org sends Asya Mail on to **cal.example.com**. Go on only if you know that name: your password goes there too." · the box · "Nothing was sent to cal.example.com yet." | Use cal.example.com, Don't use it, "Enter another server" |
 
 If only one of the two was found, title, words and box name that one ("Is your calendar here?", "example.org says that it is at …"). A password
 entered for one is used for the other when both are on that server.
@@ -3110,28 +3110,28 @@ entered for one is used for the other when both are on that server.
 On the account's page each has a row, **Calendar** and **Contacts**. What it says, and its button: "Looking at example.org…"; "None found at
 example.org" (Enter a server…); "Asking dav.example.net…"; "At dav.example.net, with a password of its own", or "with the password of your mail"
 (Change…); and with `warning` "example.org names a server for them. Is it yours?" ("for it" for the calendar; Look at it…), "dav.example.net wants its
-own password" (Enter password), "dav.example.net didn't answer. my-mail tries again by itself." (Try again); "You chose to have none here" (Enter a
+own password" (Enter password), "dav.example.net didn't answer. Asya Mail tries again by itself." (Try again); "You chose to have none here" (Enter a
 server…).
 
 **"Which folder is which?" wasn't answered** while adding (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2): a notice (info) at the
-top of the account's page, until the user has looked: **"Which folder is which?"** "The server doesn't say. my-mail guessed for sent mail, drafts,
+top of the account's page, until the user has looked: **"Which folder is which?"** "The server doesn't say. Asya Mail guessed for sent mail, drafts,
 deleted mail and junk, and nobody has looked at it yet." · Look at them…, which opens the card of §3.34. The row Folders says meanwhile "Guessed: sent
 mail in Gesendet, deleted mail in Papierkorb".
 
 **A password that stopped working** is shown in four places: the `warning` icon and "Enter password" in the folder pane; the bar over the list,
 "iCloud needs a new password to keep up to date." with Enter password; one toast, "iCloud needs a new password"; the status bar. The card says why
-this happens at that provider: "Your iCloud account needs a new password", "Apple no longer accepts the one my-mail has. This happens when you change
+this happens at that provider: "Your iCloud account needs a new password", "Apple no longer accepts the one Asya Mail has. This happens when you change
 your Apple password: it ends all app-specific passwords.", the steps, the field, "Your mail is still here. What you changed meanwhile waits and goes
 to the server afterwards.", **Continue**, Cancel. For other providers there is only the field. One's own Google client: "Google needs you to sign in
-again", "The permission for my-mail was taken back, or it ran out. Your own client is still there: signing in once is enough.", **Sign in with
+again", "The permission for Asya Mail was taken back, or it ran out. Your own client is still there: signing in once is enough.", **Sign in with
 Google**, Cancel, "Use an app password instead".
 
-**Mail nobody can vouch for.** When the connection breaks after a message was handed over, my-mail looks in Sent by itself at once, after 10 s, 1 min
-and 5 min. The Outbox shows meanwhile "Finding out if this was sent…", "The connection to mail.example.org broke at the last moment. my-mail is
+**Mail nobody can vouch for.** When the connection breaks after a message was handed over, Asya Mail looks in Sent by itself at once, after 10 s, 1 min
+and 5 min. The Outbox shows meanwhile "Finding out if this was sent…", "The connection to mail.example.org broke at the last moment. Asya Mail is
 looking in Sent; it does so for five minutes before it asks you." Then it moves to "Needs you": **"We don't know if this was sent"**,
-- when the server may keep no copy: "The connection to mail.example.org broke at the last moment. my-mail did not find it in Sent, but this server may
+- when the server may keep no copy: "The connection to mail.example.org broke at the last moment. Asya Mail did not find it in Sent, but this server may
   not keep a copy. Sending again could deliver it twice." The three buttons are all secondary, because looking may prove nothing;
-- when it keeps copies: "… my-mail did not find it in Sent, where example.net keeps a copy, so it was probably not sent. Sending again could still
+- when it keeps copies: "… Asya Mail did not find it in Sent, where example.net keeps a copy, so it was probably not sent. Sending again could still
   deliver it twice." "Look in Sent again" is primary.
 
 Two ends that are certain: "Sent. The copy is missing.", "It was sent, but mail.example.org didn't take the copy for Sent. This one is on this
@@ -3141,7 +3141,7 @@ lena.fischer@example.org: no such address. Nobody received it." (Open).
 ### 3.36 Gmail in the main window (drawn and approved on 2026-12-23, board Acc3Living)
 
 - **Folders** in Gmail's own words, as the server gives them: Inbox, Drafts, Sent, All Mail, Spam, and "Bin" or "Trash", whichever the server says.
-  my-mail's own sentences call them the same. Under them the heading "Labels" (12/500 `muted`), then the labels with their dot (`categoryDot`), nested
+  Asya Mail's own sentences call them the same. Under them the heading "Labels" (12/500 `muted`), then the labels with their dot (`categoryDot`), nested
   ones indented.
 - **A label is a category on a message**: dot and name, "+1" in the list, chips with × in the reading pane ("Remove the label Family") and a chip
   **Label** with a plus sign. A label and a category never appear together. The picker is §3.13's with the other word: "Find or make a label", "New
@@ -3202,14 +3202,14 @@ number" under them (the second approved without a drawing, 2026-12-25); then chi
 - Somebody in two accounts: "This person is in Work and in Personal. Changes go to both; an address or number stays where it is."
 - Changed elsewhere meanwhile: "Changed on your phone meanwhile: the mobile number is now +49 30 5550 0177." with "Take that over" and "Keep mine".
 - Mistakes under the field ("The end is missing: it looks like name@example.com."; "Give the contact a name or an address."). `Esc` and Cancel ask
-  nothing: "Changes discarded" (Undo). Fields my-mail doesn't know are kept as they are at the server.
+  nothing: "Changes discarded" (Undo). Fields Asya Mail doesn't know are kept as they are at the server.
 
 **States.** First load: circles and bars, "Getting your contacts… · Work". None: "No contacts yet", "Add somebody, or open a message and press the
-sender's name.", New contact. No account with contacts (such as Gmail with an app password): "None of your accounts keeps contacts", "my-mail still
+sender's name.", New contact. No account with contacts (such as Gmail with an app password): "None of your accounts keeps contacts", "Asya Mail still
 suggests the people you write to. They come from your mail on this computer.", "Add a contacts account". Offline: everything can be changed, the
 offline sign on what waits, "Offline · changes are kept" and "1 change waiting". Not saved: the red sign on the row and "Couldn't save Mateo Ortiz.
 Google didn't answer." (Try again). Deleting asks nothing: "Deleted Oskar Falk" (Undo). An account from before contacts: a notice in the list, "Your
-contacts are not here yet", "my-mail needs one more permission from Microsoft to show your contacts. Your mail goes on as before.", **Allow
+contacts are not here yet", "Asya Mail needs one more permission from Microsoft to show your contacts. Your mail goes on as before.", **Allow
 contacts**, "Not now" (gone until the account's page is opened).
 An account that needs its sign-in: the same notice with "Sign in again to keep the contacts of Work up to date." and Sign in, as over the calendar;
 without any contacts yet it is the page.
@@ -3261,8 +3261,8 @@ the approved category picker (§3.13), nothing new in the look.
 | Changed elsewhere, found out while saving | "Changed somewhere else meanwhile: the mobile number is now +49 30 5550 0177." |
 | The company directory before a search | "Type a name and press Enter." |
 | The directory has more than it gives | "There are more. Type more of the name." |
-| The directory's permission was not given | "my-mail may not search Example Ltd yet." **Try again** |
-| Two cards become one, and one holds what my-mail doesn't know | "Some details that my-mail can't show are only on the card that goes. They are deleted with it." |
+| The directory's permission was not given | "Asya Mail may not search Example Ltd yet." **Try again** |
+| Two cards become one, and one holds what Asya Mail doesn't know | "Some details that Asya Mail can't show are only on the card that goes. They are deleted with it." |
 | A change that failed is given up | "Discard this change", in More |
 | Undo came too late for a deletion | "Oskar Falk is already deleted at Google." |
 
@@ -3272,7 +3272,7 @@ nothing new in the look.
 | Where | Words |
 | --- | --- |
 | Toasts | "Lena Fischer is no longer in Favourites", "2 people are no longer in Favourites", "Took 1 person out of Platform team", "Changed who is in Platform team", "Made the group Platform team", "The group is called Platform team now", "Lena Fischer is one contact now" |
-| Something can't be done | "That contact is not there any more.", "This address book can only be read.", "This account has no groups.", "There is already a group called Board here.", "Give the group a name.", "That is no email address.", "The account can't keep this.", "my-mail couldn't write this on your computer.", "They are already deleted at Google." |
+| Something can't be done | "That contact is not there any more.", "This address book can only be read.", "This account has no groups.", "There is already a group called Board here.", "Give the group a name.", "That is no email address.", "The account can't keep this.", "Asya Mail couldn't write this on your computer.", "They are already deleted at Google." |
 | A change that stopped | "Couldn't find out if this was done: delete Oskar Falk. Google didn't answer.", "Couldn't save Mateo Ortiz. The address book is not there any more.", "Changed somewhere else meanwhile: the note is another one." |
 | Empty places | "No favourites yet" with "The star beside a name puts somebody here."; "Nobody is in this group"; "Nobody here" with "Everybody you wrote to is in your contacts."; "Your contacts come when you're back online."; when the server doesn't answer "Your contacts come when it does." |
 | The directory | "Example Ltd doesn't let its directory be searched.", "Example Ltd's directory didn't answer." (Try again) |
@@ -3287,7 +3287,7 @@ The offline sign and "changes are waiting to be saved" are there only while an a
 
 ### 3.39 Reading signed and encrypted mail (drawn and approved on 2026-12-23, board Sec1Reading)
 
-**Words.** "Encrypted", "signed", "key" and "certificate" are the only ones; "S/MIME" and "OpenPGP" stand only in the details. my-mail chooses which
+**Words.** "Encrypted", "signed", "key" and "certificate" are the only ones; "S/MIME" and "OpenPGP" stand only in the details. Asya Mail chooses which
 of the two is used.
 
 **In the list** a protected message has a lock with the other marks. One that has not been opened and hides its subject says "Encrypted message" and
@@ -3303,11 +3303,11 @@ and wasn't changed on the way.", "Who wrote to whom, and when, can still be seen
 | Case | Marks | A notice over the text (§2.16) |
 | --- | --- | --- |
 | In order | lock "Encrypted"; check "Signed by Priya Raman" (either or both) | none |
-| A key seen for the first time | key "Signed, key not checked" | key icon: "This is the first signed message from Mateo. Compare the key once, and my-mail tells you if it ever changes." · Compare the key…, Later |
+| A key seen for the first time | key "Signed, key not checked" | key icon: "This is the first signed message from Mateo. Compare the key once, and Asya Mail tells you if it ever changes." · Compare the key…, Later |
 | Another key than before, after it was compared | `warning` "Signed with a new key" | **"Mateo's key has changed"** "Until 3 December Mateo used another key, which you had compared. Ask them, by phone and not by answering, before you trust this message." · Compare the key…, Show both keys |
 | Changed on the way | `warning` "Signature doesn't match" | **"This is not exactly what was signed"** "The message was changed after Nadia signed it. A mailing list that adds a footer does that, and so does somebody who tampers with it." · What does this mean? (Nadia is named only when the key that is said to have signed bears her address; otherwise "after it was signed": a signature that does not fit proves no signer.) |
 | Signed by somebody else | `negative` "Signed by somebody else" | **"The sender and the signature don't match"** "It says it is from Priya Raman, but the signature belongs to p.raman@example.net. Don't answer, pay or open files before you have asked Priya." · Move to Junk, Show the certificate |
-| One's key is locked (only for those who chose to be asked) | "Encrypted" | **"Unlock your key to read this"**, "Passphrase of your key", **Unlock**, the check box "Keep it unlocked until my-mail closes" |
+| One's key is locked (only for those who chose to be asked) | "Encrypted" | **"Unlock your key to read this"**, "Passphrase of your key", **Unlock**, the check box "Keep it unlocked until Asya Mail closes" |
 | No key for it here | "Encrypted" | **"This message can't be read here"** "It was encrypted for a key that isn't on this computer. If you used encryption on another computer or in another program, bring the key here from its backup." · Bring in a key…, Ask Mateo to send it again |
 | Encrypted for a part of one's key that is kept elsewhere (2026-12-23, not drawn, approved by the owner, 2026-12-24) | "Encrypted" | **"This message can't be read here"** "It was encrypted for a part of your key that is kept somewhere else, perhaps on a smart card. Read it in the program that has that part, or bring in the whole key." · Bring in a key… |
 | Pictures from the internet | as above | "Pictures from the internet are never shown in encrypted mail. Attached pictures are." There is no button for it and no "always" |
@@ -3320,18 +3320,18 @@ approved by the owner, 2026-12-24):
 | --- | --- | --- | --- |
 | Signed for other readers | `warning` "Signed for somebody else" | "Mateo signed this for somebody else, not for you. Somebody may have passed it on, so don't take it as written to you." · What does this mean?, Show the key | "The signature fits, but it names the keys it was made for, and none of them is yours." |
 | One compared the key, and it isn't the sender's | `negative` "Not Mateo's key" | **"This isn't Mateo's key"** "You compared it, and it wasn't the one Mateo has. Somebody else may be writing in Mateo's name. Don't answer, pay or open files before you have asked Mateo." · Move to Junk, Compare again… | "You found that this key isn't Mateo's." |
-| Perhaps withdrawn, and it can't be checked | `warning` "Key may be withdrawn" | **"Mateo's key may have been withdrawn"** "Somebody Mateo allowed to withdraw it seems to have done so. Their key isn't on this computer, so my-mail can't check it: it may be true, or made up. Until then this signature doesn't count. Ask Mateo, by phone and not by answering." · Add a key from a file…, Show the key | "Withdrawn in somebody else's name, not checked." |
+| Perhaps withdrawn, and it can't be checked | `warning` "Key may be withdrawn" | **"Mateo's key may have been withdrawn"** "Somebody Mateo allowed to withdraw it seems to have done so. Their key isn't on this computer, so Asya Mail can't check it: it may be true, or made up. Until then this signature doesn't count. Ask Mateo, by phone and not by answering." · Add a key from a file…, Show the key | "Withdrawn in somebody else's name, not checked." |
 | Seen before, never compared | key "Signed, key not checked" | none; the first message asked already | "The same key as in earlier messages from Mateo. That it is Mateo's only comparing shows." Compare the key… |
 | A certificate in order, not looked up whether it was withdrawn: **the usual case, and no warning** | check "Signed by Priya Raman" | none | "Whether the certificate was withdrawn wasn't looked up, because opening a message asks nobody." Look it up |
 
 - With a certificate the words say "certificate" in place of "key".
 - **"Mateo signed this…" may be said only when the key bears the sender's address.** If it bears another one, "Signed by somebody else" comes first;
-  if my-mail can't tell, the sentence is "This was signed for somebody else, not for you."
+  if Asya Mail can't tell, the sentence is "This was signed for somebody else, not for you."
 - A key that wasn't compared stays so in these cases too: the details add "Nobody has compared this key yet."
 - "Look it up" asks the authority that issued the certificate, only on this press. It can then tell that somebody looked; the tooltip says so: "Asks
   Example Ltd's authority over the internet." Afterwards: "Not withdrawn, looked up today at 09:41." A file that isn't the authority's, or is older
-  than the one my-mail has, is no answer: then it says that it couldn't be checked, as without a connection, and "Look it up" stays. If the certificate
-  was withdrawn, my-mail remembers that: it is said of every message from then on, without another press.
+  than the one Asya Mail has, is no answer: then it says that it couldn't be checked, as without a connection, and "Look it up" stays. If the certificate
+  was withdrawn, Asya Mail remembers that: it is said of every message from then on, without another press.
 - **The subject is the one that was signed.** A server can write another one on a message, and beside "Signed by Priya Raman" it would be taken
   for hers. So with a good signature, and in every encrypted message, the subject inside is shown: in the reading pane and the title of its
   window, in the list, the search, the notifications and the undo toasts, in answers and in the names of saved files. Nothing is explained,
@@ -3347,11 +3347,11 @@ all but the last two end with "Treat it like a message without a signature."
 
 | Case | Marks | In the details |
 | --- | --- | --- |
-| The key isn't here | key "Signed, key not known" | "my-mail doesn't have the key this was signed with, so it can't tell who signed it." · Find a key… (§3.40) |
+| The key isn't here | key "Signed, key not known" | "Asya Mail doesn't have the key this was signed with, so it can't tell who signed it." · Find a key… (§3.40) |
 | Too weak | `warning` "Signature can't be checked" | "It was signed in an old way that can be forged today." |
-| A way my-mail doesn't know | the same | "It was signed in a way my-mail doesn't know." |
+| A way Asya Mail doesn't know | the same | "It was signed in a way Asya Mail doesn't know." |
 | Damaged | the same | "The signature is damaged." |
-| Too large | the same | "The message is too large for my-mail to check its signature." |
+| Too large | the same | "The message is too large for Asya Mail to check its signature." |
 | Nothing can be checked on this computer | the same | "Encryption doesn't work on this computer, and without it no signature can be checked." · Encryption settings… (§3.41) |
 | The key had ended | `warning` "Signed with a key that had ended" | "Mateo's key ended on 1 December, and this was signed after that. If it matters, ask Mateo, by phone and not by answering." |
 | The key was withdrawn | `warning` "Signed with a withdrawn key" | below |
@@ -3370,7 +3370,7 @@ all but the last two end with "Treat it like a message without a signature."
 - *Heard as*: "Signed, key not known. Button, opens details", and so on, never with "in order".
 
 **Which key?** (accepted by the owner without a drawing, 2026-12-23). A sender can hide whom a message is for. When it may be several of one's keys,
-the message stays closed behind a notice with the key icon: "This message doesn't say which of your keys it is for. Which one should my-mail try?"
+the message stays closed behind a notice with the key icon: "This message doesn't say which of your keys it is for. Which one should Asya Mail try?"
 - **The choices**: a round button and two lines for each key that is possible: "Club · alex@example.net", under it 12 `muted` "Made on 3 December
   2026", "Older key, until 1 May 2026"; where two would read alike, the last two groups of the fingerprint too (`mono`). The key of the account that
   got the message is first and chosen.
@@ -3394,10 +3394,10 @@ be. Subject, sender and date are shown as they are outside. The message counts a
 | The keyring is open, but the passphrase isn't in it | `warning` **"Your key can't be unlocked"** "Its passphrase is no longer in your system's keyring. Bring the key in again, from its backup or from another program that has it. Without one of them its messages stay closed." · Bring in a key… |
 | Encryption doesn't work on this computer | `warning` **"This message can't be opened now"** "Encryption doesn't work on this computer. The message itself is unchanged." · Try again, Encryption settings… |
 | Nothing would show that it was changed | `warning` **"This message can't be opened"** "It was encrypted in an old way that doesn't show whether somebody changed it. Opening it could give its text away. Ask Mateo to send it in a newer way." · Ask Mateo to send it again |
-| Encrypted with a passphrase, not for a key | **"This message can't be opened"** "It was encrypted with a passphrase, and my-mail opens only what is encrypted for your key. Ask Mateo to use your key." · Ask Mateo to send it again |
+| Encrypted with a passphrase, not for a key | **"This message can't be opened"** "It was encrypted with a passphrase, and Asya Mail opens only what is encrypted for your key. Ask Mateo to use your key." · Ask Mateo to send it again |
 | Only GnuPG reads it | **"This message can't be opened"** "It was made in a way only GnuPG reads. Save it as a file and open it there, or ask Mateo to send it in another way." · Save as file…, Ask Mateo to send it again |
-| Another way my-mail doesn't know | **"This message can't be opened"** "It was encrypted in a way my-mail doesn't know. Open it in the program that Mateo suggests, or ask for it in another way." · Save as file…, Ask Mateo to send it again |
-| Too large | **"This message can't be opened"** "It is too large for my-mail to open safely. Ask Mateo to send it in parts." · Save as file…, Ask Mateo to send it again |
+| Another way Asya Mail doesn't know | **"This message can't be opened"** "It was encrypted in a way Asya Mail doesn't know. Open it in the program that Mateo suggests, or ask for it in another way." · Save as file…, Ask Mateo to send it again |
+| Too large | **"This message can't be opened"** "It is too large for Asya Mail to open safely. Ask Mateo to send it in parts." · Save as file…, Ask Mateo to send it again |
 | Encrypted inside of encrypted, too often | `warning` **"This message can't be opened"** "It is encrypted many times over, one inside the other. Ordinary mail isn't made like that, so be careful with it." |
 
 - The icon is the info icon where none is named. "Ask Mateo to send it again" opens a new mail with the words filled in and sends nothing by itself.
@@ -3428,7 +3428,7 @@ announced when it changes:
 | On, everybody has a key | lock "Only Priya, Lena and you can read the text and files. The subject stays readable on the way." (the second sentence with a certificate; with a key the subject is hidden) | – |
 | Off, everybody has a key; once for each message | lock "Mateo and Nadia can both read encrypted mail." | Encrypt, × ("Don't encrypt this message") |
 | An answer to an encrypted message, switched off | warning "The message you answer was encrypted. Its text is below yours and would now go out readable." | Encrypt, Remove the quote |
-| Somebody has no key | warning "my-mail has no key for Paul Novak, so Paul couldn't read this." | Find a key…, Send without encryption |
+| Somebody has no key | warning "Asya Mail has no key for Paul Novak, so Paul couldn't read this." | Find a key…, Send without encryption |
 | Bcc | lock "All 8 can read it. Priya gets a separate copy, so nobody sees that Priya got it." | – |
 
 - The chips have a lock, or a `warning` sign; read as "Paul Novak, no key, can't read this encrypted".
@@ -3441,9 +3441,9 @@ announced when it changes:
   be encrypted." · "Send anyway" (`negative`), **Don't send**, which has the keyboard; `Esc` is Don't send too, and the answers have the
   keyboard again. It stands where it was asked for: over the
   reading pane, in the message's or the event's own window. Several people: "… to Mateo Silva and Lena Fischer, but …", more than three "… to Mateo Silva,
-  Lena Fischer and 2 more, but …". When nobody can find out whether they are marked, they count as marked: "my-mail can't find out whether you always
+  Lena Fischer and 2 more, but …". When nobody can find out whether they are marked, they count as marked: "Asya Mail can't find out whether you always
   encrypt to Mateo Silva, and mails about meetings can't be encrypted." The yes is for these people and this mail alone. For a moment after it opened
-  "Send anyway" does nothing, so that a double click on Accept can't answer it. What my-mail would have written by itself is in §3.29.
+  "Send anyway" does nothing, so that a double click on Accept can't answer it. What Asya Mail would have written by itself is in §3.29.
 - Drafts of such a message are saved encrypted for oneself, here and at the server; so is what was sent. On another computer with the same key such a
   draft opens for writing as any other, with Encrypt on. At Microsoft one that is larger than about 3 MB stays on this computer, as its save state says;
   so does one that is only signed.
@@ -3457,11 +3457,11 @@ sends nothing and moves the focus into the bar.
 | The same, with oneself | "Priya has a certificate, and your account has a key. One message can't be encrypted for both." | Find a key…, Send without encryption |
 | A key that took the place of a compared one, or came by itself with a mail where another key was already: whoever writes a mail chooses the key in it | "Mateo has a new key that nobody has compared. If it isn't Mateo's, somebody else could read this." | Compare the key…, Encrypt with it anyway |
 | Too large at Microsoft; said while files are added | "Too large to encrypt: Microsoft takes about 2 MB of files in an encrypted message." | Remove a file (the focus goes to the files), Send without encryption |
-| The keyring is locked, or one's key | "To encrypt, my-mail needs your system's keyring, and it is locked." · "To encrypt, unlock your key." Encrypt stays off until it is | Unlock… (one's key: the passphrase as in §3.39) |
-| No keyring runs | "To encrypt, my-mail needs your system's keyring, and none is running." | Try again |
+| The keyring is locked, or one's key | "To encrypt, Asya Mail needs your system's keyring, and it is locked." · "To encrypt, unlock your key." Encrypt stays off until it is | Unlock… (one's key: the passphrase as in §3.39) |
+| No keyring runs | "To encrypt, Asya Mail needs your system's keyring, and none is running." | Try again |
 | Encryption doesn't work on this computer | "Encryption doesn't work on this computer, so this can't be encrypted." | Encryption settings…, Send without encryption |
-| The draft can't be saved encrypted | "Your latest changes aren't saved: my-mail can't encrypt this draft now, and doesn't save it readable. They are only in this window, so keep it open." The save state says "Couldn't save"; it is tried again by itself | Try again |
-| A readable version is still at the server, after Encrypt was switched on | "An earlier version of this draft, not encrypted, is still in Drafts at Microsoft. my-mail removes it as soon as it can." | – |
+| The draft can't be saved encrypted | "Your latest changes aren't saved: Asya Mail can't encrypt this draft now, and doesn't save it readable. They are only in this window, so keep it open." The save state says "Couldn't save"; it is tried again by itself | Try again |
+| A readable version is still at the server, after Encrypt was switched on | "An earlier version of this draft, not encrypted, is still in Drafts at Microsoft. Asya Mail removes it as soon as it can." | – |
 
 **The quote in an answer** to an encrypted message (2026-12-24; the first case drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2; the
 others not drawn, approved by the owner, 2026-12-24), as a notice above it:
@@ -3478,7 +3478,7 @@ others not drawn, approved by the owner, 2026-12-24), as a notice above it:
 | --- | --- |
 | Many can read it, off | "Mateo, Lena and Priya can all read encrypted mail." · "All 5 can read encrypted mail." |
 | Several in Bcc | "… Priya and Lena get separate copies, so nobody sees that they got it." |
-| Several without a key | "my-mail has no key for Paul Novak, Lena Fischer and 2 more, so they couldn't read this." |
+| Several without a key | "Asya Mail has no key for Paul Novak, Lena Fischer and 2 more, so they couldn't read this." |
 | Several new keys | "Mateo and Lena have new keys that nobody has compared. …" · Encrypt with them anyway |
 | One's own account has the certificate | "Mateo has a key, and your account has a certificate. One message can't be encrypted for both." |
 | The account's only key is gone | "This account has no key, so this can't be encrypted." |
@@ -3501,14 +3501,14 @@ In a narrow window Encrypt is the lock alone with its chevron, and the lock's to
 **An answer to a message that hides its subject** says "Re: Encrypted message" (or "Fw:") wherever others could read the real one: without Encrypt, and
 with S/MIME. It has the real subject as soon as it goes in a way that hides it, too. What the user types there while it can be read is kept.
 
-**While my-mail can't find out whether somebody is marked "Always encrypt"**, Encrypt goes on by itself and Send waits, with the bar that says what is wrong.
+**While Asya Mail can't find out whether somebody is marked "Always encrypt"**, Encrypt goes on by itself and Send waits, with the bar that says what is wrong.
 
-**my-mail was closed while Send still waited to know whether a mail goes encrypted** (approved by the owner without a drawing, 2026-12-25): the mail
+**Asya Mail was closed while Send still waited to know whether a mail goes encrypted** (approved by the owner without a drawing, 2026-12-25): the mail
 isn't sent and is a draft again. At the next start a toast with the warning icon says so, once, and stays until it is answered: "“Lunch” wasn't sent:
-my-mail was closed before it knew whether to encrypt it. It is in Drafts." · **Open**. Without a subject: "A message wasn't sent: …". Of several, one is
+Asya Mail was closed before it knew whether to encrypt it. It is in Drafts." · **Open**. Without a subject: "A message wasn't sent: …". Of several, one is
 told at each start, as a toast takes the place of the one before.
 
-**A draft that another program encrypted** isn't opened for writing (approved by the owner, 2026-12-25): "This draft was encrypted by another program, so my-mail
+**A draft that another program encrypted** isn't opened for writing (approved by the owner, 2026-12-25): "This draft was encrypted by another program, so Asya Mail
 can't open it for writing.", as an error toast. One that another program signed is opened as a copy, and the original stays.
 
 **"Find a key…"** (dialog, 540, padding 20 22): "Find a key for Paul Novak", "Asking tells these places that you are looking for
@@ -3527,7 +3527,7 @@ with this message."
 | One didn't answer, the other has none | "keys.openpgp.org has no key for Paul. example.com didn't answer, so there may still be one." (or the other way round) |
 | Neither answered | "Neither example.com nor keys.openpgp.org answered. There may still be a key for Paul." |
 | Asked too often | "keys.openpgp.org was asked too often. Look again in a few minutes." |
-| An answer that is none | "example.com sent an answer my-mail can't use. There may still be a key for Paul." |
+| An answer that is none | "example.com sent an answer Asya Mail can't use. There may still be a key for Paul." |
 | A key was found, one place didn't answer | the offer as above, and under it "example.com didn't answer." |
 
 **A key was found, but it is over** (2026-12-23; not drawn, approved by the owner, 2026-12-24). It is never offered. The row says so with the info
@@ -3539,7 +3539,7 @@ icon in `textSoft`, and "Ask Paul for the key" is the way on:
 | It was withdrawn, at one place at least | "Paul's key was withdrawn on 1 December, says keys.openpgp.org. Ask Paul for the new one." (without the date when there is none). No other copy of this key is offered |
 | It isn't for encrypting | "Paul's key at example.com can't be used for encrypted mail. Ask Paul for another one." |
 | It ended at the domain, and the list has the same key renewed | **the renewed copy is offered**: "Found a key for Paul Novak at keys.openpgp.org", under it "Renewed until 1 December 2028. The copy at example.com is older and ended on 1 December." · Use it |
-| The same, but it can't be told which copy is newer | "Paul's key at example.com ended on 1 December. keys.openpgp.org has a copy that hasn't ended, and my-mail can't tell which is newer. Ask Paul." Nothing is offered |
+| The same, but it can't be told which copy is newer | "Paul's key at example.com ended on 1 December. keys.openpgp.org has a copy that hasn't ended, and Asya Mail can't tell which is newer. Ask Paul." Nothing is offered |
 
 - A renewal is signed with the key itself, so where it was found doesn't matter, only that it is the later word. A withdrawal counts wherever it
   stands.
@@ -3548,7 +3548,7 @@ icon in `textSoft`, and "Ask Paul for the key" is the way on:
 
 **It didn't work**: the message stays, whole and unsent, with a notice over its text: "Not sent: your certificate has ended" ("Your certificate for
 alex.morgan@example.com ended on 14 December. Get a new one from your company, or send this without signing.", Bring in a certificate…, Send without
-signing); "Mateo can't get encrypted mail at the moment" ("Mateo's key ended on 1 December. my-mail asks for a newer one before you send.", Look for a
+signing); "Mateo can't get encrypted mail at the moment" ("Mateo's key ended on 1 December. Asya Mail asks for a newer one before you send.", Look for a
 newer key). Toast: "Couldn't find a key for Paul Novak. The message is kept in Drafts." (Open).
 
 **It waits in the Outbox** (2026-12-24; not drawn, approved by the owner, 2026-12-24), under "Needs you", never sent readable instead:
@@ -3568,16 +3568,16 @@ alex.morgan@example.com" / "Certificate from Example Ltd, until 4 March 2028" (M
 comes from you. Some programs show a file “signature.asc”. Until it is sent, a signed draft stays on this computer.", off) and "Offer to encrypt when
 everybody can read it" (on). With the first on, a message from an account with a key is signed by itself; the menu beside Encrypt says so ("Sign only"),
 Encrypt itself is off and a second press goes back to signed, as "Send without encryption" does. When the key can't be used, Send stops at the bar with "Send
-without signing", or "my-mail can't look at your keys now, so this can't be signed." (Try again, Send without signing). "Neither" in the menu counts for that
+without signing", or "Asya Mail can't look at your keys now, so this can't be signed." (Try again, Send without signing). "Neither" in the menu counts for that
 message. Mails about meetings are never signed. With the second off, the bar with "Encrypt" doesn't come; everything else stays. *On this computer*: "Ask for
-the passphrase" (Never, After 15 minutes, When my-mail starts, Every time; "Otherwise the keyring of your computer keeps it"); the switch "Find
+the passphrase" (Never, After 15 minutes, When Asya Mail starts, Every time; "Otherwise the keyring of your computer keeps it"); the switch "Find
 encrypted mail by its text" (off); "People's keys" with their number and Show.
 
 **"What it can't do"** opens under "What does encrypting do?" and once with the first key: "Hide who wrote to whom, when, and how much. Mail servers
 need that." · "Hide blind copies from your own mail server. The copy in your Sent folder can name them too." · "Hide the subject in every program. With a key it is hidden, with a certificate it isn't." · "Protect what the others do with it. They
-can pass it on." · "Help when a key is lost. Without its backup, encrypted mail stays closed, for my-mail too." · "Be found by its text, unless you
+can pass it on." · "Help when a key is lost. Without its backup, encrypted mail stays closed, for Asya Mail too." · "Be found by its text, unless you
 allow that here." · "Be read on your phone or in the browser, unless your key is there as well." · "What you wrote before you switched Encrypt on may
-stay on this computer's disk for a while, though my-mail deletes it." · "Mails about meetings, such as invitations and
+stay on this computer's disk for a while, though Asya Mail deletes it." · "Mails about meetings, such as invitations and
 answers, can't be encrypted." (the last two approved by the owner without a drawing, 2026-12-25)
 
 **The first key**, three steps in a dialog (404 × 440, radius 12, padding 24, title 18/600, buttons at the bottom):
@@ -3604,7 +3604,7 @@ nothing is saved until it is changed:
 | digits alone, fewer than 20: a phone number, a date ("+90 532 748 19 62"; 2026-12-26) | "A number alone is easy to guess. Use four or five words that don't belong together." |
 
 It comes when the field is left or the button is pressed, never while one types, and goes as soon as it no longer holds. The button then moves the
-focus into the field. It is announced and is the field's description. Only these are looked for, on this computer; there is no meter, because my-mail
+focus into the field. It is announced and is the field's description. Only these are looked for, on this computer; there is no meter, because Asya Mail
 can't measure how good a passphrase is.
 
 **A file from elsewhere**: "Bring in a certificate", the file with "Certificate with its key", "Password of the file" ("That isn't the password of
@@ -3617,14 +3617,14 @@ announced.
 | Case | Words |
 | --- | --- |
 | Damaged or altered | "This file is damaged, or was changed after it was saved. Save it again in the program it comes from." |
-| Far too large, or its password would take far too long to try | "This file asks for far more than a key needs, so my-mail stopped. Nothing was taken from it." |
-| A key of a kind my-mail can't use | "my-mail can't use this kind of key (DSA)." (without the brackets when the kind has no name) |
-| A certificate file protected in an unknown way | "This file is protected in a way my-mail doesn't know. Save it again in the program it comes from." |
+| Far too large, or its password would take far too long to try | "This file asks for far more than a key needs, so Asya Mail stopped. Nothing was taken from it." |
+| A key of a kind Asya Mail can't use | "Asya Mail can't use this kind of key (DSA)." (without the brackets when the kind has no name) |
+| A certificate file protected in an unknown way | "This file is protected in a way Asya Mail doesn't know. Save it again in the program it comes from." |
 | The private key is kept elsewhere | "The private key isn't in this file. It is kept somewhere else, perhaps on a smart card." |
-| Parts of a key left out | **"Your key is here, without one of its parts"** "my-mail can't use that part (ElGamal). A backup made here doesn't have it, so keep the old file." ("without 2 of its parts") |
+| Parts of a key left out | **"Your key is here, without one of its parts"** "Asya Mail can't use that part (ElGamal). A backup made here doesn't have it, so keep the old file." ("without 2 of its parts") |
 | Keys in a certificate file left out | **"1 key was left out"** "Its certificate isn't in the file.", "Its kind isn't for mail (DSA)." or "It is damaged, or its length isn't right for a key." Then "Keep the old file." When nothing else was in it: **"No key could be taken from this file"** with the same reasons |
 | The part for renewing is kept elsewhere | "This key can't be renewed or withdrawn here, because the part for that is kept somewhere else. Do it there, then bring the key in again." It stands in Manage too, where Ends has no Change |
-| The part that opens mail is kept elsewhere, or one of several | **"Not all mail for this key can be read here"** "The part that opens it is kept somewhere else, perhaps on a smart card. my-mail doesn't give this key to others and doesn't use it for mail to you." · Bring in the whole key… In the account's row: "Key without the part for reading mail" (Manage) |
+| The part that opens mail is kept elsewhere, or one of several | **"Not all mail for this key can be read here"** "The part that opens it is kept somewhere else, perhaps on a smart card. Asya Mail doesn't give this key to others and doesn't use it for mail to you." · Bring in the whole key… In the account's row: "Key without the part for reading mail" (Manage) |
 | The part that signs is kept elsewhere | "This key can't sign here, because the part for that is kept somewhere else." · Bring in the whole key… |
 | A backup of a key that isn't all here | under "Save again…": "Not the whole key: one part is kept somewhere else." |
 
@@ -3638,18 +3638,18 @@ nobody loses the line on the telephone; ten groups stay two lines of five. "Anot
 same." (12 `muted`). In a narrow window and at 150 % text both forms fit without another break; only the buttons wrap. A screen reader reads line by
 line: "Line 1 of 4: 3, F, A, 9. …". "Show the key" and "Show both keys" use the same lines.
 
-**One's own key** (Manage): Made (Show the key), Backup (Save again…), Ends ("3 December 2028. my-mail renews it before.", Change), Older keys ("1,
+**One's own key** (Manage): Made (Show the key), Backup (Save again…), Ends ("3 December 2028. Asya Mail renews it before.", Change), Older keys ("1,
 for reading old mail", Show), **Remove…**, Close. **Removing asks**, as nothing can bring it back: "Remove the key for Personal?", "At least 214
 encrypted messages can be read only with this key. There may be more that you haven't opened here. Without it they stay closed, on this computer and
-everywhere else.", "A backup was saved on 3 December. my-mail can't see whether you still have it." **Keep the key** (primary, focused), "Save a
+everywhere else.", "A backup was saved on 3 December. Asya Mail can't see whether you still have it." **Keep the key** (primary, focused), "Save a
 backup…", Remove (`negative` text).
 
 **The number is never the whole one** (2026-12-26; it replaces the exact number of the board, and the words of 2026-12-24 for when not every message is on
 this computer): a message that was never opened here doesn't say which key it needs, wherever it lies, so the question always says "At least". For one:
 "At least 1 encrypted message can be read only with this key. There may be more that you haven't opened here. Without it, it stays closed, on this
-computer and everywhere else." With none found: "my-mail found no message that needs this key, but there may be some that you haven't opened here."
+computer and everywhere else." With none found: "Asya Mail found no message that needs this key, but there may be some that you haven't opened here."
 Each key counts what was opened with it, older ones for themselves. The question is there at once and doesn't wait for the number: until it comes, or when
-it can't be read, it says "Without its backup, encrypted mail stays closed, for my-mail too." When it comes only that sentence changes, the keyboard stays
+it can't be read, it says "Without its backup, encrypted mail stays closed, for Asya Mail too." When it comes only that sentence changes, the keyboard stays
 on "Keep the key", and a screen reader hears the new sentence.
 
 **The passphrase is gone from the keyring** (2026-12-24; not drawn, approved by the owner, 2026-12-24): in the account's row, with `warning`, "Your
@@ -3673,7 +3673,7 @@ again."
 the right the state: check "Vouched for by Example Ltd", "Compared on 9 November"; key "Not compared"; `warning` "New key, not compared", "Ended on 1
 December". "Keys come here by themselves from signed messages. They are also on each person's card in Contacts." One person: "New key" ("First seen
 today at 09:41", Compare…), "Older key" ("Compared on 20 October, used until 3 December", Show), the switch "Always encrypt to Mateo", "Until you
-compare the new key, my-mail asks before it encrypts to Mateo.", "Save as a file…", Remove.
+compare the new key, Asya Mail asks before it encrypts to Mateo.", "Save as a file…", Remove.
 
 **Around People's keys** (2026-12-25; not drawn, approved by the owner, 2026-12-25). The list is one Tab stop: the
 arrows, Home, End and the page keys move, Enter opens a person, Delete takes a company's trust back. Nothing on these pages asks a server.
@@ -3696,18 +3696,18 @@ arrows, Home, End and the page keys move, Enter opens a person, Delete takes a c
 
 **An answer belongs to the dialog that asked** (2026-12-25; the words of these toasts approved by the owner, 2026-12-25). What fails is said in
 its own dialog. When that is closed, a toast says what it was, whatever is open by then: "It couldn't be saved that this isn't Mateo's key. The disk
-is full.", "… that this is Mateo's key. …", "… that you trust Example Ltd's certificate. …". A key that was refused counts as refused until my-mail
+is full.", "… that this is Mateo's key. …", "… that you trust Example Ltd's certificate. …". A key that was refused counts as refused until Asya Mail
 ends, also when that couldn't be saved. "Trust Example Ltd's certificate?" never takes the place of an open dialog: it comes when that is closed.
 
-**A damaged file with keys** (2026-12-25; not drawn, approved by the owner, 2026-12-25). When my-mail can't read all of the file its keys are in,
+**A damaged file with keys** (2026-12-25; not drawn, approved by the owner, 2026-12-25). When Asya Mail can't read all of the file its keys are in,
 it goes on with what it could read and keeps the damaged file. It never deletes one by itself.
 
 | Where | Words |
 | --- | --- |
-| On the page, as long as the file is there: a notice with the info icon, under the one below | **"A damaged file with keys is kept"** ("2 damaged files with keys are kept") "my-mail couldn't read all of it and went on with what it could. If a key is missing here, bring it in from its backup before you delete the file." · **Bring in a key…** · Show the folder · Delete the file… |
+| On the page, as long as the file is there: a notice with the info icon, under the one below | **"A damaged file with keys is kept"** ("2 damaged files with keys are kept") "Asya Mail couldn't read all of it and went on with what it could. If a key is missing here, bring it in from its backup before you delete the file." · **Bring in a key…** · Show the folder · Delete the file… |
 | Before it is deleted | **"Delete the damaged file?"** "If a key was only in this file, nobody can bring it back, and mail for it stays closed. Look first whether all your keys are here." **Keep the file** (primary, focused), Delete it (`negative` text) |
 | It couldn't be deleted: in the same dialog, in `negative` | "The damaged file couldn't be deleted. Another program may have it open. Try again." |
-| In place of the question before a key is removed, while such a file is there | **"The key can't be removed yet"** "It may also be in a damaged file that my-mail keeps. Delete that file first, then remove the key." **Show it** (to the notice, primary, focused), Close |
+| In place of the question before a key is removed, while such a file is there | **"The key can't be removed yet"** "It may also be in a damaged file that Asya Mail keeps. Delete that file first, then remove the key." **Show it** (to the notice, primary, focused), Close |
 | A key that drafts, or messages waiting to be sent, are encrypted for, and no other key of the account can take its place (not drawn, approved by the owner, 2026-12-25) | after "Remove", in the same dialog: **"Remove this key?"** "2 drafts and messages waiting to be sent are encrypted for this key alone. Without it nobody can open them again, not even you." ("A draft or message waiting to be sent is encrypted for this key alone. Without it nobody can open it again, not even you.") **Cancel** (primary, focused), Remove anyway (`negative` text). When another one needs the key by then, it asks again with the new number and the keyboard on Cancel. While a draft is still being encrypted it isn't known what would be lost: the key stays, and "Try again in a moment." stands in the dialog. A draft that Undo still brings back counts. With another key of the account they are encrypted for that one, and nothing is asked. If the dialog was closed before the answer: the key stays, and a toast says "The key can't be removed yet." |
 
 When the file was replaced, or another came or went, before the answer, nothing is deleted: "Try again in a moment." stands in the dialog, which then asks
@@ -3717,20 +3717,20 @@ With several the same sentences speak of files: "Delete the 2 damaged files?", "
 when encryption doesn't.
 
 **When encryption doesn't work on this computer** (2026-12-24; not drawn, approved by the owner, 2026-12-24). At the top of the page a notice with the
-`warning` sign: **"Encryption doesn't work on this computer"** "The part of my-mail that opens, signs and encrypts messages couldn't start. Your keys
+`warning` sign: **"Encryption doesn't work on this computer"** "The part of Asya Mail that opens, signs and encrypts messages couldn't start. Your keys
 are still here. Other mail works as always, and nothing is sent readable in place of encrypted." · Try again, and "Details", closed at first, with the
 technical reason and Copy details. "Set up…" and what else needs that part rest until it works; Show and Remove stay.
 
 **Trusting a company's certificate** (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2). Where a signature says "Nobody known vouches
 for this certificate.", its details have "Trust your company's certificate…", and "Add from a file…" on People's keys takes the same file. After the
-file was chosen my-mail asks, as this counts for many people at once: **"Trust Example Ltd's certificate?"** "my-mail then trusts every certificate
+file was chosen Asya Mail asks, as this counts for many people at once: **"Trust Example Ltd's certificate?"** "Asya Mail then trusts every certificate
 Example Ltd has issued: who signed, and who can read what you encrypt. Do this only if your company gave you this file, and compare the groups with
 the ones it tells you." Then the sixteen groups of its SHA-256 fingerprint, in four lines of four, as for a key of version 6. **Don't trust it**
 (primary, focused), Trust it. It then stands on People's keys as "Example Ltd · Trusted by you on 24 December" with Remove, which can be undone. A
 file that is no such certificate: "This certificate can't vouch for others. Ask your company for the one that does."
 
 **Not in the first release**, and the page says so: smart cards and security keys; keys that live in GnuPG (bring them in from a file); Microsoft's
-own encryption, which opens in the browser; certificates from a company's directory. At the foot of the page, 12 `muted`: "my-mail can't use smart
+own encryption, which opens in the browser; certificates from a company's directory. At the foot of the page, 12 `muted`: "Asya Mail can't use smart
 cards, security keys or keys that stay in GnuPG; a key saved as a file can be brought in. Microsoft's own encryption opens in your browser, and
 certificates aren't looked up in your company's directory." (Written with the owner's agreement, 2026-12-24.)
 
@@ -3741,8 +3741,8 @@ Between Mail and Calendar. One account at a time (drop-down at the left), **New 
 Delete) and a switch. The order counts and is changed by dragging or `Alt+Up` and `Alt+Down`. Under the list "From top to bottom, for each new
 message. These run at Microsoft, also when your computer is off." and "Where do rules run?".
 - A rule whose folder is gone has a `warning` line, "The folder Newsletters is gone. Mail stays in the Inbox."
-- One made elsewhere that my-mail can't show in full has a lock in place of the grip and "On" in place of the switch: "Made in Outlook · forwards
-  mail. It can be changed only there." my-mail makes **no forwarding rules**.
+- One made elsewhere that Asya Mail can't show in full has a lock in place of the grip and "On" in place of the switch: "Made in Outlook · forwards
+  mail. It can be changed only there." Asya Mail makes **no forwarding rules**.
 - None: "No rules for Personal", "A rule sorts new mail for you. The quickest way: right-click a message and choose “Always do this with such
   mail…”.", New rule….
 - "You're offline. Changes to rules at Microsoft are sent when you're back." · "Your company doesn't allow changing rules from other programs. You can
@@ -3751,7 +3751,7 @@ message. These run at Microsoft, also when your computer is off." and "Where do 
   "Read more".
 
 **Where rules run** (a note, 368): "Microsoft 365, Outlook.com", "At Microsoft. Always, and for your phone too."; "Gmail, Google Workspace", "At
-Google. What Google can't do runs on this computer."; "Every other account", "On this computer, while my-mail is running. Mail that came meanwhile is
+Google. What Google can't do runs on this computer."; "Every other account", "On this computer, while Asya Mail is running. Mail that came meanwhile is
 sorted at the next start."; "Rules look at new mail in the Inbox. Junk is sorted out before, and stays so."
 
 **Rules at Google** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24). A filter there has no name, no switch and
@@ -3763,14 +3763,14 @@ no order.
   off are only on this computer. Switched on, they are made at Google again."**
 - **Under the list**, in place of "From top to bottom, …": "For each new message. These run at Google, also when your computer is off." If some can't
   run there, their second line ends with "· on this computer", and under the list stands: "For each new message. Rules marked “on this computer” run
-  only while my-mail is running, the others always, at Google." If all of them are such: "For each new message, while my-mail is running on this
+  only while Asya Mail is running, the others always, at Google." If all of them are such: "For each new message, while Asya Mail is running on this
   computer."
 - **"Where do rules run?"** has for Google one sentence more: "At Google. What Google can't do runs on this computer. Names, and rules that are off,
   are only on this computer."
-- **The editor** says "Runs on this computer, while my-mail is running." in place of "Runs on this computer.", for every account. The notice names
+- **The editor** says "Runs on this computer, while Asya Mail is running." in place of "Runs on this computer.", for every account. The notice names
   what Google can't do; its button takes that line away (Remove this line):
 
-| In the rule | The notice, each followed by "So this one runs on this computer, while my-mail is running." |
+| In the rule | The notice, each followed by "So this one runs on this computer, while Asya Mail is running." |
 | --- | --- |
 | a second label | "Google can give only one label in a rule." (approved; Take one label away) |
 | words in the text | "Google can't look only in the text of a message." |
@@ -3785,7 +3785,7 @@ action"; the check box "Then no other rule"; a box "Also for the 18 messages alr
 off.", or "Runs on this computer."
 - Actions: move, copy, label or category, flag, mark as read, mark as important, delete (to Deleted, never for good).
 - When the server can't do it: a notice with the reason and a way back, "Google can give only one label in a rule. So this one runs on this computer,
-  while my-mail is running." (Take one label away). my-mail never moves a rule to this computer without saying so. At Google there is no order, so the
+  while Asya Mail is running." (Take one label away). Asya Mail never moves a rule to this computer without saying so. At Google there is no order, so the
   grip and "Then no other rule" aren't there.
 - What the user doesn't touch stays as the rule had it, to the last letter: **Save** without a change writes nothing, also where the rule has a
   mistake (it never fitted anything, and must not begin to), and a change writes that line alone. A rule on this computer that ended the others when it
@@ -3799,7 +3799,7 @@ Travel" (on) and "Subject has “booking”", "Move to", "And the 18 already her
 "Sorted 1,238 messages. 2 couldn't be moved." (Show), "Deleted the rule Old newsletter" (Undo).
 
 **Before the first change at Microsoft**, once for each account, at every way to change a rule: a question (480), "Rules in Outlook may be lost",
-"Microsoft warns that changing rules outside Outlook can delete two kinds of rules. my-mail isn't shown them, so it can't keep them for you:" "rules
+"Microsoft warns that changing rules outside Outlook can delete two kinds of rules. Asya Mail isn't shown them, so it can't keep them for you:" "rules
 you switched off in Outlook on a computer", "rules for mail you send", "Never made rules in Outlook on a computer? Then this doesn't concern you.", a
 notice "To keep them, save them in classic Outlook first: File, Manage Rules & Alerts, Options, Export Rules. The new Outlook can't save rules."
 **Cancel** (focused) and "Change rules". Whether it really happens through Microsoft Graph is not documented and has to be tried; until then we warn.
@@ -3837,18 +3837,18 @@ names them so:
 | After Save, two actions that move or delete | A message goes to one place only. Remove one of the lines. |
 | After Save, no action | Choose what happens with the message. |
 | A rule this computer can't run, for an account whose server runs none | This computer can't do this, so the rule can't be saved. |
-| Notice in the editor at Microsoft, before the approved "So this one runs on this computer, while my-mail is running." | Microsoft's rules can't do this. |
+| Notice in the editor at Microsoft, before the approved "So this one runs on this computer, while Asya Mail is running." | Microsoft's rules can't do this. |
 | Title of the editor for a rule that exists | Rule for Work |
 | Under a rule: changed in Outlook at the same time | It was changed somewhere else at the same time. This is what it says now. |
 | Under a rule: the server kept something else than was asked | Microsoft made something else of it. This is what it says now. |
 | Under a rule: its folder is gone and nobody knows the name | Its folder is gone. Mail stays in the Inbox. |
-| Under a rule: the server refused what it did to a message | The mail server didn't let my-mail change a message. |
+| Under a rule: the server refused what it did to a message | The mail server didn't let Asya Mail change a message. |
 | Under a rule: a text it needs could not be had | The text of a message couldn't be read, so it stayed where it was. |
-| A rule made elsewhere, after "Made in Outlook · " | deletes mail for good · does something my-mail doesn't know |
+| A rule made elsewhere, after "Made in Outlook · " | deletes mail for good · does something Asya Mail doesn't know |
 | Toasts | That rule isn't there any more. · No message in the Inbox fits this rule. · Your company doesn't allow changing rules from other programs. · Couldn't change the rules. (and why) · 2 couldn't be read. |
 | The page: reading, failed | Getting the rules of Work · Couldn't get the rules of Work |
-| Under the list, Microsoft with some rules here | From top to bottom, for each new message. Rules marked “on this computer” run only while my-mail is running, the others always, at Microsoft. |
-| Under the list, accounts whose server runs none | From top to bottom, for each new message, while my-mail is running on this computer. |
+| Under the list, Microsoft with some rules here | From top to bottom, for each new message. Rules marked “on this computer” run only while Asya Mail is running, the others always, at Microsoft. |
+| Under the list, accounts whose server runs none | From top to bottom, for each new message, while Asya Mail is running on this computer. |
 | Boxes while the number isn't known | Also for the messages already in the Inbox · And those already here |
 | Only heard, with a screen reader: the lines of the editor, by number | Condition 1 · Exception 1 · Action 1 |
 | Only heard: the menu and the list of rules, the note | Rule · Rules · Where rules run |
@@ -3881,15 +3881,15 @@ Show). Both are in the palette too.
    folder**, "Save the list…", Close.
 
 **Labels from Google Takeout** (accepted by the owner without a drawing, 2026-12-23; approved parts only). Gmail writes its own labels in the language
-of the account. Where my-mail isn't sure of them, a step comes before the first one, in the same dialog; where it is sure, nothing is asked.
-- **Words**: "What do these labels mean?" (18/600); "This file is from Gmail, in a language my-mail doesn't know for certain. Its guesses are filled
+of the account. Where Asya Mail isn't sure of them, a step comes before the first one, in the same dialog; where it is sure, nothing is asked.
+- **Words**: "What do these labels mean?" (18/600); "This file is from Gmail, in a language Asya Mail doesn't know for certain. Its guesses are filled
   in. Please check them." (14/21 `textSoft`); then the notice with the `warning` icon: "Mail that was deleted or junk is left out, whatever other
   labels it has, unless you tick it in the next step. A wrong answer here can leave out mail you want."
 - **The list**: a row for each label (padding 8 0, `border` between), the label 14/500 on one line, under it 12 `muted` "1,204 messages" or "12
-  messages · my-mail doesn't know this one", at the right a button with the meaning and its menu. Labels guessed to be deleted mail or junk come
+  messages · Asya Mail doesn't know this one", at the right a button with the meaning and its menu. Labels guessed to be deleted mail or junk come
   first, then the most frequent. The order stays while one answers. A label is a stranger's text: shown plain, shortened, with its whole name in the
   tooltip.
-- **The menu**, the guess marked and "(my-mail's guess)" behind it:
+- **The menu**, the guess marked and "(Asya Mail's guess)" behind it:
 
 | Choice | What it does |
 | --- | --- |
@@ -3901,10 +3901,10 @@ of the account. Where my-mail isn't sure of them, a step comes before the first 
 - **Continue** (primary) and Cancel. The file is then looked through again ("Looking through the file again…"), and "What is in Takeout.mbox" follows,
   with "Labels…" at its foot to come back. The answers stay with this import: after a pause or a restart nothing is asked again.
 - **Too many labels**: under the list, or on the next step when there is none to ask about, "There are more labels than can be shown. For the others
-  my-mail goes by its guess; those it doesn't know become ordinary folders."
+  Asya Mail goes by its guess; those it doesn't know become ordinary folders."
 - **Keys**: the list is one stop and has the focus. `Up` and `Down` go through the labels, `Enter`, `Space` or `Alt+Down` open the menu, typing goes
   to a label; `Tab` goes on to Continue. `Esc` in the menu closes only the menu.
-- **Heard as**: "Çöp Kutusu, 1,204 messages. Deleted mail, my-mail's guess. Left out unless you tick it in the next step. 1 of 6." After a choice, the
+- **Heard as**: "Çöp Kutusu, 1,204 messages. Deleted mail, Asya Mail's guess. Left out unless you tick it in the next step. 1 of 6." After a choice, the
   new meaning and what it does.
 - **Below 740** the dialog keeps 12 at each side (§3.44); at 150 % text the button stands below its label.
 
@@ -3917,7 +3917,7 @@ keeping or handing on single messages. Sorted into folders."), "Save in" with Ch
 Encrypted messages stay encrypted." **Save 9,874**.
 
 **In the way**: "Not enough room: 2.4 GB are needed in Documents, 1.1 GB are free." (Choose another folder…); "Work is full. 21,300 messages are in,
-26,910 wait." (Go on, Stop here); "old-calendar.pst has no mail in it."; "This file isn't a mail file my-mail knows: .pst, .mbox or .eml."
+26,910 wait." (Go on, Stop here); "old-calendar.pst has no mail in it."; "This file isn't a mail file Asya Mail knows: .pst, .mbox or .eml."
 
 **What was still missing** (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small4). Where they differ, these words replace those above.
 
@@ -3937,15 +3937,15 @@ Encrypted messages stay encrypted." **Save 9,874**.
 - **Under the numbers** of the first step: "Compare the numbers with your old program."
 - **On the second step**: "Messages that are in other folders of this account already come in again." For a .pst a notice: **"Close Outlook first"**
   "It would go on changing this file. If you need it open, copy the file and choose the copy."
-- **When it takes days**, in place of the notice about hours, with the clock: **"This takes about 100 days"** "46 GB go to Google, and my-mail can
-  bring in about 450 MB a day there. Mail works as usual meanwhile. my-mail goes on by itself whenever it runs." with "Choose fewer folders", which
+- **When it takes days**, in place of the notice about hours, with the clock: **"This takes about 100 days"** "46 GB go to Google, and Asya Mail can
+  bring in about 450 MB a day there. Mail works as usual meanwhile. Asya Mail goes on by itself whenever it runs." with "Choose fewer folders", which
   goes back a step. Counted in days from two days on; the row says "9,204 of 312,480 messages · about 97 days left". A dialog that needs more room is
   up to 570 high.
 - **A password**: "old-mail.pst has a password", "Your company, or the program that made the file, gave you the password.", "Password of the file"
-  ("That isn't the password of this file."), "my-mail doesn't keep it. After a restart it asks for it again." **Continue**, Cancel.
+  ("That isn't the password of this file."), "Asya Mail doesn't keep it. After a restart it asks for it again." **Continue**, Cancel.
 
 **Before old mail goes to Microsoft** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24). Microsoft takes old mail
-with its old date only by IMAP, and that can be switched off. So after **Bring in** and Microsoft's permission my-mail signs in there once before it
+with its old date only by IMAP, and that can be switched off. So after **Bring in** and Microsoft's permission Asya Mail signs in there once before it
 sends the first message. If it is let in, nothing of this is seen. If not, the same dialog shows one of two cards, in the form of the app password
 card (§3.33) without its field. The file, the folders and the account stay chosen.
 - **Outlook.com**: "Outlook.com has to allow this first" · "Outlook.com takes old mail only by IMAP, and that is off until you switch it on. You do
@@ -3954,21 +3954,21 @@ card (§3.33) without its field. The file, the folders and the account stay chos
      Forwarding and IMAP.")
   2. "Under “POP and IMAP”, switch on “Let devices and apps use IMAP”" ("POP can stay off.")
   3. "Press Save there, then come back and press Try again"
-  - *Still not let in*, a notice (info) above the buttons: "Outlook.com still doesn't let my-mail in" "Look whether the switch is on and saved. If it
+  - *Still not let in*, a notice (info) above the buttons: "Outlook.com still doesn't let Asya Mail in" "Look whether the switch is on and saved. If it
     is, try again later. If you can't find the switch, choose another account for the old mail." with "Choose another account", which goes back to the
     second step.
-  - *In the result*, once everything is counted: "my-mail needs IMAP at Outlook.com only for bringing old mail in and taking it out again. If you
+  - *In the result*, once everything is counted: "Asya Mail needs IMAP at Outlook.com only for bringing old mail in and taking it out again. If you
     want neither any more and no other program uses it, you can switch it off."
 - **A company or school**: "Your organisation doesn't allow bringing in old mail" · "Microsoft takes old mail only by IMAP, and your mailbox doesn't
-  let my-mail in that way. Only an administrator can change this. Your mail in my-mail works as before." · "Nothing has been brought in yet." · "Send
+  let Asya Mail in that way. Only an administrator can change this. Your mail in Asya Mail works as before." · "Nothing has been brought in yet." · "Send
   this to your IT team:" · the message · **Copy message** (primary), Try again, Cancel; at the bottom "Choose another account".
-  - *The message*: "Hello, I would like to bring old mail into my mailbox alex@example.org with my-mail, a free and open-source mail client. It needs
+  - *The message*: "Hello, I would like to bring old mail into my mailbox alex@example.org with Asya Mail, a free and open-source mail client. It needs
     IMAP for that. Could you switch it on for my mailbox? In the Exchange admin center: Recipients, Mailboxes, my mailbox, General, Manage email apps
-    settings, IMAP. If it is on there already, security defaults may be blocking it. my-mail signs in with Microsoft's own sign-in and doesn't see my
+    settings, IMAP. If it is on there already, security defaults may be blocking it. Asya Mail signs in with Microsoft's own sign-in and doesn't see my
     password. Thank you."
 - **No connection, or Microsoft is busy** is neither of the two: the import waits as in the table below, and nobody is sent to a settings page for it.
 - **It is switched off while an import runs**: what is in stays in, and the row waits. At Outlook.com it says `warning` "Outlook.com no longer lets
-  my-mail bring in mail" with "Show me how" (the card) and Stop here; at a company the row of the table below also gets "Details" (the card). In place
+  Asya Mail bring in mail" with "Show me how" (the card) and Stop here; at a company the row of the table below also gets "Details" (the card). In place
   of "Nothing has been brought in yet." the card then says "9,204 of 48,210 messages are in. The rest waits."
 - **Heard as**: the title, the reason, then "Nothing has been brought in yet."; each step with its number. The focus stands on Open, at a company on
   Copy message.
@@ -3977,7 +3977,7 @@ card (§3.33) without its field. The file, the folders and the account stay chos
   to the address given there, `https://go.microsoft.com/fwlink/?linkid=875424`. For companies ["Managing email apps for user
   mailboxes"](https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/managing-email-apps-for-user-mailboxes).
 - **To try with test accounts before this is built**: the names on both pages; how Microsoft answers when IMAP is off, as "authenticated but not
-  connected" can also mean "later". Until the two can be told apart, the title of either card is "Microsoft doesn't let my-mail bring in old mail
+  connected" can also mean "later". Until the two can be told apart, the title of either card is "Microsoft doesn't let Asya Mail bring in old mail
   yet", and the text says "This is usually because IMAP is switched off."
 
 | Can't be opened | Words | Buttons |
@@ -3999,7 +3999,7 @@ card (§3.33) without its field. The file, the folders and the account stay chos
 | "Everything is sent · counting at Microsoft whether all of it arrived" | – |
 
 Where there is only Pause, it goes on by itself. Two need a decision, as a notice with `warning`:
-- **"old-mail.pst has changed"** "Another program wrote into it, so my-mail can't go on where it was. It can look through the file again; what is in
+- **"old-mail.pst has changed"** "Another program wrote into it, so Asya Mail can't go on where it was. It can look through the file again; what is in
   already isn't brought in twice." · Look through it again, Stop here;
 - **"The folder “Imported from old-mail” is gone"** "It was deleted or renamed in another program. 18,204 messages were in it, 30,332 wait." · New
   folder for the rest, Stop here. It is never made again unasked.
@@ -4012,8 +4012,8 @@ list is plain text; what isn't a loss stands at its end under "Not missing, only
 - **Too slow**, after five tries: "3 didn't come in. The connection was too slow for them.", with one "1 didn't come in. The connection was too slow
   for it." Under it: "Bring the file in again on a faster connection. What is in already is left out." In the list: "Inbox · 3 March 2014 · the
   connection was too slow for it".
-- **Not certain**, `warning`: "my-mail isn't sure whether 5 messages arrived." "Work has messages like them, but not exactly the same. They weren't
-  sent again, so that nothing is in twice. Keep your file until you have looked." With one: "my-mail isn't sure whether 1 message arrived." "Work has
+- **Not certain**, `warning`: "Asya Mail isn't sure whether 5 messages arrived." "Work has messages like them, but not exactly the same. They weren't
+  sent again, so that nothing is in twice. Keep your file until you have looked." With one: "Asya Mail isn't sure whether 1 message arrived." "Work has
   a message like it, but not exactly the same. It wasn't sent again, so that nothing is in twice. Keep your file until you have looked." They are not
   counted among those that are in. In the list, among what is missing and not under "Not missing, only noticed": "Inbox · 3 March 2014 · not certain
   whether it arrived".
@@ -4024,7 +4024,7 @@ with nothing before it the sentence begins with a capital. No number in brackets
 name, "the server" where it has none. The left column has the names of the code. Without a name before it, "this file" and
 "this attached file" become "a file" and "an attached file".
 
-*What the file as a whole lost.* When nobody can say how many, the last column, with ", my-mail can't tell how many" behind it, except in the last
+*What the file as a whole lost.* When nobody can say how many, the last column, with ", Asya Mail can't tell how many" behind it, except in the last
 four.
 
 | Loss | One | Several | Unknown how many |
@@ -4040,7 +4040,7 @@ four.
 | Links | "1 link to another place wasn't followed" | "12 links to other places weren't followed" | "links to other places weren't followed" |
 | Unreadable | "this file couldn't be opened" | "12 files couldn't be opened" | "some files couldn't be opened" |
 | DeletedBefore | "1 message had been deleted before" | "12 messages had been deleted before" | "some messages had been deleted before" |
-| NotCounted | "my-mail can't say what became of 1 message" | "my-mail can't say what became of 12 messages" | – |
+| NotCounted | "Asya Mail can't say what became of 1 message" | "Asya Mail can't say what became of 12 messages" | – |
 | Fewer | "Google shows 1 message fewer than was sent" | "Google shows 9 messages fewer than were sent" | – |
 | MoreFolders | "1 folder too many: its messages are in the folder above it" | "12 folders too many: their messages are in the folder above them" | "too many folders: their messages are in the folder above them" |
 | DamagedPart | "damaged here, there may have been more messages" | "damaged in 3 places, there may have been more messages" | "damaged here, there may have been more messages" |
@@ -4099,19 +4099,19 @@ four.
 | UnclearEnd | "1 line inside a message could be the start of another message" | "3 lines inside messages could be the start of other messages" |
 | NearlyBegins | "1 line looks a little like the start of a message" | "3 lines look a little like the start of a message" |
 
-*The saved list* begins "What is missing from old-mail.pst, brought in with my-mail". When there are more than it holds, it ends: "1 more is missing
+*The saved list* begins "What is missing from old-mail.pst, brought in with Asya Mail". When there are more than it holds, it ends: "1 more is missing
 and isn't in this list", "1,204 more are missing and aren't in this list".
 
 **Removing it all again**: a finished or stopped import has "Details" in its row, which opens its result. For 30 days it says there "Until 23 January
 you can take out what came in." with "Remove them…". It asks, as nothing brings the messages back: "Remove what came in?" "48,210 messages from
 old-mail.mbox are deleted in Personal for good. Your file isn't changed." "What you moved to other folders stays." **Keep them** (primary, focused),
 Remove them (`negative` text). Where the server can't delete exactly these, "… go to Deleted Items in Personal." (the folder by its own name). Then
-the row says "Removing · 12,040 of 48,210" and "Removed on 24 December · 12 messages stay: you moved them, or my-mail wasn't certain of them" (Open
+the row says "Removing · 12,040 of 48,210" and "Removed on 24 December · 12 messages stay: you moved them, or Asya Mail wasn't certain of them" (Open
 the folder).
 
 **What stays because it isn't certain** (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24). The question has one
-more sentence: "5 messages stay, as my-mail isn't sure that they came from this file.", with one "1 message stays, as my-mail isn't sure that it came
-from this file." Afterwards the row counts the two reasons apart: "Removed on 24 December · 12 messages stay: you moved 7, and my-mail isn't sure that
+more sentence: "5 messages stay, as Asya Mail isn't sure that they came from this file.", with one "1 message stays, as Asya Mail isn't sure that it came
+from this file." Afterwards the row counts the two reasons apart: "Removed on 24 December · 12 messages stay: you moved 7, and Asya Mail isn't sure that
 5 came from this file"; what is 0 is left out. "Open the folder" stays.
 
 **The account is removed while it runs**: the toast ends with "Bringing in old-mail.pst has stopped."; Undo brings both back. Where the question about
@@ -4130,7 +4130,7 @@ once, more opens the dialog. Messages dragged into a file manager become `.eml` 
 | First step, under the size | "Drafts that are only on this computer aren't saved." (shortened when calendars and contacts could be saved too) |
 | The status bar while it runs; what is brought in has the place first | "Saving mail · 38%" |
 | The row: it runs or waits for another one, and it was stopped | "Personal to Documents", "Comes after Work to Documents", "Stopped. 120 of 300 messages" |
-| The row: the server doesn't let my-mail in, or gives no message out | "Microsoft doesn't let my-mail in. 120 of 300 messages", "Microsoft refuses one message after the other. 120 of 300 messages" (Go on, Stop here) |
+| The row: the server doesn't let Asya Mail in, or gives no message out | "Microsoft doesn't let Asya Mail in. 120 of 300 messages", "Microsoft refuses one message after the other. 120 of 300 messages" (Go on, Stop here) |
 | Why a message isn't in the files | "too large to be saved", "the server didn't give it out"; without a known reason only folder, day and subject |
 | "Open the folder" doesn't work | "Couldn't open the folder." |
 | The account is removed: the toast, and the question before it | "Saving its mail as files has stopped."; "Saving its mail as files stops. The files that are there stay." |
@@ -4165,7 +4165,7 @@ Dragged messages go out together or not at all, so that nobody has a part of the
 | --- | --- |
 | File | "Plan.pdf · this attached file is missing" |
 | MailReminder | "a reminder by mail was left out" |
-| People | "1 person is missing, my-mail couldn't read who it is" · "3 people are missing, my-mail couldn't read who they are" |
+| People | "1 person is missing, Asya Mail couldn't read who it is" · "3 people are missing, Asya Mail couldn't read who they are" |
 | Answer | "your answer to the invitation is missing" |
 | Zone | "its time zone couldn't be read, check the time" |
 | Repeats | "only its first time is saved, as a file can't say how it repeats" |
@@ -4182,8 +4182,8 @@ Dragged messages go out together or not at all, so that nobody has a part of the
 
 **More words for an import** (approved without a drawing, 2026-12-24). "Work" is the account's name.
 
-- **Not certain, and nobody could look** (stopped before, offline, sign-in needed, no answer), after "my-mail isn't sure whether 5
-  messages arrived.": "They were sent, but Work didn't answer, and my-mail couldn't look for them afterwards. They weren't sent
+- **Not certain, and nobody could look** (stopped before, offline, sign-in needed, no answer), after "Asya Mail isn't sure whether 5
+  messages arrived.": "They were sent, but Work didn't answer, and Asya Mail couldn't look for them afterwards. They weren't sent
   again, so that nothing is in twice. Keep your file until you have looked."
 - **Not certain, looked and not found**: "They were sent, but Work didn't answer and doesn't show them. They weren't sent again, so
   that nothing is in twice. Keep your file until you have looked." For one message both say "It was sent … It wasn't sent again".
@@ -4206,16 +4206,16 @@ Dragged messages go out together or not at all, so that nobody has a part of the
   100 links; then "and 1 more person" or "and 1,204 more people", and the list of what is missing says "details of the meeting are missing".
 
 - **An account whose server never says which message it was given**, a note under the account on "Where to", before it begins:
-  "my-mail can't take this out again by itself: Work doesn't say which messages it was given." In a new folder it goes on "To undo
+  "Asya Mail can't take this out again by itself: Work doesn't say which messages it was given." In a new folder it goes on "To undo
   it, delete the new folder.", in one that is there already "A new folder is easier to undo." "Take out again" isn't offered then.
 
 **The last words for an import, for events and contacts, and for saving** (approved without a drawing, 2026-12-25). Where they differ, these words
-replace those above. "Work" is the account's name, "Microsoft" the provider's; none of them says more than my-mail knows.
+replace those above. "Work" is the account's name, "Microsoft" the provider's; none of them says more than Asya Mail knows.
 
 - **In, not in and not certain are three numbers**, and with what still waits they are all of the file. "Are in" counts what came in and what was there
-  before. What isn't in follows, when there is any: "Work is full. 18,320 messages are in, 29,780 wait. 100 didn't come in. my-mail isn't sure whether
+  before. What isn't in follows, when there is any: "Work is full. 18,320 messages are in, 29,780 wait. 100 didn't come in. Asya Mail isn't sure whether
   10 messages arrived."; the same after "Stopped. …", after "… were in it, …" and in the card about IMAP, there before "The rest waits.". The ended
-  row: "24 December · 48,190 messages, 20 didn't come in · my-mail isn't sure whether 5 messages arrived".
+  row: "24 December · 48,190 messages, 20 didn't come in · Asya Mail isn't sure whether 5 messages arrived".
 - **It waits**, more second lines of a row, both with `warning`, Go on and Stop here:
 
 | When | Words |
@@ -4228,13 +4228,13 @@ replace those above. "Work" is the account's name, "Microsoft" the provider's; n
 
 | When | Words |
 | --- | --- |
-| No connection | "You're offline, so my-mail can't ask Work whether old mail can come in." |
-| The sign-in, or a locked keyring | "my-mail can't sign in to Work just now, so it can't ask whether old mail can come in." |
+| No connection | "You're offline, so Asya Mail can't ask Work whether old mail can come in." |
+| The sign-in, or a locked keyring | "Asya Mail can't sign in to Work just now, so it can't ask whether old mail can come in." |
 | No answer | "Work didn't answer just now. Try again later, or choose another account." |
-| Events or contacts, the account couldn't be asked | "my-mail couldn't ask Work whether it takes events just now." ("… events and contacts …") |
+| Events or contacts, the account couldn't be asked | "Asya Mail couldn't ask Work whether it takes events just now." ("… events and contacts …") |
 | The account has no place for them | "Work has no place for events. They stay in your file." ("… events or contacts …"); with nothing else to bring in, the button is off |
 | No account can take any of it | "None of your accounts can take this." |
-| None is proposed, and one or more couldn't be asked | "my-mail can't ask your accounts just now whether they can take this." |
+| None is proposed, and one or more couldn't be asked | "Asya Mail can't ask your accounts just now whether they can take this." |
 
 - **Events and contacts** are named wherever messages are: "24 December · 1,310 messages, 1,204 events, 312 contacts"; "120 of 1,204 events"; "Stopped.
   600 events and 400 contacts are in; they stay."; "1,204 events are in Work, under “Imported from old-mail”."; "312 contacts are in Work." (an
@@ -4244,14 +4244,14 @@ replace those above. "Work" is the account's name, "Microsoft" the provider's; n
   address book without a name in the file is "Calendar" or "Contacts".
 - **Removing**: the question says "What you moved, flagged, answered, forwarded or put into a category stays."; with events and contacts "Events and
   contacts you changed stay.", each named only when there are any ("Events you changed stay."). Afterwards there are three reasons,
-  and what is 0 is left out: "Removed on 24 December · 15 messages stay: you moved 7, you changed or answered 3, and my-mail isn't sure that 5 came
+  and what is 0 is left out: "Removed on 24 December · 15 messages stay: you moved 7, you changed or answered 3, and Asya Mail isn't sure that 5 came
   from this file"; "1 message stays: you changed or answered it"; "2 events stay: you changed them".
 - **The calendar or the group stays** when anything is in it or on its way there, and the row says so last: "Removed on 24 December · the calendar
   “Imported from old-mail” stays: something of yours is in it"; "the group “Imported from old-mail” stays: somebody of yours is in it". When some of
   what came in stays, that is the reason: "2 events stay: you changed them · the calendar “Imported from old-mail” stays with them" ("with it"). When
-  the server refused or never answered, the row has the sign of a warning: "the calendar “Imported from old-mail” may still be there: my-mail couldn't
+  the server refused or never answered, the row has the sign of a warning: "the calendar “Imported from old-mail” may still be there: Asya Mail couldn't
   delete it". Nothing is said when it is gone, whoever deleted it (2026-12-26, worded by the same rules, not drawn).
-- **It can't be opened**: "This file isn't one my-mail knows: .pst, .mbox, .eml, .ics or .vcf."; "old-calendar.pst has no mail, events or contacts in
+- **It can't be opened**: "This file isn't one Asya Mail knows: .pst, .mbox, .eml, .ics or .vcf."; "old-calendar.pst has no mail, events or contacts in
   it."; "Bring in this Outlook file by itself."; for any other reason "This file couldn't be opened." with Details.
 - **Small ones**: "1 couldn't be read. The file is damaged at this place."; "1 was there already and was left out."; "1 had more than one label. It is
   in the folder of the first one."; "1 is in twice, because Google showed the first one too late."; "20 didn't come in."; "Looking through the file…";
@@ -4262,7 +4262,7 @@ replace those above. "Work" is the account's name, "Microsoft" the provider's; n
 ### 3.44 One pane at a time (approved on 2026-12-23, boards Win1Window and Last3Narrow; every system)
 
 The smallest main window is **500** wide (560 high as before). Under `onePaneBelow` (740) the window shows one pane at a time:
-- **The header** has the folder button, the search field (300 at most), the main menu and the window buttons, without "my-mail" and without the
+- **The header** has the folder button, the search field (300 at most), the main menu and the window buttons, without "Asya Mail" and without the
   reading pane's button. Where less than 240 px are left for the field, the magnifier stands in its place (§3.1).
 - **The list** fills the window. The folder list opens over it from its button and closes after a choice or `Esc`.
 - **A message** opens over the whole width with a click or `Enter`. Its toolbar begins with a 32 px back arrow ("Back to Inbox") and the folder's name
@@ -4307,7 +4307,7 @@ their text scrolls and their buttons stay in sight.
 ### 3.45 Windows (Windows 11; drawn and approved on 2026-12-23, board Win1Window)
 
 Everything is as in §3.1 to §3.44 but for this. Nothing here ran on Windows yet.
-- **The title area** is 48 high. Minimise, Maximise or Restore, and Close are 46 × 47 each and fill the upper right corner; "my-mail" and the folder
+- **The title area** is 48 high. Minimise, Maximise or Restore, and Close are 46 × 47 each and fill the upper right corner; "Asya Mail" and the folder
   button at the left, the search centred, and before the system's three the reading pane's button and the main menu (32 each, 10 px between the menu
   and Minimise). They are not round here. Under the pointer **Close is `#c42b1c` with a white glyph**, as in every Windows app; the others have the
   `hover` overlay. When another window is in front, title and buttons are `muted`.
@@ -4326,20 +4326,20 @@ Everything is as in §3.1 to §3.44 but for this. Nothing here ran on Windows ye
   "maybe" in a strip of 6 px at the left, where no words stand. The chosen event and the days on screen in the small month are Highlight; the free time
   that is chosen has a 2 px frame in it. The work hours have a 2 px line at the right edge of their days.
 - Windows' own store for sign-ins has no approved words yet; until then it is "your system's keyring", as on the first card. The same holds for the Mac.
-- **Removing my-mail** (words approved by the owner without a drawing, 2026-12-24), in Windows' own message boxes. While it runs: "my-mail is running.
+- **Removing Asya Mail** (words approved by the owner without a drawing, 2026-12-24), in Windows' own message boxes. While it runs: "Asya Mail is running.
   Close it, then go on." Then one question, "No" chosen beforehand: "Remove your mail from this computer too?" / "This deletes the copy of your mail,
   your settings and the saved sign-ins, also drafts and mail that have not reached the server yet. What is on the server stays there." / "With "No" it is
-  all there again when you install my-mail again." When something stays behind: "The saved sign-ins could not be removed. You find them in Windows'
+  all there again when you install Asya Mail again." When something stays behind: "The saved sign-ins could not be removed. You find them in Windows'
   Credential Manager.", "Some of your mail could not be removed. It is in …" with the folder. Nothing of the user's is removed without that "Yes".
   Only when there are keys for encrypted mail, the question also says (approved the same way): "This also deletes your keys for encrypted mail. Without
   a backup of them, that mail can't be read again." Where it was not said, the keys stay.
-- **Setup in a wrong folder** (approved by the owner without a drawing, 2026-12-24): "my-mail keeps your mail in …, so it can't be installed there."
-  and "There are other files in …. my-mail doesn't mix with them: move them away, then start this again.", each with the folder.
+- **Setup in a wrong folder** (approved by the owner without a drawing, 2026-12-24): "Asya Mail keeps your mail in …, so it can't be installed there."
+  and "There are other files in …. Asya Mail doesn't mix with them: move them away, then start this again.", each with the folder.
 
 ### 3.46 macOS (drawn and approved on 2026-12-23, board Mac1Window)
 
 Everything is as in §3.1 to §3.44 but for this. Nothing here ran on a Mac yet.
-- **The title area** (44): the system's own three buttons at the left, 16 px in, then the folder button; no "my-mail", because the menu bar says it;
+- **The title area** (44): the system's own three buttons at the left, 16 px in, then the folder button; no "Asya Mail", because the menu bar says it;
   the search centred with the hint "⌥⌘F"; at the right end, 10 px in, the reading pane's button and no main menu, as the menu bar has it all. With
   another window in front the Mac's buttons are grey, as the system draws them. In full screen they leave and the folder button moves to the edge. A
   message's or a draft's window has its title centred (13). Corners and shadow are the system's; a double click on empty space does what macOS is set
@@ -4349,7 +4349,7 @@ Everything is as in §3.1 to §3.44 but for this. Nothing here ran on a Mac yet.
 
   | Menu | Entries (a dot is a separator) |
   | --- | --- |
-  | my-mail | About my-mail · Settings… ⌘,, Automatic Replies… · Check for a New Version… · Add an Account… · Services · Hide my-mail ⌘H, Hide Others ⌥⌘H, Show All · Quit my-mail ⌘Q |
+  | Asya Mail | About Asya Mail · Settings… ⌘,, Automatic Replies… · Check for a New Version… · Add an Account… · Services · Hide Asya Mail ⌘H, Hide Others ⌥⌘H, Show All · Quit Asya Mail ⌘Q |
   | File | New Mail ⌘N, New Event, New Contact, New Folder… ⇧⌘N · Open in Its Own Window ⌘O, Close ⌘W · Save Message as File…, Import and Export… |
   | Edit | Undo … ⌘Z, Redo ⇧⌘Z · Cut ⌘X, Copy ⌘C, Paste ⌘V, Paste Without Formatting ⌥⇧⌘V, Select All ⌘A · Search ⌥⌘F |
   | Format (dimmed outside writing) | Bold ⌘B, Italic ⌘I, Underline ⌘U · Bulleted List ⇧⌘8, Numbered List ⇧⌘7, Quote ⇧⌘9 · Link… ⌘K, Clear Formatting ⌘\ |
@@ -4363,14 +4363,14 @@ Everything is as in §3.1 to §3.44 but for this. Nothing here ran on a Mac yet.
   Hide Folder List and Hide Reading Pane become "Show …" when they are hidden; the second is dimmed in the calendar, in the contacts and below 740.
 - **The Dock**: the number on the icon as on Windows; its menu has the open windows, then New Mail, New Event and Search.
 - **Notifications** are drawn by the system, without our name in them and without a button that only opens the app. When they are refused, Settings →
-  Notifications begins with a notice (`SettingsNotice`), **"macOS doesn't let my-mail show notifications"** "Until they are allowed you see new mail
-  only here, in my-mail." with "Open System Settings". It is not there while "Show notifications" is off, and goes when the user comes back and has
+  Notifications begins with a notice (`SettingsNotice`), **"macOS doesn't let Asya Mail show notifications"** "Until they are allowed you see new mail
+  only here, in Asya Mail." with "Open System Settings". It is not there while "Show notifications" is off, and goes when the user comes back and has
   allowed them.
 - **After an update** macOS may ask for the login password before the new version can read its sign-ins. Our card comes first (364): "macOS will ask
-  for your password", "my-mail was updated, so macOS wants to know whether the new one may open your sign-ins. The question comes from macOS, once.",
+  for your password", "Asya Mail was updated, so macOS wants to know whether the new one may open your sign-ins. The question comes from macOS, once.",
   "Type the password you unlock this Mac with, then choose **Always Allow**." **Continue**, "Not now", which leaves the accounts as with a locked
   keyring.
-- **Closing the last window** leaves my-mail running, and the Dock brings it back. ⌘Q ends it: a message in its undo time is sent right away, what
+- **Closing the last window** leaves Asya Mail running, and the Dock brings it back. ⌘Q ends it: a message in its undo time is sent right away, what
   can't go stays in the Outbox (§3.8).
 
 **Seen on macOS 26** (2026-12-25): the Mac's buttons stand 6 px higher than ours. Qt does not centre them in 44 px. On macOS 15 they stand 8 px higher.
@@ -4380,32 +4380,32 @@ Everything is as in §3.1 to §3.44 but for this. Nothing here ran on a Mac yet.
 
 ### 3.47 A new version (approved on 2026-12-23, board AboutUpdates)
 
-**Asked only when the button is pressed.** No timer and no check at the start; my-mail downloads and installs nothing itself. The row stands in
+**Asked only when the button is pressed.** No timer and no check at the start; Asya Mail downloads and installs nothing itself. The row stands in
 Settings → About under the version (title 14/500, a line 12 `muted`, `buttonCompact`); what happens is said beside the button and announced. There is
 no spinner.
 
 | State | Words | Buttons |
 | --- | --- | --- |
-| Before | "Released on 20 January 2027" · "my-mail never looks for a newer version by itself." | Check for a new version |
+| Before | "Released on 20 January 2027" · "Asya Mail never looks for a newer version by itself." | Check for a new version |
 | Looking | "Asking GitHub…" · "It learns your internet address and nothing about you or your mail." | Cancel (`Esc`) |
 | None newer | "1.0.0 is the newest version" (check) · "Checked just now." | Check again |
 | Offline | "You're offline" · "Connect to the internet, then check again." | Check again |
 | Failed | "GitHub didn't answer" · "Try again in a moment, or look at the page yourself." | Open the page, Try again |
 | Built from source | "This version is newer than the newest one, 1.0.0" · "It was built from the source code." | Check again |
-| A newer one (a box, `accent` icon) | **"my-mail 1.1.0 is out, released on 14 February 2027"** and the sentence of the package | **Open its page**, Check again |
+| A newer one (a box, `accent` icon) | **"Asya Mail 1.1.0 is out, released on 14 February 2027"** and the sentence of the package | **Open its page**, Check again |
 | Three months old | "This version is 3 months old" (`warning`) · "Newer ones repair security faults." | **Check for a new version** (primary) |
 
 | Package | Its sentence |
 | --- | --- |
 | `.exe` | "Download the .exe there and open it. Your accounts and mail stay. Windows may warn again; the guide says why." |
-| `.dmg` | "Download the .dmg there and drag my-mail to Applications. macOS then has to be told once more that you trust it." |
+| `.dmg` | "Download the .dmg there and drag Asya Mail to Applications. macOS then has to be told once more that you trust it." |
 | `.flatpak` | "Download the .flatpak there and open it with your software app. The web engine is updated by your system already." |
 | `.deb`, `.rpm`, AppImage | "Download the .deb there and open it with your software app. Your accounts and mail stay." (with its own ending) |
 
-The age is counted on this computer from the date inside the program, and nobody is asked. After three months the status bar says "my-mail is 3 months
+The age is counted on this computer from the date inside the program, and nobody is asked. After three months the status bar says "Asya Mail is 3 months
 old" once a month; a click opens About. The reason is the web engine inside, which shows mail and is what attackers aim at.
 
-### 3.48 The keyring is locked when my-mail starts (drawn and approved on 2026-12-23, board Last1Questions)
+### 3.48 The keyring is locked when Asya Mail starts (drawn and approved on 2026-12-23, board Last1Questions)
 
 The accounts are there, but their sign-ins can't be read. The bar over the list (`selectionInactive`, radius 6, padding 10 12, lock in `warning`,
 13/19 `textSoft`) says so, and the status bar with a `warning` dot. Everything on this computer can be read and changed; changes wait. The bar is
@@ -4413,9 +4413,9 @@ announced once and doesn't take the focus.
 
 | State | The bar | Button | The status bar |
 | --- | --- | --- | --- |
-| Locked | "Your system's keyring is locked, so my-mail can't sign in. What is on this computer can be read; changes are kept." | Unlock… (the system's own window) | "Unlock your system's keyring to update your mail" |
-| That window was closed | "Still locked. Unlock the keyring when it suits you; until then no new mail comes." my-mail doesn't ask again by itself | Unlock… | the same |
-| No keyring runs (Linux only) | "No keyring is running on this computer, so my-mail can't sign in. Start GNOME Keyring, KWallet or KeePassXC." | Try again | "No keyring on this computer" |
+| Locked | "Your system's keyring is locked, so Asya Mail can't sign in. What is on this computer can be read; changes are kept." | Unlock… (the system's own window) | "Unlock your system's keyring to update your mail" |
+| That window was closed | "Still locked. Unlock the keyring when it suits you; until then no new mail comes." Asya Mail doesn't ask again by itself | Unlock… | the same |
+| No keyring runs (Linux only) | "No keyring is running on this computer, so Asya Mail can't sign in. Start GNOME Keyring, KWallet or KeePassXC." | Try again | "No keyring on this computer" |
 
 Once the keyring is open, the bar goes and the mail is updated.
 
@@ -4572,7 +4572,7 @@ keys; it takes it when it moves. A choice counts once: while the menu fades, a s
   `Shift+Tab` goes back.
 - **Popups and dialogs** take focus when they open and return it to where it was when they close.
   The palette's input has focus. Confirmation dialogs focus the safe button; before a series is cut that is the main one, since the Undo
-  time follows (§3.29); so too before an event moves to another calendar, unless guests are told and Undo send is off. Where my-mail must not choose for the user (who tells the others, §3.29), the first choice has the focus and none is chosen.
+  time follows (§3.29); so too before an event moves to another calendar, unless guests are told and Undo send is off. Where Asya Mail must not choose for the user (who tells the others, §3.29), the first choice has the focus and none is chosen.
 - **Settings:** it opens with focus on the selected section in the navigation (Accounts the first
   time). The `Tab` order is navigation → the section's controls in reading order → Close, then
   round again. Focus stays inside while it is open. On closing, focus returns to what opened it
@@ -4809,10 +4809,10 @@ languages, so there is no localisation layer and no room left for text expansion
   Favourites, Flag, Categories, Snooze. Folder and category names are the server's data and are
   shown exactly as the server gives them, even when the mailbox's language isn't English. Gmail keeps its own words: labels, All Mail, Spam, Bin or
   Trash (§3.36).
-- **Our name** is "my-mail", always lower case.
+- **Our name** is "Asya Mail", always lower case.
 - **Accounts** are named by display name and address together ("Alex Morgan
   <alex.morgan@example.com>") wherever they are listed. A message that must be unambiguous uses the
-  address alone ("Removed sam.lee@example.org from my-mail."). Their kind is "Work" or "Personal",
+  address alone ("Removed sam.lee@example.org from Asya Mail."). Their kind is "Work" or "Personal",
   then the service, "Microsoft 365", "Outlook.com", "Gmail", "Google Workspace", "iCloud", "Yahoo" or "Fastmail", then how it signs in where there is more than one way
   ("app password", "own client"). Any other is "Mail server · mail.example.org" (§3.10).
 - **Waiting** is said with the thing waited for and an ellipsis ("Waiting for Microsoft…", "Getting
@@ -4828,30 +4828,30 @@ New strings in the drawings of 2026-12-15 (exact, with their place):
 
 | Where | Strings |
 | --- | --- |
-| Sign-in (§3.3; the first card's words are corrected there on 2026-12-23) | "Back", "Finish signing in in your browser", "Waiting for Microsoft…", "Didn't see a page? Open it again", "Copy the link to use another browser", "Couldn't open your browser", "Try the browser again", "Getting your mail…", "Getting your folders…", "Sign-in was cancelled", "This account is already in my-mail", "Go to it", "Add another account", "You're offline", "Your organisation's rules don't allow signing in from here", "Couldn't sign in", "Details", "Copy", "Copy details", "Unlock your keyring to finish", "Continue", "my-mail needs a keyring", plus the paragraphs and notes quoted in §3.3 |
-| Sign-in, more states (§3.3, 11–14 and 6b) | "That was a different account", "This sign-in is for this account. On Microsoft's page, choose it, or "Use another account" and enter its address.", "Nothing was changed.", "This account was removed", "<name> was removed from my-mail while you were signing in, so the sign-in wasn't kept.", "Add it again", "Couldn't save your sign-in", "Your keyring didn't accept it, so the account wasn't added. Your Microsoft sign-in itself worked.", "Couldn't save the account", "my-mail couldn't write to its data on this computer; the disk may be full. The account wasn't added.", "Connect to the internet, then try again." |
+| Sign-in (§3.3; the first card's words are corrected there on 2026-12-23) | "Back", "Finish signing in in your browser", "Waiting for Microsoft…", "Didn't see a page? Open it again", "Copy the link to use another browser", "Couldn't open your browser", "Try the browser again", "Getting your mail…", "Getting your folders…", "Sign-in was cancelled", "This account is already in Asya Mail", "Go to it", "Add another account", "You're offline", "Your organisation's rules don't allow signing in from here", "Couldn't sign in", "Details", "Copy", "Copy details", "Unlock your keyring to finish", "Continue", "Asya Mail needs a keyring", plus the paragraphs and notes quoted in §3.3 |
+| Sign-in, more states (§3.3, 11–14 and 6b) | "That was a different account", "This sign-in is for this account. On Microsoft's page, choose it, or "Use another account" and enter its address.", "Nothing was changed.", "This account was removed", "<name> was removed from Asya Mail while you were signing in, so the sign-in wasn't kept.", "Add it again", "Couldn't save your sign-in", "Your keyring didn't accept it, so the account wasn't added. Your Microsoft sign-in itself worked.", "Couldn't save the account", "Asya Mail couldn't write to its data on this computer; the disk may be full. The account wasn't added.", "Connect to the internet, then try again." |
 | Settings (§3.9) | "Settings", "Close", "Accounts", "Appearance", "Mail", "Rules", "Calendar", "Writing", "Encryption", "Automatic replies", "Notifications", "Import and export", "Keyboard", "About" |
-| Settings → Accounts (§3.10) | "The order here is the order in the folder list. Drag a row, or press Alt+Up and Alt+Down.", "Work · Microsoft 365", "Personal · Outlook.com", "· your organisation's own app registration", "Needs you to sign in again: its mail is not updating", "Sign in again", "More for this account", "Move up", "Move down", "Remove from my-mail", "Add an account", "Removing an account deletes only what my-mail keeps on this computer: its cached mail and its sign-in in your keyring. Nothing changes on the server." |
-| Toast (§3.8) | "Removed <address> from my-mail. Its mail stays on the server.", "Undo", "Dismiss" |
-| Error toasts for accounts (§3.8, §3.10; written 2026-12-15 by the rule above, not drawn, approved by the owner, 2026-12-24: the drawn error toast with other words) | "Couldn't move <address>. The list is back as it was.", "Couldn't remove <address>. It's still in my-mail; try again.", "Couldn't finish removing <address>. my-mail finishes it the next time it starts.", "Couldn't bring back <address>. It stays removed." |
+| Settings → Accounts (§3.10) | "The order here is the order in the folder list. Drag a row, or press Alt+Up and Alt+Down.", "Work · Microsoft 365", "Personal · Outlook.com", "· your organisation's own app registration", "Needs you to sign in again: its mail is not updating", "Sign in again", "More for this account", "Move up", "Move down", "Remove from Asya Mail", "Add an account", "Removing an account deletes only what Asya Mail keeps on this computer: its cached mail and its sign-in in your keyring. Nothing changes on the server." |
+| Toast (§3.8) | "Removed <address> from Asya Mail. Its mail stays on the server.", "Undo", "Dismiss" |
+| Error toasts for accounts (§3.8, §3.10; written 2026-12-15 by the rule above, not drawn, approved by the owner, 2026-12-24: the drawn error toast with other words) | "Couldn't move <address>. The list is back as it was.", "Couldn't remove <address>. It's still in Asya Mail; try again.", "Couldn't finish removing <address>. Asya Mail finishes it the next time it starts.", "Couldn't bring back <address>. It stays removed." |
 
 New strings in the drawings of 2026-12-22 (exact), and the few written to go with them:
 
 | Where | Strings |
 | --- | --- |
-| The header (§3.1, 2026-12-23) | "Hide the reading pane", "Show the reading pane", "Main menu", "Minimise", "Maximise", "Restore", "Close", "Search", "Close the search", "Back to Inbox", "Back to the results"; the menu: "Sync now", "Command palette…", "Automatic replies…", "Import and export…", "Settings", "Keyboard shortcuts", "Check for a new version…", "About my-mail" |
+| The header (§3.1, 2026-12-23) | "Hide the reading pane", "Show the reading pane", "Main menu", "Minimise", "Maximise", "Restore", "Close", "Search", "Close the search", "Back to Inbox", "Back to the results"; the menu: "Sync now", "Command palette…", "Automatic replies…", "Import and export…", "Settings", "Keyboard shortcuts", "Check for a new version…", "About Asya Mail" |
 | The list (§3.1, §3.6) | "Focused", "Other · 3", "You're all caught up", "New mail shows up here.", "Nothing in Archive", "No unread messages", "Show all", "Nothing in Focused", "3 new in Other", "Sign in again to keep Work up to date.", "Sign in" |
 | The list, not drawn, approved by the owner, 2026-12-24 | "No flagged messages", "No messages to you", "No messages with files"; the Sort and view menu: "Sort by", "Date", "From", "Subject", "Newest first", "Oldest first", "A to Z", "Z to A", "Show as conversations", "Show previews", "Density", "Comfortable", "Compact"; for screen readers, a row not read yet: "Getting this message…" |
-| The list, when its data can't be read, and Other when empty (not drawn, approved by the owner, 2026-12-24) | "Couldn't show Inbox", "my-mail couldn't read its data on this computer.", "Try again"; "Nothing in Other"; "Show Other" (nothing new there) |
+| The list, when its data can't be read, and Other when empty (not drawn, approved by the owner, 2026-12-24) | "Couldn't show Inbox", "Asya Mail couldn't read its data on this computer.", "Try again"; "Nothing in Other"; "Show Other" (nothing new there) |
 | A draft that only this computer has (approved without a drawing) | "On this computer" (the row, and several of them selected), "Draft discarded", "3 drafts discarded", "Moved 2 messages to Deleted Items · 1 draft discarded", "Couldn't discard the draft. It isn't a draft any more." (or the usual reason), "Couldn't discard all of them.", "Only on this computer" (why a command rests in the palette) |
 | A row's fallbacks (not drawn, approved by the owner, 2026-12-24) | "(No subject)", "(Unknown sender)", "(No recipients)", "To: Alex, Sam and 4 more" |
 | The status bar, drawn on 2026-12-23 (§3.34, §3.48) | "Unlock your system's keyring to update your mail", "No keyring on this computer", "Club: the server leads into this network" |
-| The status bar's further states (not drawn, approved by the owner, 2026-12-24) | "Synced", "Synced 5 min ago", "Synced 3 h ago", "Synced yesterday", "Synced 2 days ago"; " · trying again in 5 min" (or "in 2 h", or without a time) after any of: "Couldn't update Work", "Work has no mailbox my-mail can reach", "Work doesn't let my-mail read its mail: your organisation decides that", "Work's mailbox is full", "Unlock your system's keyring to update Work", "Couldn't use the sign-in of Work", "Couldn't save mail on this computer: the disk may be full" |
-| The status bar: trouble of other providers (2026-12-23, not drawn, approved by the owner, 2026-12-24; the usual " · trying again in 5 min" follows) | "Club: my-mail needs one more permission", "Club: the Gmail API is off", "Club: no secure connection to the server"; a server inside the user's network as drawn above (§3.34) |
+| The status bar's further states (not drawn, approved by the owner, 2026-12-24) | "Synced", "Synced 5 min ago", "Synced 3 h ago", "Synced yesterday", "Synced 2 days ago"; " · trying again in 5 min" (or "in 2 h", or without a time) after any of: "Couldn't update Work", "Work has no mailbox Asya Mail can reach", "Work doesn't let Asya Mail read its mail: your organisation decides that", "Work's mailbox is full", "Unlock your system's keyring to update Work", "Couldn't use the sign-in of Work", "Couldn't save mail on this computer: the disk may be full" |
+| The status bar: trouble of other providers (2026-12-23, not drawn, approved by the owner, 2026-12-24; the usual " · trying again in 5 min" follows) | "Club: Asya Mail needs one more permission", "Club: the Gmail API is off", "Club: no secure connection to the server"; a server inside the user's network as drawn above (§3.34) |
 | Said to screen readers when a list was filtered, sorted or switched | "12 conversations", "1 message", or the empty list's title |
 | The folder pane, not drawn, approved by the owner, 2026-12-24 | "Open", "Expand", "Collapse", "Add to Favourites", "Remove from Favourites" |
-| The reading pane (§3.1, M3) | "3 messages selected", "Couldn't load this message.", above a text the server doesn't give to its end, until §3.1's approved bar is built, "[The mail server sent only part of this message. Open it again to try once more.]", "Microsoft didn't answer as expected. Trying again usually helps.", "Try again", "Copy details", "Downloading… 4.1 of 12 MB", "Couldn't download.", "3 KB · my-mail doesn't open programs", "Save all", "3 messages", "You accepted", "Change", "This meeting was cancelled", "Remove from calendar"; and, undrawn, approved by the owner, 2026-12-24: "You said maybe", "You declined", "Getting this message…" (for screen readers), "Block pictures from Priya", "Copied" |
-| The reading pane: why something couldn't be done, at other providers (2026-12-23, not drawn, approved by the owner, 2026-12-24) | "my-mail needs one more permission for this. Sign in again and allow what is asked.", "The Gmail API is off. Press Enable on its page at Google, wait a minute, then try again.", "Your mail server can't be reached safely from this network. my-mail tries again by itself; another network may help." (§3.34), "There is no secure connection to your mail server, so nothing was sent. Try again later, or in another network." |
+| The reading pane (§3.1, M3) | "3 messages selected", "Couldn't load this message.", above a text the server doesn't give to its end, until §3.1's approved bar is built, "[The mail server sent only part of this message. Open it again to try once more.]", "Microsoft didn't answer as expected. Trying again usually helps.", "Try again", "Copy details", "Downloading… 4.1 of 12 MB", "Couldn't download.", "3 KB · Asya Mail doesn't open programs", "Save all", "3 messages", "You accepted", "Change", "This meeting was cancelled", "Remove from calendar"; and, undrawn, approved by the owner, 2026-12-24: "You said maybe", "You declined", "Getting this message…" (for screen readers), "Block pictures from Priya", "Copied" |
+| The reading pane: why something couldn't be done, at other providers (2026-12-23, not drawn, approved by the owner, 2026-12-24) | "Asya Mail needs one more permission for this. Sign in again and allow what is asked.", "The Gmail API is off. Press Enable on its page at Google, wait a minute, then try again.", "Your mail server can't be reached safely from this network. Asya Mail tries again by itself; another network may help." (§3.34), "There is no secure connection to your mail server, so nothing was sent. Try again later, or in another network." |
 
 - **Numbers** are digits. Sizes are "212 KB", "18.4 MB".
 - **Dates and times:** the *conventions* follow the system locale (`LC_TIME`): 12- or 24-hour clock,
@@ -4884,7 +4884,7 @@ Writing and sending (M5):
 | The writing window (§3.2) | "New message", "Close and keep the draft", "Send", "Attach", "Discard draft", "Open in its own window", "From", "Signature", "No signature", "Edit signatures…", "To", "Cc", "Bcc", "Subject", "14 more", "Show quoted text", "Hide quoted text" |
 | The text (§3.2) | "Bold", "Italic", "Underline", "Bulleted list", "Numbered list", "Quote", "Link", "Picture", "Text colour", "Automatic", "Clear formatting", "More formatting", "Text", "Address", "Insert link", "Edit", "Copy", "Remove link", "Fit to the text", "Small", "Original size", "Describe the picture…", "Send as an attachment", "Cut", "Copy", "Paste", "Paste without formatting", "Select all", "Add to dictionary", "Ignore", "Remove from dictionary" |
 | Not drawn, written by the same rules, approved by the owner, 2026-12-24 | "Change link", "Edit the link", "This isn't an address a link can have", "What the picture shows, for people who can't see it", "Done", "Select a message to see what it waits for", "Drop to attach 1 file", "None" (no signature) |
-| Settings → Writing (§3.9) | "Signatures", "Add a signature", "Name", "Delete this signature", "Which signature goes where", "New messages", "Replies and forwards", "Undo send", "How long a message waits after Send, so that it can be taken back.", "No signatures yet", "Your name and contact details, added below what you write.", "Spelling", "Words that my-mail doesn't know get a line under them while you write. Right-click one for suggestions. Nothing you write leaves this computer for it.", "Check spelling", "Languages", "The languages of my desktop", "None installed", "None of these", "A word is right when one of them knows it.", "There is no dictionary for Turkish on this computer. Your software centre has them, under “hunspell”.", "Flatpak installs those of the languages it is set to.", "Windows brings one with each language you add in its settings.", "macOS has those of the languages in its settings, under Keyboard.", "The dictionary for Turkish is damaged, so it is not used.", "Couldn't keep your dictionary. The change lasts until my-mail is closed." |
+| Settings → Writing (§3.9) | "Signatures", "Add a signature", "Name", "Delete this signature", "Which signature goes where", "New messages", "Replies and forwards", "Undo send", "How long a message waits after Send, so that it can be taken back.", "No signatures yet", "Your name and contact details, added below what you write.", "Spelling", "Words that Asya Mail doesn't know get a line under them while you write. Right-click one for suggestions. Nothing you write leaves this computer for it.", "Check spelling", "Languages", "The languages of my desktop", "None installed", "None of these", "A word is right when one of them knows it.", "There is no dictionary for Turkish on this computer. Your software centre has them, under “hunspell”.", "Flatpak installs those of the languages it is set to.", "Windows brings one with each language you add in its settings.", "macOS has those of the languages in its settings, under Keyboard.", "The dictionary for Turkish is damaged, so it is not used.", "Couldn't keep your dictionary. The change lasts until Asya Mail is closed." |
 
 The agenda, search and notifications (D1, M6):
 
@@ -4902,22 +4902,22 @@ Settings, automatic replies and what is around them (M7):
 
 | Where | Strings |
 | --- | --- |
-| Appearance (§3.18) | "Theme", "System", "Light", "Dark", "Your desktop is dark now, and my-mail follows it.", "Accent colour", "From your desktop", "Darken messages", "In the dark theme. Each message has a button for the colours it was sent in.", "Density", "How close the rows of the lists are.", "Text size", "For the whole window. Ctrl + and − change only the message.", "Motion", "Reduced", "Full", "System follows your desktop's setting.", "Use the desktop's title bar", "The window buttons move there; the header keeps the rest.", the accents "Blue", "Purple", "Pink", "Red", "Orange", "Yellow", "Green", "Graphite" |
-| Mail (§3.19) | "Reading", "Show as conversations", "Messages and their answers are one row in the list.", "Show previews", "Mark as read", "When I open it", "After 3 seconds", "Only when I mark it", "After archiving, deleting or moving", "Open the next message", "Open the previous message", "Open nothing", "Pictures from the internet", "Allowed senders", "Mail on this computer", "Keep text and files for", "Newer mail opens without a connection.", "Mail that came after you freed up space opens without a connection.", "Space used", "Free up space", "Links to mail addresses", "Open them in my-mail" |
-| Keyboard, About (§3.20, §3.21) | "Every command is in the command palette, with or without a key.", "Copy details", "Nothing is tracked.", "Free and open source, for good", "Read the licence", "Source code", "Report a problem", "Made with", "Show their licences", "Released on 20 January 2027", "my-mail never looks for a newer version by itself.", "Check for a new version" (all states: §3.47) |
+| Appearance (§3.18) | "Theme", "System", "Light", "Dark", "Your desktop is dark now, and Asya Mail follows it.", "Accent colour", "From your desktop", "Darken messages", "In the dark theme. Each message has a button for the colours it was sent in.", "Density", "How close the rows of the lists are.", "Text size", "For the whole window. Ctrl + and − change only the message.", "Motion", "Reduced", "Full", "System follows your desktop's setting.", "Use the desktop's title bar", "The window buttons move there; the header keeps the rest.", the accents "Blue", "Purple", "Pink", "Red", "Orange", "Yellow", "Green", "Graphite" |
+| Mail (§3.19) | "Reading", "Show as conversations", "Messages and their answers are one row in the list.", "Show previews", "Mark as read", "When I open it", "After 3 seconds", "Only when I mark it", "After archiving, deleting or moving", "Open the next message", "Open the previous message", "Open nothing", "Pictures from the internet", "Allowed senders", "Mail on this computer", "Keep text and files for", "Newer mail opens without a connection.", "Mail that came after you freed up space opens without a connection.", "Space used", "Free up space", "Links to mail addresses", "Open them in Asya Mail" |
+| Keyboard, About (§3.20, §3.21) | "Every command is in the command palette, with or without a key.", "Copy details", "Nothing is tracked.", "Free and open source, for good", "Read the licence", "Source code", "Report a problem", "Made with", "Show their licences", "Released on 20 January 2027", "Asya Mail never looks for a newer version by itself.", "Check for a new version" (all states: §3.47) |
 | Automatic replies (§3.22) | "Off", "On", "Between two dates", "What it says", "Your organisation", "Everyone else", "Who gets it", "Anyone", "My contacts", "Nobody", "Copy the other text", "Turn on", "Save changes", "Discard changes", "Each person gets it once, however often they write.", "People still get the text from before.", "Your text is kept.", "The end is before the start." |
-| Reminders and links (§3.23) | "Automatic replies on until Thu 08:00", "Automatic replies are on in Work and Personal.", "Turn off", "Show", "Open mail links from other apps in my-mail?", "Show me how", "Don't ask again", "Open mail links in my-mail", "Your desktop decides which app opens them, and apps can't change that for you.", "Try a mail link", "Your message to mara.lindqvist@example.com opens when an account is added.", "The link wanted to attach a file. my-mail doesn't let links do that." |
-| First days, crashes (§3.24) | "Faster with the keyboard", "All shortcuts", "Got it", "my-mail stopped unexpectedly. This is your text as of 09:51.", "my-mail stopped unexpectedly. 3 drafts were open.", "Open them", "1 message is still waiting to send", "This draft was also changed on another device, at 10:04.", "Show the other", "Keep this one" |
+| Reminders and links (§3.23) | "Automatic replies on until Thu 08:00", "Automatic replies are on in Work and Personal.", "Turn off", "Show", "Open mail links from other apps in Asya Mail?", "Show me how", "Don't ask again", "Open mail links in Asya Mail", "Your desktop decides which app opens them, and apps can't change that for you.", "Try a mail link", "Your message to mara.lindqvist@example.com opens when an account is added.", "The link wanted to attach a file. Asya Mail doesn't let links do that." |
+| First days, crashes (§3.24) | "Faster with the keyboard", "All shortcuts", "Got it", "Asya Mail stopped unexpectedly. This is your text as of 09:51.", "Asya Mail stopped unexpectedly. 3 drafts were open.", "Open them", "1 message is still waiting to send", "This draft was also changed on another device, at 10:04.", "Show the other", "Keep this one" |
 | Conversations, windows (§3.25, §3.26) | "34 messages · 2 unread · Jonas, Mara, Priya and 5 more", "Oldest first", "Show 29 more messages, 24 November to 13 December", "12 of them aren't on this computer yet. They load when you're back online.", "Show 29 more", "Open in its own window" |
 | Not drawn, approved by the owner, 2026-12-24: settings | "None yet" (allowed senders), "Couldn't free up space. Your mail is as it was.", "Couldn't open your browser.", "Couldn't ask the desktop to open a mail link.", "Close this window" (the keys of a message's window) |
-| Not drawn, approved by the owner, 2026-12-24: automatic replies | "On until 4 January 2027 08:00", "They start tomorrow 17:00", "UTC+1 · same time as here", "Automatic replies are off in Work", "Couldn't turn off the automatic replies. They are still on.", "my-mail isn't sure your last change was saved." with "Look again" (`warning`, over the form), "my-mail isn't sure the automatic replies are off." and "… are on again." (2026-12-23, as the toast "my-mail isn't sure “…” was sent": no answer came and it is being looked for), "Couldn't turn the automatic replies on again. They are still off.", "3 messages are still waiting to send" |
-| Not drawn, approved by the owner, 2026-12-24: automatic replies, why they couldn't be saved at other providers (2026-12-23; the middle of "Couldn't save the changes. …; people still get the text from before.") | "my-mail needs one more permission", "The Gmail API is off", "Your mail server can't be reached safely from this network", "There is no secure connection to your mail server" |
+| Not drawn, approved by the owner, 2026-12-24: automatic replies | "On until 4 January 2027 08:00", "They start tomorrow 17:00", "UTC+1 · same time as here", "Automatic replies are off in Work", "Couldn't turn off the automatic replies. They are still on.", "Asya Mail isn't sure your last change was saved." with "Look again" (`warning`, over the form), "Asya Mail isn't sure the automatic replies are off." and "… are on again." (2026-12-23, as the toast "Asya Mail isn't sure “…” was sent": no answer came and it is being looked for), "Couldn't turn the automatic replies on again. They are still off.", "3 messages are still waiting to send" |
+| Not drawn, approved by the owner, 2026-12-24: automatic replies, why they couldn't be saved at other providers (2026-12-23; the middle of "Couldn't save the changes. …; people still get the text from before.") | "Asya Mail needs one more permission", "The Gmail API is off", "Your mail server can't be reached safely from this network", "There is no secure connection to your mail server" |
 | Not drawn, approved by the owner, 2026-12-24: another version of a draft | "Couldn't delete the other version. You're offline. Both are in Drafts.", "“Offsite” was sent or changed on another device. What is written here is a draft of its own now.", "“Offsite” was sent from another device. It is in Sent Items." (it was discarded here), "An earlier version of “Offsite” was sent or changed on another device. It may still be in Drafts." (the message itself is sent, may be, or was discarded; 2026-12-26), "“Offsite” was sent with a change made on another device. Sent Items has what was sent." |
 | Not drawn, approved by the owner, 2026-12-24: a copy that was on the server alone | "“Lunch” was changed on another device too. That version is still in Drafts.", "“Lunch” was sent from another device. It is in Sent Items." |
 | Not drawn, approved by the owner, 2026-12-24: something in the Outbox that was not done (the error toast; ": the disk may be full" only when it may be) | "Couldn't delete the message: the disk may be full. It is still in the Outbox.", and so "Couldn't send the message…", "Couldn't send the message without its files…", "Couldn't remove the message…" (after "It was sent, remove it"), "Couldn't look in Sent Items again…"; "The message has changed meanwhile." in place of the last sentence when it has; "Couldn't show the text of the message." with the usual reason; "Couldn't bring back the message. It stays deleted.", "Couldn't bring back the draft. It stays discarded.", "Couldn't delete the other version: the disk may be full. Both are in Drafts." |
-| Not drawn, approved by the owner, 2026-12-24: other ends of a message in the Outbox | "Too late: the message is on its way.", "The message you deleted had been sent already. It is in Sent Items.", "2 files couldn't be uploaded. Nobody has received it yet. Try again, or remove the files." When my-mail's own copy of an attached file is no longer what was attached, or can't be read: "my-mail's copy of plan.pdf is damaged or gone, so the message wasn't sent. Attach the file again." |
+| Not drawn, approved by the owner, 2026-12-24: other ends of a message in the Outbox | "Too late: the message is on its way.", "The message you deleted had been sent already. It is in Sent Items.", "2 files couldn't be uploaded. Nobody has received it yet. Try again, or remove the files." When Asya Mail's own copy of an attached file is no longer what was attached, or can't be read: "Asya Mail's copy of plan.pdf is damaged or gone, so the message wasn't sent. Attach the file again." |
 | Not drawn, approved by the owner, 2026-12-24: something in an open mail that was not done (the bar over its text, `warning`) | "Couldn't change the account: the disk may be full. The message keeps the one it had.", "Couldn't add the picture…", "Couldn't attach the picture as a file…", "Couldn't remove the file… It is still attached.", "Couldn't upload the file again…"; for a signature, as a toast: "This picture can't be shown in a signature." |
-| Not drawn, approved by the owner, 2026-12-24: a file that was still being copied when the draft was discarded or my-mail closed | "This wasn't copied completely. Attach it again." (on its card) |
+| Not drawn, approved by the owner, 2026-12-24: a file that was still being copied when the draft was discarded or Asya Mail closed | "This wasn't copied completely. Attach it again." (on its card) |
 | Not drawn, written by the same rules, approved by the owner, 2026-12-24 | "Turn off the automatic replies", "Copy the command", "Show the allowed senders", "Don't show these keys again" (said by screen readers) |
 
 The screens of 2026-12-23. The drawn words are quoted in §3.27 to §3.48 and in the corrected older sections, and are exact there; this table has what is not drawn, written by the same rules and approved with the boards:
@@ -4926,28 +4926,28 @@ The screens of 2026-12-23. The drawn words are quoted in §3.27 to §3.48 and in
 | --- | --- |
 | Not drawn: the calendar's dates and states (§3.27, §3.30) | "Nothing this month", "Couldn't load January 2027. Try again", "No date matches “xyz”", "3 more on Saturday" |
 | Not drawn: events (§3.28, §3.29) | "New event", "Edit “Design review”", "Give the event a calendar.", "Send changes to 5 people", "Save", "Invite people…", "At the start", "No reminder", "Discarded “Release retrospective”" (Undo), "Your changes from 09:41 aren't sent yet." (Go on, Discard), "Never ends", "After 10 times", "The second Wednesday of every month", "Changed from the series", "Taken until 14:30", "Couldn't open this event.", "2 more can't", "2 more may be busy", "3 aren't known" |
-| Not drawn: the calendar's core (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; whole sentences in §3.27 to §3.29) | "Clocks go forward", "Clocks go back, this hour comes twice", "It becomes 03:30.", "This is the first one, CEST.", "This repeats very often. my-mail shows it only up to Tue 9 March.", "Show event", "3 series aren't shown in full, because they repeat very often.", "Show which", "This repeats in a way my-mail can't work out. Only the first day is shown, and there are no reminders for the others.", "Stays as it is", "Change the whole series?", "3 meetings lose what is different in them", "2 called-off meetings may come back" |
-| How it stands with the calendars (2026-12-25; not drawn, written by the same rules, listed for the owner; §3.28, §3.30) | "Couldn't update the calendars of Work", "“Backup check” isn't shown in full, because it repeats very often.", "This repeats very often. my-mail doesn't show all of it.", "Nothing this month. Click a day to add something, or press Enter there.", "Too late to take that back: “Site visit” isn't waiting for you any more.", "Too late to take that back.", "“Site visit” isn't waiting for you any more, so nothing was done.", "That change isn't waiting for you any more, so nothing was done.", "Couldn't save that change." |
+| Not drawn: the calendar's core (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; whole sentences in §3.27 to §3.29) | "Clocks go forward", "Clocks go back, this hour comes twice", "It becomes 03:30.", "This is the first one, CEST.", "This repeats very often. Asya Mail shows it only up to Tue 9 March.", "Show event", "3 series aren't shown in full, because they repeat very often.", "Show which", "This repeats in a way Asya Mail can't work out. Only the first day is shown, and there are no reminders for the others.", "Stays as it is", "Change the whole series?", "3 meetings lose what is different in them", "2 called-off meetings may come back" |
+| How it stands with the calendars (2026-12-25; not drawn, written by the same rules, listed for the owner; §3.28, §3.30) | "Couldn't update the calendars of Work", "“Backup check” isn't shown in full, because it repeats very often.", "This repeats very often. Asya Mail doesn't show all of it.", "Nothing this month. Click a day to add something, or press Enter there.", "Too late to take that back: “Site visit” isn't waiting for you any more.", "Too late to take that back.", "“Site visit” isn't waiting for you any more, so nothing was done.", "That change isn't waiting for you any more, so nothing was done.", "Couldn't save that change." |
 | After a series was cut, and changes that need each other (2026-12-25; not drawn, written by the same rules; whole sentences in §3.29, §3.30) | "They are in the new series.", "In the new series they are like the others.", "Open them to change them again.", "What was different in it is gone.", "Cancel it there…", "Cancel them there…", "The new series doesn't have this:", "Discard “Site visit”?", "1 later change to it goes too, as it needs this one.", "Discard both", "Discard them all", "Take that over", "“Offsite” is saved, but the server keeps something about it in another way.", "The calendar server of Work doesn't answer.", "not all of them", "in one fixed time zone", "cut short" |
-| An event's files (approved without a drawing, 2026-12-25; §3.28, §3.30) | "Can't be opened from here" under a file that is only named, "Couldn't save “Offsite”. my-mail's copy of an attached file is damaged or gone. Attach the file again." |
+| An event's files (approved without a drawing, 2026-12-25; §3.28, §3.30) | "Can't be opened from here" under a file that is only named, "Couldn't save “Offsite”. Asya Mail's copy of an attached file is damaged or gone. Attach the file again." |
 | Files: links, and what is not as wished (2026-12-25; not drawn, written by the same rules; §3.1, §3.28, §3.29) | "Link to a file · opens drive.example.com" (without a known address "Link to a file"), "Saved “Offsite”, but its files may not be as you wanted." (Show) |
-| Not drawn: the calendar's toasts | "Saved “Lunch with Sam” for Fri 18 December, 12:30" (Undo), "Invitation sent", "Couldn't cancel “Design review”. It is still in the calendar.", "my-mail isn't sure the invitation “Offsite” was sent." (Show), "Copied to Work · Calendar" (Undo) |
+| Not drawn: the calendar's toasts | "Saved “Lunch with Sam” for Fri 18 December, 12:30" (Undo), "Invitation sent", "Couldn't cancel “Design review”. It is still in the calendar.", "Asya Mail isn't sure the invitation “Offsite” was sent." (Show), "Copied to Work · Calendar" (Undo) |
 | Not drawn: who tells the others (§3.29, §3.35), labels from Google Takeout (§3.43), signatures for others and hidden recipients (§3.39) | quoted there, exact |
 | Not drawn: calendars | "Deleted calendar", "Delete “Team events”? Its events are deleted too. This can't be undone.", "No access to this calendar any more", "Open a shared calendar…" |
 | Not drawn: drafts of events, the number of events (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | "1 draft of an event", "3 drafts of events"; "Its 214 events are deleted too.", "Its only event is deleted too.", "It has no events.", "Its events are deleted too, at least 214 of them." |
 | Not drawn, approved by the owner (2026-12-23): moving an event to another calendar (§3.29), what is added when a calendar is deleted and which can't be (§3.27) | quoted there, exact |
-| Not drawn: adding an account (§3.32–3.34) | "example.org is a Microsoft address. Its sign-in opens in your browser.", "This network asks for a sign-in of its own first. Open a web page, then try again.", "mail.example.org lets you read but not send: smtp.example.org didn't accept the password." (Change the outgoing password), "GMX doesn't allow mail apps yet, or the password is wrong." (Show me how, Try again), "Fastmail's Basic plan doesn't allow mail apps.", "Too many tries. example.net asks to wait; my-mail tries again at 10:15.", "The server's certificate changed. my-mail stopped before sending your password." (Details, Try again) |
+| Not drawn: adding an account (§3.32–3.34) | "example.org is a Microsoft address. Its sign-in opens in your browser.", "This network asks for a sign-in of its own first. Open a web page, then try again.", "mail.example.org lets you read but not send: smtp.example.org didn't accept the password." (Change the outgoing password), "GMX doesn't allow mail apps yet, or the password is wrong." (Show me how, Try again), "Fastmail's Basic plan doesn't allow mail apps.", "Too many tries. example.net asks to wait; Asya Mail tries again at 10:15.", "The server's certificate changed. Asya Mail stopped before sending your password." (Details, Try again) |
 | Not drawn: labels (§3.35, §3.36; "Find a label", "Show all", "Hide all" and "Hidden in the folder list" approved by the owner, 2026-12-25) | "New label", "Inside", "Find a label", "Show all", "Hide all", "Labelled Travel/Norway, out of Spam", "The label is in another account.", "Delete the label Receipts? Its 48 messages stay in All Mail.", "Hidden in the folder list", palette: "Labels…", "Account settings…" |
 | Not drawn: contacts (§3.37, §3.38) | "Sort by first name", "Sort by last name", "Find duplicates…", "No duplicates found", "Deleted the group Board" (Undo), "Added 3 people to Platform team" (Undo), "No contact matches “lenna”", "Searching Example Ltd…", "Nobody at Example Ltd matches", "Couldn't add Mateo Ortiz: Work allows no more contacts.", "Copied to Personal · Contacts" (Undo), "Give the contact a name or an address.", "Changes discarded" (Undo), "3 contacts have no name; they show their address", "Outlook's contact lists can't be read by other apps." |
-| Not drawn: one's own Google client later (§3.35), approved by the owner, 2026-12-25 | "Your other calendars leave my-mail", "Set it up anyway…", "Not just yet" (whole sentences in §3.35) |
+| Not drawn: one's own Google client later (§3.35), approved by the owner, 2026-12-25 | "Your other calendars leave Asya Mail", "Set it up anyway…", "Not just yet" (whole sentences in §3.35) |
 | Not drawn: encryption (§3.39–3.41) | "Making your key…", "Unlocking…", "That isn't the passphrase of this key.", "Opened with an older key", "Signed at 09:41, when the certificate was still valid", "The certificate was withdrawn by Example Ltd on 2 December.", "Nobody known vouches for this certificate.", "Couldn't check whether the certificate was withdrawn: offline.", "Found a key for Paul Novak at example.com" (Use it), "No key found. Ask Paul for it.", "This file has no key in it.", "The backup couldn't be saved: the disk is full.", "Check your mail: keys.openpgp.org asks you to confirm alex@example.net.", "The message is damaged and can't be opened.", and the mail that asks for a key (§3.40) |
 | Not drawn, approved by the owner, 2026-12-24: encryption, what was still missing (2026-12-24; §3.39–3.41 have the whole sentences) | "Signed, key not known", "Signature can't be checked", "Signed with a key that had ended", "Signed with a withdrawn key", "Signed, without the pictures", "Treat it like a message without a signature.", "Unlock your keyring to read this", "This message can't be opened now", "This message can't be opened", "Your key can't be unlocked", "Open it", "Encrypt with it anyway", "Remove a file", "Is this from Mateo?", "Leave out the quote", "Keep it", "Unlock your system's keyring to send this", "Encryption doesn't work on this computer", "Trust your company's certificate…", "Don't trust it", "Trust it", "Trusted by you on 24 December" |
 | Board Small2 (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small2; whole sentences in §3.1, §3.8, §3.33, §3.35) | "Are your calendar and contacts here?", "Don't use it", "Enter another server", "dav.example.net wants its own password", "Connect", "Change the server", "Your calendar and contacts", "Contacts are on the same server", "The server names another one", "Enter a server…", "Look at it…", "Look at them…", "Google didn't allow your mail", "The sign-in was declined", "That file is a service account's key", "The mail server sent only part of this message.", "This draft is no longer on the server", "Send anyway", "Open as a draft", "Paul didn't get it", "Send to Paul again", "Couldn't send it again", "Remove the address" |
 | Board Small3 (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small3; whole sentences in §3.1 and §3.29) | "Update my calendar", "Your calendar is up to date", "Show in calendar", "Show the other one", "Add to calendar", "Add to the guest list", "On your guest list", "Lena is on your guest list as accepted", "Send again", "3 invitations came in this mail. They are below, as files." |
-| Automatic replies and rules at every provider (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; §3.22, §3.42) | "Every app that uses this account shows the same.", "Each person gets it once, and again if they still write after four days.", "Only people in this account's contacts", "Google is slow to answer", "Google didn't answer as expected", "Open Gmail on the web", "At Google it is set that only your contacts get this.", "Rules that are off are only on this computer. Switched on, they are made at Google again.", "· on this computer", "Runs on this computer, while my-mail is running.", "Remove this line" |
+| Automatic replies and rules at every provider (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; §3.22, §3.42) | "Every app that uses this account shows the same.", "Each person gets it once, and again if they still write after four days.", "Only people in this account's contacts", "Google is slow to answer", "Google didn't answer as expected", "Open Gmail on the web", "At Google it is set that only your contacts get this.", "Rules that are off are only on this computer. Switched on, they are made at Google again.", "· on this computer", "Runs on this computer, while Asya Mail is running.", "Remove this line" |
 | Board Small4 (drawn 2026-12-24, approved by the owner, 2026-12-24, board Small4; whole sentences in §3.43) | "Choose a folder…", "Save…", "Compare the numbers with your old program.", "Close Outlook first", "This takes about 100 days", "Choose fewer folders", "old-mail.pst has a password", "This file is packed. Unpack it, then choose the folder.", "Allow…", "Enter password…", "Look through it again", "New folder for the rest", "Comes after old-mail.pst", "Not missing, only noticed", "Remove them…", "Remove what came in?", "Keep them" |
-| Old mail to Microsoft (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; whole sentences in §3.43) | "Outlook.com has to allow this first", "Open Outlook.com's page “Forwarding and IMAP”", "Nothing has been brought in yet.", "Outlook.com still doesn't let my-mail in", "Your organisation doesn't allow bringing in old mail", "Send this to your IT team:", "Copy message", "Try again", "Choose another account", "Show me how" |
-| Bringing in: too slow, not certain (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; whole sentences in §3.43) | "The connection was too slow for it.", "my-mail isn't sure whether 5 messages arrived.", "Keep your file until you have looked.", "5 messages stay, as my-mail isn't sure that they came from this file." |
+| Old mail to Microsoft (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; whole sentences in §3.43) | "Outlook.com has to allow this first", "Open Outlook.com's page “Forwarding and IMAP”", "Nothing has been brought in yet.", "Outlook.com still doesn't let Asya Mail in", "Your organisation doesn't allow bringing in old mail", "Send this to your IT team:", "Copy message", "Try again", "Choose another account", "Show me how" |
+| Bringing in: too slow, not certain (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24; whole sentences in §3.43) | "The connection was too slow for it.", "Asya Mail isn't sure whether 5 messages arrived.", "Keep your file until you have looked.", "5 messages stay, as Asya Mail isn't sure that they came from this file." |
 | What is missing after an import (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | the tables of §3.43, exact |
 | Not drawn: rules, import and export (§3.42, §3.43) | "Rule saved", "This rule never fits: the sender is both wanted and excluded.", "Another rule, Build reports, already takes this mail.", "The folder Travel is new and is made when you save.", "Run now on the Inbox…", "Paused", "Waiting for a connection", "Stopped. 18,204 messages are in; they stay." (Remove them), "old-mail.pst was moved or deleted. Choose it again to go on.", "old-mail.pst is open in another program.", "Rules are off for Club until you sign in again." |
 | Bringing in, the last words (2026-12-25; not drawn, approved by the owner, 2026-12-25; whole sentences in §3.43) | "Microsoft isn't taking the messages just now", "old-mail.pst can't be read right now. Is the drive it is on still connected?", "Starting…", "Stopping · 18,320 of 48,210 messages", "None of your accounts can take this.", "Work has no place for events. They stay in your file.", "Bringing in events · 38%" |
@@ -5142,7 +5142,7 @@ The whole product, on 2026-12-23, approved by the owner on the same day. Where a
 | Each calendar has a shape beside its colour, and how the time is meant is form, not colour | WCAG 1.4.1: nothing by colour alone. |
 | Everything that tells people waits for the Undo send time, in place of questions | One rule for mail and calendar. Only these ask: cancelling a meeting, because of the message; cutting a series, because of what is lost; moving a meeting that is made anew in another calendar, because guests get two mails and answer again; and a calendar server that doesn't say who invites. |
 | An event with people is kept on this computer until it is sent | Microsoft sends the invitations the moment such a meeting is saved there. |
-| Free times: my-mail works its suggestions out of `getSchedule` itself | Microsoft's own suggestions need a further permission ([findMeetingTimes](https://learn.microsoft.com/graph/api/user-findmeetingtimes)), `getSchedule` doesn't ([getSchedule](https://learn.microsoft.com/graph/api/calendar-getschedule)), and it is the same for every provider. Neither exists for personal accounts. |
+| Free times: Asya Mail works its suggestions out of `getSchedule` itself | Microsoft's own suggestions need a further permission ([findMeetingTimes](https://learn.microsoft.com/graph/api/user-findmeetingtimes)), `getSchedule` doesn't ([getSchedule](https://learn.microsoft.com/graph/api/calendar-getschedule)), and it is the same for every provider. Neither exists for personal accounts. |
 | Colleagues' calendars are in the first release, and the permission is asked for only when "Open a shared calendar…" is used | No one signs in again for what they don't use. No administrator is needed by the reference ([permissions](https://learn.microsoft.com/graph/permissions-reference#calendarsreadwriteshared)), but an organisation's own setting can still ask for one ([consent policies](https://learn.microsoft.com/entra/identity/enterprise-apps/manage-app-consent-policies)). |
 | No list of the company's rooms; rooms used before are suggested | `Place.Read.All` needs an administrator ([permissions](https://learn.microsoft.com/graph/permissions-reference#placereadall)). |
 | Whether a meeting can be online is asked of each calendar, and the meeting's own part of the text is kept | `allowedOnlineMeetingProviders` ([calendar](https://learn.microsoft.com/graph/api/resources/calendar)); without that part it is no online meeting any more ([event-update](https://learn.microsoft.com/graph/api/event-update)). |
@@ -5152,11 +5152,11 @@ The whole product, on 2026-12-23, approved by the owner on the same day. Where a
 | Cancelled meetings stay in the calendar, struck through, until they are removed; declined ones are not shown | In a week one looks for what was there; an event that vanishes looks like a fault. It replaces the agenda's rule of 2026-12-22. |
 | The address comes first when an account is added; the kinds stand below it, in words | People know their address and rarely the kind of their account. Other companies' logos have rules of their own. |
 | Gmail offers the app password first and one's own Google client second, both in the first release | One page and one paste for mail. Google's calendar and contacts take only the browser's sign-in, so they need the client. The card says so before anything is done. |
-| What a domain says about its servers is confirmed by the user; what my-mail knows is not | A forged answer could name a stranger's server. |
+| What a domain says about its servers is confirmed by the user; what Asya Mail knows is not | A forged answer could name a stranger's server. |
 | Asking Thunderbird's list is a button that says what its server learns | Nothing goes to a third party unasked. |
 | No connection without encryption and no "continue anyway"; one exception, a mail program on this computer | A password never travels in the open. Such a program makes its own certificate, and it is compared by hand. |
 | Gmail's folders are named as the server gives them, "Bin" or "Trash" | They are the user's data (§6). |
-| "We don't know if this was sent" is the title for every provider; no button is primary where looking proves nothing | One wording for one thing. my-mail never sends twice by itself. |
+| "We don't know if this was sent" is the title for every provider; no button is primary where looking proves nothing | One wording for one thing. Asya Mail never sends twice by itself. |
 | One person in two accounts is one row, joined on screen only; duplicates in one account are only offered | Nothing is written without being asked. |
 | A click on a sender's name opens the small card; the address details move to the arrow of the row | The card is what one wants more often, and the details stay one press away. It changes the header of 2026-12-22. |
 | The company's directory is in the first release, asked for by its own line or row only | The owner's choice. Typing must not send names anywhere. It gives names and addresses; the rest would need an administrator. |
@@ -5170,7 +5170,7 @@ The whole product, on 2026-12-23, approved by the owner on the same day. Where a
 | Keys are looked for only on a press, at the other side's server and keys.openpgp.org | Looking tells a server whom one writes to. |
 | No smart cards or security keys in the first release | They can't be tested without the hardware. |
 | Rules run on the server where they can, and the editor always says where | They work with the computer off, and for the phone. |
-| No forwarding rules are made in my-mail; those made elsewhere are shown | A hidden forward is how stolen mailboxes are drained. |
+| No forwarding rules are made in Asya Mail; those made elsewhere are shown | A hidden forward is how stolen mailboxes are drained. |
 | A warning before the first change to rules at Microsoft, once for each account | Microsoft warns of it for its own tools ([New-InboxRule](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-inboxrule)); Undo could not bring the rules back. Only classic Outlook can export rules ([classic](https://support.microsoft.com/en-us/outlook/mail/import-or-export-a-set-of-rules-in-classic-outlook), [compared](https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook)). |
 | Old mail comes into an account only, into a new folder, and every loss is named | A second place on this computer alone would be lost with the disk. |
 | The smallest window is 500 wide, with one pane at a time below 740, on every system | Half of a 1920 screen at 150 % is 640 wide. Windows asks for at most 500 for its snap layouts ([snap layouts](https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/ui/apply-snap-layout-menu)). |
@@ -5179,14 +5179,14 @@ The whole product, on 2026-12-23, approved by the owner on the same day. Where a
 | In a contrast theme only Windows' own colours, 2 px frames and no shadows | [Contrast themes](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/high-contrast-themes). |
 | The number of unread mail is on the Dock and taskbar icon at first, with a switch | It works also when notifications are refused. |
 | The Mac has its own menu bar and capitals in it, dims instead of hiding, and has no app name in the title area | Apple's guidelines ([menu bar](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar), [notifications](https://developer.apple.com/design/human-interface-guidelines/notifications), [Dock menus](https://developer.apple.com/design/human-interface-guidelines/dock-menus)). |
-| On a Mac Apple's reserved keys first, then Outlook for Mac's, then ours | The people my-mail is for come from Outlook ([Apple](https://developer.apple.com/design/human-interface-guidelines/keyboards), [Outlook for Mac](https://support.microsoft.com/en-us/accessibility/outlook/mac/keyboard-shortcuts-in-outlook-for-mac), [Mail](https://support.apple.com/guide/mail/keyboard-shortcuts-mlhlb94f262b/mac), [Mail on iCloud.com](https://support.apple.com/guide/icloud/keyboard-shortcuts-mm281e20de/icloud), [the menu key](https://developer.apple.com/documentation/appkit/nsresponder/contextmenukeydown(_:))). |
-| A new version is looked for only on a press, at GitHub's public list, and never installed by my-mail | Nothing phones home ([releases](https://docs.github.com/en/rest/releases/releases)). An updater of our own would need signing. |
+| On a Mac Apple's reserved keys first, then Outlook for Mac's, then ours | The people Asya Mail is for come from Outlook ([Apple](https://developer.apple.com/design/human-interface-guidelines/keyboards), [Outlook for Mac](https://support.microsoft.com/en-us/accessibility/outlook/mac/keyboard-shortcuts-in-outlook-for-mac), [Mail](https://support.apple.com/guide/mail/keyboard-shortcuts-mlhlb94f262b/mac), [Mail on iCloud.com](https://support.apple.com/guide/icloud/keyboard-shortcuts-mm281e20de/icloud), [the menu key](https://developer.apple.com/documentation/appkit/nsresponder/contextmenukeydown(_:))). |
+| A new version is looked for only on a press, at GitHub's public list, and never installed by Asya Mail | Nothing phones home ([releases](https://docs.github.com/en/rest/releases/releases)). An updater of our own would need signing. |
 | A version three months old says so, in About and once a month at the window's foot | The web engine inside ages, and old engines are how computers are attacked. It is counted here, without asking anybody. |
-| "Nothing is tracked" names all whom my-mail talks to | It named only Microsoft and pictures, which is no longer the whole truth. |
+| "Nothing is tracked" names all whom Asya Mail talks to | It named only Microsoft and pictures, which is no longer the whole truth. |
 | A saved message with hidden recipients is asked about when it is attached | Its Bcc would show the addresses to whoever gets it. Only the copy that is sent is changed. |
 | The approval link stands in the message to the IT team, with everything the app asks for | Nobody has to be asked twice ([admin consent](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent)). |
 | Before a series is cut, a question names what is lost, at every provider and only then; its main button has the focus | None of them does this inside one series, and each loses something else by it. Naming the loss is the point, and the Undo time still follows, so the main button is safe. |
-| After the cut my-mail says what it can't prove, quietly, and puts nothing right by itself | Google has no condition for both series together, and people would be told of a repair. |
+| After the cut Asya Mail says what it can't prove, quietly, and puts nothing right by itself | Google has no condition for both series together, and people would be told of a repair. |
 | A mail server at a private address is entered by the user, never accepted with a press | A company's server and a hostile name look alike from here. Whoever has the name from their company knows it. |
 | Too many pictures: "Show them" where it helps, no button where nothing would | A button that does nothing is worse than none. "Show once" is about privacy, and this isn't. |
 | A colleague's main calendar is opened by name; others come after they were accepted in Outlook | So Microsoft's interface has it ([shared calendars](https://learn.microsoft.com/en-us/graph/outlook-get-shared-events-calendars)). Busy times alone are the default inside a company ([sharing](https://learn.microsoft.com/en-us/graph/outlook-share-or-delegate-calendar)). To try: whether Graph then gives the calendar or an error; `getSchedule` has the blocks in any case. |
@@ -5195,7 +5195,7 @@ The whole product, on 2026-12-23, approved by the owner on the same day. Where a
 | In a narrow window the month has marks in place of titles | The owner's choice. A day is 71 px wide at 500: a title would be three letters. |
 | Below 740 Settings shows its pages first, and `Esc` goes one step back | A navigation of a third of 476 px would leave no room for the rows. |
 | A locked keyring at the start is said in a bar with "Unlock…", and asked for only on a press | The status bar's sentence alone was easy to miss, and a system window that comes again and again is a nuisance. |
-| Labels of Google Takeout that my-mail isn't sure of are asked about before the import, with its guess filled in (accepted without a drawing) | Google doesn't document the words in each language. A wrong guess leaves out mail that is wanted, or brings back what was deleted, so those labels stand first. |
+| Labels of Google Takeout that Asya Mail isn't sure of are asked about before the import, with its guess filled in (accepted without a drawing) | Google doesn't document the words in each language. A wrong guess leaves out mail that is wanted, or brings back what was deleted, so those labels stand first. |
 | A signature made for other readers gets a warning, not a check mark (accepted without a drawing) | The signature is genuine, the message was meant for somebody else. Whoever passes it on can make it look written to oneself. |
 | When a message hides whom it is for, the user says which key to try, one at a time (accepted without a drawing) | Trying all would ask for one passphrase after another, for a message a stranger may have sent. |
 | When a calendar server doesn't say who invites, the user chooses, and no choice is filled in (accepted without a drawing) | Guessing invites people twice or not at all, and neither can be taken back. Remembered for the account, because it is the same at every meeting there. |
@@ -5220,7 +5220,7 @@ The whole product, on 2026-12-23, approved by the owner on the same day. Where a
 | A change without a new time has "Update my calendar" (2026-12-24) | Otherwise one would answer again to get the new room, and the organiser would get a mail that says nothing new. |
 | A guest's uncertain answer is added with one click, never by itself (2026-12-24) | Anybody can write in a guest's name. The one who knows whether Lena said yes is the organiser. |
 | Somebody uninvited is told so, not that the meeting was cancelled (2026-12-24) | It takes place. The subject would be wrong, though the calendar's own word for both is the same. |
-| The mails don't name my-mail (2026-12-24) | They are the user's. No advertising is a rule of the project. |
+| The mails don't name Asya Mail (2026-12-24) | They are the user's. No advertising is a rule of the project. |
 | At Gmail the foot says that somebody can get the automatic reply again (2026-12-24) | Google sends it again after four days ([Gmail Help](https://support.google.com/mail/answer/25922), read on that day). "Once, however often they write" would be wrong there. |
 | A rule that is switched off at Google is deleted there and kept here, and the page says so (2026-12-24) | A filter has no switch. Without the line one would look for the rule on another computer in vain. |
 | A rule that runs on this computer is marked in the list, not only in the editor (2026-12-24) | At Google both kinds stand in one list, and only one of them works while the computer is off. |
@@ -5228,7 +5228,7 @@ The whole product, on 2026-12-23, approved by the owner on the same day. Where a
 | Removing what came in asks, with "Keep them" focused (2026-12-24) | It deletes thousands of messages at the server at once, and no Undo reaches that far. |
 | A target folder that disappeared is not made again unasked (2026-12-24) | Somebody deleted or renamed it. To make it again would undo what they wanted. |
 | Whether Microsoft takes old mail is tried before the first message, and the way to switch it on is shown step by step (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | At Outlook.com IMAP is off until the user switches it on, and at a company only an administrator can. Found out halfway, it would leave half an import and no reason. |
-| The question before a calendar is deleted names the number of events, and "at least" where my-mail has only a part (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | A number shows what is at stake better than "its events". A number that is too small, or "no events" where there are some, would make deleting look safer than it is. |
+| The question before a calendar is deleted names the number of events, and "at least" where Asya Mail has only a part (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | A number shows what is at stake better than "its events". A number that is too small, or "no events" where there are some, would make deleting look safer than it is. |
 | A message that may have arrived is named, neither sent again nor removed (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | Only the same bytes prove that it is ours. Sent again it could be in twice; removed, it could be somebody else's message that is lost. |
 | The line under the search results names the accounts, with one sentence for each thing that is so (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | With several accounts "the server" doesn't say whose mail is missing. One sentence for all would hide that Work was cut short while Personal couldn't be reached. |
 | Every day has 24 hours in the grid, also when the clocks change (2026-12-24; not drawn, written by the same rules, approved by the owner, 2026-12-24) | With 23 or 25 the hours of a week would no longer stand on one line. The day itself says what is different. |

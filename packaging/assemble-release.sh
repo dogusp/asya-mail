@@ -40,13 +40,13 @@ more=''
 if ((trial)); then more='*'; fi
 wanted=(
   "my-mail.flatpak"
-  "my-mail_$version$more-1_amd64.deb"
-  "my-mail-$version$more-x86_64.AppImage"
-  "my-mail-$version$more-x86_64.AppImage.zsync"
-  "my-mail-$version$more-1.fc*.x86_64.rpm"
-  "my-mail-$version$more-x86_64-setup.exe"
-  "my-mail-$version$more-universal.dmg"
-  "my-mail-$version$more-sources.tar"
+  "asya-mail_$version$more-1_amd64.deb"
+  "asya-mail-$version$more-x86_64.AppImage"
+  "asya-mail-$version$more-x86_64.AppImage.zsync"
+  "asya-mail-$version$more-1.fc*.x86_64.rpm"
+  "asya-mail-$version$more-x86_64-setup.exe"
+  "asya-mail-$version$more-universal.dmg"
+  "asya-mail-$version$more-sources.tar"
 )
 for name in "${wanted[@]}"; do
   mapfile -t found < <(find "$parts" -mindepth 2 -maxdepth 2 -type f -name "$name" -size +0)
@@ -57,6 +57,6 @@ left=$(find "$parts" -mindepth 2 -maxdepth 2 -type f ! -name SHA256SUMS)
 [[ -z $left ]] || { printf 'error: nobody knows what this is:\n%s\n' "$left" >&2; exit 1; }
 
 cd "$out"
-mv my-mail.flatpak "my-mail-$version-x86_64.flatpak"
-sha256sum -- my-mail* > SHA256SUMS
+mv my-mail.flatpak "asya-mail-$version-x86_64.flatpak"
+sha256sum -- asya-mail* > SHA256SUMS
 cat SHA256SUMS

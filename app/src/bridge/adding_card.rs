@@ -68,7 +68,7 @@ pub(crate) struct Step {
 }
 
 /// What has to be typed or pressed on a provider's page, in the words of the steps.
-const STANDS_OUT: &[&str] = &["my-mail", "Desktop app", "Continue", "Download JSON"];
+const STANDS_OUT: &[&str] = &["Asya Mail", "Desktop app", "Continue", "Download JSON"];
 
 impl Step {
     /// The words one by one, and whether each stands out: they are drawn beside each other, never as markup.
@@ -319,7 +319,7 @@ pub(crate) fn card(
             busy: format!("Looking for the mail settings of {domain}…"),
             ..Card::new("looking", "Add an account")
                 .note(format!(
-                    "my-mail asks only {domain} itself, and never sends your address or a password for this."
+                    "Asya Mail asks only {domain} itself, and never sends your address or a password for this."
                 ))
                 .links([(action::ENTER_SERVERS, "Enter the servers myself")])
                 .buttons([(action::CANCEL, "Cancel")])
@@ -368,7 +368,7 @@ pub(crate) fn card(
         } => Card::new("offline", "You're offline")
             .sign("offline")
             .text(if *retries_when_online {
-                "Connect to the internet to add an account. my-mail tries again by itself when the connection is back."
+                "Connect to the internet to add an account. Asya Mail tries again by itself when the connection is back."
             } else {
                 "Connect to the internet, then try again."
             })
@@ -384,7 +384,7 @@ pub(crate) fn card(
         AddingState::KeyringLocked => keyring_locked(),
         AddingState::NoKeyring => no_keyring(),
         AddingState::AlreadyAdded { existing } => {
-            Card::new("already-here", "This account is already in my-mail")
+            Card::new("already-here", "This account is already in Asya Mail")
                 .sign("info")
                 .of_account(existing)
                 .buttons([
@@ -418,7 +418,7 @@ fn keyring_locked() -> Card {
     Card::new("keyring-locked", "Unlock your keyring to finish")
             .sign("lock")
             .text(
-                "my-mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your \
+                "Asya Mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your \
                  system shows, then continue.",
             )
             .note("Nothing is lost while you wait.")
@@ -426,10 +426,10 @@ fn keyring_locked() -> Card {
 }
 
 fn no_keyring() -> Card {
-    Card::new("no-keyring", "my-mail needs a keyring")
+    Card::new("no-keyring", "Asya Mail needs a keyring")
             .sign("lock")
             .text(
-                "my-mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a \
+                "Asya Mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a \
                  file. None is running on this computer.",
             )
             .note(
@@ -440,7 +440,7 @@ fn no_keyring() -> Card {
 }
 
 fn no_certificates(details: &str) -> Card {
-    Card::new("failed", "my-mail can't check any server")
+    Card::new("failed", "Asya Mail can't check any server")
             .sign("negative")
             .text(
                 "This computer's list of trusted certificates couldn't be read, so no server can prove who it is. Nothing \
@@ -481,7 +481,7 @@ fn how_gmail() -> Card {
         ..Card::new("how-gmail", "How do you want to connect Gmail?")
             .note(
                 "Google lets an app sign in with one click only after it has checked it. That check takes weeks and is \
-                 renewed every year.\nmy-mail hasn't been checked yet. Both ways here are Google's own and safe; they only \
+                 renewed every year.\nAsya Mail hasn't been checked yet. Both ways here are Google's own and safe; they only \
                  take a few more steps.",
             )
             .buttons([(action::CONTINUE, "Continue"), (action::CANCEL, "Cancel")])
@@ -519,12 +519,12 @@ fn own_client(problem: Option<ClientProblem>, renews: bool) -> Card {
         let (title, text) = match problem {
             ClientProblem::ServiceAccount => (
                 "That file is a service account's key",
-                "It is made for programs that run without a person, and it can't open your mailbox. my-mail needs the file \
+                "It is made for programs that run without a person, and it can't open your mailbox. Asya Mail needs the file \
                  Google gives for “Desktop app”.",
             ),
             ClientProblem::NotAClient => (
                 "That file isn't a desktop client",
-                "my-mail needs the file Google gives for “Desktop app”. This is another file.",
+                "Asya Mail needs the file Google gives for “Desktop app”. This is another file.",
             ),
             ClientProblem::Unreadable => (
                 "That file couldn't be read",
@@ -532,7 +532,7 @@ fn own_client(problem: Option<ClientProblem>, renews: bool) -> Card {
             ),
             _ => (
                 "That file isn't a desktop client",
-                "my-mail needs the file Google gives for “Desktop app”. This one is for a web application. Go back to \
+                "Asya Mail needs the file Google gives for “Desktop app”. This one is for a web application. Go back to \
                  Google's page and choose Desktop app.",
             ),
         };
@@ -543,7 +543,7 @@ fn own_client(problem: Option<ClientProblem>, renews: bool) -> Card {
                 .sign(if is_a_key { "info" } else { "warning" })
                 .text(text)
                 .note(if is_a_key {
-                    "my-mail kept nothing from it. Whoever has this file can use that service account: if you don't need \
+                    "Asya Mail kept nothing from it. Whoever has this file can use that service account: if you don't need \
                      it, delete the key at Google."
                 } else {
                     ""
@@ -575,11 +575,11 @@ fn own_client(problem: Option<ClientProblem>, renews: bool) -> Card {
                 "On its page, press Enable. The same for Calendar and People, if you want them.",
                 GOOGLE_API,
             ),
-            step("Give my-mail the file", "", ""),
+            step("Give Asya Mail the file", "", ""),
         ],
         ..Card::new("own-client", "Make your own Google client")
             .text(
-                "Google wants every app registered. You register my-mail for yourself: free, for this one account, with no \
+                "Google wants every app registered. You register Asya Mail for yourself: free, for this one account, with no \
                  waiting.",
             )
             .links([(action::PASTE, "Paste the id and the secret instead")])
@@ -626,7 +626,7 @@ fn client_ready(client_id: &str, account: Option<&AccountSummary>) -> Card {
     if let Some(account) = account {
         return Card::new("google-again", "Google needs you to sign in again")
             .text(
-                "The permission for my-mail was taken back, or it ran out. Your own client is still there: signing in once \
+                "The permission for Asya Mail was taken back, or it ran out. Your own client is still there: signing in once \
                  is enough.",
             )
             .of_account(account)
@@ -645,7 +645,7 @@ fn client_ready(client_id: &str, account: Option<&AccountSummary>) -> Card {
         ],
         ..Card::new("client-ready", "Your Google client is ready")
             .sign("ok")
-            .text("In your browser, Google now asks whether my-mail may:")
+            .text("In your browser, Google now asks whether Asya Mail may:")
             .note(
                 "Leave every box ticked; what is unticked won't work here. Everything stays between Google and this \
                  computer: there is no server of ours, and nobody else reads it.",
@@ -675,7 +675,7 @@ fn at_google(url: &str, browser_failed: bool) -> Card {
         copy_text: url.to_owned(),
         ..Card::new("browser", "Finish signing in in your browser")
             .text(
-                "Google's sign-in page is open in your browser. When it says you can close it, come back here; my-mail waits \
+                "Google's sign-in page is open in your browser. When it says you can close it, come back here; Asya Mail waits \
                  as long as you need.",
             )
             .links([
@@ -690,7 +690,7 @@ fn at_google(url: &str, browser_failed: bool) -> Card {
 /// The message for the IT team of an organisation at Google.
 fn google_message(client_id: &str) -> String {
     format!(
-        "Hello, I would like to use my-mail, a free and open-source mail client, with my work account. Please mark this \
+        "Hello, I would like to use Asya Mail, a free and open-source mail client, with my work account. Please mark this \
          client as trusted under Security, API controls, App access control:\n{client_id}\nThank you."
     )
 }
@@ -718,7 +718,7 @@ fn google_problem(problem: &GoogleProblem, is_here: bool) -> Card {
         GoogleProblem::MailNotAllowed => Card::new("mail-not-allowed", "Google didn't allow your mail")
             .sign("warning")
             .text(
-                "The box for mail was left unticked, and without it my-mail can't show this account. Sign in once more and \
+                "The box for mail was left unticked, and without it Asya Mail can't show this account. Sign in once more and \
                  leave that box ticked.",
             )
             .note(kept)
@@ -746,7 +746,7 @@ fn google_problem(problem: &GoogleProblem, is_here: bool) -> Card {
         }
         GoogleProblem::NeedsAdmin { client_id } => Card {
             copy_text: google_message(client_id),
-            ..Card::new("needs-admin", "Your organisation needs to allow my-mail first")
+            ..Card::new("needs-admin", "Your organisation needs to allow Asya Mail first")
                 .sign("warning")
                 .text(
                     "Only an administrator can do this. Nothing is wrong with your account. Send this to your IT team:",
@@ -765,10 +765,10 @@ fn google_problem(problem: &GoogleProblem, is_here: bool) -> Card {
                 .buttons([(action::GOOGLE, "Try again"), (action::CANCEL, "Cancel")])
         }
         GoogleProblem::NotYet => not_yet(
-            "A mail is still on its way, or a change hasn't reached Gmail yet. my-mail changes nothing until that is done.",
+            "A mail is still on its way, or a change hasn't reached Gmail yet. Asya Mail changes nothing until that is done.",
         ),
         GoogleProblem::NotYetAt(server) => not_yet(format!(
-            "A change to your calendar or contacts hasn't reached {} yet. my-mail changes nothing until that is done.",
+            "A change to your calendar or contacts hasn't reached {} yet. Asya Mail changes nothing until that is done.",
             whole(server)
         )),
         GoogleProblem::Other { details } => Card::new("failed", "Couldn't sign in")
@@ -822,7 +822,7 @@ pub(crate) fn account_gone(name: &str, can_add: bool) -> Card {
     let card = Card::new("account-gone", "This account was removed")
         .sign("info")
         .text(format!(
-            "{who} was removed from my-mail while you were signing in, so the sign-in wasn't kept."
+            "{who} was removed from Asya Mail while you were signing in, so the sign-in wasn't kept."
         ));
     if can_add {
         card.buttons([(action::ADD_AGAIN, "Add it again")])
@@ -898,11 +898,11 @@ fn password(card: &PasswordCard, refused: bool) -> Card {
         // It can be renewed when nothing is wrong, too.
         if account.needs_sign_in {
             shown.text = if account.provider() == Some(Provider::ICloud) {
-                "Apple no longer accepts the one my-mail has. This happens when you change your Apple password: it ends all \
+                "Apple no longer accepts the one Asya Mail has. This happens when you change your Apple password: it ends all \
                  app-specific passwords."
                     .to_owned()
             } else {
-                format!("{} no longer accepts the one my-mail has.", card.place)
+                format!("{} no longer accepts the one Asya Mail has.", card.place)
             };
         } else {
             shown.title = format!("A new password for your {} account", card.place);
@@ -927,7 +927,7 @@ fn password(card: &PasswordCard, refused: bool) -> Card {
             }
         } else {
             Card::new("password", format!("Your password for {domain}"))
-                .text("my-mail knows this provider's servers. Nothing else is needed.")
+                .text("Asya Mail knows this provider's servers. Nothing else is needed.")
                 .note(format!(
                     "The password stays in your system's keyring and goes only to {}, always encrypted.",
                     card.place
@@ -1035,7 +1035,7 @@ fn inside_network(
             .text(format!(
                 "{domain} says that its mail is at these names. Here they lead to a computer in the network you are in now, \
                  not on the internet.\nIn an office, over a VPN or with a server of your own, that can be right. In a café \
-                 or a hotel it can be a trap, and my-mail can't tell the two apart. So it asks you to enter the server \
+                 or a hotel it can be a trap, and Asya Mail can't tell the two apart. So it asks you to enter the server \
                  yourself."
             ))
             .note("Nothing was sent to it, neither your password nor your address.")
@@ -1071,7 +1071,7 @@ fn by_hand(
             outgoing: fields(outgoing),
             same,
             password_hint: if changes.is_some() {
-                "The password my-mail has"
+                "The password Asya Mail has"
             } else {
                 ""
             },
@@ -1091,7 +1091,7 @@ fn by_hand(
             ])
     };
     if is_inside_network {
-        "Compare these names with what your company gave you. my-mail goes into your own network only for servers that you \
+        "Compare these names with what your company gave you. Asya Mail goes into your own network only for servers that you \
          entered."
             .clone_into(&mut card.text);
     }
@@ -1295,7 +1295,7 @@ fn trouble_card(
                 .buttons([(action::HOW, "Show me how"), (action::CANCEL, "Cancel")])
         }
         ServerProblem::MailAppsOff { is_certain } => {
-            Card::new("mail-apps-off", format!("{place} didn't let my-mail in"))
+            Card::new("mail-apps-off", format!("{place} didn't let Asya Mail in"))
                 .sign("warning")
                 .text(if *is_certain {
                     format!("{place} doesn't allow mail apps yet.")
@@ -1305,7 +1305,7 @@ fn trouble_card(
                 .buttons([(action::HOW, "Show me how"), (action::TRY_AGAIN, "Try again")])
         }
         ServerProblem::PlanWithoutMailApps => {
-            Card::new("no-mail-apps", format!("{place} didn't let my-mail in"))
+            Card::new("no-mail-apps", format!("{place} didn't let Asya Mail in"))
                 .sign("warning")
                 .text(if place == Provider::Fastmail.name() {
                     "Fastmail's Basic plan doesn't allow mail apps.".to_owned()
@@ -1331,7 +1331,7 @@ fn trouble_card(
         )
         .sign("negative")
         .text(
-            "my-mail doesn't send passwords in the open, so it stopped before sending yours. Ask your provider for the \
+            "Asya Mail doesn't send passwords in the open, so it stopped before sending yours. Ask your provider for the \
              encrypted address of the server.",
         )
         .buttons([
@@ -1363,13 +1363,13 @@ fn trouble_card(
         }
         ServerProblem::OtherName { offer: Some(offer), .. } => other_name(server, offer.as_str()),
         ServerProblem::OtherName { offer: None, .. } => no_name(server),
-        ServerProblem::CertificateDate => Card::new("certificate", "my-mail can't be sure this is your server")
+        ServerProblem::CertificateDate => Card::new("certificate", "Asya Mail can't be sure this is your server")
             .sign("negative")
             .text("Its certificate has expired or isn't valid yet. If this computer's clock is wrong, set it first.")
             .note("Nothing was sent.")
             .buttons(RETRY_OR_CHANGE),
         ServerProblem::UnknownAuthority { signer, .. } => {
-            Card::new("certificate", "my-mail can't be sure this is your server")
+            Card::new("certificate", "Asya Mail can't be sure this is your server")
                 .sign("negative")
                 .text(match signer {
                     Some(signer) => format!(
@@ -1392,12 +1392,12 @@ fn trouble_card(
                      compare this with the one in its window:"
                 ))
                 .note(
-                    "my-mail then accepts only this one. If it changes, you are asked again. For servers elsewhere this \
+                    "Asya Mail then accepts only this one. If it changes, you are asked again. For servers elsewhere this \
                      isn't offered.",
                 )
                 .buttons([(action::TRUST, "Trust it"), (action::CANCEL, "Cancel")])
         },
-        ServerProblem::Tampered => Card::new("tampered", "my-mail stopped to protect your password")
+        ServerProblem::Tampered => Card::new("tampered", "Asya Mail stopped to protect your password")
             .sign("negative")
             .text(format!(
                 "{server} didn't keep to the rules of an encrypted connection. Somebody in this network may be interfering. \
@@ -1405,9 +1405,9 @@ fn trouble_card(
             ))
             .note("Your password wasn't sent.")
             .buttons(RETRY_OR_CHANGE),
-        ServerProblem::NoSignInMethod => Card::new("no-way-to-sign-in", format!("my-mail can't sign in at {place}"))
+        ServerProblem::NoSignInMethod => Card::new("no-way-to-sign-in", format!("Asya Mail can't sign in at {place}"))
             .sign("warning")
-            .text("The server offers no way to sign in that my-mail knows.")
+            .text("The server offers no way to sign in that Asya Mail knows.")
             .buttons([
                 (action::ENTER_SERVERS, "Change the servers"),
                 (action::CANCEL, "Cancel"),
@@ -1420,7 +1420,7 @@ fn trouble_card(
             .sign("warning")
             .text("Trying again usually helps.")
             .buttons(RETRY_OR_CHANGE),
-        _ => Card::new("refused", format!("{place} didn't let my-mail in"))
+        _ => Card::new("refused", format!("{place} didn't let Asya Mail in"))
             .sign("negative")
             .text("The server refused. Its own words are in the details.")
             .buttons(RETRY_OR_CHANGE),
@@ -1429,7 +1429,7 @@ fn trouble_card(
 
 /// No name it proves can be offered.
 fn no_name(server: &str) -> Card {
-    Card::new("certificate", "my-mail can't be sure this is your server")
+    Card::new("certificate", "Asya Mail can't be sure this is your server")
         .sign("negative")
         .text(format!(
             "You entered {server}, but the server proves to be another one."
@@ -1460,7 +1460,7 @@ fn local(problem: LocalProblem, details: &str) -> Card {
             Card::new("keyring-unread", "Couldn't sign in").text("Nothing was changed.")
         }
         LocalProblem::Storage => Card::new("storage-failed", "Couldn't save the account").text(
-            "my-mail couldn't use its data on this computer; the disk may be full. Nothing was changed.",
+            "Asya Mail couldn't use its data on this computer; the disk may be full. Nothing was changed.",
         ),
     }
     .sign("negative")
@@ -1520,12 +1520,12 @@ pub(crate) fn about_leaving(leaving: &Leaving) -> Question {
     let stars = stars.map_or_else(String::new, |stars| format!(" {stars}"));
     Question {
         title: if calendars.is_some() {
-            "Your other calendars leave my-mail"
+            "Your other calendars leave Asya Mail"
         } else {
-            "Your other contacts leave my-mail"
+            "Your other contacts leave Asya Mail"
         },
         text: format!(
-            "{whose} With your own Google client they come from Google. Nothing is deleted at {at}, but my-mail doesn't show it in this \
+            "{whose} With your own Google client they come from Google. Nothing is deleted at {at}, but Asya Mail doesn't show it in this \
              account any more.{stars}"
         ),
         act: "Set it up anyway…",

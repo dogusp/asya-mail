@@ -671,7 +671,7 @@ TestCase {
     function test_what_would_be_lost_is_said() {
         const dialog = openTwins()
         verify(!part(dialog, "twinsLoss").visible)
-        dialog.core.lossText = "Some details that my-mail can't show are only on the card that goes. They are deleted with it."
+        dialog.core.lossText = "Some details that Asya Mail can't show are only on the card that goes. They are deleted with it."
         verify(part(dialog, "twinsLoss").visible)
     }
 }

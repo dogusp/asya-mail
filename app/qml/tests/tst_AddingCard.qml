@@ -372,7 +372,7 @@ TestCase {
         const second = child(h, "step2")
         verify(!second.button.visible)
         const strong = findChild(second, "strongWord")
-        compare(strong.text, "my-mail")
+        compare(strong.text, "Asya")
         compare(strong.font.weight, Theme.weightSemiBold)
     }
 
@@ -735,7 +735,7 @@ TestCase {
         verify(change.activeFocus)
         h.account.works = []
         h.account.rows = []
-        h.account.problem = "my-mail couldn't read its data on this computer."
+        h.account.problem = "Asya Mail couldn't read its data on this computer."
         verify(findChild(page, "accountProblem").visible)
         verify(!works.visible)
     }

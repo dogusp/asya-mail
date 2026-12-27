@@ -345,7 +345,7 @@ TestCase {
     function test_one_more_permission() {
         const host = make()
         host.contacts.banner = {
-            id: "allow", icon: "info", title: "Your contacts are not here yet", text: "my-mail needs one more permission from Microsoft.",
+            id: "allow", icon: "info", title: "Your contacts are not here yet", text: "Asya Mail needs one more permission from Microsoft.",
             actions: [{ id: "allow", text: "Allow contacts", icon: "", kind: "primary" }, { id: "later", text: "Not now", icon: "", kind: "secondary" }]
         }
         const banner = part(host, "contactsBanner")

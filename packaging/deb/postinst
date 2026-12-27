@@ -12,7 +12,7 @@ if [ "$1" = configure ] && command -v apparmor_parser >/dev/null && [ -d /etc/ap
         # Not in a container or where AppArmor is off; then it is read at the next start.
         if command -v aa-enabled >/dev/null && aa-enabled --quiet 2>/dev/null; then
             apparmor_parser --replace --write-cache "$profile" || \
-                echo "my-mail: AppArmor did not take the profile $profile; formatted messages may not be shown." >&2
+                echo "Asya Mail: AppArmor did not take the profile $profile; formatted messages may not be shown." >&2
         fi
     fi
 fi

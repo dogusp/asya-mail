@@ -15,7 +15,7 @@ TestCase {
     when: windowShown
 
     readonly property var missing: ({
-        icon: "warning", tone: "warning", text: "my-mail has no key for Paul Novak, so Paul couldn't read this.",
+        icon: "warning", tone: "warning", text: "Asya Mail has no key for Paul Novak, so Paul couldn't read this.",
         actions: [{ action: "find", text: "Find a key…" }, { action: "readable", text: "Send without encryption" }]
     })
 
@@ -193,7 +193,7 @@ TestCase {
     function test_what_was_settled_in_a_bar_that_stays_leads_to_send() {
         const view = make()
         const model = view.parts.protection
-        model.bar = model.say({ icon: "warning", tone: "warning", text: "To encrypt, my-mail needs your system's keyring, and it is locked.",
+        model.bar = model.say({ icon: "warning", tone: "warning", text: "To encrypt, Asya Mail needs your system's keyring, and it is locked.",
                                 actions: [{ action: "unlock-keyring", text: "Unlock…" }, { action: "readable", text: "Send without encryption" }] })
         const bar = part(view, "protectionBar")
         part(bar, "noticeAction").forceActiveFocus(Qt.TabFocusReason)
@@ -246,7 +246,7 @@ TestCase {
         model.bar = model.say(testCase.missing)
         const bar = part(view, "protectionBar")
         part(bar, "noticeAction").forceActiveFocus(Qt.TabFocusReason)
-        model.bar = model.say(Object.assign({}, testCase.missing, { text: "my-mail has no key for Paul and Lena, so they couldn't read this." }))
+        model.bar = model.say(Object.assign({}, testCase.missing, { text: "Asya Mail has no key for Paul and Lena, so they couldn't read this." }))
         wait(50)
         compare(focusName(), "noticeAction")
     }

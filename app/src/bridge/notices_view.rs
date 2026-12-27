@@ -125,7 +125,7 @@ const fn keyring(state: KeyringState) -> (&'static str, &'static str) {
         // The card says it.
         KeyringState::Open | KeyringState::NewVersion => ("", ""),
         KeyringState::Locked => (
-            "Your system's keyring is locked, so my-mail can't sign in. What is on this computer can be read; changes are kept.",
+            "Your system's keyring is locked, so Asya Mail can't sign in. What is on this computer can be read; changes are kept.",
             "Unlock…",
         ),
         KeyringState::StillLocked => (
@@ -133,7 +133,7 @@ const fn keyring(state: KeyringState) -> (&'static str, &'static str) {
             "Unlock…",
         ),
         KeyringState::Missing => (
-            "No keyring is running on this computer, so my-mail can't sign in. Start GNOME Keyring, KWallet or KeePassXC.",
+            "No keyring is running on this computer, so Asya Mail can't sign in. Start GNOME Keyring, KWallet or KeePassXC.",
             "Try again",
         ),
     }
@@ -276,10 +276,10 @@ impl NoticesView {
             )],
             // What became of it is told when it is known.
             RepliesEvent::Unsure { off: true, .. } => {
-                vec![error("my-mail isn't sure the automatic replies are off.")]
+                vec![error("Asya Mail isn't sure the automatic replies are off.")]
             }
             RepliesEvent::Unsure { off: false, .. } => vec![error(
-                "my-mail isn't sure the automatic replies are on again.",
+                "Asya Mail isn't sure the automatic replies are on again.",
             )],
             _ => return None,
         })
@@ -358,7 +358,7 @@ impl NoticesView {
             [_] => effects.push(Effect::Drafts(drafts.clone(), *at)),
             several => effects.push(Effect::Tell(Notice {
                 text: format!(
-                    "my-mail stopped unexpectedly. {} drafts were open.",
+                    "Asya Mail stopped unexpectedly. {} drafts were open.",
                     several.len()
                 ),
                 offer: Some(("Open them", Offer::OpenDrafts(drafts.clone(), *at))),
@@ -593,7 +593,7 @@ mod tests {
         for (state, words, action) in [
             (
                 KeyringState::Locked,
-                "Your system's keyring is locked, so my-mail can't sign in. What is on this computer can be read; changes are kept.",
+                "Your system's keyring is locked, so Asya Mail can't sign in. What is on this computer can be read; changes are kept.",
                 "Unlock…",
             ),
             (
@@ -603,7 +603,7 @@ mod tests {
             ),
             (
                 KeyringState::Missing,
-                "No keyring is running on this computer, so my-mail can't sign in. Start GNOME Keyring, KWallet or KeePassXC.",
+                "No keyring is running on this computer, so Asya Mail can't sign in. Start GNOME Keyring, KWallet or KeePassXC.",
                 "Try again",
             ),
         ] {
@@ -712,14 +712,14 @@ mod tests {
             ),
             (
                 RepliesEvent::Unsure { account, off: true },
-                "my-mail isn't sure the automatic replies are off.",
+                "Asya Mail isn't sure the automatic replies are off.",
             ),
             (
                 RepliesEvent::Unsure {
                     account,
                     off: false,
                 },
-                "my-mail isn't sure the automatic replies are on again.",
+                "Asya Mail isn't sure the automatic replies are on again.",
             ),
         ] {
             let effects = view.apply(&Event::Replies(event));
@@ -888,7 +888,7 @@ mod tests {
         };
         assert_eq!(
             notice.text,
-            "my-mail stopped unexpectedly. 3 drafts were open."
+            "Asya Mail stopped unexpectedly. 3 drafts were open."
         );
         assert!(
             matches!(&notice.offer, Some(("Open them", Offer::OpenDrafts(drafts, _)))

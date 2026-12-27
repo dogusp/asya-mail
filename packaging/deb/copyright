@@ -1,14 +1,14 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: my-mail
-Upstream-Contact: https://github.com/dogusp/my-mail/issues
-Source: https://github.com/dogusp/my-mail
+Upstream-Name: Asya Mail
+Upstream-Contact: https://github.com/dogusp/asya-mail/issues
+Source: https://github.com/dogusp/asya-mail
 Comment:
  The licence texts of everything in this package are in /opt/my-mail/licences, and
- those of the Rust libraries inside the program in my-mail itself: Settings, About.
+ those of the Rust libraries inside the program in Asya Mail itself: Settings, About.
  Where the source of Qt and of the other libraries is: /opt/my-mail/licences/SOURCES.txt.
 
 Files: *
-Copyright: 2026 dogusp and the my-mail contributors
+Copyright: 2026 dogusp and the Asya Mail contributors
 License: GPL-3+
 
 Files: usr/share/fonts/truetype/my-mail/*
@@ -26,7 +26,7 @@ License: LGPL-3
  The whole text of version 3 is in /usr/share/common-licenses/LGPL-3.
 
 Files: opt/my-mail/bin/my-mail-seal
-Copyright: 2026 dogusp and the my-mail contributors
+Copyright: 2026 dogusp and the Asya Mail contributors
  1998-2026 The OpenSSL Project Authors
 License: GPL-3+ and Apache-2.0
  OpenSSL is linked into this program (Apache License 2.0). The whole text is in
@@ -38,7 +38,7 @@ License: ICU
  The whole text is in /opt/my-mail/licences/ICU.txt.
 
 License: GPL-3+
- my-mail is free software: you can redistribute it and/or modify it under the
+ Asya Mail is free software: you can redistribute it and/or modify it under the
  terms of the GNU General Public License as published by the Free Software
  Foundation, either version 3 of the License, or (at your option) any later
  version.

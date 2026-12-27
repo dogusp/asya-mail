@@ -1361,7 +1361,7 @@ impl ReadingView {
                 }
                 AnswerProgress::Unknown if changed => {
                     let text = format!(
-                        "my-mail isn't sure your answer{about} was sent. Look in your calendar, or \
+                        "Asya Mail isn't sure your answer{about} was sent. Look in your calendar, or \
                          answer again."
                     );
                     self.answered.remove(&message);

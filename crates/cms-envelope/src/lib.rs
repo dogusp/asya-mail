@@ -69,6 +69,6 @@ pub enum Refused {
     #[error("the message has parts of a size no mail has")]
     TooLarge,
     /// It is encrypted in a way that my-mail does not read, because it is weak or because no mail program uses it.
-    #[error("the message is encrypted in a way my-mail does not read")]
+    #[error("the message is encrypted in a way Asya Mail does not read")]
     Unsupported,
 }

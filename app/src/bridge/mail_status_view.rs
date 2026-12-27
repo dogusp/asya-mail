@@ -208,7 +208,7 @@ impl StatusView {
             let (day, time) = calendar.behind(wait.since);
             format!("{name}: waiting since {day}, {time}.")
         });
-        let goes_on = std::iter::once("my-mail goes on trying.".to_owned());
+        let goes_on = std::iter::once("Asya Mail goes on trying.".to_owned());
         waits.chain(goes_on).collect::<Vec<_>>().join(" ")
     }
 
@@ -540,12 +540,12 @@ fn changes(changes: u32) -> String {
 
 fn problem(kind: ProblemKind, name: &str) -> String {
     match kind {
-        ProblemKind::MailboxUnavailable => format!("{name} has no mailbox my-mail can reach"),
+        ProblemKind::MailboxUnavailable => format!("{name} has no mailbox Asya Mail can reach"),
         ProblemKind::AccessDenied => {
-            format!("{name} doesn't let my-mail read its mail: your organisation decides that")
+            format!("{name} doesn't let Asya Mail read its mail: your organisation decides that")
         }
         ProblemKind::PermissionMissing => {
-            format!("{name}: my-mail needs one more permission")
+            format!("{name}: Asya Mail needs one more permission")
         }
         ProblemKind::ApiDisabled => format!("{name}: the Gmail API is off"),
         ProblemKind::PrivateServer => format!("{name}: the server leads into this network"),
@@ -888,7 +888,7 @@ pub(super) mod tests {
             (ProblemKind::AccessDenied, "organisation"),
             (
                 ProblemKind::PermissionMissing,
-                "Work: my-mail needs one more permission",
+                "Work: Asya Mail needs one more permission",
             ),
             (ProblemKind::ApiDisabled, "Work: the Gmail API is off"),
             (
@@ -1003,7 +1003,7 @@ pub(super) mod tests {
         let name = view.data.name(work.id).to_owned();
         assert_eq!(
             view.waiting_tip(&calendar),
-            format!("{name}: waiting since yesterday, 09:00. my-mail goes on trying.")
+            format!("{name}: waiting since yesterday, 09:00. Asya Mail goes on trying.")
         );
         // It stays while mail is looked for.
         view.apply(&sync(&work, activity(Activity::Syncing)));
@@ -1015,7 +1015,7 @@ pub(super) mod tests {
         assert_eq!(face(&mut view).waiting_text, "4 changes waiting");
         let tip = view.waiting_tip(&calendar);
         assert_eq!(tip.matches("waiting since yesterday").count(), 2, "{tip}");
-        assert_eq!(tip.matches("my-mail goes on trying.").count(), 1, "{tip}");
+        assert_eq!(tip.matches("Asya Mail goes on trying.").count(), 1, "{tip}");
 
         // Offline the bar says why, and everything that waits is counted.
         view.set_waiting(5);

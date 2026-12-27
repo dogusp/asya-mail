@@ -341,10 +341,10 @@ fn what(loss: ExportThingLoss, name: Option<&str>, count: Option<u64>) -> String
         (ExportThingLoss::People, _) => {
             return match count {
                 Some(count) if count > 1 => format!(
-                    "{} people are missing, my-mail couldn't read who they are",
+                    "{} people are missing, Asya Mail couldn't read who they are",
                     words::number(count)
                 ),
-                _ => "1 person is missing, my-mail couldn't read who it is".to_owned(),
+                _ => "1 person is missing, Asya Mail couldn't read who it is".to_owned(),
             };
         }
         (ExportThingLoss::Answer, _) => "your answer to the invitation is missing",

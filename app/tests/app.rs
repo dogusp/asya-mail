@@ -375,7 +375,7 @@ fn version_prints_the_version() {
     assert!(output.status.success());
     assert_eq!(
         String::from_utf8_lossy(&output.stdout),
-        format!("my-mail {}\n", env!("CARGO_PKG_VERSION"))
+        format!("Asya Mail {}\n", env!("CARGO_PKG_VERSION"))
     );
 }
 
@@ -424,7 +424,7 @@ fn short_options_work_like_long_ones() {
     assert!(version.status.success());
     assert_eq!(
         String::from_utf8_lossy(&version.stdout),
-        format!("my-mail {}\n", env!("CARGO_PKG_VERSION"))
+        format!("Asya Mail {}\n", env!("CARGO_PKG_VERSION"))
     );
     let help = app().arg("-h").output().expect("runs");
     assert!(help.status.success());

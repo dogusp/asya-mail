@@ -27,8 +27,8 @@ pub(super) fn look(stage: &Stage, row: &str, found: &mut Findings) {
 
 /// Closing the window doesn't end it here.
 pub(super) fn leave(stage: &Stage) {
-    let quit = line(stage, "my-mail", "Quit my-mail").expect("the menu bar has Quit my-mail");
-    assert!(press(&quit.element), "Quit my-mail can't be chosen");
+    let quit = line(stage, "Asya Mail", "Quit Asya Mail").expect("the menu bar has Quit Asya Mail");
+    assert!(press(&quit.element), "Quit Asya Mail can't be chosen");
 }
 
 /// An element that is another one's attribute.
@@ -131,15 +131,23 @@ fn menu_bar(stage: &Stage, found: &mut Findings) {
     found.check(
         titles.get(1..)
             == Some(&[
-                "my-mail", "File", "Edit", "Format", "View", "Go", "Folder", "Message", "Window",
+                "Asya Mail",
+                "File",
+                "Edit",
+                "Format",
+                "View",
+                "Go",
+                "Folder",
+                "Message",
+                "Window",
                 "Help",
             ]),
         format!("the menu bar has {titles:?}"),
     );
     // Apple's numbers: 0 is ⌘, 1 more is ⇧, 2 ⌥, 4 ⌃, 8 no ⌘.
     for (menu, title, key, modifiers, enabled) in [
-        ("my-mail", "Settings…", ",", 0, true),
-        ("my-mail", "Quit my-mail", "Q", 0, true),
+        ("Asya Mail", "Settings…", ",", 0, true),
+        ("Asya Mail", "Quit Asya Mail", "Q", 0, true),
         ("File", "New Mail", "N", 0, true),
         ("Edit", "Search", "F", 2, true),
         ("Format", "Bold", "B", 0, false),
@@ -289,7 +297,7 @@ fn icon() -> Option<Element> {
     inside(&dock, "AXChildren")
         .iter()
         .flat_map(|list| inside(list, "AXChildren"))
-        .find(|icon| text(icon, "AXTitle") == "my-mail")
+        .find(|icon| text(icon, "AXTitle") == "Asya Mail")
 }
 
 /// The number of unread mail is on the icon, and my-mail goes on without its window until the icon brings it back.
@@ -309,7 +317,7 @@ fn icon_and_windows(stage: &Stage, found: &mut Findings) {
     let goes_on = !menus(stage).is_empty();
     found.check(
         closed && is_gone && goes_on,
-        format!("the window closes ({closed}, {is_gone}) and my-mail goes on ({goes_on})"),
+        format!("the window closes ({closed}, {is_gone}) and Asya Mail goes on ({goes_on})"),
     );
     let new_mail = line(stage, "File", "New Mail").map(|line| line.enabled);
     found.check(
@@ -360,7 +368,7 @@ fn names_and_roles(stage: &Stage, row: &str, found: &mut Findings) {
     // The menu bar says it, and our header stands there.
     let title = known
         .iter()
-        .any(|(name, role)| name == "my-mail" && role == "AXStaticText");
+        .any(|(name, role)| name == "Asya Mail" && role == "AXStaticText");
     found.check(!title, "the system writes no title into the header");
     // Qt has several roles for a row, and only the picture of all tells which it gives.
     let rows: Vec<_> = known

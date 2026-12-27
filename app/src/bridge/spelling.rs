@@ -363,7 +363,7 @@ impl cxx_qt::Initialize for qobject::Spelling {
         let file = context::get().and_then(|_| match my_mail_core::default_data_directory() {
             Ok(directory) => Some(InData::Spelling.below(&directory).join(WORDS_FILE)),
             Err(error) => {
-                tracing::warn!(%error, "added words last until my-mail is closed");
+                tracing::warn!(%error, "added words last until Asya Mail is closed");
                 None
             }
         });
@@ -436,7 +436,7 @@ impl qobject::Spelling {
                 }
             }
             Event::NotKept(_) => hub::tell(Notice {
-                text: "Couldn't keep your dictionary. The change lasts until my-mail is closed."
+                text: "Couldn't keep your dictionary. The change lasts until Asya Mail is closed."
                     .to_owned(),
                 offer: None,
                 error: true,

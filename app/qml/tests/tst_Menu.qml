@@ -71,7 +71,7 @@ TestCase {
                 }
                 MenuItem {
                     objectName: "remove"
-                    text: "Remove from my-mail"
+                    text: "Remove from Asya Mail"
                     destructive: true
                     onTriggered: root.run(text)
                 }

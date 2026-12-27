@@ -28,9 +28,9 @@ SettingsPage {
         objectName: "notificationsRefused"
         visible: Session.system === "macos" && page.notifications.isRefused && page.notifications.showNotifications
         width: parent.width
-        title: "macOS doesn't let my-mail show notifications"
+        title: "macOS doesn't let Asya Mail show notifications"
         textName: "notificationsRefusedText"
-        text: "Until they are allowed you see new mail only here, in my-mail."
+        text: "Until they are allowed you see new mail only here, in Asya Mail."
         buttons: Button {
             objectName: "openSystemSettings"
             size: Button.Small

@@ -146,7 +146,7 @@ async fn a_sign_in_can_be_declined_blocked_and_stopped() {
         let url = pending.authorization_url().clone();
         let (result, page) = tokio::join!(pending.finish(), gmail.decline(&url, word));
         assert_eq!(result.unwrap_err().kind(), kind);
-        assert!(page.contains("Go back to my-mail"));
+        assert!(page.contains("Go back to Asya Mail"));
     }
     let request = SignInRequest::mail(gmail.client());
     let pending = authenticator.start_sign_in(request).await.unwrap();

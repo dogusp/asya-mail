@@ -131,7 +131,7 @@ TestCase {
         const bar = find(h.bars, "keyringBar")
         const said = []
         bar.announced.connect(text => said.push(text))
-        const words = "Your system's keyring is locked, so my-mail can't sign in. "
+        const words = "Your system's keyring is locked, so Asya Mail can't sign in. "
             + "What is on this computer can be read; changes are kept."
         h.notices.repliesText = "Automatic replies on until Thu 08:00"
         h.notices.keyringText = words
@@ -157,7 +157,7 @@ TestCase {
 
     function test_no_keyring_by_keyboard() {
         const h = make()
-        h.notices.keyringText = "No keyring is running on this computer, so my-mail can't sign in. "
+        h.notices.keyringText = "No keyring is running on this computer, so Asya Mail can't sign in. "
             + "Start GNOME Keyring, KWallet or KeePassXC."
         h.notices.keyringAction = "Try again"
         keyClick(Qt.Key_Tab)
@@ -373,9 +373,9 @@ TestCase {
 
     function test_recovery() {
         const h = make()
-        h.notes.recoveredText = "my-mail stopped unexpectedly. This is your text as of 09:51."
+        h.notes.recoveredText = "Asya Mail stopped unexpectedly. This is your text as of 09:51."
         h.notes.otherVersionText = "This draft was also changed on another device, at 10:04."
-        h.notes.linkText = "The link wanted to attach a file. my-mail doesn't let links do that."
+        h.notes.linkText = "The link wanted to attach a file. Asya Mail doesn't let links do that."
         const conflict = find(h.recovery, "otherVersionBar")
         compare(conflict.y, 0, "what has to be answered is first")
         verify(!find(conflict, "noticeDismiss").visible, "and stays until it is")
@@ -390,8 +390,8 @@ TestCase {
     // Each that is answered leaves the keyboard to the next, and the last one to the text.
     function test_recovery_by_keyboard() {
         const h = make()
-        h.notes.recoveredText = "my-mail stopped unexpectedly. This is your text as of 09:51."
-        h.notes.linkText = "The link wanted to attach a file. my-mail doesn't let links do that."
+        h.notes.recoveredText = "Asya Mail stopped unexpectedly. This is your text as of 09:51."
+        h.notes.linkText = "The link wanted to attach a file. Asya Mail doesn't let links do that."
         let left = 0
         h.recovery.focusLeft.connect(() => ++left)
         const recovered = find(find(h.recovery, "recoveredBar"), "noticeDismiss")

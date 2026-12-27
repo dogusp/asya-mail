@@ -114,7 +114,7 @@ impl FilesView {
             Some(FileState::Downloading { total: 0, .. }) => "Downloading…".clone_into(&mut note),
             None if file.size.is_none() && kind == FileKind::File => note.clear(),
             None if file.size.is_none() && kind == FileKind::Program => {
-                "my-mail doesn't open programs".clone_into(&mut note);
+                "Asya Mail doesn't open programs".clone_into(&mut note);
             }
             _ => {}
         }

@@ -1679,7 +1679,8 @@ fn a_server_that_leads_into_this_network_is_told_over_the_rows() {
             retry_at: None,
         })
     };
-    let rest = "into the network you are in. my-mail tries again by itself. No password was sent.";
+    let rest =
+        "into the network you are in. Asya Mail tries again by itself. No password was sent.";
     for (server, begin, can_change) in [
         ("mail.example.org", "mail.example.org now leads", true),
         // It is on the internet: somebody else answers here, and there is nothing to allow.

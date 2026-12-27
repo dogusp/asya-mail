@@ -368,12 +368,15 @@ fn labels_are_guessed_and_can_be_changed() {
     let list = bench.list(Shown::Labels);
     assert_eq!(list[0].value, 1);
     assert_eq!(list[0].current, "Deleted mail");
-    assert_eq!(list[0].choices[1], "Deleted mail (my-mail's guess)");
+    assert_eq!(list[0].choices[1], "Deleted mail (Asya Mail's guess)");
     assert_eq!(
         list[0].spoken,
-        "Bin, 12 messages. Deleted mail, my-mail's guess. Left out unless you tick it in the next step. 1 of 2."
+        "Bin, 12 messages. Deleted mail, Asya Mail's guess. Left out unless you tick it in the next step. 1 of 2."
     );
-    assert_eq!(list[1].note, "12 messages · my-mail doesn't know this one");
+    assert_eq!(
+        list[1].note,
+        "12 messages · Asya Mail doesn't know this one"
+    );
     assert!(
         list[1]
             .choices
@@ -549,12 +552,12 @@ fn what_stands_in_the_way_is_told_before_it_begins() {
         (TakesImports::Asking, None),
         (
             TakesImports::NotNow(ImportNotNow::Offline),
-            Some("You're offline, so my-mail can't ask Work whether old mail can come in."),
+            Some("You're offline, so Asya Mail can't ask Work whether old mail can come in."),
         ),
         (
             TakesImports::NotNow(ImportNotNow::SignIn),
             Some(
-                "my-mail can't sign in to Work just now, so it can't ask whether old mail can come in.",
+                "Asya Mail can't sign in to Work just now, so it can't ask whether old mail can come in.",
             ),
         ),
         (
@@ -780,7 +783,7 @@ fn where_to_says_what_the_account_does_not_take() {
         (TakesThings::Asking, None, 3),
         (
             TakesThings::NotNow,
-            Some("my-mail couldn't ask Work whether it takes events just now."),
+            Some("Asya Mail couldn't ask Work whether it takes events just now."),
             3,
         ),
         (
@@ -953,7 +956,7 @@ fn a_permission_that_was_not_given_is_told_where_it_was_asked() {
                 client_id: String::new(),
                 details,
             },
-            "Your organisation needs to approve my-mail first",
+            "Your organisation needs to approve Asya Mail first",
         ),
     ] {
         bench.view.apply(&dialog(ImportDialog::Asking { account }));
@@ -1292,7 +1295,7 @@ fn stopping_and_refusing_are_told() {
     row.result.unsure = 20;
     assert_eq!(
         bench.standing(row.clone()).0,
-        "Microsoft isn't taking the messages just now · 18,320 of 48,210 are in, 3 didn't come in · my-mail isn't sure whether 20 messages arrived"
+        "Microsoft isn't taking the messages just now · 18,320 of 48,210 are in, 3 didn't come in · Asya Mail isn't sure whether 20 messages arrived"
     );
     // The events come first, and then the contacts.
     row.contacts = Some(things("", 400, 1));
@@ -1324,7 +1327,7 @@ fn a_waiting_row_says_which_day_and_which_microsoft() {
     };
     assert_eq!(
         bench.standing(personal).0,
-        "Outlook.com no longer lets my-mail bring in mail"
+        "Outlook.com no longer lets Asya Mail bring in mail"
     );
 }
 
@@ -1823,7 +1826,7 @@ fn a_removed_import_says_that_its_calendar_stays() {
         ),
         (
             ImportStays::NotDeleted,
-            " · the calendar “Imported from club” may still be there: my-mail couldn't delete it",
+            " · the calendar “Imported from club” may still be there: Asya Mail couldn't delete it",
             true,
         ),
     ] {

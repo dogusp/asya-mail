@@ -304,7 +304,7 @@ fn what_a_directory_says_has_its_words() {
         said(Found::NotAllowed),
         line(
             "ask-directory",
-            "my-mail may not search Example Ltd yet.",
+            "Asya Mail may not search Example Ltd yet.",
             "Try again"
         )
     );
@@ -426,7 +426,10 @@ fn a_permission_that_was_there_already_opens_no_browser() {
 #[test]
 fn a_permission_that_was_not_given_can_be_asked_for_again() {
     for (state, words) in [
-        (SignInState::Idle, "my-mail may not search Example Ltd yet."),
+        (
+            SignInState::Idle,
+            "Asya Mail may not search Example Ltd yet.",
+        ),
         (
             SignInState::Failed(SignInFailure::Offline {
                 retries_when_online: true,

@@ -43,7 +43,7 @@ pub(super) enum Trouble<E> {
     #[error("a part of the entry is missing")]
     Broken,
     /// It begins with a byte this version does not know.
-    #[error("a newer my-mail wrote the entry")]
+    #[error("a newer Asya Mail wrote the entry")]
     TooNew,
     #[error("the secret is too long for this system")]
     TooLong,

@@ -12,7 +12,7 @@ QtObject {
 
     function record(call: string) { calls = calls.concat([call]) }
     function fill() {
-        title = "3 reminders came while my-mail was closed"
+        title = "3 reminders came while Asya Mail was closed"
         rows = [{ shape: "square", colour: "blue", title: "Platform stand-up", time: "Now, until 10:15", joinable: true },
                 { shape: "square", colour: "blue", title: "Release week 2.4", time: "All day, until Friday", joinable: false },
                 { shape: "hexagon", colour: "orange", title: "Dentist", time: "Today, 17:30", joinable: false }]

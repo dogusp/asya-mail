@@ -214,13 +214,13 @@ QtObject {
     function beingMoved() {
         review()
         notice = { icon: "info", title: "",
-                   text: "Still being moved. Other devices may show it in both calendars. my-mail goes on by itself.", actions: [] }
+                   text: "Still being moved. Other devices may show it in both calendars. Asya Mail goes on by itself.", actions: [] }
     }
     function movedLate() {
         review()
         notice = {
             icon: "warning", title: "Not moved completely",
-            text: "my-mail keeps trying. To end it yourself, delete the one you don't want in the provider's own app.",
+            text: "Asya Mail keeps trying. To end it yourself, delete the one you don't want in the provider's own app.",
             actions: [{ id: "got-it", text: "Got it", kind: "secondary" }]
         }
     }

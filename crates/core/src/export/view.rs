@@ -632,7 +632,7 @@ mod tests {
         for reason in ExportReason::ALL {
             assert_eq!(ExportReason::from_code(reason.code()), Some(reason));
         }
-        assert_eq!(ExportReason::from_code("of a newer my-mail"), None);
+        assert_eq!(ExportReason::from_code("of a newer Asya Mail"), None);
         for loss in [
             ExportLoss::Gone,
             ExportLoss::TooSlow,

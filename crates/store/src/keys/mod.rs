@@ -859,6 +859,6 @@ fn wipe_remains(connection: &Connection) {
         }
     }
     if let Err(error) = connection.busy_timeout(BUSY_TIMEOUT) {
-        tracing::warn!(%error, "the keys no longer wait for another my-mail");
+        tracing::warn!(%error, "the keys no longer wait for another Asya Mail");
     }
 }

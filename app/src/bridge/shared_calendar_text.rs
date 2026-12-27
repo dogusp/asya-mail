@@ -13,10 +13,10 @@ use super::reading_view::Notice;
 pub(crate) const OPEN: &str = "Open a shared calendar…";
 
 pub(crate) const PERMISSION: &str = "The first time, Microsoft asks for one more permission in the browser: to read and change \
-     calendars that others share with you. my-mail uses it only for those you open here.";
+     calendars that others share with you. Asya Mail uses it only for those you open here.";
 pub(crate) const IN_BROWSER: (&str, &str) = (
     "Finish in your browser",
-    "Microsoft asks there whether my-mail may also use calendars that others share with you. Come back here afterwards.",
+    "Microsoft asks there whether Asya Mail may also use calendars that others share with you. Come back here afterwards.",
 );
 pub(crate) const WAITING: &str = "Waiting for Microsoft…";
 pub(crate) const ONLY_BUSY: &str = "Only when they are busy";
@@ -103,7 +103,7 @@ pub(crate) fn problem(why: SharedCannot, account: &str, person: &Person) -> Stri
         SharedCannot::SignInAgain => format!("{account} has to be signed in again first."),
         SharedCannot::KeyringLocked => "The keyring is locked. Unlock it and try again.".to_owned(),
         SharedCannot::Forbidden | SharedCannot::NotOffered => {
-            "Your organisation doesn't let my-mail open calendars of others.".to_owned()
+            "Your organisation doesn't let Asya Mail open calendars of others.".to_owned()
         }
         SharedCannot::NoAnswer => "Microsoft doesn't answer. Try again in a moment.".to_owned(),
         SharedCannot::HasChanges => has_changes(person),

@@ -879,7 +879,7 @@ TestCase {
         verify(line.visible)
         compare(line.glyph, "info")
         verify(Qt.colorEqual(line.signColor, Theme.muted))
-        compare(line.text, "my-mail can't tell whether this really came from Priya. Your calendar was not changed.")
+        compare(line.text, "Asya Mail can't tell whether this really came from Priya. Your calendar was not changed.")
         verify(!find(host, "invitationWarning").visible)
         const column = line.parent
         const differences = Array.from(column.children).filter(child => child.objectName === "invitationDifference")
@@ -905,7 +905,7 @@ TestCase {
             verify(!find(host, name).visible, name)
         compare(card.Accessible.name,
                 "Meeting: Q1 planning. Thursday 17 December, 14:00–15:00 · Room 4 and online. Room 2 instead of Room 4. "
-                + "You accepted, and that stays. my-mail can't tell whether this really came from Priya, so your calendar still "
+                + "You accepted, and that stays. Asya Mail can't tell whether this really came from Priya, so your calendar still "
                 + "has Room 4")
         const offer = find(host, "calendarOffer")
         compare(offer.text, "Update my calendar")

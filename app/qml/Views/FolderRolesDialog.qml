@@ -58,7 +58,7 @@ Dialog {
                 textStyle: Label.Paragraph
                 tone: Label.Soft
                 wrapMode: Text.Wrap
-                text: "The server doesn't say. These are my-mail's guesses; nothing is moved before you have looked."
+                text: "The server doesn't say. These are Asya Mail's guesses; nothing is moved before you have looked."
             }
 
             Repeater {

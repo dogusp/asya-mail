@@ -60,7 +60,7 @@ pub(crate) fn prepare(config: &Path, data: &Path) {
     std::fs::create_dir_all(script.join("contents/code")).unwrap();
     write(
         &script.join("metadata.json"),
-        r#"{"KPackageStructure": "KWin/Script", "KPlugin": {"Id": "my-mail-test", "Name": "my-mail's tests"},
+        r#"{"KPackageStructure": "KWin/Script", "KPlugin": {"Id": "my-mail-test", "Name": "Asya Mail's tests"},
             "X-Plasma-API": "javascript", "X-Plasma-MainScript": "code/main.js"}"#,
     );
     write(&script.join("contents/code/main.js"), WINDOWS);
@@ -133,7 +133,7 @@ impl Keyboard {
         keyboard.ask(REGISTRY, 0, &body);
         // org_kde_kwin_fake_input.authenticate.
         let mut body = string("my-mail");
-        body.extend(string("my-mail's tests type"));
+        body.extend(string("Asya Mail's tests type"));
         keyboard.ask(INPUT, 0, &body);
         keyboard
     }

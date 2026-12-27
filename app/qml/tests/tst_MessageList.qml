@@ -587,7 +587,7 @@ TestCase {
         // A long name wraps instead of running under the button.
         // The server leads into this network: its settings, and no button for a provider my-mail knows.
         host.messages.signInAccount = ""
-        host.messages.signInText = "Fastmail's server leads into the network you are in. my-mail tries again by itself. No password was sent."
+        host.messages.signInText = "Fastmail's server leads into the network you are in. Asya Mail tries again by itself. No password was sent."
         verify(bar.visible)
         verify(!findChild(host, "signInButton").visible)
         host.messages.serversAccount = "a1"

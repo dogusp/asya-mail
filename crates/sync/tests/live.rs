@@ -37,7 +37,7 @@ use my_mail_sync::{Activity, Connectivity, Engine, Notice, Parts, SyncConfig};
 use serde_json::{Value, json};
 use tokio::sync::{mpsc, watch};
 
-const PREFIX: &str = "my-mail live test sync";
+const PREFIX: &str = "Asya Mail live test sync";
 const GRAPH: &str = "https://graph.microsoft.com/v1.0";
 
 /// How long a test mailbox may take to sync the first time.

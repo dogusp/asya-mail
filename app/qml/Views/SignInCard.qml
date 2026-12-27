@@ -44,37 +44,37 @@ FocusScope {
         "browser-failed": "Couldn't open your browser",
         "signed-in": "Getting your mail…",
         "cancelled": "Sign-in was cancelled",
-        "already-here": "This account is already in my-mail",
+        "already-here": "This account is already in Asya Mail",
         "offline": "You're offline",
         "blocked": "Your organisation's rules don't allow signing in from here",
         "failed": "Couldn't sign in",
         "keyring-locked": "Unlock your keyring to finish",
-        "no-keyring": "my-mail needs a keyring",
-        "needs-consent": "Your organisation needs to approve my-mail first",
+        "no-keyring": "Asya Mail needs a keyring",
+        "needs-consent": "Your organisation needs to approve Asya Mail first",
         "wrong-account": "That was a different account",
         "account-gone": "This account was removed",
         "keyring-refused": "Couldn't save your sign-in",
         "storage-failed": "Couldn't save the account"
     })
     readonly property var paragraphs: ({
-        "waiting": "Microsoft's sign-in page is open in your browser. When it says you can close it, come back here; my-mail waits as long as you need.",
+        "waiting": "Microsoft's sign-in page is open in your browser. When it says you can close it, come back here; Asya Mail waits as long as you need.",
         "browser-failed": "Open this link in any browser on this computer and sign in there:",
         "cancelled": "Nothing was added. You can start again whenever you like.",
         "offline": signIn.autoRetry
-                   ? "Connect to the internet to add an account. my-mail tries again by itself when the connection is back."
+                   ? "Connect to the internet to add an account. Asya Mail tries again by itself when the connection is back."
                    : "Connect to the internet, then try again.",
         "blocked": "This is a rule set by your IT team (for example, sign-in only from managed devices or certain networks). Ask them; this code helps them:",
         "failed": "Microsoft's sign-in service didn't answer as expected. Trying again usually helps.",
-        "keyring-locked": "my-mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your system shows, then continue.",
-        "no-keyring": "my-mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a file. None is running on this computer.",
+        "keyring-locked": "Asya Mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your system shows, then continue.",
+        "no-keyring": "Asya Mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a file. None is running on this computer.",
         "wrong-account": "This sign-in is for this account. On Microsoft's page, choose it, or \"Use another account\" and enter its address.",
         // Named when the sign-in was for a known account (Sign in again); an add that met a
         // removal names no one.
         "account-gone": (signIn.accountName.length > 0 ? signIn.accountName
                          : signIn.accountAddress.length > 0 ? signIn.accountAddress : "This account")
-                        + " was removed from my-mail while you were signing in, so the sign-in wasn't kept.",
+                        + " was removed from Asya Mail while you were signing in, so the sign-in wasn't kept.",
         "keyring-refused": "Your keyring didn't accept it, so the account wasn't added. Your Microsoft sign-in itself worked.",
-        "storage-failed": "my-mail couldn't write to its data on this computer; the disk may be full. The account wasn't added."
+        "storage-failed": "Asya Mail couldn't write to its data on this computer; the disk may be full. The account wasn't added."
     })
     readonly property var notes: ({
         "keyring-locked": "You signed in successfully; nothing is lost while you wait.",

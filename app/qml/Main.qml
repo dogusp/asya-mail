@@ -9,7 +9,7 @@ import MyMail
 // - "accounts": the main screen, with its own header (`MainScreen`); Settings and the sign-in
 //   card open over it;
 // - "first-start": the sign-in card (§3.3), centred under the plain header;
-// - "" while the core starts: the plain header alone ("my-mail" and the window buttons).
+// - "" while the core starts: the plain header alone ("Asya Mail" and the window buttons).
 // The toast (§3.8) floats over all of it.
 //
 // A `Window`, not an ApplicationWindow: that one hands the keyboard to its content whenever a popup

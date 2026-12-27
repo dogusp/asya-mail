@@ -487,7 +487,7 @@ impl FilesView {
                 )),
             })],
             ImportEvent::Failed(_) => vec![Effect::Tell(Notice::error(
-                "my-mail couldn't write to its data on this computer; the disk may be full."
+                "Asya Mail couldn't write to its data on this computer; the disk may be full."
                     .to_owned(),
             ))],
             _ => Vec::new(),
@@ -1168,7 +1168,7 @@ impl FilesView {
             ),
             Some(ImportReason::FileChanged) => Standing::boxed(
                 format!("{file} has changed"),
-                "Another program wrote into it, so my-mail can't go on where it was. It can look through the file again; what is in already \
+                "Another program wrote into it, so Asya Mail can't go on where it was. It can look through the file again; what is in already \
                  isn't brought in twice."
                     .to_owned(),
                 vec![button(act::LOOK_AGAIN, "Look through it again"), stop],
@@ -1810,7 +1810,7 @@ fn mail_of(row: &ImportRow) -> words::Part<'_> {
 fn blocked(is_personal: bool, stop: Button) -> Standing {
     let (words, card) = if is_personal {
         (
-            "Outlook.com no longer lets my-mail bring in mail",
+            "Outlook.com no longer lets Asya Mail bring in mail",
             button(act::SHOW_CARD, "Show me how"),
         )
     } else {
@@ -2045,13 +2045,13 @@ fn label_row(at: usize, of: usize, row: &ImportLabelRow) -> Row {
     let guess = |means| Some(means) == row.guess;
     let meaning = words::means(row.means);
     let by = if guess(row.means) {
-        ", my-mail's guess"
+        ", Asya Mail's guess"
     } else {
         ""
     };
     let choices = words::MEANINGS.iter().map(|one| {
         let end = if guess(*one) {
-            " (my-mail's guess)"
+            " (Asya Mail's guess)"
         } else {
             ""
         };
@@ -2180,7 +2180,7 @@ fn not_given(failure: &SignInFailure) -> Option<(&'static str, &'static str)> {
             "This is a rule set by your IT team (for example, sign-in only from managed devices or certain networks). Ask them.",
         ),
         SignInFailure::AdminApprovalNeeded { .. } => (
-            "Your organisation needs to approve my-mail first",
+            "Your organisation needs to approve Asya Mail first",
             "Only an administrator can allow a new app for this work account. Nothing is wrong with your account.",
         ),
         _ => (

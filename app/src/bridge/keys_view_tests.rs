@@ -473,7 +473,7 @@ fn a_key_is_managed_line_by_line() {
     );
     assert_eq!(
         desk.line("ends").text,
-        "3 December 2028. my-mail renews it before."
+        "3 December 2028. Asya Mail renews it before."
     );
     desk.view.press("made", ParentWindow::default());
     let made = desk.line("made");
@@ -594,14 +594,14 @@ fn removing_asks_and_offers_a_backup() {
     assert_eq!(face.step, "remove");
     assert_eq!(
         face.notice,
-        "A backup was saved on 3 December. my-mail can't see whether you still have it."
+        "A backup was saved on 3 December. Asya Mail can't see whether you still have it."
     );
     desk.view.remove();
     assert_eq!(desk.sent(), removal(&[]));
     desk.fails(KeysWork::Remove(number(1)), KeyTrouble::Damaged);
     assert_eq!(
         desk.face().problem,
-        "my-mail couldn't read its data on this computer."
+        "Asya Mail couldn't read its data on this computer."
     );
     desk.view.remove();
     let _ = desk.sent();
@@ -614,7 +614,7 @@ fn removing_asks_and_offers_a_backup() {
 /// The question is there at once and doesn't wait for the number. Without one it says what is true anyway.
 #[test]
 fn the_question_says_how_many_messages_need_the_key_once_that_is_known() {
-    const WITHOUT: &str = "Without its backup, encrypted mail stays closed, for my-mail too.";
+    const WITHOUT: &str = "Without its backup, encrypted mail stays closed, for Asya Mail too.";
     let mut desk = Desk::with_key();
     desk.manage();
     desk.asks_to_remove();
@@ -656,7 +656,7 @@ fn the_question_says_how_many_messages_need_the_key_once_that_is_known() {
     assert!(face.busy);
     assert_eq!(
         face.message,
-        "my-mail found no message that needs this key, but there may be some that you haven't opened here."
+        "Asya Mail found no message that needs this key, but there may be some that you haven't opened here."
     );
     desk.done(KeysDone::Removed(number(1)));
     desk.counted(second, 1);
@@ -923,7 +923,7 @@ fn a_page_without_encryption_says_so() {
     let face = desk.face();
     assert_eq!(
         face.failure,
-        "my-mail couldn't read its data on this computer."
+        "Asya Mail couldn't read its data on this computer."
     );
     assert_eq!(face.failure_details, "");
 }
@@ -1797,7 +1797,7 @@ fn a_deletion_whose_dialog_was_closed_tells_only_a_failure() {
 
 #[test]
 fn a_key_waits_with_its_removal_for_the_damaged_file() {
-    const WHY: &str = "It may also be in a damaged file that my-mail keeps. Delete that file first, then remove the key.";
+    const WHY: &str = "It may also be in a damaged file that Asya Mail keeps. Delete that file first, then remove the key.";
     let mut desk = Desk::with_key();
     desk.page.damaged_files = files(&[1]);
     desk.show();

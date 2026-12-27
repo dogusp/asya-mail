@@ -64,7 +64,7 @@ TestCase {
     function test_states_data() {
         return [
             { tag: "1 waiting", state: "waiting", title: "Finish signing in in your browser",
-              glyph: "", paragraph: "Microsoft's sign-in page is open in your browser. When it says you can close it, come back here; my-mail waits as long as you need.",
+              glyph: "", paragraph: "Microsoft's sign-in page is open in your browser. When it says you can close it, come back here; Asya Mail waits as long as you need.",
               wait: "Waiting for Microsoft…", note: "", primary: "", secondary: "Cancel", back: true },
             { tag: "2 browser failed", state: "browser-failed", title: "Couldn't open your browser",
               glyph: "warning", colour: "warning",
@@ -78,11 +78,11 @@ TestCase {
               colour: "muted", paragraph: "Nothing was added. You can start again whenever you like.",
               wait: "", note: "", primary: "Try again", secondary: "", back: true },
             { tag: "5 already here", state: "already-here",
-              title: "This account is already in my-mail", glyph: "info", colour: "muted",
+              title: "This account is already in Asya Mail", glyph: "info", colour: "muted",
               paragraph: "", wait: "", note: "", primary: "Go to it",
               secondary: "Add another account", back: true },
             { tag: "6 offline", state: "offline", autoRetry: true, title: "You're offline",
-              glyph: "offline", colour: "muted", paragraph: "Connect to the internet to add an account. my-mail tries again by itself when the connection is back.",
+              glyph: "offline", colour: "muted", paragraph: "Connect to the internet to add an account. Asya Mail tries again by itself when the connection is back.",
               wait: "", note: "", primary: "Try again", secondary: "", back: true },
             { tag: "6b offline, no retry", state: "offline", autoRetry: false,
               title: "You're offline", glyph: "offline", colour: "muted",
@@ -97,11 +97,11 @@ TestCase {
               wait: "", note: "", primary: "Try again", secondary: "", back: true },
             { tag: "9 keyring locked", state: "keyring-locked",
               title: "Unlock your keyring to finish", glyph: "lock", colour: "warning",
-              paragraph: "my-mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your system shows, then continue.",
+              paragraph: "Asya Mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window your system shows, then continue.",
               wait: "", note: "You signed in successfully; nothing is lost while you wait.",
               primary: "Continue", secondary: "Cancel", back: true },
-            { tag: "10 no keyring", state: "no-keyring", title: "my-mail needs a keyring",
-              glyph: "lock", colour: "warning", paragraph: "my-mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a file. None is running on this computer.",
+            { tag: "10 no keyring", state: "no-keyring", title: "Asya Mail needs a keyring",
+              glyph: "lock", colour: "warning", paragraph: "Asya Mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never in a file. None is running on this computer.",
               wait: "", note: "GNOME Keyring, KWallet and KeePassXC (with Secret Service on) all work. Start or install one, then try again.",
               primary: "Try again", secondary: "", back: true },
             { tag: "11 wrong account", state: "wrong-account", title: "That was a different account",
@@ -111,7 +111,7 @@ TestCase {
               back: true },
             { tag: "12 account gone", state: "account-gone", title: "This account was removed",
               glyph: "info", colour: "muted",
-              paragraph: "Alex Morgan was removed from my-mail while you were signing in, so the sign-in wasn't kept.",
+              paragraph: "Alex Morgan was removed from Asya Mail while you were signing in, so the sign-in wasn't kept.",
               wait: "", note: "", primary: "Add it again", secondary: "", back: true },
             { tag: "13 keyring refused", state: "keyring-refused",
               title: "Couldn't save your sign-in", glyph: "error", colour: "negative",
@@ -119,7 +119,7 @@ TestCase {
               wait: "", note: "", primary: "Try again", secondary: "", back: true },
             { tag: "14 storage failed", state: "storage-failed",
               title: "Couldn't save the account", glyph: "error", colour: "negative",
-              paragraph: "my-mail couldn't write to its data on this computer; the disk may be full. The account wasn't added.",
+              paragraph: "Asya Mail couldn't write to its data on this computer; the disk may be full. The account wasn't added.",
               wait: "", note: "", primary: "Try again", secondary: "", back: true }
         ]
     }
@@ -368,11 +368,11 @@ TestCase {
         h.signIn.state = "account-gone"
         h.signIn.accountName = ""
         compare(child(h, "stateParagraph").text,
-                "alex.morgan@example.com was removed from my-mail while you were signing in, so the sign-in wasn't kept.")
+                "alex.morgan@example.com was removed from Asya Mail while you were signing in, so the sign-in wasn't kept.")
         // An add that met a removal names no one.
         h.signIn.accountAddress = ""
         compare(child(h, "stateParagraph").text,
-                "This account was removed from my-mail while you were signing in, so the sign-in wasn't kept.")
+                "This account was removed from Asya Mail while you were signing in, so the sign-in wasn't kept.")
     }
 
     // Details opens in every state that has it.

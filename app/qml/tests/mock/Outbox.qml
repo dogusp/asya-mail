@@ -59,7 +59,7 @@ ListModel {
         bodyText = "Hi,\n\nhere is what we talked about on Tuesday. Tell me if something is missing.\n\nAlex"
         progress = kind === "files" ? 0.62 : -1
         const states = {
-            unsure: ["my-mail isn't sure this was sent",
+            unsure: ["Asya Mail isn't sure this was sent",
                      "The connection broke while Microsoft was taking it, and it isn't in Sent Items. If it did go out, sending it again delivers it twice.",
                      { look: "Look in Sent Items again", again: "Send again", sent: "It was sent, remove it" }],
             failed: ["Couldn't send this message",

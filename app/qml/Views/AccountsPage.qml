@@ -127,12 +127,14 @@ FocusScope {
         rows.currentIndex = row
         if (point) {
             const at = item.mapToItem(accountsPage, point.x, point.y)
-            accountMenu.x = at.x
+            accountMenu.edge = at.x
+            accountMenu.endsAtEdge = false
             accountMenu.y = at.y
         } else {
             const more = item.moreButton
             const at = more.mapToItem(accountsPage, more.width, more.height)
-            accountMenu.x = at.x - accountMenu.width
+            accountMenu.edge = at.x
+            accountMenu.endsAtEdge = true
             accountMenu.y = at.y + Theme.space4
         }
         if (fromKeyboard)
@@ -320,7 +322,7 @@ FocusScope {
             Layout.fillWidth: true
             textStyle: Label.Note
             tone: Label.Muted
-            text: "Removing an account deletes only what my-mail keeps on this computer: its cached mail and its sign-in in your keyring. Nothing changes on the server."
+            text: "Removing an account deletes only what Asya Mail keeps on this computer: its cached mail and its sign-in in your keyring. Nothing changes on the server."
             wrapMode: Text.Wrap
         }
     }
@@ -353,6 +355,11 @@ FocusScope {
 
         objectName: "accountMenu"
         name: "Account"
+        // Where it begins, or ends: its width is known only when its lines are there.
+        property real edge: 0
+        property bool endsAtEdge: false
+        x: endsAtEdge ? edge - width : edge
+
         readonly property bool first: accountsPage.menuRow === 0
         readonly property bool last: accountsPage.menuRow === rows.count - 1
 
@@ -396,7 +403,7 @@ FocusScope {
 
         MenuItem {
             objectName: "menuRemove"
-            text: "Remove from my-mail"
+            text: "Remove from Asya Mail"
             shortcut: "Delete"
             destructive: true
             onTriggered: accountsPage.removeAccount(accountsPage.menuRow, accountsPage.returnReason)

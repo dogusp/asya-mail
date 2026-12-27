@@ -83,7 +83,7 @@ async fn live_our_registration_is_known_for_work_and_personal_accounts() {
         let ours = device_code_answer(audience, &OUR_CLIENT_ID.to_string()).await;
         assert!(
             !ours.iter().any(|code| unknown.contains(code)),
-            "{audience}: Microsoft does not know my-mail's registration: {ours:?}"
+            "{audience}: Microsoft does not know Asya Mail's registration: {ours:?}"
         );
     }
 }

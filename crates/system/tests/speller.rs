@@ -49,5 +49,5 @@ fn main() {
 
 #[cfg(not(any(windows, target_os = "macos")))]
 fn main() {
-    println!("this system has none; my-mail reads Hunspell's dictionaries here");
+    println!("this system has none; Asya Mail reads Hunspell's dictionaries here");
 }

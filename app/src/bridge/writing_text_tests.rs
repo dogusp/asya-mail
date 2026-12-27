@@ -377,18 +377,18 @@ fn a_damaged_copy_is_named_and_has_to_be_attached_again() {
     for (files, card, toast) in [
         (
             plan(),
-            "my-mail's copy of plan.pdf is damaged or gone, so the message wasn't sent. Attach the file again.",
-            "Couldn't send “Plan”: my-mail's copy of plan.pdf is damaged or gone.",
+            "Asya Mail's copy of plan.pdf is damaged or gone, so the message wasn't sent. Attach the file again.",
+            "Couldn't send “Plan”: Asya Mail's copy of plan.pdf is damaged or gone.",
         ),
         (
             [plan(), plan()].concat(),
-            "my-mail's copies of 2 files are damaged or gone, so the message wasn't sent. Attach the files again.",
-            "Couldn't send “Plan”: my-mail's copies of 2 files are damaged or gone.",
+            "Asya Mail's copies of 2 files are damaged or gone, so the message wasn't sent. Attach the files again.",
+            "Couldn't send “Plan”: Asya Mail's copies of 2 files are damaged or gone.",
         ),
         (
             Vec::new(),
-            "my-mail's copy of a file is damaged or gone, so the message wasn't sent. Attach the file again.",
-            "Couldn't send “Plan”: my-mail's copy of a file is damaged or gone.",
+            "Asya Mail's copy of a file is damaged or gone, so the message wasn't sent. Attach the file again.",
+            "Couldn't send “Plan”: Asya Mail's copy of a file is damaged or gone.",
         ),
     ] {
         let reason = FailureReason::FileDamaged;
@@ -407,7 +407,7 @@ fn a_damaged_copy_is_named_and_has_to_be_attached_again() {
         assert_eq!(shown.actions[0], ("edit", "Edit and send"));
         let (kind, row) = outbox_state(&state, "Work", &calendar(NOW));
         assert_eq!(kind, "failed");
-        assert!(row.starts_with("Couldn't send: my-mail's cop"), "{row}");
+        assert!(row.starts_with("Couldn't send: Asya Mail's cop"), "{row}");
     }
 }
 
@@ -430,7 +430,7 @@ fn what_was_not_done_is_named() {
         ),
         (
             OutboxTask::Text,
-            "Couldn't show the text of the message. my-mail couldn't read its data on this computer.",
+            "Couldn't show the text of the message. Asya Mail couldn't read its data on this computer.",
         ),
         (
             OutboxTask::DropOtherVersion,
@@ -872,7 +872,7 @@ fn whoever_does_not_answer_is_named() {
     assert_eq!(
         stop(&not_kept, |_, _| None, &[], "Google"),
         Stop::Said(format!(
-            "my-mail couldn't put this message in the Outbox. {because}"
+            "Asya Mail couldn't put this message in the Outbox. {because}"
         ))
     );
     for (whose, said) in [

@@ -70,7 +70,7 @@ TestCase {
         compare(host.panel.width, Theme.remindersWidth)
         // It takes the keyboard from nobody.
         verify(host.under.activeFocus)
-        compare(part(host.panel, "remindersTitle").text, "3 reminders came while my-mail was closed")
+        compare(part(host.panel, "remindersTitle").text, "3 reminders came while Asya Mail was closed")
         const row = part(host.panel, "reminder0")
         compare(row.Accessible.name, "Platform stand-up, Now, until 10:15")
         verify(!part(host.panel, "reminderJoin1").visible)

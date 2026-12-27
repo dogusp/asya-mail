@@ -14,7 +14,7 @@ use serde::Deserialize;
 use crate::times;
 
 /// GitHub's own words for the newest release of this project that is no draft and no trial.
-const LIST: &str = "https://api.github.com/repos/dogusp/my-mail/releases/latest";
+const LIST: &str = "https://api.github.com/repos/dogusp/asya-mail/releases/latest";
 
 /// How long the answer may take.
 const LIMIT: Duration = Duration::from_secs(20);

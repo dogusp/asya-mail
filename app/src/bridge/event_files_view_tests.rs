@@ -49,11 +49,11 @@ fn every_kind_of_file_says_what_it_is() {
         lines(&view),
         [
             line("12 MB", "ready"),
-            line("12 MB · my-mail doesn't open programs", "program"),
+            line("12 MB · Asya Mail doesn't open programs", "program"),
             line("Link to a file · opens drive.example.com", "link"),
             line("Can't be opened from here", "elsewhere"),
             line("", "ready"),
-            line("my-mail doesn't open programs", "program"),
+            line("Asya Mail doesn't open programs", "program"),
         ]
     );
     let window = ParentWindow::none();

@@ -64,7 +64,7 @@ QtObject {
                          form: { label: "Calendar server (CalDAV)", hasBoth: true, address: "", user: "", problem: "",
                                  contactsProblem: "" },
                          buttons: [{ action: "connect", text: "Connect" }, { action: "close", text: "Cancel" }] },
-            "problem": { title: "my-mail can't be sure this is your server", sign: "negative",
+            "problem": { title: "Asya Mail can't be sure this is your server", sign: "negative",
                          text: "Nobody this computer knows vouches for its certificate. If the server is your company's, ask your IT team.",
                          note: "Nothing was sent.", details: "the certificate has expired",
                          buttons: [{ action: "try-again", text: "Try again" }, { action: "close", text: "Cancel" }],

@@ -561,7 +561,7 @@ fn a_server_that_says_nothing_makes_the_user_choose() {
     assert_eq!(
         titles,
         [
-            "Tell them by mail from my-mail",
+            "Tell them by mail from Asya Mail",
             "Save without telling anybody"
         ]
     );
@@ -583,7 +583,7 @@ fn a_server_that_says_nothing_makes_the_user_choose() {
     run.is_done(request, 0, None);
     assert_eq!(
         told(&run.effects()),
-        [("Saved “Design review”. my-mail told nobody.", false)]
+        [("Saved “Design review”. Asya Mail told nobody.", false)]
     );
 
     let words = |doing, cancels| {
@@ -658,7 +658,7 @@ fn what_cant_be_done_is_said_and_goes_back() {
     assert_eq!(
         told(&effects),
         [(
-            "“Design review” can't be moved: my-mail couldn't read all of it.",
+            "“Design review” can't be moved: Asya Mail couldn't read all of it.",
             true
         )]
     );
@@ -1256,7 +1256,7 @@ fn a_move_nobody_can_say_the_end_of_goes_on_as_the_same_one() {
             moved.begins_anew = false;
         }
         run.hear(CalendarEvent::Stopped(Box::new(change.clone())));
-        let words = "“Site visit” may be in both calendars. my-mail couldn't find out how far the move came.";
+        let words = "“Site visit” may be in both calendars. Asya Mail couldn't find out how far the move came.";
         assert_eq!(told(&run.effects()), [(words, true)]);
         run.logic.resolve(&change, Resolve::GoOn, None);
         let id = change.id;
@@ -1307,8 +1307,8 @@ fn a_move_that_takes_a_day_is_said_once() {
         moved.is_late = true;
     }
     run.hear(CalendarEvent::Changes(vec![change.clone()]));
-    let words =
-        "“Site visit” may be in both calendars. my-mail couldn't finish moving it yet.".to_owned();
+    let words = "“Site visit” may be in both calendars. Asya Mail couldn't finish moving it yet."
+        .to_owned();
     let notice = Notice {
         offer: Some(("Show", Offer::EventWindow(KEY))),
         ..Notice::error(words)
@@ -1737,7 +1737,10 @@ fn nobody_knows_whether_the_others_were_told() {
         let [notice] = told.as_slice() else {
             panic!("{told:?}")
         };
-        assert_eq!(notice.text, format!("my-mail isn't sure {words} was sent."));
+        assert_eq!(
+            notice.text,
+            format!("Asya Mail isn't sure {words} was sent.")
+        );
         assert_eq!(notice.offer, Some(("Show", Offer::ShowEvent(KEY, day(17)))));
         assert!(!notice.error);
         // It is said once, also when Undo brought the question back.
@@ -1784,7 +1787,7 @@ fn mails_that_could_not_be_written_are_said_once_and_done_with() {
     let effects = run.effects();
     assert_eq!(
         told(&effects),
-        [("Saved “Offsite”. my-mail told nobody.", false)]
+        [("Saved “Offsite”. Asya Mail told nobody.", false)]
     );
     let seen = CalendarCommand::Seen { id: 5 };
     assert_eq!(sent_once_seen(&effects), Some(&seen));
@@ -1799,7 +1802,7 @@ fn mails_that_could_not_be_written_are_said_once_and_done_with() {
     run.hear(CalendarEvent::After(vec![cancelled]));
     assert_eq!(
         told(&run.effects()),
-        [("Cancelled “Offsite”. my-mail told nobody.", false)]
+        [("Cancelled “Offsite”. Asya Mail told nobody.", false)]
     );
 }
 
@@ -1834,7 +1837,7 @@ fn what_a_server_keeps_in_another_way_is_said() {
     };
     run.hear(CalendarEvent::After(vec![untold.clone()]));
     let effects = run.effects();
-    let both = format!("Saved “Offsite”. my-mail told nobody. {WORDS}");
+    let both = format!("Saved “Offsite”. Asya Mail told nobody. {WORDS}");
     assert_eq!(told(&effects), [(both.as_str(), false)]);
     run.hear(CalendarEvent::After(vec![untold]));
     assert_eq!(run.effects(), []);
@@ -1850,7 +1853,7 @@ fn what_a_server_keeps_in_another_way_is_said() {
     run.hear(CalendarEvent::After(vec![doubted.clone()]));
     let effects = run.effects();
     assert_eq!(sent_once_seen(&effects), None);
-    assert!(told(&effects)[0].0.starts_with("my-mail isn't sure"));
+    assert!(told(&effects)[0].0.starts_with("Asya Mail isn't sure"));
     let answered = After {
         told: Told::Nobody,
         ..doubted
@@ -1961,7 +1964,7 @@ fn a_new_event_that_stayed_without_its_files_says_so() {
             },
         }),
     };
-    let unsure = "my-mail isn't sure the invitation “Offsite” was sent.";
+    let unsure = "Asya Mail isn't sure the invitation “Offsite” was sent.";
     let files = "Saved “Offsite”, but its files may not be as you wanted.";
     let other = "“Offsite” is saved, but the server keeps something about it in another way.";
     let everybody = Told::ByServer {
@@ -2029,7 +2032,7 @@ fn whom_nobody_could_tell_is_said_once_and_done_with() {
     assert_eq!(
         told(&effects),
         [(
-            "my-mail isn't sure the change to “Offsite” was sent. 1 person has no mail address and wasn't told.",
+            "Asya Mail isn't sure the change to “Offsite” was sent. 1 person has no mail address and wasn't told.",
             false
         )]
     );
@@ -2108,7 +2111,7 @@ fn a_mail_that_would_go_readable_needs_a_yes_of_its_own() {
         (
             &["Mateo Silva"],
             false,
-            "my-mail can't find out whether you always encrypt to Mateo Silva, and mails about meetings can't be encrypted.",
+            "Asya Mail can't find out whether you always encrypt to Mateo Silva, and mails about meetings can't be encrypted.",
         ),
     ] {
         let mut run = Run::new();
@@ -2252,7 +2255,7 @@ fn whoever_a_mail_was_held_back_from_is_named_with_a_way_to_send_it() {
             ..left
         };
         run.hear(CalendarEvent::After(vec![unsure]));
-        let why = "my-mail can't find out whether you always encrypt to them, and mails about meetings can't be encrypted.";
+        let why = "Asya Mail can't find out whether you always encrypt to them, and mails about meetings can't be encrypted.";
         assert_eq!(notices(run.effects())[0].text, format!("{told} {why}"));
     }
 }
@@ -3310,7 +3313,7 @@ fn what_nobody_can_tell_after_a_cut_is_said_once() {
     let [Effect::TellInTurn(notice, seen), Effect::LookOver(_)] = effects.as_slice() else {
         panic!("{effects:?}")
     };
-    assert_eq!(notice.text, "Saved “Design review”. my-mail told nobody.");
+    assert_eq!(notice.text, "Saved “Design review”. Asya Mail told nobody.");
     assert_eq!(seen, &Some(CalendarCommand::Seen { id: 4 }));
 }
 

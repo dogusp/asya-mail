@@ -245,7 +245,7 @@ fn somebodys_key_is_brought_in_and_compared() {
         .exists()
     {
         let missing =
-            "my-mail-seal isn't beside my-mail (packaging/openssl/helper.sh system build)";
+            "my-mail-seal isn't beside Asya Mail (packaging/openssl/helper.sh system build)";
         assert!(std::env::var_os("CI").is_none(), "{missing}");
         eprintln!("skipped: {missing}");
         return;
@@ -322,7 +322,7 @@ fn a_mail_link_opens_a_writing_window_from_a_start_and_from_a_second_one() {
         (&[][..], "reminders shown main_window=true"),
     ] {
         let second = second_start(&desk, arguments);
-        assert!(second.contains("my-mail is running already"), "{second}");
+        assert!(second.contains("Asya Mail is running already"), "{second}");
         assert!(!second.contains("example.com"), "the link is in the log");
         app.expect(comes);
     }
@@ -370,7 +370,7 @@ fn a_message_that_is_a_file_has_a_window_from_a_start_and_from_a_second_one() {
     let other = folder.path().join("other.eml");
     std::fs::copy(file, &other).unwrap();
     let second = second_start(&desk, &[other.to_str().unwrap()]);
-    assert!(second.contains("my-mail is running already"), "{second}");
+    assert!(second.contains("Asya Mail is running already"), "{second}");
     assert!(!second.contains("other"), "the file is in the log");
     app.expect("message windows windows=2");
     let wrong = folder.path().join("no-message.eml");

@@ -647,7 +647,7 @@ fn an_organisation_that_says_no_is_told_once() {
     run.show(forbidden.clone());
     assert_eq!(
         told(&mut run).as_deref(),
-        Some("Work doesn't let my-mail use its calendar: your organisation decides that.")
+        Some("Work doesn't let Asya Mail use its calendar: your organisation decides that.")
     );
     run.show(forbidden.clone());
     assert_eq!(told(&mut run), None);

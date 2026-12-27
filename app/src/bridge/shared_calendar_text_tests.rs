@@ -30,7 +30,7 @@ fn the_words_are_the_designs() {
         SUBJECT,
         "Work has to be signed in again first.",
         "The keyring is locked. Unlock it and try again.",
-        "Your organisation doesn't let my-mail open calendars of others.",
+        "Your organisation doesn't let Asya Mail open calendars of others.",
         "Microsoft doesn't answer. Try again in a moment.",
         NOT_WRITTEN,
         "Changes in Mara's calendar aren't saved online yet. Try again when they are.",

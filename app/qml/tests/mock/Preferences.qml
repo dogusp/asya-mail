@@ -4,8 +4,8 @@ import QtQml
 // and Settings → Mail.
 QtObject {
     property int theme: 0
-    readonly property string themeNote: ["Your desktop is dark now, and my-mail follows it.",
-        "my-mail stays light, whatever your desktop does.", "my-mail stays dark, whatever your desktop does."][theme]
+    readonly property string themeNote: ["Your desktop is dark now, and Asya Mail follows it.",
+        "Asya Mail stays light, whatever your desktop does.", "Asya Mail stays dark, whatever your desktop does."][theme]
     property list<string> accentNames: ["System", "Blue", "Purple", "Pink", "Red", "Orange", "Yellow", "Green",
         "Graphite"]
     // The light theme's.

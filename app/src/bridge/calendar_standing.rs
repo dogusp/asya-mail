@@ -154,7 +154,7 @@ impl CalendarStanding {
         match status.and_then(|status| status.trouble) {
             Some(Trouble::Forbidden) => {
                 format!(
-                    "{name} doesn't let my-mail use its calendar: your organisation decides that"
+                    "{name} doesn't let Asya Mail use its calendar: your organisation decides that"
                 )
             }
             Some(Trouble::KeyringLocked) => {

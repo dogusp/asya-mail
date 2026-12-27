@@ -5,7 +5,7 @@
 #   packaging/collect-sources.sh <folder>
 #
 # Run it after build-packages.sh with the same --work folder. It writes
-# <folder>/packages/my-mail-<version>-sources.tar (about 1 GB) and adds it to SHA256SUMS.
+# <folder>/packages/asya-mail-<version>-sources.tar (about 1 GB) and adds it to SHA256SUMS.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -13,9 +13,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 source "$here/work-folder.sh"
 work=$(own_work_folder "${1:?usage: $0 <the --work folder of build-packages.sh>}")
 engine=${CONTAINER_ENGINE:-$(command -v podman || command -v docker)}
-appimage=$(basename "$work"/packages/my-mail-*-x86_64.AppImage)
+appimage=$(basename "$work"/packages/asya-mail-*-x86_64.AppImage)
 version=${appimage#my-mail-} version=${version%-x86_64.AppImage}
-folder=my-mail-$version-sources
+folder=asya-mail-$version-sources
 sources=$work/sources/$folder
 
 mkdir -p "$sources/rocky-linux"

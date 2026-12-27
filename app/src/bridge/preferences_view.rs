@@ -263,13 +263,13 @@ impl PreferencesView {
             theme: place(&ThemePreference::ALL, &settings.theme),
             theme_note: match (settings.theme, self.dark) {
                 (ThemePreference::System, true) => {
-                    "Your desktop is dark now, and my-mail follows it."
+                    "Your desktop is dark now, and Asya Mail follows it."
                 }
                 (ThemePreference::System, false) => {
-                    "Your desktop is light now, and my-mail follows it."
+                    "Your desktop is light now, and Asya Mail follows it."
                 }
-                (ThemePreference::Light, _) => "my-mail stays light, whatever your desktop does.",
-                (ThemePreference::Dark, _) => "my-mail stays dark, whatever your desktop does.",
+                (ThemePreference::Light, _) => "Asya Mail stays light, whatever your desktop does.",
+                (ThemePreference::Dark, _) => "Asya Mail stays dark, whatever your desktop does.",
             },
             accent: match settings.accent {
                 AccentPreference::System => 0,
@@ -400,7 +400,7 @@ mod tests {
         };
         assert_eq!(
             note(&view, 0),
-            "Your desktop is light now, and my-mail follows it."
+            "Your desktop is light now, and Asya Mail follows it."
         );
         let dark = Appearance {
             dark: true,
@@ -409,15 +409,15 @@ mod tests {
         assert!(view.apply(&Event::Appearance(dark)).0);
         assert_eq!(
             note(&view, 0),
-            "Your desktop is dark now, and my-mail follows it."
+            "Your desktop is dark now, and Asya Mail follows it."
         );
         assert_eq!(
             note(&view, 1),
-            "my-mail stays light, whatever your desktop does."
+            "Asya Mail stays light, whatever your desktop does."
         );
         assert_eq!(
             note(&view, 2),
-            "my-mail stays dark, whatever your desktop does."
+            "Asya Mail stays dark, whatever your desktop does."
         );
     }
 

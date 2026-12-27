@@ -3,7 +3,7 @@
 #
 #   packaging/windows/build.sh [--test-build] <folder>
 #
-# <folder> must not exist. It receives my-mail-<version>-x86_64-setup.exe with its SHA256SUMS, and with --test-build also
+# <folder> must not exist. It receives asya-mail-<version>-x86_64-setup.exe with its SHA256SUMS, and with --test-build also
 # tests/: the test build of my-mail and the tests that packaging/windows/test.sh runs where it is installed.
 #
 #   QT, QMAKE                     Qt with Qt WebEngine, and its qmake.exe (.github/ports/qt.txt)

@@ -122,13 +122,14 @@ pub(crate) mod phrases {
             "{folder} is in Deleted Items. New mail still goes there. Choose another folder, or switch the rule off."
         )
     }
-    pub(crate) const CHANGE_REFUSED: &str = "The mail server didn't let my-mail change a message.";
+    pub(crate) const CHANGE_REFUSED: &str =
+        "The mail server didn't let Asya Mail change a message.";
     pub(crate) const TEXT_UNREAD: &str =
         "The text of a message couldn't be read, so it stayed where it was.";
 
     /// What a rule made elsewhere does, after "Made in Outlook · forwards mail."
     pub(crate) const LOCK_DELETES: &str = "deletes mail for good";
-    pub(crate) const LOCK_UNKNOWN: &str = "does something my-mail doesn't know";
+    pub(crate) const LOCK_UNKNOWN: &str = "does something Asya Mail doesn't know";
 
     pub(crate) const GONE: &str = "That rule isn't there any more.";
     pub(crate) const NOTHING_FITS: &str = "No message in the Inbox fits this rule.";
@@ -150,9 +151,9 @@ pub(crate) mod phrases {
     pub(crate) fn edit_title(account: &str) -> String {
         format!("Rule for {account}")
     }
-    pub(crate) const FOOT_MICROSOFT_MIXED: &str = "From top to bottom, for each new message. Rules marked “on this computer” run only while my-mail is running, the others always, at Microsoft.";
+    pub(crate) const FOOT_MICROSOFT_MIXED: &str = "From top to bottom, for each new message. Rules marked “on this computer” run only while Asya Mail is running, the others always, at Microsoft.";
     pub(crate) const FOOT_HERE: &str =
-        "From top to bottom, for each new message, while my-mail is running on this computer.";
+        "From top to bottom, for each new message, while Asya Mail is running on this computer.";
 }
 
 /// "Microsoft"; empty for a mail server of its own.
@@ -320,10 +321,10 @@ pub(crate) fn foot(page: &RulesPage) -> &'static str {
             "For each new message. These run at Google, also when your computer is off."
         }
         Some(RulesAt::Google) if here == page.rules.len() => {
-            "For each new message, while my-mail is running on this computer."
+            "For each new message, while Asya Mail is running on this computer."
         }
         Some(RulesAt::Google) => {
-            "For each new message. Rules marked “on this computer” run only while my-mail is running, the others always, at Google."
+            "For each new message. Rules marked “on this computer” run only while Asya Mail is running, the others always, at Google."
         }
     }
 }
@@ -397,11 +398,11 @@ pub(crate) const fn runs(home: Option<RuleHome>) -> &'static str {
         None => "",
         Some(RuleHome::Microsoft) => "Runs at Microsoft, also when your computer is off.",
         Some(RuleHome::Google) => "Runs at Google, also when your computer is off.",
-        Some(RuleHome::Here) => "Runs on this computer, while my-mail is running.",
+        Some(RuleHome::Here) => "Runs on this computer, while Asya Mail is running.",
     }
 }
 
-const SO_HERE: &str = "So this one runs on this computer, while my-mail is running.";
+const SO_HERE: &str = "So this one runs on this computer, while Asya Mail is running.";
 
 /// Why it runs here and not at the server.
 pub(crate) fn obstacle(
@@ -643,7 +644,7 @@ pub(crate) mod tests {
             ),
             (
                 RuleLock::Unknown,
-                "Made in Outlook · does something my-mail doesn't know. It can be changed only there.",
+                "Made in Outlook · does something Asya Mail doesn't know. It can be changed only there.",
             ),
         ] {
             one.lock = Some(lock);
@@ -734,7 +735,7 @@ pub(crate) mod tests {
         assert!(text(google, &[Google, Here]).contains("marked “on this computer”"));
         assert_eq!(
             text(google, &[Here]),
-            "For each new message, while my-mail is running on this computer."
+            "For each new message, while Asya Mail is running on this computer."
         );
         assert!(text(None, &[Here]).starts_with("From top to bottom"));
         let mut off = page(google, vec![row(1, "A", Google)]);
@@ -805,7 +806,7 @@ pub(crate) mod tests {
         assert_eq!(
             words(RuleTest::TextHas(one())),
             (
-                "Google can't look only in the text of a message. So this one runs on this computer, while my-mail is running.".to_owned(),
+                "Google can't look only in the text of a message. So this one runs on this computer, while Asya Mail is running.".to_owned(),
                 "Remove this line"
             )
         );
@@ -835,7 +836,7 @@ pub(crate) mod tests {
         assert_eq!(
             runs_here(RulesAt::Google, &labels, &labelled),
             (
-                "Google can give only one label in a rule. So this one runs on this computer, while my-mail is running.".to_owned(),
+                "Google can give only one label in a rule. So this one runs on this computer, while Asya Mail is running.".to_owned(),
                 "Take one label away"
             )
         );

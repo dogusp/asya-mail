@@ -408,7 +408,7 @@ impl CalendarLogic {
         for account in now.iter().filter(|id| !self.forbidden.contains(id)) {
             let name = self.data.name(*account);
             self.effects.push(Effect::Tell(Notice::error(format!(
-                "{name} doesn't let my-mail use its calendar: your organisation decides that."
+                "{name} doesn't let Asya Mail use its calendar: your organisation decides that."
             ))));
         }
         self.forbidden = now;
@@ -569,7 +569,7 @@ impl CalendarLogic {
         if let Some(account) = of(Trouble::Forbidden) {
             let name = self.data.name(account.account);
             let text = format!(
-                "{name} doesn't let my-mail use its calendar: your organisation decides that."
+                "{name} doesn't let Asya Mail use its calendar: your organisation decides that."
             );
             return (text, "Try again");
         }

@@ -56,7 +56,7 @@ Dialog {
             textStyle: Label.Paragraph
             tone: Label.Soft
             wrapMode: Text.Wrap
-            text: "my-mail was updated, so macOS wants to know whether the new one may open your sign-ins. "
+            text: "Asya Mail was updated, so macOS wants to know whether the new one may open your sign-ins. "
                 + "The question comes from macOS, once."
         }
 

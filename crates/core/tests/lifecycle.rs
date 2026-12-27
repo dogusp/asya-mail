@@ -373,9 +373,9 @@ fn version_and_repository_come_from_the_workspace() {
     assert_ne!(my_mail_core::VERSION, "");
     assert_eq!(
         my_mail_core::REPOSITORY,
-        "https://github.com/dogusp/my-mail"
+        "https://github.com/dogusp/asya-mail"
     );
-    assert_eq!(my_mail_core::APP_NAME, "my-mail");
+    assert_eq!(my_mail_core::APP_NAME, "Asya Mail");
 }
 
 #[test]

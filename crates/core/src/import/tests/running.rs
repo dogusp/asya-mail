@@ -349,7 +349,7 @@ async fn a_message_that_is_never_shown_is_not_certain_and_not_sent_again() {
     assert_eq!(row.unsure, expected);
     assert_eq!(
         row.folder_id, None,
-        "my-mail does not know the new folder yet"
+        "Asya Mail does not know the new folder yet"
     );
     bench.stop().await;
 }

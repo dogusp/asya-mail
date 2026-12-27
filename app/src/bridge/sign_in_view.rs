@@ -134,7 +134,7 @@ pub(crate) fn kind_word(kind: AccountKind) -> &'static str {
 }
 
 /// The message for the IT team (DESIGN §3.3): what is before the page to approve on.
-pub(crate) const CONSENT_LEAD: &str = "Hello, I would like to use my-mail, a free and open-source \
+pub(crate) const CONSENT_LEAD: &str = "Hello, I would like to use Asya Mail, a free and open-source \
      mail program, with my work account. It needs an administrator's approval in Microsoft Entra ID, \
      once for our organisation. You can read what it asks for and approve it here:";
 /// What it asks for, after that page.
@@ -145,7 +145,7 @@ pub(crate) const CONSENT_ASKS: &str = "It signs me in and keeps me signed in, an
 /// The words just before the client id.
 pub(crate) const CONSENT_ID_LABEL: &str = "Application (client) ID: ";
 /// The message's last lines.
-pub(crate) const CONSENT_CLOSE: &str = "Source code: github.com/dogusp/my-mail\nThank you.";
+pub(crate) const CONSENT_CLOSE: &str = "Source code: github.com/dogusp/asya-mail\nThank you.";
 
 /// The page where an administrator approves this registration for the whole organisation.
 pub(crate) fn consent_link(client_id: &str) -> String {
@@ -630,7 +630,7 @@ mod tests {
     fn the_consent_message_is_worded_as_drawn() {
         assert_eq!(
             consent_message("X"),
-            "Hello, I would like to use my-mail, a free and open-source mail program, with my work \
+            "Hello, I would like to use Asya Mail, a free and open-source mail program, with my work \
              account. It needs an administrator's approval in Microsoft Entra ID, once for our \
              organisation. You can read what it asks for and approve it here:\n\
              https://login.microsoftonline.com/organizations/adminconsent?client_id=X\n\
@@ -639,7 +639,7 @@ mod tests {
              names and addresses in our directory. It acts only for the person who signs in. The \
              mail goes from Microsoft to that person's computer and nowhere else.\n\
              Application (client) ID: X\n\
-             Source code: github.com/dogusp/my-mail\n\
+             Source code: github.com/dogusp/asya-mail\n\
              Thank you."
         );
     }

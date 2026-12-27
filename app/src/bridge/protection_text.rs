@@ -617,7 +617,7 @@ impl Words<'_> {
                 ..line(
                     "key",
                     format!(
-                        "my-mail doesn't have the {key} this was signed with, so it can't tell who signed it.{NOT_COUNTED}"
+                        "Asya Mail doesn't have the {key} this was signed with, so it can't tell who signed it.{NOT_COUNTED}"
                     ),
                 )
             }),
@@ -743,7 +743,7 @@ impl Words<'_> {
                 ("key", Tone::Plain),
                 "",
                 format!(
-                    "This is the first signed message from {first}. Compare the {key} once, and my-mail tells you if it ever changes."
+                    "This is the first signed message from {first}. Compare the {key} once, and Asya Mail tells you if it ever changes."
                 ),
                 compare(format!("Compare the {key}…"))
                     .into_iter()
@@ -847,7 +847,7 @@ impl Words<'_> {
                 WARNING,
                 format!("{whose} {key} may have been withdrawn"),
                 format!(
-                    "Somebody {first} allowed to withdraw it seems to have done so. Their key isn't on this computer, so my-mail can't \
+                    "Somebody {first} allowed to withdraw it seems to have done so. Their key isn't on this computer, so Asya Mail can't \
                      check it: it may be true, or made up. Until then this signature doesn't count. Ask {first}, by phone and not by \
                      answering."
                 ),
@@ -940,7 +940,7 @@ impl Words<'_> {
                 INFO,
                 title,
                 format!(
-                    "It was encrypted with a passphrase, and my-mail opens only what is encrypted for your key. Ask {first} to use your key."
+                    "It was encrypted with a passphrase, and Asya Mail opens only what is encrypted for your key. Ask {first} to use your key."
                 ),
                 vec![ask],
             ),
@@ -956,7 +956,7 @@ impl Words<'_> {
                 INFO,
                 title,
                 format!(
-                    "It was encrypted in a way my-mail doesn't know. Open it in the program that {first} suggests, or ask for it in \
+                    "It was encrypted in a way Asya Mail doesn't know. Open it in the program that {first} suggests, or ask for it in \
                      another way."
                 ),
                 vec![save(), ask],
@@ -965,7 +965,7 @@ impl Words<'_> {
                 INFO,
                 title,
                 format!(
-                    "It is too large for my-mail to open safely. Ask {first} to send it in parts."
+                    "It is too large for Asya Mail to open safely. Ask {first} to send it in parts."
                 ),
                 vec![save(), ask],
             ),
@@ -996,7 +996,7 @@ impl Words<'_> {
         let next = choices.iter().position(|choice| !is_tried(choice));
         let text = match next {
             Some(_) if tried.is_empty() => {
-                "This message doesn't say which of your keys it is for. Which one should my-mail try?"
+                "This message doesn't say which of your keys it is for. Which one should Asya Mail try?"
             }
             Some(_) => "It didn't open with this key. It may be for another one, or damaged.",
             None => "None of these keys opened it. It may be damaged.",
@@ -1133,9 +1133,9 @@ fn warning(text: String) -> Line {
 fn not_checked(why: NotKnown) -> Line {
     let text = match why {
         NotKnown::TooWeak => "It was signed in an old way that can be forged today.",
-        NotKnown::NotSupported => "It was signed in a way my-mail doesn't know.",
+        NotKnown::NotSupported => "It was signed in a way Asya Mail doesn't know.",
         NotKnown::Damaged => "The signature is damaged.",
-        NotKnown::TooLarge => "The message is too large for my-mail to check its signature.",
+        NotKnown::TooLarge => "The message is too large for Asya Mail to check its signature.",
         NotKnown::NotHere => {
             "Encryption doesn't work on this computer, and without it no signature can be checked."
         }

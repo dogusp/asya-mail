@@ -228,4 +228,8 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 
 /// The product's name as the user sees it.
-pub const APP_NAME: &str = "my-mail";
+pub const APP_NAME: &str = "Asya Mail";
+
+/// The name inside: of the program's file, its folders and its packages' parts. It stayed when my-mail became Asya Mail (1.1.0),
+/// so that nobody's mail, settings or sign-ins are left behind.
+pub const PROGRAM: &str = "my-mail";

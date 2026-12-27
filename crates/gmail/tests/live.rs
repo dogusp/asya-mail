@@ -40,7 +40,7 @@ use my_mail_gmail::{
 };
 use my_mail_model::Timestamp;
 
-const PREFIX: &str = "my-mail live test";
+const PREFIX: &str = "Asya Mail live test";
 
 /// The refresh token stays in memory.
 struct Nowhere;

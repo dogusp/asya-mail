@@ -118,7 +118,7 @@ SettingsPage {
             textStyle: Label.Note
             tone: Label.Soft
             wrapMode: Text.Wrap
-            text: "my-mail has no server and sends no statistics or crash reports. It talks to your mail providers, and to others only for what you ask for: a sender's pictures, a key, a new version."
+            text: "Asya Mail has no server and sends no statistics or crash reports. It talks to your mail providers, and to others only for what you ask for: a sender's pictures, a key, a new version."
             // How wide the strong words are: known after the first layout, and new with another text size.
             readonly property real indent: strong.implicitWidth + Theme.space4
 

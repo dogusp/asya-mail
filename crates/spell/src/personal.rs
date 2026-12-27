@@ -258,7 +258,7 @@ mod tests {
         let words = PersonalWords::new(Some(file.clone()));
         assert!(matches!(words.read(), Err(WordsError::File(_))));
         assert!(matches!(words.add("teh"), Err(WordsError::File(_))));
-        assert!(words.know("teh"), "until my-mail is closed");
+        assert!(words.know("teh"), "until Asya Mail is closed");
         assert_eq!(fs::read(&file).unwrap(), b"\xff\xfe\x00");
 
         let full = "a".repeat(LARGEST_FILE - 2);

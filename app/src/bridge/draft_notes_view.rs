@@ -42,7 +42,7 @@ impl Notes {
     pub(crate) fn face(&self, calendar: &Calendar) -> Face {
         let recovered = |at| {
             let when = when(calendar, at);
-            format!("my-mail stopped unexpectedly. This is your text as of {when}.")
+            format!("Asya Mail stopped unexpectedly. This is your text as of {when}.")
         };
         let other = |Changed(at)| {
             let changed = "This draft was also changed on another device";
@@ -56,7 +56,7 @@ impl Notes {
             recovered_text: self.recovered.map_or_else(String::new, recovered),
             other_version_text: self.other.map_or_else(String::new, other),
             link_text: if self.link {
-                "The link wanted to attach a file. my-mail doesn't let links do that."
+                "The link wanted to attach a file. Asya Mail doesn't let links do that."
             } else {
                 ""
             },
@@ -89,7 +89,7 @@ mod tests {
             .recovered_text;
             assert_eq!(
                 text,
-                format!("my-mail stopped unexpectedly. This is your text as of {words}")
+                format!("Asya Mail stopped unexpectedly. This is your text as of {words}")
             );
         }
         for (when, words) in [
@@ -111,7 +111,7 @@ mod tests {
         });
         assert_eq!(
             link.link_text,
-            "The link wanted to attach a file. my-mail doesn't let links do that."
+            "The link wanted to attach a file. Asya Mail doesn't let links do that."
         );
     }
 }

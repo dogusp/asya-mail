@@ -17,13 +17,13 @@ parts() {
   rm -rf "${work:?}/parts" "${work:?}/out"
   mkdir -p "$work"/parts/{flatpak,own-qt,fedora,Windows/tests,macOS/tests}
   echo flatpak > "$work/parts/flatpak/my-mail.flatpak"
-  for file in own-qt/my-mail_1.2.3"$1"-1_amd64.deb own-qt/my-mail-1.2.3"$1"-x86_64.AppImage own-qt/my-mail-1.2.3"$1"-x86_64.AppImage.zsync \
-    own-qt/my-mail-1.2.3"$1"-sources.tar fedora/my-mail-1.2.3"$1"-1.fc45.x86_64.rpm Windows/my-mail-1.2.3"$1"-x86_64-setup.exe \
-    macOS/my-mail-1.2.3"$1"-universal.dmg; do
+  for file in own-qt/asya-mail_1.2.3"$1"-1_amd64.deb own-qt/asya-mail-1.2.3"$1"-x86_64.AppImage own-qt/asya-mail-1.2.3"$1"-x86_64.AppImage.zsync \
+    own-qt/asya-mail-1.2.3"$1"-sources.tar fedora/asya-mail-1.2.3"$1"-1.fc45.x86_64.rpm Windows/asya-mail-1.2.3"$1"-x86_64-setup.exe \
+    macOS/asya-mail-1.2.3"$1"-universal.dmg; do
     echo "$file" > "$work/parts/$file"
   done
   for folder in own-qt fedora Windows macOS; do
-    (cd "$work/parts/$folder" && sha256sum -- my-mail* > SHA256SUMS)
+    (cd "$work/parts/$folder" && sha256sum -- asya-mail* > SHA256SUMS)
   done
   sed -i 's/$/\r/' "$work/parts/Windows/SHA256SUMS"
   echo test > "$work/parts/Windows/tests/my-mail.exe"
@@ -40,24 +40,24 @@ stops() {
 parts ''
 assemble > /dev/null
 [[ $(ls "$work/out") == "SHA256SUMS
-my-mail-1.2.3-1.fc45.x86_64.rpm
-my-mail-1.2.3-sources.tar
-my-mail-1.2.3-universal.dmg
-my-mail-1.2.3-x86_64-setup.exe
-my-mail-1.2.3-x86_64.AppImage
-my-mail-1.2.3-x86_64.AppImage.zsync
-my-mail-1.2.3-x86_64.flatpak
-my-mail_1.2.3-1_amd64.deb" ]] || { ls "$work/out"; exit 1; }
+asya-mail-1.2.3-1.fc45.x86_64.rpm
+asya-mail-1.2.3-sources.tar
+asya-mail-1.2.3-universal.dmg
+asya-mail-1.2.3-x86_64-setup.exe
+asya-mail-1.2.3-x86_64.AppImage
+asya-mail-1.2.3-x86_64.AppImage.zsync
+asya-mail-1.2.3-x86_64.flatpak
+asya-mail_1.2.3-1_amd64.deb" ]] || { ls "$work/out"; exit 1; }
 (cd "$work/out" && sha256sum --check --quiet --strict SHA256SUMS && [[ $(wc -l < SHA256SUMS) == 8 ]])
 stops "exists already"
 
 # Of a commit between two releases: only as a trial.
 parts '~git202612250000.abcdef1'
-stops "there are 0 of my-mail_1.2.3-1_amd64.deb"
+stops "there are 0 of asya-mail_1.2.3-1_amd64.deb"
 parts '-git.abcdef1'
 assemble --trial > /dev/null
 
-for name in own-qt/my-mail_1.2.3-1_amd64.deb Windows/my-mail-1.2.3-x86_64-setup.exe macOS/my-mail-1.2.3-universal.dmg; do
+for name in own-qt/asya-mail_1.2.3-1_amd64.deb Windows/asya-mail-1.2.3-x86_64-setup.exe macOS/asya-mail-1.2.3-universal.dmg; do
   parts ''
   echo changed > "$work/parts/$name"
   stops "did NOT match"
@@ -65,8 +65,8 @@ for name in own-qt/my-mail_1.2.3-1_amd64.deb Windows/my-mail-1.2.3-x86_64-setup.
   parts ''
   rm "$work/parts/$name"
   sed -i "/${name##*/}/d" "$work/parts/${name%/*}/SHA256SUMS"
-  echo more > "$work/parts/${name%/*}/my-mail-other"
-  (cd "$work/parts/${name%/*}" && sha256sum my-mail-other >> SHA256SUMS)
+  echo more > "$work/parts/${name%/*}/asya-mail-other"
+  (cd "$work/parts/${name%/*}" && sha256sum asya-mail-other >> SHA256SUMS)
   stops "there are 0 of ${name##*/}"
 done
 parts ''
@@ -80,13 +80,13 @@ parts ''
 rm "$work/parts/macOS/SHA256SUMS"
 stops "has no checksums"
 parts ''
-echo own > "$work/parts/fedora/my-mail-debug.rpm"
+echo own > "$work/parts/fedora/asya-mail-debug.rpm"
 stops "nobody has a checksum"
-(cd "$work/parts/fedora" && sha256sum my-mail-debug.rpm >> SHA256SUMS)
+(cd "$work/parts/fedora" && sha256sum asya-mail-debug.rpm >> SHA256SUMS)
 rm -r "${work:?}/out"
 stops "nobody knows what this is"
 parts ''
 cp "$work/parts/fedora/"* "$work/parts/own-qt/"
-(cd "$work/parts/own-qt" && sha256sum -- my-mail* > SHA256SUMS)
+(cd "$work/parts/own-qt" && sha256sum -- asya-mail* > SHA256SUMS)
 stops "there are 2 of"
 echo "assemble-release.sh passed"

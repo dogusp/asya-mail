@@ -837,7 +837,7 @@ fn a_new_password_begins_again_where_the_core_has_nothing_left() {
     );
     assert_eq!(
         view.card().text,
-        "example.net no longer accepts the one my-mail has."
+        "example.net no longer accepts the one Asya Mail has."
     );
     told(&mut view, &AddingState::NoKeyring);
     let effects = press(&mut view, action::RESTART);
@@ -849,7 +849,7 @@ fn a_new_password_begins_again_where_the_core_has_nothing_left() {
     assert!(
         view.card()
             .text
-            .starts_with("Club was removed from my-mail")
+            .starts_with("Club was removed from Asya Mail")
     );
     let effects = press(&mut view, action::ADD_AGAIN);
     assert!(
@@ -901,7 +901,7 @@ fn an_account_with_an_app_password_goes_through_the_five_steps() {
     let at_server = view.card();
     assert_eq!(
         at_server.text,
-        "A change to your calendar or contacts hasn't reached dav.example.org yet. my-mail changes nothing until that is done."
+        "A change to your calendar or contacts hasn't reached dav.example.org yet. Asya Mail changes nothing until that is done."
     );
     assert_eq!(
         (&at_server.title, &at_server.note, &at_server.buttons),
@@ -940,10 +940,10 @@ fn leaving(calendars: Option<&str>, contacts: Option<&str>) -> Leaving {
 #[test]
 fn the_question_names_what_leaves_and_where_it_stays() {
     let (dav, cards) = (Some("dav.example.org"), Some("cards.example.net"));
-    let end = "but my-mail doesn't show it in this account any more.";
+    let end = "but Asya Mail doesn't show it in this account any more.";
     let of = |calendars, contacts| cards::about_leaving(&leaving(calendars, contacts));
     let both = of(dav, dav);
-    assert_eq!(both.title, "Your other calendars leave my-mail");
+    assert_eq!(both.title, "Your other calendars leave Asya Mail");
     assert_eq!(both.act, "Set it up anyway…");
     assert_eq!(
         both.text,
@@ -969,7 +969,7 @@ fn the_question_names_what_leaves_and_where_it_stays() {
             .starts_with("This account's calendars come from dav.example.org. ")
     );
     let contacts = of(None, cards);
-    assert_eq!(contacts.title, "Your other contacts leave my-mail");
+    assert_eq!(contacts.title, "Your other contacts leave Asya Mail");
     assert!(
         contacts
             .text
@@ -1002,7 +1002,7 @@ fn servers_that_came_since_are_asked_about_on_the_card() {
     let leaving = leaving(Some("dav.example.org"), None);
     told(&mut view, &AddingState::OthersLeave(leaving));
     assert_eq!(view.card().state, "others-leave");
-    assert_eq!(view.card().title, "Your other calendars leave my-mail");
+    assert_eq!(view.card().title, "Your other calendars leave Asya Mail");
     // The safe answer comes first, and is no main button.
     assert_eq!(actions(&view), [action::CANCEL, action::SET_UP_ANYWAY]);
     assert_eq!(

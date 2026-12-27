@@ -140,7 +140,7 @@ impl Hub {
         if let Ok(note) = saved.await {
             self.note = note;
         } else {
-            tracing::error!("what my-mail remembers of its runs is lost");
+            tracing::error!("what Asya Mail remembers of its runs is lost");
         }
     }
 

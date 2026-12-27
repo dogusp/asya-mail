@@ -711,7 +711,7 @@ fn an_empty_place_says_why() {
         (&*banner.id, banner.title),
         ("permission", "Your contacts are not here yet")
     );
-    let text = "my-mail needs one more permission from Microsoft to show your contacts. Your mail goes on as before.";
+    let text = "Asya Mail needs one more permission from Microsoft to show your contacts. Your mail goes on as before.";
     assert_eq!(banner.text, text);
     bench.view.banner_acted("allow");
     bench.view.banner_acted("later");
@@ -806,7 +806,7 @@ fn a_directory_hears_nothing_before_enter() {
     );
     assert_eq!(
         (&*bench.face().page_text, bench.face().page_action),
-        ("my-mail may not search Example Ltd yet.", "Try again")
+        ("Asya Mail may not search Example Ltd yet.", "Try again")
     );
     // The permission came: what was typed is looked for by itself, once.
     bench.pane(needs(false));
@@ -885,7 +885,7 @@ fn a_directory_hears_nothing_before_enter() {
         ),
         (
             Found::NotAllowed,
-            "my-mail may not search Example Ltd yet.",
+            "Asya Mail may not search Example Ltd yet.",
             "Try again",
         ),
         (

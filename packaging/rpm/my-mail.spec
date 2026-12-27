@@ -10,7 +10,7 @@
 # Cargo's release build has no debug information to split off.
 %global debug_package %{nil}
 
-Name:           my-mail
+Name:           asya-mail
 Version:        %{app_version}
 Release:        1%{?dist}
 Summary:        Mail, calendar and contacts
@@ -18,10 +18,13 @@ Summary:        Mail, calendar and contacts
 # my-mail itself, and the Ubuntu Sans fonts. The licences of what is linked in are listed by the program:
 # Settings, About.
 License:        GPL-3.0-or-later AND Ubuntu-font-1.0
-URL:            https://github.com/dogusp/my-mail
+URL:            https://github.com/dogusp/asya-mail
 Source0:        my-mail.tar
 
 ExclusiveArch:  x86_64
+# Its name before 1.1.0.
+Provides:       my-mail = %{version}-%{release}
+Obsoletes:      my-mail < 1.1.0
 BuildRequires:  desktop-file-utils
 BuildRequires:  gcc-c++
 BuildRequires:  appstream
@@ -50,7 +53,7 @@ looks and works the same on every desktop, on Wayland and on X11. It works with
 Microsoft 365 and Outlook.com, Gmail and Google Workspace, Yahoo, iCloud,
 Fastmail, and any other server with IMAP and SMTP.
 
-my-mail talks to your mail provider directly: no server of ours, no telemetry,
+Asya Mail talks to your mail provider directly: no server of ours, no telemetry,
 no ads. Your sign-in stays in your system's keyring. Formatted mail is cleaned
 before it is shown, and shown inside a sandbox.
 
@@ -67,10 +70,11 @@ cargo build --release --locked -p my-mail-pst-helper --bin my-mail-pst
 packaging/openssl/helper.sh %{openssl} build --release --locked --bin my-mail-seal
 
 %install
-# my-mail looks for the other two in its own folder.
+# my-mail, as the program is called inside, looks for the other two in its own folder.
 for program in my-mail my-mail-pst my-mail-seal; do
   install -Dsm755 "$CARGO_TARGET_DIR/release/$program" -t %{buildroot}%{_bindir}
 done
+ln -s my-mail %{buildroot}%{_bindir}/asya-mail
 install -Dm644 packaging/flatpak/%{app_id}.desktop -t %{buildroot}%{_datadir}/applications
 install -Dm644 packaging/flatpak/%{app_id}.metainfo.xml -t %{buildroot}%{_metainfodir}
 install -Dm644 packaging/flatpak/%{app_id}.svg -t %{buildroot}%{_datadir}/icons/hicolor/scalable/apps
@@ -93,6 +97,7 @@ appstreamcli validate --no-net %{buildroot}%{_metainfodir}/%{app_id}.metainfo.xm
 %files
 %license LICENSE UBUNTU-FONT-LICENCE.txt OPENSSL-LICENCE.txt
 %doc CHANGELOG.md docs/GUIDE.md
+%{_bindir}/asya-mail
 %{_bindir}/my-mail
 %{_bindir}/my-mail-pst
 %{_bindir}/my-mail-seal
@@ -104,4 +109,4 @@ appstreamcli validate --no-net %{buildroot}%{_metainfodir}/%{app_id}.metainfo.xm
 
 %changelog
 * %(LC_ALL=C date --utc --date=@%{commit_time} "+%%a %%b %%d %%Y") dogusp <dogusp@users.noreply.github.com> - %{app_version}-1
-- What is new in this version: /usr/share/doc/my-mail/CHANGELOG.md
+- What is new in this version: /usr/share/doc/asya-mail/CHANGELOG.md

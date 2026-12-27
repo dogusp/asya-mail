@@ -190,7 +190,7 @@ pub fn run(launch: &LaunchEnvironment) -> ExitCode {
             }
             // The other one shows its window, and what my-mail was started for.
             Err(RunError::CoreStart(CoreError::HandedOver)) => {
-                tracing::info!("my-mail is running already");
+                tracing::info!("Asya Mail is running already");
                 ExitCode::SUCCESS
             }
             Err(error) => {
@@ -205,7 +205,7 @@ pub fn run(launch: &LaunchEnvironment) -> ExitCode {
             my_mail_core::VERSION
         )),
         Err(error) => {
-            eprintln!("my-mail: {error}\nTry 'my-mail --help' for more information.");
+            eprintln!("Asya Mail: {error}\nTry 'my-mail --help' for more information.");
             ExitCode::from(EXIT_USAGE)
         }
     }
@@ -486,7 +486,7 @@ fn run_qt(ready: impl FnOnce()) -> Result<(), RunError> {
 
     app_ref
         .as_mut()
-        .set_application_name(&QString::from(my_mail_core::APP_NAME));
+        .set_application_name(&QString::from(my_mail_core::PROGRAM));
     app_ref
         .as_mut()
         .set_application_version(&QString::from(my_mail_core::VERSION));

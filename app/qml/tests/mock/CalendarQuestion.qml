@@ -153,10 +153,10 @@ QtObject {
                    days: [{ day: "Tue 23 March", words: "In the new series it is like the others." }] },
                  { icon: "people", title: "Lena Fischer and Sam Lee answered meanwhile", words: "They are asked again." },
                  { icon: "warning", warning: true, title: "1 meeting that was called off is back", opens: true, above: "Microsoft changed earlier meetings too:",
-                   days: [{ day: "Tue 17 November", words: "It is in your calendar again, and perhaps in the others'. Microsoft didn't let my-mail call it off. Try it in Outlook." }] },
+                   days: [{ day: "Tue 17 November", words: "It is in your calendar again, and perhaps in the others'. Microsoft didn't let Asya Mail call it off. Try it in Outlook." }] },
                  { icon: "pencil", title: "1 meeting is like the others again", opens: true,
                    days: [{ day: "Tue 1 December", words: "Its own title and time are gone. Open it to change it again." }] }]
-        remark = "There may be more: look over the later meetings. my-mail changes none of this by itself, because people would be told."
+        remark = "There may be more: look over the later meetings. Asya Mail changes none of this by itself, because people would be told."
         actText = "Show the new series"
         backText = "Got it"
     }
@@ -172,8 +172,8 @@ QtObject {
     function who() {
         size = "large"
         title = "Who should tell the others?"
-        words = [{ text: "This server doesn't say who sends the invitations: it or my-mail." }]
-        cards = [{ id: "mail", title: "Invite by mail from my-mail", words: "4 people get a mail from alex@example.net." },
+        words = [{ text: "This server doesn't say who sends the invitations: it or Asya Mail." }]
+        cards = [{ id: "mail", title: "Invite by mail from Asya Mail", words: "4 people get a mail from alex@example.net." },
                  { id: "nobody", title: "Save without telling anybody", words: "It is only in your calendar. You can still invite them later." }]
         remark = "If the server writes to people by itself, they may hear of this from it as well."
         remember = "Always do this for Club"

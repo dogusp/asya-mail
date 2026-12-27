@@ -48,7 +48,7 @@ fn card(name: &str) -> ContactCard {
             city: "Lisbon".to_owned(),
             ..PostalAddress::default()
         },
-        groups: vec!["my-mail live test".to_owned()],
+        groups: vec!["Asya Mail live test".to_owned()],
         notes: "Two\nlines".to_owned(),
         ..ContactCard::default()
     }

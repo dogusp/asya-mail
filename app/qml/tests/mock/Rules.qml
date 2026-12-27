@@ -52,10 +52,10 @@ ListModel {
                  Object.assign({}, order, { canMoveDown: false }))
         ])
         foot = place === "microsoft"
-            ? "From top to bottom, for each new message. Rules marked “on this computer” run only while my-mail is running, the others always, at Microsoft."
+            ? "From top to bottom, for each new message. Rules marked “on this computer” run only while Asya Mail is running, the others always, at Microsoft."
             : place === "google"
-            ? "For each new message. Rules marked “on this computer” run only while my-mail is running, the others always, at Google."
-            : "From top to bottom, for each new message, while my-mail is running on this computer."
+            ? "For each new message. Rules marked “on this computer” run only while Asya Mail is running, the others always, at Google."
+            : "From top to bottom, for each new message, while Asya Mail is running on this computer."
         offNote = place === "google"
             ? "Rules that are off are only on this computer. Switched on, they are made at Google again." : ""
     }

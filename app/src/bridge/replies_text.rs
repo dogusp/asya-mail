@@ -14,13 +14,13 @@ fn why(problem: &Problem, whose: &str) -> String {
         ProblemReason::Busy => return format!("{whose} is slow to answer"),
         ProblemReason::NoAnswer => return format!("{whose} didn't answer as expected"),
         ProblemReason::NotAllowed => "Your organisation doesn't allow it",
-        ProblemReason::PermissionMissing => "my-mail needs one more permission",
+        ProblemReason::PermissionMissing => "Asya Mail needs one more permission",
         ProblemReason::ApiDisabled => "The Gmail API is off",
         ProblemReason::PrivateServer => {
             "Your mail server can't be reached safely from this network"
         }
         ProblemReason::NotSecure => "There is no secure connection to your mail server",
-        ProblemReason::MailboxUnavailable => "This account has no mailbox my-mail can reach",
+        ProblemReason::MailboxUnavailable => "This account has no mailbox Asya Mail can reach",
         _ => "Something unexpected went wrong",
     };
     words.to_owned()
@@ -45,7 +45,7 @@ pub(crate) const fn narrowed(to: Narrowed) -> &'static str {
 }
 
 /// No answer came, and it was not found out yet what became of the change.
-pub(crate) const NOT_SURE: &str = "my-mail isn't sure your last change was saved.";
+pub(crate) const NOT_SURE: &str = "Asya Mail isn't sure your last change was saved.";
 
 /// They could not be saved; `on` is what is true all the same.
 pub(crate) fn not_saved(problem: &Problem, on: &RepliesOn, whose: &str) -> String {

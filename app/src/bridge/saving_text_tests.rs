@@ -77,13 +77,13 @@ fn every_loss_of_an_event_has_its_words() {
             Loss::People,
             None,
             Some(1),
-            "1 person is missing, my-mail couldn't read who it is",
+            "1 person is missing, Asya Mail couldn't read who it is",
         ),
         (
             Loss::People,
             None,
             Some(1200),
-            "1,200 people are missing, my-mail couldn't read who they are",
+            "1,200 people are missing, Asya Mail couldn't read who they are",
         ),
         (
             Loss::Answer,

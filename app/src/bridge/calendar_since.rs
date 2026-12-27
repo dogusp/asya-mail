@@ -249,9 +249,9 @@ pub(crate) fn face(after: &After, kind: AccountKind, calendar: &Calendar) -> Fac
 }
 
 const NOTHING_BY_ITSELF: &str =
-    "my-mail changes none of this by itself, because people would be told.";
+    "Asya Mail changes none of this by itself, because people would be told.";
 const MORE_AND_NOTHING_BY_ITSELF: &str = "There may be more: look over the later meetings. \
-     my-mail changes none of this by itself, because people would be told.";
+     Asya Mail changes none of this by itself, because people would be told.";
 const MORE: &str = "There may be more: look over the later meetings.";
 
 /// What stands under the lines. Of a meeting that is back Microsoft lets nobody call it off, so there is nothing my-mail could do.
@@ -350,10 +350,10 @@ fn line(kind: Kind, after: &After, since: &SinceCut, calendar: &Calendar) -> Lin
                 format!("{count} meetings that were called off are back")
             },
             words: several(
-                "They are in your calendar again, and perhaps in the others'. Microsoft didn't let my-mail call them off. Try it in Outlook.",
+                "They are in your calendar again, and perhaps in the others'. Microsoft didn't let Asya Mail call them off. Try it in Outlook.",
             ),
             days: days(
-                "It is in your calendar again, and perhaps in the others'. Microsoft didn't let my-mail call it off. Try it in Outlook.",
+                "It is in your calendar again, and perhaps in the others'. Microsoft didn't let Asya Mail call it off. Try it in Outlook.",
                 &nothing,
             ),
             ..Line::default()
@@ -437,7 +437,7 @@ fn series(after: &After, since: &SinceCut) -> Line {
         .map(str::to_owned)
         .collect();
     if since.series.contains(&CutPart::Other) || !since.other.is_empty() {
-        said.push("something my-mail doesn't know".to_owned());
+        said.push("something Asya Mail doesn't know".to_owned());
     }
     let cut = after.cut.as_deref();
     let of = |part, text: fn(&my_mail_core::calendar::AfterCut) -> &str| {

@@ -161,8 +161,8 @@ pub(crate) fn left_out(kinds: &[ImportLeftOut]) -> &'static str {
 }
 
 pub(crate) const COMPARE: &str = "Compare the numbers with your old program.";
-pub(crate) const MORE_LABELS: &str = "There are more labels than can be shown. For the others my-mail goes by its guess; those it doesn't know become ordinary folders.";
-pub(crate) const LABELS_LEAD: &str = "This file is from Gmail, in a language my-mail doesn't know for certain. Its guesses are filled in. Please check them.";
+pub(crate) const MORE_LABELS: &str = "There are more labels than can be shown. For the others Asya Mail goes by its guess; those it doesn't know become ordinary folders.";
+pub(crate) const LABELS_LEAD: &str = "This file is from Gmail, in a language Asya Mail doesn't know for certain. Its guesses are filled in. Please check them.";
 pub(crate) const LABELS_NOTE: &str = "Mail that was deleted or junk is left out, whatever other labels it has, unless you tick it in the next step. A wrong answer here can leave out mail you want.";
 pub(crate) const AS_READ: &str =
     "Everything comes in as read, with its old date. Rules and notifications leave it alone.";
@@ -171,7 +171,7 @@ pub(crate) const AGAIN: &str =
 pub(crate) const PASSWORD_LEAD: &str =
     "Your company, or the program that made the file, gave you the password.";
 pub(crate) const PASSWORD_NOTE: &str =
-    "my-mail doesn't keep it. After a restart it asks for it again.";
+    "Asya Mail doesn't keep it. After a restart it asks for it again.";
 pub(crate) const OUTLOOK_NOTE: &str =
     "It would go on changing this file. If you need it open, copy the file and choose the copy.";
 pub(crate) const NEW_FOLDER: &str = "A new folder. The folders of the file come below it.";
@@ -239,7 +239,7 @@ pub(crate) fn label_note(count: u64, is_known: bool) -> String {
     if is_known {
         count
     } else {
-        format!("{count} · my-mail doesn't know this one")
+        format!("{count} · Asya Mail doesn't know this one")
     }
 }
 
@@ -265,7 +265,7 @@ pub(crate) fn days(days: u64, bytes: u64, server: &str, a_day: u64) -> [String; 
     [
         format!("This takes about {} days", number(days)),
         format!(
-            "{} go to {server}, and my-mail can bring in about {} a day there. Mail works as usual meanwhile. my-mail goes on by itself \
+            "{} go to {server}, and Asya Mail can bring in about {} a day there. Mail works as usual meanwhile. Asya Mail goes on by itself \
              whenever it runs.",
             size(bytes),
             a_day_words(a_day)
@@ -291,7 +291,7 @@ pub(crate) fn no_way_back(account: &str, is_new: bool) -> String {
         "A new folder is easier to undo."
     };
     format!(
-        "my-mail can't take this out again by itself: {account} doesn't say which messages it was given. {how}"
+        "Asya Mail can't take this out again by itself: {account} doesn't say which messages it was given. {how}"
     )
 }
 
@@ -372,7 +372,7 @@ pub(crate) fn refused(why: ImportRefusal, name: &str) -> (&'static str, String, 
         ImportRefusal::Empty => ("info", format!("{name} has no mail, events or contacts in it."), false),
         ImportRefusal::Unknown => (
             "info",
-            "This file isn't one my-mail knows: .pst, .mbox, .eml, .ics or .vcf.".to_owned(),
+            "This file isn't one Asya Mail knows: .pst, .mbox, .eml, .ics or .vcf.".to_owned(),
             false,
         ),
         ImportRefusal::OnlyAlone => ("info", "Bring in this Outlook file by itself.".to_owned(), false),
@@ -468,7 +468,7 @@ pub(crate) fn not_certain(parts: &[Part<'_>]) -> Option<String> {
     let is_any = unsure.iter().any(|count| count.1 > 0);
     is_any.then(|| {
         format!(
-            "my-mail isn't sure whether {} arrived",
+            "Asya Mail isn't sure whether {} arrived",
             all_counted(&unsure, " and ")
         )
     })
@@ -548,11 +548,13 @@ pub(crate) fn not_taken(server: &str, parts: &[Part<'_>]) -> String {
 pub(crate) fn not_now(why: ImportNotNow, account: &str) -> String {
     match why {
         ImportNotNow::Offline => {
-            format!("You're offline, so my-mail can't ask {account} whether old mail can come in.")
+            format!(
+                "You're offline, so Asya Mail can't ask {account} whether old mail can come in."
+            )
         }
         // It can be the sign-in, or the keyring that is locked.
         ImportNotNow::SignIn => format!(
-            "my-mail can't sign in to {account} just now, so it can't ask whether old mail can come in."
+            "Asya Mail can't sign in to {account} just now, so it can't ask whether old mail can come in."
         ),
         ImportNotNow::NoAnswer => {
             format!("{account} didn't answer just now. Try again later, or choose another account.")
@@ -580,14 +582,14 @@ pub(crate) fn no_place(kinds: &[ImportKind], account: &str, is_known: bool) -> O
     } else {
         let what = what(" and ");
         Some(format!(
-            "my-mail couldn't ask {account} whether it takes {what} just now."
+            "Asya Mail couldn't ask {account} whether it takes {what} just now."
         ))
     }
 }
 
 pub(crate) const NO_ACCOUNT: &str = "None of your accounts can take this.";
 pub(crate) const NOT_ASKED: &str =
-    "my-mail can't ask your accounts just now whether they can take this.";
+    "Asya Mail can't ask your accounts just now whether they can take this.";
 
 /// "It was deleted or renamed in another program. 18,204 messages were in it, 30,332 wait."
 pub(crate) fn folder_gone(mail: &Part<'_>) -> String {
@@ -696,7 +698,7 @@ fn unsure_lines(part: &Part<'_>, account: &str) -> Vec<Line> {
             ["It was", "They were"].map(|they| {
                 let them = if they == "It was" { "it" } else { "them" };
                 format!(
-                    "{they} sent, but {account} didn't answer, and my-mail couldn't look for {them} afterwards. "
+                    "{they} sent, but {account} didn't answer, and Asya Mail couldn't look for {them} afterwards. "
                 )
             }),
         ),
@@ -728,7 +730,7 @@ fn unsure_lines(part: &Part<'_>, account: &str) -> Vec<Line> {
         .map(|(count, more)| Line {
             sign: "warning",
             text: format!(
-                "my-mail isn't sure whether {} arrived.",
+                "Asya Mail isn't sure whether {} arrived.",
                 counted((part.kind, count))
             ),
             more: format!("{more}Keep your file until you have looked."),
@@ -784,9 +786,9 @@ pub(crate) fn removal(parts: &[Part<'_>], file: &str, account: &str, bin: Option
     for part in parts.iter().filter(|part| part.result.unnamed > 0) {
         let count = counted((part.kind, part.result.unnamed));
         sentences.push(if part.result.unnamed == 1 {
-            format!("{count} stays, as my-mail isn't sure that it came from this file.")
+            format!("{count} stays, as Asya Mail isn't sure that it came from this file.")
         } else {
-            format!("{count} stay, as my-mail isn't sure that they came from this file.")
+            format!("{count} stay, as Asya Mail isn't sure that they came from this file.")
         });
     }
     sentences.join(" ")
@@ -833,7 +835,7 @@ fn left_in(part: &Part<'_>) -> Option<String> {
         changed,
         (unsure > 0).then(|| {
             format!(
-                "my-mail isn't sure that {} came from this file",
+                "Asya Mail isn't sure that {} came from this file",
                 number(unsure)
             )
         }),
@@ -867,7 +869,7 @@ fn left_over(part: &Part<'_>) -> Option<String> {
         (ImportStays::InUse, 1) => format!("the {what} “{name}” stays with it"),
         (ImportStays::InUse, _) => format!("the {what} “{name}” stays with them"),
         (ImportStays::NotDeleted, _) => {
-            format!("the {what} “{name}” may still be there: my-mail couldn't delete it")
+            format!("the {what} “{name}” may still be there: Asya Mail couldn't delete it")
         }
     })
 }
@@ -894,14 +896,14 @@ pub(crate) fn stops_with_account(names: &[String], saved: &[ImportKind]) -> Stri
 
 // ----- IMAP is off -----
 
-pub(crate) const NOT_LET_IN: &str = "Microsoft doesn't let my-mail bring in old mail yet";
+pub(crate) const NOT_LET_IN: &str = "Microsoft doesn't let Asya Mail bring in old mail yet";
 pub(crate) const USUALLY: &str = "This is usually because IMAP is switched off.";
 pub(crate) const NOTHING_YET: &str = "Nothing has been brought in yet.";
 pub(crate) const OUTLOOK_COM: &str = "Outlook.com takes old mail only by IMAP, and that is off until you switch it on. You do this once, on Outlook.com's own page.";
-pub(crate) const COMPANY: &str = "Microsoft takes old mail only by IMAP, and your mailbox doesn't let my-mail in that way. Only an administrator can change this. Your mail in my-mail works as before.";
-pub(crate) const STILL_NOT: &str = "Outlook.com still doesn't let my-mail in";
+pub(crate) const COMPANY: &str = "Microsoft takes old mail only by IMAP, and your mailbox doesn't let Asya Mail in that way. Only an administrator can change this. Your mail in Asya Mail works as before.";
+pub(crate) const STILL_NOT: &str = "Outlook.com still doesn't let Asya Mail in";
 pub(crate) const STILL_NOT_MORE: &str = "Look whether the switch is on and saved. If it is, try again later. If you can't find the switch, choose another account for the old mail.";
-pub(crate) const SWITCH_OFF: &str = "my-mail needs IMAP at Outlook.com only for bringing old mail in and taking it out again. If you want neither any more and no other program uses it, you can switch it off.";
+pub(crate) const SWITCH_OFF: &str = "Asya Mail needs IMAP at Outlook.com only for bringing old mail in and taking it out again. If you want neither any more and no other program uses it, you can switch it off.";
 
 /// "9,204 of 48,210 messages are in. The rest waits."
 pub(crate) fn rest_waits(mail: &Part<'_>) -> String {
@@ -918,9 +920,9 @@ pub(crate) fn rest_waits(mail: &Part<'_>) -> String {
 /// What the user sends to whoever runs the company's mail.
 pub(crate) fn to_it(address: &str) -> String {
     format!(
-        "Hello, I would like to bring old mail into my mailbox {address} with my-mail, a free and open-source mail client. It needs IMAP for \
+        "Hello, I would like to bring old mail into my mailbox {address} with Asya Mail, a free and open-source mail client. It needs IMAP for \
          that. Could you switch it on for my mailbox? In the Exchange admin center: Recipients, Mailboxes, my mailbox, General, Manage email \
-         apps settings, IMAP. If it is on there already, security defaults may be blocking it. my-mail signs in with Microsoft's own sign-in \
+         apps settings, IMAP. If it is on there already, security defaults may be blocking it. Asya Mail signs in with Microsoft's own sign-in \
          and doesn't see my password. Thank you."
     )
 }
@@ -1041,11 +1043,9 @@ mod tests {
         );
         let [title, more] = days(100, 46 * GB, "Google", 450_000_000);
         assert_eq!(title, "This takes about 100 days");
-        assert!(
-            more.starts_with(
-                "46 GB go to Google, and my-mail can bring in about 450 MB a day there."
-            )
-        );
+        assert!(more.starts_with(
+            "46 GB go to Google, and Asya Mail can bring in about 450 MB a day there."
+        ));
     }
 
     fn part<'a>(kind: ImportKind, result: &'a ImportResult, place: &'a str) -> Part<'a> {
@@ -1130,7 +1130,7 @@ mod tests {
         assert_eq!(words(of(20, 0, 0)), "Removed on 24 December");
         assert_eq!(
             words(of(8, 5, 0)),
-            "Removed on 24 December · 12 messages stay: you moved 7, and my-mail isn't sure that 5 came from this file"
+            "Removed on 24 December · 12 messages stay: you moved 7, and Asya Mail isn't sure that 5 came from this file"
         );
         assert_eq!(
             words(of(13, 0, 0)),
@@ -1138,11 +1138,11 @@ mod tests {
         );
         assert_eq!(
             words(of(19, 1, 0)),
-            "Removed on 24 December · 1 message stays: my-mail isn't sure that 1 came from this file"
+            "Removed on 24 December · 1 message stays: Asya Mail isn't sure that 1 came from this file"
         );
         assert_eq!(
             words(of(5, 5, 3)),
-            "Removed on 24 December · 15 messages stay: you moved 7, you changed or answered 3, and my-mail isn't sure that 5 came from this file"
+            "Removed on 24 December · 15 messages stay: you moved 7, you changed or answered 3, and Asya Mail isn't sure that 5 came from this file"
         );
         assert_eq!(
             words(of(10, 0, 3)),
@@ -1168,7 +1168,7 @@ mod tests {
                     part(ImportKind::Contacts, &of(19, 1, 0), "")
                 ]
             ),
-            "Removed on 24 December · 2 events stay · 1 contact stays: my-mail isn't sure that 1 came from this file"
+            "Removed on 24 December · 2 events stay · 1 contact stays: Asya Mail isn't sure that 1 came from this file"
         );
     }
 
@@ -1209,7 +1209,7 @@ mod tests {
         );
         for left in [0, 2] {
             assert!(words(events, &of(left, left), not_deleted).ends_with(
-                " · the calendar “Imported from club” may still be there: my-mail couldn't delete it"
+                " · the calendar “Imported from club” may still be there: Asya Mail couldn't delete it"
             ));
         }
         // The name is made of the file's, which can be a stranger's.
@@ -1241,7 +1241,7 @@ mod tests {
         assert_eq!(
             removal(48_210, "old-mail.mbox", "Personal", None, 5),
             "48,210 messages from old-mail.mbox are deleted in Personal for good. Your file isn't changed. What you moved, flagged, \
-             answered, forwarded or put into a category stays. 5 messages stay, as my-mail isn't sure that they came from this file."
+             answered, forwarded or put into a category stays. 5 messages stay, as Asya Mail isn't sure that they came from this file."
         );
         assert!(
             removal(1, "a.eml", "Work", None, 1)
@@ -1260,7 +1260,7 @@ mod tests {
         assert_eq!(
             super::removal(&parts, "a.pst", "Work", None),
             "2 messages and 3 events from a.pst are deleted in Work for good. Your file isn't changed. What you moved, flagged, \
-             answered, forwarded or put into a category stays. Events you changed stay. 1 event stays, as my-mail isn't sure that it came from this file."
+             answered, forwarded or put into a category stays. Events you changed stay. 1 event stays, as Asya Mail isn't sure that it came from this file."
         );
         assert!(
             super::removal(&parts, "a.pst", "Home", Some("Bin")).starts_with(
@@ -1329,7 +1329,10 @@ mod tests {
                     "info",
                     "3 didn't come in. The connection was too slow for them."
                 ),
-                ("warning", "my-mail isn't sure whether 5 messages arrived."),
+                (
+                    "warning",
+                    "Asya Mail isn't sure whether 5 messages arrived."
+                ),
             ]
         );
         let one = there(1);
@@ -1439,19 +1442,19 @@ mod tests {
             said(&mail),
             [
                 own(
-                    "my-mail isn't sure whether 5 messages arrived.",
+                    "Asya Mail isn't sure whether 5 messages arrived.",
                     "Work has messages like them, but not exactly the same. They weren't sent again, so that nothing is in twice. Keep your file until you have looked."
                 ),
                 own(
-                    "my-mail isn't sure whether 3 messages arrived.",
-                    "They were sent, but Work didn't answer, and my-mail couldn't look for them afterwards. They weren't sent again, so that nothing is in twice. Keep your file until you have looked."
+                    "Asya Mail isn't sure whether 3 messages arrived.",
+                    "They were sent, but Work didn't answer, and Asya Mail couldn't look for them afterwards. They weren't sent again, so that nothing is in twice. Keep your file until you have looked."
                 ),
                 own(
-                    "my-mail isn't sure whether 1 message arrived.",
+                    "Asya Mail isn't sure whether 1 message arrived.",
                     "It was sent, but Work didn't answer and doesn't show it. It wasn't sent again, so that nothing is in twice. Keep your file until you have looked."
                 ),
                 own(
-                    "my-mail isn't sure whether 2 messages arrived.",
+                    "Asya Mail isn't sure whether 2 messages arrived.",
                     "Keep your file until you have looked."
                 ),
             ]

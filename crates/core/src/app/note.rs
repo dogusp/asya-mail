@@ -138,7 +138,7 @@ impl Note {
         let lock = directory.and_then(|directory| match lock(directory, patience) {
             Ok(lock) => lock,
             Err(error) => {
-                tracing::warn!(kind = ?error.kind(), "what my-mail remembers of its runs cannot be kept");
+                tracing::warn!(kind = ?error.kind(), "what Asya Mail remembers of its runs cannot be kept");
                 None
             }
         });
@@ -194,7 +194,7 @@ impl Note {
         match write_state(directory, &self.content) {
             Ok(()) => self.unsaved = false,
             Err(error) => {
-                tracing::warn!(kind = ?error.kind(), "what my-mail remembers of its runs could not be written");
+                tracing::warn!(kind = ?error.kind(), "what Asya Mail remembers of its runs could not be written");
             }
         }
     }
@@ -281,7 +281,7 @@ pub(super) fn lock(directory: &Path, patience: Duration) -> io::Result<Option<Fi
             Ok(()) => return Ok(Some(file)),
             Err(TryLockError::Error(error)) => return Err(error),
             Err(TryLockError::WouldBlock) if Instant::now() >= until => {
-                tracing::info!("another my-mail runs; this one remembers nothing of its own run");
+                tracing::info!("another Asya Mail runs; this one remembers nothing of its own run");
                 return Ok(None);
             }
             Err(TryLockError::WouldBlock) => std::thread::sleep(Duration::from_millis(20)),
@@ -312,13 +312,13 @@ fn read_state(path: &Path) -> (Content, Option<Timestamp>) {
             if let Ok(content) = serde_json::from_slice(&bytes) {
                 (content, changed)
             } else {
-                tracing::warn!("what my-mail remembered of its runs cannot be read");
+                tracing::warn!("what Asya Mail remembered of its runs cannot be read");
                 (Content::default(), None)
             }
         }
         Err(error) => {
             if error.kind() != io::ErrorKind::NotFound {
-                tracing::warn!(kind = ?error.kind(), "what my-mail remembered of its runs cannot be read");
+                tracing::warn!(kind = ?error.kind(), "what Asya Mail remembered of its runs cannot be read");
             }
             (Content::default(), None)
         }

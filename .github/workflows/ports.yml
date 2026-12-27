@@ -687,7 +687,7 @@ jobs:
         with:
           name: package-${{ runner.os }}
           path: |
-            target/package/my-mail-*
+            target/package/asya-mail-*
             target/package/SHA256SUMS
             target/package/tests
           if-no-files-found: error

@@ -100,7 +100,7 @@ fn remove_everything(with_keys: bool) -> std::process::ExitCode {
         Ok(Some(alone)) => alone,
         Ok(None) => return RUNS.into(),
         Err(error) => {
-            tracing::error!(kind = %error.kind(), "it could not be found out whether my-mail runs");
+            tracing::error!(kind = %error.kind(), "it could not be found out whether Asya Mail runs");
             return 3.into();
         }
     };
@@ -137,7 +137,9 @@ fn remove_mail(folder: &Path, with_keys: bool) -> io::Result<()> {
         found => found.map(drop)?,
     }
     if !my_mail_core::has_our_database(folder)? {
-        return Err(io::Error::other("no database of my-mail is in the folder"));
+        return Err(io::Error::other(
+            "no database of Asya Mail is in the folder",
+        ));
     }
     // Its log goes before it. The removal goes on without this: it is for the next one, should this one not come to its end.
     if let Err(error) = my_mail_core::mark_our_database(folder) {
@@ -327,7 +329,7 @@ mod tests {
                 ("spelling", _) => &["words.txt", ".tmpA1b2C3"],
                 (_, Kind::Everything) => &["opened/1-2/plan.pdf", "qmlcache/a.qmlc"],
                 (name, Kind::Folder(_) | Kind::Precious(..)) => {
-                    panic!("what does my-mail write in {name}?")
+                    panic!("what does Asya Mail write in {name}?")
                 }
             };
             for name in inside {

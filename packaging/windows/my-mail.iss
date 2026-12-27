@@ -8,10 +8,13 @@
 ; my-mail is installed there. Who removes my-mail
 ; is asked whether the mail goes too; without an answer (/VERYSILENT) it stays, unless /REMOVEMAIL says otherwise.
 
-#define Name "my-mail"
+; What the user reads, and the name inside: of the program, its folder and its keys in the registry. The second one stayed when
+; my-mail became Asya Mail (1.1.0), so that a new version goes over the old one.
+#define Name "Asya Mail"
+#define Program "my-mail"
 #define Publisher "dogusp"
 #define Id "io.github.dogusp.my-mail"
-#define Site "https://github.com/dogusp/my-mail"
+#define Site "https://github.com/dogusp/asya-mail"
 ; What a link is opened by: a class of our own, which the list of default programs names.
 #define LinkClass "my-mail.Url.mailto"
 ; The same for a message that is a file.
@@ -32,14 +35,14 @@ SetupArchitecture=x64
 ArchitecturesAllowed=x64compatible
 ; Qt 6.12: Windows 10, version 1809.
 MinVersion=10.0.17763
-DefaultDirName={userpf}\{#Name}
+DefaultDirName={userpf}\{#Program}
 ; Another folder can still be given (/DIR=); PrepareToInstall looks at it.
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 UninstallDisplayName={#Name}
-UninstallDisplayIcon={app}\{#Name}.exe
+UninstallDisplayIcon={app}\{#Program}.exe
 SetupIconFile=my-mail.ico
-OutputBaseFilename={#Name}-{#Version}-x86_64-setup
+OutputBaseFilename=asya-mail-{#Version}-x86_64-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern dynamic
@@ -52,9 +55,13 @@ TimeStampsInUTC=yes
 [Files]
 Source: "{#Bundle}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[InstallDelete]
+; The entry in the Start menu of a version that was still called my-mail.
+Type: files; Name: "{userprograms}\{#Program}.lnk"
+
 [Icons]
 ; With the id Windows knows my-mail's notifications and its button on the taskbar by.
-Name: "{userprograms}\{#Name}"; Filename: "{app}\{#Name}.exe"; AppUserModelID: "{#Id}"; Comment: "Mail and calendar"
+Name: "{userprograms}\{#Name}"; Filename: "{app}\{#Program}.exe"; AppUserModelID: "{#Id}"; Comment: "Mail and calendar"
 
 [Registry]
 ; The name and the picture of our notifications (crates/system/src/notifications/windows.rs).
@@ -63,23 +70,23 @@ Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#Id}"; ValueType: string; 
 ; my-mail among the programs the user can choose for mail links, in Settings. It never makes itself the default.
 Root: HKCU; Subkey: "Software\Classes\{#LinkClass}"; ValueType: string; ValueData: "Mail address"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\{#LinkClass}"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
-Root: HKCU; Subkey: "Software\Classes\{#LinkClass}\DefaultIcon"; ValueType: string; ValueData: "{app}\{#Name}.exe,0"
-Root: HKCU; Subkey: "Software\Classes\{#LinkClass}\shell\open\command"; ValueType: string; ValueData: """{app}\{#Name}.exe"" ""%1"""
-Root: HKCU; Subkey: "Software\{#Name}"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\{#Name}\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#Name}"
-Root: HKCU; Subkey: "Software\{#Name}\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Mail and calendar"
-Root: HKCU; Subkey: "Software\{#Name}\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\{#Name}.exe,0"
-Root: HKCU; Subkey: "Software\{#Name}\Capabilities\UrlAssociations"; ValueType: string; ValueName: "mailto"; ValueData: "{#LinkClass}"
+Root: HKCU; Subkey: "Software\Classes\{#LinkClass}\DefaultIcon"; ValueType: string; ValueData: "{app}\{#Program}.exe,0"
+Root: HKCU; Subkey: "Software\Classes\{#LinkClass}\shell\open\command"; ValueType: string; ValueData: """{app}\{#Program}.exe"" ""%1"""
+Root: HKCU; Subkey: "Software\{#Program}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\{#Program}\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#Name}"
+Root: HKCU; Subkey: "Software\{#Program}\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Mail and calendar"
+Root: HKCU; Subkey: "Software\{#Program}\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\{#Program}.exe,0"
+Root: HKCU; Subkey: "Software\{#Program}\Capabilities\UrlAssociations"; ValueType: string; ValueName: "mailto"; ValueData: "{#LinkClass}"
 ; And for messages that are files: one of the programs under "Open with".
 Root: HKCU; Subkey: "Software\Classes\{#FileClass}"; ValueType: string; ValueData: "Mail message"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\{#FileClass}\DefaultIcon"; ValueType: string; ValueData: "{app}\{#Name}.exe,0"
-Root: HKCU; Subkey: "Software\Classes\{#FileClass}\shell\open\command"; ValueType: string; ValueData: """{app}\{#Name}.exe"" ""%1"""
+Root: HKCU; Subkey: "Software\Classes\{#FileClass}\DefaultIcon"; ValueType: string; ValueData: "{app}\{#Program}.exe,0"
+Root: HKCU; Subkey: "Software\Classes\{#FileClass}\shell\open\command"; ValueType: string; ValueData: """{app}\{#Program}.exe"" ""%1"""
 Root: HKCU; Subkey: "Software\Classes\.eml\OpenWithProgids"; ValueType: string; ValueName: "{#FileClass}"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKCU; Subkey: "Software\{#Name}\Capabilities\FileAssociations"; ValueType: string; ValueName: ".eml"; ValueData: "{#FileClass}"
-Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "{#Name}"; ValueData: "Software\{#Name}\Capabilities"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\{#Program}\Capabilities\FileAssociations"; ValueType: string; ValueName: ".eml"; ValueData: "{#FileClass}"
+Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "{#Program}"; ValueData: "Software\{#Program}\Capabilities"; Flags: uninsdeletevalue
 
 [Run]
-Filename: "{app}\{#Name}.exe"; Description: "Start {#Name}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#Program}.exe"; Description: "Start {#Name}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 const
@@ -105,10 +112,10 @@ var
   Running: TFileStream;
 begin
   Result := False;
-  if not FileExists(ExpandConstant('{app}\{#Name}.exe')) then
+  if not FileExists(ExpandConstant('{app}\{#Program}.exe')) then
     Exit;
   try
-    Running := TFileStream.Create(ExpandConstant('{app}\{#Name}.exe'), fmOpenReadWrite);
+    Running := TFileStream.Create(ExpandConstant('{app}\{#Program}.exe'), fmOpenReadWrite);
     Running.Free;
   except
     Result := True;
@@ -165,14 +172,14 @@ var
   Size, Unused: DWORD;
 begin
   Result := False;
-  Program_ := AddBackslash(Folder) + '{#Name}.exe';
+  Program_ := AddBackslash(Folder) + '{#Program}.exe';
   Size := GetFileVersionInfoSize(Program_, Unused);
   if (Size = 0) or (Size > 65536) then
     Exit;
   { A character has two bytes: there is room for twice as much. }
   Data := StringOfChar(#0, Size);
   if GetFileVersionInfo(Program_, 0, Size, Data) then
-    Result := Says(Data, 'ProductName', '{#Name}') and Says(Data, 'CompanyName', '{#Publisher}');
+    Result := (Says(Data, 'ProductName', '{#Name}') or Says(Data, 'ProductName', '{#Program}')) and Says(Data, 'CompanyName', '{#Publisher}');
 end;
 
 function IsEmpty(Folder: String): Boolean;
@@ -198,17 +205,17 @@ var
 begin
   Result := '';
   Folder := RemoveBackslashUnlessRoot(ExpandConstant('{app}'));
-  Mail := ExpandConstant('{localappdata}\{#Name}');
+  Mail := ExpandConstant('{localappdata}\{#Program}');
   if Pos(Lowercase(AddBackslash(Mail)), Lowercase(AddBackslash(Folder))) = 1 then
   begin
-    Result := 'my-mail keeps your mail in ' + Mail + ', so it can''t be installed there.';
+    Result := 'Asya Mail keeps your mail in ' + Mail + ', so it can''t be installed there.';
     Exit;
   end;
   Before := FilesOfOurs(Folder);
   { A my-mail without its list is damaged, and installing over it mends that. But it has to be there: what else is in the
     folder could have names like ours, and would be written over. }
   if (Before.Count = 0) and not IsEmpty(Folder) and not (IsOurs(Folder) and HasOurProgram(Folder)) then
-    Result := 'There are other files in ' + Folder + '. my-mail doesn''t mix with them: move them away, then start this again.';
+    Result := 'There are other files in ' + Folder + '. Asya Mail doesn''t mix with them: move them away, then start this again.';
 end;
 
 { Removes one file of the my-mail before, and the folders it leaves empty. }
@@ -275,7 +282,7 @@ var
 begin
   Result := True;
   while Result and IsRunning do
-    Result := SuppressibleMsgBox('my-mail is running. Close it, then go on.', mbError, MB_RETRYCANCEL, IDCANCEL) = IDRETRY;
+    Result := SuppressibleMsgBox('Asya Mail is running. Close it, then go on.', mbError, MB_RETRYCANCEL, IDCANCEL) = IDRETRY;
   if not Result then
     Exit;
   MailGoes := IsAsked('/REMOVEMAIL');
@@ -284,7 +291,7 @@ begin
   if not MailGoes then
   begin
     Named := '';
-    if Exec(ExpandConstant('{app}\{#Name}.exe'), '--has-keys', '', SW_HIDE, ewWaitUntilTerminated, Code) then
+    if Exec(ExpandConstant('{app}\{#Program}.exe'), '--has-keys', '', SW_HIDE, ewWaitUntilTerminated, Code) then
       KeysAreNamed := Code = 1;
     if KeysAreNamed then
       Named := 'This also deletes your keys for encrypted mail. ' +
@@ -292,7 +299,7 @@ begin
     MailGoes := SuppressibleMsgBox('Remove your mail from this computer too?' + #13#10 + #13#10 +
       'This deletes the copy of your mail, your settings and the saved sign-ins, also drafts and mail that have not ' +
       'reached the server yet. What is on the server stays there.' + #13#10 + #13#10 + Named +
-      'With "No" it is all there again when you install my-mail again.',
+      'With "No" it is all there again when you install Asya Mail again.',
       mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES;
   end;
 end;
@@ -319,17 +326,17 @@ begin
   if KeysAreNamed then
     Option := '--remove-everything-and-keys';
   repeat
-    if not Exec(ExpandConstant('{app}\{#Name}.exe'), Option, '', SW_HIDE, ewWaitUntilTerminated, Code) then
+    if not Exec(ExpandConstant('{app}\{#Program}.exe'), Option, '', SW_HIDE, ewWaitUntilTerminated, Code) then
       Code := 3;
     { 4: it was started again meanwhile, and nothing was touched. }
   until (Code <> 4) or
-    (SuppressibleMsgBox('my-mail is running. Close it, then go on.', mbError, MB_RETRYCANCEL, IDCANCEL) <> IDRETRY);
+    (SuppressibleMsgBox('Asya Mail is running. Close it, then go on.', mbError, MB_RETRYCANCEL, IDCANCEL) <> IDRETRY);
   if (Code < 0) or (Code > 3) then
     Code := 3;
   if (Code and 1) <> 0 then
     SuppressibleMsgBox('The saved sign-ins could not be removed. You find them in Windows'' Credential Manager.',
       mbError, MB_OK, IDOK);
   if (Code and 2) <> 0 then
-    SuppressibleMsgBox('Some of your mail could not be removed. It is in ' + ExpandConstant('{localappdata}\{#Name}') + '.',
+    SuppressibleMsgBox('Some of your mail could not be removed. It is in ' + ExpandConstant('{localappdata}\{#Program}') + '.',
       mbError, MB_OK, IDOK);
 end;

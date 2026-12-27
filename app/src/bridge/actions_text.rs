@@ -312,7 +312,7 @@ fn why(reason: FailureReason, kind: &ActionKind, labels: bool) -> Option<&'stati
 /// The mail database refused: nothing was changed.
 pub(crate) fn not_done() -> Notice {
     Notice {
-        text: "Couldn't do that: my-mail couldn't write its data on this computer. Nothing was \
+        text: "Couldn't do that: Asya Mail couldn't write its data on this computer. Nothing was \
                changed."
             .to_owned(),
         offer: None,
@@ -321,7 +321,7 @@ pub(crate) fn not_done() -> Notice {
     }
 }
 
-pub(crate) const STORAGE: &str = "my-mail couldn't write its data on this computer.";
+pub(crate) const STORAGE: &str = "Asya Mail couldn't write its data on this computer.";
 
 /// Why a folder cannot have this name, or this place.
 pub(crate) fn folder_problem(problem: &FolderProblem, name: &str) -> String {

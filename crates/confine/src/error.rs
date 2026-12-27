@@ -21,7 +21,7 @@ pub enum Error {
     #[error("the helper could not be locked in, so it was not used: {0}")]
     NotConfined(Refusal),
     /// The helper belongs to another version of my-mail: my-mail was updated while it ran.
-    #[error("the helper is from another version of my-mail; my-mail has to be started again")]
+    #[error("the helper is from another version of Asya Mail; Asya Mail has to be started again")]
     OtherVersion,
     /// The time was up, and the helper was ended.
     #[error("the helper was ended after {0:?}")]
@@ -135,7 +135,7 @@ impl fmt::Display for Place {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::At { file, line } => write!(formatter, "{file}:{line}"),
-            Self::Elsewhere => formatter.write_str("a place my-mail does not know"),
+            Self::Elsewhere => formatter.write_str("a place Asya Mail does not know"),
         }
     }
 }
@@ -231,13 +231,13 @@ impl Step {
 impl fmt::Display for Refusal {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str(match self.step {
-            Step::System => "my-mail cannot do that on this system yet",
+            Step::System => "Asya Mail cannot do that on this system yet",
             Step::Memory => "its memory could not be kept from others",
-            Step::Handles => "what my-mail has open could not be closed in it",
+            Step::Handles => "what Asya Mail has open could not be closed in it",
             Step::Limits => "its limits could not be set",
             Step::Access => "files and network could not be taken away from it",
             Step::Calls => "calls into the system could not be taken away from it",
-            Step::Watch => "nothing would have ended it after my-mail",
+            Step::Watch => "nothing would have ended it after Asya Mail",
             Step::Proof => "a lock said that it holds, and did not",
         })?;
         if self.code != 0 {

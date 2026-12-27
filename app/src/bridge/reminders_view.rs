@@ -215,8 +215,8 @@ impl MissedView {
     pub(crate) fn title(&self) -> String {
         match (self.shown().len(), self.is_more()) {
             (0, _) => String::new(),
-            (1, false) => "1 reminder came while my-mail was closed".to_owned(),
-            (count, false) => format!("{count} reminders came while my-mail was closed"),
+            (1, false) => "1 reminder came while Asya Mail was closed".to_owned(),
+            (count, false) => format!("{count} reminders came while Asya Mail was closed"),
             (1, true) => "1 more reminder".to_owned(),
             (count, true) => format!("{count} more reminders"),
         }

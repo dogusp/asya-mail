@@ -25,7 +25,7 @@ QtObject {
             "synced": "Synced just now",
             "syncing": "Syncing…",
             "offline": "Offline · changes are kept and sync when you're back",
-            "problem": "my-mail couldn't save mail on this computer",
+            "problem": "Asya Mail couldn't save mail on this computer",
             "slow": "Microsoft is slow to answer · trying again in 1 min",
             "needs-sign-in": "Work needs you to sign in again",
             "first-load": "Getting your mail…"

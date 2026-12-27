@@ -147,7 +147,7 @@ pub(crate) fn directory_line(company: &str, looking: &Looking, typed: &str) -> O
         Looking::Found { .. } => return None,
         Looking::NotAllowed => (
             "ask-directory",
-            format!("my-mail may not search {company} yet."),
+            format!("Asya Mail may not search {company} yet."),
             AGAIN,
         ),
         Looking::Closed => (

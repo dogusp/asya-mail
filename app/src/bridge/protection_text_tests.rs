@@ -303,7 +303,7 @@ fn every_doubtful_signature_has_its_mark_and_its_reason() {
         (S::NotCompared { is_first: false }, "key", plain, "Signed, key not checked",
          "The same key as in earlier messages from Mateo. That it is Mateo's only comparing shows.".to_owned()),
         (S::KeyNotKnown, "key", plain, "Signed, key not known",
-         format!("my-mail doesn't have the key this was signed with, so it can't tell who signed it. {alike}")),
+         format!("Asya Mail doesn't have the key this was signed with, so it can't tell who signed it. {alike}")),
         (S::NotTheirKey, "warning", Tone::Negative, "Not Mateo's key", "You found that this key isn't Mateo's.".to_owned()),
         (S::ForSomebodyElse, "warning", warning, "Signed for somebody else",
          "The signature fits, but it names the keys it was made for, and none of them is yours.".to_owned()),
@@ -326,11 +326,11 @@ fn every_doubtful_signature_has_its_mark_and_its_reason() {
         (S::NotChecked(NotKnown::TooWeak), "warning", warning, "Signature can't be checked",
          format!("It was signed in an old way that can be forged today. {alike}")),
         (S::NotChecked(NotKnown::NotSupported), "warning", warning, "Signature can't be checked",
-         format!("It was signed in a way my-mail doesn't know. {alike}")),
+         format!("It was signed in a way Asya Mail doesn't know. {alike}")),
         (S::NotChecked(NotKnown::Damaged), "warning", warning, "Signature can't be checked",
          format!("The signature is damaged. {alike}")),
         (S::NotChecked(NotKnown::TooLarge), "warning", warning, "Signature can't be checked",
-         format!("The message is too large for my-mail to check its signature. {alike}")),
+         format!("The message is too large for Asya Mail to check its signature. {alike}")),
         (S::NotChecked(NotKnown::NotHere), "warning", warning, "Signature can't be checked",
          format!("Encryption doesn't work on this computer, and without it no signature can be checked. {alike}")),
     ];
@@ -412,7 +412,7 @@ fn the_notices_over_a_signed_message() {
             "key",
             Tone::Plain,
             "",
-            "This is the first signed message from Mateo. Compare the key once, and my-mail tells you if it ever changes.",
+            "This is the first signed message from Mateo. Compare the key once, and Asya Mail tells you if it ever changes.",
             vec!["Compare the key…", "Later"],
         ),
         (
@@ -475,7 +475,7 @@ fn the_notices_over_a_signed_message() {
             "warning",
             Tone::Warning,
             "Mateo's key may have been withdrawn",
-            "Somebody Mateo allowed to withdraw it seems to have done so. Their key isn't on this computer, so my-mail can't check it: it \
+            "Somebody Mateo allowed to withdraw it seems to have done so. Their key isn't on this computer, so Asya Mail can't check it: it \
           may be true, or made up. Until then this signature doesn't count. Ask Mateo, by phone and not by answering.",
             vec!["Add a key from a file…", "Show the key"],
         ),
@@ -744,7 +744,7 @@ fn which_key_the_message_is_for() {
     let asked = of(&choices, &[]);
     assert_eq!(
         asked.text,
-        "This message doesn't say which of your keys it is for. Which one should my-mail try?"
+        "This message doesn't say which of your keys it is for. Which one should Asya Mail try?"
     );
     let lines: Vec<_> = asked
         .choices

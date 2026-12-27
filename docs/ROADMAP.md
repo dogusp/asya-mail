@@ -17,7 +17,7 @@ and this file says so. Windows and macOS follow from the same code (phase 4, 202
 | D1 | **Daily driver** · built; waits for the live run | the owner leaves Outlook for it: desktop notifications for new mail, local search over cached mail (SQLite FTS5), the next-meeting card and today's agenda (read-only then; phase 2 has the full calendar), keyboard shortcuts for everything built so far |
 | M6 | **Search** · built; waits for the live run | one search box over the local index and the server's search; filters (from, to, has attachment, date, unread, flagged) |
 | M7 | **Daily use** · built; waits for the live run | `mailto:` handling, automatic replies (out of office), settings, light and dark, keyboard shortcuts for everything |
-| R1 | **First release** · **1.0.0**, packages being prepared | only when the product is complete and the owner says so: the packages of phase 4 on GitHub's release page, user guide in `docs/GUIDE.md`, linked from the README |
+| R1 | **First release** · **done: 1.0.0 on 2026-12-27**; called Asya Mail from 1.1.0 on | only when the product is complete and the owner says so: the packages of phase 4 on GitHub's release page, user guide in `docs/GUIDE.md`, linked from the README |
 
 ### Where phase 1 stands (2026-12-26)
 
@@ -29,7 +29,7 @@ mailboxes ("Things the owner has to do by hand", below).
 | --- | --- | --- | --- |
 | M1 | signing in with a work and a personal account, renewing the sign-in, the codes of an organisation that has to approve the app | `crates/auth/tests/live.rs` | |
 | M2 | folder and message rounds, changes, removals, expired links | `crates/graph/tests/live.rs`, `crates/sync/tests/live.rs` | |
-| M3 | texts, attachments, invitations between the two accounts, another time proposed with a Maybe and with a Decline | `crates/graph/tests/live_reading.rs` | for "propose a new time" also, in Outlook: how the mail with the proposal looks to its organiser; what Microsoft says to one with a personal account, for one meeting of a series and for whole days, where my-mail does not offer it |
+| M3 | texts, attachments, invitations between the two accounts, another time proposed with a Maybe and with a Decline | `crates/graph/tests/live_reading.rs` | for "propose a new time" also, in Outlook: how the mail with the proposal looks to its organiser; what Microsoft says to one with a personal account, for one meeting of a series and for whole days, where Asya Mail does not offer it |
 | M4 | moving, flags, categories, folders, and permanent deletion, which must not be used on real mail before | `crates/graph/tests/live_write.rs` | |
 | M5 | drafts, uploads, sending, answers | `crates/graph/tests/live_write.rs` | the review of sending has to end without findings before real mail is sent |
 | D1 | the calendar of both kinds of account | `crates/graph/tests/live_reading.rs` | |
@@ -78,17 +78,17 @@ Missing: the end of the independent security review, and a run against real acco
 - **S/MIME and OpenPGP:** reading, writing, signing and checking signatures, with proven libraries and no
   cryptography of our own; an independent security review of its own.
 - **Rules** for incoming mail: move, flag, categorise. On the server where the provider has rules, otherwise on
-  this computer while my-mail runs.
+  this computer while Asya Mail runs.
 - **Import** of `.pst`, `.mbox`, `.eml`, `.ics` and `.vcf`; **export** to `.mbox`, `.eml`, `.ics` and `.vcf`.
 
 ## Phase 4: every system
 
-Part of the first release (the owner, 2026-12-23). my-mail is finished on Linux first; new code is portable from now on.
+Part of the first release (the owner, 2026-12-23). Asya Mail is finished on Linux first; new code is portable from now on.
 
 - **Linux packages:** AppImage, `.deb` and `.rpm` beside the Flatpak.
 - **Windows:** credential store, notifications, file dialogs, folders, the mail viewer's sandbox, `.exe`.
 - **macOS:** the same parts, `.dmg` for Apple silicon and Intel.
-- Built by CI for all three; each is called supported only after my-mail ran on it. No app stores, no paid signing:
+- Built by CI for all three; each is called supported only after Asya Mail ran on it. No app stores, no paid signing:
   the guide shows how to allow the app once.
 
 The first release comes once phases 1 to 4 are complete, the live tests have passed and the owner says so.

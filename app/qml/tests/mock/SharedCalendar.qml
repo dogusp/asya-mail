@@ -37,12 +37,12 @@ ListModel {
     }
     function form() {
         permissionText = "The first time, Microsoft asks for one more permission in the browser: to read and change calendars that others share with you. "
-                         + "my-mail uses it only for those you open here."
+                         + "Asya Mail uses it only for those you open here."
         state = "form"
     }
     function waiting() {
         title = "Finish in your browser"
-        words = "Microsoft asks there whether my-mail may also use calendars that others share with you. Come back here afterwards."
+        words = "Microsoft asks there whether Asya Mail may also use calendars that others share with you. Come back here afterwards."
         waitingText = "Waiting for Microsoft…"
         actions = [{ id: "cancel", text: "Cancel", kind: "secondary" }, { id: "again", text: "Open the page again", kind: "secondary" }]
         state = "waiting"

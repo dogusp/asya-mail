@@ -41,7 +41,7 @@ pub(super) fn new_mail(
     if content == NotificationContent::NewMailOnly {
         return Text {
             title: "New mail".to_owned(),
-            body: "Open my-mail to read it".to_owned(),
+            body: "Open Asya Mail to read it".to_owned(),
         };
     }
     if let [only] = news {
@@ -216,7 +216,7 @@ pub(super) fn reminder(event: &Ringing, content: NotificationContent, writes: Wr
         };
         return Text {
             title,
-            body: "Open my-mail to see it".to_owned(),
+            body: "Open Asya Mail to see it".to_owned(),
         };
     }
     let title = if event.title.is_empty() {
@@ -329,7 +329,7 @@ mod tests {
             said(&one, SenderOnly),
             pair("Mara Lindqvist", "New message")
         );
-        let nothing = pair("New mail", "Open my-mail to read it");
+        let nothing = pair("New mail", "Open Asya Mail to read it");
         assert_eq!(said(&one, NewMailOnly), nothing);
         assert_eq!(said(&[news(0, "A"), news(1, "B")], NewMailOnly), nothing);
 
@@ -482,7 +482,7 @@ mod tests {
             ] {
                 let text = reminder(&stand_up(countdown), content, Writes::default());
                 assert_eq!(text.title, title);
-                assert_eq!(text.body, "Open my-mail to see it");
+                assert_eq!(text.body, "Open Asya Mail to see it");
             }
         }
     }

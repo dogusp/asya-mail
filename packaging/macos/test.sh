@@ -15,7 +15,7 @@ source "$here/../tell-errors.sh"
 packages=$(cd "$1" && pwd)
 mkdir -p "$2"
 kept=$(cd "$2" && pwd)
-app=/Applications/my-mail.app
+app='/Applications/Asya Mail.app'
 programs=$app/Contents/MacOS
 data="$HOME/Library/Application Support/my-mail"
 say() { printf '\n== %s\n' "$*"; }
@@ -25,9 +25,9 @@ say() { printf '\n== %s\n' "$*"; }
 
 say "installs"
 mount=$(mktemp -d)
-hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$packages"/my-mail-*.dmg
+hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$packages"/asya-mail-*.dmg
 [[ $(readlink "$mount/Applications") == /Applications ]]
-ditto "$mount/my-mail.app" "$app"
+ditto "$mount/Asya Mail.app" "$app"
 hdiutil detach "$mount"
 codesign --verify --deep --strict --verbose=2 "$app"
 "$here/../check-release-binary.sh" "$programs"/my-mail{,-pst,-seal}
@@ -47,7 +47,7 @@ unset QT QMAKE
 say "starts and closes"
 version=$("$programs/my-mail" --version)
 echo "$version"
-[[ $version == my-mail\ * ]]
+[[ $version == Asya\ Mail\ * ]]
 "$here/../tests/start-installed.sh" "$programs/my-mail" "$kept"
 test -d "$data"
 
@@ -82,6 +82,6 @@ else
 fi
 
 say "is removed, and the mail stays"
-rm -r /Applications/my-mail.app
+rm -r '/Applications/Asya Mail.app'
 test -s "$data/mail.db"
 echo "the user's mail is still there"

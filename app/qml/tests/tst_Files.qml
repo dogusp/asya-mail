@@ -667,7 +667,7 @@ TestCase {
 
     function test_the_result_and_taking_it_out() {
         const host = makeDialog("result")
-        compare(part(host, "filesLine1").Accessible.name, "my-mail isn't sure whether 5 messages arrived. Keep your file until you have looked.")
+        compare(part(host, "filesLine1").Accessible.name, "Asya Mail isn't sure whether 5 messages arrived. Keep your file until you have looked.")
         compare(part(host, "filesLoss1").Accessible.role, Accessible.Heading)
         MailFiles.put("losses", MailFiles.lists.losses.concat([{ name: "Sent · is in twice" }]))
         tryVerify(() => MailFiles.calls.includes("moreLosses"), 1000, "its end is in sight")

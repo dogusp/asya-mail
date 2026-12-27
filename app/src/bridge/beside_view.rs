@@ -72,21 +72,23 @@ fn is_busy(state: &BesideState) -> bool {
 fn problem_line(problem: &BesideProblem, server: &str, domain: &str) -> String {
     match problem {
         BesideProblem::Offline => {
-            format!("{server} didn't answer. my-mail tries again by itself.")
+            format!("{server} didn't answer. Asya Mail tries again by itself.")
         }
         BesideProblem::InsideNetwork => {
-            "my-mail goes into your own network only for servers that you entered.".to_owned()
+            "Asya Mail goes into your own network only for servers that you entered.".to_owned()
         }
-        BesideProblem::Certificate { .. } => "my-mail can't be sure this is your server".to_owned(),
+        BesideProblem::Certificate { .. } => {
+            "Asya Mail can't be sure this is your server".to_owned()
+        }
         // DESIGN has no sentence of its own for it: where the name stands helps.
         BesideProblem::BadAddress => NAMES_STAND.to_owned(),
         BesideProblem::NoEncryption => {
             "There is no choice without encryption: a password never travels in the open."
                 .to_owned()
         }
-        BesideProblem::NoWayToSignIn => format!("my-mail can't sign in at {server}"),
+        BesideProblem::NoWayToSignIn => format!("Asya Mail can't sign in at {server}"),
         BesideProblem::KeyringLocked => "Unlock your keyring to finish".to_owned(),
-        BesideProblem::NoKeyring => "my-mail needs a keyring".to_owned(),
+        BesideProblem::NoKeyring => "Asya Mail needs a keyring".to_owned(),
         BesideProblem::MailNeedsPassword => {
             format!("Your {domain} account needs a new password")
         }
@@ -102,7 +104,7 @@ fn problem_line(problem: &BesideProblem, server: &str, domain: &str) -> String {
             problem: LocalProblem::Storage,
             ..
         } => "Couldn't save the account".to_owned(),
-        BesideProblem::Other { .. } => format!("{server} didn't let my-mail in"),
+        BesideProblem::Other { .. } => format!("{server} didn't let Asya Mail in"),
     }
 }
 
@@ -409,7 +411,7 @@ impl Open {
                     lines: self.lines(),
                     ..Card::new("other-server", "The server names another one")
                         .words(named(
-                            &format!("{from} sends my-mail on to"),
+                            &format!("{from} sends Asya Mail on to"),
                             &server,
                             "Go on only if you know that name: your password goes there too.",
                         ))
@@ -490,18 +492,18 @@ impl Open {
             ),
             BesideProblem::NoWayToSignIn => (
                 "warning",
-                "The server offers no way to sign in that my-mail knows.",
+                "The server offers no way to sign in that Asya Mail knows.",
                 "",
             ),
             BesideProblem::KeyringLocked => (
                 "lock",
-                "my-mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window \
+                "Asya Mail keeps your sign-in only in your system's keyring, and it is locked. Unlock it in the window \
                  your system shows, then continue.",
                 "",
             ),
             BesideProblem::NoKeyring => (
                 "lock",
-                "my-mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never \
+                "Asya Mail keeps sign-ins only in a keyring that follows the freedesktop Secret Service standard, never \
                  in a file. None is running on this computer.",
                 "GNOME Keyring, KWallet and KeePassXC (with Secret Service on) all work. Start or install one, then \
                  try again.",
@@ -523,7 +525,7 @@ impl Open {
                 ..
             } => (
                 "negative",
-                "my-mail couldn't use its data on this computer; the disk may be full. Nothing was changed.",
+                "Asya Mail couldn't use its data on this computer; the disk may be full. Nothing was changed.",
                 "",
             ),
             BesideProblem::Other { .. } => (
@@ -1083,7 +1085,7 @@ mod tests {
             ),
             (
                 failed(BesideProblem::Offline),
-                "dav.example.org didn't answer. my-mail tries again by itself.",
+                "dav.example.org didn't answer. Asya Mail tries again by itself.",
                 "Try again",
             ),
             (
@@ -1098,7 +1100,7 @@ mod tests {
             ),
             (
                 other,
-                "dav.example.org didn't let my-mail in",
+                "dav.example.org didn't let Asya Mail in",
                 "Look at it…",
             ),
         ] {
@@ -1382,7 +1384,10 @@ mod tests {
         let mut view = opened(problem.clone(), problem, Calendars);
         let account = id(&view);
         let face = view.face();
-        assert_eq!(face.card.title, "my-mail can't be sure this is your server");
+        assert_eq!(
+            face.card.title,
+            "Asya Mail can't be sure this is your server"
+        );
         assert_eq!(face.card.details, "expired");
         assert_eq!(press(&mut view, action::TRY_AGAIN).len(), 2);
         // The same answer again is an answer.

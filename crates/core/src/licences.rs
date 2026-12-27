@@ -19,7 +19,7 @@ const FONTS: &str = include_str!("../../../app/resources/fonts/LICENCE.txt");
 /// What is not a Rust package; my-mail itself is the first.
 const OTHERS: &[Licence] = &[
     Licence {
-        name: "my-mail",
+        name: "Asya Mail",
         version: env!("CARGO_PKG_VERSION"),
         licence: "GPL-3.0-or-later",
         text: include_str!("../../../LICENSE"),
@@ -29,8 +29,8 @@ const OTHERS: &[Licence] = &[
         version: "",
         licence: "MPL-2.0",
         text: concat!(
-            "Its source, as it is and with what my-mail leaves out: \
-             https://github.com/dogusp/my-mail/tree/main/crates/trust/roots, made from Mozilla's NSS \
+            "Its source, as it is and with what Asya Mail leaves out: \
+             https://github.com/dogusp/asya-mail/tree/main/crates/trust/roots, made from Mozilla's NSS \
              (https://github.com/mozilla/nss), ",
             include_str!("../../trust/roots/SOURCE"),
             "\n\n",
@@ -85,8 +85,8 @@ const OTHERS: &[Licence] = &[
         version: "",
         licence: "MPL-2.0",
         text: concat!(
-            "Its source, as it is in my-mail: \
-             https://github.com/dogusp/my-mail/tree/main/crates/discover/table, made from \
+            "Its source, as it is in Asya Mail: \
+             https://github.com/dogusp/asya-mail/tree/main/crates/discover/table, made from \
              https://github.com/thunderbird/autoconfig, commit ",
             include_str!("../../discover/table/COMMIT"),
             "\n\n",
@@ -145,7 +145,7 @@ mod tests {
         let all = licences();
         assert_eq!(
             (all[0].name, all[0].licence),
-            ("my-mail", "GPL-3.0-or-later")
+            ("Asya Mail", "GPL-3.0-or-later")
         );
         for own in all {
             assert!(!own.licence.is_empty(), "{}", own.name);

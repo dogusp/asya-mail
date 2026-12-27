@@ -237,7 +237,7 @@ impl Worker {
 
     fn keep(&self, change: impl FnOnce(&PersonalWords) -> Result<(), WordsError>) {
         if let Err(error) = change(&self.words) {
-            tracing::error!(%error, "a word of the user's is only right until my-mail is closed");
+            tracing::error!(%error, "a word of the user's is only right until Asya Mail is closed");
             self.say(Event::NotKept(error));
         }
         self.say(Event::Changed);

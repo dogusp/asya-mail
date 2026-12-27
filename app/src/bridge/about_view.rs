@@ -76,7 +76,7 @@ mod tests {
 
     #[test]
     fn the_source_is_written_short() {
-        assert_eq!(source(), "github.com/dogusp/my-mail");
+        assert_eq!(source(), "github.com/dogusp/asya-mail");
     }
 
     #[test]

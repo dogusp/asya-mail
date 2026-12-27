@@ -84,7 +84,7 @@ pub(crate) async fn claim(
             Ok(Ok(())) => return Claimed::HandedOver,
             // It went away meanwhile, or has just not started to listen.
             Ok(Err(error)) => {
-                tracing::debug!(kind = ?error.kind(), "the running my-mail did not take over");
+                tracing::debug!(kind = ?error.kind(), "the running Asya Mail did not take over");
             }
             Err(_) => return Claimed::NotAnswering,
         }
@@ -148,7 +148,7 @@ async fn listen(listener: UnixListener, inputs: mpsc::UnboundedSender<Input>) {
             Ok((stream, _)) => stream,
             Err(error) => {
                 // Too many open files, for example: that passes.
-                tracing::debug!(kind = ?error.kind(), "a start of my-mail was not heard");
+                tracing::debug!(kind = ?error.kind(), "a start of Asya Mail was not heard");
                 tokio::time::sleep(PAUSE).await;
                 continue;
             }
@@ -159,7 +159,7 @@ async fn listen(listener: UnixListener, inputs: mpsc::UnboundedSender<Input>) {
             words::heard(&mut stream).await
         });
         if !matches!(served.await, Ok(Ok(()))) {
-            tracing::debug!("a start of my-mail did not say what it wants");
+            tracing::debug!("a start of Asya Mail did not say what it wants");
         }
     }
 }

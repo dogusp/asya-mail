@@ -38,7 +38,7 @@ pub enum Refused {
     #[error("this has parts of a size no mail has")]
     TooLarge,
     /// Made in a way that my-mail does not read.
-    #[error("this was made in a way my-mail does not read")]
+    #[error("this was made in a way Asya Mail does not read")]
     Unsupported,
     /// Encrypted in the way only GnuPG has, which never became a standard.
     #[error("the message was made in a way only GnuPG reads")]

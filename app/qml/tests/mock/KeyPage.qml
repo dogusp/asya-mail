@@ -84,19 +84,19 @@ QtObject {
             title = "Key for Personal"
             lines = [line("made", "Made", "3 December 2026", "Show the key"),
                      line("backup", "Backup", "Saved on 3 December 2026", "Save again…"),
-                     line("ends", "Ends", "3 December 2028. my-mail renews it before.", "Change"),
+                     line("ends", "Ends", "3 December 2028. Asya Mail renews it before.", "Change"),
                      line("older", "Older keys", "1, for reading old mail", "Show")]
         } else if (next === "remove") {
             title = "Remove the key for Personal?"
-            message = "Without its backup, encrypted mail stays closed, for my-mail too."
-            notice = "A backup was saved on 3 December. my-mail can't see whether you still have it."
+            message = "Without its backup, encrypted mail stays closed, for Asya Mail too."
+            notice = "A backup was saved on 3 December. Asya Mail can't see whether you still have it."
         } else if (next === "remove-anyway") {
             title = "Remove this key?"
             message = "2 drafts and messages waiting to be sent are encrypted for this key alone. Without it nobody can open them again, "
                 + "not even you."
         } else if (next === "blocked") {
             title = "The key can't be removed yet"
-            message = "It may also be in a damaged file that my-mail keeps. Delete that file first, then remove the key."
+            message = "It may also be in a damaged file that Asya Mail keeps. Delete that file first, then remove the key."
         } else if (next === "damaged") {
             title = damagedFiles > 1 ? "Delete the " + damagedFiles + " damaged files?" : "Delete the damaged file?"
             message = "If a key was only in this file, nobody can bring it back, and mail for it stays closed. Look first whether all "
@@ -112,7 +112,7 @@ QtObject {
         if (step !== "remove")
             return
         message = count === 0
-            ? "my-mail found no message that needs this key, but there may be some that you haven't opened here."
+            ? "Asya Mail found no message that needs this key, but there may be some that you haven't opened here."
             : "At least " + count + " encrypted messages can be read only with this key. There may be more that you haven't opened here. "
               + "Without it they stay closed, on this computer and everywhere else."
     }

@@ -234,11 +234,11 @@ pub(crate) fn name_of(title: &str) -> String {
 pub(crate) fn shown_in_part(missing: MissingMeetings, wall: &Wall, calendar: &Calendar) -> String {
     match missing {
         MissingMeetings::After(last) => format!(
-            "This repeats very often. my-mail shows it only up to {}.",
+            "This repeats very often. Asya Mail shows it only up to {}.",
             short_day(day_it_begins(last, wall), calendar)
         ),
         MissingMeetings::Among(..) => {
-            "This repeats very often. my-mail doesn't show all of it.".to_owned()
+            "This repeats very often. Asya Mail doesn't show all of it.".to_owned()
         }
     }
 }

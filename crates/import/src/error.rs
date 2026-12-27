@@ -10,7 +10,7 @@ use my_mail_pst_helper::Error as HelperError;
 #[non_exhaustive]
 pub enum OpenError {
     /// None of the files my-mail knows.
-    #[error("this is not a mail file my-mail knows")]
+    #[error("this is not a mail file Asya Mail knows")]
     Unknown,
     /// Files packed into one (`.zip`, `.tgz` and others). They have to be unpacked first.
     #[error("the file is packed")]

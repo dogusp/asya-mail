@@ -221,7 +221,7 @@ fn the_notice_says_what_matters_most() {
     form.words = WordsStand::CannotBeRead;
     assert_eq!(
         over(&form, false, false).0,
-        "my-mail couldn't read all of this event yet, so nothing can be saved. It tries again by itself."
+        "Asya Mail couldn't read all of this event yet, so nothing can be saved. It tries again by itself."
     );
 
     let mut now = form.says.clone();

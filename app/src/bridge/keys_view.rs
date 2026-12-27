@@ -1328,7 +1328,7 @@ impl KeysView {
         let (failure, details) = match &page.problem {
             None => (String::new(), String::new()),
             Some(KeyTrouble::NotHere(details)) => (
-                "The part of my-mail that opens, signs and encrypts messages couldn't start. Your keys are still here. Other \
+                "The part of Asya Mail that opens, signs and encrypts messages couldn't start. Your keys are still here. Other \
                  mail works as always, and nothing is sent readable in place of encrypted."
                     .to_owned(),
                 details.clone(),
@@ -1593,7 +1593,7 @@ impl KeysView {
         });
         lines.extend(Self::ends(facts, calendar));
         if lacks(facts, facts.encrypts, calendar) {
-            let text = "The part that opens it is kept somewhere else, perhaps on a smart card. my-mail doesn't give this key to \
+            let text = "The part that opens it is kept somewhere else, perhaps on a smart card. Asya Mail doesn't give this key to \
                         others and doesn't use it for mail to you.";
             let title = "Not all mail for this key can be read here";
             lines.push(Line::new(
@@ -1632,7 +1632,7 @@ impl KeysView {
             let action = if facts.can_be_renewed { "Change" } else { "" };
             Line::new("ends", "Ends", format!("Ended on {end}"), action)
         } else if facts.can_be_renewed {
-            let text = format!("{end}. my-mail renews it before.");
+            let text = format!("{end}. Asya Mail renews it before.");
             Line::new("ends", "Ends", text, "Change")
         } else if is_smime || facts.is_withdrawn {
             Line::new("ends", "Ends", end, "")
@@ -1667,12 +1667,12 @@ impl KeysView {
         face.message = match self.counting {
             Some((_, Some(count))) => needed_by_messages(count),
             // Not known yet, or nobody can say.
-            _ => "Without its backup, encrypted mail stays closed, for my-mail too.".to_owned(),
+            _ => "Without its backup, encrypted mail stays closed, for Asya Mail too.".to_owned(),
         };
         let backup = self.row(key).and_then(|row| row.backed_up_at);
         face.notice = match backup {
             Some(at) => format!(
-                "A backup was saved on {}. my-mail can't see whether you still have it.",
+                "A backup was saved on {}. Asya Mail can't see whether you still have it.",
                 near_day(calendar, at.unix_millis() / 1000)
             ),
             None => format!("There is no backup of your key for {name}."),

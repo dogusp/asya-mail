@@ -14,7 +14,7 @@ Column {
     SettingsHeading {
         width: part.width
         text: "Spelling"
-        note: "Words that my-mail doesn't know get a line under them while you write. Right-click one for suggestions. Nothing you write leaves this computer for it."
+        note: "Words that Asya Mail doesn't know get a line under them while you write. Right-click one for suggestions. Nothing you write leaves this computer for it."
     }
 
     SettingRow {
