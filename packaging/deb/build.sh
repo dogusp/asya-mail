@@ -68,9 +68,9 @@ Description: mail, calendar and contacts
  365 and Outlook.com, Gmail and Google Workspace, Yahoo, iCloud, Fastmail, and
  any other server with IMAP and SMTP.
  .
- Asya Mail talks to your mail provider directly: no server of ours, no telemetry,
- no ads. Your sign-in stays in your system's keyring. Formatted mail is cleaned
- before it is shown, and shown inside a sandbox.
+ Asya Mail talks to your mail provider directly: no server of ours, no
+ telemetry, no ads. Your sign-in stays in your system's keyring. Formatted mail
+ is cleaned before it is shown, and shown inside a sandbox.
  .
  This package brings its own Qt in /opt/my-mail, because Debian and Ubuntu
  have older ones. It does not update itself: look for a new version from time
