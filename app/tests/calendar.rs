@@ -33,6 +33,16 @@ fn event(title: &str, from: &str, until: &str) -> Value {
     })
 }
 
+/// The same where the clock says noon now ([`Desk::app_at_noon`]): so many hours after twelve there, so many minutes long. By UTC it may be
+/// another day, and on a Sunday that is another week.
+fn event_by_noon(title: &str, hours: i64, minutes: i64) -> Value {
+    let noon = Timestamp::now().unix_millis().div_euclid(3_600_000) * 3600;
+    let start = noon + hours * 3600;
+    json!({
+        "subject": title, "start": moment(start), "end": moment(start + minutes * 60), "showAs": "busy",
+    })
+}
+
 /// Two calendars with a meeting, one nobody has answered yet, and a day.
 fn fill(desk: &Desk) {
     let mut mailbox = desk.graph.mailbox();
@@ -148,9 +158,9 @@ fn ones_own_calendars() {
     {
         let mut mailbox = desk.graph.mailbox();
         let book = mailbox.calendar();
-        book.put("c-main", &event("Weekly stand-up", "09:00", "10:00"));
+        book.put("c-main", &event_by_noon("Weekly stand-up", -3, 60));
         book.add_calendar("c-team", "Team events", "me@example.com", true);
-        book.put("c-team", &event("Budget check", "14:00", "14:30"));
+        book.put("c-team", &event_by_noon("Budget check", 2, 30));
     }
     let mut app = desk.app_at_noon();
     first_sign_in(&desk, &mut app);
@@ -237,12 +247,9 @@ fn a_colleagues_calendar() {
     {
         let mut mailbox = desk.graph.mailbox();
         let book = mailbox.calendar();
-        book.put("c-main", &event("Weekly stand-up", "09:00", "10:00"));
+        book.put("c-main", &event_by_noon("Weekly stand-up", -3, 60));
         book.add_colleague("lena@example.com", false);
-        book.put(
-            "c-of-lena@example.com",
-            &event("Her review", "14:00", "14:30"),
-        );
+        book.put("c-of-lena@example.com", &event_by_noon("Her review", 2, 30));
     }
     let mut app = desk.app_at_noon();
     first_sign_in(&desk, &mut app);
@@ -313,10 +320,10 @@ fn events_are_found_and_left_again() {
     {
         let mut mailbox = desk.graph.mailbox();
         let book = mailbox.calendar();
-        book.put("c-main", &event("Weekly stand-up", "09:00", "10:00"));
-        book.put("c-main", &event("Budget review", "11:00", "11:30"));
+        book.put("c-main", &event_by_noon("Weekly stand-up", -3, 60));
+        book.put("c-main", &event_by_noon("Budget review", -1, 30));
         book.add_calendar("c-team", "Team events", "me@example.com", true);
-        book.put("c-team", &event("Budget check", "14:00", "14:30"));
+        book.put("c-team", &event_by_noon("Budget check", 2, 30));
     }
     let mut app = desk.app_at_noon();
     first_sign_in(&desk, &mut app);
@@ -439,7 +446,11 @@ fn the_week_is_the_user_s() {
 
 /// The time so many seconds from now, as Graph writes it.
 fn at(after: i64) -> Value {
-    let seconds = Timestamp::now().unix_millis().div_euclid(1000) + after;
+    moment(Timestamp::now().unix_millis().div_euclid(1000) + after)
+}
+
+/// This second since 1970, as Graph writes it.
+fn moment(seconds: i64) -> Value {
     let (days, clock) = (seconds.div_euclid(86_400), seconds.rem_euclid(86_400));
     let day = Day::from_epoch_days(days).unwrap();
     let (hour, minute, second) = (clock / 3600, clock / 60 % 60, clock % 60);
