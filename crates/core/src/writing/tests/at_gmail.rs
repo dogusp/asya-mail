@@ -104,6 +104,18 @@ impl Hand {
         let is_known = async || self.bench.store.laid_behind().await.unwrap().is_empty();
         self.bench.until("that is written down", is_known).await;
     }
+
+    /// The same of a mail that is a draft again: what it was laid into is gone, and at most the draft itself is there, saved anew.
+    async fn is_a_draft_again(&self, draft: DraftId) {
+        let is_known = async || self.bench.store.laid_behind().await.unwrap().is_empty();
+        self.bench.until("what lay there is gone", is_known).await;
+        let is_so = async || {
+            let there = self.google.drafts().len();
+            let row = self.row(draft).await;
+            there == 0 || there == 1 && (row.server.is_some() || !row.copies.is_empty())
+        };
+        self.bench.until("only the draft is there", is_so).await;
+    }
 }
 
 // ----- What is written down, and when -----
@@ -545,7 +557,11 @@ async fn taken_back_it_leaves_no_draft_there() {
             hand.bench.start();
             hand.bench.network.send_replace(Connectivity::Online);
         }
-        hand.is_taken_away().await;
+        if is_deleted {
+            hand.is_taken_away().await;
+        } else {
+            hand.is_a_draft_again(draft).await;
+        }
         assert_eq!(hand.google.went().len(), 0);
         hand.bench.stop().await;
     }

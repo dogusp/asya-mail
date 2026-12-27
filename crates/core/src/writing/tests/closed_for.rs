@@ -87,6 +87,11 @@ async fn a_draft_that_goes_to_another_account_is_closed_for_that_one() {
             waits: None,
         };
     });
+    // A crash while the copy at the first account is being deleted leaves open whether somebody sent that: then it is asked about.
+    let is_alone = async || bench.store.drafts().await.unwrap().len() == 1;
+    bench
+        .until("what was left behind is done with", is_alone)
+        .await;
     bench.kill().await;
     bench.start();
     let (compose, content) = bench.open(Start::Draft(draft)).await;

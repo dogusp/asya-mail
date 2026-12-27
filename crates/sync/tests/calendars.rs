@@ -298,7 +298,7 @@ impl Bench {
     }
 
     /// Waits until everything was read once more, whatever of the user's still waits. The clock begins anew with each start of an
-    /// engine, so the time can also be an earlier one.
+    /// engine, so the time can also be an earlier one, or by chance the same: then it counts that a reading began since.
     async fn is_read(&mut self) {
         let synced = |notice: &CalendarNotice| match notice {
             CalendarNotice::Status(status) => status.synced_at,
@@ -306,7 +306,19 @@ impl Bench {
         };
         self.catches_up();
         let before = self.heard.iter().filter_map(synced).next_back();
-        let is_it = |notice: &CalendarNotice| synced(notice).is_some_and(|at| Some(at) != before);
+        let has_begun = std::cell::Cell::new(false);
+        let is_it = |notice: &CalendarNotice| {
+            let CalendarNotice::Status(status) = notice else {
+                return false;
+            };
+            // While it reads, the time is still that of the reading before.
+            let is_reading = status.activity == Activity::Syncing;
+            let has_ended = has_begun.get() && !is_reading;
+            has_begun.set(has_begun.get() || is_reading);
+            status
+                .synced_at
+                .is_some_and(|at| Some(at) != before || has_ended)
+        };
         self.hears("read again", is_it).await;
     }
 
