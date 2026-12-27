@@ -140,10 +140,11 @@ jobs:
           if-no-files-found: error
 
   # The installer for Windows and the disk image for macOS, built and then tried on machines that have neither Qt nor what
-  # built them, by the same jobs as every trial of them.
+  # built them, by the same jobs as every trial of them. They take longest, so they are built while the tests run; nothing is
+  # put together before both are done.
   windows-and-macos:
     name: Windows and macOS
-    needs: ci
+    needs: notes
     uses: ./.github/workflows/ports.yml
     with:
       systems: all
@@ -151,7 +152,7 @@ jobs:
 
   assemble:
     name: Every file and its checksum
-    needs: [packages, windows-and-macos]
+    needs: [ci, packages, windows-and-macos]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
