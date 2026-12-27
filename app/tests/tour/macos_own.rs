@@ -7,7 +7,7 @@ use std::fmt::Write as _;
 use std::process::Command;
 use std::ptr::NonNull;
 
-use objc2_application_services::{AXError, AXUIElement, AXValue, AXValueType};
+use objc2_application_services::{AXUIElement, AXValue, AXValueType};
 use objc2_core_foundation::{CFBoolean, CFNumber, CFRetained, CFString, CGPoint, CGSize};
 
 use super::hands::{attribute, inside, press, text};
@@ -264,23 +264,31 @@ fn window_buttons(stage: &Stage, found: &mut Findings) {
     let full = |on: bool| {
         let name = CFString::from_static_str("AXFullScreen");
         // SAFETY: the attribute is a truth value.
-        let done = unsafe { window.set_attribute_value(&name, CFBoolean::new(on).as_ref()) };
-        done == AXError::Success && comes_true(|| is(&window, "AXFullScreen") == on)
+        let answer = unsafe { window.set_attribute_value(&name, CFBoolean::new(on).as_ref()) };
+        // What the window becomes decides. A slow Mac can answer with an error while it does what it was asked.
+        (comes_true(|| is(&window, "AXFullScreen") == on), answer)
     };
     // Its distance to the window's left edge.
     let inset = || Some(folder_button(stage)?.x - place(&window)?.x);
     let before = inset();
-    let is_full = full(true);
+    let (is_full, answer) = full(true);
     let is_at_the_edge = comes_true(|| inset().is_some_and(|inset| inset < 20.0));
     found.check(
         is_full && is_at_the_edge,
-        format!("in full screen the folder button is at {:?}", inset()),
+        format!(
+            "in full screen ({is_full}, asked: {answer:?}) the folder button is at {:?}",
+            inset()
+        ),
     );
     stage.picture("4-full-screen");
-    let is_back = full(false) && comes_true(|| inset() == before);
+    let (is_small, answer) = full(false);
+    let is_back = is_small && comes_true(|| inset() == before);
     found.check(
         is_back,
-        format!("after it at {:?}, it was {before:?}", inset()),
+        format!(
+            "after it ({is_small}, asked: {answer:?}) at {:?}, it was {before:?}",
+            inset()
+        ),
     );
 }
 
