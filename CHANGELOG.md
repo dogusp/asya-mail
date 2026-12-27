@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-12-27
+## [1.1.0] - 2026-12-28
 
 **my-mail is now called Asya Mail.** It is the same program with a new name. Your accounts, mail, settings, keys and sign-ins stay where they are.
 

@@ -655,13 +655,13 @@ When the owner says to release `X.Y.Z`:
 
    | File | |
    | --- | --- |
-   | `my-mail-X.Y.Z-x86_64.flatpak` | Linux, in Flatpak's sandbox |
-   | `my-mail_X.Y.Z-1_amd64.deb` | Debian and Ubuntu |
-   | `my-mail-X.Y.Z-1.fc45.x86_64.rpm` | Fedora |
-   | `my-mail-X.Y.Z-x86_64.AppImage`, `.zsync` | other Linux distributions |
-   | `my-mail-X.Y.Z-x86_64-setup.exe` | Windows |
-   | `my-mail-X.Y.Z-universal.dmg` | macOS, both kinds of Mac |
-   | `my-mail-X.Y.Z-sources.tar` | the source of Qt, OpenSSL and the other libraries the packages carry |
+   | `asya-mail-X.Y.Z-x86_64.flatpak` | Linux, in Flatpak's sandbox |
+   | `asya-mail_X.Y.Z-1_amd64.deb` | Debian and Ubuntu |
+   | `asya-mail-X.Y.Z-1.fc45.x86_64.rpm` | Fedora |
+   | `asya-mail-X.Y.Z-x86_64.AppImage`, `.zsync` | other Linux distributions |
+   | `asya-mail-X.Y.Z-x86_64-setup.exe` | Windows |
+   | `asya-mail-X.Y.Z-universal.dmg` | macOS, both kinds of Mac |
+   | `asya-mail-X.Y.Z-sources.tar` | the source of Qt, OpenSSL and the other libraries the packages carry |
    | `SHA256SUMS` | the checksums of all of them |
 
    The licence texts of what a package carries are inside it. `packaging/assemble-release.sh` puts the files together, and stops when one is

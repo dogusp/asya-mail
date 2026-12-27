@@ -14,7 +14,8 @@ source "$here/work-folder.sh"
 work=$(own_work_folder "${1:?usage: $0 <the --work folder of build-packages.sh>}")
 engine=${CONTAINER_ENGINE:-$(command -v podman || command -v docker)}
 appimage=$(basename "$work"/packages/asya-mail-*-x86_64.AppImage)
-version=${appimage#my-mail-} version=${version%-x86_64.AppImage}
+version=${appimage#asya-mail-} version=${version%-x86_64.AppImage}
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]] || { echo "error: no version in the name $appimage" >&2; exit 1; }
 folder=asya-mail-$version-sources
 sources=$work/sources/$folder
 

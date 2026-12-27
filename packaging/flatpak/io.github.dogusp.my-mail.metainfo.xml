@@ -93,7 +93,7 @@
 
   <!-- Each release adds its own entry on top (DEVELOPMENT.md, Releases). -->
   <releases>
-    <release version="1.1.0" type="stable" date="2026-12-27">
+    <release version="1.1.0" type="stable" date="2026-12-28">
       <description>
         <p>my-mail is now called Asya Mail. Your mail, settings and sign-ins stay where they are.</p>
       </description>
