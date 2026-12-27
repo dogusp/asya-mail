@@ -22,6 +22,16 @@ SettingsPage {
         return true
     }
 
+    // The keyboard fell out of a row. It stays in the page, unless the user has gone somewhere else meanwhile, as with `Esc`.
+    function holdKeyboard() {
+        const now = page.Window.activeFocusItem
+        let around = page as Item
+        while (around && around !== now)
+            around = around.parent
+        if (!now || !now.visible || around)
+            choose.forceActiveFocus(Qt.OtherFocusReason)
+    }
+
     title: "Import and export"
     Component.onCompleted: page.files.refresh()
 
@@ -92,7 +102,7 @@ SettingsPage {
                 width: parent?.width ?? 0
                 last: index === rows.count - 1
                 onActed: (id) => page.files.actOn(key, id)
-                onFocusLost: Qt.callLater(() => choose.forceActiveFocus(Qt.OtherFocusReason))
+                onFocusLost: Qt.callLater(page.holdKeyboard)
             }
         }
     }

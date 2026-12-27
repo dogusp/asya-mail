@@ -1342,6 +1342,31 @@ TestCase {
         tryVerify(() => h.dialog.opened && insideOf(window.activeFocusItem, h.dialog))
     }
 
+    // `Esc` twice and Settings at once again, all while the card still fades: the row that opened the card doesn't take the keyboard.
+    function test_settings_opened_again_while_a_card_fades_keeps_the_keyboard() {
+        const h = make()
+        openFromKeyboard(h)
+        h.dialog.openAccount("a2", true)
+        const calendar = text => [h.accountPage.row("calendar", "Calendar", "dav.example.org", { button: text })]
+        h.accountPage.rows = calendar("Change…")
+        findChild(h.dialog.page, "change-calendar").forceActiveFocus(Qt.TabFocusReason)
+        keyClick(Qt.Key_Space)
+        h.dialog.beside.show("password")
+        tryVerify(() => h.dialog.besideDialog.opened)
+        h.accountPage.rows = calendar("")
+        h.dialog.beside.shown = false
+        tryVerify(() => h.dialog.besideDialog.keeper.leaving)
+        h.accountPage.rows = calendar("Change…")
+        h.dialog.close()
+        h.dialog.openFromKeyboard()
+        verify(h.dialog.besideDialog.visible && h.dialog.engaged)
+        const navigation = findChild(h.dialog.contentItem, "settingsNavigation")
+        navigation.forceActiveFocus(Qt.TabFocusReason)
+        tryVerify(() => !h.dialog.besideDialog.visible)
+        wait(50)
+        verify(navigation.activeFocus)
+    }
+
     // An account with a password asks for one, not for a sign-in.
     function test_the_word_of_an_account_with_a_password() {
         const h = make()

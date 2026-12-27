@@ -77,6 +77,8 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
   that build was green; nobody writes "works" before. Live tests against the test accounts come at the end, before the release.
   CI runs the whole suite on every push, in another environment: nobody waits for it, a red CI is fixed first. This goes into
   every agent's brief.
+- **No stress tests** (the owner's permanent rule, 2026-12-27): a test runs once, and when it passes the work goes on. No loops, no repeats by the
+  hundred, no many copies side by side to load the computer. A test that falls only now and then is understood from its log and the code, mended, and run once.
 - **On the computer's own screen** (the owner's permanent rule, 2026-12-25): every test that opens the application, and every run to look at
   it, happens on the screen of this computer, where the owner can watch, never on a hidden one. The tests with a desk of their own keep their
   private keyring, bus, folders and keys, and show it as a window there: `MY_MAIL_SCREEN=$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY`. Only what has no

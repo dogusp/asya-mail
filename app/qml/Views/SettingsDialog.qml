@@ -378,6 +378,7 @@ Dialog {
         row.controlItem?.forceActiveFocus(reason)
     }
 
+    onEngagedChanged: if (!engaged) besidePopup.askedBy = ""
     onOpened: {
         Qt.callLater(dialog.showPendingAccount)
         Qt.callLater(dialog.showPendingSetting)
@@ -758,9 +759,10 @@ Dialog {
         property string askedBy: ""
 
         beside: dialog.beside
-        // `Esc` twice: Settings fades by now, and the keyboard is behind it already.
+        // `Esc` twice: Settings fades by now, and the keyboard is behind it already. Opened once more before this one is gone, it has a
+        // place of its own for the keyboard.
         onClosed: {
-            if (dialog.engaged)
+            if (dialog.engaged && askedBy.length > 0)
                 (dialog.page as SettingsAccount)?.returnTo(askedBy)
         }
     }

@@ -166,6 +166,18 @@ TestCase {
         tryVerify(() => findChild(host, "chooseFiles").activeFocus)
     }
 
+    // `Esc` in the moment in which the button goes: the keyboard is with the messages by then, and stays there.
+    function test_a_row_that_changes_leaves_the_keyboard_where_the_user_took_it() {
+        const host = makePage([running])
+        const outside = createTemporaryQmlObject("import QtQuick; Item { width: 10; height: 10 }", host.parent)
+        findChild(host, "filesAct-pause").forceActiveFocus(Qt.TabFocusReason)
+        MailFiles.put("rows", [Object.assign({}, running, { buttons: [] })])
+        outside.forceActiveFocus(Qt.OtherFocusReason)
+        wait(50)
+        verify(outside.activeFocus)
+        verify(!findChild(host, "chooseFiles").activeFocus)
+    }
+
     // The button with the keyboard went, and the row's first one has it: a quick second press was not meant for that.
     function test_a_quick_second_press_does_nothing_to_a_row_that_changed() {
         const host = makePage([Object.assign({}, running, { buttons: [MailFiles.button("go-on", "Go on"), MailFiles.button("stop", "Stop here")] })])
