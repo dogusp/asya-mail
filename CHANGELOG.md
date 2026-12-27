@@ -27,6 +27,11 @@ macOS warn before the first start, as the packages are not signed: the
 - What stays as it was, so that nothing is lost: the folders your mail is in, the entries in your keyring, and the Flatpak's id,
   `io.github.dogusp.my-mail`.
 
+### Security
+
+- **Linux:** another program on your desktop could cut the connection to your keyring and to notifications with one odd message, until the next start
+  (RUSTSEC-2026-0724, in the library `zbus`). It can't any more. Your mail and passwords were not open to anybody by it.
+
 ## [1.0.0] - 2026-12-27
 
 The first release: mail, calendar and contacts for Microsoft 365, Outlook.com, Gmail and Google Workspace, Yahoo,
