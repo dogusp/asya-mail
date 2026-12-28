@@ -78,7 +78,7 @@ fn part(id: &str, verb: &str, url: &str) -> Value {
         "id": id,
         "method": verb,
         "url": url,
-        "headers": {"Prefer": "IdType=\"ImmutableId\", return=minimal"},
+        "headers": {"Prefer": "IdType=\"ImmutableId\""},
     });
     if let Some(before) = id.parse::<usize>().unwrap().checked_sub(1) {
         part["dependsOn"] = value!([before.to_string()]);

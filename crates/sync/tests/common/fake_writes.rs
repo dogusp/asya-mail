@@ -141,17 +141,20 @@ impl State {
                     one["method"].as_str().unwrap(),
                     one["url"].as_str().unwrap(),
                 );
+                let prefer = one["headers"]["Prefer"].as_str().unwrap();
                 assert!(
-                    one["headers"]["Prefer"]
-                        .as_str()
-                        .unwrap()
-                        .contains("ImmutableId"),
+                    prefer.contains("ImmutableId"),
                     "ids that do not change when a message moves"
                 );
+                // As Microsoft does it: only a change that answers with the message may ask for less.
+                let answers =
+                    method == "PATCH" || (method == "POST" && !url.ends_with("/permanentDelete"));
                 let depends = one["dependsOn"].as_array().into_iter().flatten();
                 let is_done = |id: &Value| matches!(statuses.get(id), Some(200..=299));
                 let (status, body) = if !depends.into_iter().all(is_done) {
                     refused(424, "FailedDependency")
+                } else if !answers && prefer.contains("return=") {
+                    refused(405, "ReturnPreferHeaderNotAllowed")
                 } else if method == "GET" {
                     self.find(url)
                 } else {

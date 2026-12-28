@@ -39,8 +39,10 @@ use crate::folders::FolderId;
 use crate::messages::MessageId;
 use crate::tokens::AccessTokens;
 
-/// `Prefer` for every request of the batch: nobody reads the answers.
-const QUIET: &str = "IdType=\"ImmutableId\", return=minimal";
+/// `Prefer` for every request of the batch: ids that stay when a message moves, and nothing else. With `return=minimal` beside it, which
+/// the other actions send, Microsoft refuses the batch's requests (HTTP 405, `ReturnPreferHeaderNotAllowed`; seen with a real mailbox on
+/// 2026-12-28).
+const IDS: &str = "IdType=\"ImmutableId\"";
 /// How many steps of a way are walked down again: with the thing itself and its deletion, a full batch.
 /// Of a longer way, the steps nearest to the thing.
 const MAX_STEPS: usize = crate::batch::MAX_PARTS - 2;
@@ -112,7 +114,7 @@ impl<T: AccessTokens> GraphClient<T> {
                     .endpoint
                     .relative(&self.me(segments.iter().copied()))
             ),
-            prefer: QUIET,
+            prefer: IDS,
             body: None,
             repeat: Repeat::Checked,
         };

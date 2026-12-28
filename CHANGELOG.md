@@ -23,6 +23,11 @@ Mail once.
 
 - The scroll bars are thinner and quieter. They grow when the pointer is on them, and no longer touch the numbers beside the folders.
 
+### Fixed
+
+- **Microsoft:** deleting messages for good and emptying Deleted Items failed with "Couldn't delete 3 messages. They're back as they were." Microsoft turned
+  the request away.
+
 ## [1.1.0] - 2026-12-28
 
 **my-mail is now called Asya Mail.** It is the same program with a new name. Your accounts, mail, settings, keys and sign-ins stay where they are.

@@ -452,6 +452,7 @@ accounts).
   once more through its parent: `GET /mailFolders/{bin}/childFolders/{folder}`, …,
   `GET /mailFolders/{folder}/messages/{id}`, then `POST` of the same address with `/permanentDelete`. So a
   message, or a folder above it, that has gone somewhere else since the look is not deleted.
+  These requests never carry `Prefer: return=minimal`: Microsoft refuses them with it (405, `ReturnPreferHeaderNotAllowed`, seen 2026-12-28).
   An empty folder goes with a plain `DELETE` of its address, not with `permanentDelete` (decided 2026-12-23).
   Both remove the folder for good, but `permanentDelete` also "removes its items from the user's mailbox", and mail
   that came in after the look was never asked about. Exchange documents that a folder deleted inside Deleted Items
