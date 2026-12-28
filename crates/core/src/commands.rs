@@ -934,6 +934,8 @@ pub struct FavouriteRow {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[allow(clippy::struct_excessive_bools)] // Independent facts, each about one line of the menu.
 pub struct AccountRow {
+    /// Its folders can be hidden and shown: not in the strip, and not where it is shown alone.
+    pub foldable: bool,
     /// Its folders are shown.
     pub expanded: bool,
     /// Something in them is unread.
@@ -988,20 +990,29 @@ pub fn pane_menu(row: &PaneRow<'_>, offered: impl Fn(CommandId) -> bool) -> Vec<
             PaneLine::of(0, C::MarkAllRead).when(unread > 0),
             PaneLine::new(1, pane::ACCOUNT_SETTINGS, "Account settings…", ""),
         ],
-        PaneRow::Account(account) => vec![
-            if account.expanded {
+        PaneRow::Account(account) => {
+            let fold = if account.expanded {
                 PaneLine::new(0, pane::COLLAPSE, "Collapse", "Left")
             } else {
                 PaneLine::new(0, pane::EXPAND, "Expand", "Right")
-            },
-            PaneLine::of(0, C::MarkAllRead).when(account.unread),
-            new_folder("New folder…".to_owned()).when(account.has_folders),
-            PaneLine::new(1, pane::AUTOMATIC_REPLIES, "Automatic replies…", ""),
-            PaneLine::new(1, pane::SIGN_IN_AGAIN, "Sign in again", "").when(account.needs_sign_in),
-            move_up(2, account.first),
-            move_down(2, account.last),
-            PaneLine::new(3, pane::ACCOUNT_SETTINGS, "Account settings…", ""),
-        ],
+            };
+            let lines = [
+                PaneLine::of(0, C::MarkAllRead).when(account.unread),
+                new_folder("New folder…".to_owned()).when(account.has_folders),
+                PaneLine::new(1, pane::AUTOMATIC_REPLIES, "Automatic replies…", ""),
+                PaneLine::new(1, pane::SIGN_IN_AGAIN, "Sign in again", "")
+                    .when(account.needs_sign_in),
+                move_up(2, account.first),
+                move_down(2, account.last),
+                PaneLine::new(3, pane::ACCOUNT_SETTINGS, "Account settings…", ""),
+            ];
+            account
+                .foldable
+                .then_some(fold)
+                .into_iter()
+                .chain(lines)
+                .collect()
+        }
         PaneRow::Space(account) => account
             .map(|name| new_folder(format!("New folder in {name}…")))
             .into_iter()
@@ -1769,6 +1780,7 @@ mod tests {
         let empty = junk.iter().find(|line| line.id == "empty-folder").unwrap();
         assert!(empty.destructive);
         let account = AccountRow {
+            foldable: true,
             has_folders: true,
             unread: true,
             first: true,
@@ -1788,6 +1800,7 @@ mod tests {
             ]
         );
         let open = AccountRow {
+            foldable: true,
             expanded: true,
             needs_sign_in: true,
             last: true,
@@ -1806,6 +1819,13 @@ mod tests {
                 (3, "account-settings", true)
             ]
         );
+        let alone = AccountRow {
+            foldable: false,
+            ..open
+        };
+        let lines = menu(PaneRow::Account(alone));
+        assert_eq!(lines[0].id, "mark-all-read");
+        assert_eq!(lines.len(), 7);
         let space = menu(PaneRow::Space(Some("Work")));
         assert_eq!(space[0].text, "New folder in Work…");
         assert_eq!(space[0].keys, command(CommandId::NewFolder).shown_keys());

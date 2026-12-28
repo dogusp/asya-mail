@@ -1,12 +1,12 @@
 //! What the `Folders` model shows: the favourites, then each account with its folders, without what
-//! is collapsed; which of them is open; and what its invokables ask of the core. Plain Rust,
+//! is collapsed, or one account alone (DESIGN §3.49); which of them is open; and what its invokables ask of the core. Plain Rust,
 //! tested without Qt; the `QObject` replays the changes on the model (ARCHITECTURE §9.3).
 
 use std::collections::HashMap;
 
 use my_mail_core::{
-    AccountId, CountShown, Event, FolderId, FolderRole, LabelId, ListScope, MailCommand, MailEvent,
-    PaneRow, category_colour_id, nest,
+    AccountId, AccountSummary, CountShown, Event, FolderId, FolderRole, LabelId, ListScope,
+    MailCommand, MailEvent, PaneRow, category_colour_id, nest,
 };
 
 use super::list_rows::common;
@@ -70,7 +70,8 @@ pub(crate) struct Row {
     pub(crate) key: Key,
     pub(crate) kind: &'static str,
     pub(crate) name: String,
-    pub(crate) provider: &'static str,
+    /// Whose service an account is at; the address of the one that is shown alone.
+    pub(crate) provider: String,
     /// The colour of a label's dot; empty without one.
     pub(crate) colour: &'static str,
     pub(crate) depth: i32,
@@ -102,6 +103,8 @@ pub(crate) enum Effect {
     Open(ListScope),
     /// Show the outbox in its place.
     OpenOutbox,
+    /// The window shows this account alone now, or all of them.
+    Choose(Option<AccountId>),
     /// Another folder was opened from elsewhere: the keys go to it.
     Reveal,
 }
@@ -123,6 +126,12 @@ pub(crate) struct FoldersView {
     outbox: (usize, usize),
     /// The outbox stands in the place of the list.
     outbox_shown: bool,
+    /// The account the user wants to see alone, whether it is there or not.
+    chosen: Option<AccountId>,
+    /// The one that was shown alone when that was looked at last.
+    was_alone: Option<AccountId>,
+    /// Messages are dragged, and this account's folders are shown for them. The list stays.
+    peeked: Option<AccountId>,
 }
 
 impl FoldersView {
@@ -137,7 +146,78 @@ impl FoldersView {
         if self.gone() {
             self.open = None;
         }
-        self.start()
+        let mut effects = self.follow();
+        effects.extend(self.start());
+        effects
+    }
+
+    /// The account that is shown alone.
+    pub(crate) fn alone(&self) -> Option<AccountId> {
+        self.data.alone(self.chosen)
+    }
+
+    /// The setting says this. The list stays when it is that account's, or when all are shown.
+    pub(crate) fn set_chosen(&mut self, chosen: Option<AccountId>) -> Vec<Effect> {
+        self.chosen = chosen;
+        self.follow()
+    }
+
+    /// The user chose an account in the strip, or all of them: its Inbox opens, or that of all.
+    pub(crate) fn choose(&mut self, chosen: Option<AccountId>) -> Vec<Effect> {
+        if self.alone() == chosen {
+            return Vec::new();
+        }
+        self.chosen = chosen;
+        let mut effects = vec![Effect::Choose(chosen)];
+        if chosen.is_some() {
+            effects.extend(self.follow());
+        } else {
+            self.was_alone = None;
+            effects.extend(self.opened(Key::AllInboxes));
+            effects.push(Effect::Reveal);
+        }
+        effects
+    }
+
+    /// Another account is shown alone than before: its Inbox opens, unless something of it is open.
+    fn follow(&mut self) -> Vec<Effect> {
+        let alone = self.alone();
+        if std::mem::replace(&mut self.was_alone, alone) == alone {
+            return Vec::new();
+        }
+        let Some(account) = alone else {
+            return Vec::new();
+        };
+        let open = self.open.and_then(Key::scope);
+        if open.and_then(|scope| self.data.account_of(scope)) == Some(account) {
+            return Vec::new();
+        }
+        self.awaited = Some(account);
+        self.open_inbox_of(account)
+    }
+
+    /// Messages are dragged over an account in the strip, or not any more.
+    pub(crate) fn peek(&mut self, account: Option<AccountId>) {
+        self.peeked = account.filter(|account| self.data.account(*account).is_some());
+    }
+
+    /// Opens what `key` stands for. What is of another account than the one that is shown alone brings that one, and what is of all
+    /// accounts brings all of them.
+    fn opened(&mut self, key: Key) -> Vec<Effect> {
+        let Some(scope) = key.scope() else {
+            return Vec::new();
+        };
+        self.awaited = None;
+        self.open = Some(key);
+        let mut effects = Vec::new();
+        let account = self.data.account_of(scope);
+        if self.alone().is_some_and(|alone| account != Some(alone)) {
+            self.chosen = account;
+            self.was_alone = account;
+            effects.push(Effect::Choose(account));
+        }
+        effects.push(Effect::Open(scope));
+        effects
     }
 
     /// Forgets what the user turned once the core says the same, or has said otherwise twice: the
@@ -186,17 +266,26 @@ impl FoldersView {
         if self.open.is_some() {
             return Vec::new();
         }
-        for account in self.data.accounts() {
-            if self.data.tree(account.id).is_none() {
+        for account in self.on_screen() {
+            if self.data.tree(account).is_none() {
                 return Vec::new();
             }
-            if let Some(inbox) = self.data.inbox(account.id) {
+            if let Some(inbox) = self.data.inbox(account) {
                 let id = inbox.id;
-                self.open = Some(Key::Folder(id));
-                return vec![Effect::Open(ListScope::Folder(id)), Effect::Reveal];
+                let mut effects = self.opened(Key::Folder(id));
+                effects.push(Effect::Reveal);
+                return effects;
             }
         }
         Vec::new()
+    }
+
+    /// The accounts that are shown: all of them, or one alone.
+    fn on_screen(&self) -> Vec<AccountId> {
+        self.alone().map_or_else(
+            || self.data.accounts().iter().map(|one| one.id).collect(),
+            |alone| vec![alone],
+        )
     }
 
     /// The list that was open is closed: its folder is gone.
@@ -215,7 +304,7 @@ impl FoldersView {
             .open
             .and_then(Key::scope)
             .and_then(|scope| self.data.account_of(scope));
-        let others = self.data.accounts().iter().map(|account| account.id);
+        let others = self.on_screen();
         let Some(inbox) = here
             .into_iter()
             .chain(others)
@@ -224,9 +313,9 @@ impl FoldersView {
             return Vec::new();
         };
         let id = inbox.id;
-        self.awaited = None;
-        self.open = Some(Key::Folder(id));
-        vec![Effect::Open(ListScope::Folder(id)), Effect::Reveal]
+        let mut effects = self.opened(Key::Folder(id));
+        effects.push(Effect::Reveal);
+        effects
     }
 
     /// The user added this account, or went to it from the sign-in card: its Inbox opens, now or
@@ -250,9 +339,9 @@ impl FoldersView {
             (Some(scope), _) => vec![Effect::Open(scope)],
             (None, Some(account)) => self.open_inbox_of(account),
             (None, None) => {
-                self.awaited = None;
-                self.open = Some(Key::AllInboxes);
-                vec![Effect::Open(ListScope::AllInboxes), Effect::Reveal]
+                let mut effects = self.opened(Key::AllInboxes);
+                effects.push(Effect::Reveal);
+                effects
             }
         }
     }
@@ -261,17 +350,20 @@ impl FoldersView {
         let Some(id) = self.data.inbox(account).map(|inbox| inbox.id) else {
             return Vec::new();
         };
-        self.awaited = None;
-        self.open = Some(Key::Folder(id));
         let mut effects = self.set_expanded(Key::Account(account), true);
-        effects.extend([Effect::Open(ListScope::Folder(id)), Effect::Reveal]);
+        effects.extend(self.opened(Key::Folder(id)));
+        effects.push(Effect::Reveal);
         effects
     }
 
     /// A new folder's name is typed in a row of its own, which is on screen.
     pub(crate) fn name_new(&mut self, account: AccountId, parent: Option<FolderId>) -> Vec<Effect> {
         self.naming = Some((account, parent));
-        let mut effects = self.set_expanded(Key::Account(account), true);
+        let mut effects = Vec::new();
+        if self.alone().is_some_and(|alone| alone != account) {
+            effects.extend(self.choose(Some(account)));
+        }
+        effects.extend(self.set_expanded(Key::Account(account), true));
         if let Some(parent) = parent {
             effects.extend(self.uncover(parent));
             effects.extend(self.set_expanded(Key::Folder(parent), true));
@@ -347,12 +439,7 @@ impl FoldersView {
         if key == Key::Outbox {
             return vec![Effect::OpenOutbox];
         }
-        let Some(scope) = key.scope() else {
-            return Vec::new();
-        };
-        self.awaited = None;
-        self.open = Some(key);
-        vec![Effect::Open(scope)]
+        self.opened(key)
     }
 
     pub(crate) fn set_expanded(&mut self, key: Key, expanded: bool) -> Vec<Effect> {
@@ -368,7 +455,9 @@ impl FoldersView {
             }
             _ => return Vec::new(),
         };
-        if self.collapsed(row) != expanded {
+        // Shown alone it is open anyway, and stays among the others as it was.
+        let is_alone = matches!(row, PaneRow::Account(id) if self.alone() == Some(id));
+        if is_alone || self.collapsed(row) != expanded {
             return Vec::new();
         }
         let collapsed = !expanded;
@@ -423,10 +512,15 @@ impl FoldersView {
     /// The pane's rows as they are now.
     pub(crate) fn rows(&self) -> Vec<Row> {
         let mut rows = Vec::new();
-        self.add_favourites(&mut rows);
-        for account in self.data.accounts() {
+        let alone = self.peeked.or_else(|| self.alone());
+        if alone.is_none() {
+            self.add_favourites(&mut rows);
+        }
+        let shown = |account: &&AccountSummary| alone.is_none_or(|alone| alone == account.id);
+        for account in self.data.accounts().iter().filter(shown) {
             let tree = self.data.tree(account.id);
-            let collapsed = self.collapsed(PaneRow::Account(account.id));
+            let is_head = alone.is_some();
+            let collapsed = !is_head && self.collapsed(PaneRow::Account(account.id));
             let needs_sign_in = self.data.needs_sign_in(account.id);
             let name = self.data.name(account.id);
             let unread = tree.map_or(0, |tree| tree.collapsed_unread);
@@ -451,13 +545,21 @@ impl FoldersView {
             spoken.extend(count.spoken.clone());
             rows.push(Row {
                 name: name.to_owned(),
-                provider: provider(account.kind),
-                expandable: true,
+                kind: if is_head { "head" } else { "account" },
+                provider: if is_head {
+                    self.data.address_under(account.id)
+                } else {
+                    provider(account.kind).to_owned()
+                },
+                expandable: !is_head,
                 expanded: !collapsed,
                 needs_sign_in,
                 account: Some(account.id),
                 ..row(Key::Account(account.id), count, spoken.join(", "))
             });
+            if is_head {
+                rows.extend(self.outbox_row());
+            }
             if collapsed {
                 continue;
             }
@@ -518,15 +620,7 @@ impl FoldersView {
             let count = counted(shown, count, count);
             rows.push(named(key, name, count));
         }
-        let (all, needing) = self.outbox;
-        if all > 0 {
-            let all = u32::try_from(all).unwrap_or(u32::MAX);
-            let mut row = named(Key::Outbox, "Outbox", counted(CountShown::Total, all, all));
-            if needing > 0 {
-                row.spoken_name = format!("{}, {}", row.spoken_name, words::need_you(needing));
-            }
-            rows.push(row);
-        }
+        rows.extend(self.outbox_row());
         for folder in &favourites.folders {
             let count = counted(folder.role.count_shown(), folder.unread, folder.total);
             let account = self.data.name(folder.account);
@@ -537,6 +631,20 @@ impl FoldersView {
             row.account = Some(folder.account);
             rows.push(row);
         }
+    }
+
+    /// What waits to go out, of every account.
+    fn outbox_row(&self) -> Option<Row> {
+        let (all, needing) = self.outbox;
+        if all == 0 {
+            return None;
+        }
+        let all = u32::try_from(all).unwrap_or(u32::MAX);
+        let mut row = named(Key::Outbox, "Outbox", counted(CountShown::Total, all, all));
+        if needing > 0 {
+            row.spoken_name = format!("{}, {}", row.spoken_name, words::need_you(needing));
+        }
+        Some(row)
     }
 
     /// The labels the user wants to see here, nested as at Gmail (DESIGN §3.36).
@@ -645,7 +753,7 @@ fn row(key: Key, count: Count, spoken_name: String) -> Row {
         key,
         kind: key.kind(),
         name: String::new(),
-        provider: "",
+        provider: String::new(),
         colour: "",
         depth: 0,
         count: count.shown,
@@ -739,9 +847,7 @@ pub(crate) fn next(rows: &[Row], row: i32, step: i32) -> Option<usize> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{
-        AccountKind, AccountSummary, Activity, FavouriteFolder, FolderRole, FolderRow,
-    };
+    use my_mail_core::{AccountKind, Activity, FavouriteFolder, FolderRole, FolderRow};
 
     use super::super::mail_data::tests::{
         account, activity, favourites, folder, folder_id, label, labels_of, sync, tree,
@@ -1118,6 +1224,132 @@ mod tests {
         );
         // An account that is gone.
         assert_eq!(pane.view.show_inbox(Some(AccountId::random())), []);
+    }
+
+    fn opens(id: i64) -> Effect {
+        Effect::Open(ListScope::Folder(folder_id(id)))
+    }
+
+    #[test]
+    fn an_account_can_be_shown_alone() {
+        let mut pane = pane();
+        let (work, home) = (pane.work.id, pane.home.id);
+        // Folded before, which has no meaning here.
+        pane.view.set_expanded(Key::Account(home), false);
+        assert_eq!(
+            pane.view.choose(Some(home)),
+            [Effect::Choose(Some(home)), opens(20), Effect::Reveal]
+        );
+        let rows = pane.view.rows();
+        assert_eq!(names(&rows), ["Personal", "Inbox"]);
+        let head = &rows[0];
+        assert_eq!((head.kind, head.key), ("head", Key::Account(home)));
+        assert_eq!(head.provider, "alex@example.org");
+        assert!(!head.expandable && head.expanded && head.count.is_empty());
+        assert!(rows[1].current);
+        assert_eq!(pane.view.open_row(head.key), [], "it opens nothing");
+        assert_eq!(pane.view.choose(Some(home)), [], "it is");
+        // The setting comes back from the core, and changes nothing.
+        assert_eq!(pane.view.set_chosen(Some(home)), []);
+
+        assert_eq!(
+            pane.view.choose(Some(work)),
+            [Effect::Choose(Some(work)), opens(1), Effect::Reveal]
+        );
+        assert_eq!(names(&pane.view.rows())[..2], ["Work", "Inbox"]);
+        assert_eq!(
+            pane.view.choose(None),
+            [
+                Effect::Choose(None),
+                Effect::Open(ListScope::AllInboxes),
+                Effect::Reveal
+            ]
+        );
+        assert_eq!(names(&pane.view.rows())[0], "All inboxes");
+        assert_eq!(pane.view.alone(), None);
+    }
+
+    #[test]
+    fn what_is_open_elsewhere_brings_its_account() {
+        let mut pane = pane();
+        let (work, home) = (pane.work.id, pane.home.id);
+        pane.view.choose(Some(work));
+        // Within it nothing else changes.
+        assert_eq!(
+            pane.view.show_folder(folder_id(7)),
+            [opens(7), Effect::Reveal]
+        );
+        assert_eq!(
+            pane.view.show_folder(folder_id(20)),
+            [Effect::Choose(Some(home)), opens(20), Effect::Reveal]
+        );
+        assert_eq!(pane.view.alone(), Some(home));
+        assert_eq!(
+            pane.view.show_inbox(None),
+            [
+                Effect::Choose(None),
+                Effect::Open(ListScope::AllInboxes),
+                Effect::Reveal
+            ]
+        );
+        assert_eq!(pane.view.alone(), None);
+        pane.view.choose(Some(work));
+        assert_eq!(
+            pane.view.open_row(Key::Flagged),
+            [Effect::Choose(None), Effect::Open(ListScope::Flagged)]
+        );
+        // A folder of another account gets its name typed.
+        pane.view.choose(Some(work));
+        let effects = pane.view.name_new(home, None);
+        assert_eq!(effects[0], Effect::Choose(Some(home)));
+        assert!(
+            pane.view
+                .rows()
+                .iter()
+                .any(|row| matches!(row.key, Key::New(_)))
+        );
+    }
+
+    #[test]
+    fn the_setting_is_followed_when_the_accounts_come() {
+        let work = account(AccountKind::WorkOrSchool, "alex.morgan@example.com");
+        let home = account(AccountKind::Personal, "alex@example.org");
+        let mut view = FoldersView::default();
+        assert_eq!(view.set_chosen(Some(home.id)), []);
+        view.apply(&Event::Accounts(vec![work.clone(), home.clone()]));
+        // The other account's folders are here first, and it isn't the one.
+        assert_eq!(view.apply(&tree(&work, work_folders())), []);
+        assert_eq!(names(&view.rows()), ["Personal", "loading"]);
+        let theirs = tree(&home, vec![folder(20, "Inbox", FolderRole::Inbox, 3)]);
+        assert_eq!(view.apply(&theirs), [opens(20), Effect::Reveal]);
+        // It goes: all of what is left is shown, and there is an Inbox.
+        assert_eq!(
+            view.apply(&Event::Accounts(vec![work])),
+            [opens(1), Effect::Reveal]
+        );
+        assert_eq!(names(&view.rows())[0], "Work");
+        assert_eq!(view.alone(), None);
+    }
+
+    #[test]
+    fn the_outbox_stands_under_the_account_that_is_shown_alone() {
+        let mut pane = pane();
+        pane.view.set_outbox(2, 0);
+        pane.view.choose(Some(pane.home.id));
+        assert_eq!(names(&pane.view.rows()), ["Personal", "Outbox", "Inbox"]);
+    }
+
+    #[test]
+    fn messages_that_are_dragged_see_the_folders_of_an_account() {
+        let mut pane = pane();
+        pane.view.open_row(Key::Folder(folder_id(1)));
+        pane.view.peek(Some(pane.work.id));
+        assert_eq!(names(&pane.view.rows())[..2], ["Work", "Inbox"]);
+        assert_eq!(pane.view.alone(), None, "nothing was chosen");
+        pane.view.peek(None);
+        assert_eq!(names(&pane.view.rows())[0], "All inboxes");
+        pane.view.peek(Some(AccountId::random()));
+        assert_eq!(names(&pane.view.rows())[0], "All inboxes");
     }
 
     #[test]

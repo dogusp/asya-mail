@@ -670,6 +670,7 @@ fn listed(run: &mut Run, for_new: Option<i64>, sees: bool) {
     let mut calendars = run.logic.calendars.clone();
     for one in &mut calendars {
         one.offers.is_for_new = Some(one.id) == for_new.map(id);
+        one.offers.is_first = one.offers.is_for_new;
         one.rights.see_details = sees;
     }
     run.hear(CalendarEvent::Calendars(calendars));

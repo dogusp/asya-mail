@@ -44,10 +44,13 @@ Item {
     signal namingCancelled()
 
     readonly property bool account: kind === "account"
+    // The account whose calendars are shown alone.
+    readonly property bool head: kind === "head"
+    readonly property bool listed: !account && !head
     readonly property real gapAbove: account && index > 0 ? Theme.accountGap : 0
     readonly property alias body: rowBody
 
-    implicitHeight: gapAbove + Theme.calendarRow + (rename ? Math.max(0, rename.implicitHeight - Theme.calendarRow) : 0)
+    implicitHeight: gapAbove + rowBody.height + (rename ? Math.max(0, rename.implicitHeight - Theme.calendarRow) : 0)
 
     Item {
         id: rowBody
@@ -55,13 +58,25 @@ Item {
         objectName: "calendarRowBody"
         y: row.gapAbove
         width: parent.width
-        height: Theme.calendarRow
+        height: row.head ? accountHead.implicitHeight : Theme.calendarRow
 
         Rectangle {
             anchors.fill: parent
             radius: Theme.radiusControl
-            visible: hover.hovered
+            visible: hover.hovered && !row.head
             color: press.pressed ? Theme.press : Theme.hover
+        }
+        AccountHead {
+            id: accountHead
+
+            objectName: "calendarHead"
+            visible: row.head
+            width: parent.width
+            name: row.head ? row.name : ""
+            address: row.head ? row.provider : ""
+            needsSignIn: row.head && row.needsSignIn
+            cursor: row.cursor
+            onSignInRequested: row.signInRequested()
         }
         ActionsDropMark {
             anchors.fill: parent
@@ -84,7 +99,7 @@ Item {
             objectName: "calendarRowWarning"
             x: chevron.x + Theme.iconSm + Theme.space10
             anchors.verticalCenter: parent.verticalCenter
-            glyph: row.needsSignIn ? "warning" : ""
+            glyph: row.needsSignIn && !row.head ? "warning" : ""
             size: Theme.iconRow
             color: Theme.warning
         }
@@ -92,7 +107,7 @@ Item {
             id: box
 
             objectName: "calendarCheck"
-            visible: !row.account
+            visible: row.listed
             x: Theme.space10
             anchors.verticalCenter: parent.verticalCenter
             value: row.shown ? CheckMark.On : CheckMark.Off
@@ -101,7 +116,7 @@ Item {
             id: sign
 
             objectName: "calendarRowSign"
-            visible: !row.account
+            visible: row.listed
             x: box.x + box.width + Theme.space8
             anchors.verticalCenter: parent.verticalCenter
             shape: row.shape
@@ -112,7 +127,7 @@ Item {
             id: nameLabel
 
             objectName: "calendarName"
-            visible: !row.naming
+            visible: !row.naming && !row.head
             x: !row.account ? sign.x + sign.width + Theme.space8
              : row.needsSignIn ? warning.x + warning.width + Theme.space10 : warning.x
             width: Math.max(0, trailing.x - x - (trailing.width > 0 ? Theme.space10 : 0))
@@ -130,6 +145,7 @@ Item {
         Row {
             id: trailing
 
+            visible: !row.head
             anchors.right: parent.right
             anchors.rightMargin: Theme.space10
             anchors.verticalCenter: parent.verticalCenter
@@ -218,7 +234,7 @@ Item {
         TapHandler {
             id: press
 
-            onTapped: row.pressed()
+            onTapped: if (!row.head) row.pressed()
         }
         TapHandler {
             acceptedButtons: Qt.RightButton
@@ -228,12 +244,12 @@ Item {
 
     Accessible.role: Accessible.TreeItem
     Accessible.name: spokenName
-    Accessible.checkable: !account
-    Accessible.checked: !account && shown
+    Accessible.checkable: listed
+    Accessible.checked: listed && shown
     Accessible.expandable: account && expandable
     Accessible.expanded: account && expanded
     Accessible.focusable: true
     Accessible.focused: cursor && focusShown
-    Accessible.onPressAction: pressed()
-    Accessible.onToggleAction: pressed()
+    Accessible.onPressAction: if (!head) pressed()
+    Accessible.onToggleAction: if (!head) pressed()
 }

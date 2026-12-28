@@ -157,6 +157,14 @@ QtObject {
     function runOnRow(command: string, row: int) {
         record("runOnRow " + command + " " + row)
     }
+    function accountEntries(accountId: string): var {
+        return [entry(0, "mark-all-read", "Mark all as read", ""), entry(1, "account-settings", "Account settings", "")]
+    }
+
+    function runOnAccount(command: string, accountId: string) {
+        record("runOnAccount " + command + " " + accountId)
+    }
+
     function runOnFolder(command: string, row: int) {
         record("runOnFolder " + command + " " + row)
     }

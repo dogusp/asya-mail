@@ -59,6 +59,7 @@ fn one(raw: i64, account: AccountId, name: &str) -> ListedCalendar {
         rights: ALL,
         offers: Offers {
             is_for_new: false,
+            is_first: false,
             rename: true,
             delete: Removal::Yes,
         },
@@ -71,6 +72,7 @@ impl Run {
         let home = account(AccountKind::Personal, "alex@example.org");
         let offers = |rename, delete| Offers {
             is_for_new: false,
+            is_first: false,
             rename,
             delete,
         };
@@ -79,6 +81,7 @@ impl Run {
                 is_main: true,
                 offers: Offers {
                     is_for_new: true,
+                    is_first: true,
                     ..offers(true, Removal::Main)
                 },
                 ..one(1, work.id, "Calendar")
@@ -214,7 +217,7 @@ fn each_account_has_its_calendars() {
     let lines = run.view.lines();
     let account = &lines[0];
     assert_eq!(
-        (account.kind, account.provider),
+        (account.kind, account.provider.as_str()),
         ("account", "Microsoft 365")
     );
     assert_eq!(account.spoken_name, "Work, Microsoft 365");
@@ -242,6 +245,45 @@ fn each_account_has_its_calendars() {
     run.listed.retain(|one| one.account != home);
     run.list();
     assert_eq!(run.names().len(), 5);
+}
+
+#[test]
+fn one_account_can_be_shown_alone() {
+    let mut run = Run::new();
+    let (work, home) = (run.work, run.home);
+    run.view.set_expanded(5, false);
+    run.view.set_chosen(Some(home));
+    let lines = run.view.lines();
+    assert_eq!(
+        run.names(),
+        ["Personal", "Calendar"],
+        "folded before or not"
+    );
+    assert_eq!(lines[0].kind, "head");
+    assert_eq!(lines[0].provider, "alex@example.org");
+    assert!(lines[0].expanded);
+    // Its row has the menu it always has.
+    assert_eq!(run.menu(0)[0].0, "new");
+    // A calendar of another account is wanted: that one is shown then.
+    run.view.take_effects();
+    run.view.go_to(id(2));
+    assert_eq!(
+        run.view.take_effects(),
+        [Effect::Choose(work), Effect::Reveal(2)]
+    );
+    assert_eq!(run.names()[0], "Work");
+    run.view.go_to(id(1));
+    assert_eq!(run.view.take_effects(), [Effect::Reveal(1)]);
+    // An account without a calendar still says which one it is.
+    run.listed.retain(|one| one.account != work);
+    run.list();
+    assert_eq!(run.names(), ["Work"]);
+    // One that is gone is not waited for.
+    run.view.set_chosen(Some(AccountId::random()));
+    assert_eq!(run.names(), ["Personal"]);
+    run.view.set_chosen(None);
+    run.view.set_expanded(0, true);
+    assert_eq!(run.names(), ["Personal", "Calendar"]);
 }
 
 #[test]

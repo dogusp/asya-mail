@@ -1052,6 +1052,30 @@ TestCase {
         tryCompare(view, "contentY", 0)
     }
 
+    Component { id: spyComponent; SignalSpy {} }
+
+    function test_an_account_s_calendars_stand_alone_under_its_name() {
+        const host = whole("fillWorkWeek")
+        host.calendars.setProperty(0, "kind", "head")
+        host.calendars.setProperty(0, "provider", "alex@example.com")
+        host.calendars.setProperty(0, "expandable", false)
+        const row = part(host.pane, "calendarRow0")
+        const head = part(row, "calendarHead")
+        tryVerify(() => head.visible && row.height >= head.implicitHeight)
+        compare([part(head, "headName").text, part(head, "headAddress").text], ["Work", "alex@example.com"])
+        verify(!part(row, "calendarCheck").visible && !part(row, "calendarName").visible)
+        verify(!row.Accessible.checkable)
+        host.calendars.calls = []
+        mouseClick(part(row, "calendarRowBody"))
+        compare(host.calendars.calls, [])
+        host.calendars.setProperty(0, "needsSignIn", true)
+        const asked = createTemporaryObject(spyComponent, testCase, { target: row, signalName: "signInRequested" })
+        tryVerify(() => part(head, "headSignIn").visible && row.height >= head.implicitHeight)
+        waitForRendering(host)
+        mouseClick(part(head, "headSignIn"))
+        compare(asked.count, 1)
+    }
+
     function test_the_calendars_are_one_stop() {
         const host = whole("fillWorkWeek")
         host.pane.focusCalendars(Qt.TabFocusReason)

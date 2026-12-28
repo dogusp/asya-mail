@@ -46,8 +46,9 @@ pub(crate) struct Choice {
 pub(crate) struct PaneRow {
     pub(crate) key: Key,
     pub(crate) account: Option<AccountId>,
+    /// What is under it can be hidden.
+    pub(crate) foldable: bool,
     pub(crate) expanded: bool,
-    pub(crate) needs_sign_in: bool,
 }
 
 /// The open list, as far as it decides what can be done.
@@ -127,6 +128,8 @@ pub(crate) struct Acting {
     pub(crate) chooses_for: Option<AccountId>,
     /// The rows of the folder pane.
     pub(crate) pane: Vec<PaneRow>,
+    /// The account the window shows alone.
+    pub(crate) alone: Option<AccountId>,
     /// The first row of the list that is held, and what the quick actions ask of it and each after it.
     pub(crate) rows: (usize, Vec<RowMarks>),
 }
@@ -558,7 +561,7 @@ impl Acting {
     }
 
     /// The account a new folder or category goes to: that of the selection, else that of the open
-    /// folder, else the first.
+    /// folder, else the one that is shown alone, else the first.
     pub(crate) fn account(&self, of_selection: bool) -> Option<AccountId> {
         let selected = of_selection.then_some(self.facts.account).flatten();
         let open = || {
@@ -567,7 +570,7 @@ impl Acting {
                 .and_then(|scope| self.data.account_of(scope))
         };
         let first = || self.data.accounts().first().map(|account| account.id);
-        selected.or_else(open).or_else(first)
+        selected.or_else(open).or(self.alone).or_else(first)
     }
 
     /// The folder a row of the pane stands for.
@@ -639,6 +642,13 @@ impl Acting {
         let takes =
             self.choice.selection.is_some() && takes_drop(&self.facts, folder, account, snoozed);
         takes.then_some(folder)
+    }
+
+    /// Whether folders of this account can take the selected messages, which are all of it.
+    pub(crate) fn could_take(&self, account: AccountId) -> bool {
+        self.choice.selection.is_some()
+            && self.facts.messages > 0
+            && self.facts.account == Some(account)
     }
 
     /// What the quick actions of a row of the list go by.
@@ -726,8 +736,8 @@ pub(crate) mod tests {
         let row = |key, account: &AccountSummary| PaneRow {
             key,
             account: Some(account.id),
+            foldable: true,
             expanded: false,
-            needs_sign_in: false,
         };
         acting.pane = vec![
             PaneRow {
@@ -1155,6 +1165,21 @@ pub(crate) mod tests {
         }
     }
 
+    #[test]
+    fn new_mail_goes_from_the_account_that_is_shown_alone() {
+        let (mut acting, work, home) = acting();
+        acting.list.scope = Some(ListScope::AllInboxes);
+        assert_eq!(acting.account(false), Some(work.id));
+        acting.alone = Some(home.id);
+        assert_eq!(acting.account(false), Some(home.id));
+        // What is selected says it better.
+        choose(&mut acting, work.id, 1, 1);
+        assert_eq!(acting.account(true), Some(work.id));
+        assert!(acting.could_take(work.id) && !acting.could_take(home.id));
+        acting.choose(Choice::default());
+        assert!(!acting.could_take(work.id));
+    }
+
     /// Personal as Gmail, with the labels Travel (31) and Receipts (32); its Travel is open.
     pub(crate) fn with_labels() -> (Acting, AccountSummary) {
         let (mut acting, _, home) = acting();
@@ -1168,8 +1193,8 @@ pub(crate) mod tests {
         let row = PaneRow {
             key: Key::Label(label_id(31)),
             account: Some(home.id),
+            foldable: true,
             expanded: false,
-            needs_sign_in: false,
         };
         acting.pane.push(row);
         (acting, home)

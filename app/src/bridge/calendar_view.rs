@@ -35,7 +35,7 @@ const DAY_MINUTES: u16 = 1_440;
 #[allow(clippy::struct_excessive_bools, reason = "each is a fact of its own")]
 pub(crate) struct Face {
     pub(crate) state: &'static str,
-    pub(crate) page_title: &'static str,
+    pub(crate) page_title: String,
     pub(crate) page_note: String,
     pub(crate) page_action: &'static str,
     pub(crate) view: &'static str,
@@ -161,6 +161,8 @@ pub(crate) enum Effect {
     ShowWhat(i64),
     SignIn(AccountId),
     AddAccount,
+    /// All accounts are shown: what was come for is not of the one that was shown alone.
+    ShowAll,
 }
 
 /// What a press on the grid began.
@@ -175,6 +177,8 @@ struct Pull {
 #[derive(Debug)]
 pub(crate) struct CalendarLogic {
     data: MailData,
+    /// The account the user wants to see alone, whether it is there or not.
+    alone: Option<AccountId>,
     names: Names,
     shown: Option<Box<ShownView>>,
     /// The pieces of `shown`, the chosen one marked, and the place of the one the keys are on.
@@ -211,6 +215,7 @@ impl Default for CalendarLogic {
     fn default() -> Self {
         Self {
             data: MailData::default(),
+            alone: None,
             names: Names::default(),
             shown: None,
             pieces: Vec::new(),
@@ -241,6 +246,11 @@ fn whole(count: usize) -> i32 {
 }
 
 impl CalendarLogic {
+    /// The account the user wants to see alone, as the setting says it.
+    pub(crate) fn set_alone(&mut self, account: Option<AccountId>) {
+        self.alone = account;
+    }
+
     pub(crate) fn take_effects(&mut self) -> Vec<Effect> {
         std::mem::take(&mut self.effects)
     }
@@ -288,6 +298,15 @@ impl CalendarLogic {
                 if view.request == self.request
                     && let Some((key, day)) = self.came_for.take()
                 {
+                    // It is of another account than the one that is shown alone: the core tells the view again, with all of them.
+                    if view.known != Known::Loading
+                        && self.data.alone(self.alone).is_some()
+                        && !view.rows.iter().any(|row| row.key == key)
+                    {
+                        self.alone = None;
+                        self.effects.push(Effect::ShowAll);
+                        self.came_for = Some((key.clone(), day));
+                    }
                     self.send(CalendarCommand::Point(Pointed::Event { key, day }));
                 }
                 self.forbidden_told();
@@ -538,7 +557,7 @@ impl CalendarLogic {
             Known::Current | Known::AsOf { .. } => face.state = "ready",
             Known::Unavailable { offline } => {
                 face.state = "offline";
-                face.page_title = "Your calendar isn't on this computer yet";
+                "Your calendar isn't on this computer yet".clone_into(&mut face.page_title);
                 (face.page_note, face.page_action) = if offline {
                     ("It loads when you're back online.".to_owned(), "Try again")
                 } else {
@@ -547,7 +566,10 @@ impl CalendarLogic {
             }
             Known::NoCalendar => {
                 face.state = "none";
-                face.page_title = "None of your accounts has a calendar";
+                face.page_title = match self.data.alone(self.alone) {
+                    Some(account) => format!("{} has no calendar", self.data.name(account)),
+                    None => "None of your accounts has a calendar".to_owned(),
+                };
                 "Mail works as before. A calendar comes with a Microsoft 365, Outlook.com or Google \
                  account, or from a CalDAV server."
                     .clone_into(&mut face.page_note);

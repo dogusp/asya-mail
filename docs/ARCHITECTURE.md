@@ -2741,10 +2741,10 @@ so the keys and the scroll position stay.
 
 | Role | Type | Meaning |
 | --- | --- | --- |
-| `kind` | `QString` | `favourite`, `account`, `folder`, `heading` (over an account's labels; the keys pass over it), `label`, or `loading` (the three bars of an account whose folders are not here yet; the keys pass over it). |
+| `kind` | `QString` | `favourite`, `account`, `head` (the account that is shown alone: it stands over its folders and doesn't fold), `folder`, `heading` (over an account's labels; the keys pass over it), `label`, or `loading` (the three bars of an account whose folders are not here yet; the keys pass over it). |
 | `name` | `QString` | The folder's name as the server gives it, or the account's. Of a nested label only what is behind the one it is in. |
 | `colour` | `QString` | The colour of a label's dot; empty without one. |
-| `provider` | `QString` | An account's "Microsoft 365" or "Outlook.com". |
+| `provider` | `QString` | An account's "Microsoft 365" or "Outlook.com"; of a `head` its address, empty when that is its name. |
 | `depth` | `int` | A folder's or a label's level: 0 at the top. |
 | `count` | `QString` | The count as shown, empty for none; on a collapsed account its `collapsed_unread`. |
 | `countUnread` | `bool` | An unread count (accent, 600) rather than a total. |
@@ -2766,6 +2766,32 @@ so the keys and the scroll position stay.
 | `parentRow(row)` | invokable, `int` | The row it is under, -1 for none (`Left`). |
 | `nextRow(row, step)` | invokable, `int` | The next row the keys can stand on, up (`step` -1) or down (1), -1 for none. |
 | `revealRequested(row)` | signal | The core opened a folder by itself ("Go to Inbox"): the keys go there. |
+
+**`ShownAccounts`** (`QAbstractListModel`, DESIGN §3.49): the strip at the far left. Its rows are all accounts together, then each one; none while there
+are fewer than two. What is chosen is the setting `account_shown`: the bridge tells the folder pane, the list of calendars, the calendar and the
+contacts whenever the settings change, and each shows that account alone. In the core the calendar's hub follows the same setting, so that days are
+read for one account and not filtered afterwards. An account that is gone counts as none chosen.
+
+| Role | Type | Meaning |
+| --- | --- | --- |
+| `kind` | `QString` | `all` or `account`. |
+| `accountId` | `QString` | Empty for `all`. |
+| `letter` | `QString` | What stands in the circle; "All" in the first row. |
+| `badge` | `QString` | What is unread in its Inbox, "99+" above 99, or empty. |
+| `needsSignIn` | `bool` | A warning stands in the badge's place. |
+| `current` | `bool` | It is what is shown. |
+| `hint`, `spokenName` | `QString` | The tool tip, and the sentence for screen readers. |
+
+| Member | Kind | Meaning |
+| --- | --- | --- |
+| `shown` | `bool` property | There is a strip. |
+| `choose(row)` | invokable | Shows that account alone, or all, and opens the Inbox. |
+| `rowOf(accountId)` | invokable, `int` | The row of an account, -1 for none; the first for an empty id. |
+| `moveAccount(from, to)` | invokable | The account of row `from` takes the place of row `to`: `Command::MoveAccount`. |
+| `canOpenFor(row)` | invokable, `bool` | Its folders could take the messages that are dragged. |
+| `openFor(row)` | invokable | The folder pane shows that account's folders while messages are dragged; -1 brings back what was there. |
+| `rowsMoved()` | signal | Accounts came, went or changed places: the keys go with theirs. |
+| `announcement(text)` | signal | "Moved Work to position 1 of 3". |
 
 **`Messages`** (`QAbstractListModel`): the open list. It has a row for **every** row of the list
 (`ListState::rows`, and the messages inside expanded conversations), and holds the data of those near
@@ -3329,6 +3355,7 @@ it is what commands act on until the search is over.
 | `dragText` | `QString` property | The label of a drag no folder takes. |
 | `messageEntries()`, `mainEntries()`, `moreEntries()`, `folderEntries(row)`, `quickActions(row)` | invokables, arrays | Lines: `group`, `command`, `text`, `keys`, `icon`, `destructive`, `available`, `on`. Row -1 is the space under the folders. |
 | `runOnRow(command, row)`, `runOnFolder(command, row)` | invokables | To this row, whatever is selected. |
+| `accountEntries(accountId)`, `runOnAccount(command, accountId)` | invokables | The menu of an account in the strip (DESIGN §3.49) and what was chosen in it: the folder pane's for its row, without Expand and Collapse. |
 | `setSelecting(on)`, `toggleRow(row)`, `extendTo(row)`, `selectAll()`, `clearSelection()` | invokables | |
 | `answer(yes)` | invokable | |
 | `acceptEdit(name)`, `cancelEdit()` | invokables | |

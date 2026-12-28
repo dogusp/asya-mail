@@ -403,14 +403,11 @@ pub(crate) fn folder_entries(row: i32, acting: &Acting) -> Vec<Entry> {
         }
         Key::Folder(folder) => menu(&PaneRow::Folder(&acting.situation_of(folder))),
         Key::Account(account) => {
-            let accounts = acting.data.accounts();
+            let row = account_row(account, acting);
             menu(&PaneRow::Account(AccountRow {
+                foldable: at.foldable,
                 expanded: at.expanded,
-                has_folders: acting.data.tree(account).is_some(),
-                unread: acting.data.has_unread(account),
-                needs_sign_in: at.needs_sign_in,
-                first: accounts.first().is_none_or(|one| one.id == account),
-                last: accounts.last().is_none_or(|one| one.id == account),
+                ..row
             }))
         }
         Key::Label(label) => {
@@ -419,6 +416,28 @@ pub(crate) fn folder_entries(row: i32, acting: &Acting) -> Vec<Entry> {
         }
         Key::Loading(_) | Key::New(_) | Key::Labels(_) | Key::Outbox => Vec::new(),
     }
+}
+
+fn account_row(account: AccountId, acting: &Acting) -> AccountRow {
+    let accounts = acting.data.accounts();
+    AccountRow {
+        has_folders: acting.data.tree(account).is_some(),
+        unread: acting.data.has_unread(account),
+        needs_sign_in: acting.data.needs_sign_in(account),
+        first: accounts.first().is_none_or(|one| one.id == account),
+        last: accounts.last().is_none_or(|one| one.id == account),
+        ..AccountRow::default()
+    }
+}
+
+/// The menu of an account in the strip: as in the folder pane, without folding it.
+pub(crate) fn account_entries(account: AccountId, acting: &Acting) -> Vec<Entry> {
+    if acting.data.account(account).is_none() {
+        return Vec::new();
+    }
+    let row = PaneRow::Account(account_row(account, acting));
+    let lines = pane_menu(&row, |id| acting.offered(id));
+    lines.into_iter().map(Entry::from).collect()
 }
 
 /// What the pointer finds on a row of the list: archive, delete and flag. A draft that only this computer
@@ -653,13 +672,38 @@ mod tests {
     }
 
     #[test]
+    fn an_account_has_the_same_menu_in_the_strip_without_folding() {
+        let (acting, work, home) = acting();
+        let entries = account_entries(work.id, &acting);
+        assert_eq!(
+            commands(&entries),
+            [
+                "mark-all-read",
+                "new-folder",
+                "automatic-replies",
+                "sign-in-again",
+                "move-up",
+                "move-down",
+                "account-settings"
+            ]
+        );
+        let can = |account, id| {
+            let entries = account_entries(account, &acting);
+            entries.iter().any(|one| one.command == id && one.available)
+        };
+        assert!(!can(work.id, "move-up") && can(work.id, "move-down"));
+        assert!(can(home.id, "move-up") && !can(home.id, "move-down"));
+        assert_eq!(account_entries(AccountId::random(), &acting), []);
+    }
+
+    #[test]
     fn favourites_move_among_themselves() {
         let (mut acting, work, _) = acting();
         let row = |folder| PaneRowOf {
             key: Key::Favourite(folder_id(folder)),
             account: Some(work.id),
             expanded: false,
-            needs_sign_in: false,
+            foldable: true,
         };
         acting.pane = [8, 3, 6].map(row).to_vec();
         let can = |at| {

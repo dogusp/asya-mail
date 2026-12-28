@@ -220,6 +220,8 @@ mod shared_calendar_text;
 mod shared_calendar_view;
 pub(crate) mod shortcuts;
 mod shortcuts_view;
+pub(crate) mod shown_accounts;
+mod shown_accounts_view;
 pub(crate) mod sign_in;
 mod sign_in_view;
 pub(crate) mod small_month;

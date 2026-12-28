@@ -9,8 +9,8 @@ those drawings into rules that `qml-ui` builds from. Every value here belongs in
 the owner before any interface code is written for it. Anything below marked **(to be drawn)** is
 decided in words only. It gets drawn and approved before it is built. What has no drawing yet is listed in §3.11.
 
-The visual language comes from the owner's my-kde theme, since 2026-12-23 in its version 2.9: neutral greys, the eight accent
-colours of macOS, round window buttons, Ubuntu Sans and thin stroke icons. Asya Mail shares no code with my-kde. The values it uses
+The visual language comes from the owner's asya-kde theme, since 2026-12-23 in its version 2.9: neutral greys, the eight accent
+colours of macOS, round window buttons, Ubuntu Sans and thin stroke icons. Asya Mail shares no code with asya-kde. The values it uses
 are restated here, and the few places where it differs are called out.
 
 ---
@@ -48,7 +48,7 @@ inline.
 
 ### 2.1 Colours by role
 
-Hex values for the default accent (blue). The neutral colours are those of my-kde 2.9 (drawn and approved on 2026-12-23, board
+Hex values for the default accent (blue). The neutral colours are those of asya-kde 2.9 (drawn and approved on 2026-12-23, board
 Header2Colours). The accent-derived rows are computed by the rule in §2.3.
 
 | Token | Dark | Light | Used for |
@@ -60,7 +60,7 @@ Header2Colours). The accent-derived rows are computed by the rule in §2.3.
 | `borderStrong` | `#656565` | `#b2b2b2` | outline of everything that floats: menus, popups, toasts, and dialogs (which are `pane` filled, §3.9). In higher contrast every border is this one, in stronger greys (§2.2) |
 | `text` | `#e0e0e0` | `#242424` | primary text, titles, sender and subject; the signs of the window buttons |
 | `textSoft` | `#d0d0d0` | `#3b3b3b` | body text, toolbar labels, secondary text on `selection` and `selectionInactive` |
-| `muted` | `#b4b4b4` | `#636363` | metadata: times, previews, counts, labels, placeholders, idle icons (dark is lighter than my-kde's `#a6a6a6`, see §2.2) |
+| `muted` | `#b4b4b4` | `#636363` | metadata: times, previews, counts, labels, placeholders, idle icons (dark is lighter than asya-kde's `#a6a6a6`, see §2.2) |
 | `scrollHandle` | `#9a9a9a` | `#767676` | the scroll bar's handle at rest: quieter than any text, at least 3:1 on every ground it lies over; `textSoft` with higher contrast |
 | `faint` | `#8a8a8a` | `#8a8a8a` | **disabled** text and icons, and purely decorative marks (the drag grip in Settings → Accounts). It never carries information (fails 4.5:1) |
 | `accent` | `#47b0ff` | `#0062b8` | links, text buttons, unread dot and counts, focus ring, progress, active tab underline, the bar and the outline of what is selected. Never a fill with words on it |
@@ -195,7 +195,7 @@ table disagree, the test is right and the table gets corrected. All eight accent
 
 | Pair | Ratio | What is done |
 | --- | --- | --- |
-| my-kde's dark `muted` `#a6a6a6` as a key in a menu under the pointer | 4.0 | dark `muted` is `#b4b4b4` (4.7 there, 6.2 on `window`) |
+| asya-kde's dark `muted` `#a6a6a6` as a key in a menu under the pointer | 4.0 | dark `muted` is `#b4b4b4` (4.7 there, 6.2 on `window`) |
 | white on macOS's own blue | 3.2 dark, 3.5 light | words stand on `accentFill` (6.3 / 5.4); the bright one is the dark `controlOn` and carries only marks, which need 3:1 |
 | dark `accent` on `accentFill`: ring, dot and links on a chosen row | 2.7 (light 1.1) | everything on it is `accentOn` (6.3 / 5.4), the focus ring inside the row too |
 | light `warning` on `accentFill`: the flag of a chosen row | 1.4 (dark 4.7) | it is `accentOn` there in both themes; its shape says what it is |
@@ -217,10 +217,10 @@ that a line is seen at 3:1 on whatever it stands on (WCAG 1.4.11): on `window` 4
 
 ### 2.3 Accent colours
 
-The accent is a setting: **System** (the portal's `accent-color`), or one of macOS's eight accents, which my-kde has since 2.9
+The accent is a setting: **System** (the portal's `accent-color`), or one of macOS's eight accents, which asya-kde has since 2.9
 (approved on 2026-12-23, board Header2Colours). Each has a base for dark and one for light. Blue is the default.
 
-**How a base colour becomes tokens.** This is my-kde 2.9's rule plus one guard. It is written in Rust, because it is logic, and exposed to `Theme`.
+**How a base colour becomes tokens.** This is asya-kde 2.9's rule plus one guard. It is written in Rust, because it is logic, and exposed to `Theme`.
 `mix(a, b, t)` blends each 8-bit sRGB channel, `a + (b − a)·t`, and rounds half to even. **Deepen** makes a colour darker in OKLCH: its lightness goes
 down in steps of 0.002, its hue stays, and it keeps as much of its chroma as sRGB holds (less by steps of 0.002 until the colour exists).
 
@@ -307,7 +307,7 @@ A 2 px base. The tokens are named by their size (`space2` … `space48`) so they
 | `space4` | 4 | sidebar bottom bar gap, chip close inset |
 | `space6` | 6 | chip gap, row horizontal inset (`margin 0 6`) |
 | `space8` | 8 | header gap and left padding, sidebar side padding, button groups |
-| `space10` | 10 | **gutter**: folder row padding, row avatar gap, chip padding (my-kde `space.gutter`), header right padding |
+| `space10` | 10 | **gutter**: folder row padding, row avatar gap, chip padding (asya-kde `space.gutter`), header right padding |
 | `space12` | 12 | row padding, pane top padding, status bar padding, toolbar padding |
 | `space14` | 14 | reading pane block gap, invitation card padding (vertical) |
 | `space16` | 16 | invitation card padding (horizontal), writing field left inset |
@@ -328,7 +328,7 @@ A 2 px base. The tokens are named by their size (`space2` … `space48`) so they
 | `radiusSmall` | 4 | `kbd` hints, items inside a control, check boxes |
 | `radiusControl` | 6 | buttons, icon buttons, fields, folder and message rows, bars, attachment cards, date tile |
 | `radiusCard` | 8 | the window, cards (next meeting, invitation, consent message) |
-| `radiusFloating` | 10 | menus, popups, toasts, the palette (my-kde's popup) |
+| `radiusFloating` | 10 | menus, popups, toasts, the palette (asya-kde's popup) |
 | `radiusLarge` | 12 | sign-in cards, dialogs |
 | `radiusPill` | 13 | chips and recipient chips (both `controlSm`, 26 tall: half the height) |
 | `radiusBadge` | 8 | conversation count badge (as drawn) |
@@ -389,8 +389,13 @@ new pill height gets its own token here, rather than computing it in QML.
 | --- | --- | --- |
 | `folderPaneWidth` / `folderPaneMin` / `folderPaneMax` | 240 / 200 / 360 | folder pane |
 | `listPaneWidth` / `listPaneMin` / `listPaneMax` | 384 / 320 / 560 | message list |
+| `accountStripWidth` / `accountTile` / `accountTileRadius` | 56 / 40 / 10 | the strip of accounts (§3.49) with its line; a place in it (grows with the text, as the strip does) |
+| `accountCircle` / `accountPlus` / `accountLine` | 28 / 18 / 24 | the circle with an account's letter; the plus; the line under "All" |
+| `accountBadge` / `accountBadgeText` / `accountBadgePadding` / `accountBadgeLine` | 18 / 10 / 5 / 2 | what is unread, at a place's upper right corner: height, text, beside the text, its outline in `window` |
+| `accountBadgeUp` / `accountBadgeOut` | 3 / 5 | how far it stands out above and at the right |
+| `accountWarning` / `accountWarningOut` | 14 / 4 | the warning in its place, on a `window` circle of the same height; how far it stands out |
 | `readingPaneMin` | 420 | the reading pane takes the rest |
-| `folderPaneAutoHide` | 1044 | below this window width (`folderPaneWidth` + `listPaneWidth` + `readingPaneMin`) the folder pane hides itself |
+| `folderPaneAutoHide` | 1044 | below this window width (`folderPaneWidth` + `listPaneWidth` + `readingPaneMin`; with the strip of accounts 56 more) the folder pane hides itself |
 | `windowWidth` / `windowHeight` | 1280 / 800 | main window at first start; as every window, no larger than the screen has room for beside the taskbar, even where that is less than its smallest size (a small screen, a high scaling) |
 | `windowMinWidth` / `windowMinHeight` | 500 / 560 | the smallest main window; below 740 there is one pane at a time (§3.44) |
 | `composeWidth` / `composeHeight` | 1000 / 760 | writing window, when opened |
@@ -479,7 +484,7 @@ information, not decoration. That covers menus, popups, tooltips, toasts, the pa
 | `shadowDialog` | offset 0 16, blur 48, `rgba(0,0,0,0.45)` | offset 0 16, blur 48, `rgba(0,0,0,0.17)` | dialogs |
 
 The dark values are as drawn. Only dark was drawn, so the light alphas are derived: the dark alpha
-times my-kde's light-to-dark shadow ratio (0.16 / 0.42), because a dark shadow on a light ground
+times asya-kde's light-to-dark shadow ratio (0.16 / 0.42), because a dark shadow on a light ground
 reads far heavier. "Blur" is the CSS blur radius. Qt Quick's `MultiEffect` takes
 `shadowBlur` = blur / 64 (blurMax 64) and `shadowVerticalOffset` = the y offset.
 
@@ -4422,6 +4427,42 @@ announced once and doesn't take the focus.
 
 Once the keyring is open, the bar goes and the mail is updated.
 
+### 3.49 The accounts at the far left (drawn and approved on 2026-12-28, board AccountRail, drawing A)
+
+With two accounts or more, a strip of 56 px stands at the left edge from the header to the status bar, in mail, the calendar and the contacts. It
+chooses whose folders, calendars and contacts are shown: all together, or one account alone. With one account there is nothing to choose and no strip;
+it comes with the second and goes when only one is left.
+
+- **What stands in it**, from the top (12 above, 8 between): **"All"** as a word (14/600), a 24 px `border` line, one place of 40 × 40 (radius 10) for
+  each account with its first letter in a 28 px circle (`avatar`, 13/600), and a **plus** at the end. Ground `window`, a 1 px `border` line at the
+  right. The accounts have no colours of their own: colour says what is chosen, and calendars have theirs.
+- **What is unread** in an account's Inbox stands at its upper right corner (`accentFill`, white, 10/600), "99+" above 99, nothing for none. "All"
+  carries no number: it would only add up those below it. Screen readers say it.
+
+| State | How it looks |
+| --- | --- |
+| Chosen | the ground `selection`, its circle `pane`, words in `text`; in a contrast theme Highlight with HighlightText |
+| Under the pointer | `hover`, and beside the strip the hint "Work, alex@example.com, 5 unread" |
+| It has to sign in again | a `warning` sign in the number's place, and "needs you to sign in again" or "needs a new password" in the hint. A click opens the account, where the link is |
+| Messages are dragged over it | the ground `selection`, and its folders open so that one can be chosen. What was open is back when they are let go. Only the account they are in does this |
+| It is dragged itself | a 2 px `accent` line where it will land |
+
+- **One account alone**: over its folders stands its name (14/600) with its address below (12, `muted`), and "Sign in again" under them while it is
+  needed. Favourites and the lines for all accounts are not shown, the Outbox is while something waits in it. Its Inbox opens. The calendar shows its
+  calendars and events, the contacts its people and groups. Nothing in it folds.
+- **"All"** is everything as before, and what one starts with. Choosing it opens All inboxes. The choice is remembered.
+- **What leads elsewhere takes the choice along**: a notification, a reminder, a search result's folder or a group of another account shows that
+  account; what belongs to no single one shows all. Whoever is looked for is looked for in the account first.
+- New mail is written from the account that is chosen, with "All" from the usual one. A new event and a new contact go there too, where it can keep them.
+- **The order** is that of Settings → Accounts. Dragging a letter, or `Alt+Up` and `Alt+Down` on it, changes it in both.
+- A right click, or `Menu`, opens the account's menu as in the folder list, without Expand and Collapse. "All" and the plus have none.
+- **A narrow window**: the strip hides together with the folder list and comes back with it, over the list. Choosing an account leaves both open. Hiding
+  the folder list in a wide window leaves the strip.
+- **Nothing to show**: "Work has no calendar" and "Work keeps no contacts", each with the way to add an account for it; "The contacts of Work are not
+  shown" where they were switched off.
+- *Heard as*: the tool bar "Accounts" with a button for each: "All accounts, 8 unread", "Work, alex@example.com, 5 unread", "Add an account"; the
+  chosen one is "checked". A move says "Moved Work to position 1 of 3".
+
 ---
 
 ## 4. Keyboard
@@ -4465,7 +4506,8 @@ of contacts it goes to a name (§4.5). A Mac has keys of its own: §4.7.
 | `Ctrl+B` | Hide / show the folder list | VS Code (no Outlook key; `Alt+F1` is the launcher on Linux desktops) |
 | `Ctrl+Shift+B` | Hide / show the reading pane (in Mail, from 740 up) | our choice, beside `Ctrl+B`; while writing it shows Bcc (§4.2) |
 | `F10` | The main menu | GNOME, KDE; not on a Mac |
-| `F6` / `Shift+F6` | Next / previous pane (folders → list → reading → header → the toast while one shows) | Outlook, GNOME |
+| `F6` / `Shift+F6` | Next / previous pane (accounts → folders → list → reading → header → the toast while one shows) | Outlook, GNOME |
+| In the accounts: `↑` `↓` `Home` `End`, `Enter` or `Space`, `Alt+↑` `Alt+↓`, `Menu` or `Shift+F10` | Walk, choose, move the account, its menu (§3.49) | tool bars; Settings → Accounts |
 | `F9`, `F5` | Sync now | Outlook `F9` |
 | `Ctrl+Tab` / `Ctrl+Shift+Tab` | Focused ↔ Other | tab convention |
 | `Ctrl+.` / `Ctrl+Shift+.` | Next / previous message, from anywhere | Outlook `Ctrl+.` (its `Ctrl+,` is Settings here) |
@@ -4549,7 +4591,7 @@ keys; it takes it when it moves. A choice counts once: while the menu fades, a s
 ### 4.3 Focus order
 
 - **Main window, at start:** the message list, on the selected (or first) row.
-- **`Tab` order:** header (folder toggle → search → reading pane → main menu → Minimise → Maximise → Close) → folder pane (New mail →
+- **`Tab` order:** header (folder toggle → search → reading pane → main menu → Minimise → Maximise → Close) → the accounts (one stop, §3.49) → folder pane (New mail →
   Favourites and folders as one tree, a single tab stop → next-meeting card → Mail → Calendar → Contacts)
   → its splitter → list (Select → Sort and view → Sign in, while the bar shows →
   Focused/Other (one tab stop) → chips (one tab stop, arrows move
@@ -4557,10 +4599,10 @@ keys; it takes it when it moves. A choice counts once: while the menu fades, a s
   arrows inside → the sender's name, which opens the small card → the arrow of the address details → the marks of protection → a notice's buttons →
   invitation buttons → pictures bar buttons → attachments → links in the
   body) → status bar links.
-- **Calendar:** header → left pane (New event → the small month, one stop → the calendars, one stop → next-meeting card → the switch) → view bar (Today,
+- **Calendar:** header → the accounts → left pane (New event → the small month, one stop → the calendars, one stop → next-meeting card → the switch) → view bar (Today,
   Earlier, Later, the views as one stop, More) → the all-day row → the grid, one stop → status bar. At the start the grid has the focus, on the present time. The quick look takes the focus, its first button; the
   form starts in Title, or in People for a new meeting, and goes on through its rows, the text, the suggested times and the columns to the action bar.
-- **Contacts:** as in mail: left pane → list (Select → Sort → rows, one stop) → toolbar → star → the main buttons → each field's link and Copy → Lately → Separate.
+- **Contacts:** as in mail: the accounts → left pane → list (Select → Sort → rows, one stop) → toolbar → star → the main buttons → each field's link and Copy → Lately → Separate.
 - **One pane at a time:** the arrow back is the first stop of a page's toolbar, in mail, contacts, Settings and "When everybody can"; going back puts
   the focus on the row or button it came from.
 - **Search:** box → its × → Sort and view → filters → results → "Search on the server".
@@ -4969,33 +5011,33 @@ on, on 2026-12-22 and 2026-12-23. The decisions about the whole product have a t
 | Decision | Why |
 | --- | --- |
 | Design D (three panes, header search, sidebar with Favourites, accounts and next meeting, status bar) is the look | Approved by the owner. It is the layout Outlook users already know. |
-| Neutral palette = my-kde 2.9's neutral greys, restated here (2026-12-23, before that its graphite) | The owner's visual language; no code is shared. What is read stands on the calmest tone, what surrounds it recedes, as in every my-kde view. |
-| macOS's eight accents in place of Ubuntu's ten (2026-12-23); one that is gone becomes the nearest without a question | They are my-kde's since 2.9. A question about a colour isn't worth an interruption, and the setting is one click away. |
-| Accent derivation = my-kde 2.9's rule plus a guard (≥ 4.5:1 on raised, avatar and hover) | One rule for eight accents and the system colour, and AA holds in every state. |
+| Neutral palette = asya-kde 2.9's neutral greys, restated here (2026-12-23, before that its graphite) | The owner's visual language; no code is shared. What is read stands on the calmest tone, what surrounds it recedes, as in every asya-kde view. |
+| macOS's eight accents in place of Ubuntu's ten (2026-12-23); one that is gone becomes the nearest without a question | They are asya-kde's since 2.9. A question about a colour isn't worth an interruption, and the setting is one click away. |
+| Accent derivation = asya-kde 2.9's rule plus a guard (≥ 4.5:1 on raised, avatar and hover) | One rule for eight accents and the system colour, and AA holds in every state. |
 | `accentFill` beside `accent`: words on a fill are white and stand on the darkened one (2026-12-23) | One colour can't be both light enough to be read on dark grey and dark enough for white words. White on macOS's own blue is 3.2:1. |
-| The chosen row of a list of content is `accentFill`, everything else that is chosen stays the quiet `selection` | my-kde's and macOS's way. The eye finds the open message at once, and folders and chips don't compete with it. |
+| The chosen row of a list of content is `accentFill`, everything else that is chosen stays the quiet `selection` | asya-kde's and macOS's way. The eye finds the open message at once, and folders and chips don't compete with it. |
 | Everything on a chosen row is white, the flag included | In light the flag is 1.4:1 on the fill. Its shape says what it is. |
-| Dark `muted` `#b4b4b4` instead of my-kde's `#a6a6a6` | A key in a menu under the pointer was 4.0:1. |
-| `faint` `#8a8a8a` in both themes instead of my-kde's `#656565` and `#afafaf` | A disabled button would be 1.6:1 in dark. It is exempt, but one should still be able to read what is off. |
+| Dark `muted` `#b4b4b4` instead of asya-kde's `#a6a6a6` | A key in a menu under the pointer was 4.0:1. |
+| `faint` `#8a8a8a` in both themes instead of asya-kde's `#656565` and `#afafaf` | A disabled button would be 1.6:1 in dark. It is exempt, but one should still be able to read what is off. |
 | Thirteen dark category colours went lighter, the light ones stayed | On the new greys they were down to 2.4:1, and a dot needs 3:1. |
 | Text colours are shown in readable shades while writing, and sent as they are | Red was 2.2:1 on the dark grey. The colour belongs to the message, how it is shown here to us. |
 | On `selection`, `muted` → `textSoft` and `accent` → `text` | Both fail 4.5:1 there. |
 | Selected chips/segments get a 1 px accent outline (drawn and approved 2026-12-15); selected rows/folders have their fill alone (the owner, 2026-12-26) | The quiet fill alone is 1.1–1.8:1, which fails WCAG 1.4.11 for states. Rows had a 3 px accent strip for it; the owner took it away for a plainer look. The title beside them and the reading pane say what is chosen. |
 | `faint` is only for disabled things and decorative marks; `warning` was icons-only until the light value changed | `faint` doesn't reach 4.5:1 as text. |
 | Solid 2 px accent focus ring, keyboard-only | ≥ 3:1 on every surface, including the quiet selection (white on the strong one), and no rings on mouse clicks. |
-| ~~No shadows at all~~ superseded: only floating layers cast a shadow (`shadowPopup` for menus, popups, tooltips, toasts and the palette; `shadowDialog` for dialogs), the window and its surfaces none, and floating layers keep their `borderStrong` outline | As drawn and approved on 2026-12-15. A shadow there says "on top, temporary", which is information. Light alphas are derived from my-kde's shadow ratio because only dark was drawn. |
-| Hover = text colour at 7 % (dark) / 6 % (light), press 11 % / 10 % | As drawn, and the same rule as my-kde's states. |
+| ~~No shadows at all~~ superseded: only floating layers cast a shadow (`shadowPopup` for menus, popups, tooltips, toasts and the palette; `shadowDialog` for dialogs), the window and its surfaces none, and floating layers keep their `borderStrong` outline | As drawn and approved on 2026-12-15. A shadow there says "on top, temporary", which is information. Light alphas are derived from asya-kde's shadow ratio because only dark was drawn. |
+| Hover = text colour at 7 % (dark) / 6 % (light), press 11 % / 10 % | As drawn, and the same rule as asya-kde's states. |
 | Ubuntu Sans and Ubuntu Sans Mono bundled, pixel sizes with fixed line heights | Identical measurement on every desktop. |
 | Type scale 11/12/13/14/15/18/20/22/26 | Exactly the sizes the drawings use, plus 18 for dialogs and empty states. |
 | Spacing tokens named by pixel size | No lookup table, and the drawings' values map one to one. |
-| Radii 4/6/8/10/12, pill, and 14 for the app mark | As drawn. my-kde's control, card and popup radii; the window keeps its 8. |
+| Radii 4/6/8/10/12, pill, and 14 for the app mark | As drawn. asya-kde's control, card and popup radii; the window keeps its 8. |
 | Control heights 20/26/30/32/36/44, Send normalised from 34 to 36 | One scale. 34 was the only odd one out. |
 | Pane widths 240/384 with minimums 200/320/420, and the folder pane hiding when narrow | As drawn, and the reading pane never gets unreadably narrow. |
 | Comfortable 78 px rows (as drawn), compact 50 px with two lines and no avatar | Outlook's two densities, and compact still shows sender and subject. |
 | Motion 100/150/200 ms, OutCubic in / InCubic out, nothing loops, reduced motion honoured | Short and calm, and the portal preference is respected. |
 | On Linux client-side decorations by default on Wayland and X11, plus an optional "Use the desktop's title bar" where the desktop can draw one | The same product everywhere, while desktop purists can opt out (Chrome, VS Code and Firefox do the same). |
-| Round window buttons on Linux, 24 px, 3 apart, pressed over the whole height of the header (2026-12-23) | my-kde's. A circle of 24 looks light, and the area round it is as easy to hit as before; the corner closes, as people throw the pointer there. |
-| The window buttons stand 10 px from the top and 10 from the right | my-kde has 5 and 5 in a lower title bar; equal distances are what makes the corner look right. |
+| Round window buttons on Linux, 24 px, 3 apart, pressed over the whole height of the header (2026-12-23) | asya-kde's. A circle of 24 looks light, and the area round it is as easy to hit as before; the corner closes, as people throw the pointer there. |
+| The window buttons stand 10 px from the top and 10 from the right | asya-kde has 5 and 5 in a lower title bar; equal distances are what makes the corner look right. |
 | The reading pane can be hidden with a button, and a message then opens in the list's place | A long list is easier to go through at full width. The way back is that of the narrow window, so there is one to learn. |
 | With the pane hidden the arrows only choose | Opening at each step would hide the list and mark mail as read that nobody read. |
 | The search field stays a field; the magnifier only below 240 px | One press less, and it says that people are found too. |

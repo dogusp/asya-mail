@@ -5,6 +5,7 @@ use core::pin::Pin;
 
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant, QVector};
+use my_mail_core::AccountId;
 use my_mail_core::contacts::{ContactId, ContactsEvent};
 
 use super::acting;
@@ -535,7 +536,7 @@ impl qobject::Contacts {
     }
 
     /// Somebody is to be seen.
-    pub(crate) fn go_to_person(self: Pin<&mut Self>, contact: ContactId) {
-        self.with(|view| view.go_to_person(contact));
+    pub(crate) fn go_to_person(self: Pin<&mut Self>, contact: ContactId, alone: Option<AccountId>) {
+        self.with(|view| view.go_to_person(contact, alone));
     }
 }

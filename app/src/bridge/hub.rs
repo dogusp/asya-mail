@@ -96,6 +96,7 @@ use super::rules::qobject::Rules;
 use super::search::qobject::Search;
 use super::session::qobject::Session;
 use super::shared_calendar::qobject::SharedCalendar;
+use super::shown_accounts::qobject::ShownAccounts;
 use super::sign_in::{qobject::SignIn, send};
 use super::sign_in_view::Start;
 use super::small_month::qobject::SmallMonth;
@@ -228,6 +229,7 @@ struct Hub {
     sessions: Vec<CxxQtThread<Session>>,
     sign_ins: Vec<CxxQtThread<SignIn>>,
     folders: Vec<CxxQtThread<Folders>>,
+    shown_accounts: Vec<CxxQtThread<ShownAccounts>>,
     messages: Vec<CxxQtThread<Messages>>,
     statuses: Vec<CxxQtThread<MailStatus>>,
     commands: Vec<CxxQtThread<Commands>>,
@@ -961,6 +963,15 @@ pub(crate) fn contact_groups(call: impl FnOnce(Pin<&mut ContactGroups>) + Clone 
     post(|hub| &mut hub.contact_groups, call);
 }
 
+pub(crate) fn attach_shown_accounts(thread: CxxQtThread<ShownAccounts>) {
+    with(|hub| hub.shown_accounts.push(thread));
+}
+
+/// Calls `ShownAccounts` after the current call.
+pub(crate) fn shown_accounts(call: impl FnOnce(Pin<&mut ShownAccounts>) + Clone + Send + 'static) {
+    post(|hub| &mut hub.shown_accounts, call);
+}
+
 pub(crate) fn attach_group_people(thread: CxxQtThread<GroupPeople>) {
     with(|hub| hub.group_people.push(thread));
 }
@@ -985,6 +996,7 @@ pub(crate) fn acting_changed() {
     actions(Actions::refresh);
     category_picker(CategoryPicker::refresh);
     rule_editor(RuleEditor::refresh);
+    shown_accounts(ShownAccounts::refresh);
     // The accounts' names stand on every page of the contacts.
     let names = acting::with(|acting| acting.data.names());
     if with(|hub| std::mem::replace(&mut hub.account_names, names.clone()) != names) {
@@ -1594,6 +1606,11 @@ fn tell_settings() {
     post(|hub| &mut hub.sessions, Session::refresh_settings);
     post(|hub| &mut hub.main_views, MainView::refresh);
     messages(Messages::refresh_settings);
+    folders(Folders::refresh_settings);
+    calendars(Calendars::refresh_settings);
+    calendar_view(CalendarView::refresh_settings);
+    contacts_pane(ContactsPane::refresh);
+    shown_accounts(ShownAccounts::refresh);
     contacts(Contacts::refresh);
     reading(Reading::refresh_settings);
     post(|hub| &mut hub.window_readings, Reading::refresh_settings);

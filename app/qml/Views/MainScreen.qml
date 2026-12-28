@@ -18,13 +18,15 @@ import MyMail
 // the folder list hides itself; its button then shows it over the message list, until a folder
 // is chosen, Esc is pressed or something else is clicked.
 //
-// F6 and Shift+F6 go round the panes: folders, list, message, header, and the toast while one shows; each
+// F6 and Shift+F6 go round the panes: accounts, folders, list, message, header, and the toast while one shows; each
 // gets the focus where it was left.
 FocusScope {
     id: screen
 
     required property var hostWindow
     required property var folders
+    // The strip at the far left, where one account can be shown alone.
+    required property var shownAccounts
     required property var messages
     required property var reading
     required property var status
@@ -122,8 +124,12 @@ FocusScope {
     readonly property bool messageOpened: mainView.messageOpened && !paneBeside && mail
     readonly property bool canGoBack: messageOpened || (calendar && calendarScreen.canGoBack) || (contactsShown && contactsView.canGoBack)
     // No room for the folders beside the others; `narrow` follows it once it is known whether they stay.
-    readonly property bool tight: cramped || ((!mail || mainView.readingPaneShown) && hostWindow.width < Theme.folderPaneAutoHide)
+    readonly property bool tight: cramped || ((!mail || mainView.readingPaneShown) && hostWindow.width < Theme.folderPaneAutoHide + accountsWidth)
     property bool narrow: tight
+    // The strip of accounts: there from the second one on. In a narrow window it comes and goes with the folders.
+    readonly property real accountsWidth: shownAccounts.shown ? Theme.accountStripWidth : 0
+    readonly property bool accountsShown: shownAccounts.shown && (!narrow || folderOverlay)
+    readonly property real accountsBeside: narrow ? 0 : accountsWidth
     // Shown over the list in a narrow window.
     property bool folderOverlay: false
     // The folders, the calendar's own pane, or the contacts' places.
@@ -131,10 +137,10 @@ FocusScope {
     readonly property bool foldersShown: narrow ? folderOverlay : mainView.folderPaneShown
     readonly property real paneRoom: paneBeside ? Theme.readingPaneMin : 0
     readonly property real folderRoom: narrow ? Theme.folderPaneMax
-        : Math.min(Theme.folderPaneMax, width - Theme.listPaneMin - paneRoom)
+        : Math.min(Theme.folderPaneMax, width - accountsBeside - Theme.listPaneMin - paneRoom)
     readonly property real folderWidth: Math.max(Theme.folderPaneMin,
         Math.min(folderRoom, mainView.folderPaneWidth || Theme.folderPaneWidth))
-    readonly property real listX: narrow ? 0 : Math.round(folderWidth * folderReveal)
+    readonly property real listX: narrow ? 0 : accountsBeside + Math.round(folderWidth * folderReveal)
     readonly property real listRoom: Math.min(Theme.listPaneMax, width - listX - paneRoom)
     readonly property real listWidth: !paneBeside ? width - listX : Math.max(Theme.listPaneMin,
         Math.min(listRoom, mainView.listPaneWidth || Theme.listPaneWidth))
@@ -159,7 +165,7 @@ FocusScope {
     function layOutFolders() {
         if (tight)
             folderOverlay = mainView.folderPaneShown
-                && (within(host.anchor, leftPane) || (leftPane.activeFocus && (focusItem as T.Control)?.visualFocus !== false))
+                && (within(host.anchor, leftPane) || within(host.anchor, accountStrip) || (leftHasFocus && (focusItem as T.Control)?.visualFocus !== false))
         narrow = tight
         if (!tight)
             folderOverlay = false
@@ -193,8 +199,10 @@ FocusScope {
             focusMain(Qt.OtherFocusReason)
     }
 
+    readonly property bool leftHasFocus: leftPane.activeFocus || accountStrip.activeFocus
+
     function toggleFolders() {
-        const hadFocus = leftPane.activeFocus
+        const hadFocus = leftPane.activeFocus || (narrow && accountStrip.activeFocus)
         if (narrow) {
             folderOverlay = !folderOverlay
             if (folderOverlay)
@@ -474,7 +482,8 @@ FocusScope {
             return "toast"
         if (!item)
             return ""
-        return within(item, folderPane) || within(item, placesPane) || within(item, calendarPane) ? "folders"
+        return within(item, accountStrip) ? "accounts"
+             : within(item, folderPane) || within(item, placesPane) || within(item, calendarPane) ? "folders"
              : within(item, remindersPanel) ? "reminders"
              : calendarScreen.hasEventPane && within(item, calendarScreen.eventPane) ? "reading"
              : within(item, messageList) || within(item, calendarScreen) || within(item, contactsView.list)
@@ -491,6 +500,8 @@ FocusScope {
         const last = lastFocus[name]
         if (last && last.visible && last.enabled)
             last.forceActiveFocus(Qt.TabFocusReason)
+        else if (name === "accounts")
+            accountStrip.focusStrip(Qt.TabFocusReason)
         else if (name === "folders")
             focusFolders(Qt.TabFocusReason)
         else if (name === "list")
@@ -505,6 +516,8 @@ FocusScope {
 
     function cyclePanes(step: int) {
         const panes = []
+        if (accountsShown)
+            panes.push("accounts")
         if (foldersShown)
             panes.push("folders")
         if (!canGoBack)
@@ -589,6 +602,16 @@ FocusScope {
         }
     }
 
+    // The folders that were shown for the messages go when these were let go.
+    Connections {
+        target: host.drag
+
+        function onActiveChanged() {
+            if (!host.drag.active)
+                screen.shownAccounts.openFor(-1)
+        }
+    }
+
     Connections {
         target: screen.commandPalette
 
@@ -618,7 +641,7 @@ FocusScope {
         if (mail)
             mailPart = "list"
         // The keyboard may be on what leaves.
-        if (paneOf(focusItem) !== "folders")
+        if (!["folders", "accounts"].includes(paneOf(focusItem)))
             Qt.callLater(keepFocus)
     }
 
@@ -756,7 +779,9 @@ FocusScope {
             objectName: "overlayShadow"
             visible: screen.narrow && screen.leftPane.visible
             z: 2
-            anchors.fill: folderPane
+            x: accountStrip.x
+            width: folderPane.x + folderPane.width - x
+            height: parent.height
             offset: Qt.vector2d(Theme.shadowPopupOffsetX, Theme.shadowPopupOffsetY)
             blur: Theme.shadowPopupBlur
             color: Theme.shadowPopupColor
@@ -790,7 +815,8 @@ FocusScope {
 
             objectName: "folderPane"
             z: screen.narrow ? 3 : 0
-            x: Math.round(-width * (1 - screen.folderReveal))
+            // Under the strip while it comes and goes in a wide window, and together with it in a narrow one.
+            x: screen.accountsWidth - Math.round((width + (screen.narrow ? screen.accountsWidth : 0)) * (1 - screen.folderReveal))
             width: screen.folderWidth
             height: parent.height
             visible: screen.folderReveal > 0 && screen.leftPane === folderPane
@@ -922,6 +948,35 @@ FocusScope {
             }
         }
 
+        AccountStrip {
+            id: accountStrip
+
+            objectName: "accountStrip"
+            z: folderPane.z + 1
+            x: screen.narrow ? folderPane.x - width : 0
+            width: screen.accountsWidth
+            height: parent.height
+            visible: screen.shownAccounts.shown && (!screen.narrow || screen.folderReveal > 0)
+            enabled: screen.accountsShown
+            accounts: screen.shownAccounts
+            dropRow: host.drag.accountRow
+            onChosen: {
+                if (!screen.mail)
+                    return
+                // Its Inbox opens in the list's place, whatever stood there.
+                screen.searchedFrom = "mail"
+                screen.mailPart = "list"
+                screen.search.close()
+            }
+            onAddRequested: screen.addAccount()
+            onMenuRequested: (accountId, item, at, byKeyboard) => host.openAccountMenu(accountId, item, at, byKeyboard)
+
+            Keys.onEscapePressed: (event) => {
+                event.accepted = screen.folderOverlay
+                screen.closeOverlay(Qt.TabFocusReason)
+            }
+        }
+
         // While the folder list floats, a press anywhere else puts it away, and only that.
         MouseArea {
             objectName: "overlayCatcher"
@@ -953,7 +1008,7 @@ FocusScope {
 
             objectName: "messageListPane"
             // Inside the lines on its two sides.
-            x: screen.listX + (screen.listX > 0 ? Theme.splitterLine : 0)
+            x: screen.listX + (screen.listX > screen.accountsBeside ? Theme.splitterLine : 0)
             width: screen.listX + screen.listWidth - (screen.paneBeside ? Theme.splitterLine : 0) - x
             height: parent.height
             visible: screen.mail && !screen.searching && !screen.outboxShown && !screen.messageOpened
@@ -1267,6 +1322,11 @@ FocusScope {
         folderAt: (at) => {
             const point = folderPane.mapFromItem(host, at.x, at.y)
             return folderPane.visible && folderPane.contains(point) ? folderPane.rowAt(point) : -1
+        }
+        accountAt: (at) => {
+            const point = accountStrip.mapFromItem(host, at.x, at.y)
+            const row = accountStrip.visible && accountStrip.contains(point) ? accountStrip.rowAt(point) : -1
+            return row >= 0 && screen.shownAccounts.canOpenFor(row) ? row : -1
         }
     }
 }

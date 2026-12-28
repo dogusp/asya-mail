@@ -9,7 +9,7 @@ use my_mail_core::calendar::{
     Asks, CalendarCommand, CalendarEvent, Decision, Deed, Goes, ItemChangeId, ListAct, ListAnswer,
     ListCannot, ListedCalendar, Removal, SWATCHES, Stands, ToldGuests, WaitingChange,
 };
-use my_mail_core::{AccountId, CATEGORY_COLOURS, CalendarId, Command, Event};
+use my_mail_core::{AccountId, AccountSummary, CATEGORY_COLOURS, CalendarId, Command, Event};
 
 use super::actions_text::not_done;
 use super::calendar_change_text::provider as server;
@@ -27,7 +27,8 @@ use super::when::Calendar;
 pub(crate) struct Line {
     pub(crate) kind: &'static str,
     pub(crate) name: String,
-    pub(crate) provider: &'static str,
+    /// Whose service an account is at; the address of the one that is shown alone.
+    pub(crate) provider: String,
     pub(crate) shape: &'static str,
     pub(crate) colour: &'static str,
     pub(crate) shown: bool,
@@ -129,6 +130,8 @@ impl Default for Face {
 /// What the object does after a call.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Effect {
+    /// The window shows this account alone now.
+    Choose(AccountId),
     Send(CalendarCommand),
     Tell(Notice),
     SignIn(AccountId),
@@ -167,6 +170,8 @@ pub(crate) fn swatches() -> impl Iterator<Item = (&'static str, &'static str)> {
 #[derive(Debug, Default)]
 pub(crate) struct CalendarsView {
     data: MailData,
+    /// The account the user wants to see alone, whether it is there or not.
+    chosen: Option<AccountId>,
     calendars: Vec<ListedCalendar>,
     /// The changes of calendars themselves that the server doesn't have.
     waiting: Vec<WaitingChange>,
@@ -212,6 +217,11 @@ pub(crate) fn again(change: &WaitingChange) -> CalendarCommand {
 }
 
 impl CalendarsView {
+    /// The account the user wants to see alone, as the setting says it.
+    pub(crate) fn set_chosen(&mut self, chosen: Option<AccountId>) {
+        self.chosen = chosen;
+    }
+
     pub(crate) fn take_effects(&mut self) -> Vec<Effect> {
         std::mem::take(&mut self.effects)
     }
@@ -275,7 +285,10 @@ impl CalendarsView {
 
     pub(crate) fn lines(&self) -> Vec<Line> {
         let mut lines = Vec::new();
-        for account in self.data.accounts() {
+        let alone = self.data.alone(self.chosen);
+        let on_screen = |account: &&AccountSummary| alone.is_none_or(|alone| alone == account.id);
+        for account in self.data.accounts().iter().filter(on_screen) {
+            let is_head = alone.is_some();
             let of_account = || {
                 self.calendars
                     .iter()
@@ -286,15 +299,19 @@ impl CalendarsView {
                     change.deed == Deed::MakeCalendar && change.account == account.id
                 })
             };
-            if of_account().next().is_none() && making().next().is_none() {
+            if !is_head && of_account().next().is_none() && making().next().is_none() {
                 continue;
             }
-            let expanded = !self.closed.contains(&account.id);
+            let expanded = is_head || !self.closed.contains(&account.id);
             let name = self.data.name(account.id).to_owned();
             let needs_sign_in = self.data.needs_sign_in(account.id);
             lines.push(Line {
-                kind: "account",
-                provider: provider(account.kind),
+                kind: if is_head { "head" } else { "account" },
+                provider: if is_head {
+                    self.data.address_under(account.id)
+                } else {
+                    provider(account.kind).to_owned()
+                },
                 expanded,
                 needs_sign_in,
                 spoken_name: spoken(&[
@@ -332,7 +349,7 @@ impl CalendarsView {
         Line {
             kind: "calendar",
             name: String::new(),
-            provider: "",
+            provider: String::new(),
             shape: "",
             colour: "",
             shown: false,
@@ -587,6 +604,14 @@ impl CalendarsView {
         };
         self.going_to = None;
         self.closed.remove(&account);
+        if self
+            .data
+            .alone(self.chosen)
+            .is_some_and(|alone| alone != account)
+        {
+            self.chosen = Some(account);
+            self.effects.push(Effect::Choose(account));
+        }
         let lines = self.lines();
         let row = lines.iter().position(|line| line.at == At::Calendar(id));
         let row = row.and_then(|row| i32::try_from(row).ok());

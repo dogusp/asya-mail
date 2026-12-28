@@ -334,6 +334,7 @@ async fn the_main_calendar_and_those_of_others_stay() {
     };
     let nothing = Offers {
         is_for_new: false,
+        is_first: false,
         rename: false,
         delete: Removal::NotAllowed,
     };

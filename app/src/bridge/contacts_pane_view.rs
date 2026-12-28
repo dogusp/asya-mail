@@ -3,12 +3,12 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_core::AccountId;
 use my_mail_core::commands::{KeyPlace, place_key};
 use my_mail_core::contacts::{
     Access, ContactGroupId, ContactsCommand, ContactsEvent, Deed, Directory, Pane, PaneAccount,
     ShownGroup,
 };
+use my_mail_core::{AccountId, SettingChange};
 
 use super::contacts_doing::{Does, NewContact};
 use super::contacts_text::{MenuLine, number, people, sign, spoken, spoken_sign, worth_a_sign};
@@ -62,6 +62,10 @@ pub(crate) struct Face {
 pub(crate) struct PaneView {
     pane: Pane,
     data: MailData,
+    /// The account the user wants to see alone, whether it is there or not.
+    chosen: Option<AccountId>,
+    /// The one that was shown alone when that was looked at last.
+    was_alone: Option<AccountId>,
     current: Spot,
     /// The accounts whose rows are folded away.
     closed: BTreeSet<AccountId>,
@@ -92,14 +96,42 @@ impl PaneView {
         // What was chosen is not there any more, or not shown.
         let is_there = match self.current {
             Spot::Group(group) => self.group(group).is_some(),
-            Spot::Contacts(account) => self.shown().any(|known| known.account == account),
+            Spot::Contacts(account) => {
+                self.alone() == Some(account) || self.shown().any(|known| known.account == account)
+            }
             Spot::Directory(account) => self
                 .shown()
                 .any(|known| known.account == account && known.directory != Directory::None),
             _ => true,
         };
         if !is_there {
-            self.go(Spot::Everybody);
+            self.go(self.start());
+        }
+    }
+
+    fn alone(&self) -> Option<AccountId> {
+        self.data.alone(self.chosen)
+    }
+
+    /// What is shown when nothing else was chosen.
+    fn start(&self) -> Spot {
+        self.alone().map_or(Spot::Everybody, Spot::Contacts)
+    }
+
+    /// The setting says which account is shown alone; the accounts are known already.
+    pub(crate) fn set_chosen(&mut self, chosen: Option<AccountId>) {
+        self.chosen = chosen;
+        let alone = self.alone();
+        if std::mem::replace(&mut self.was_alone, alone) == alone {
+            return;
+        }
+        let is_within = match (alone, self.current) {
+            (Some(alone), Spot::Directory(account)) => account == alone,
+            (Some(_), spot) => account_of(spot, Some(&self.pane)) == alone,
+            (None, spot) => spot == Spot::Everybody,
+        };
+        if !is_within {
+            self.go(self.start());
         }
     }
 
@@ -130,7 +162,26 @@ impl PaneView {
     }
 
     pub(crate) fn lines(&self) -> Vec<Line> {
-        let mut lines = vec![
+        let alone = self.alone();
+        let mut lines = match alone {
+            Some(account) => vec![self.head(account)],
+            None => self.of_all(),
+        };
+        let on_screen = |known: &&PaneAccount| alone.is_none_or(|alone| alone == known.account);
+        for known in self.shown().filter(on_screen) {
+            if alone.is_none() {
+                lines.push(self.heading(known));
+                if self.closed.contains(&known.account) {
+                    continue;
+                }
+            }
+            self.add_places(known, &mut lines);
+        }
+        lines
+    }
+
+    fn of_all(&self) -> Vec<Line> {
+        vec![
             self.line("all", "All contacts", self.pane.all, Spot::Everybody),
             self.line(
                 "favourites",
@@ -144,88 +195,110 @@ impl PaneView {
                 self.pane.unsaved,
                 Spot::Unsaved,
             ),
-        ];
-        for known in self.shown() {
-            let account = known.account;
-            let expanded = !self.closed.contains(&account);
-            let needs_sign_in = self.data.needs_sign_in(account);
-            let waits = if waiting(known) > 0 { "offline" } else { "" };
-            let name = self.data.name(account).to_owned();
-            let told = [
-                name.as_str(),
-                if needs_sign_in {
-                    "needs you to sign in again"
-                } else {
-                    ""
+        ]
+    }
+
+    /// The account that is shown alone. It has contacts here or not.
+    fn head(&self, account: AccountId) -> Line {
+        let known = self.shown().find(|known| known.account == account);
+        Line {
+            kind: "head",
+            provider: self.data.address_under(account),
+            expandable: false,
+            expanded: true,
+            ..known.map_or_else(
+                || Line {
+                    name: self.data.name(account).to_owned(),
+                    needs_sign_in: self.data.needs_sign_in(account),
+                    spoken_name: self.data.name(account).to_owned(),
+                    at: At::Account(account),
+                    ..Line::default()
                 },
-                if known.is_loading {
-                    "getting the contacts"
-                } else {
-                    ""
-                },
-                if waits.is_empty() {
-                    ""
-                } else {
-                    "changes are waiting to be saved"
-                },
-            ];
-            lines.push(Line {
-                kind: "account",
-                provider: self
-                    .data
-                    .account(account)
-                    .map(|one| provider(one.kind).to_owned())
-                    .unwrap_or_default(),
-                expandable: true,
-                expanded,
-                sign: waits,
-                is_loading: known.is_loading,
-                needs_sign_in,
-                spoken_name: spoken(&told),
-                name,
-                at: At::Account(account),
-                ..Line::default()
-            });
-            if !expanded {
-                continue;
-            }
-            let has_rights = |place: &my_mail_core::contacts::Place| {
-                place.rights.add || place.rights.change || place.rights.delete
-            };
-            let read_only = !known.places.is_empty() && !known.places.iter().any(has_rights);
-            let mut contacts = self.line(
-                "contacts",
-                "Contacts",
-                known.people,
-                Spot::Contacts(account),
-            );
-            if read_only {
-                contacts.read_only = true;
-                contacts.spoken_name.push_str(", can only be read");
-            }
-            lines.push(contacts);
-            let is_stuck = waiting(known) > 0;
-            lines.extend(known.groups.iter().map(|group| Line {
-                icon: "people",
-                sign: sign(worth_a_sign(group.waits, is_stuck)),
-                spoken_name: spoken(&[
-                    "Group",
-                    &group.name,
-                    &people(group.people),
-                    spoken_sign(worth_a_sign(group.waits, is_stuck)),
-                ]),
-                ..self.line("group", &group.name, group.people, Spot::Group(group.id))
-            }));
-            if let Directory::Here { name, .. } = &known.directory {
-                lines.push(Line {
-                    icon: "search",
-                    count: String::new(),
-                    spoken_name: format!("Directory, {name}"),
-                    ..self.line("directory", name, 0, Spot::Directory(account))
-                });
-            }
+                |known| self.heading(known),
+            )
         }
-        lines
+    }
+
+    fn heading(&self, known: &PaneAccount) -> Line {
+        let account = known.account;
+        let needs_sign_in = self.data.needs_sign_in(account);
+        let waits = if waiting(known) > 0 { "offline" } else { "" };
+        let name = self.data.name(account).to_owned();
+        let told = [
+            name.as_str(),
+            if needs_sign_in {
+                "needs you to sign in again"
+            } else {
+                ""
+            },
+            if known.is_loading {
+                "getting the contacts"
+            } else {
+                ""
+            },
+            if waits.is_empty() {
+                ""
+            } else {
+                "changes are waiting to be saved"
+            },
+        ];
+        Line {
+            kind: "account",
+            provider: self
+                .data
+                .account(account)
+                .map(|one| provider(one.kind).to_owned())
+                .unwrap_or_default(),
+            expandable: true,
+            expanded: !self.closed.contains(&account),
+            sign: waits,
+            is_loading: known.is_loading,
+            needs_sign_in,
+            spoken_name: spoken(&told),
+            name,
+            at: At::Account(account),
+            ..Line::default()
+        }
+    }
+
+    /// The contacts, the groups and the directory of an account.
+    fn add_places(&self, known: &PaneAccount, lines: &mut Vec<Line>) {
+        let account = known.account;
+        let has_rights = |place: &my_mail_core::contacts::Place| {
+            place.rights.add || place.rights.change || place.rights.delete
+        };
+        let read_only = !known.places.is_empty() && !known.places.iter().any(has_rights);
+        let mut contacts = self.line(
+            "contacts",
+            "Contacts",
+            known.people,
+            Spot::Contacts(account),
+        );
+        if read_only {
+            contacts.read_only = true;
+            contacts.spoken_name.push_str(", can only be read");
+        }
+        lines.push(contacts);
+        let is_stuck = waiting(known) > 0;
+        lines.extend(known.groups.iter().map(|group| Line {
+            icon: "people",
+            sign: sign(worth_a_sign(group.waits, is_stuck)),
+            spoken_name: spoken(&[
+                "Group",
+                &group.name,
+                &people(group.people),
+                spoken_sign(worth_a_sign(group.waits, is_stuck)),
+            ]),
+            ..self.line("group", &group.name, group.people, Spot::Group(group.id))
+        }));
+        if let Directory::Here { name, .. } = &known.directory {
+            lines.push(Line {
+                icon: "search",
+                count: String::new(),
+                spoken_name: format!("Directory, {name}"),
+                ..self.line("directory", name, 0, Spot::Directory(account))
+            });
+        }
     }
 
     fn line(&self, kind: &'static str, name: &str, count: u32, spot: Spot) -> Line {
@@ -276,23 +349,47 @@ impl PaneView {
     pub(crate) fn choose(&mut self, row: i32) {
         match self.at(row) {
             Some(At::Spot(spot)) => self.go(spot),
+            // The one that is shown alone doesn't fold.
+            Some(At::Account(_)) if self.alone().is_some() => {}
             Some(At::Account(account)) => self.fold(account, !self.closed.contains(&account)),
             None => {}
         }
     }
 
-    /// From another place: everybody, so that whoever is looked for is among them.
+    /// From another place: everybody who can be seen now, so that whoever is looked for is among them.
+    pub(crate) fn show_start(&mut self) {
+        self.current = self.start();
+    }
+
+    /// Whoever is looked for is in no contacts of the account that is shown alone: all of them are.
     pub(crate) fn show_all(&mut self) {
         self.current = Spot::Everybody;
+        self.show_account(None);
     }
 
     /// From another place: this group.
     pub(crate) fn show_group(&mut self, group: ContactGroupId) {
         self.current = Spot::Group(group);
+        let account = account_of(self.current, Some(&self.pane));
+        if self.alone().is_some_and(|alone| account != Some(alone)) {
+            self.show_account(account);
+        }
+    }
+
+    /// Shows this account alone, or all of them. What is chosen here stays.
+    fn show_account(&mut self, account: Option<AccountId>) {
+        if self.alone() != account {
+            self.chosen = account;
+            self.was_alone = account;
+            self.effects
+                .push(Does::Setting(SettingChange::AccountShown(account)));
+        }
     }
 
     pub(crate) fn set_expanded(&mut self, row: i32, open: bool) {
-        if let Some(At::Account(account)) = self.at(row) {
+        if let Some(At::Account(account)) = self.at(row)
+            && self.alone().is_none()
+        {
             self.fold(account, !open);
         }
     }
@@ -398,7 +495,7 @@ impl PaneView {
     }
 
     pub(crate) fn new_contact(&mut self) {
-        let account = account_of(self.current, Some(&self.pane));
+        let account = account_of(self.current, Some(&self.pane)).or(self.alone());
         self.effects.push(Does::New(Box::new(NewContact {
             account,
             ..NewContact::default()

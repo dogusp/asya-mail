@@ -11,7 +11,7 @@ Item {
     id: row
 
     required property int index
-    // "favourite", "account", "folder", "heading", "label" or "loading".
+    // "favourite", "account", "head" (the account that is shown alone), "folder", "heading", "label" or "loading".
     required property string kind
     required property string name
     required property string provider
@@ -48,6 +48,7 @@ Item {
     signal namingCancelled()
 
     readonly property bool account: kind === "account"
+    readonly property bool head: kind === "head"
     readonly property bool loading: kind === "loading"
     readonly property bool heading: kind === "heading"
     readonly property bool label: kind === "label"
@@ -66,7 +67,7 @@ Item {
         : Theme.space10
     readonly property alias body: rowBody
 
-    implicitHeight: gapAbove + (loading ? bars.implicitHeight : heading ? headingText.implicitHeight : Theme.folderRowHeight)
+    implicitHeight: gapAbove + (loading ? bars.implicitHeight : heading ? headingText.implicitHeight : rowBody.height)
                     + (rename ? Math.max(0, rename.implicitHeight - Theme.folderRowHeight) : 0)
 
     Item {
@@ -76,7 +77,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         y: row.gapAbove
-        height: Theme.folderRowHeight
+        height: row.head ? accountHead.implicitHeight : Theme.folderRowHeight
         visible: !row.loading && !row.heading
 
         SelectionFill {
@@ -92,7 +93,21 @@ Item {
             anchors.fill: parent
             radius: Theme.radiusControl
             color: press.pressed ? Theme.press : Theme.hover
-            visible: hover.hovered && !row.current
+            visible: hover.hovered && !row.current && !row.head
+        }
+
+        AccountHead {
+            id: accountHead
+
+            objectName: "folderHead"
+            visible: row.head
+            width: parent.width
+            name: row.head ? row.name : ""
+            address: row.head ? row.provider : ""
+            needsSignIn: row.head && row.needsSignIn
+            signInWord: row.signInWord
+            cursor: row.cursor
+            onSignInRequested: row.signInRequested()
         }
 
         ActionsDropMark {
@@ -117,7 +132,7 @@ Item {
             objectName: "folderWarning"
             x: chevron.x + (chevron.visible ? chevron.width + row.chevronGap : 0)
             anchors.verticalCenter: parent.verticalCenter
-            glyph: row.needsSignIn ? "warning" : ""
+            glyph: row.needsSignIn && !row.head ? "warning" : ""
             size: Theme.iconRow
             color: row.lit ? Theme.accentOn : Theme.warning
         }
@@ -137,7 +152,7 @@ Item {
             id: nameText
 
             objectName: "folderName"
-            visible: !row.naming
+            visible: !row.naming && !row.head
             // The row says it; a screen reader that reads what is in a row would say it twice, or
             // the old name while a new one is typed.
             Accessible.ignored: true
@@ -162,6 +177,7 @@ Item {
         Row {
             id: trailing
 
+            visible: !row.head
             anchors.right: parent.right
             anchors.rightMargin: Theme.space10
             anchors.verticalCenter: parent.verticalCenter
@@ -244,7 +260,7 @@ Item {
                                   && Math.abs(eventPoint.position.x - middle) <= Theme.space24 / 2
                 if (row.account || onChevron)
                     row.toggled()
-                else
+                else if (!row.head)
                     row.pressed()
             }
         }
@@ -317,7 +333,7 @@ Item {
     Accessible.onPressAction: {
         if (row.account)
             row.toggled()
-        else if (!row.loading && !row.heading)
+        else if (!row.loading && !row.heading && !row.head)
             row.pressed()
     }
     Accessible.onToggleAction: if (expandable) toggled()

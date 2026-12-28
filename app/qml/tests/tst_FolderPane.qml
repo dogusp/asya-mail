@@ -115,6 +115,46 @@ TestCase {
         }
     }
 
+    // --- One account alone (§3.49) ------------------------------------------------------------------------
+
+    function alone(changes) {
+        const host = make()
+        const at = [...Array(host.folders.count).keys()].find(row => host.folders.get(row).kind === "account")
+        for (const [role, value] of Object.entries(Object.assign({ kind: "head", provider: "alex@example.com", expandable: false }, changes ?? {})))
+            host.folders.setProperty(at, role, value)
+        waitForRendering(host)
+        const row = tree(host).contentItem.itemAtIndex(at)
+        host.folders.calls = []
+        return [host, row]
+    }
+
+    function test_the_account_that_is_shown_alone_stands_over_its_folders() {
+        const [host, row] = alone()
+        const head = part(row, "folderHead")
+        verify(head.visible)
+        compare(part(head, "headName").text, "Work")
+        compare(part(head, "headAddress").text, "alex@example.com")
+        verify(part(head, "headAddress").y >= part(head, "headName").y + part(head, "headName").height)
+        verify(!part(head, "headSignIn").visible)
+        verify(row.height >= head.implicitHeight)
+        // A press is for nothing in it.
+        mouseClick(row, 40, 10)
+        compare(host.folders.calls, [])
+        // Its menu is there as it was.
+        const menu = spy(row, "menuRequested")
+        mouseClick(row, 40, 10, Qt.RightButton)
+        compare(menu.count, 1)
+    }
+
+    function test_the_account_s_head_offers_its_sign_in() {
+        const [host, row] = alone({ needsSignIn: true })
+        const asked = spy(row, "signInRequested")
+        const link = part(row, "headSignIn")
+        tryVerify(() => link.visible && row.height >= part(row, "folderHead").implicitHeight)
+        mouseClick(link)
+        compare(asked.count, 1)
+    }
+
     // --- What it draws ----------------------------------------------------------------------------------
 
     function test_rows_data() {

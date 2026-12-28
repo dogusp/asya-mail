@@ -285,10 +285,23 @@ impl Store {
     ///
     /// The read errors of [`Store::accounts`].
     pub async fn calendar_view(&self, span: ViewSpan) -> Result<CalendarView, StoreError> {
+        self.calendar_view_of(None, span).await
+    }
+
+    /// The same with the calendars of `account` alone, when it is given.
+    ///
+    /// # Errors
+    ///
+    /// The read errors of [`Store::accounts`].
+    pub async fn calendar_view_of(
+        &self,
+        account: Option<AccountId>,
+        span: ViewSpan,
+    ) -> Result<CalendarView, StoreError> {
         self.views()
             .read(move |connection, path| {
                 let db = Db::new(connection, path);
-                view(db, span, &visible(db)?)
+                view(db, span, account, &there(db, account, false)?)
             })
             .await
     }
@@ -302,8 +315,8 @@ impl Store {
         self.views()
             .read(move |connection, path| {
                 let db = Db::new(connection, path);
-                let there = there(db, true)?;
-                let mut view = view(db, span, &there)?;
+                let there = there(db, None, true)?;
+                let mut view = view(db, span, None, &there)?;
                 view.rows.extend(reminding_from_afar(db, span, &there)?);
                 let mut names = HashMap::new();
                 for row in &view.rows {
@@ -328,8 +341,21 @@ impl Store {
     ///
     /// The read errors of [`Store::accounts`].
     pub async fn calendar_month(&self, span: MonthSpan) -> Result<CalendarMonth, StoreError> {
+        self.calendar_month_of(None, span).await
+    }
+
+    /// The same with the calendars of `account` alone, when it is given.
+    ///
+    /// # Errors
+    ///
+    /// The read errors of [`Store::accounts`].
+    pub async fn calendar_month_of(
+        &self,
+        account: Option<AccountId>,
+        span: MonthSpan,
+    ) -> Result<CalendarMonth, StoreError> {
         self.views()
-            .read(move |connection, path| month(Db::new(connection, path), &span))
+            .read(move |connection, path| month(Db::new(connection, path), account, &span))
             .await
     }
 
@@ -339,8 +365,20 @@ impl Store {
     ///
     /// The read errors of [`Store::accounts`].
     pub async fn series_in_part(&self) -> Result<Vec<SeriesInPart>, StoreError> {
+        self.series_in_part_of(None).await
+    }
+
+    /// The same in the calendars of `account` alone, when it is given.
+    ///
+    /// # Errors
+    ///
+    /// The read errors of [`Store::accounts`].
+    pub async fn series_in_part_of(
+        &self,
+        account: Option<AccountId>,
+    ) -> Result<Vec<SeriesInPart>, StoreError> {
         self.views()
-            .read(|connection, path| series_in_part(Db::new(connection, path)))
+            .read(move |connection, path| series_in_part(Db::new(connection, path), account))
             .await
     }
 
@@ -572,17 +610,25 @@ impl Raw {
     }
 }
 
-/// The calendars that are on the screen.
-fn visible(db: Db<'_>) -> Result<HashSet<i64>, StoreError> {
-    there(db, false)
+/// Which calendars are looked at: an account's, or all with none. As it stands in a statement whose first value is [`only`].
+const LOOKED_AT: &str = "(?1 IS NULL OR c.account_id = ?1)";
+
+fn only(account: Option<AccountId>) -> Option<String> {
+    account.map(|account| account.to_string())
 }
 
-/// The calendars there are; those the user hides only with `hidden_too`.
-fn there(db: Db<'_>, hidden_too: bool) -> Result<HashSet<i64>, StoreError> {
+/// The calendars there are, of `account` alone when it is given; those the user hides only with `hidden_too`.
+fn there(
+    db: Db<'_>,
+    account: Option<AccountId>,
+    hidden_too: bool,
+) -> Result<HashSet<i64>, StoreError> {
     let ids = db.all(
-        "SELECT c.id FROM calendars AS c JOIN accounts AS a ON a.id = c.account_id WHERE (c.is_hidden = 0 OR ?1) \
-         AND c.gone_since IS NULL AND a.removal_pending = 0",
-        [hidden_too],
+        &format!(
+            "SELECT c.id FROM calendars AS c JOIN accounts AS a ON a.id = c.account_id WHERE (c.is_hidden = 0 OR ?2) \
+             AND c.gone_since IS NULL AND a.removal_pending = 0 AND {LOOKED_AT}"
+        ),
+        params![only(account), hidden_too],
         |row| row.get(0),
     )?;
     Ok(ids.into_iter().collect())
@@ -672,7 +718,12 @@ const fn back(unit: i64) -> i64 {
     LONG_DAYS * unit + 1
 }
 
-fn view(db: Db<'_>, span: ViewSpan, visible: &HashSet<i64>) -> Result<CalendarView, StoreError> {
+fn view(
+    db: Db<'_>,
+    span: ViewSpan,
+    account: Option<AccountId>,
+    visible: &HashSet<i64>,
+) -> Result<CalendarView, StoreError> {
     let days = (
         i64::from(span.first.epoch_days()),
         i64::from(span.end.epoch_days()),
@@ -692,7 +743,7 @@ fn view(db: Db<'_>, span: ViewSpan, visible: &HashSet<i64>) -> Result<CalendarVi
         }
     }
     found.sort_by(|one, other| one.place().cmp(&other.place()));
-    let said = said(db, moments)?;
+    let said = said(db, account, moments)?;
     Ok(CalendarView {
         rows: found
             .into_iter()
@@ -731,13 +782,17 @@ impl Candidate {
     }
 }
 
-fn month(db: Db<'_>, span: &MonthSpan) -> Result<CalendarMonth, StoreError> {
+fn month(
+    db: Db<'_>,
+    account: Option<AccountId>,
+    span: &MonthSpan,
+) -> Result<CalendarMonth, StoreError> {
     let count = span.begins.len();
     let first = i64::from(span.first.epoch_days());
     let days: Vec<i64> = (first..).take(count + 1).collect();
     let mut moments: Vec<i64> = span.begins.iter().map(|day| day.unix_millis()).collect();
     moments.push(span.until.unix_millis());
-    let visible = visible(db)?;
+    let visible = there(db, account, false)?;
     let mut candidates: Vec<Candidate> = Vec::new();
     let mut found = vec![MonthDay::default(); count];
     for (all_day, limits, unit) in [(true, &days, 1), (false, &moments, DAY)] {
@@ -780,7 +835,7 @@ fn month(db: Db<'_>, span: &MonthSpan) -> Result<CalendarMonth, StoreError> {
         }
     }
     let rows = draw(db, &candidates, &mut found)?;
-    let said = said(db, (moments[0], moments[count]))?;
+    let said = said(db, account, (moments[0], moments[count]))?;
     Ok(CalendarMonth {
         rows,
         days: found,
@@ -856,12 +911,14 @@ struct Said {
     from_agenda: Vec<AccountId>,
 }
 
-fn said(db: Db<'_>, moments: (i64, i64)) -> Result<Said, StoreError> {
+fn said(db: Db<'_>, account: Option<AccountId>, moments: (i64, i64)) -> Result<Said, StoreError> {
     let mut not_here = Vec::new();
     let calendars: Vec<i64> = db.all(
-        "SELECT c.id FROM calendars AS c JOIN accounts AS a ON a.id = c.account_id WHERE c.is_hidden = 0 \
-         AND c.gone_since IS NULL AND a.removal_pending = 0 AND c.remote_id NOT LIKE 'new:%' ORDER BY c.id",
-        [],
+        &format!(
+            "SELECT c.id FROM calendars AS c JOIN accounts AS a ON a.id = c.account_id WHERE c.is_hidden = 0 \
+             AND c.gone_since IS NULL AND a.removal_pending = 0 AND c.remote_id NOT LIKE 'new:%' AND {LOOKED_AT} ORDER BY c.id"
+        ),
+        [only(account)],
         |row| row.get(0),
     )?;
     for calendar in calendars {
@@ -871,10 +928,10 @@ fn said(db: Db<'_>, moments: (i64, i64)) -> Result<Said, StoreError> {
     }
     Ok(Said {
         not_here,
-        is_cut_off: !cut_off(db, CUT_OFF)?.is_empty() || has_left_out(db)?,
-        first_day_only: cut_off(db, CANNOT_COUNT)?,
+        is_cut_off: !cut_off(db, account, CUT_OFF)?.is_empty() || has_left_out(db, account)?,
+        first_day_only: cut_off(db, account, CANNOT_COUNT)?,
         untold: untold(db)?,
-        from_agenda: from_agenda(db)?,
+        from_agenda: from_agenda(db, account)?,
     })
 }
 
@@ -893,25 +950,29 @@ fn untold(db: Db<'_>) -> Result<Vec<EventId>, StoreError> {
 }
 
 /// The events of the calendars on the screen that are shown in part, for this reason.
-fn cut_off(db: Db<'_>, how: i64) -> Result<Vec<EventId>, StoreError> {
+fn cut_off(db: Db<'_>, account: Option<AccountId>, how: i64) -> Result<Vec<EventId>, StoreError> {
     let ids: Vec<i64> = db.all(
-        "SELECT e.id FROM events AS e JOIN calendars AS c ON c.id = coalesce(e.shown_in, e.calendar_id) \
-         JOIN accounts AS a ON a.id = c.account_id WHERE e.is_cut_off > 0 AND e.is_cut_off = ?1 AND e.is_hidden = 0 \
-           AND c.is_hidden = 0 AND c.gone_since IS NULL AND a.removal_pending = 0 ORDER BY e.id",
-        [how],
+        &format!(
+            "SELECT e.id FROM events AS e JOIN calendars AS c ON c.id = coalesce(e.shown_in, e.calendar_id) \
+             JOIN accounts AS a ON a.id = c.account_id WHERE e.is_cut_off > 0 AND e.is_cut_off = ?2 AND e.is_hidden = 0 \
+             AND c.is_hidden = 0 AND c.gone_since IS NULL AND a.removal_pending = 0 AND {LOOKED_AT} ORDER BY e.id"
+        ),
+        params![only(account), how],
         |row| row.get(0),
     )?;
     ids.into_iter().map(|id| rows::event_id(db, id)).collect()
 }
 
-fn series_in_part(db: Db<'_>) -> Result<Vec<SeriesInPart>, StoreError> {
+fn series_in_part(db: Db<'_>, account: Option<AccountId>) -> Result<Vec<SeriesInPart>, StoreError> {
     let left_out: Vec<(i64, String, String)> = db.all(
-        "SELECT e.id, min(l.key), max(l.key) FROM event_left_out AS l \
-         JOIN events AS e ON e.calendar_id = l.calendar_id AND e.remote_id = l.series AND e.key = '' \
-         JOIN calendars AS c ON c.id = l.calendar_id JOIN accounts AS a ON a.id = c.account_id \
-         WHERE l.for_room = 1 AND e.is_hidden = 0 AND c.is_hidden = 0 AND c.gone_since IS NULL AND a.removal_pending = 0 \
-         GROUP BY e.id",
-        [],
+        &format!(
+            "SELECT e.id, min(l.key), max(l.key) FROM event_left_out AS l \
+             JOIN events AS e ON e.calendar_id = l.calendar_id AND e.remote_id = l.series AND e.key = '' \
+             JOIN calendars AS c ON c.id = l.calendar_id JOIN accounts AS a ON a.id = c.account_id \
+             WHERE l.for_room = 1 AND e.is_hidden = 0 AND c.is_hidden = 0 AND c.gone_since IS NULL AND a.removal_pending = 0 \
+             AND {LOOKED_AT} GROUP BY e.id"
+        ),
+        [only(account)],
         |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
     )?;
     let mut missing = BTreeMap::new();
@@ -923,7 +984,7 @@ fn series_in_part(db: Db<'_>) -> Result<Vec<SeriesInPart>, StoreError> {
         missing.insert(id, MissingMeetings::Among(key(&first)?, key(&last)?));
     }
     // Where it is not counted to its end, everything after the last that is there is missing too.
-    for event in cut_off(db, CUT_OFF)? {
+    for event in cut_off(db, account, CUT_OFF)? {
         if let Some(last) = last_of(db, event.raw())? {
             missing.insert(event.raw(), MissingMeetings::After(last));
         }
@@ -955,12 +1016,14 @@ fn last_of(db: Db<'_>, event: i64) -> Result<Option<OccurrenceTime>, StoreError>
 }
 
 /// Whether a series on the screen had no room for all that differs from it.
-fn has_left_out(db: Db<'_>) -> Result<bool, StoreError> {
+fn has_left_out(db: Db<'_>, account: Option<AccountId>) -> Result<bool, StoreError> {
     db.exists(
-        "SELECT 1 FROM event_left_out AS l JOIN calendars AS c ON c.id = l.calendar_id \
-         JOIN accounts AS a ON a.id = c.account_id \
-         WHERE l.for_room = 1 AND c.is_hidden = 0 AND c.gone_since IS NULL AND a.removal_pending = 0",
-        [],
+        &format!(
+            "SELECT 1 FROM event_left_out AS l JOIN calendars AS c ON c.id = l.calendar_id \
+             JOIN accounts AS a ON a.id = c.account_id \
+             WHERE l.for_room = 1 AND c.is_hidden = 0 AND c.gone_since IS NULL AND a.removal_pending = 0 AND {LOOKED_AT}"
+        ),
+        [only(account)],
     )
 }
 
@@ -981,11 +1044,11 @@ fn is_here(db: Db<'_>, calendar: i64, (from, until): (i64, i64)) -> Result<bool,
     Ok(reached >= until)
 }
 
-fn from_agenda(db: Db<'_>) -> Result<Vec<AccountId>, StoreError> {
+fn from_agenda(db: Db<'_>, account: Option<AccountId>) -> Result<Vec<AccountId>, StoreError> {
     let accounts: Vec<String> = db.all(
         "SELECT g.account_id FROM agendas AS g JOIN accounts AS a ON a.id = g.account_id \
-         WHERE a.removal_pending = 0 ORDER BY a.position",
-        [],
+         WHERE a.removal_pending = 0 AND (?1 IS NULL OR a.id = ?1) ORDER BY a.position",
+        [only(account)],
         |row| row.get(0),
     )?;
     accounts

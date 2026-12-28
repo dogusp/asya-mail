@@ -25,6 +25,8 @@ Item {
     required property var anchorFor
     // function(point in this item): int, the folder pane's row under it, -1 for none.
     required property var folderAt
+    // The same for the strip of accounts.
+    property var accountAt: (point) => -1
     // Rows of the folder pane that are to show that a drop is taken: -1 for none.
     readonly property alias dropRow: drag.targetRow
 
@@ -37,12 +39,12 @@ Item {
     readonly property PickersTimes times: timesLater.item as PickersTimes
     readonly property PickersProposal proposal: proposalLater.item as PickersProposal
     // One of the panels has the keys: the window's own shortcuts wait.
-    readonly property bool capturing: [messageMenu, folderMenu, moreMenu, programMenu, folders, categories, times, proposal,
+    readonly property bool capturing: [messageMenu, folderMenu, accountMenu, moreMenu, programMenu, folders, categories, times, proposal,
                                        managementLater.item as PickersManage, panelLater.item as PalettePanel,
                                        sheetLater.item as PaletteShortcuts, sourceLater.item as ActionsSource,
                                        questionLater.item as ConfirmDialog].some(panel => panel?.engaged ?? false)
     // What the open menu or panel belongs to; null for one that belongs to nothing on screen.
-    readonly property var over: [messageMenu, folderMenu, moreMenu, programMenu, folders, categories, times, proposal]
+    readonly property var over: [messageMenu, folderMenu, accountMenu, moreMenu, programMenu, folders, categories, times, proposal]
         .find(panel => panel?.engaged ?? false) ?? null
     readonly property Item anchor: over !== null && over === times ? times.anchorItem : over?.parent ?? null
     // It was opened there with the pointer, whatever had the keyboard; with the keyboard it belongs to what had that.
@@ -80,6 +82,12 @@ Item {
     function openFolderMenu(row: int, item: Item, at: var, byKeyboard: bool) {
         folderMenu.row = row
         folderMenu.show(actions.folderEntries(row), item, at, byKeyboard, false)
+    }
+
+    // An account's menu in the strip.
+    function openAccountMenu(accountId: string, item: Item, at: var, byKeyboard: bool) {
+        accountMenu.accountId = accountId
+        accountMenu.show(actions.accountEntries(accountId), item, at, byKeyboard, false)
     }
 
     // A right-click on the toolbar's flag: the dates.
@@ -188,6 +196,16 @@ Item {
         objectName: "folderMenu"
         name: "Folder"
         onChosen: (command) => host.actions.runOnFolder(command, row)
+    }
+
+    ActionsMenu {
+        id: accountMenu
+
+        property string accountId
+
+        objectName: "accountMenu"
+        name: "Account"
+        onChosen: (command) => host.actions.runOnAccount(command, accountId)
     }
 
     Later {
@@ -313,5 +331,6 @@ Item {
         anchors.fill: parent
         actions: host.actions
         folderAt: host.folderAt
+        accountAt: host.accountAt
     }
 }

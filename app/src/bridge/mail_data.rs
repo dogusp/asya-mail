@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use my_mail_core::{
     AccountCategories, AccountFolders, AccountId, AccountKind, AccountSummary, ActionEvent,
     Activity, Category, Event, Favourites, FolderId, FolderRole, FolderRow, LabelId, ListScope,
-    MailEvent, ProblemKind, Provider, SyncStatus, Tags,
+    MailEvent, ProblemKind, Provider, SettingChange, Settings, SyncStatus, Tags,
 };
 
 use super::writing_text::AtServer;
@@ -57,6 +57,14 @@ impl MailData {
 
     pub(crate) fn account(&self, id: AccountId) -> Option<&AccountSummary> {
         self.accounts.iter().find(|account| account.id == id)
+    }
+
+    /// The account the window shows alone, of what the user chose (`Settings::account_shown`); `None` for all of them.
+    pub(crate) fn alone(&self, chosen: Option<AccountId>) -> Option<AccountId> {
+        let ids: Vec<AccountId> = self.accounts.iter().map(|account| account.id).collect();
+        Settings::default()
+            .after(SettingChange::AccountShown(chosen))
+            .account_alone(&ids)
     }
 
     /// The accounts alone, with whether each has to sign in again: for what shows their names and none of their folders.
@@ -181,6 +189,12 @@ impl MailData {
     }
 
     /// An account's Inbox.
+    /// What is unread in all Inboxes together.
+    pub(crate) fn unread_everywhere(&self) -> u32 {
+        self.favourites()
+            .map_or(0, |favourites| favourites.counts.all_inboxes_unread)
+    }
+
     pub(crate) fn inbox(&self, account: AccountId) -> Option<&FolderRow> {
         self.trees
             .get(&account)?
@@ -347,6 +361,13 @@ impl MailData {
         } else {
             kinds.all(is_google).then_some("Google")
         }
+    }
+
+    /// The address under the name of an account that is shown alone; nothing when that is its name already.
+    pub(crate) fn address_under(&self, id: AccountId) -> String {
+        self.account(id)
+            .filter(|account| account.address != self.name(id))
+            .map_or_else(String::new, |account| account.address.clone())
     }
 
     /// What an account is called in the main window: "Work" or "Personal", or its address when

@@ -51,6 +51,7 @@ TestCase {
             height: 800
 
             Core.Folders { id: folders }
+            Core.ShownAccounts { id: shownAccounts }
             Core.Messages {
                 id: messages
 
@@ -128,6 +129,7 @@ TestCase {
                 anchors.fill: parent
                 hostWindow: host
                 folders: folders
+                shownAccounts: shownAccounts
                 messages: messages
                 reading: reading
                 htmlView: Item {}

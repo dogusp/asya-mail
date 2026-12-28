@@ -12,7 +12,9 @@ use my_mail_core::{
     SignInAttempt, Subject,
 };
 
+use super::acting;
 use super::contact_form_view::ClosedForm;
+use super::contacts_pane::qobject::ContactsPane;
 use super::contacts_view::Spot;
 use super::desktop::ffi::copy_to_clipboard;
 use super::desktop::{parent_window, raise_window};
@@ -52,6 +54,8 @@ pub(crate) enum Does {
     SignIn(AccountId),
     /// The list shows these.
     Go(Spot),
+    /// Whoever is looked for is of another account than the one that is shown alone: all are shown.
+    ShowAll,
     /// The contacts are shown, with this one chosen.
     Person(ContactId),
     /// The same with a group, from the window of a mail.
@@ -130,11 +134,13 @@ pub(crate) fn carry_out(does: Does) {
         }
         Does::AddAccount => hub::run_command("add-account"),
         Does::SignIn(account) => hub::sign_in_again(account),
+        Does::ShowAll => hub::contacts_pane(ContactsPane::show_all),
         Does::Go(spot) => hub::contacts(move |contacts| contacts.go_to(spot)),
         Does::Person(contact) => {
             in_main(CommandId::ShowContacts);
-            hub::contacts_pane(super::contacts_pane::qobject::ContactsPane::show_all);
-            hub::contacts(move |contacts| contacts.go_to_person(contact));
+            let alone = acting::with(|acting| acting.alone);
+            hub::contacts_pane(ContactsPane::show_start);
+            hub::contacts(move |contacts| contacts.go_to_person(contact, alone));
         }
         Does::Group(group) => {
             // The window of a mail is no window of a message: the main one comes to the front from there too.

@@ -11,6 +11,7 @@ use cxx_qt_lib::{
 };
 use my_mail_core::{
     AccountId, ActionEvent, Command, Event, FolderId, LabelId, ListScope, MailCommand, MailEvent,
+    SettingChange,
 };
 
 use super::acting::{self, PaneRow};
@@ -207,7 +208,13 @@ impl cxx_qt::Initialize for qobject::Folders {
             }
             let event = event.clone();
             let shown = thread.queue(move |mut folders| {
-                let effects = folders.as_mut().rust_mut().view.apply(&event);
+                let chosen = hub::settings().account_shown;
+                let effects = {
+                    let mut rust = folders.as_mut().rust_mut();
+                    let mut effects = rust.view.set_chosen(chosen);
+                    effects.extend(rust.view.apply(&event));
+                    effects
+                };
                 folders.after(effects);
             });
             match shown {
@@ -233,8 +240,8 @@ fn pane_row(row: &Row) -> PaneRow {
     PaneRow {
         key: row.key,
         account: row.account,
+        foldable: row.expandable,
         expanded: row.expanded,
-        needs_sign_in: row.needs_sign_in,
     }
 }
 
@@ -252,6 +259,9 @@ impl qobject::Folders {
                 Effect::Send(command) => send(Command::Mail(command)),
                 Effect::Open(scope) => hub::open_list(scope),
                 Effect::OpenOutbox => hub::open_outbox(None),
+                Effect::Choose(account) => {
+                    hub::change_setting(SettingChange::AccountShown(account));
+                }
                 Effect::Reveal => {
                     let row = self.current_row;
                     if row >= 0 {
@@ -277,6 +287,7 @@ impl qobject::Folders {
         debug_assert_eq!(self.rows, new);
         acting::with(|acting| {
             acting.pane = new.iter().map(pane_row).collect();
+            acting.alone = self.view.alone();
         });
         hub::actions(super::actions::qobject::Actions::refresh);
         let current = qt_row(new.iter().position(|row| row.current));
@@ -372,6 +383,25 @@ impl qobject::Folders {
         self.after(effects);
     }
 
+    /// The setting may say that another account is shown alone.
+    pub(crate) fn refresh_settings(mut self: Pin<&mut Self>) {
+        let chosen = hub::settings().account_shown;
+        let effects = self.as_mut().rust_mut().view.set_chosen(chosen);
+        self.after(effects);
+    }
+
+    /// The user chose an account in the strip, or all of them.
+    pub(crate) fn choose_account(mut self: Pin<&mut Self>, account: Option<AccountId>) {
+        let effects = self.as_mut().rust_mut().view.choose(account);
+        self.after(effects);
+    }
+
+    /// Shows an account's folders while messages are dragged, or what was there before.
+    pub(crate) fn peek(mut self: Pin<&mut Self>, account: Option<AccountId>) {
+        self.as_mut().rust_mut().view.peek(account);
+        self.show();
+    }
+
     /// Opens an account's Inbox.
     pub(crate) fn go_to_account(mut self: Pin<&mut Self>, account: AccountId) {
         let effects = self.as_mut().rust_mut().view.show_account(account);
@@ -465,7 +495,7 @@ impl qobject::Folders {
         match role - FIRST_ROLE {
             0 => text(row.kind),
             1 => text(&row.name),
-            2 => text(row.provider),
+            2 => text(&row.provider),
             3 => QVariant::from(&row.depth),
             4 => text(&row.count),
             5 => QVariant::from(&row.count_unread),

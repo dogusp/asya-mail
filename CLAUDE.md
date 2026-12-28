@@ -117,7 +117,7 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
 - Parts that follow the roadmap's milestones; mark a milestone done in ROADMAP.md
   in the change that finishes it.
 - **Self-contained.** This project shares no code with the owner's other projects (`my-drive`,
-  `my-kde`): its backend and its interface are its own. No shared crates or QML modules; what looks
+  `asya-kde`): its backend and its interface are its own. No shared crates or QML modules; what looks
   similar elsewhere is written here again, the way this project needs it.
 
 ## Design decisions
@@ -132,11 +132,11 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
 - **Packaging** (2026-12-15): Flatpak on Flathub only; widened on 2026-12-23, see the last entries.
 - **Complete tests and live tests, no shortcuts** (2026-12-15), the owner's rule (see Hard rules).
 - **The look**: drawn on the owner's design canvas ("Mail client main screen", private to the owner)
-  in the my-kde visual language (Ubuntu Sans, the my-kde graphite palette, Ubuntu's accent colours,
+  in the asya-kde visual language (Ubuntu Sans, the asya-kde graphite palette, Ubuntu's accent colours,
   thin stroke icons). Three directions drawn on 2026-12-14 (A three panes, B commander,
   C conversations); a proposal (D) drawn on 2026-12-15.
 - **Design D approved by the owner** (2026-12-15); tokens, screens, keys and wording in
-  `docs/DESIGN.md`: Outlook's three panes and shortcuts in my-kde's graphite and Ubuntu accents,
+  `docs/DESIGN.md`: Outlook's three panes and shortcuts in asya-kde's graphite and Ubuntu accents,
   WCAG AA in every state, undo instead of confirmation, English only; undrawn parts (palette,
   snooze, Focused/Other, compact, undo send) are drawn and approved before they are built.
 - **M1 screens approved by the owner** (2026-12-15): the sign-in card's waiting and error states
@@ -249,10 +249,10 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
   (2026-12-23), built from approved parts only: by menu, drag or `Ctrl+Shift+V`; without guests and losses it asks nothing and
   can be undone; a meeting that has to be made anew asks first ("4 people get two mails", "Move and tell them", "Go back"); a
   move that is cut off goes on by itself; an account's main calendar can't be deleted, only hidden.
-- **The header and my-kde 2.9's colours approved by the owner** (2026-12-23, boards Header 1 and Header 2; the owner's own
-  wish): round window buttons as in my-kde (on Linux; Windows and macOS keep the system's), a button that hides the reading
+- **The header and asya-kde 2.9's colours approved by the owner** (2026-12-23, boards Header 1 and Header 2; the owner's own
+  wish): round window buttons as in asya-kde (on Linux; Windows and macOS keep the system's), a button that hides the reading
   pane (`Ctrl+Shift+B`) and a main menu (`F10`); the search field stays in the middle and becomes a magnifier only where there
-  is no room. Neutral greys in place of the cool graphite, my-kde's eight accents in place of Ubuntu's ten. With them: the
+  is no room. Neutral greys in place of the cool graphite, asya-kde's eight accents in place of Ubuntu's ten. With them: the
   reading pane stands on the list's ground; the selected message takes the accent in full with white words, folders a tint; the
   gear and the "Press ?" hint move into the main menu; an accent that no longer exists becomes the nearest one without asking.
 - **Boards Small 2, Small 3 and Small 4, and the sentences without a board, approved by the owner** (2026-12-24): the small
@@ -341,3 +341,6 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
   the repository is `dogusp/asya-mail`, the packages are `asya-mail`. **The name inside stays `my-mail`** (`PROGRAM`): the program's file, crates, `MY_MAIL_*`, the
   folders with mail and settings, the keyring's entries, `io.github.dogusp.my-mail`, the schemes and marks written into mail. Changing one of these loses
   somebody's mail or sign-ins. Comments may say either.
+- **The accounts at the far left, drawing A approved by the owner** (2026-12-28, board AccountRail; `docs/DESIGN.md` §3.49): with two accounts or more a strip
+  of letters chooses whose folders, calendars and contacts are shown, "All" as before. **The accounts have no colours of their own**, and one account alone
+  has no strip. The same day the scroll bars became thinner (3 px, 6 under the pointer).

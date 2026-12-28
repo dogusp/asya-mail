@@ -24,6 +24,7 @@ TestCase {
             property int visibility: Window.Windowed
             property var windowCalls: []
             property alias folders: folders
+            property alias shownAccounts: shownAccounts
             property alias messages: messages
             property alias reading: reading
             property alias status: status
@@ -68,6 +69,7 @@ TestCase {
             height: 800
 
             Core.Folders { id: folders }
+            Core.ShownAccounts { id: shownAccounts }
             Core.Messages { id: messages }
             Core.Reading { id: reading }
             Core.MailStatus { id: status }
@@ -122,6 +124,7 @@ TestCase {
                 anchors.fill: parent
                 hostWindow: host
                 folders: folders
+                shownAccounts: shownAccounts
                 messages: messages
                 reading: reading
                 htmlView: Item {}
@@ -220,6 +223,12 @@ TestCase {
         const found = findChild(host, name)
         verify(found, name)
         return found
+    }
+
+    // All with this name, from left to right and from top to bottom as they were made.
+    function findChildren(item, name) {
+        const own = item.objectName === name ? [item] : []
+        return [...item.children].reduce((found, child) => found.concat(findChildren(child, name)), own)
     }
 
     function leftOf(host, name) {
@@ -683,6 +692,152 @@ TestCase {
         host.width = 1280
         tryCompare(pane, "x", 0)
         verify(!find(host, "overlayShadow").visible && !find(host, "overlayCatcher").visible)
+    }
+
+    // --- The strip of accounts --------------------------------------------------------------------------------------
+
+    function withAccounts(properties) {
+        const host = make(properties)
+        host.shownAccounts.fill()
+        waitForRendering(host)
+        return host
+    }
+
+    function test_the_strip_comes_with_the_second_account() {
+        const host = make()
+        const strip = find(host, "accountStrip")
+        verify(!strip.visible)
+        compare(find(host, "folderPane").x, 0)
+        host.shownAccounts.fill()
+        verify(strip.visible)
+        compare([strip.x, strip.width], [0, 56])
+        tryCompare(find(host, "folderPane"), "x", 56)
+        compare(leftOf(host, "messageListPane"), 56 + 241)
+        verify(find(host, "readingArea").width >= Theme.readingPaneMin)
+        // It stays when the folders are hidden.
+        host.screen.toggleFolders()
+        tryVerify(() => !find(host, "folderPane").visible)
+        verify(strip.visible)
+        compare(leftOf(host, "messageListPane"), 56)
+        host.screen.toggleFolders()
+        tryCompare(find(host, "folderPane"), "x", 56)
+        host.shownAccounts.clear()
+        verify(!strip.visible)
+        tryCompare(find(host, "folderPane"), "x", 0)
+    }
+
+    function test_the_panes_keep_their_widths_beside_the_strip_data() {
+        return [{ tag: "1280", width: 1280 }, { tag: "1100", width: 1100 }, { tag: "1099", width: 1099 }, { tag: "900", width: 900 }]
+    }
+
+    function test_the_panes_keep_their_widths_beside_the_strip(data) {
+        const host = withAccounts({ width: data.width })
+        host.mainView.folderPaneWidth = Theme.folderPaneMax
+        host.mainView.listPaneWidth = Theme.listPaneMax
+        tryVerify(() => find(host, "readingArea").width >= Theme.readingPaneMin - 0.5)
+        verify(leftOf(host, "readingArea") - leftOf(host, "messageListPane") >= Theme.listPaneMin - 1)
+        tryCompare(find(host, "folderPane"), "visible", data.width >= Theme.folderPaneAutoHide + 56)
+        compare(find(host, "accountStrip").visible, data.width >= Theme.folderPaneAutoHide + 56)
+    }
+
+    function test_the_strip_in_a_narrow_window_comes_with_the_folders() {
+        const host = withAccounts({ width: 900 })
+        const strip = find(host, "accountStrip")
+        const pane = find(host, "folderPane")
+        tryVerify(() => !pane.visible)
+        verify(!strip.visible)
+        compare(leftOf(host, "messageListPane"), 0)
+        keyClick(Qt.Key_B, Qt.ControlModifier)
+        tryCompare(pane, "x", 56)
+        compare(strip.x, 0)
+        verify(strip.visible)
+        compare(find(host, "overlayShadow").width, 56 + pane.width)
+        keyClick(Qt.Key_F6, Qt.ShiftModifier)
+        verify(find(host, "accountStripControl").activeFocus)
+        // Choosing leaves it open: a folder is chosen next.
+        keyClick(Qt.Key_Down)
+        keyClick(Qt.Key_Return)
+        compare(host.shownAccounts.calls, ["choose 1"])
+        verify(pane.visible && find(host, "accountStripControl").activeFocus)
+        keyClick(Qt.Key_Escape)
+        tryVerify(() => !strip.visible && !pane.visible)
+        verify(find(host, "messageList").activeFocus)
+    }
+
+    function test_f6_reaches_the_strip() {
+        const host = withAccounts()
+        keyClick(Qt.Key_F6)
+        keyClick(Qt.Key_F6)
+        verify(find(host, "folderToggle").activeFocus)
+        keyClick(Qt.Key_F6)
+        verify(find(host, "accountStripControl").activeFocus)
+        verify(find(host, "accountStripControl").visualFocus)
+        keyClick(Qt.Key_F6)
+        verify(find(host, "folderTree").activeFocus)
+        // Without the folders it is still there.
+        find(host, "accountStrip").focusStrip(Qt.TabFocusReason)
+        host.screen.toggleFolders()
+        tryVerify(() => !find(host, "folderPane").visible)
+        verify(find(host, "accountStripControl").activeFocus)
+        keyClick(Qt.Key_F6)
+        verify(find(host, "messageList").activeFocus)
+    }
+
+    function test_an_account_that_is_chosen_ends_the_search() {
+        const host = withAccounts()
+        host.search.setText("budget")
+        tryVerify(() => host.screen.searching)
+        const tile = findChildren(host, "accountTile")[0]
+        mouseClick(tile)
+        compare(host.shownAccounts.calls, ["choose 1"])
+        tryVerify(() => !host.screen.searching)
+        verify(find(host, "messageListPane").visible)
+        // In the calendar one stays in the calendar.
+        host.screen.show("calendar")
+        mouseClick(find(host, "accountTileAll"))
+        compare(host.shownAccounts.calls, ["choose 1", "choose 0"])
+        verify(find(host, "calendarArea").visible)
+        verify(find(host, "accountStrip").visible)
+        compare(leftOf(host, "calendarArea"), leftOf(host, "messageListPane") - 1)
+    }
+
+    function test_the_menu_of_an_account() {
+        const host = withAccounts()
+        const tile = findChildren(host, "accountTile")[1]
+        mouseClick(tile, 20, 20, Qt.RightButton)
+        const menu = find(host, "accountMenu")
+        tryVerify(() => menu.opened)
+        verify(!find(host, "commandShortcuts").listening, "the window's keys wait")
+        keyClick(Qt.Key_Down)
+        keyClick(Qt.Key_Return)
+        tryVerify(() => !menu.visible)
+        verify(host.actions.calls.some(call => call.startsWith("runOnAccount ") && call.endsWith(" home")), host.actions.calls.join())
+        compare(host.shownAccounts.calls, [], "it isn't chosen by this")
+    }
+
+    function test_messages_dragged_over_an_account_open_its_folders() {
+        const host = withAccounts()
+        host.shownAccounts.takers = [1]
+        const row = find(host, "messageList").contentItem.itemAtIndex(1)
+        const over = (tile) => tile.mapToItem(row, 20, 20)
+        const [work, home] = findChildren(host, "accountTile")
+        mousePress(row, 100, 30)
+        mouseMove(row, 80, 30, -1, Qt.LeftButton)
+        mouseMove(row, 40, 30, -1, Qt.LeftButton)
+        const elsewhere = over(home)
+        mouseMove(row, elsewhere.x, elsewhere.y, -1, Qt.LeftButton)
+        verify(!home.dropMarked, "another account can't take them")
+        const there = over(work)
+        mouseMove(row, there.x, there.y, -1, Qt.LeftButton)
+        tryVerify(() => work.dropMarked)
+        verify(host.shownAccounts.calls.includes("openFor 1"))
+        // On to its folders: they stay.
+        mouseMove(row, 40, 30, -1, Qt.LeftButton)
+        verify(!work.dropMarked)
+        verify(!host.shownAccounts.calls.includes("openFor -1"))
+        mouseRelease(row, 40, 30)
+        tryVerify(() => host.shownAccounts.calls.includes("openFor -1"))
+        verify(!host.shownAccounts.calls.some(call => call.startsWith("choose")))
     }
 
     // --- F6 -------------------------------------------------------------------------------------------------------------

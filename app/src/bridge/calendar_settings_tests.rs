@@ -58,6 +58,7 @@ impl Run {
             },
             offers: Offers {
                 is_for_new,
+                is_first: is_for_new,
                 ..Offers::default()
             },
         };

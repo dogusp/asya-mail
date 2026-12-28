@@ -48,6 +48,7 @@ OwnWindow {
     property var toasts: Toasts
     property var settings: Settings
     property var folders: Folders
+    property var shownAccounts: ShownAccounts
     property var messages: Messages
     property var reading: Reading
     property var mailStatus: MailStatus
@@ -502,6 +503,7 @@ OwnWindow {
         sourceComponent: MainScreen {
             hostWindow: window
             folders: window.folders
+            shownAccounts: window.shownAccounts
             messages: window.messages
             reading: window.reading
             status: window.mailStatus

@@ -355,8 +355,17 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         reminder.filter(|_| matches!(time, EventTime::Timed { .. }))
     }
 
-    /// The calendar a new event is in where nobody chose one for it.
+    /// The calendar a new event is in where nobody chose one for it: one of the account that is shown alone, if that has any it can be in.
     pub(super) fn first_calendar(&self) -> Option<CalendarId> {
+        let own = self.alone.and_then(|account| {
+            let own = self.records.iter().filter(|one| one.account == account);
+            pane::for_new_events(&own.cloned().collect::<Vec<_>>(), &[account], None)
+        });
+        own.or_else(|| self.for_new_events())
+    }
+
+    /// The same whatever is shown.
+    pub(super) fn for_new_events(&self) -> Option<CalendarId> {
         pane::for_new_events(&self.records, &self.order, None)
     }
 

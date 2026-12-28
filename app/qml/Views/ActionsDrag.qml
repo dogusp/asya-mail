@@ -15,11 +15,15 @@ Item {
     required property var actions
     // function(point in this item): int
     required property var folderAt
+    // function(point in this item): int, the row of the strip of accounts there whose folders could take them; -1 for none.
+    property var accountAt: (point) => -1
 
     property bool active: false
     property point at
     // The folder row that would take them, -1 for none; FolderRow lights up with it.
     property int targetRow: -1
+    // The account under the pointer: its folders are shown, so that one of them can be chosen.
+    property int accountRow: -1
     // Where the pointer is, no longer the window's.
     readonly property bool outside: active && !gone && (at.x < 0 || at.y < 0 || at.x >= width || at.y >= height)
     // The system has the drag.
@@ -78,6 +82,7 @@ Item {
         over = area
         at = point
         targetRow = -1
+        accountRow = accountAt(point)
     }
 
     // It left the area. The next one may have it already.
@@ -86,6 +91,7 @@ Item {
             return
         over = null
         targetRow = -1
+        accountRow = -1
     }
 
     // Let go there. They move when the system's drag is over.
@@ -98,6 +104,7 @@ Item {
             return
         active = false
         targetRow = -1
+        accountRow = -1
         actions.endDrag(went)
     }
     readonly property string text: active ? (targetRow >= 0 ? actions.dropText(targetRow) : actions.dragText) : ""
@@ -118,6 +125,7 @@ Item {
         at = point
         const row = outside ? -1 : folderAt(point)
         targetRow = row >= 0 && actions.canDrop(row) ? row : -1
+        accountRow = outside ? -1 : accountAt(point)
     }
 
     // The button was let go: the messages move, or nothing happens when no folder takes them.

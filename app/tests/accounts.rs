@@ -11,6 +11,7 @@ use std::sync::atomic::Ordering;
 
 use url::Url;
 
+use desk::pointer::Eyes;
 use desk::{
     Answer, App, Desk, PEOPLE, Visit, choose_microsoft, first_sign_in, follow, keysym,
     open_accounts, shown,
@@ -498,5 +499,82 @@ fn adding_while_the_last_removal_waits_keeps_the_accounts_until_the_sign_in_ends
         "sign-in finished with_account=false",
         "screen shown screen=\"first-start\"",
     ]);
+    app.quit();
+}
+
+/// The strip at the far left (DESIGN §3.49): it comes with the second account, shows one alone, remembers that, and goes with the second.
+#[test]
+fn one_account_is_shown_alone_until_all_are_chosen_again() {
+    const F6: u32 = 0xffc3;
+    // Its last place; the list of All inboxes says "All accounts" too.
+    const STRIP: &str = "Add an account";
+    let Some(mut desk) = Desk::new() else {
+        return;
+    };
+    let Some(eyes) = Eyes::open(&mut desk) else {
+        assert!(
+            std::env::var_os("CI").is_none(),
+            "CI must have at-spi2-core for this test"
+        );
+        eprintln!("skipped: at-spi2-core is not installed");
+        return;
+    };
+    let mut app = desk.app();
+    first_sign_in(&desk, &mut app);
+    desk.wait_until("the folders stand there", |desk| {
+        eyes.sees(desk, "All inboxes")
+    });
+    assert!(!eyes.sees(&desk, STRIP), "one has no strip");
+    open_accounts(&mut app);
+    desk.person.store(1, Ordering::SeqCst);
+    app.press(&[keysym::TAB]);
+    app.press(&[keysym::TAB]);
+    app.focus("addAccount");
+    app.press(&[keysym::RETURN]);
+    choose_microsoft(&mut app);
+    app.expect("accounts shown count=2");
+    app.expect("sign-in finished with_account=true");
+    app.focus("accountList");
+    app.press(&[keysym::ESCAPE]);
+    desk.wait_until("the strip comes", |desk| eyes.sees(desk, STRIP));
+
+    let second = PEOPLE[1].address;
+    let place = eyes.place_of(&desk, second, |role, said| {
+        role.contains("button") && said.contains(second)
+    });
+    app.keys.as_ref().unwrap().click(place);
+    let alone = |desk: &Desk| !eyes.sees(desk, "All inboxes") && eyes.sees(desk, "Inbox");
+    desk.wait_until("its folders stand there alone", alone);
+    app.quit();
+
+    // It is remembered.
+    let mut app = desk.app();
+    app.expect("screen shown screen=\"accounts\"");
+    desk.wait_until("it is shown alone again", |desk| {
+        eyes.sees(desk, STRIP) && alone(desk)
+    });
+    // With the keys: the strip is one of the panes.
+    app.focus("messageList");
+    for _ in 0..8 {
+        app.press(&[F6]);
+        if app
+            .expect("focus moved item=")
+            .contains("item=accountStripControl ")
+        {
+            break;
+        }
+    }
+    app.press(&[keysym::HOME]);
+    app.press(&[keysym::RETURN]);
+    desk.wait_until("all of them are back", |desk| {
+        eyes.sees(desk, "All inboxes")
+    });
+    // Only one is left: there is nothing to choose.
+    open_accounts(&mut app);
+    app.press(&[keysym::DELETE]);
+    app.expect("accounts shown count=1");
+    app.press(&[keysym::ESCAPE]);
+    desk.wait_until("the strip goes", |desk| !eyes.sees(desk, STRIP));
+    app.assert_no_problems();
     app.quit();
 }

@@ -439,6 +439,76 @@ async fn the_open_view_shows_what_the_server_has_and_follows_it() {
 }
 
 #[tokio::test]
+async fn an_account_that_is_chosen_is_shown_alone() {
+    let (first, second) = (dav().await, FakeDav::start(Manner::default()).await);
+    second.put(
+        "work",
+        "lunch.ics",
+        at_half_past_eleven("lunch", "20261222"),
+    );
+    let mut bench = Bench::new(vec![at_dav(&first).await, at_dav(&second).await]).await;
+    let ids: Vec<AccountId> = bench.mailboxes.borrow().iter().map(|one| one.0).collect();
+    let choose = |bench: &Bench, account| {
+        let change = |settings: &mut Settings| settings.account_shown = account;
+        bench.settings.send_modify(change);
+    };
+    bench.show(View::Day, Goal::Today);
+    let first_of = |all: &[ListedCalendar]| {
+        all.iter()
+            .find(|one| one.offers.is_first)
+            .map(|one| one.account)
+    };
+    // The calendars are told before what is in them.
+    let of_both = |all: &[ListedCalendar]| {
+        ids.iter()
+            .all(|id| all.iter().any(|one| one.account == *id))
+    };
+    let listed = bench.listed(of_both).await;
+    assert_eq!(first_of(&listed), Some(ids[0]));
+    let both = bench.view(|view| view.rows.len() == 2).await;
+    assert_eq!(names(&both), ["stand-up", "lunch"]);
+
+    choose(&bench, Some(ids[1]));
+    let alone = bench.view(|view| view.rows.len() == 1).await;
+    assert_eq!(names(&alone), ["lunch"]);
+    assert_eq!(alone.request, both.request, "nobody asked for it");
+    choose(&bench, None);
+    bench.view(|view| view.rows.len() == 2).await;
+
+    // One that isn't there changes nothing, and what keeps the other out isn't said here.
+    choose(&bench, Some(ids[0]));
+    let alone = bench.view(|view| view.rows.len() == 1).await;
+    assert_eq!(names(&alone), ["stand-up"]);
+    choose(&bench, Some(AccountId::random()));
+    bench.view(|view| view.rows.len() == 2).await;
+}
+
+#[tokio::test]
+async fn an_account_without_a_calendar_says_so_alone() {
+    let fake = dav().await;
+    let mut bench = Bench::new(vec![at_dav(&fake).await, Where::Nowhere]).await;
+    let ids: Vec<AccountId> = bench.mailboxes.borrow().iter().map(|one| one.0).collect();
+    bench.show(View::Day, Goal::Today);
+    bench.view(|view| view.rows.len() == 1).await;
+    bench
+        .settings
+        .send_modify(|settings| settings.account_shown = Some(ids[1]));
+    let alone = bench.view(|view| view.known == Known::NoCalendar).await;
+    assert!(alone.rows.is_empty(), "{:?}", alone.rows);
+    let troubles: Vec<_> = alone
+        .troubles
+        .iter()
+        .map(|one| (one.account, one.trouble))
+        .collect();
+    assert_eq!(troubles, [(ids[1], Trouble::NoCalendar)], "its own only");
+    bench
+        .settings
+        .send_modify(|settings| settings.account_shown = Some(ids[0]));
+    let other = bench.view(|view| view.rows.len() == 1).await;
+    assert_ne!(other.known, Known::NoCalendar);
+}
+
+#[tokio::test]
 async fn the_calendars_come_with_a_look_that_is_kept() {
     let fake = dav().await;
     fake.add_collection(Kind::Calendars, "home", "Home");

@@ -7,6 +7,7 @@
 use std::ops::RangeInclusive;
 
 use my_mail_compose::UndoWindow;
+use my_mail_model::AccountId;
 use serde_json::{Map, Value};
 
 use super::{CalendarChange, CalendarSettings, SpellingLanguages, ThemePreference};
@@ -251,6 +252,9 @@ pub struct Settings {
     pub list_pane_width: Option<u32>,
     /// Whether the folder pane is shown in a window wide enough for it.
     pub folder_pane_shown: bool,
+    /// The account the window shows alone, chosen in the strip at its left; `None` for all of them. What counts is
+    /// [`Settings::account_alone`].
+    pub account_shown: Option<AccountId>,
     /// Whether the reading pane is shown beside the list in a window wide enough for it. Without it
     /// a message opens in the list's place.
     pub reading_pane_shown: bool,
@@ -315,6 +319,7 @@ impl Default for Settings {
             folder_pane_width: None,
             list_pane_width: None,
             folder_pane_shown: true,
+            account_shown: None,
             reading_pane_shown: true,
             density: Density::Comfortable,
             previews: true,
@@ -356,6 +361,8 @@ pub enum SettingChange {
     ListPaneWidth(Option<u32>),
     /// [`Settings::folder_pane_shown`].
     FolderPaneShown(bool),
+    /// [`Settings::account_shown`]; `None` shows all of them again.
+    AccountShown(Option<AccountId>),
     /// [`Settings::reading_pane_shown`].
     ReadingPaneShown(bool),
     /// [`Settings::density`].
@@ -415,6 +422,7 @@ pub enum SettingChange {
 const FOLDER_PANE_WIDTH: &str = "folder_pane_width";
 const LIST_PANE_WIDTH: &str = "list_pane_width";
 const FOLDER_PANE_SHOWN: &str = "folder_pane_shown";
+const ACCOUNT_SHOWN: &str = "account_shown";
 const READING_PANE_SHOWN: &str = "reading_pane_shown";
 const DENSITY: &str = "density";
 const PREVIEWS: &str = "previews";
@@ -459,6 +467,7 @@ impl Settings {
             folder_pane_width: width(FOLDER_PANE_WIDTH),
             list_pane_width: width(LIST_PANE_WIDTH),
             folder_pane_shown: switch(FOLDER_PANE_SHOWN, default.folder_pane_shown),
+            account_shown: word(ACCOUNT_SHOWN).and_then(|id| id.parse().ok()),
             reading_pane_shown: switch(READING_PANE_SHOWN, default.reading_pane_shown),
             density: match file.get(DENSITY).and_then(Value::as_str) {
                 Some("compact") => Density::Compact,
@@ -558,6 +567,10 @@ impl Settings {
                 None => file.remove(name),
             };
         }
+        match self.account_shown {
+            Some(account) => file.insert(ACCOUNT_SHOWN.to_owned(), account.to_string().into()),
+            None => file.remove(ACCOUNT_SHOWN),
+        };
         match self.message_window {
             Some(WindowSize { width, height }) => {
                 let size = serde_json::json!({ "width": width, "height": height });
@@ -608,6 +621,14 @@ impl Settings {
         self.calendar.write(calendar);
     }
 
+    /// The account that is shown alone, among those there are. With one account there is nothing to choose, and one that isn't there
+    /// (any more, or yet) is not shown: all of them are, until it comes back.
+    #[must_use]
+    pub fn account_alone(&self, accounts: &[AccountId]) -> Option<AccountId> {
+        self.account_shown
+            .filter(|shown| accounts.len() > 1 && accounts.contains(shown))
+    }
+
     /// The settings after `change`. A width, a zoom or a size that makes no sense changes nothing.
     #[must_use]
     pub fn after(mut self, change: SettingChange) -> Self {
@@ -618,6 +639,7 @@ impl Settings {
             }
             SettingChange::ListPaneWidth(width) if sane(&width) => self.list_pane_width = width,
             SettingChange::FolderPaneShown(shown) => self.folder_pane_shown = shown,
+            SettingChange::AccountShown(account) => self.account_shown = account,
             SettingChange::ReadingPaneShown(shown) => self.reading_pane_shown = shown,
             SettingChange::Density(density) => self.density = density,
             SettingChange::Previews(shown) => self.previews = shown,
@@ -682,7 +704,7 @@ mod tests {
     fn a_value_that_makes_no_sense_is_the_default_and_spoils_no_other() {
         let file = object(json!({
             "folder_pane_width": "wide", "list_pane_width": 400, "folder_pane_shown": 1,
-            "reading_pane_shown": "no",
+            "reading_pane_shown": "no", "account_shown": "work",
             "density": "tiny", "previews": false, "conversations": null,
             "notifications": "off", "notification_content": "all of it", "next_meeting": 0, "reminders": "yes",
             "icon_number": "on",
@@ -717,6 +739,7 @@ mod tests {
             SettingChange::FolderPaneWidth(Some(250)),
             SettingChange::ListPaneWidth(Some(410)),
             SettingChange::FolderPaneShown(false),
+            SettingChange::AccountShown(Some(account(1))),
             SettingChange::ReadingPaneShown(false),
             SettingChange::Density(Density::Compact),
             SettingChange::Previews(false),
@@ -759,6 +782,7 @@ mod tests {
             folder_pane_width: Some(250),
             list_pane_width: Some(410),
             folder_pane_shown: false,
+            account_shown: Some(account(1)),
             reading_pane_shown: false,
             density: Density::Compact,
             previews: false,
@@ -791,6 +815,26 @@ mod tests {
             calendar: CalendarSettings::default().after(CalendarChange::Online(false)),
         };
         assert_eq!(settings, expected);
+    }
+
+    fn account(number: u8) -> AccountId {
+        format!("00000000-0000-4000-8000-0000000000{number:02}")
+            .parse()
+            .unwrap()
+    }
+
+    /// It is kept whatever accounts there are: they may not have come yet, or come back.
+    #[test]
+    fn an_account_is_shown_alone_only_beside_others() {
+        let (one, two, gone) = (account(1), account(2), account(3));
+        let all = Settings::default();
+        assert_eq!(all.account_alone(&[one, two]), None);
+        let alone = all.after(SettingChange::AccountShown(Some(two)));
+        assert_eq!(alone.account_alone(&[one, two]), Some(two));
+        assert_eq!(alone.account_alone(&[two]), None);
+        assert_eq!(alone.account_alone(&[one, gone]), None);
+        assert_eq!(alone.account_alone(&[]), None);
+        assert_eq!(alone.after(SettingChange::AccountShown(None)), all);
     }
 
     #[test]
@@ -877,7 +921,8 @@ mod tests {
         );
         let size = proptest::option::of((WINDOW_SIDES, WINDOW_SIDES));
         let size = size.prop_map(|size| size.map(|(width, height)| WindowSize { width, height }));
-        let widths = (width(), width(), size);
+        let shown = proptest::option::of((1_u8..=9).prop_map(account));
+        let widths = (width(), width(), size, shown);
         let languages = proptest::sample::subsequence(vec!["tr_TR", "en_US", "de_DE"], 0..=3)
             .prop_map(SpellingLanguages::new);
         (
@@ -894,6 +939,7 @@ mod tests {
                     folder_pane_width: widths.0,
                     list_pane_width: widths.1,
                     folder_pane_shown: on[0],
+                    account_shown: widths.3,
                     reading_pane_shown: on[8],
                     density: if on[1] {
                         Density::Compact

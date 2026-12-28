@@ -661,6 +661,8 @@ macro_rules! show {
 pub(crate) fn show_event(key: Key, day: Option<Day>) {
     match (key, day) {
         (key @ Key::Old(_), _) => {
+            // Nobody can say here whose it is.
+            hub::change_setting(SettingChange::AccountShown(None));
             hub::calendar_view(qobject::CalendarView::show_agenda);
             hub::agenda(move |agenda| agenda.open_at(key));
         }
@@ -674,8 +676,15 @@ impl qobject::CalendarView {
     /// Lets the view logic do something, then shows what came of it.
     fn with(mut self: Pin<&mut Self>, call: impl FnOnce(&mut CalendarLogic, &Calendar, &Wall)) {
         let (calendar, wall) = (Calendar::system(Timestamp::now()), Wall::system());
+        let alone = hub::settings().account_shown;
+        self.as_mut().rust_mut().logic.set_alone(alone);
         call(&mut self.as_mut().rust_mut().logic, &calendar, &wall);
         self.show(&calendar, &wall);
+    }
+
+    /// The setting may say that another account is shown alone.
+    pub(crate) fn refresh_settings(self: Pin<&mut Self>) {
+        self.act(|_| {});
     }
 
     fn act(self: Pin<&mut Self>, call: impl FnOnce(&mut CalendarLogic)) {
@@ -739,6 +748,7 @@ impl qobject::CalendarView {
                 }),
                 Effect::SignIn(account) => hub::sign_in_again(account),
                 Effect::AddAccount => self.as_mut().account_wanted(),
+                Effect::ShowAll => hub::change_setting(SettingChange::AccountShown(None)),
             }
         }
     }
@@ -785,7 +795,7 @@ impl qobject::CalendarView {
             edit_row of edit => edit_row_changed = next.edit.row.map_or(-1, qt_index),
             title_text of title => title_text_changed = QString::from(&next.title),
             week_text of week => week_text_changed = QString::from(&next.week),
-            page_title of page_title => page_title_changed = QString::from(next.page_title),
+            page_title of page_title => page_title_changed = QString::from(&next.page_title),
             page_note of page_note => page_note_changed = QString::from(&next.page_note),
             page_action of page_action => page_action_changed = QString::from(next.page_action),
             view of view => view_changed = QString::from(next.view),

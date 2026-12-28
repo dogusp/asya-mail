@@ -248,11 +248,8 @@ impl QuickLogic {
 
     /// The calendars are these now. Whoever chose another one for new events wants it here too.
     fn set_calendars(&mut self, listed: Vec<ListedCalendar>) {
-        let for_new = |all: &[ListedCalendar]| {
-            all.iter()
-                .find(|one| one.offers.is_for_new)
-                .map(|one| one.id)
-        };
+        let for_new =
+            |all: &[ListedCalendar]| all.iter().find(|one| one.offers.is_first).map(|one| one.id);
         if !self.calendars.is_empty() && for_new(&self.calendars) != for_new(&listed) {
             self.calendar = None;
         }
@@ -262,7 +259,7 @@ impl QuickLogic {
     /// Where it goes: the calendar chosen here last, else the one for new events.
     fn place(&self) -> Option<&ListedCalendar> {
         let chosen = self.takes().find(|one| Some(one.id) == self.calendar);
-        let for_new = || self.takes().find(|one| one.offers.is_for_new);
+        let for_new = || self.takes().find(|one| one.offers.is_first);
         chosen.or_else(for_new).or_else(|| self.takes().next())
     }
 

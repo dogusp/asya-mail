@@ -478,6 +478,16 @@ async fn a_series_keeps_so_many_that_differ_and_says_so() {
     assert_eq!(in_part.len(), 1);
     let left_out = MissingMeetings::Among(key(0), key(149));
     assert_eq!(in_part[0].missing, left_out);
+    // It is said where that account is looked at, and not beside another.
+    for (account, is_said) in [(world.account, true), (world.far, false)] {
+        let view = world
+            .store
+            .calendar_view_of(Some(account), span(0, 9))
+            .await;
+        assert_eq!(view.unwrap().is_cut_off, is_said);
+        let in_part = world.store.series_in_part_of(Some(account)).await.unwrap();
+        assert_eq!(in_part.len(), usize::from(is_said));
+    }
     assert!(
         world
             .store

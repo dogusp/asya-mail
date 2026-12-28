@@ -6,7 +6,7 @@ use core::pin::Pin;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
 use my_mail_core::calendar::{CalendarCommand, CalendarEvent};
-use my_mail_core::{CalendarId, Command, Event, MailEvent, Timestamp};
+use my_mail_core::{CalendarId, Command, Event, MailEvent, SettingChange, Timestamp};
 
 use super::calendar_change::Resolve;
 use super::calendars_view::{CalendarsView, Effect, Entry, Face, Line, swatches};
@@ -271,7 +271,7 @@ fn cell(row: &Line, role: &str) -> QVariant {
     match role {
         "kind" => text(row.kind),
         "name" => text(&row.name),
-        "provider" => text(row.provider),
+        "provider" => text(&row.provider),
         "shape" => text(row.shape),
         "colour" => text(row.colour),
         "shown" => QVariant::from(&row.shown),
@@ -331,8 +331,15 @@ impl cxx_qt::Initialize for qobject::Calendars {
 }
 
 impl qobject::Calendars {
+    /// The setting may say that another account is shown alone.
+    pub(crate) fn refresh_settings(self: Pin<&mut Self>) {
+        self.with(|_| {});
+    }
+
     /// Lets the view logic do something, then shows what came of it, its rows before its words, and does what follows.
     fn with(mut self: Pin<&mut Self>, call: impl FnOnce(&mut CalendarsView)) {
+        let chosen = hub::settings().account_shown;
+        self.as_mut().rust_mut().view.set_chosen(chosen);
         call(&mut self.as_mut().rust_mut().view);
         let (lines, face) = (self.view.lines(), self.view.face());
         if self.rows != lines {
@@ -360,6 +367,9 @@ impl qobject::Calendars {
         let effects = self.as_mut().rust_mut().view.take_effects();
         for effect in effects {
             match effect {
+                Effect::Choose(account) => {
+                    hub::change_setting(SettingChange::AccountShown(Some(account)));
+                }
                 Effect::Send(command) => send(Command::Calendar(command)),
                 Effect::Tell(notice) => hub::tell(notice),
                 Effect::SignIn(account) => hub::sign_in_again(account),

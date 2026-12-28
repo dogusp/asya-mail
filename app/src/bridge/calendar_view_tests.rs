@@ -237,6 +237,7 @@ fn an_empty_view_says_how_to_begin() {
     let new = ListedCalendar {
         offers: Offers {
             is_for_new: true,
+            is_first: true,
             ..Offers::default()
         },
         ..a_calendar(1, true)
@@ -583,6 +584,19 @@ fn a_page_stands_there_when_nothing_is_here() {
     run.effects();
     run.logic.page_acted();
     assert_eq!(run.effects(), [Effect::AddAccount]);
+    assert_eq!(
+        run.face().page_title,
+        "None of your accounts has a calendar"
+    );
+    // One of two is shown alone, and has none.
+    let accounts = [
+        account(AccountKind::WorkOrSchool, "alex@example.com"),
+        account(AccountKind::Personal, "alex@example.org"),
+    ];
+    run.logic.set_alone(Some(accounts[1].id));
+    let told = Event::Accounts(accounts.to_vec());
+    run.logic.apply(&told, &run.calendar, &run.wall);
+    assert_eq!(run.face().page_title, "Personal has no calendar");
 }
 
 #[test]
@@ -945,6 +959,45 @@ fn enter_looks_at_an_event_and_begins_one_in_free_time() {
         run.effects(),
         [Effect::Look(Key::Draft(2), lunch.expect("a piece"))]
     );
+}
+
+/// The one of another account than what is shown alone brings all of them.
+#[test]
+fn an_event_of_another_account_brings_all_of_them() {
+    let mut run = Run::new();
+    let work = account(AccountKind::WorkOrSchool, "alex@example.com");
+    let home = account(AccountKind::Personal, "alex@example.org");
+    let accounts = Event::Accounts(vec![work.clone(), home]);
+    run.logic.apply(&accounts, &run.calendar, &run.wall);
+    run.logic.set_alone(Some(work.id));
+    let day = Day::new(2026, 12, 17).unwrap();
+    let point = |key: &Key| {
+        CalendarCommand::Point(Pointed::Event {
+            key: key.clone(),
+            day,
+        })
+    };
+    let mut view = a_week();
+    // It is here.
+    let here = view.rows[1].key.clone();
+    run.logic.show_chosen(here.clone(), day);
+    view.request = run.asked().expect("the day").0;
+    run.show(view.clone());
+    let effects = run.effects();
+    assert!(!effects.contains(&Effect::ShowAll));
+    assert!(effects.contains(&Effect::Send(point(&here))));
+    // It isn't: the same request is answered again, with everything.
+    let other = Key::Draft(77);
+    run.logic.show_chosen(other.clone(), day);
+    view.request = run.asked().expect("the day").0;
+    run.show(view.clone());
+    assert!(run.effects().contains(&Effect::ShowAll));
+    run.show(view.clone());
+    let effects = run.effects();
+    assert!(!effects.contains(&Effect::ShowAll), "once");
+    assert!(effects.contains(&Effect::Send(point(&other))));
+    run.show(view);
+    assert!(!run.sent().contains(&point(&other)));
 }
 
 /// The card and a reminder lead to their event, whether the calendar is on the screen or comes to it for this.

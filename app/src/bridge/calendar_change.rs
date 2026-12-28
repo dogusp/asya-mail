@@ -1611,7 +1611,7 @@ impl ChangeLogic {
 
     /// The calendar a new event goes to by itself.
     fn for_new_events(&self) -> Option<CalendarId> {
-        let one = self.calendars.iter().find(|one| one.offers.is_for_new);
+        let one = self.calendars.iter().find(|one| one.offers.is_first);
         one.map(|one| one.id)
     }
 

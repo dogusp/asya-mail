@@ -42,11 +42,13 @@ Item {
     signal namingCancelled()
 
     readonly property bool account: kind === "account"
+    // The account whose contacts are shown alone.
+    readonly property bool head: kind === "head"
     readonly property bool inside: ["contacts", "group", "directory"].includes(kind)
     readonly property real gapAbove: account && index > 0 ? Theme.accountGap : 0
     readonly property alias body: rowBody
 
-    implicitHeight: gapAbove + Theme.folderRowHeight + (rename ? Math.max(0, rename.implicitHeight - Theme.folderRowHeight) : 0)
+    implicitHeight: gapAbove + rowBody.height + (rename ? Math.max(0, rename.implicitHeight - Theme.folderRowHeight) : 0)
 
     Item {
         id: rowBody
@@ -54,7 +56,7 @@ Item {
         objectName: "placeBody"
         y: row.gapAbove
         width: parent.width
-        height: Theme.folderRowHeight
+        height: row.head ? accountHead.implicitHeight : Theme.folderRowHeight
 
         SelectionFill {
             objectName: "placeSelection"
@@ -66,8 +68,22 @@ Item {
             objectName: "placeOverlay"
             anchors.fill: parent
             radius: Theme.radiusControl
-            visible: hover.hovered && !row.current
+            visible: hover.hovered && !row.current && !row.head
             color: press.pressed ? Theme.press : Theme.hover
+        }
+
+        AccountHead {
+            id: accountHead
+
+            objectName: "placeHead"
+            visible: row.head
+            width: parent.width
+            name: row.head ? row.name : ""
+            address: row.head ? row.provider : ""
+            needsSignIn: row.head && row.needsSignIn
+            signInWord: row.signInWord
+            cursor: row.cursor
+            onSignInRequested: row.signInRequested()
         }
 
         Icon {
@@ -86,7 +102,7 @@ Item {
             objectName: "placeIcon"
             x: row.account ? chevron.x + Theme.iconSm + Theme.space10 : row.inside ? Theme.folderIndent : Theme.space10
             anchors.verticalCenter: parent.verticalCenter
-            glyph: row.needsSignIn ? "warning" : row.icon
+            glyph: row.head ? "" : row.needsSignIn ? "warning" : row.icon
             size: Theme.iconRow
             color: row.needsSignIn ? Theme.warning : row.current ? Theme.text : Theme.muted
         }
@@ -94,7 +110,7 @@ Item {
             id: nameLabel
 
             objectName: "placeName"
-            visible: !row.naming
+            visible: !row.naming && !row.head
             x: picture.x + (picture.visible ? picture.width + Theme.space10 : 0)
             width: Math.max(0, trailing.x - x - (trailing.width > 0 ? Theme.space10 : 0))
             anchors.verticalCenter: parent.verticalCenter
@@ -111,6 +127,7 @@ Item {
         Row {
             id: trailing
 
+            visible: !row.head
             anchors.right: parent.right
             anchors.rightMargin: Theme.space10
             anchors.verticalCenter: parent.verticalCenter
@@ -209,7 +226,7 @@ Item {
         TapHandler {
             id: press
 
-            onTapped: row.pressed()
+            onTapped: if (!row.head) row.pressed()
         }
         TapHandler {
             acceptedButtons: Qt.RightButton
@@ -219,11 +236,11 @@ Item {
 
     Accessible.role: Accessible.TreeItem
     Accessible.name: spokenName
-    Accessible.selectable: !account
+    Accessible.selectable: !account && !head
     Accessible.selected: current
     Accessible.expandable: expandable
     Accessible.expanded: expandable && expanded
     Accessible.focusable: true
     Accessible.focused: cursor && focusShown
-    Accessible.onPressAction: pressed()
+    Accessible.onPressAction: if (!head) pressed()
 }

@@ -1107,6 +1107,143 @@ fn the_left_pane_has_every_place() {
 }
 
 #[test]
+fn the_places_of_one_account_can_be_shown_alone() {
+    let (mut view, work, private) = pane_view();
+    let kinds = |view: &PaneView| {
+        view.lines()
+            .iter()
+            .map(|line| line.kind)
+            .collect::<Vec<_>>()
+    };
+    view.set_chosen(Some(work));
+    assert_eq!(view.take_effects(), [Does::Go(Spot::Contacts(work))]);
+    let lines = view.lines();
+    assert_eq!((lines[0].kind, lines[0].name.as_str()), ("head", "Work"));
+    assert_eq!(lines[0].provider, "alex@example.com");
+    assert!(!lines[0].expandable);
+    assert_eq!(kinds(&view)[1], "contacts");
+    assert!(lines[1].current);
+    assert!(!kinds(&view).contains(&"all") && !kinds(&view).contains(&"account"));
+    // Its row neither folds nor chooses anything.
+    let before = view.lines();
+    view.choose(0);
+    view.set_expanded(0, false);
+    assert_eq!((view.lines(), view.take_effects()), (before, vec![]));
+    view.set_chosen(Some(work));
+    assert_eq!(view.take_effects(), [], "it is");
+    view.new_contact();
+    assert_eq!(
+        view.take_effects(),
+        [Does::New(Box::new(NewContact {
+            account: Some(work),
+            ..NewContact::default()
+        }))]
+    );
+
+    // Whoever is looked for from another place is looked for in it first.
+    view.show_start();
+    assert!(view.lines()[1].current);
+    view.show_all();
+    let all = Does::Setting(SettingChange::AccountShown(None));
+    assert_eq!(view.take_effects(), [all]);
+    assert_eq!(kinds(&view)[0], "all");
+    view.set_chosen(None);
+    assert_eq!(view.take_effects(), [], "everybody is shown already");
+
+    view.set_chosen(Some(private));
+    view.take_effects();
+    view.set_chosen(None);
+    assert_eq!(view.take_effects(), [Does::Go(Spot::Everybody)]);
+}
+
+#[test]
+fn a_group_from_elsewhere_brings_its_account() {
+    let (mut view, work, private) = pane_view();
+    let mut pane = pane_of(work, private);
+    pane.accounts[0].groups = vec![group(71, work, "Board", 7)];
+    view.apply(&ContactsEvent::Pane(Box::new(pane)));
+    view.set_chosen(Some(private));
+    view.take_effects();
+    let board = my_mail_core::contacts::ContactGroupId::from_raw(71).unwrap();
+    view.show_group(board);
+    let change = SettingChange::AccountShown(Some(work));
+    assert_eq!(view.take_effects(), [Does::Setting(change)]);
+    assert!(
+        view.lines()
+            .iter()
+            .any(|line| line.current && line.name == "Board")
+    );
+    view.set_chosen(Some(work));
+    assert_eq!(view.take_effects(), [], "the group stays");
+}
+
+#[test]
+fn an_account_without_contacts_has_its_row_alone() {
+    let (mut view, work, private) = pane_view();
+    view.set_chosen(Some(work));
+    view.take_effects();
+    let mut pane = pane_of(work, private);
+    pane.accounts[0].access = Access::None;
+    view.apply(&ContactsEvent::Pane(Box::new(pane)));
+    assert_eq!(view.take_effects(), [], "it is still the one");
+    let lines = view.lines();
+    assert_eq!(lines.len(), 1);
+    assert_eq!((lines[0].kind, lines[0].name.as_str()), ("head", "Work"));
+}
+
+#[test]
+fn the_page_of_an_account_says_why_it_has_nobody() {
+    let mut bench = Bench::new(&[]);
+    let work = bench.work;
+    let mut page = |change: &dyn Fn(&mut PaneAccount)| {
+        bench.pane(|pane| change(&mut pane.accounts[0]));
+        bench.view.go_to(Spot::Contacts(work));
+        bench.answer();
+        let face = bench.view.face(&bench.data, ContactSort::default());
+        bench.view.page_acted();
+        (
+            face.state,
+            face.page_title,
+            face.page_action,
+            bench.answer(),
+        )
+    };
+    let allow = Does::Allow(work, Permission::Contacts);
+    let (state, title, action, does) = page(&|known| known.access = Access::Needed);
+    assert_eq!((state, action), ("empty", "Allow contacts"));
+    assert_eq!(title, "Your contacts are not here yet");
+    assert_eq!(does, [allow]);
+    let (state, title, action, does) = page(&|known| known.access = Access::None);
+    assert_eq!((state, action), ("no-account", "Add a contacts account"));
+    assert_eq!(title, "Work keeps no contacts");
+    assert_eq!(does, [Does::AddAccount]);
+    let (state, title, action, does) = page(&|known| known.is_shown = false);
+    assert_eq!((state, action), ("nothing", ""));
+    assert_eq!(title, "The contacts of Work are not shown");
+    assert_eq!(does, []);
+    let (state, title, ..) = page(&|_| {});
+    assert_eq!((state, title.as_str()), ("empty", "No contacts yet"));
+}
+
+#[test]
+fn whoever_is_not_in_the_account_is_looked_for_among_all() {
+    let mut bench = Bench::new(&["Ada Berg", "Ben Cole"]);
+    let work = bench.work;
+    // In its contacts: nothing else changes.
+    bench.view.go_to_person(contact(2), Some(work));
+    assert!(!bench.answer().contains(&Does::ShowAll));
+    assert!(bench.lines().iter().any(|line| line.name == "Ben Cole"));
+    // Somebody of another account.
+    bench.view.go_to_person(contact(9), Some(work));
+    let does = bench.answer();
+    assert_eq!(
+        does.iter().filter(|does| **does == Does::ShowAll).count(),
+        1
+    );
+    assert!(does.contains(&Does::Open(Opened::Person(contact(9)))));
+}
+
+#[test]
 fn a_group_that_goes_leads_back_to_everybody() {
     let (mut view, work, private) = pane_view();
     view.choose(5);

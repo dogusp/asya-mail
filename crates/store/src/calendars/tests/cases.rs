@@ -1309,6 +1309,71 @@ async fn a_view_has_everything_that_touches_it_whole_days_first() {
     assert!(view.rows.is_empty() && !view.not_here.contains(&world.calendars[0]));
 }
 
+/// A view and a month of one account have nothing of the other's, and say nothing about it.
+#[tokio::test]
+async fn an_account_can_be_looked_at_alone() {
+    let mut world = World::new(Kind::Apart).await;
+    let (own, far) = (world.account, world.far);
+    page(
+        &mut world,
+        0,
+        vec![event("own", |event| set(event, 9, 10))],
+        0,
+    )
+    .await;
+    page(
+        &mut world,
+        1,
+        vec![event("other", |event| set(event, 11, 12))],
+        0,
+    )
+    .await;
+    page(
+        &mut world,
+        2,
+        vec![event("far", |event| set(event, 10, 11))],
+        0,
+    )
+    .await;
+    let store = &world.store;
+    for (account, titles, calendars) in [
+        (None, vec!["own", "far", "other"], &world.calendars[..]),
+        (Some(own), vec!["own", "other"], &world.calendars[..2]),
+        (Some(far), vec!["far"], &world.calendars[2..]),
+    ] {
+        let view = store.calendar_view_of(account, span(0, 1)).await.unwrap();
+        let shown: Vec<_> = view.rows.iter().map(|row| row.title.as_str()).collect();
+        assert_eq!(shown, titles, "{account:?}");
+        assert_eq!(view.not_here, []);
+        let month = MonthSpan {
+            first: Day::from_epoch_days(0).unwrap(),
+            begins: vec![moment(0)],
+            until: moment(24),
+            most: 1,
+        };
+        let month = store.calendar_month_of(account, month).await.unwrap();
+        assert_eq!(month.days[0].all, titles.len());
+        assert_eq!(month.rows[0].title.as_str(), titles[0]);
+        // Nothing of any calendar was read for these days.
+        let later = store
+            .calendar_view_of(account, span(100, 200))
+            .await
+            .unwrap();
+        assert_eq!(later.not_here, calendars);
+    }
+    // What the user hides stays hidden.
+    let hidden = CalendarLook {
+        is_hidden: true,
+        ..CalendarLook::default()
+    };
+    store
+        .set_calendar_look(world.calendars[2], hidden)
+        .await
+        .unwrap();
+    let view = store.calendar_view_of(Some(far), span(0, 1)).await.unwrap();
+    assert_eq!(view.rows, []);
+}
+
 fn set(event: &mut EventRecord, from: i64, until: i64) {
     let (EventTime::Timed { start, .. }, EventTime::Timed { start: end, .. }) =
         (time(from), time(until))

@@ -189,6 +189,8 @@ pub(crate) struct ContactsView {
     /// The list without its rows.
     listed: Option<Listed>,
     rows: BTreeMap<u32, Row>,
+    /// Whose contacts somebody is looked for in first, who may be in another account's.
+    seeks: Option<AccountId>,
     chosen: Option<Chosen>,
     /// The one there was before the search.
     before: Option<Chosen>,
@@ -349,6 +351,7 @@ impl ContactsView {
             return;
         };
         if here.as_ref() == Some(who) {
+            self.seeks = None;
             return;
         }
         let rows = (0..self.group_count())
@@ -357,6 +360,7 @@ impl ContactsView {
             .into_iter()
             .find(|stop| self.who(*stop).as_ref() == Some(who));
         if let Some(stop) = found {
+            self.seeks = None;
             self.chosen = Some(Chosen { stop, ..chosen });
             return;
         }
@@ -386,7 +390,12 @@ impl ContactsView {
         if chosen.who != Some(Who::Contact(contact)) {
             return;
         }
+        let seeks = self.seeks.take().is_some();
         match row {
+            None if seeks => {
+                self.does(Does::ShowAll);
+                self.go_to_person(contact, None);
+            }
             Some(person) => {
                 let stop = person + self.group_count();
                 // They can stand there under another of their contacts.
@@ -456,6 +465,7 @@ impl ContactsView {
         self.search.clear();
         self.end_directory();
         (self.chosen, self.before, self.opens) = (None, None, false);
+        self.seeks = None;
         self.set_selecting(false);
         match spot {
             Spot::Group(group) => self.does(Does::Open(Opened::Group(group))),
@@ -836,9 +846,36 @@ impl ContactsView {
             && (self.spot != Spot::Unsaved || !self.search.is_empty())
     }
 
+    /// The account whose contacts were chosen, when none of it are here.
+    fn lacking(&self) -> Option<&PaneAccount> {
+        let Spot::Contacts(account) = self.spot else {
+            return None;
+        };
+        let mut accounts = self.pane.iter().flat_map(|pane| &pane.accounts);
+        accounts
+            .find(|known| known.account == account)
+            .filter(|known| known.access != Access::Here || !known.is_shown)
+            .filter(|_| self.search.is_empty())
+    }
+
+    /// The account the page asks the permission for.
+    fn asks_for(&self) -> Option<&PaneAccount> {
+        match self.lacking() {
+            Some(known) => Some(known).filter(|known| known.access == Access::Needed),
+            None => self.needs().filter(|_| self.here().is_empty()),
+        }
+    }
+
     fn state(&self) -> &'static str {
         if matches!(self.spot, Spot::Directory(_)) {
             return "directory";
+        }
+        match self.lacking().map(|known| known.access) {
+            Some(Access::Needed) => return "empty",
+            Some(Access::None) => return "no-account",
+            // They are here, and the user doesn't want to see them.
+            Some(Access::Here) => return "nothing",
+            None => {}
         }
         if self.is_no_account() {
             return if self.needs().is_some() {
@@ -905,7 +942,7 @@ impl ContactsView {
                     "",
                 )
             }
-            "empty" => match self.needs().filter(|_| self.here().is_empty()) {
+            "empty" => match self.asks_for() {
                 Some(known) => {
                     let (title, text) = permission_words(data, known.account);
                     (title.to_owned(), text, "Allow contacts")
@@ -916,6 +953,17 @@ impl ContactsView {
                     "New contact",
                 ),
             },
+            "no-account" if let Some(known) = self.lacking() => (
+                format!("{} keeps no contacts", data.name(known.account)),
+                "Asya Mail still suggests the people you write to. They come from your mail on this computer."
+                    .to_owned(),
+                "Add a contacts account",
+            ),
+            "nothing" if let Some(known) = self.lacking() => (
+                format!("The contacts of {} are not shown", data.name(known.account)),
+                "You can switch them on in Settings, on the account's page.".to_owned(),
+                "",
+            ),
             "no-account" => words(
                 "None of your accounts keeps contacts",
                 "Asya Mail still suggests the people you write to. They come from your mail on this computer.",
@@ -1258,9 +1306,10 @@ impl ContactsView {
         true
     }
 
-    /// Somebody from another place is chosen, when they are in the list.
-    pub(crate) fn go_to_person(&mut self, contact: ContactId) {
-        self.go_to(Spot::Everybody);
+    /// Somebody from another place is chosen: in the contacts of the account that is shown alone, or among all when they are not there.
+    pub(crate) fn go_to_person(&mut self, contact: ContactId, alone: Option<AccountId>) {
+        self.go_to(alone.map_or(Spot::Everybody, Spot::Contacts));
+        self.seeks = alone;
         self.chosen = Some(Chosen {
             stop: 0,
             who: Some(Who::Contact(contact)),
@@ -1617,11 +1666,7 @@ impl ContactsView {
     /// The button of the page that stands in the list's place.
     pub(crate) fn page_acted(&mut self) {
         match self.state() {
-            "empty" => match self
-                .needs()
-                .filter(|_| self.here().is_empty())
-                .map(|known| known.account)
-            {
+            "empty" => match self.asks_for().map(|known| known.account) {
                 Some(account) => self.does(Does::Allow(account, Permission::Contacts)),
                 None => self.does(Does::New(Box::new(NewContact {
                     account: self.account(),

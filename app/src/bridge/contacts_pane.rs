@@ -217,17 +217,27 @@ fn cell(row: &Line, role: &str) -> QVariant {
 impl qobject::ContactsPane {
     /// Lets the view logic do something, then shows what came of it and does what follows.
     fn with(mut self: Pin<&mut Self>, call: impl FnOnce(&mut PaneView)) {
-        call(&mut self.as_mut().rust_mut().view);
-        self.as_mut().refresh();
+        {
+            let chosen = hub::settings().account_shown;
+            let mut object = self.as_mut().rust_mut();
+            acting::with(|acting| object.view.set_data(&acting.data.names()));
+            object.view.set_chosen(chosen);
+            call(&mut object.view);
+        }
+        self.as_mut().show();
         let effects = self.as_mut().rust_mut().view.take_effects();
         for does in effects {
             carry_out(does);
         }
     }
 
+    /// The accounts are called something else, or another one is shown alone.
+    pub(crate) fn refresh(self: Pin<&mut Self>) {
+        self.with(|_| {});
+    }
+
     /// Shows the view as it is now, its rows before its words.
-    pub(crate) fn refresh(mut self: Pin<&mut Self>) {
-        acting::with(|acting| self.as_mut().rust_mut().view.set_data(&acting.data.names()));
+    fn show(mut self: Pin<&mut Self>) {
         let (lines, face) = (self.view.lines(), self.view.face());
         self.as_mut().show_rows(lines);
         show_face!(self, face, {
@@ -290,7 +300,12 @@ impl qobject::ContactsPane {
         self.with(|view| view.rename_group(group));
     }
 
-    /// All of them are shown, from another place.
+    /// Somebody is shown from another place, among those that can be seen now.
+    pub(crate) fn show_start(self: Pin<&mut Self>) {
+        self.with(PaneView::show_start);
+    }
+
+    /// All of them are shown: whoever is looked for is of another account.
     pub(crate) fn show_all(self: Pin<&mut Self>) {
         self.with(PaneView::show_all);
     }

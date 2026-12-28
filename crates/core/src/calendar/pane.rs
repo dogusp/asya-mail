@@ -164,6 +164,8 @@ impl Goes {
 pub struct Offers {
     /// New events go there now.
     pub is_for_new: bool,
+    /// One that is made where nobody chose a calendar goes there: the same, or one of the account that is shown alone.
+    pub is_first: bool,
     /// It can be given another name.
     pub rename: bool,
     /// How it can go.

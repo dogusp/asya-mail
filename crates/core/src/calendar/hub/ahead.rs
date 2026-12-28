@@ -250,7 +250,12 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
             .reminding
             .look(&state.events, &state.marks, here, reminds);
         state.tell_desktop(&rang, here);
-        let known = self.known(&self.ahead.not_here, &self.ahead.kept_at, here.now);
+        let known = self.known(
+            &self.order,
+            &self.ahead.not_here,
+            &self.ahead.kept_at,
+            here.now,
+        );
         let shows = matches!(known, Known::Current | Known::AsOf { .. });
         // The status bar counts with the card, also for whoever doesn't want that one.
         let (content, counted) = if shows {

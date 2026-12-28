@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- **Your accounts at the far left.** With two accounts or more, a narrow strip has a letter for each, with what is unread in its Inbox. Click one and you
+  see only its folders, calendars and contacts; "All" brings everything back. Drag a letter to change the order.
+
 ### Changed
 
 - The scroll bars are thinner and quieter. They grow when the pointer is on them, and no longer touch the numbers beside the folders.

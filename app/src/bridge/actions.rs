@@ -79,6 +79,14 @@ pub mod qobject {
         #[qinvokable]
         fn folder_entries(self: &Actions, row: i32) -> QVariant;
 
+        /// The lines of an account's menu in the strip.
+        #[qinvokable]
+        fn account_entries(self: &Actions, account_id: &QString) -> QVariant;
+
+        /// Does one of them.
+        #[qinvokable]
+        fn run_on_account(self: Pin<&mut Actions>, command: &QString, account_id: &QString);
+
         /// What the pointer finds on a row of the list.
         #[qinvokable]
         fn quick_actions(self: &Actions, row: i32) -> QVariant;
@@ -481,6 +489,40 @@ impl qobject::Actions {
         values(&acting::with(|acting| entries::folder_entries(row, acting)))
     }
 
+    fn account_entries(&self, account_id: &QString) -> QVariant {
+        let Ok(account) = account_id.to_string().parse() else {
+            return values(&[]);
+        };
+        values(&acting::with(|acting| {
+            entries::account_entries(account, acting)
+        }))
+    }
+
+    fn run_on_account(self: Pin<&mut Self>, command: &QString, account_id: &QString) {
+        if let Ok(account) = account_id.to_string().parse() {
+            self.on_account(&command.to_string(), account);
+        }
+    }
+
+    /// What the menu of an account does, wherever that is.
+    fn on_account(self: Pin<&mut Self>, command: &str, account: AccountId) {
+        match command {
+            pane::AUTOMATIC_REPLIES | pane::SIGN_IN_AGAIN | pane::ACCOUNT_SETTINGS => {
+                if command == pane::AUTOMATIC_REPLIES {
+                    hub::replies(move |replies| replies.show(account));
+                }
+                self.account_requested(QString::from(command), QString::from(&account.to_string()));
+            }
+            pane::MOVE_UP => move_account(account, -1),
+            pane::MOVE_DOWN => move_account(account, 1),
+            "new-folder" => hub::name_folder(Naming::New(account)),
+            command if find(command).is_some_and(|one| one.id == CommandId::MarkAllRead) => {
+                send(act(ActionCommand::MarkAccountRead { account }));
+            }
+            _ => {}
+        }
+    }
+
     fn quick_actions(&self, row: i32) -> QVariant {
         values(&acting::with(|acting| entries::quick_actions(row, acting)))
     }
@@ -503,6 +545,12 @@ impl qobject::Actions {
             }
             return;
         };
+        if let Key::Account(account) = at.key
+            && !matches!(command.as_str(), pane::COLLAPSE | pane::EXPAND)
+        {
+            self.on_account(&command, account);
+            return;
+        }
         match (command.as_str(), at.account) {
             (pane::OPEN, _) => {
                 hub::folders(move |folders| folders.open_row(row));
@@ -517,19 +565,11 @@ impl qobject::Actions {
                     hub::go_to_folder(folder);
                 }
             }
-            (pane::AUTOMATIC_REPLIES, Some(account)) => {
-                hub::replies(move |replies| replies.show(account));
-                self.account_requested(
-                    QString::from(&command),
-                    QString::from(&account.to_string()),
-                );
-            }
-            (pane::SIGN_IN_AGAIN | pane::ACCOUNT_SETTINGS, Some(account)) => {
-                self.account_requested(
-                    QString::from(&command),
-                    QString::from(&account.to_string()),
-                );
-            }
+            // A label's menu leads to its account's page, too.
+            (
+                pane::AUTOMATIC_REPLIES | pane::SIGN_IN_AGAIN | pane::ACCOUNT_SETTINGS,
+                Some(account),
+            ) => self.on_account(&command, account),
             (pane::MOVE_UP, _) => move_row(&at, -1),
             (pane::MOVE_DOWN, _) => move_row(&at, 1),
             ("new-folder", Some(account)) => hub::name_folder(Naming::New(account)),
@@ -542,7 +582,6 @@ impl qobject::Actions {
                     perform(command.id, folder);
                 } else if command.id == CommandId::MarkAllRead {
                     send(act(match at.key {
-                        Key::Account(account) => ActionCommand::MarkAccountRead { account },
                         Key::Label(label) => ActionCommand::MarkAllRead {
                             scope: ListScope::Label(label),
                         },
@@ -699,16 +738,12 @@ fn has_labels(account: Option<AccountId>) -> bool {
     })
 }
 
-/// Moves an account or a favourite up or down among the others; no other row moves.
+/// Moves a favourite up or down among the others; no other row moves so.
 fn move_row(row: &PaneRow, step: isize) {
-    match row.key {
-        Key::Account(account) => move_account(account, step),
-        Key::Favourite(one) => {
-            if let Some(other) = acting::with(|acting| acting.favourite_beside(one, step)) {
-                send(Command::Mail(MailCommand::SwapFavourites { one, other }));
-            }
-        }
-        _ => {}
+    if let Key::Favourite(one) = row.key
+        && let Some(other) = acting::with(|acting| acting.favourite_beside(one, step))
+    {
+        send(Command::Mail(MailCommand::SwapFavourites { one, other }));
     }
 }
 

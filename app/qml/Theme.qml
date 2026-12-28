@@ -324,6 +324,21 @@ QtObject {
     readonly property int folderPaneWidth: 240
     readonly property int folderPaneMin: 200
     readonly property int folderPaneMax: 360
+    // The strip of accounts at the far left (§3.49): a place in it, its circle, and what stands at its upper right corner.
+    readonly property int accountStripWidth: accountTile + 16
+    readonly property int accountTile: scaledTarget(40)
+    readonly property int accountTileRadius: 10
+    readonly property int accountCircle: scaled(28)
+    readonly property int accountPlus: 18
+    readonly property int accountLine: 24
+    readonly property int accountBadge: scaled(18)
+    readonly property int accountBadgeText: scaled(10)
+    readonly property int accountBadgePadding: 5
+    readonly property int accountBadgeLine: 2
+    readonly property int accountBadgeUp: 3
+    readonly property int accountBadgeOut: 5
+    readonly property int accountWarning: 14
+    readonly property int accountWarningOut: 4
     readonly property int listPaneWidth: 384
     readonly property int listPaneMin: 320
     readonly property int listPaneMax: 560

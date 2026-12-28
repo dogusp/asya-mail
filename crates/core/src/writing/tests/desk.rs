@@ -1822,10 +1822,9 @@ impl<W: World> Desk<W> {
                 // Of what nobody could know there is none, and the user had to say what became of it.
                 let was_unsure = self.letters.iter().any(|letter| {
                     let words = letters_of(&mail.html, "mine");
-                    letter
-                        .words
-                        .first()
-                        .is_some_and(|word| words.contains(word))
+                    // The only word of it may have come in the moment in which the window went, and gone along.
+                    let mut own = letter.words.first().into_iter().chain(&letter.late);
+                    own.any(|word| words.contains(word))
                         && letter
                             .draft
                             .is_some_and(|draft| self.unsure.contains(&draft))

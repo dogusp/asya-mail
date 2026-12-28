@@ -189,7 +189,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         }
         let now = self.clock.now().wall;
         let contents = self.store.calendar_contents(there.id, now).await?;
-        let is_for_new = pane::for_new_events(&self.records, &self.order, None) == Some(there.id);
+        let is_for_new = self.for_new_events() == Some(there.id);
         let goes = Goes {
             contents,
             new_events_go_to: is_for_new
@@ -317,11 +317,12 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
 
     /// The calendars with what is offered for each now.
     fn offered(&self) -> Vec<ListedCalendar> {
-        let for_new = pane::for_new_events(&self.records, &self.order, None);
+        let (for_new, first) = (self.for_new_events(), self.first_calendar());
         let all = self.listed.all.iter().zip(&self.records);
         all.map(|(listed, record)| ListedCalendar {
             offers: Offers {
                 is_for_new: for_new == Some(listed.id),
+                is_first: first == Some(listed.id),
                 rename: pane::can_be_renamed(record),
                 delete: pane::removal(record, self.is_offline(listed.account)),
             },

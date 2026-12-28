@@ -371,6 +371,26 @@ TestCase {
 
     // --- The left pane ---
 
+    function test_the_places_of_one_account_stand_under_its_name() {
+        const host = make()
+        for (const [role, value] of Object.entries({ kind: "head", provider: "alex@example.com", expandable: false }))
+            host.places.setProperty(3, role, value)
+        const row = findChild(host, "place3")
+        const head = findChild(row, "placeHead")
+        tryVerify(() => head.visible && row.height >= head.implicitHeight)
+        compare([findChild(head, "headName").text, findChild(head, "headAddress").text], ["Work", "alex@example.com"])
+        verify(!findChild(row, "placeName").visible && !findChild(row, "placeChevron").visible)
+        host.places.calls = []
+        mouseClick(row, 40, 10)
+        compare(host.places.calls, [])
+        host.places.setProperty(3, "needsSignIn", true)
+        const link = findChild(head, "headSignIn")
+        tryVerify(() => link.visible && row.height >= head.implicitHeight)
+        waitForRendering(host)
+        mouseClick(link)
+        compare(host.places.calls, ["signInAgain 3"])
+    }
+
     function test_the_places() {
         const host = make()
         verify(part(part(host, "place0"), "placeSelection").visible)

@@ -32,6 +32,7 @@ fn logic() -> QuickLogic {
         is_going: false,
         offers: Offers {
             is_for_new: raw == 3,
+            is_first: raw == 3,
             ..Offers::default()
         },
         rights: CalendarRights {
@@ -317,11 +318,13 @@ fn another_calendar_for_new_events_counts_more_than_the_one_chosen_here() {
         id: id(4),
         offers: Offers {
             is_for_new: true,
+            is_first: true,
             ..Offers::default()
         },
         ..listed[1].clone()
     });
     listed[2].offers.is_for_new = false;
+    listed[2].offers.is_first = false;
     logic.set_calendars(listed);
     assert_eq!(logic.place().map(|one| one.id), Some(id(4)));
 }

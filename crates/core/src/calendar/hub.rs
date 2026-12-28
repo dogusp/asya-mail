@@ -146,6 +146,8 @@ enum Answered {
 /// What was read from the store for the open view.
 #[derive(Default)]
 struct Material {
+    /// The one account it is of, when one is shown alone.
+    alone: Option<AccountId>,
     view: Option<Stored>,
     list: Option<(Day, Stored)>,
     /// What was kept of accounts whose calendars are not here yet, with when that was read.
@@ -192,6 +194,8 @@ struct Hub<M, D, C> {
     states: BTreeMap<AccountId, State>,
     /// The accounts in the user's order.
     order: Vec<AccountId>,
+    /// The one that is shown alone; `None` for all of them.
+    alone: Option<AccountId>,
     listed: Listed,
     /// The same as the store has them.
     records: Vec<ShownCalendar>,
@@ -305,6 +309,7 @@ pub(super) async fn run<M: Mailbox, D: Desktop, C: Clock>(
         engines,
         states: BTreeMap::new(),
         order: Vec::new(),
+        alone: None,
         listed: Listed::default(),
         records: Vec::new(),
         lists_again: true,
@@ -397,6 +402,19 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         self.page.accounts_changed();
         self.shared_follows();
         (self.lists_again, self.reads_again, self.waits_again) = (true, true, true);
+    }
+
+    /// The user chose an account to be shown alone, or all of them again.
+    fn follow_choice(&mut self) {
+        let alone = self.settings.borrow().account_alone(&self.order);
+        self.reads_again |= alone != self.alone;
+        self.alone = alone;
+    }
+
+    /// The accounts whose calendars are on the screen, in the user's order: those that were read, until the choice is followed.
+    fn on_screen(&self) -> Vec<AccountId> {
+        let alone = self.material.alone.filter(|one| self.order.contains(one));
+        alone.map_or_else(|| self.order.clone(), |one| vec![one])
     }
 
     /// A first reading tells a lot, and all of it is one look into the store.
@@ -1272,6 +1290,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
 
     /// Does what is due, tells what changed, and says when to look again at the latest.
     async fn turn(&mut self) -> Timestamp {
+        self.follow_choice();
         let now = self.clock.now();
         let zone = self.clock.zone().await;
         let named = name(&zone);
@@ -1339,28 +1358,35 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         Ok(())
     }
 
+    /// Reads what waits for an answer, and what is left to say, when either changed.
+    async fn read_waiting(&mut self, here: &Here) -> Result<(), StoreError> {
+        // What is said to have changed meanwhile is read next time.
+        if !std::mem::take(&mut self.waits_again) {
+            return Ok(());
+        }
+        let mut waiting = waiting::read(&self.store, &self.order).await?;
+        for one in &mut waiting {
+            let is_late = one.is_late(here.now);
+            if let Some(moved) = &mut one.told.moved {
+                moved.is_late = is_late;
+            }
+        }
+        self.tell_waiting(waiting);
+        let after = details::left_to_say(&self.store, &here.wall).await?;
+        if after != self.after {
+            self.emit(CalendarEvent::After(after.clone()));
+            self.after = after;
+        }
+        Ok(())
+    }
+
     /// Reads what is shown from the store.
     async fn read(&mut self, here: &Here) -> Result<(), StoreError> {
         if !self.stopped.is_empty() {
             // What was taken over from a mail by itself is nothing to decide about: the mail still says it, and its card has the button.
             self.store.let_takes_go().await?;
         }
-        // What is said to have changed meanwhile is read next time.
-        if std::mem::take(&mut self.waits_again) {
-            let mut waiting = waiting::read(&self.store, &self.order).await?;
-            for one in &mut waiting {
-                let is_late = one.is_late(here.now);
-                if let Some(moved) = &mut one.told.moved {
-                    moved.is_late = is_late;
-                }
-            }
-            self.tell_waiting(waiting);
-            let after = details::left_to_say(&self.store, &here.wall).await?;
-            if after != self.after {
-                self.emit(CalendarEvent::After(after.clone()));
-                self.after = after;
-            }
-        }
+        self.read_waiting(here).await?;
         if self.telling_again {
             self.tell_telling().await?;
         }
@@ -1400,22 +1426,28 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
                 until: wall.start_of(end),
                 most: shown::most(asked.fits.month),
             };
-            let month = self.store.calendar_month(month).await?;
+            let month = self.store.calendar_month_of(self.alone, month).await?;
             let from_agenda = month.from_agenda.clone();
             (Stored::from(month), from_agenda)
         } else {
-            let view = self.store.calendar_view(span(first, end)).await?;
+            let view = self
+                .store
+                .calendar_view_of(self.alone, span(first, end))
+                .await?;
             let from_agenda = view.from_agenda.clone();
             (Stored::from(view), from_agenda)
         };
         let in_part = if view.is_cut_off {
-            self.store.series_in_part().await?
+            self.store.series_in_part_of(self.alone).await?
         } else {
             Vec::new()
         };
         let mut list = match self.list_day {
             Some(day) => {
-                let view = self.store.calendar_view(span(day, day.plus(1))).await?;
+                let view = self
+                    .store
+                    .calendar_view_of(self.alone, span(day, day.plus(1)))
+                    .await?;
                 Some((day, Stored::from(view)))
             }
             None => None,
@@ -1433,6 +1465,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         };
         kept.retain(|one| from_agenda.contains(&one.account) && self.order.contains(&one.account));
         self.material = Material {
+            alone: self.alone,
             view: Some(view),
             list,
             kept_at: kept.iter().map(|one| (one.account, one.read_at)).collect(),
@@ -1711,10 +1744,10 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         }
     }
 
-    /// What the view is based on, all accounts together.
+    /// What the view is based on, all accounts on the screen together.
     fn standing(&self, stored: &Stored, now: Timestamp) -> Standing {
-        let troubles: Vec<AccountTrouble> = self
-            .order
+        let accounts = self.on_screen();
+        let troubles: Vec<AccountTrouble> = accounts
             .iter()
             .filter_map(|id| {
                 let trouble = self.states.get(id)?.trouble?;
@@ -1725,22 +1758,22 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
             })
             .collect();
         Standing {
-            known: self.known(&stored.not_here, &self.material.kept_at, now),
+            known: self.known(&accounts, &stored.not_here, &self.material.kept_at, now),
             troubles,
         }
     }
 
-    /// What is known of the days that are shown: `not_here` are the calendars that are missing in them, and `kept_at` the accounts of which only
+    /// What is known of the days that are shown of these accounts: `not_here` are the calendars that are missing in them, and `kept_at` the accounts of which only
     /// what the agenda had kept is there.
     fn known(
         &self,
+        accounts: &[AccountId],
         not_here: &[CalendarId],
         kept_at: &BTreeMap<AccountId, Timestamp>,
         now: Timestamp,
     ) -> Known {
         let states = || {
-            let states = self
-                .order
+            let states = accounts
                 .iter()
                 .filter_map(|id| Some((*id, self.states.get(id)?)));
             states.filter(|(_, state)| state.trouble != Some(Trouble::NoCalendar))

@@ -95,7 +95,7 @@ fn test_import_tree() -> PathBuf {
 
 /// The core's objects besides `Session` that Main.qml takes as `MyMail` singletons; the tests
 /// register their stand-ins (`qml/tests/mock/singletons/`) under the same names.
-const STAND_IN_SINGLETONS: [&str; 71] = [
+const STAND_IN_SINGLETONS: [&str; 72] = [
     "SharedCalendar",
     "KeyPage",
     "KeySearch",
@@ -144,6 +144,7 @@ const STAND_IN_SINGLETONS: [&str; 71] = [
     "Toasts",
     "Settings",
     "Folders",
+    "ShownAccounts",
     "Messages",
     "Reading",
     "MailStatus",
@@ -699,7 +700,12 @@ type MainWindowObject = (
 );
 
 /// The main window's objects (ARCHITECTURE §9.3).
-const MAIN_WINDOW: [MainWindowObject; 5] = [
+const MAIN_WINDOW: [MainWindowObject; 6] = [
+    (
+        "ShownAccounts",
+        &["calls", "takers", "record", "one", "fill"],
+        Some(("qml/Views/AccountStrip.qml", "src/bridge/shown_accounts.rs")),
+    ),
     (
         "Folders",
         &[
@@ -1196,15 +1202,19 @@ fn the_main_window_s_contract_is_kept() {
                 "{name}: §9.3's roles, {bridge}"
             );
             let source = fs::read_to_string(app_dir().join(view)).expect("the view exists");
-            let source = if name == "Commands" {
-                // Its row is the Shortcut inside the file.
-                source
-                    .split("delegate: Shortcut {")
+            // Their rows are inside the file.
+            let row = match name {
+                "Commands" => Some("delegate: Shortcut {"),
+                "ShownAccounts" => Some("component Entry: Item {"),
+                _ => None,
+            };
+            let source = match row {
+                Some(row) => source
+                    .split(row)
                     .nth(1)
-                    .map(|s| s.replace("        required", "    required"))
-                    .expect("CommandShortcuts makes a Shortcut for each row")
-            } else {
-                source
+                    .unwrap_or_else(|| panic!("{view} has {row}"))
+                    .replace("        required", "    required"),
+                None => source,
             };
             let mut taken = required_properties(&source);
             taken.remove("index");
@@ -1923,7 +1933,7 @@ fn the_m7_contract_is_kept() {
 
 /// What the views are handed under a name, and may be any of these objects. A `property var` has no type that `qmllint` could look into, so
 /// a call to something that only a stand-in has would pass every other test and do nothing in the application.
-const HANDED_ON: [(&str, &[&str]); 52] = [
+const HANDED_ON: [(&str, &[&str]); 54] = [
     ("about", &["About"]),
     ("account", &["AccountPage"]),
     ("actions", &["Actions"]),
@@ -1952,6 +1962,8 @@ const HANDED_ON: [(&str, &[&str]); 52] = [
         ],
     ),
     ("folders", &["Folders"]),
+    ("shownAccounts", &["ShownAccounts"]),
+    ("accounts", &["ShownAccounts", "Accounts"]),
     ("form", &["EventDraft", "ContactForm"]),
     ("freeTimes", &["FreeTimes"]),
     ("keys", &["KeyPage"]),
@@ -2213,6 +2225,10 @@ fn qml_sources() -> Vec<(String, String)> {
 /// Words stand on `accentFill`, never on `accent`, which is made to be read, not written on (DESIGN
 /// §2.2): only things without words are filled with `accent`. A new one is added with its reason.
 const ACCENT_FILLED: &[(&str, &str)] = &[
+    (
+        "qml/Views/AccountStrip.qml",
+        "the line where a dragged account lands",
+    ),
     ("qml/Controls/ProgressBar.qml", "how far it is"),
     ("qml/Controls/TabGroup.qml", "the line under a tab"),
     (
@@ -3001,11 +3017,11 @@ const THEME_EXTRAS: &[(&str, &str)] = &[
 /// How many values each §2 subsection's tables define. The parser fails on anything it does not
 /// understand; this catches a table it never reached. A table that grows changes its count here.
 const DESIGN_TOKEN_COUNTS: &[(&str, usize)] = &[
-    ("2.1", 76),
+    ("2.1", 78),
     ("2.4", 28),
     ("2.5", 17),
     ("2.6", 10),
-    ("2.7", 112),
+    ("2.7", 128),
     ("2.8", 5),
     ("2.9", 16),
     ("2.12", 131),
