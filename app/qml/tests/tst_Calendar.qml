@@ -137,6 +137,19 @@ TestCase {
         host.calendar.calls = []
         return host
     }
+    // It stands beside the rows, up to the pane's edge, and never over what they say at their end.
+    function test_the_scroll_bar_stands_beside_the_calendars() {
+        failOnWarning(/anchor/)
+        const host = make("fillWorkWeek")
+        const control = part(host, "calendarList")
+        const view = control.contentItem
+        const bar = part(host, "calendarListScrollBar")
+        compare(bar.height, control.height)
+        compare(bar.mapToItem(host, bar.width, 0).x, control.mapToItem(host, control.width, 0).x)
+        compare(control.width, view.width + Theme.space8)
+        verify(bar.contentItem.mapToItem(host, 0, 0).x >= view.mapToItem(host, view.width, 0).x)
+    }
+
     function part(owner: var, name: string): var {
         // What a Repeater made in a popup is found through its content.
         const found = findChild(owner, name) ?? (owner.contentItem ? findChild(owner.contentItem, name) : null)

@@ -152,13 +152,26 @@ TestCase {
         return [{ tag: "dark", dark: true }, { tag: "light", dark: false }]
     }
 
-    function test_the_strong_border_of_higher_contrast_is_seen(data) {
+    function contrast(one: color, other: color): real {
         const part = value => value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4)
         const light = colour => 0.2126 * part(colour.r) + 0.7152 * part(colour.g) + 0.0722 * part(colour.b)
-        const contrast = (one, other) => {
-            const [low, high] = [light(one), light(other)].sort((a, b) => a - b)
-            return (high + 0.05) / (low + 0.05)
-        }
+        const [low, high] = [light(one), light(other)].sort((a, b) => a - b)
+        return (high + 0.05) / (low + 0.05)
+    }
+
+    function test_the_scroll_bar_is_seen_data() {
+        return [{ tag: "dark", dark: true, high: false }, { tag: "light", dark: false, high: false },
+                { tag: "dark, higher contrast", dark: true, high: true }, { tag: "light, higher contrast", dark: false, high: true }]
+    }
+
+    function test_the_scroll_bar_is_seen(data) {
+        Session.dark = data.dark
+        Session.highContrast = data.high
+        for (const ground of ["window", "pane", "raised", "selection", "selectionInactive"])
+            verify(contrast(Theme.scrollHandle, Theme[ground]) >= 3, ground + ": " + contrast(Theme.scrollHandle, Theme[ground]))
+    }
+
+    function test_the_strong_border_of_higher_contrast_is_seen(data) {
         Session.dark = data.dark
         Session.highContrast = true
         for (const ground of ["window", "pane", "raised", "selection", "selectionInactive"])

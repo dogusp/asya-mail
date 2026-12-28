@@ -167,7 +167,10 @@ FocusScope {
             Layout.fillHeight: true
             focusPolicy: Qt.StrongFocus
             focus: true
+            // Up to the pane's edge: the scroll bar stands beside the rows there, not over their numbers.
+            Layout.rightMargin: -Theme.space8
             padding: 0
+            rightPadding: Theme.space8
             clip: true
 
             contentItem: ListView {
@@ -253,6 +256,9 @@ FocusScope {
 
                 T.ScrollBar.vertical: ScrollBar {
                     objectName: "folderScrollBar"
+                    parent: treeControl
+                    x: treeControl.width - width
+                    height: treeControl.height
                 }
             }
 

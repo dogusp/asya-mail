@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Templates as T
 import MyMail
 
 // The reading pane while several messages are selected (DESIGN §3.12): how many, what they are, the
@@ -39,6 +40,8 @@ Flickable {
     interactive: contentHeight > height
     boundsBehavior: Flickable.StopAtBounds
     clip: true
+
+    T.ScrollBar.vertical: ScrollBar {}
 
     // "Flag" becomes "Clear flag", and all the buttons are made anew.
     KeyboardKeeper { place: column }

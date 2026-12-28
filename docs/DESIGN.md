@@ -61,6 +61,7 @@ Header2Colours). The accent-derived rows are computed by the rule in §2.3.
 | `text` | `#e0e0e0` | `#242424` | primary text, titles, sender and subject; the signs of the window buttons |
 | `textSoft` | `#d0d0d0` | `#3b3b3b` | body text, toolbar labels, secondary text on `selection` and `selectionInactive` |
 | `muted` | `#b4b4b4` | `#636363` | metadata: times, previews, counts, labels, placeholders, idle icons (dark is lighter than my-kde's `#a6a6a6`, see §2.2) |
+| `scrollHandle` | `#9a9a9a` | `#767676` | the scroll bar's handle at rest: quieter than any text, at least 3:1 on every ground it lies over; `textSoft` with higher contrast |
 | `faint` | `#8a8a8a` | `#8a8a8a` | **disabled** text and icons, and purely decorative marks (the drag grip in Settings → Accounts). It never carries information (fails 4.5:1) |
 | `accent` | `#47b0ff` | `#0062b8` | links, text buttons, unread dot and counts, focus ring, progress, active tab underline, the bar and the outline of what is selected. Never a fill with words on it |
 | `accentHover` | `#75c4ff` | `#004c90` | links and text buttons under the pointer (links also get an underline) |
@@ -397,7 +398,7 @@ new pill height gets its own token here, rather than computing it in QML.
 | `splitterLine` | 1 | visible splitter (a `border` line) |
 | `splitterZone` | 6 | invisible drag zone, centred on the line |
 | `splitterStep` | 10 | one press of an arrow key on a focused splitter |
-| `scrollBarWidth` / `scrollBarHandle` / `scrollBarMinHandle` | 10 / 6 / 32 | the scroll bar's strip, its handle's thickness, and the handle's least length |
+| `scrollBarWidth` / `scrollBarHandle` / `scrollBarHandleWide` / `scrollBarEdge` / `scrollBarMinHandle` | 10 / 3 / 6 / 3 / 32 | the scroll bar's strip, its handle's thickness, the same under the pointer, how far it stays from the edge, and the handle's least length |
 | `folderIndent` / `folderChevronIndent` / `folderIndentStep` | 32 / 16 / 12 | where a folder's name starts; where its chevron starts when it has subfolders; one level further in |
 | `accountGap` | 8 | above each account in the folder pane |
 | `placeholderRowHeight` | 67 | a row of the first load (comfortable; compact uses `messageRowHeight`) |
@@ -1133,8 +1134,10 @@ one above when there is none.
 it is, when mail arrives or goes, a conversation opens, the density or the text size changes. At the
 very top, new mail is shown as it arrives.
 
-**The scroll bar** lies over the list's edge: a 6 px `muted` handle in a 10 px strip, shown while the
-list scrolls or the pointer is over it, gone 0.8 s later. Dragging with the mouse never scrolls the
+**The scroll bar** lies over the list's edge: a thin handle, 3 px in `scrollHandle`, in a 10 px strip, shown while the
+list scrolls or the pointer is over it, gone 0.8 s later. Under the pointer it grows to 6 px in `muted`, away from the edge, so
+that it is easy to take. In the side panes it stands beside the rows, never over their numbers (the owner, 2026-12-28: at 6 px and
+nearly white it looked coarse). Dragging with the mouse never scrolls the
 list (it will drag messages); touch does.
 
 **States** (drawn and approved on 2026-12-22)
@@ -5078,7 +5081,7 @@ on, on 2026-12-22 and 2026-12-23. The decisions about the whole product have a t
 | "On this computer" is `muted` and on the subject's line (approved without a drawing, 2026-12-23) | `faint` does not reach 4.5:1, and compact rows have no third line. |
 | A click opens a draft that only this computer has in the writing window; the arrows pass over it and the reading pane stays empty (2026-12-23) | There is no message to read yet. Once it is saved it is a draft like the others. |
 | Such drafts can only be opened and deleted; with other messages selected, the other actions leave them out, and one toast has the Undo for all that was deleted (2026-12-23) | The server has nothing to move or flag. A second toast would take the first one's Undo away. |
-| A small overlay scroll bar that fades, with a handle never shorter than 32 px | Undrawn. It takes no room from the rows, which are drawn edge to edge, and can still be grabbed in a list of 100 000. |
+| A small overlay scroll bar that fades, thin until the pointer is on it, with a handle never shorter than 32 px | Undrawn; made thinner and quieter with the owner on 2026-12-28. It takes no room from the rows, which are drawn edge to edge, and can still be grabbed in a list of 100 000. |
 | The heading of the section on screen sticks, drawn over the rows | §3.1 asks for it. Rows are read as they come on screen, so the heading comes from the row at the top. |
 | The splitters are `Tab` stops, moved with the arrows; the focused one is a 2 px accent line | WCAG 2.5.7: dragging needs another way, and this is the usual splitter behaviour. |
 | In a narrow window the folder list floats over the messages (`shadowPopup`, 1 px `borderStrong` edge); choosing a folder, `Esc`, the button or a press elsewhere puts it away, and that press does nothing else | §2.7. A press that closes something should not also open what lies under it. The wide window's own choice (shown or hidden) is kept apart. |

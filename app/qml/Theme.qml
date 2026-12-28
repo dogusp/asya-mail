@@ -40,6 +40,8 @@ QtObject {
     readonly property color text: contrast ? Session.contrastWindowText : (dark ? "#e0e0e0" : "#242424")
     readonly property color textSoft: contrast ? Session.contrastWindowText : (dark ? "#d0d0d0" : "#3b3b3b")
     readonly property color muted: highContrast || contrast ? textSoft : (dark ? "#b4b4b4" : "#636363")
+    // The scroll bar's handle: quieter than any text, and 3:1 on whatever it lies over (§2.2). Under the pointer it is `muted`.
+    readonly property color scrollHandle: highContrast || contrast ? textSoft : (dark ? "#9a9a9a" : "#767676")
     readonly property color faint: contrast ? Session.contrastGrayText : (dark ? "#8a8a8a" : "#8a8a8a")
 
     // The accent, worked out by the core from the one chosen (§2.3). `accent` is for text, lines and
@@ -347,7 +349,9 @@ QtObject {
 
     readonly property int splitterStep: 10
     readonly property int scrollBarWidth: 10
-    readonly property int scrollBarHandle: 6
+    readonly property int scrollBarHandle: 3
+    readonly property int scrollBarHandleWide: 6
+    readonly property int scrollBarEdge: 3
     readonly property int scrollBarMinHandle: 32
 
     // The folder tree: a folder's name, or its chevron when it has subfolders, and how much

@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- The scroll bars are thinner and quieter. They grow when the pointer is on them, and no longer touch the numbers beside the folders.
+
 ## [1.1.0] - 2026-12-28
 
 **my-mail is now called Asya Mail.** It is the same program with a new name. Your accounts, mail, settings, keys and sign-ins stay where they are.

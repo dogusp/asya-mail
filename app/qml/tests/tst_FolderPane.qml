@@ -60,6 +60,28 @@ TestCase {
         return createTemporaryObject(spyComponent, testCase, { target: target, signalName: name })
     }
 
+    // It stands beside the rows, up to the pane's edge, and never over their numbers.
+    function test_the_scroll_bar_stands_beside_the_rows() {
+        failOnWarning(/anchor/)
+        const host = make()
+        host.height = 420
+        const control = tree(host)
+        const view = control.contentItem
+        tryVerify(() => view.contentHeight > view.height)
+        const bar = findChild(host, "folderScrollBar")
+        const handle = findChild(bar, "scrollHandle")
+        compare(bar.height, control.height)
+        compare(bar.mapToItem(host, bar.width, 0).x, control.mapToItem(host, control.width, 0).x)
+        compare(control.mapToItem(host, control.width, 0).x, view.mapToItem(host, view.width, 0).x + Theme.space8)
+        verify(handle.mapToItem(host, 0, 0).x >= view.mapToItem(host, view.width, 0).x, "beside the rows")
+        mouseWheel(view, view.width / 2, view.height / 2, 0, -120)
+        tryVerify(() => view.contentY > view.originY)
+        tryCompare(handle, "opacity", 1, 1000, "it shows while they scroll")
+        const picture = grabImage(host)
+        const at = handle.mapToItem(host, handle.width / 2, handle.height / 2)
+        verify(Qt.colorEqual(picture.pixel(at.x, at.y), Theme.scrollHandle), "and is not covered: " + picture.pixel(at.x, at.y))
+    }
+
     function tree(host) {
         return findChild(host, "folderTree")
     }
