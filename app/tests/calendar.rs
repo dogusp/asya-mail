@@ -15,25 +15,13 @@ use serde_json::{Value, json};
 
 const F2: u32 = 0xffbf;
 
-/// The day `after` days from today where the app is, as Graph writes it: around midnight UTC has another one.
-fn day(after: u32) -> String {
-    let date = std::process::Command::new("date")
-        .args(["-d", &format!("{after} days"), "+%F"])
-        .output()
-        .expect("date runs");
-    String::from_utf8(date.stdout).unwrap().trim().to_owned()
+/// The day `after` days from today where the clock says noon now ([`Desk::app_at_noon`]), as Graph writes it: there it is the day it is by UTC.
+fn day(after: i64) -> String {
+    let today = Timestamp::now().unix_millis().div_euclid(86_400_000);
+    Day::from_epoch_days(today + after).unwrap().to_string()
 }
 
-fn event(title: &str, from: &str, until: &str) -> Value {
-    json!({
-        "subject": title,
-        "start": {"dateTime": format!("{}T{from}:00", day(0)), "timeZone": "UTC"},
-        "end": {"dateTime": format!("{}T{until}:00", day(0)), "timeZone": "UTC"},
-        "showAs": "busy",
-    })
-}
-
-/// The same where the clock says noon now ([`Desk::app_at_noon`]): so many hours after twelve there, so many minutes long. By UTC it may be
+/// An event there, so many hours after twelve, so many minutes long. By UTC it may be
 /// another day, and on a Sunday that is another week.
 fn event_by_noon(title: &str, hours: i64, minutes: i64) -> Value {
     let noon = Timestamp::now().unix_millis().div_euclid(3_600_000) * 3600;
@@ -43,12 +31,13 @@ fn event_by_noon(title: &str, hours: i64, minutes: i64) -> Value {
     })
 }
 
-/// Two calendars with a meeting, one nobody has answered yet, and a day.
+/// Two calendars with a meeting, one nobody has answered yet, and a day. The meetings are over at noon, where the app is: the keys go to an
+/// event that is on at the time.
 fn fill(desk: &Desk) {
     let mut mailbox = desk.graph.mailbox();
     let book = mailbox.calendar();
-    book.put("c-main", &event("Weekly stand-up", "09:00", "10:00"));
-    let mut open = event("Offer for the workshop", "11:00", "12:30");
+    book.put("c-main", &event_by_noon("Weekly stand-up", -3, 60));
+    let mut open = event_by_noon("Offer for the workshop", -2, 90);
     open["isOrganizer"] = json!(false);
     open["responseStatus"] = json!({"response": "notResponded"});
     open["organizer"] =
@@ -82,7 +71,7 @@ fn ones_own_events() {
     let Some(eyes) = Eyes::open(&mut desk) else {
         return;
     };
-    let mut app = desk.app();
+    let mut app = desk.app_at_noon();
     first_sign_in(&desk, &mut app);
 
     app.press(&[keysym::DOWN]);
@@ -112,7 +101,7 @@ fn ones_own_events() {
     {
         let mut mailbox = desk.graph.mailbox();
         let book = mailbox.calendar();
-        book.put("c-team", &event("Budget check", "14:00", "14:30"));
+        book.put("c-team", &event_by_noon("Budget check", 2, 30));
     }
     app.press(&[keysym::F9]);
     desk.wait_until("the new event", |desk| eyes.sees(desk, "Budget check"));
@@ -137,7 +126,7 @@ fn ones_own_events() {
 
     // What was read is there again before any server is asked.
     desk.network(false);
-    let mut app = desk.app();
+    let mut app = desk.app_at_noon();
     app.focus("messageList");
     app.press(&[keysym::CONTROL, u32::from(b'2')]);
     app.focus("calendarHours");
