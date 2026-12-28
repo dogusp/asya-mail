@@ -179,6 +179,12 @@ wait "$running"
 [[ $code == 4 ]] || { echo "error: it ended with $code" >&2; exit 1; }
 test -s "$data/mail.db"
 [[ $(secrets) == "$before" ]]
+# Windows can hold the file of a program for a moment after its end, and the uninstaller takes that for a running one.
+for _ in $(seq 30); do
+  { : >> "$place/my-mail.exe"; } 2> /dev/null && break
+  sleep 1
+done
+: >> "$place/my-mail.exe"
 
 say "is removed, and the mail and other files stay"
 remove first
