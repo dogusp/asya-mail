@@ -43,6 +43,9 @@ const TESTED: &str = "asked for only to leave the key alone";
 
 /// The keys the QML files handle, but for the plain ones of [`EVERYWHERE`].
 const HANDLED: &[(&str, &str, Key)] = &[
+    ("AccountStrip", "Alt", Own(MENU)),
+    ("AccountStrip", "F10", Listed("Shift+F10")),
+    ("AccountStrip", "Menu", Listed("Shift+F10")),
     ("AccountsPage", "Alt", Own(MENU)),
     ("AccountsPage", "Delete", Own(MENU)),
     ("AccountsPage", "F10", Listed("Shift+F10")),

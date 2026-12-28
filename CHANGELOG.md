@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+**Before you use it:** Asya Mail is written and tested on Linux, and was used there with real accounts at Microsoft 365 and Gmail. The Windows package was
+installed and tried by hand. The macOS package was only built and tried by GitHub's machines: nobody has used it on a Mac yet. Windows and macOS warn before
+the first start, as the packages are not signed: the [guide](https://github.com/dogusp/asya-mail/blob/main/docs/GUIDE.md#installing) says how to allow Asya
+Mail once.
+
 ### Added
 
 - **Your accounts at the far left.** With two accounts or more, a narrow strip has a letter for each, with what is unread in its Inbox. Click one and you

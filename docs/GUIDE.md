@@ -147,7 +147,7 @@ That says the download is whole. That it was built from Asya Mail's public sourc
 program `gh` can tell for every file, on every system:
 
 ```bash
-gh attestation verify asya-mail-1.1.0-x86_64.AppImage --repo dogusp/asya-mail
+gh attestation verify asya-mail-1.2.0-x86_64.AppImage --repo dogusp/asya-mail
 ```
 
 ### New versions
@@ -369,6 +369,23 @@ and leaves the list where it is.
 
 **Closing.** On Linux and Windows Asya Mail ends when you close its last window. It does not go on in the background, so there are no
 notifications while it is closed. On a Mac it stays in the Dock, as other apps do; ⌘Q ends it.
+
+### Several accounts
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/accounts-dark.png">
+  <img src="pictures/accounts-light.png" alt="The strip at the far left: All, a letter for each account, and a plus">
+</picture>
+
+With two accounts or more, a narrow strip stands at the far left. It has a letter for each account, with the number of unread messages
+in its Inbox. Rest the pointer on a letter to see its address.
+
+- **A letter** shows only this account: its folders, its calendars and its contacts. Asya Mail remembers it for the next start.
+- **All** shows every account together, as before.
+- **Drag a letter** up or down to change the order. A right-click opens the account's menu.
+- **The plus** adds another account.
+
+With the keyboard, `F6` goes to the strip, the arrow keys move in it and `Enter` chooses. With one account there is no strip.
 
 ### The list
 

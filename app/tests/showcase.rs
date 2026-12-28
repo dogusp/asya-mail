@@ -12,7 +12,7 @@
 mod desk;
 
 use desk::fake::MAIN_FOLDER;
-use desk::{Answer, App, Desk, first_sign_in, keysym};
+use desk::{Answer, App, Desk, choose_microsoft, first_sign_in, keysym, open_accounts};
 use my_mail_model::{Day, Timestamp};
 use serde_json::{Value, json};
 
@@ -467,5 +467,37 @@ fn the_pictures_of_a_release() {
         "Hello Mara, that sounds wonderful. You have the list of speakers by Wednesday.",
     );
     picture("answer");
+    app.quit();
+}
+
+#[test]
+#[ignore = "takes a picture for the guide and the release page; compares nothing"]
+fn the_picture_of_two_accounts() {
+    let theme = std::env::var("MY_MAIL_THEME").unwrap_or_else(|_| "light".to_owned());
+    let Some(desk) = Desk::new() else {
+        return;
+    };
+    fill(&desk);
+    let mut app = desk.app_at_noon();
+    first_sign_in(&desk, &mut app);
+    open_accounts(&mut app);
+    desk.person.store(1, std::sync::atomic::Ordering::SeqCst);
+    app.press(&[keysym::TAB]);
+    app.press(&[keysym::TAB]);
+    app.focus("addAccount");
+    app.press(&[keysym::RETURN]);
+    choose_microsoft(&mut app);
+    app.expect("accounts shown count=2");
+    app.expect("sign-in finished with_account=true");
+    app.focus("accountList");
+    app.press(&[keysym::ESCAPE]);
+    app.focus("messageList");
+    app.press(&[keysym::HOME]);
+    app.expect("message shown");
+    // The pointer rests where nothing answers to it.
+    app.keys.as_ref().unwrap().click((980, 690));
+    // The toast of the new account goes.
+    std::thread::sleep(std::time::Duration::from_secs(12));
+    desk.picture(&format!("accounts-{theme}"));
     app.quit();
 }

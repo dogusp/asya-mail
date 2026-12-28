@@ -116,7 +116,7 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
 - Development and testing happen on the owner's Fedora machine (2026-12-15).
 - Parts that follow the roadmap's milestones; mark a milestone done in ROADMAP.md
   in the change that finishes it.
-- **Self-contained.** This project shares no code with the owner's other projects (`my-drive`,
+- **Self-contained.** This project shares no code with the owner's other projects (`asya-drive`,
   `asya-kde`): its backend and its interface are its own. No shared crates or QML modules; what looks
   similar elsewhere is written here again, the way this project needs it.
 
