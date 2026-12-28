@@ -1456,7 +1456,7 @@ of calendars and windows (2026-12-24).
   (`labels::keep_messages`); those in the bin stay there. Only this label's end does that, never that of another folder or one that Gmail refused to make.
 - **What the text says of a meeting** (`Store::mark_meeting`) stays with the message: Gmail's list does not know it, so a page that says nothing of it takes nothing away.
 - **Counts.** A folder's counts are counted here (from `messages`) once its messages are synced
-  (a round has ended and no full pass is open); before, the server's counts from the folder list
+  (a round has ended and no full pass is open; of a mailbox followed as a whole, such as Gmail's, its one round); before, the server's counts from the folder list
   are shown (`FolderCounts::from_server`), but never less than what is kept here, so that the header
   does not contradict the list. Both count what the list shows, through the same query. The collapsed account shows its Inbox's unread count
   (Outlook does; DESIGN §3.1). The favourites count every account whose removal is not pending:

@@ -42,7 +42,7 @@ use crate::StoreError;
 use crate::db::Db;
 use crate::draft_rows::ROWS_HERE;
 use crate::messages::{self, classification_to_column};
-use crate::{folders, labels, sync};
+use crate::{folders, labels};
 
 /// The most rows one window holds.
 pub const MAX_WINDOW: usize = 1000;
@@ -1079,8 +1079,7 @@ fn folder_counts(
     path: &Path,
     folder: &Folder,
 ) -> Result<FolderCounts, StoreError> {
-    let complete = sync::read(connection, path, sync::Scope::Messages, &folder.id.raw())?
-        .is_some_and(|row| row.state.is_complete());
+    let complete = messages::sync_state(connection, path, folder.id)?.is_complete();
     let all = ListView {
         grouping: Grouping::Messages,
         ..ListView::new(ListScope::Folder(folder.id))

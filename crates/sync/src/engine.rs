@@ -16,7 +16,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use my_mail_graph::AccessTokens;
 use my_mail_model::{
-    AccountId, FailureReason, FolderId, FolderRole, ListScope, ServerId, Timestamp,
+    AccountId, DeltaCursor, FailureReason, FolderId, FolderRole, ListScope, ServerId, Timestamp,
 };
 use my_mail_provider::{CategorySent, Client, ErrorKind, FolderSent, Heard as News, Roles, Told};
 use my_mail_store::{
@@ -178,6 +178,8 @@ async fn run<T: AccessTokens>(parts: Parts<T>, inputs: mpsc::UnboundedReceiver<I
         roles: Roles::default(),
         listed: HashSet::new(),
         rounds: HashMap::new(),
+        begun_here: HashSet::new(),
+        resumed: HashSet::new(),
         item_failures: HashMap::new(),
         begun: HashSet::new(),
         matching: HashMap::new(),
@@ -404,6 +406,10 @@ struct Worker<T> {
     /// The folders the agenda has.
     listed: HashSet<FolderId>,
     rounds: HashMap<Of, Round>,
+    /// What was read since the engine started.
+    begun_here: HashSet<Of>,
+    /// The rounds an earlier run did not end. What they have behind them is older than this run: another round comes after them at once.
+    resumed: HashSet<Of>,
     /// How often in a row a round failed because of a single item the server did not give.
     item_failures: HashMap<Of, u32>,
     /// The folders whose messages were looked for under new ids since the engine started, or did not have to be.
@@ -475,6 +481,8 @@ impl<T: AccessTokens> Worker<T> {
         };
         for folder in &changes.removed {
             self.rounds.remove(&Of::Folder(*folder));
+            self.begun_here.remove(&Of::Folder(*folder));
+            self.resumed.remove(&Of::Folder(*folder));
             self.item_failures.remove(&Of::Folder(*folder));
             self.matching.remove(folder);
         }
@@ -527,10 +535,12 @@ impl<T: AccessTokens> Worker<T> {
             });
         }
         let of = Of::Folder(folder);
+        self.note_resumed(of).await?;
         let trying = self.trying(of);
         let read = page::read(&self.mailbox, &self.store, &source, &self.storing, trying).await;
         let PageRead::Stored { applied, next } = self.counted(of, read)? else {
             self.rounds.remove(&of);
+            self.resumed.remove(&of);
             if self.mailbox.numbers_folders_anew() {
                 self.matching.insert(folder, None);
             }
@@ -621,6 +631,7 @@ impl<T: AccessTokens> Worker<T> {
 
     /// Reads a page of a mailbox that has one cursor for all of it.
     async fn whole_mailbox(&mut self) -> Result<Outcome, StepError> {
+        self.note_resumed(Of::Mailbox).await?;
         let trying = self.trying(Of::Mailbox);
         let read = mailbox::read(
             &self.mailbox,
@@ -632,6 +643,7 @@ impl<T: AccessTokens> Worker<T> {
         .await;
         let PageRead::Stored { applied, next } = self.counted(Of::Mailbox, read)? else {
             self.rounds.remove(&Of::Mailbox);
+            self.resumed.remove(&Of::Mailbox);
             return Ok(Outcome::Restarted);
         };
         self.asks.fetch_or(applied.asks, Ordering::SeqCst);
@@ -672,7 +684,25 @@ impl<T: AccessTokens> Worker<T> {
         }
     }
 
-    /// A page is stored, and the round goes on with `next`. One that does not end starts over.
+    /// Notes, before the first page of this run, whether it goes on with a round of an earlier one.
+    async fn note_resumed(&mut self, of: Of) -> Result<(), StepError> {
+        if self.begun_here.contains(&of) {
+            return Ok(());
+        }
+        let state = match of {
+            Of::Folder(folder) => self.store.message_sync_state(folder).await?,
+            Of::Mailbox => self.store.mailbox_sync_state(self.account).await?,
+            Of::Folders => self.store.folder_sync_state(self.account).await?,
+        };
+        if matches!(state.cursor, Some(DeltaCursor::Next(_))) {
+            self.resumed.insert(of);
+        }
+        self.begun_here.insert(of);
+        Ok(())
+    }
+
+    /// A page is stored, and the round goes on with `next`. One that does not end starts over, and one of an earlier run is followed by
+    /// another: new mail may be where it had looked already.
     async fn page_done(
         &mut self,
         of: Of,
@@ -681,12 +711,14 @@ impl<T: AccessTokens> Worker<T> {
     ) -> Result<Outcome, StepError> {
         let Some(next) = next else {
             self.rounds.remove(&of);
-            return Ok(Outcome::Page { added, more: false });
+            let more = self.resumed.remove(&of);
+            return Ok(Outcome::Page { added, more });
         };
         if self.goes_on(of, &next).await? {
             return Ok(Outcome::Page { added, more: true });
         }
         self.rounds.remove(&of);
+        self.resumed.remove(&of);
         match of {
             Of::Folder(folder) => self.store.restart_message_sync(folder).await?,
             Of::Mailbox => self.store.restart_mailbox_sync(self.account).await?,

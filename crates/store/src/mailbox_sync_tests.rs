@@ -1,10 +1,10 @@
-use my_mail_model::{FolderRole, ListScope, MailAction, Place};
+use my_mail_model::{FolderRole, ListScope, MailAction, Place, RemoteFolder};
 
 use super::*;
 use crate::actions::{act, mark_all_read, queue, transaction};
 use crate::messages::{MessageChange, MessagePage};
 use crate::testing::{add_account, add_folders, database, path, remote_folder, remote_message};
-use crate::{Chosen, Work};
+use crate::{Chosen, Work, list};
 
 const NOW: Timestamp = Timestamp::from_unix_millis(1_000_000);
 
@@ -510,6 +510,49 @@ fn a_time_too_far_ahead_does_not_keep_a_missing_one_back() {
     let names = |due: Vec<(String, u32)>| due.into_iter().map(|one| one.0).collect::<Vec<_>>();
     assert_eq!(names(bench.due(0, 9)), ["b"]);
     assert_eq!(names(bench.due(day, 9)), ["a", "b"]);
+}
+
+/// Nobody waits for the server's next number after a deletion, only while the mailbox was not read in full.
+#[test]
+fn a_mailbox_that_was_read_counts_its_messages_itself() {
+    let mut bench = Bench::new();
+    let account = bench.account;
+    let folders = vec![RemoteFolder {
+        unread: 2,
+        total: 7,
+        ..remote_folder("in", FolderRole::Inbox)
+    }];
+    add_folders(&mut bench.connection, account, folders);
+    let inbox = bench.inbox;
+    let counts = |bench: &mut Bench| {
+        let all = list::account_counts(&mut bench.connection, path(), account).unwrap();
+        let of = all.folders.iter().find(|one| one.folder == inbox).unwrap();
+        let favourites = list::favourite_counts(&mut bench.connection, path()).unwrap();
+        assert_eq!(all.collapsed_unread, of.unread);
+        assert_eq!(favourites.all_inboxes_unread, of.unread);
+        (of.unread, of.total, of.from_server)
+    };
+    let mut unread = remote_message("a", 1);
+    unread.read = false;
+    let unread = MailboxChange::Upsert {
+        message: Box::new(unread),
+        internet_id: None,
+        place: within("in"),
+    };
+    bench.page(vec![unread, upsert("b", "in")], next("1"));
+    assert_eq!(
+        counts(&mut bench),
+        (2, 7, true),
+        "the server's, until all is read"
+    );
+    bench.page(vec![], done("2"));
+    assert_eq!(counts(&mut bench), (1, 2, false));
+    let chosen = Chosen::Messages(vec![bench.number("a").unwrap()]);
+    let action = MailAction::MoveTo(bench.work);
+    bench.db(|db| act(db, &chosen, &action, NOW));
+    assert_eq!(counts(&mut bench), (0, 1, false), "at once");
+    bench.restart();
+    assert_eq!(counts(&mut bench), (2, 7, true));
 }
 
 #[test]

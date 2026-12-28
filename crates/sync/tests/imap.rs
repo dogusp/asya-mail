@@ -12,12 +12,12 @@ use std::time::{Duration, Instant};
 
 use common::{PATIENCE, Patience, in_time};
 use my_mail_model::{
-    AccountId, Capabilities, CategoryName, FailureReason, Folder, FolderId, FolderRole, MailAction,
-    MessageId, MessageSummary, ServerId, StepId, Timestamp,
+    AccountId, Capabilities, CategoryName, DeltaCursor, FailureReason, Folder, FolderId,
+    FolderRole, MailAction, MessageId, MessageSummary, ServerId, StepId, Timestamp,
 };
 use my_mail_provider::Client;
 use my_mail_provider::imap::{AnyCredentials, ImapMailbox, MoveLog};
-use my_mail_store::{Chosen, Store};
+use my_mail_store::{Chosen, MailboxPage, Store};
 use my_mail_sync::{Activity, BegunMoves, Connectivity, Engine, Notice, Parts};
 use server::{ALL_MAIL, BIN, EVERYTHING, Fake, PASSWORD, Passwords, SPAM, Trick, mail};
 use tokio::sync::{mpsc, watch};
@@ -376,6 +376,39 @@ async fn at_gmail_a_mail_is_one_mail_with_its_labels() {
         .await;
     // It is the same one all the way.
     assert_eq!(bench.messages().await[0].id, one.id);
+    bench.stop().await;
+}
+
+/// The mailbox is read in three folders, one after the other. Closed between them, it goes on with the next, and then looks at the first again: mail that
+/// came while nothing ran waits for no regular look.
+#[tokio::test]
+async fn what_came_while_a_round_was_cut_off_is_here_after_the_start() {
+    let mut bench = Bench::at(Fake::labelled()).await;
+    bench.fake.deliver(ALL_MAIL, 1, &["\\Inbox"]);
+    bench.start().await;
+    bench.stop().await;
+    let state = bench.store.mailbox_sync_state(bench.account).await.unwrap();
+    let Some(DeltaCursor::Done(whole)) = state.cursor else {
+        panic!("the round did not end: {state:?}");
+    };
+    // As it is when All Mail was read, and Spam and the bin were not.
+    let half = whole.as_str().replacen("gl1.0.", "gl1.1.", 1);
+    assert_ne!(half, whole.as_str());
+    let page = MailboxPage {
+        changes: Vec::new(),
+        cursor: DeltaCursor::Next(half.parse().unwrap()),
+    };
+    bench
+        .store
+        .apply_mailbox_page(bench.account, page)
+        .await
+        .unwrap();
+    bench.fake.deliver(ALL_MAIL, 2, &["\\Inbox"]);
+    bench.start().await;
+    let inbox = FolderRole::Inbox;
+    bench.until_only(&[(inbox, 1, &[]), (inbox, 2, &[])]).await;
+    let state = bench.store.mailbox_sync_state(bench.account).await.unwrap();
+    assert!(matches!(state.cursor, Some(DeltaCursor::Done(_))));
     bench.stop().await;
 }
 

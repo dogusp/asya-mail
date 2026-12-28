@@ -27,6 +27,9 @@ Mail once.
 
 - **Microsoft:** deleting messages for good and emptying Deleted Items failed with "Couldn't delete 3 messages. They're back as they were." Microsoft turned
   the request away.
+- **Gmail:** the numbers beside the folders and accounts change at once when you read, move or delete a message. They waited for Gmail's next answer, up to half
+  a minute.
+- Mail that came while Asya Mail was closed is there right after the start, also when it was closed in the middle of a look.
 
 ## [1.1.0] - 2026-12-28
 
