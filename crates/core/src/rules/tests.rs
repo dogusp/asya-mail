@@ -844,8 +844,11 @@ async fn what_was_changed_in_outlook_meanwhile_is_not_deleted() {
         bench
             .page(|page| page.rules.len() == 1 && !page.rules[0].is_waiting)
             .await;
-        // Nothing is read between their change and the user's.
+        // Nothing is read between their change and the user's, not even by the look that comes after a new rule: it ends with this run.
+        bench.stop().await;
         bench.network.send_replace(Connectivity::Offline);
+        bench.start();
+        bench.open();
         bench.page(|page| page.is_offline).await;
         let seen = bench.seen(id).await;
         for (name, value) in change.as_object().unwrap() {
