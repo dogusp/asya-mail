@@ -60,7 +60,11 @@ impl Log {
     /// Why a line did not come: an application that crashed is another matter than one that is silent.
     fn how_it_waited(&self, ended: RecvTimeoutError) -> String {
         match ended {
-            RecvTimeoutError::Timeout => "never logged".to_owned(),
+            RecvTimeoutError::Timeout => format!(
+                "({}) never logged",
+                self.process
+                    .map_or_else(|| "unknown where".to_owned(), where_it_is)
+            ),
             RecvTimeoutError::Disconnected => {
                 format!(
                     "ended ({}) and never logged",
@@ -213,6 +217,34 @@ impl Log {
             .collect();
         assert!(problems.is_empty(), "problems in the log: {problems:#?}");
     }
+}
+
+/// What the main thread of a silent process is doing: one that waits for events lost what it was sent, one that waits for a lock hangs.
+#[cfg(target_os = "linux")]
+fn where_it_is(process: u32) -> String {
+    let read = |name: &str| {
+        std::fs::read_to_string(format!("/proc/{process}/{name}")).map_or_else(
+            |error| error.kind().to_string(),
+            |text| text.trim().to_owned(),
+        )
+    };
+    // The name of the program comes first, in brackets, and may have spaces.
+    let stat = read("stat");
+    let state = stat
+        .rsplit_once(") ")
+        .and_then(|(_, rest)| rest.chars().next())
+        .unwrap_or('?');
+    // The number of the system call and what it was given: 7 and 271 are poll and ppoll, 202 is futex.
+    format!(
+        "state {state}, in {}, system call {}",
+        read("wchan"),
+        read("syscall")
+    )
+}
+
+#[cfg(not(target_os = "linux"))]
+fn where_it_is(_process: u32) -> String {
+    "unknown where".to_owned()
 }
 
 /// How a process ended, without taking that from whoever waits for it.

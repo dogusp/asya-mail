@@ -361,7 +361,8 @@ impl<M: Mailbox> Hub<M> {
                 });
                 (Some(engine), Some(kept), None)
             }
-            Err(_) if matches!(mailbox.at(), At::Paused) => (None, None, None),
+            // Nowhere for the moment, or another speaks for the account since the list was read: the next list is on its way.
+            Err(_) if matches!(mailbox.at(), At::Paused | At::Over) => (None, None, None),
             Err(error) => {
                 tracing::error!(%error, "an account's mail cannot be read: it has no client");
                 let status = SyncStatus {

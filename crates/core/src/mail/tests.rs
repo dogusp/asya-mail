@@ -18,7 +18,7 @@ use tokio::task::JoinHandle;
 
 use self::fake::{FakeGraph, FakeTokens, error};
 use super::{
-    AccountFolders, CalendarsAt, Favourites, Input, ListChange, ListClosed, ListId, ListState,
+    AccountFolders, At, CalendarsAt, Favourites, Input, ListChange, ListClosed, ListId, ListState,
     ListUpdate, MailCommand, MailConfig, MailEvent, Mailbox, NoCalendars, WindowProblem,
 };
 use crate::accounts::tokens::Mailboxes;
@@ -42,6 +42,8 @@ struct Tokens {
     refused: Arc<std::sync::Mutex<Vec<Option<String>>>>,
     /// A server of its own for the calendars; otherwise they are where the mail is.
     calendars: Option<my_mail_dav::Dav>,
+    /// Another speaks for the account now.
+    is_over: bool,
 }
 
 impl AccessTokens for Tokens {
@@ -61,6 +63,14 @@ impl Mailbox for Tokens {
 
     fn refused(&self, claims: Option<String>) {
         self.refused.lock().unwrap().push(claims);
+    }
+
+    fn at(&self) -> At {
+        if self.is_over {
+            At::Over
+        } else {
+            At::Microsoft
+        }
     }
 
     fn calendars_at(
@@ -792,6 +802,39 @@ async fn a_refused_sign_in_is_reported_and_a_new_one_goes_on() {
     bench.mailboxes.send_replace(vec![(account, new.clone())]);
     bench.synced(account).await;
     assert!(new.refused.lock().unwrap().is_empty());
+    bench.stop().await;
+}
+
+#[tokio::test]
+async fn an_account_that_changes_again_meanwhile_has_no_problem() {
+    let mut bench = Bench::new(1, |_| {}).await;
+    let first = bench.account(0);
+    bench.synced(first).await;
+    let second = account(&bench.store, 2).await;
+    // The hub reads the list when the first account's service was already replaced once more.
+    let over = Tokens {
+        is_over: true,
+        ..Tokens::default()
+    };
+    let beside = Tokens::default();
+    bench
+        .mailboxes
+        .send_replace(vec![(first, over), (second, beside.clone())]);
+    // What there is to say of the first one is said by then.
+    bench.synced(second).await;
+    let has_problem = |event: &MailEvent| {
+        matches!(event, MailEvent::Sync(sync) if sync.account == first
+            && matches!(sync.status.activity, Activity::Problem { .. }))
+    };
+    assert!(!bench.heard.iter().any(has_problem), "{:?}", bench.heard);
+    bench.heard.clear();
+    let new = Tokens::default();
+    bench
+        .mailboxes
+        .send_replace(vec![(first, new), (second, beside)]);
+    bench.synced(first).await;
+    // What was said together with the second one's state may come after it.
+    assert!(!bench.heard.iter().any(has_problem), "{:?}", bench.heard);
     bench.stop().await;
 }
 
