@@ -1053,10 +1053,7 @@ impl<W: World> Desk<W> {
             Step::AccountGoes => {
                 self.may_double = true;
                 self.was_away = true;
-                let first = self.first;
-                self.bench
-                    .mailboxes
-                    .send_modify(|all| all.retain(|(id, _)| *id != first));
+                self.bench.account_goes(self.first);
                 self.world.account_left();
                 for open in [&mut self.window, &mut self.aside].into_iter().flatten() {
                     open.may_stay = true;
@@ -2001,4 +1998,17 @@ impl Desk<Office<false>> {
         assert_eq!(there, wanted, "each file on the disk belongs to a mail");
         self.bench.start();
     }
+}
+
+/// Work that began before the account went asks for its client once more after the account is back.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn who_comes_late_does_not_take_the_folders_from_an_account_that_is_back() {
+    let desk = Desk::<Office<false>>::new().await;
+    let before = desk.bench.tokens();
+    assert!(desk.bench.has_its_folders(desk.first, &before));
+    desk.bench.account_goes(desk.first);
+    desk.account_is_back();
+    assert!(!desk.bench.has_its_folders(desk.first, &before));
+    assert!(desk.bench.has_its_folders(desk.first, &desk.bench.tokens()));
+    desk.leave().await;
 }

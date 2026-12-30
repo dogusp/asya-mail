@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 
@@ -1125,6 +1125,8 @@ pub(super) struct Tokens {
     server: Option<Arc<MailServerAt>>,
     /// Or behind the Gmail API: its address, and what signs in there.
     gmail: Option<(GmailConfig, AnyTokens)>,
+    /// The account was removed, or signed in anew: whoever still holds this gets no new client by it, as with the app's own.
+    is_over: Arc<AtomicBool>,
 }
 
 /// A mail server, and what `crates/sync` would tell its client of the folders there.
@@ -1174,7 +1176,7 @@ impl WriteGate {
 pub(crate) struct StepGate {
     is_shut: Mutex<bool>,
     opened: std::sync::Condvar,
-    is_due: std::sync::atomic::AtomicBool,
+    is_due: AtomicBool,
     reached: Notify,
 }
 
@@ -1352,6 +1354,10 @@ impl Mailbox for Tokens {
     }
 
     fn at(&self) -> At {
+        let is_elsewhere = self.gmail.is_some() || self.server.is_some();
+        if is_elsewhere && self.is_over.load(Ordering::SeqCst) {
+            return At::Over;
+        }
         if let Some((config, tokens)) = &self.gmail {
             return At::Gmail(Box::new(config.clone()), tokens.clone());
         }
@@ -1668,6 +1674,26 @@ impl Bench {
         );
         (self.inputs, self.events, self.hub) = (inputs, events, hub);
         self.clients = clients;
+    }
+
+    /// An account goes. What signs in for it is over before anybody hears of that: work that comes late must not put a client of its own in the
+    /// place of the one the account gets when it is back.
+    pub(super) fn account_goes(&self, account: AccountId) {
+        self.mailboxes.send_modify(|all| {
+            for (_, tokens) in all.extract_if(.., |(id, _)| *id == account) {
+                tokens.is_over.store(true, Ordering::SeqCst);
+            }
+        });
+    }
+
+    /// Whether whoever comes with `tokens` gets a client that knows the folders of that mail server.
+    pub(super) fn has_its_folders(&self, account: AccountId, tokens: &Tokens) -> bool {
+        let Ok(client) = self.clients.mailbox(account, tokens) else {
+            return false;
+        };
+        let server = tokens.server.as_ref().expect("it is at a mail server");
+        let known = client.paths().expect("it is at a mail server");
+        !server.paths.is_empty() && server.paths.keys().all(|id| known.path(id).is_some())
     }
 
     /// An account that was away is back, with the first place in the list. Its sync begins anew then, and tells the new client where the
