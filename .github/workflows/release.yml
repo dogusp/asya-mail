@@ -10,9 +10,9 @@
 #
 #   gh workflow run release.yml --ref main
 #
-# The packages are built on the owner's own machines (2026-12-30), which are faster than GitHub's and don't have to be waited for: the
+# A package can be built on a machine of the owner's (2026-12-30; now the Mac's alone, docs/DEVELOPMENT.md, "Our own machines"): the
 # repository's variable OWN_MACHINES says which of GitHub's machines each stands for, as in
-#   {"ubuntu-24.04": "asya-linux", "windows-2025": "asya-windows", "macos-26": "asya-mac"}
+#   {"macos-26": "asya-mac"}
 # Without it, or without one of the names, GitHub's machine does the work. Their agents run only while a release is built. The tests, the
 # trials on clean machines, the attestation and the draft are always GitHub's.
 
@@ -118,8 +118,8 @@ jobs:
         run: |
           read -ra kinds <<< "$KINDS"
           jobs=$(nproc)
-          # Our own machine builds both parts at the same time.
-          if [[ $RUNNER_ENVIRONMENT == self-hosted ]]; then jobs=$((jobs / 2)); fi
+          # Somebody works at our own machine meanwhile.
+          if [[ $RUNNER_ENVIRONMENT == self-hosted ]]; then jobs=$((jobs - 4)); fi
           packaging/build-packages.sh --work "$RUNNER_TEMP/packages" --jobs "$jobs" --test-build "${kinds[@]}"
 
       - name: Install, start, read a message and remove, on every system

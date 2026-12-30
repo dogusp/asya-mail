@@ -685,17 +685,18 @@ and hands them over.
 
 ### Our own machines
 
-GitHub's free machines are slow and have to be waited for, so the packages of a release are built on the owner's (2026-12-30). The variable
-`OWN_MACHINES` of the repository says which of GitHub's machines each stands for:
+A package can be built on a machine of the owner's in place of GitHub's (2026-12-30). The variable `OWN_MACHINES` of the repository says which of
+GitHub's machines each stands for. **Only the Mac is worth it**: about 20 minutes in place of more than two hours. Linux and Windows would share the
+computer the owner works at, one after another, and GitHub builds them side by side in less time than that.
 
 ```bash
-gh variable set OWN_MACHINES --body '{"ubuntu-24.04": "asya-linux", "windows-2025": "asya-windows", "macos-26": "asya-mac"}'
+gh variable set OWN_MACHINES --body '{"macos-26": "asya-mac"}'   # also "windows-2025": "asya-windows", "ubuntu-24.04": "asya-linux"
 gh variable delete OWN_MACHINES   # everything at GitHub again; a name left out does the same for one system
 ```
 
 - Only the jobs that build packages go there. The tests, the trials on clean machines, the attestation and the draft stay at GitHub.
-- Each machine runs [GitHub's agent](https://github.com/actions/runner) with that one label and none of the default ones, two of them on Linux (the
-  `.rpm` is built beside the others). They run **only while a release is built**: a job that waits for one that is off waits for a day.
+- Each machine runs [GitHub's agent](https://github.com/actions/runner) with that one label and none of the default ones, one on each: a
+  computer somebody works at builds one thing at a time, and that with nearly all it has. They run **only while a release is built**: a job that waits for one that is off waits for a day.
 - **Nobody else's code runs there.** No workflow starts for a pull request, and GitHub asks the owner before it runs anything of somebody from outside
   (Settings, Actions, "Require approval for all external contributors").
 - What a machine needs: Linux podman or docker; the Mac Xcode with the SDK that `packaging/macos/build.sh` names, Rust and GNU's coreutils first in the
