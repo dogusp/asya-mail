@@ -1513,6 +1513,8 @@ pub(super) struct Bench {
     pub(super) inputs: mpsc::UnboundedSender<Input>,
     pub(super) events: Events,
     hub: JoinHandle<()>,
+    /// The hub's own.
+    clients: Clients<Tokens>,
     pub(super) config: WritingConfig,
     /// Our keys and everybody else's.
     pub(super) locks: Arc<Locks>,
@@ -1617,7 +1619,8 @@ impl Bench {
             copies: copies.clone(),
         };
         let locks = Arc::<Locks>::default();
-        let (inputs, events, hub) = start(&config, &store, &server, follow, &tell, true, &locks);
+        let (clients, (inputs, events, hub)) =
+            start(&config, &store, &server, follow, &tell, true, &locks);
         inputs.send(Input::Command(WritingCommand::Listen)).unwrap();
         Self {
             graph,
@@ -1635,6 +1638,7 @@ impl Bench {
             inputs,
             events,
             hub,
+            clients,
             config,
             locks,
             composes: 0,
@@ -1653,7 +1657,7 @@ impl Bench {
     /// The same before the interface is there.
     pub(super) fn start_unheard(&mut self) {
         let follow = (&self.mailboxes, &self.network, &self.settings);
-        let (inputs, events, hub) = start(
+        let (clients, (inputs, events, hub)) = start(
             &self.config,
             &self.store,
             &self.server,
@@ -1663,6 +1667,22 @@ impl Bench {
             &self.locks,
         );
         (self.inputs, self.events, self.hub) = (inputs, events, hub);
+        self.clients = clients;
+    }
+
+    /// An account that was away is back, with the first place in the list. Its sync begins anew then, and tells the new client where the
+    /// folders are; as that does not run here, it is done for it.
+    pub(super) fn account_is_back(&self, account: AccountId, tokens: Tokens) {
+        self.mailboxes.send_if_modified(|all| {
+            let is_gone = all.iter().all(|(id, _)| *id != account);
+            if is_gone {
+                if !self.is_unsynced {
+                    learn_folders(&self.clients, account, &tokens);
+                }
+                all.insert(0, (account, tokens));
+            }
+            is_gone
+        });
     }
 
     /// Ends the hub as quitting does. Requests without an answer end after a minute, so this also says
@@ -2210,7 +2230,7 @@ fn start(
     tell: &Told,
     is_synced: bool,
     locks: &Arc<Locks>,
-) -> Running {
+) -> (Clients<Tokens>, Running) {
     let (tx, rx) = mpsc::unbounded_channel();
     let clients = Clients::new(graph_at(server), store.clone());
     for (account, tokens) in mailboxes.borrow().iter().filter(|_| is_synced) {
@@ -2219,7 +2239,7 @@ fn start(
     let opened = super::super::open(Parts {
         config: config.clone(),
         store: store.clone(),
-        clients,
+        clients: clients.clone(),
         mailboxes: mailboxes.subscribe(),
         network: network.subscribe(),
         settings: settings.subscribe(),
@@ -2235,5 +2255,6 @@ fn start(
         key_news: Some(locks.news.subscribe()),
         keys_say: Some(locks.say()),
     });
-    (opened.inputs, Events::new(rx), tokio::spawn(opened.run))
+    let running = (opened.inputs, Events::new(rx), tokio::spawn(opened.run));
+    (clients, running)
 }

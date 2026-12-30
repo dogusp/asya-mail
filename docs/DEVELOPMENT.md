@@ -12,7 +12,7 @@
 | C++ compiler | GCC or Clang | the distribution's packages |
 | Flatpak tooling | `flatpak-builder` | for packaging |
 
-Development happens on Linux. For Windows and macOS Asya Mail is built and tried on GitHub's machines ("Windows and macOS", below).
+Development happens on Linux. For Windows and macOS Asya Mail is built and tried on machines of their own ("Windows and macOS", below).
 
 Qt 6.12 is the version the project is built and tested with; older versions are not tested.
 Rust 1.95 is the minimum because `oo7` 0.7, the Secret Service client of `crates/auth`, needs it
@@ -539,8 +539,8 @@ all of the Rust code is; two of Qt's tools are not. `rcc` writes the time of the
 `cxx-qt` 0.10.0 starts it without the environment and so without `SOURCE_DATE_EPOCH`; and `qmlcachegen` compiled one
 function of `MailBodyView.qml` in one run and left it to the interpreter in the other. Both are to be repaired in those projects.
 
-**Windows and macOS** cannot be built here. `ports.yml` builds them on GitHub's machines, then installs, starts and
-removes them on other ones; they are artifacts of that run for 3 days and nothing more.
+**Windows and macOS** cannot be built on Linux. `ports.yml` builds them, on the owner's own machines or GitHub's ("Our own machines", below), then
+installs, starts and removes them on clean ones of GitHub; they are artifacts of that run for 3 days and nothing more.
 
 | Package | Its Qt | For | Folder |
 | --- | --- | --- | --- |
@@ -682,6 +682,25 @@ gh workflow run release.yml --ref main
 Only the job that makes the draft may write to the repository, and it exists only for a pushed tag. It builds nothing and has no code of the
 repository: it checks the list of checksums, has GitHub sign that these files came from this workflow and this commit (`gh attestation verify`),
 and hands them over.
+
+### Our own machines
+
+GitHub's free machines are slow and have to be waited for, so the packages of a release are built on the owner's (2026-12-30). The variable
+`OWN_MACHINES` of the repository says which of GitHub's machines each stands for:
+
+```bash
+gh variable set OWN_MACHINES --body '{"ubuntu-24.04": "asya-linux", "windows-2025": "asya-windows", "macos-26": "asya-mac"}'
+gh variable delete OWN_MACHINES   # everything at GitHub again; a name left out does the same for one system
+```
+
+- Only the jobs that build packages go there. The tests, the trials on clean machines, the attestation and the draft stay at GitHub.
+- Each machine runs [GitHub's agent](https://github.com/actions/runner) with that one label and none of the default ones, two of them on Linux (the
+  `.rpm` is built beside the others). They run **only while a release is built**: a job that waits for one that is off waits for a day.
+- **Nobody else's code runs there.** No workflow starts for a pull request, and GitHub asks the owner before it runs anything of somebody from outside
+  (Settings, Actions, "Require approval for all external contributors").
+- What a machine needs: Linux podman or docker; the Mac Xcode with the SDK that `packaging/macos/build.sh` names, Rust and GNU's coreutils first in the
+  `PATH`; Windows Visual Studio 2022 with its C++ tools, Rust, Git, Python, LLVM, 7-Zip, Perl and NASM, and a clock that is right, or GitHub
+  refuses the agent. Qt and OpenSSL are fetched and built anew for every package.
 
 ## Rules for changes
 

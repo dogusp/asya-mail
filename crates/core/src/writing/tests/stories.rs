@@ -516,6 +516,20 @@ pub(super) fn cases() -> Vec<Vec<Step>> {
         There, Trouble, TroubleAfter, Type, UndoTime,
     };
     vec![
+        // The file of a forwarded mail is in an account that goes while the file is on its way, and the mail is sent from the other.
+        vec![
+            Answer(true),
+            Type,
+            Run(20),
+            Type,
+            Slow(Moment::Files),
+            AccountGoes,
+            There(Text, 0),
+            SlowCopy,
+            SetAccount,
+            Send,
+            Run(4),
+        ],
         // The draft goes to another account while its first copy there is made, and another device writes in both.
         vec![
             Around(Moment::Make, true, Text),

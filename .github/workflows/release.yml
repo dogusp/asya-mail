@@ -9,6 +9,12 @@
 # Started by hand it is a trial: the same for any commit, without a draft. What a release would offer is an artifact for 3 days.
 #
 #   gh workflow run release.yml --ref main
+#
+# The packages are built on the owner's own machines (2026-12-30), which are faster than GitHub's and don't have to be waited for: the
+# repository's variable OWN_MACHINES says which of GitHub's machines each stands for, as in
+#   {"ubuntu-24.04": "asya-linux", "windows-2025": "asya-windows", "macos-26": "asya-mac"}
+# Without it, or without one of the names, GitHub's machine does the work. Their agents run only while a release is built. The tests, the
+# trials on clean machines, the attestation and the draft are always GitHub's.
 
 name: Release
 
@@ -60,7 +66,11 @@ jobs:
 
       - name: What is not released yet
         if: github.event_name != 'push'
-        run: packaging/release-notes.sh Unreleased > "$RUNNER_TEMP/notes.md"
+        run: |
+          version="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)"
+          # Right before a tag everything stands under the version already.
+          packaging/release-notes.sh Unreleased > "$RUNNER_TEMP/notes.md" ||
+            packaging/release-notes.sh "$version" > "$RUNNER_TEMP/notes.md"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -76,10 +86,11 @@ jobs:
 
   # The packages for Linux (docs/DEVELOPMENT.md, "Packages"), built from the tag and from
   # scratch, then installed and started on clean systems. No cache.
+  # They are built while the tests run: nothing is put together before both are done.
   packages:
     name: Packages (${{ matrix.name }})
-    needs: ci
-    runs-on: ubuntu-24.04
+    needs: notes
+    runs-on: ${{ fromJSON(vars.OWN_MACHINES || '{}')['ubuntu-24.04'] || 'ubuntu-24.04' }}
     timeout-minutes: 180
     strategy:
       matrix:
@@ -96,8 +107,9 @@ jobs:
           persist-credentials: false
 
       # Ubuntu 24.04 takes away every right in a user namespace, in containers too, and without one the message
-      # view has no sandbox. The machine is GitHub's and is thrown away after the job.
+      # view has no sandbox. The machine is GitHub's and is thrown away after the job; our own needs no such thing.
       - name: Allow user namespaces
+        if: runner.environment == 'github-hosted'
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - name: Build
@@ -105,26 +117,26 @@ jobs:
           KINDS: ${{ matrix.kinds }}
         run: |
           read -ra kinds <<< "$KINDS"
-          packaging/build-packages.sh --work "$RUNNER_TEMP/packages" --test-build "${kinds[@]}"
+          jobs=$(nproc)
+          # Our own machine builds both parts at the same time.
+          if [[ $RUNNER_ENVIRONMENT == self-hosted ]]; then jobs=$((jobs / 2)); fi
+          packaging/build-packages.sh --work "$RUNNER_TEMP/packages" --jobs "$jobs" --test-build "${kinds[@]}"
 
       - name: Install, start, read a message and remove, on every system
         run: packaging/test-packages.sh "$RUNNER_TEMP/packages"
 
-      # The bundle the CI run above built from this tag, where it has already checked the programs inside for test
-      # hooks (packaging/check-release-binary.sh). Here are the small programs to try it with, made for the .deb.
-      - name: Get the Flatpak
+      # The small programs the Flatpak is tried with, made for the .deb, and the mark of the folder they stand in.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.artifact == 'packages-own-qt'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: my-mail-x86_64.flatpak
-          path: ${{ runner.temp }}/flatpak
-
-      - name: Install the Flatpak and try it
-        if: matrix.artifact == 'packages-own-qt'
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -yq --no-install-recommends flatpak dbus
-          dbus-run-session -- packaging/tests/flatpak.sh "$RUNNER_TEMP/flatpak/my-mail.flatpak" "$RUNNER_TEMP/packages"
+          name: flatpak-trial
+          path: |
+            ${{ runner.temp }}/packages/.my-mail-packages
+            ${{ runner.temp }}/packages/build/tests/release/examples/seal_installed
+            ${{ runner.temp }}/packages/build/tests/release/examples/pst_installed
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: error
 
       # Whoever ships Qt has to offer its source as well. One archive for all packages: the versions are the same.
       - name: Collect the source of what the packages carry
@@ -139,6 +151,40 @@ jobs:
           retention-days: 3
           if-no-files-found: error
 
+  # The bundle the CI run built from this tag, where it has already checked the programs inside for test hooks
+  # (packaging/check-release-binary.sh).
+  flatpak:
+    name: The Flatpak, installed
+    needs: [ci, packages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # As for the packages above.
+      - name: Allow user namespaces
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: my-mail-x86_64.flatpak
+          path: ${{ runner.temp }}/flatpak
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: flatpak-trial
+          path: ${{ runner.temp }}/packages
+
+      - name: Install the Flatpak and try it
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends flatpak dbus
+          # An artifact loses the right to be started.
+          chmod +x "$RUNNER_TEMP"/packages/build/tests/release/examples/*
+          dbus-run-session -- packaging/tests/flatpak.sh "$RUNNER_TEMP/flatpak/my-mail.flatpak" "$RUNNER_TEMP/packages"
+
   # The installer for Windows and the disk image for macOS, built and then tried on machines that have neither Qt nor what
   # built them, by the same jobs as every trial of them. They take longest, so they are built while the tests run; nothing is
   # put together before both are done.
@@ -152,7 +198,7 @@ jobs:
 
   assemble:
     name: Every file and its checksum
-    needs: [ci, packages, windows-and-macos]
+    needs: [ci, packages, flatpak, windows-and-macos]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

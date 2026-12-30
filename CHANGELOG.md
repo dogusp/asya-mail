@@ -7,17 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [1.2.1] - 2026-12-30
+## [1.2.2] - 2026-12-30
 
-A small version with a security update for Linux. If you use Asya Mail on Linux, install it.
+A small version with a security update for Linux. If you use Asya Mail on Linux, install it. (1.2.1 was not published; what it had is in this one.)
 
 **Before you use it:** Asya Mail is written and tested on Linux, and was used there with real accounts at Microsoft 365 and Gmail. The Windows package was
-installed and tried by hand. The macOS package was only built and tried by GitHub's machines: nobody has used it on a Mac yet. Windows and macOS warn before
+installed and tried by hand. On a Mac it was used for the first time, with a real account at Microsoft 365 on macOS 27. Windows and macOS warn before
 the first start, as the packages are not signed: the [guide](https://github.com/dogusp/asya-mail/blob/main/docs/GUIDE.md#installing) says how to allow Asya
 Mail once.
 
 ### Fixed
 
+- **macOS:** with the theme "System", Asya Mail stayed light on a Mac that is set to dark. It is dark too now.
+- **macOS:** beside "Send" and in the forms of events and contacts stood "Ctrl Enter" and "Ctrl S". A Mac shows ⌘↩ and ⌘S now, which are the keys that work.
 - An account whose servers were changed twice in a row showed a problem for a moment, though there was none.
 
 ### Security

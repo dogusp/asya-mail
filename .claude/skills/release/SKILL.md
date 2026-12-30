@@ -50,6 +50,8 @@ Before the draft is published, with the very files of the draft, and again with 
   DEVELOPMENT.md, "Packages", has the rest, with what only a virtual machine can show (AppArmor on Ubuntu).
 - **The `.deb` and the AppImage carry Qt WebEngine**: every security release of it is followed by one of ours within
   days. New versions go into `packaging/bundle/qt.txt` and `packaging/sources.txt` together.
+- The packages are built on the owner's own machines (variable `OWN_MACHINES`; DEVELOPMENT.md, "Our own machines"): start their agents before the run, stop
+  them after it.
 - `release.yml` builds and tries all of them from the tag and drafts the release; it publishes nothing.
 - **Try it before the tag:** `gh workflow run release.yml --ref main` does the same for a commit, without a draft; its files are an artifact for 3 days.
 - `packaging/assemble-release.sh` decides which files a release has. A new package is added there, in its test and in DEVELOPMENT.md, "Releases".

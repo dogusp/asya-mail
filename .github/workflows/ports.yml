@@ -263,7 +263,8 @@ jobs:
         env:
           ARCHIVES: ${{ runner.os == 'Windows' && 'windows_x86' || 'mac_x64' }}
         run: |
-          folder=$HOME/qt
+          # Emptied before and after every job, on our own machines too.
+          folder=$RUNNER_TEMP/qt
           if command -v cygpath > /dev/null; then folder=$(cygpath -m "$folder"); fi
           "$PYTHON" .github/ports/ports.py qt "$ARCHIVES" "$folder"
           echo "QT=$folder" >> "$GITHUB_ENV"
@@ -625,7 +626,8 @@ jobs:
       fail-fast: false
       matrix:
         system: ${{ fromJSON(needs.plan.outputs.packages) }}
-    runs-on: ${{ matrix.system }}
+    # The owner's own machine where there is one (release.yml, OWN_MACHINES). What is built there is tried on GitHub's clean ones below.
+    runs-on: ${{ fromJSON(vars.OWN_MACHINES || '{}')[matrix.system] || matrix.system }}
     timeout-minutes: 345
     steps:
       - *checkout
@@ -650,9 +652,11 @@ jobs:
             } >> "$GITHUB_ENV"
           else
             # The scripts use GNU's options of some commands.
-            brew install --quiet coreutils
-            PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"
-            export PATH
+            if [[ $RUNNER_ENVIRONMENT == github-hosted ]]; then
+              brew install --quiet coreutils
+              PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"
+              export PATH
+            fi
             archive=$(packaging/openssl/fetch.sh "$here")
             # The program is for both kinds of Mac.
             for processor in arm64 x86_64; do

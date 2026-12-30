@@ -43,8 +43,11 @@ pub fn signs(keys: &str) -> String {
 fn sign(keys: &str) -> String {
     let (mut control, mut option, mut shift, mut command) = ("", "", "", "");
     let mut key = keys;
-    // The key itself can be a plus.
-    while let Some((modifier, rest)) = key.split_once('+').filter(|(_, rest)| !rest.is_empty()) {
+    // The key itself can be a plus. Beside a button the design has a space between them: "Ctrl Enter".
+    while let Some((modifier, rest)) = key
+        .split_once(['+', ' '])
+        .filter(|(_, rest)| !rest.is_empty())
+    {
         match modifier {
             "Meta" => control = "⌃",
             "Alt" => option = "⌥",
@@ -89,6 +92,9 @@ mod tests {
             ("Ctrl++", "⌘+"),
             ("Ctrl++ / Ctrl+-", "⌘+ / ⌘−"),
             ("Ctrl+Return", "⌘↩"),
+            ("Ctrl Enter", "⌘↩"),
+            ("Ctrl S", "⌘S"),
+            ("Page up", "Page up"),
             ("Ctrl+\\", "⌘\\"),
             ("F2", "F2"),
             ("?", "?"),

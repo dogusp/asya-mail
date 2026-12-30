@@ -1285,14 +1285,8 @@ impl<W: World> Desk<W> {
     }
 
     fn account_is_back(&self) {
-        let first = self.first;
-        self.bench.mailboxes.send_if_modified(|all| {
-            let is_gone = all.iter().all(|(id, _)| *id != first);
-            if is_gone {
-                all.insert(0, (first, self.world.mailbox(1)));
-            }
-            is_gone
-        });
+        self.bench
+            .account_is_back(self.first, self.world.mailbox(1));
     }
 
     fn slow_tokens(&self, wait: Duration) {

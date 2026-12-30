@@ -32,6 +32,11 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 cd "$root"
 export MACOSX_DEPLOYMENT_TARGET=14.4
+# Not the newest that is there: macOS 27 ends a program that was built with its SDK and locks itself in with `sandbox_init`, as our two
+# helpers do (crates/confine/src/sys/macos). One built with the SDK before may (seen on macOS 27.2.1, 2026-12-30).
+sdk=26.5
+SDKROOT=$(xcrun --sdk "macosx$sdk" --show-sdk-path)
+export SDKROOT
 python=${PYTHON:-python3}
 
 work=$out/work
@@ -84,6 +89,12 @@ for name in my-mail my-mail-pst my-mail-seal; do
   join "$CARGO_TARGET_DIR" "$name" "$app/Contents/MacOS/$name"
 done
 "$here/../check-release-binary.sh" "$app"/Contents/MacOS/my-mail{,-pst,-seal}
+for name in my-mail my-mail-pst my-mail-seal; do
+  for processor in arm64 x86_64; do
+    built_with=$(otool -arch "$processor" -l "$app/Contents/MacOS/$name" | awk '$1 == "sdk" { print $2 }')
+    [[ $built_with == "$sdk" ]] || { echo "error: $name ($processor) was built with the SDK '$built_with', not $sdk" >&2; exit 1; }
+  done
+done
 
 echo "== the bundle"
 "$python" packaging/icons.py --check
