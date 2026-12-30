@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- An account whose servers were changed twice in a row showed a problem for a moment, though there was none.
+
+### Security
+
+- **Linux:** another program on your desktop could cut Asya Mail off from your keyring and from notifications with one message, until the next start, or
+  make it use a lot of memory (RUSTSEC-2026-0740, in the library `zbus`). It can't any more. Your mail and passwords were not open to anybody by it.
+
 ## [1.2.0] - 2026-12-28
 
 **Before you use it:** Asya Mail is written and tested on Linux, and was used there with real accounts at Microsoft 365 and Gmail. The Windows package was
