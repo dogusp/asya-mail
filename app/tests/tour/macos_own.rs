@@ -26,9 +26,21 @@ pub(super) fn look(stage: &Stage, row: &str, found: &mut Findings) {
     icon_and_windows(stage, found);
 }
 
+/// What macOS calls the program, in the menu bar and the Dock: a package says its name (`CFBundleName`), and a program outside of one, as cargo
+/// builds it, has only its file's.
+fn system_name() -> &'static str {
+    let program = std::env::var("ASYA_MAIL_TOUR_PROGRAM").unwrap_or_default();
+    if program.contains(".app/Contents/MacOS/") {
+        "Asya Mail"
+    } else {
+        "asya-mail"
+    }
+}
+
 /// Closing the window doesn't end it here.
 pub(super) fn leave(stage: &Stage) {
-    let quit = line(stage, "Asya Mail", "Quit Asya Mail").expect("the menu bar has Quit Asya Mail");
+    let quit =
+        line(stage, system_name(), "Quit Asya Mail").expect("the menu bar has Quit Asya Mail");
     assert!(press(&quit.element), "Quit Asya Mail can't be chosen");
 }
 
@@ -132,7 +144,7 @@ fn menu_bar(stage: &Stage, found: &mut Findings) {
     found.check(
         titles.get(1..)
             == Some(&[
-                "Asya Mail",
+                system_name(),
                 "File",
                 "Edit",
                 "Format",
@@ -147,8 +159,8 @@ fn menu_bar(stage: &Stage, found: &mut Findings) {
     );
     // Apple's numbers: 0 is ⌘, 1 more is ⇧, 2 ⌥, 4 ⌃, 8 no ⌘.
     for (menu, title, key, modifiers, enabled) in [
-        ("Asya Mail", "Settings…", ",", 0, true),
-        ("Asya Mail", "Quit Asya Mail", "Q", 0, true),
+        (system_name(), "Settings…", ",", 0, true),
+        (system_name(), "Quit Asya Mail", "Q", 0, true),
         ("File", "New Mail", "N", 0, true),
         ("Edit", "Search", "F", 2, true),
         ("Format", "Bold", "B", 0, false),
@@ -415,7 +427,7 @@ fn icon() -> Option<Element> {
     inside(&dock, "AXChildren")
         .iter()
         .flat_map(|list| inside(list, "AXChildren"))
-        .find(|icon| text(icon, "AXTitle") == "Asya Mail")
+        .find(|icon| text(icon, "AXTitle") == system_name())
 }
 
 /// The number of unread mail is on the icon, and Asya Mail goes on without its window until the icon brings it back.
@@ -484,9 +496,9 @@ fn names_and_roles(stage: &Stage, row: &str, found: &mut Findings) {
         found.check(is_there, format!("{wanted:?} is said to be an {role}"));
     }
     // The menu bar says it, and our header stands there.
-    let title = known
-        .iter()
-        .any(|(name, role)| name == "Asya Mail" && role == "AXStaticText");
+    let title = known.iter().any(|(name, role)| {
+        ["Asya Mail", system_name()].contains(&name.as_str()) && role == "AXStaticText"
+    });
     found.check(!title, "the system writes no title into the header");
     // Qt has several roles for a row, and only the picture of all tells which it gives.
     let rows: Vec<_> = known
