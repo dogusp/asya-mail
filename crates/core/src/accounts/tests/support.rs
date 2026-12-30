@@ -52,8 +52,9 @@ pub(super) const TENANT: &str = "aaaabbbb-0000-cccc-1111-dddd2222eeee";
 /// Microsoft's directory of personal accounts (public, the same for everyone).
 pub(super) const PERSONAL: &str = "9188040d-6c67-4c5b-b112-36a304b66dad";
 
-/// How long a test waits for an event before it fails.
-pub(super) const PATIENCE: Duration = Duration::from_secs(20);
+/// How long a test waits for what has to come before it says that it hangs. As long as for writing: a machine at GitHub stood still for
+/// 17 seconds.
+pub(super) const PATIENCE: Duration = Duration::from_mins(3);
 
 /// Someone who signs in.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -1714,6 +1714,13 @@ impl<W: World> Desk<W> {
                         && has_all(&letters_of(&mail.html, "mine"))
                         && are_shown(mail, files, |_| false)
                 });
+                // Or it sent just this message before Send was pressed, from a draft nobody here had heard of: one more would be the second.
+                let is_out = is_out
+                    || record.went[..*before].iter().any(|(is_ours, mail)| {
+                        !is_ours
+                            && record.sent_unheard.contains(&mail.id)
+                            && self.differs(letter, sending, mail, |_| false).is_none()
+                    });
                 assert!(
                     letter.is_discarded || went.is_some() || is_out || waits,
                     "{letter:?} was to be sent"
