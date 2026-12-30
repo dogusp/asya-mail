@@ -1260,6 +1260,8 @@ TestCase {
         compare(view.darkened, true)
         verify(Qt.colorEqual(paper.color, Theme.paperDark))
         compare(button.Accessible.name, "Show original colours")
+        // It has its place in the row only when that is laid out: a press before would miss it on a slow computer.
+        waitForPolish(button.parent)
         button.forceActiveFocus(Qt.TabFocusReason)
         keyClick(Qt.Key_Space)
         compare(host.reading.calls, ["setDarkened 0 false"])
