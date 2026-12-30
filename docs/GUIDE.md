@@ -147,7 +147,7 @@ That says the download is whole. That it was built from Asya Mail's public sourc
 program `gh` can tell for every file, on every system:
 
 ```bash
-gh attestation verify asya-mail-1.2.0-x86_64.AppImage --repo dogusp/asya-mail
+gh attestation verify asya-mail-1.2.1-x86_64.AppImage --repo dogusp/asya-mail
 ```
 
 ### New versions

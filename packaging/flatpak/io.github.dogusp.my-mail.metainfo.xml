@@ -66,23 +66,23 @@
   <screenshots>
     <screenshot type="default">
       <caption>Mail: folders, the list and the open message</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.0/docs/pictures/main-window-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.1/docs/pictures/main-window-light.png</image>
     </screenshot>
     <screenshot environment="gnome:dark">
       <caption>The same in the dark theme</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.0/docs/pictures/main-window-dark.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.1/docs/pictures/main-window-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>The calendar</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.0/docs/pictures/calendar-work-week-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.1/docs/pictures/calendar-work-week-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Contacts</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.0/docs/pictures/contacts-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.1/docs/pictures/contacts-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Every command by its name</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.0/docs/pictures/command-palette-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.1/docs/pictures/command-palette-light.png</image>
     </screenshot>
   </screenshots>
 
@@ -93,6 +93,11 @@
 
   <!-- Each release adds its own entry on top (DEVELOPMENT.md, Releases). -->
   <releases>
+    <release version="1.2.1" type="stable" date="2026-12-30" urgency="high">
+      <description>
+        <p>A security update: another program on your desktop can no longer cut Asya Mail off from your keyring and notifications.</p>
+      </description>
+    </release>
     <release version="1.2.0" type="stable" date="2026-12-28">
       <description>
         <p>Your accounts stand at the far left: one click shows a single account. The scroll bars are thinner.</p>

@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-30
+
+A small version with a security update for Linux. If you use Asya Mail on Linux, install it.
+
+**Before you use it:** Asya Mail is written and tested on Linux, and was used there with real accounts at Microsoft 365 and Gmail. The Windows package was
+installed and tried by hand. The macOS package was only built and tried by GitHub's machines: nobody has used it on a Mac yet. Windows and macOS warn before
+the first start, as the packages are not signed: the [guide](https://github.com/dogusp/asya-mail/blob/main/docs/GUIDE.md#installing) says how to allow Asya
+Mail once.
+
 ### Fixed
 
 - An account whose servers were changed twice in a row showed a problem for a moment, though there was none.
