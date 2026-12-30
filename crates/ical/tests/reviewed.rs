@@ -560,6 +560,40 @@ fn an_occurrence_the_clocks_skip_can_be_changed() {
     );
 }
 
+/// Moved onto the hour the clocks skip, an occurrence that was called off or changed is still the same one, and so it is when the series goes back.
+#[test]
+fn what_is_moved_over_the_hour_the_clocks_skip_and_back_is_the_same() {
+    let clock = |hour: i8| {
+        let at = jiff::civil::date(2026, 3, 22).at(hour, 30, 0, 0);
+        asya_mail_ical::CalendarTime::Zoned(at, "Europe/Berlin".to_owned())
+    };
+    let shown = |series: &Series| times(series, "2026-03-22", "2026-04-13");
+    let lines = "DTSTART;TZID=Europe/Berlin:20260322T013000\nDTEND;TZID=Europe/Berlin:20260322T023000\nRRULE:FREQ=WEEKLY";
+    let whole = series(lines);
+    let id = whole.expand(&window("2026-03-22", "2026-04-13")).instances[1].id;
+    let mut without = whole.clone();
+    assert!(without.leave_out(id, &berlin()));
+    let mut changed = whole.clone();
+    changed.change(id, &berlin()).unwrap().set_summary("x");
+    for (series, name) in [(without, "EXDATE"), (changed, "RECURRENCE-ID")] {
+        let mut moved = series.clone();
+        moved.move_to(&clock(2), &clock(3), &berlin());
+        assert_eq!(shown(&moved).len(), shown(&series).len(), "{name}");
+        let text = moved.to_calendar().to_text();
+        assert!(
+            text.contains(&format!("{name};TZID=Europe/Berlin:20260329T023000")),
+            "{text}"
+        );
+        moved.move_to(&clock(1), &clock(2), &berlin());
+        assert_eq!(shown(&moved), shown(&series), "{name}");
+        let text = moved.to_calendar().to_text();
+        assert!(
+            text.contains(&format!("{name};TZID=Europe/Berlin:20260329T013000")),
+            "{text}"
+        );
+    }
+}
+
 #[test]
 fn a_day_of_a_rule_with_hours_is_found() {
     let mut series = series("DTSTART;VALUE=DATE:20261215\nRRULE:FREQ=DAILY;BYHOUR=2");

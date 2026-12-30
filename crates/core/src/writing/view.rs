@@ -1797,7 +1797,7 @@ pub enum Notice {
     /// Another device changed or sent an earlier version of a mail, nobody can say which, and the mail itself is out by now, may be, or was
     /// thrown away. That version may still be in Drafts.
     EarlierGone {
-        /// The mail.
+        /// The mail, or what was left behind of it where nobody knows the mail any more.
         draft: DraftId,
         /// Its subject.
         subject: String,

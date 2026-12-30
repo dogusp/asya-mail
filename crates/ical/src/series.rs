@@ -696,7 +696,15 @@ impl<'a> Plan<'a> {
 
     /// What the clock of the series shows at a date of its own. A day in a series of times is at the time of its start.
     fn planned(&self, time: &CalendarTime) -> DateTime {
-        let clock = self.clock_in(time, &self.frame);
+        let clock = match (self.master.as_ref().map(|master| &master.start), time) {
+            // By the series' own clock, the hour is the one it says. Its moment would show another where the clocks skip that hour.
+            (Some(CalendarTime::Zoned(_, own)), CalendarTime::Zoned(clock, zone))
+                if own == zone =>
+            {
+                *clock
+            }
+            _ => self.clock_in(time, &self.frame),
+        };
         match &self.master {
             Some(master) if time.is_day() && !master.start.is_day() => {
                 clock.date().to_datetime(master.start.clock().time())

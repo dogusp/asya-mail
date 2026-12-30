@@ -54,8 +54,8 @@ const BUTTONS: [NSWindowButton; 3] = [
 
 /// Puts the system's three buttons into the middle of a title area this `high`, where ours stand.
 ///
-/// Nothing of AppKit's says how high the area is, so its title bar is made as high as ours. (An empty toolbar would do it too, but only for
-/// Apple's own heights, and it leaves a strip in full screen.) AppKit lays them out as before when the window gets another size or title, or comes back from
+/// Nothing of `AppKit`'s says how high the area is, so its title bar is made as high as ours. (An empty toolbar would do it too, but only for
+/// Apple's own heights, and it leaves a strip in full screen.) `AppKit` lays them out as before when the window gets another size or title, or comes back from
 /// full screen: [`Keeper`] puts them back. Seen on macOS 27.2.
 fn place(window: &NSWindow, high: f64) {
     if window.styleMask().contains(NSWindowStyleMask::FullScreen) {

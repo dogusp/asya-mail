@@ -1,6 +1,6 @@
 //! What a Mac is answered when it asks the program to end: the Dock's "Quit", logging out, switching the Mac off, another program.
 //!
-//! AppKit passes the question to Qt, which always answers "cancelled" and then ends by itself (`applicationShouldTerminate` in
+//! `AppKit` passes the question to Qt, which always answers "cancelled" and then ends by itself (`applicationShouldTerminate` in
 //! qcocoaapplicationdelegate.mm, 6.12). Whoever asked takes that for a refusal. So the question is answered here, with what is true.
 
 // Apple's events are told to a class of our own, by a selector.
@@ -25,7 +25,7 @@ const fn code(letters: [u8; 4]) -> u32 {
 const QUIT: (u32, u32) = (code(*b"aevt"), code(*b"quit"));
 /// `keyErrorNumber`: an answer without it says that all went well.
 const ERROR: u32 = code(*b"errn");
-/// `userCanceledErr`, what AppKit itself answers for a program that stays.
+/// `userCanceledErr`, what `AppKit` itself answers for a program that stays.
 const CANCELLED: i32 = -128;
 
 /// Ends the program, and says whether it does.

@@ -450,6 +450,25 @@ async fn words_of_others_among_many_changes_of_a_series_stay() {
     run(Kind::There, false, &steps).await;
 }
 
+/// A change of one occurrence arrived and its answer was lost, and before it is asked for again somebody else gives the whole series another
+/// title. The answer that comes then says that title too: the next change, of another occurrence, was made without knowing of it.
+#[tokio::test]
+async fn words_of_others_that_come_with_a_late_answer_are_not_taken_for_ours() {
+    use Step::{Ask, Count, Elsewhere, Page, User};
+    let steps = [
+        Elsewhere(0, 3, 30),
+        Page(204, 0),
+        Count,
+        User(148, 0, 0),
+        User(38, 3, 0),
+        User(17, 4, 0),
+        Ask(0, 140),
+        Ask(0, 145),
+        Elsewhere(91, 0, 0),
+    ];
+    run(Kind::Apart, false, &steps).await;
+}
+
 /// So many histories.
 const CASES: u32 = 48;
 

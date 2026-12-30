@@ -793,9 +793,15 @@ async fn after_the_mail_went(is_ended: bool) {
     } else {
         hand.world.gmail(1).work_again();
     }
+    // The mail's row is gone by now. Whoever looked before still knows its number, whoever looks later has only the one of what was left
+    // behind. The user is told the subject.
     let is_said = |notice: &Notice| {
         assert!(!is_said_to_be_gone(notice), "{notice:?}");
-        matches!(notice, Notice::EarlierGone { draft: of, .. } if is_ended || *of == draft)
+        let Notice::EarlierGone { subject, .. } = notice else {
+            return false;
+        };
+        assert_eq!(subject, "Lunch");
+        true
     };
     hand.bench.notice(is_said).await;
     hand.bench.stop().await;

@@ -270,7 +270,7 @@ pub(super) fn take(connection: &Connection, path: &Path) -> Result<Vec<Waiting>,
          LEFT JOIN contents c ON c.hash = b.content \
          LEFT JOIN search_prints p ON p.message_id = q.message_id \
          LEFT JOIN drafts d ON m.server_id LIKE 'asya-mail:draft:%' \
-           AND d.id = CAST(substr(m.server_id, 15) AS INTEGER) \
+           AND d.id = CAST(substr(m.server_id, 1 + length('asya-mail:draft:')) AS INTEGER) \
          ORDER BY q.received_at DESC, q.message_id DESC LIMIT ?1",
         [PIECE],
         |row| {

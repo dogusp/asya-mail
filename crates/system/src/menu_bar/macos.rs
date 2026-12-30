@@ -119,7 +119,7 @@ define_class!(
 );
 
 thread_local! {
-    /// AppKit holds no delegate.
+    /// `AppKit` holds no delegate.
     static BAR: OnceCell<Retained<Bar>> = const { OnceCell::new() };
 }
 

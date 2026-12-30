@@ -55,6 +55,9 @@ pub(super) struct Seen {
     root: Option<Says>,
     /// The occurrence the change is about.
     one: Option<Says>,
+    /// Which one that is.
+    #[serde(skip)]
+    of: Option<String>,
     /// Where the change is about all of a series: its occurrences that say something else than it does.
     apart: BTreeMap<String, Says>,
     /// And those that do not take place.
@@ -282,6 +285,7 @@ impl Seen {
         Ok(one.map(|one| Self {
             root: series.map(|series| Says::of(&series.event, series.is_new)),
             one: Some(Says::of(&one.event, false)),
+            of: Some(row.key),
             ..Self::default()
         }))
     }
@@ -375,10 +379,12 @@ impl Seen {
                 && now.is_like(was, |part, _| written.parts.contains(&part))
         };
         if let Some(now) = &self.one {
+            // What was written in another occurrence is not in this one: the same part of it is another by somebody else's hand.
+            let is_this = !is_of_all && self.of == written.of;
             return was
                 .one
                 .as_ref()
-                .is_some_and(|was| is_with_it(now, was) || (!is_of_all && is_ours(now, was)));
+                .is_some_and(|was| is_with_it(now, was) || (is_this && is_ours(now, was)));
         }
         let is_root = match (&self.root, &was.root) {
             (Some(now), Some(was)) if is_of_all => is_ours(now, was),

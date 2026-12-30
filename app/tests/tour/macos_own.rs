@@ -325,7 +325,8 @@ fn folder_button(stage: &Stage) -> Option<Place> {
 fn in_line(stage: &Stage, how: &str, found: &mut Findings) {
     let middle = |place: Place| place.y + place.height / 2.0;
     let apart = || {
-        let zoom = part(&window(stage)?, "AXZoomButton").and_then(|button| place(&button))?;
+        let window = window(stage)?;
+        let zoom = part(&window, "AXZoomButton").and_then(|button| place(&button))?;
         Some(middle(folder_button(stage)?) - middle(zoom))
     };
     let is_so = comes_true(|| apart().is_some_and(|apart| apart.abs() <= 1.0));

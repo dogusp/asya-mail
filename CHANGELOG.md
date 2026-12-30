@@ -13,6 +13,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 its sign-ins are called `asya-mail` too, and nothing is taken over from the old ones. On Windows the old version would stay beside the new one. The
 [guide](https://github.com/dogusp/asya-mail/blob/main/docs/GUIDE.md#coming-from-122-or-older) says how, step by step. Your mail comes back from the server.
 
+**Before you use it:** Asya Mail is written on Linux. It was used with real accounts at Microsoft 365 and Gmail on Linux and on a Mac; on Windows it was
+tried by hand without a real one. The packages of this version were installed, started and removed on all three before they went out. Windows and macOS warn
+before the first start, as the packages are not signed: the [guide](https://github.com/dogusp/asya-mail/blob/main/docs/GUIDE.md#installing) says how to
+allow Asya Mail once.
+
 ### Changed
 
 - The name `my-mail` is gone everywhere: the program's file, its folders, the entries in your keyring, the desktop entry and the Flatpak
@@ -23,6 +28,9 @@ its sign-ins are called `asya-mail` too, and nothing is taken over from the old 
 ### Fixed
 
 - Mail from one of your own accounts to another is told of. Only what an account sends to itself stays quiet.
+- You renamed one event of a series and the connection broke off; meanwhile somebody else renamed the whole series. What you had changed in another event
+  of it could then be written over theirs without asking you.
+- An event of a series that was called off came back when the series was moved by an hour and back again, if it lay in the night the clocks go forward.
 - Holidays in Microsoft's holiday calendars were drawn over two days where your clock is not on UTC.
 - Pictures in a signature that are wider than the window were cut while you write. They are shown smaller, and are sent as they were.
 - The bottom line of a small table in a message was cut, and on a slow computer the end of a message could be missing.
