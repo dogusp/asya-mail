@@ -67,12 +67,15 @@ MY_MAIL_DEBUG=1 QT_FORCE_STDERR_LOGGING=1 cargo run -p my-mail 2> my-mail.log
 
 ## Platform theme and appearance
 
-The application always runs Qt with its own `generic` platform theme: it sets
+On Linux the application always runs Qt with its own `generic` platform theme: it sets
 `QT_QPA_PLATFORMTHEME=generic` for itself first thing in `main`, whatever the environment says.
 A desktop's platform theme plugin (KDE's `KDEPlasmaPlatformTheme`, GTK's, `qt6ct`) would load that
 desktop's libraries into the process and change fonts, palette, icons and dialogs with the
 desktop; Asya Mail looks the same everywhere and draws everything itself. A test
 (`the_environment_cannot_choose_a_desktop_platform_theme`) checks the running process's mappings.
+
+On Windows and macOS there is no portal to ask, so Qt keeps its own theme for the system, which knows light and dark, the accent and
+the contrast. `main` takes the variable away there.
 
 What a platform theme would have told us comes from the freedesktop **Settings portal** instead
 (`org.freedesktop.portal.Settings`, namespace `org.freedesktop.appearance`: `color-scheme`,
@@ -282,7 +285,7 @@ names an account or holds a token; no account detail is ever written to a file i
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push and pull request to `main`, every Monday (so that a new
+`.github/workflows/ci.yml` runs on every push to `main` (not on pull requests), every Monday (so that a new
 advisory or a change in Fedora or the runtime shows up without a push), and by hand. Linux only.
 A newer push cancels the run it supersedes. CI must be green; a red CI is fixed before anything else.
 

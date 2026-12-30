@@ -100,9 +100,9 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work, and the proje
 - **Commit and push to `main` without asking**: the owner's standing approval for this repository
   (2026-12-14). Small commits, each passing the checks above; no AI attribution trailers in commit
   messages. CI must stay green; a red CI is fixed first.
-- **Every release is tried on Windows and on the owner's own computer** (the owner's permanent rule, 2026-12-26): the packages that
-  go out are installed, started, used and removed in the virtual machine `my-mail-win` (KVM, `qemu:///session`, in the owner's Virtual
-  Machine Manager) and on this computer, before the draft is published, and what is on the release page once more after it. The `release`
+- **Every release is tried on Linux, Windows and macOS** (the owner's permanent rule, 2026-12-26; macOS since 2026-12-30): the packages
+  that go out are installed, started, used and removed on this computer, in the virtual machine `asya-mail-win` (KVM, `qemu:///session`, in
+  the owner's Virtual Machine Manager) and on the owner's Mac, all three at the same time, and the tests on the screen pass on all three, before the draft is published, and what is on the release page once more after it. The `release`
   skill says how. A release that was not tried there does not go out.
 - **Never release on your own.** No version tag, no GitHub release, no package published
   until the product is complete, the owner has tested it on real accounts and says to

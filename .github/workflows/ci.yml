@@ -1,4 +1,4 @@
-# Continuous integration: every push and pull request to main, Linux only (ARCHITECTURE §11).
+# Continuous integration: every push to main, Linux only (ARCHITECTURE §11).
 # What each job runs and how to run the same locally: docs/DEVELOPMENT.md, "CI".
 #
 # Every action is pinned to a full commit SHA and every container image to a digest; the comment
@@ -10,8 +10,7 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+  # Not on pull requests (the owner, 2026-12-30): nobody else's code runs before the owner has read and taken it.
   # Weekly, so that a new RustSec advisory, a new OpenSSL or a change in Fedora or the Flatpak runtime
   # turns CI red even when nothing was pushed.
   schedule:
@@ -23,7 +22,7 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch or pull request cancels the run it supersedes. (The `ci-` prefix
+# A newer push to the same branch cancels the run it supersedes. (The `ci-` prefix
 # keeps this group apart from the caller's when release.yml runs this workflow.)
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}

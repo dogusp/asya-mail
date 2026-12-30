@@ -6,7 +6,7 @@ description: How my-mail is versioned, built in CI and released: GitHub Actions 
 # CI and releases
 
 ## CI (`.github/workflows/ci.yml`)
-- Triggers: every push and pull request.
+- Triggers: every push to `main`; never a pull request (the owner, 2026-12-30).
 - Linux (Windows and macOS have `ports.yml`, started by hand and by changes to itself): install Qt (pinned version) and Rust, then
   `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test --workspace`, and the QML tests
   under a headless display (`QT_QPA_PLATFORM=offscreen`).
@@ -21,7 +21,7 @@ be prepared in advance.
 
 ## Trying a release (the owner's permanent rule, 2026-12-26)
 Before the draft is published, with the very files of the draft, and again with what the release page gives:
-- **Windows:** the virtual machine `my-mail-win` (`virsh -c qemu:///session`), a Windows Server 2025 of my-mail's own, never one of another
+- **Windows:** the virtual machine `asya-mail-win` (`virsh -c qemu:///session`), a Windows Server 2025 of my-mail's own, never one of another
   project. Go back to its snapshot `clean`, install the `.exe` as a user does, start it, add a made-up account, look at mail, calendar,
   settings, light and dark, close it, start it again, remove it. Look at it with your own eyes (`virsh screenshot`).
 - **The owner's computer:** the Fedora package or the Flatpak, beside the owner's real data, which stays as it is.
