@@ -283,7 +283,7 @@ field below was checked against Microsoft's documentation pages that day (mailFo
 resources, `mailFolder: delta`, `message: delta`, "Get incremental changes to messages in a
 folder", the delta query overview, throttling and Outlook's service limits, error responses,
 immutable ids). The live tests that settle what the documentation leaves open wait for the test
-mailboxes (ROADMAP, "Things the owner has to do by hand").
+mailboxes.
 - *One client per mailbox* (`GraphClient`), cloned where needed; the clones share the connection
   pool, the token source and the mailbox's limit. Tokens come from an `AccessTokens` source: auth's
   `Session` implements it, and so does the core's token service (its `TokenError` maps onto

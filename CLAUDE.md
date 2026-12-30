@@ -5,7 +5,7 @@ any desktop). Windows and macOS follow from the same code (2026-12-23). Phase 1 
 365 and Outlook.com; every other provider follows. It stands on its own: no code is shared with the
 owner's other projects.
 
-Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the plan.
+Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work, and the project's open tasks (see "Tracking").
 
 ## Hard rules
 
@@ -49,8 +49,7 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
   standards and by what is easiest for the user, written down with its reason (`docs/DESIGN.md` for
   the interface, ARCHITECTURE or this file for the rest) and the work goes on. The owner reviews
   afterwards. Only what truly needs the owner's own hands (an account in their name, a payment, a
-  registration in their Microsoft or Google account) is listed under "Things the owner has to do by
-  hand" in ROADMAP; everything else continues meanwhile, with fixtures and fakes where needed.
+  registration in their Microsoft or Google account) becomes a task marked "For the owner" (see "Tracking"); everything else continues meanwhile, with fixtures and fakes where needed.
   **One exception: the look** (the owner's rule, 2026-12-15). Screens are drawn on the design canvas
   first; no interface code is written for a screen until the owner has approved its drawing.
   **Words are not part of that exception** (the owner's permanent rule, 2026-12-25): sentences, labels, button names and what screen readers
@@ -111,11 +110,19 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work: they are the 
   everything a release needs (changelog, packaging, CI) and stop there. Commits and pushes to
   `main` need no permission.
 
+## Tracking (the owner's rule, 2026-12-30)
+
+- Tasks, their state, history and notes live in the owner's private Obsidian vault, in this project's folder there, and **no longer in md files
+  of this repository**. The vault's own `CLAUDE.md` says how a task is written; the memory of this project says where the vault is.
+- Before work: search the open tasks, and open one if there is none. While working: `doing`, and a line in its log. At the end: its result
+  (cause, what was done, how it was verified, commits), then `done`.
+- What is found and not mended at once becomes a task. Documents of the product (ARCHITECTURE, DESIGN, DEVELOPMENT, GUIDE, CHANGELOG) stay here.
+- Nothing from the vault is copied into this public repository.
+
 ## Working conventions
 
 - Development and testing happen on the owner's Fedora machine (2026-12-15).
-- Parts that follow the roadmap's milestones; mark a milestone done in ROADMAP.md
-  in the change that finishes it.
+- `docs/ROADMAP.md` says only what the product has and what comes later; it changes when that changes.
 - **Self-contained.** This project shares no code with the owner's other projects (`asya-drive`,
   `asya-kde`): its backend and its interface are its own. No shared crates or QML modules; what looks
   similar elsewhere is written here again, the way this project needs it.

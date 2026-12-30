@@ -47,8 +47,8 @@ the end, before the release.
   invitation answers, search, throttling behaviour.
 - They create what they need, check it on the server, and clean up after themselves; they tolerate
   leftovers from a crashed run.
-- When no test account exists yet, say so in the report: the work is **not done**, it stays open in
-  ROADMAP until the live run passes.
+- When no test account exists yet, say so in the report: the work is **not done**, its task stays
+  open until the live run passes.
 
 ## Recording fixtures
 Capture a real response once from a test account, then scrub it: tokens, tenant and user ids, names,
