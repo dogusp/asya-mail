@@ -83,6 +83,9 @@ void mymail::followSystem()
 {
     auto* follower = new Follower(qGuiApp);
     qGuiApp->installEventFilter(follower);
+    // A Mac's own theme has Tab pass over buttons unless the user changes a setting of the system. Everything here can be reached with it
+    // (docs/DESIGN.md).
+    QGuiApplication::styleHints()->setTabFocusBehavior(Qt::TabFocusAllControls);
     const auto* hints = QGuiApplication::styleHints();
     const auto* accessibility = hints->accessibility();
     QObject::connect(hints, &QStyleHints::colorSchemeChanged, follower, tellLook);

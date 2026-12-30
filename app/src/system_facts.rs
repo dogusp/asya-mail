@@ -12,7 +12,7 @@ use crate::bridge::system_facts::ffi::{SystemReach, SystemScheme, follow_system}
 
 /// Whether Qt is asked. Linux and its relatives have the portals, inside Flatpak too, and the platform theme
 /// my-mail takes there knows nothing of the desktop.
-const FROM_QT: bool = cfg!(any(windows, target_os = "macos"));
+pub(crate) const FROM_QT: bool = cfg!(any(windows, target_os = "macos"));
 
 /// Who hears what Qt says.
 static TELLER: OnceLock<SystemTeller> = OnceLock::new();

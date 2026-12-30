@@ -1943,7 +1943,7 @@ contacts, a shelf gives its items one by one. A file is gone through once in pie
   expand to gigabytes of pixels) and on the formats decoded. QML gets only the provider's address,
   never a file path or a remote URL.
 - **Processes the application starts get the user's environment back.** `main` sets
-  `QT_QPA_PLATFORMTHEME=generic` for Qt (§9), and `QV4_GC_TIMELIMIT=0` for QML's garbage collector: step by step, as is Qt's default since
+  `QT_QPA_PLATFORMTHEME=generic` for Qt on Linux (§9; elsewhere it takes the variable away), and `QV4_GC_TIMELIMIT=0` for QML's garbage collector: step by step, as is Qt's default since
   6.8, Qt 6.12.1 now and then took the functions and properties from objects that were still there (seen with many tests side by side,
   2026-12-26). It records the user's own values first (`LaunchEnvironment`). Links and files are opened through the freedesktop OpenURI portal over
   D-Bus, so no process inherits anything; a command the application ever has to spawn calls

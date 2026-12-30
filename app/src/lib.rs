@@ -56,7 +56,14 @@ const EXIT_USAGE: u8 = 64;
 /// palette and dialogs cannot change with the desktop. The light/dark, contrast and motion
 /// preferences that platform themes would read come from the freedesktop Settings portal
 /// instead, read by the core. `main` sets it before anything else runs.
-pub const PLATFORM_THEME: &str = "generic";
+///
+/// Windows and macOS have no such portal: there Qt's own theme for the system is what knows them (`system_facts.rs`), and
+/// it loads nothing of a desktop. With `generic` in its place my-mail stayed light on a dark Mac (2026-12-30).
+pub const PLATFORM_THEME: Option<&str> = if system_facts::FROM_QT {
+    None
+} else {
+    Some("generic")
+};
 
 /// The environment variable Qt reads its platform theme from.
 pub const PLATFORM_THEME_VAR: &str = "QT_QPA_PLATFORMTHEME";
@@ -168,7 +175,7 @@ pub fn run(launch: &LaunchEnvironment) -> ExitCode {
     init_logging();
     tracing::debug!(
         user = ?launch.platform_theme,
-        used = PLATFORM_THEME,
+        used = ?PLATFORM_THEME,
         "platform theme"
     );
     if let Err(error) = core_dumps::turn_off() {
