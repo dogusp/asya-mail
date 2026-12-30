@@ -1,12 +1,12 @@
-//! When somebody works: the first values of my-mail's own settings, and the frame of suggested times.
+//! When somebody works: the first values of Asya Mail's own settings, and the frame of suggested times.
 //!
 //! `workingHours` of the mailbox's settings
 //! (<https://learn.microsoft.com/graph/api/resources/workinghours>, `user-get-mailboxsettings`, read
-//! 2026-12-23), with the `MailboxSettings.ReadWrite` my-mail has. Microsoft notes that the newer "working hours
+//! 2026-12-23), with the `MailboxSettings.ReadWrite` Asya Mail has. Microsoft notes that the newer "working hours
 //! and location" of Outlook on the web are not in it. The mailbox's zone is
 //! [`GraphClient::mailbox_time_zone`].
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::{Map, Value};
 
 use super::zones::{Zone, clock};

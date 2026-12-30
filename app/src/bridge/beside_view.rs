@@ -3,7 +3,7 @@
 
 use std::collections::HashSet;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountSummary, Beside, BesideCommand, BesideKind, BesideProblem, BesideState,
     Command, LocalProblem, ServerName, TypedPassword,
 };
@@ -948,7 +948,7 @@ impl BesideView {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::AccountKind;
+    use asya_mail_core::AccountKind;
 
     use super::*;
     use crate::bridge::mail_data::tests::account;

@@ -1,6 +1,6 @@
 ---
 name: testing
-description: How my-mail is tested: unit, integration with recorded fixtures, property and fuzz tests, QML tests, live tests against test accounts, and running the app. Read before claiming anything works and before every commit.
+description: How Asya Mail is tested: unit, integration with recorded fixtures, property and fuzz tests, QML tests, live tests against test accounts, and running the app. Read before claiming anything works and before every commit.
 ---
 
 # Testing
@@ -22,13 +22,13 @@ Nothing is "done" until it ran. Report real results, with output when something 
 | Layer | What | Command |
 | --- | --- | --- |
 | Unit | each crate's logic, no network, no Qt | `cargo test --workspace` |
-| Keys, with the program that ships | what is signed and encrypted, by `my-mail-seal` itself | `packaging/openssl/helper.sh system build`, then `MY_MAIL_SEAL=$PWD/target/debug/my-mail-seal cargo test -p my-mail-core --features my-mail-core/real-helper --lib -- keys protection` |
+| Keys, with the program that ships | what is signed and encrypted, by `asya-mail-seal` itself | `packaging/openssl/helper.sh system build`, then `ASYA_MAIL_SEAL=$PWD/target/debug/asya-mail-seal cargo test -p asya-mail-core --features asya-mail-core/real-helper --lib -- keys protection` |
 | Integration | provider clients against recorded responses (`wiremock`), crates together | `cargo test --workspace` |
 | Property | invariants with random input (`proptest`) | part of `cargo test`; more cases with `PROPTEST_CASES=10000` |
 | Fuzz | parsers of untrusted input (`cargo fuzz`) | `cargo +nightly fuzz run <target> -- -max_total_time=120` |
 | QML | views and controls (Qt Quick Test), headless | `QT_QPA_PLATFORM=offscreen` with the app's QML test runner |
-| Live | real provider, test accounts only | `MY_MAIL_LIVE=1 cargo test --workspace -- --ignored` |
-| App | the built app, run and used | `cargo run -p my-mail` on Linux, Wayland and X11 |
+| Live | real provider, test accounts only | `ASYA_MAIL_LIVE=1 cargo test --workspace -- --ignored` |
+| App | the built app, run and used | `cargo run -p asya-mail` on Linux, Wayland and X11 |
 
 **When they run** ("Write first, build once" in `CLAUDE.md`, the owner's permanent rule, 2026-12-25): agents write tests and
 run none. When all parts are in and the owner has said so, the main session runs `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`
@@ -37,7 +37,7 @@ carries it. What falls the main session mends itself, never an agent, and only t
 the end, before the release.
 
 ## Live tests
-- Marked `#[ignore]` and gated on `MY_MAIL_LIVE=1`, so public CI and contributors without accounts
+- Marked `#[ignore]` and gated on `ASYA_MAIL_LIVE=1`, so public CI and contributors without accounts
   skip them. That is the only reason they are ignored; locally they are run, not skipped.
 - They use **test accounts only** (a Microsoft 365 work mailbox and an Outlook.com personal mailbox,
   both created for testing), signed in once through the app; the refresh token is read from the OS
@@ -57,7 +57,7 @@ when a live test shows the provider's answer changed.
 
 ## Running the app
 Build and run it on this Fedora machine, **on its own screen** (the owner's rule, 2026-12-25), on Wayland and on X11, in light and dark. The
-tests with a desk show it there with `MY_MAIL_SCREEN=$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY`; without it they run hidden, as in CI. Exercise the changed
+tests with a desk show it there with `ASYA_MAIL_SCREEN=$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY`; without it they run hidden, as in CI. Exercise the changed
 screens with mouse and with keyboard only, and say where it ran. Screenshots go to a scratch folder,
 not the repository.
 

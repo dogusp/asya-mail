@@ -1,13 +1,13 @@
 //! Live tests against the real Microsoft identity platform and Microsoft Graph (the `testing`
-//! skill). They are `#[ignore]`d and run only with `MY_MAIL_LIVE=1`:
+//! skill). They are `#[ignore]`d and run only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-auth --test live -- --ignored
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-auth --test live -- --ignored
 //! ```
 //!
-//! Two of them need no account and check my-mail's own registration and Microsoft's error answers.
+//! Two of them need no account and check Asya Mail's own registration and Microsoft's error answers.
 //! The others use the test accounts' live-test credentials in the Secret Service, stored by
-//! `cargo run -p my-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
+//! `cargo run -p asya-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
 //! "Live tests"). Nothing here prints an address or a token.
 
 #![allow(clippy::expect_used, clippy::unwrap_used, clippy::panic)]
@@ -15,20 +15,20 @@
 use std::future::Future;
 use std::time::Duration;
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AccessToken, AccountIdentity, AuthConfig, AuthErrorKind, Authenticator, CredentialStore,
     CredentialStoreError, LiveTestSlot, OUR_CLIENT_ID, RefreshToken, RefreshTokenStore, Session,
     SignInRegistration,
 };
-use my_mail_model::{AccountKind, IdentityKey, ObjectId};
+use asya_mail_model::{AccountKind, IdentityKey, ObjectId};
 use uuid::Uuid;
 
-/// Whether live tests were asked for. Without `MY_MAIL_LIVE=1` an ignored test run by accident
+/// Whether live tests were asked for. Without `ASYA_MAIL_LIVE=1` an ignored test run by accident
 /// says so and does nothing.
 fn live() -> bool {
-    let on = std::env::var("MY_MAIL_LIVE").as_deref() == Ok("1");
+    let on = std::env::var("ASYA_MAIL_LIVE").as_deref() == Ok("1");
     if !on {
-        eprintln!("live tests run only with MY_MAIL_LIVE=1; skipped");
+        eprintln!("live tests run only with ASYA_MAIL_LIVE=1; skipped");
     }
     on
 }
@@ -65,7 +65,7 @@ async fn device_code_answer(audience: &str, client_id: &str) -> Vec<u64> {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the internet"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the internet"]
 async fn live_our_registration_is_known_for_work_and_personal_accounts() {
     if !live() {
         return;
@@ -89,7 +89,7 @@ async fn live_our_registration_is_known_for_work_and_personal_accounts() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the internet"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the internet"]
 async fn live_a_refused_refresh_has_microsofts_error_shape() {
     if !live() {
         return;
@@ -180,7 +180,7 @@ async fn refresh_and_use(slot: LiveTestSlot) {
         .expect("the Secret Service is available");
     let Some((account, refresh)) = store.load_live_test(slot).await.unwrap() else {
         panic!(
-            "no {slot} live-test credential: run `cargo run -p my-mail-auth --example live-sign-in -- {slot}` first"
+            "no {slot} live-test credential: run `cargo run -p asya-mail-auth --example live-sign-in -- {slot}` first"
         );
     };
     match slot {
@@ -259,7 +259,7 @@ async fn refresh_and_use(slot: LiveTestSlot) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_refresh_work() {
     if live() {
         refresh_and_use(LiveTestSlot::Work).await;
@@ -267,7 +267,7 @@ async fn live_refresh_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_refresh_personal() {
     if live() {
         refresh_and_use(LiveTestSlot::Personal).await;

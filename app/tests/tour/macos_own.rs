@@ -2,7 +2,7 @@
 //! the menu bar and the Dock.
 #![allow(unsafe_code)] // Apple has no other way.
 
-use std::ffi::c_void;
+use std::ffi::{CStr, c_char, c_int, c_void};
 use std::fmt::Write as _;
 use std::process::Command;
 use std::ptr::NonNull;
@@ -22,6 +22,7 @@ pub(super) fn look(stage: &Stage, row: &str, found: &mut Findings) {
     menu_bar(stage, found);
     title_area(stage, found);
     window_buttons(stage, found);
+    light_and_dark(stage, found);
     icon_and_windows(stage, found);
 }
 
@@ -177,32 +178,115 @@ fn menu_bar(stage: &Stage, found: &mut Findings) {
     }
 }
 
-/// Nothing of the system's is drawn over our title area: beside the folder button, the ground is the same as below the system's
-/// title bar, which ends at 32 at the latest.
-fn title_area(stage: &Stage, found: &mut Findings) {
-    let (Some(window), Some(button)) = (
-        window(stage).and_then(|window| place(&window)),
-        folder_button(stage),
-    ) else {
-        found.check(false, "there is a window with a folder button");
-        return;
-    };
+/// The ground of our title area beside the folder button, from its top down. `None` without a window or a picture of it.
+fn ground(stage: &Stage) -> Option<[[u8; 3]; 3]> {
+    let window = window(stage).and_then(|window| place(&window))?;
+    let button = folder_button(stage)?;
     let picture = stage.folder.join("title-area.bmp");
     let part = format!(
         "{},{},8,42",
         button.x + button.width + 8.0,
         window.y.round()
     );
+    // One from before would answer for this one.
+    let _ = std::fs::remove_file(&picture);
     let taken = Command::new("/usr/sbin/screencapture")
         .args(["-x", "-t", "bmp", "-R", &part])
         .arg(&picture)
         .status();
-    let bytes = std::fs::read(&picture).unwrap_or_default();
-    let colours = [6, 14, 38].map(|row| pixel(&bytes, (1, 2), (row, 42)));
+    if !taken.is_ok_and(|status| status.success()) {
+        return None;
+    }
+    let bytes = std::fs::read(&picture).ok()?;
+    let row = |row| pixel(&bytes, (1, 2), (row, 42));
+    Some([row(6)?, row(14)?, row(38)?])
+}
+
+/// Nothing of the system's is drawn over our title area: beside the folder button, the ground is the same as below the system's
+/// title bar, which ends at 32 at the latest.
+fn title_area(stage: &Stage, found: &mut Findings) {
+    let colours = ground(stage);
     found.check(
-        colours[0].is_some() && colours.iter().all(|colour| *colour == colours[2]),
-        format!("the title area has one ground ({taken:?}): {colours:?}"),
+        colours.is_some_and(|colours| colours.iter().all(|colour| *colour == colours[2])),
+        format!("the title area has one ground: {colours:?}"),
     );
+}
+
+/// The switch "Appearance" of the system's settings. Apple has no public way to it but a script, which asks the user first; this is
+/// what the settings call themselves.
+struct Appearance {
+    is_dark: extern "C" fn() -> bool,
+    set_dark: extern "C" fn(bool),
+    /// What it was, for the machine's owner.
+    before: bool,
+}
+
+impl Appearance {
+    fn open() -> Option<Self> {
+        unsafe extern "C" {
+            fn dlopen(path: *const c_char, mode: c_int) -> *mut c_void;
+            fn dlsym(library: *mut c_void, name: *const c_char) -> *mut c_void;
+        }
+        const LIBRARY: &CStr = c"/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight";
+        const NOW: c_int = 2;
+        // SAFETY: a library of the system, which stays open, and the two functions with the types they have in it.
+        let (is_dark, set_dark) = unsafe {
+            let library = NonNull::new(dlopen(LIBRARY.as_ptr(), NOW))?;
+            let find = |name: &CStr| NonNull::new(dlsym(library.as_ptr(), name.as_ptr()));
+            let is_dark = find(c"SLSGetAppearanceThemeLegacy")?;
+            let set_dark = find(c"SLSSetAppearanceThemeLegacy")?;
+            (
+                std::mem::transmute::<NonNull<c_void>, extern "C" fn() -> bool>(is_dark),
+                std::mem::transmute::<NonNull<c_void>, extern "C" fn(bool)>(set_dark),
+            )
+        };
+        Some(Self {
+            is_dark,
+            set_dark,
+            before: is_dark(),
+        })
+    }
+}
+
+impl Drop for Appearance {
+    fn drop(&mut self) {
+        (self.set_dark)(self.before);
+    }
+}
+
+/// Asya Mail is as dark as the Mac: when it starts, and when the Mac changes while it runs.
+fn light_and_dark(stage: &Stage, found: &mut Findings) {
+    let Some(appearance) = Appearance::open() else {
+        found.check(false, "the Mac can be asked whether it is dark");
+        return;
+    };
+    let is_dark = || {
+        let [.., ground] = ground(stage)?;
+        Some(ground.iter().map(|part| u32::from(*part)).sum::<u32>() < 3 * 128)
+    };
+    let before = appearance.before;
+    found.check(
+        is_dark() == Some(before),
+        format!(
+            "the Mac is dark: {before}, and so is Asya Mail: {:?}",
+            is_dark()
+        ),
+    );
+    for wanted in [!before, before] {
+        (appearance.set_dark)(wanted);
+        let follows = comes_true(|| is_dark() == Some(wanted));
+        found.check(
+            follows && (appearance.is_dark)() == wanted,
+            format!(
+                "the Mac is made dark: {wanted}, and is it: {}; Asya Mail follows: {:?}",
+                (appearance.is_dark)(),
+                is_dark()
+            ),
+        );
+        if wanted != before {
+            stage.picture("4-the-other-theme");
+        }
+    }
 }
 
 /// The colour in an uncompressed BMP at this part of its width and height.
@@ -237,6 +321,20 @@ fn folder_button(stage: &Stage) -> Option<Place> {
     it.and_then(|(_, element)| place(element))
 }
 
+/// The Mac's buttons and ours stand on one line.
+fn in_line(stage: &Stage, how: &str, found: &mut Findings) {
+    let middle = |place: Place| place.y + place.height / 2.0;
+    let apart = || {
+        let zoom = part(&window(stage)?, "AXZoomButton").and_then(|button| place(&button))?;
+        Some(middle(folder_button(stage)?) - middle(zoom))
+    };
+    let is_so = comes_true(|| apart().is_some_and(|apart| apart.abs() <= 1.0));
+    found.check(
+        is_so,
+        format!("{how} the Mac's buttons are {:?} higher than ours", apart()),
+    );
+}
+
 /// The Mac's own buttons stand in our title area, and ours begin after them.
 fn window_buttons(stage: &Stage, found: &mut Findings) {
     let Some(window) = window(stage) else {
@@ -254,12 +352,23 @@ fn window_buttons(stage: &Stage, found: &mut Findings) {
         (0.0..24.0).contains(&gap),
         format!("the folder button begins {gap} after the Mac's"),
     );
-    // DESIGN §3.46 leaves open whether they can be centred.
-    let middle = |place: Place| place.y + place.height / 2.0;
-    found.note(format!(
-        "the Mac's buttons are {} higher than ours",
-        middle(ours) - middle(zoom)
-    ));
+    in_line(stage, "at first", found);
+    // Another size has the system lay its buttons out anew.
+    let size = |width: f64, height: f64| {
+        let mut size = CGSize { width, height };
+        // SAFETY: the value is made from a size, and the attribute is one.
+        unsafe {
+            let value = AXValue::new(AXValueType::CGSize, NonNull::from(&mut size).cast())?;
+            Some(window.set_attribute_value(&CFString::from_static_str("AXSize"), value.as_ref()))
+        }
+    };
+    let was = place(&window);
+    if let Some(was) = was {
+        let asked = size(was.width - 40.0, was.height - 40.0);
+        found.note(format!("asked for a smaller window: {asked:?}"));
+        in_line(stage, "in another size", found);
+        let _ = size(was.width, was.height);
+    }
 
     let full = |on: bool| {
         let name = CFString::from_static_str("AXFullScreen");
@@ -308,7 +417,7 @@ fn icon() -> Option<Element> {
         .find(|icon| text(icon, "AXTitle") == "Asya Mail")
 }
 
-/// The number of unread mail is on the icon, and my-mail goes on without its window until the icon brings it back.
+/// The number of unread mail is on the icon, and Asya Mail goes on without its window until the icon brings it back.
 fn icon_and_windows(stage: &Stage, found: &mut Findings) {
     let number = || icon().map(|icon| text(&icon, "AXStatusLabel"));
     // Four came, all unread; the one that is open may be read.

@@ -5,9 +5,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
-use my_mail_compose::{FailureReason, UndoWindow};
-use my_mail_model::{DraftId, MessageId};
-use my_mail_sync::Connectivity;
+use asya_mail_compose::{FailureReason, UndoWindow};
+use asya_mail_model::{DraftId, MessageId};
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::office::Office;
@@ -26,7 +26,7 @@ const LONG_PAUSE: Duration = Duration::from_secs(20);
 /// far more than that takes; what is typed long after Send is for the tests of `meanwhile.rs`.
 const LAST_MOMENT: Duration = Duration::from_secs(2);
 
-/// What the user does this long before something is heard may have reached my-mail after it was said.
+/// What the user does this long before something is heard may have reached Asya Mail after it was said.
 const CROSSING: Duration = Duration::from_millis(100);
 
 /// How long what is slow on purpose takes: longer than all there is to do before a message goes.
@@ -152,9 +152,9 @@ pub(super) struct Desk<W: World> {
     received: Option<MessageId>,
     /// The outbox as it is shown.
     shown: BTreeMap<DraftId, OutboxState>,
-    /// When my-mail started last.
-    started: my_mail_model::Timestamp,
-    /// Those of which it was said that they may have gone: my-mail may have ended after it had written down that
+    /// When Asya Mail started last.
+    started: asya_mail_model::Timestamp,
+    /// Those of which it was said that they may have gone: Asya Mail may have ended after it had written down that
     /// one is being sent and before it asked for that.
     unsure: BTreeSet<DraftId>,
     /// A file was refused: it stays where it is.
@@ -164,14 +164,14 @@ pub(super) struct Desk<W: World> {
     was_away: bool,
     /// The message that was asked for last waited in the outbox: opening it takes it out, unless it is another one.
     takes_back: bool,
-    /// When my-mail began to end, while it does.
+    /// When Asya Mail began to end, while it does.
     ended_at: Option<tokio::time::Instant>,
     /// What is being opened, and of which letter.
     coming: Vec<(ComposeId, usize)>,
     words: usize,
     /// What another device wrote and the user saw, or threw away knowing of it.
     seen: BTreeSet<String>,
-    /// my-mail ended, or a mail was thrown away and taken back: a file whose copy was not done by then has to be
+    /// Asya Mail ended, or a mail was thrown away and taken back: a file whose copy was not done by then has to be
     /// attached again, and says so.
     was_cut_off: bool,
     /// Some was said of what another device did; it went out with a change of its; it is sent.
@@ -182,7 +182,7 @@ pub(super) struct Desk<W: World> {
     told_changed: BTreeSet<DraftId>,
     /// A request arrived late, or an account was away: then a mail may have a second draft of ours.
     may_double: bool,
-    /// Something went wrong or my-mail ended: what only a look afterwards can tell may stay unsaid.
+    /// Something went wrong or Asya Mail ended: what only a look afterwards can tell may stay unsaid.
     is_rough: bool,
     /// How many requests are in the log.
     noted: usize,
@@ -211,7 +211,7 @@ fn letters_of(text: &str, what: &str) -> BTreeSet<String> {
 fn is_put_off(state: &str) -> bool {
     let until = state.strip_prefix("queued:").and_then(|at| at.parse().ok());
     until.is_some_and(|at: i64| {
-        at > my_mail_model::Timestamp::now().unix_millis()
+        at > asya_mail_model::Timestamp::now().unix_millis()
             + i64::try_from(LONG_PAUSE.as_millis()).unwrap()
     })
 }
@@ -284,7 +284,7 @@ impl<W: World> Desk<W> {
             answers: None,
             received: None,
             shown: BTreeMap::new(),
-            started: my_mail_model::Timestamp::now(),
+            started: asya_mail_model::Timestamp::now(),
             unsure: BTreeSet::new(),
             was_refused: false,
             was_away: false,
@@ -305,7 +305,7 @@ impl<W: World> Desk<W> {
         }
     }
 
-    /// my-mail ends in the end, too.
+    /// Asya Mail ends in the end, too.
     pub(super) async fn leave(mut self) {
         self.bench.stop().await;
     }
@@ -1331,7 +1331,7 @@ impl<W: World> Desk<W> {
         }
     }
 
-    /// my-mail is closed and started again.
+    /// Asya Mail is closed and started again.
     async fn quit(&mut self) {
         // The end may wait for the server, and what is heard after it was said long before.
         self.ended_at = Some(tokio::time::Instant::now());
@@ -1353,14 +1353,14 @@ impl<W: World> Desk<W> {
         }
         self.coming.clear();
         self.was_cut_off = true;
-        self.started = my_mail_model::Timestamp::now();
+        self.started = asya_mail_model::Timestamp::now();
         self.bench.start();
         self.shown.clear();
     }
 
-    /// my-mail ended before it said what became of Undo: what is stored tells it, and nothing but Undo makes a draft of what was thrown
+    /// Asya Mail ended before it said what became of Undo: what is stored tells it, and nothing but Undo makes a draft of what was thrown
     /// away.
-    fn taken_back_unheard(&mut self, rows: &[my_mail_store::DraftRow]) {
+    fn taken_back_unheard(&mut self, rows: &[asya_mail_store::DraftRow]) {
         for letter in &mut self.letters {
             let row = rows.iter().find(|row| Some(row.id) == letter.draft);
             let is_draft = row.is_some_and(|row| !row.dropped);
@@ -1368,7 +1368,7 @@ impl<W: World> Desk<W> {
         }
     }
 
-    /// What was said before my-mail ended. What it asks for is not answered any more.
+    /// What was said before Asya Mail ended. What it asks for is not answered any more.
     fn hear_the_end(&mut self) {
         while let Some(CoreEvent::Writing(event)) = self.bench.events.try_recv() {
             self.log.push(format!("<< {event:?}"));
@@ -1378,7 +1378,7 @@ impl<W: World> Desk<W> {
         }
     }
 
-    /// my-mail is killed. What was typed a moment ago may be lost; what is stored may not be, from here on.
+    /// Asya Mail is killed. What was typed a moment ago may be lost; what is stored may not be, from here on.
     async fn kill(&mut self) {
         self.bench.kill().await;
         self.world.ended(true);
@@ -1448,7 +1448,7 @@ impl<W: World> Desk<W> {
                 letter.is_deleted = false;
             }
         }
-        self.started = my_mail_model::Timestamp::now();
+        self.started = asya_mail_model::Timestamp::now();
         self.bench.start();
         self.shown.clear();
     }
@@ -1500,7 +1500,7 @@ impl<W: World> Desk<W> {
             }
             self.hear(Duration::from_millis(30)).await;
             let rows = self.bench.store.drafts().await.unwrap();
-            let is_at_rest = |row: &my_mail_store::DraftRow| {
+            let is_at_rest = |row: &asya_mail_store::DraftRow| {
                 let waits = row.outbox.as_ref().is_some_and(|item| {
                     let is_over =
                         item.state.starts_with("failed") || item.state.starts_with("unknown");
@@ -1887,7 +1887,7 @@ impl Desk<Office<false>> {
             }
             self.hear(Duration::from_millis(30)).await;
             let rows = self.bench.store.drafts().await.unwrap();
-            let is_at_rest = |row: &my_mail_store::DraftRow| {
+            let is_at_rest = |row: &asya_mail_store::DraftRow| {
                 let is_made = row.outbox.as_ref().is_none_or(|item| {
                     // A start ends the time to undo of all that waited then, and has no need to write that down.
                     let is_over = item.state.starts_with("held") && item.queued_at < self.started;
@@ -1921,7 +1921,7 @@ impl Desk<Office<false>> {
         self.bench.stop().await;
         self.bench
             .store
-            .tidy_drafts(my_mail_model::Timestamp::from_unix_millis(0), Vec::new())
+            .tidy_drafts(asya_mail_model::Timestamp::from_unix_millis(0), Vec::new())
             .await
             .unwrap();
         let rows = self.bench.store.drafts().await.unwrap();
@@ -1970,7 +1970,7 @@ impl Desk<Office<false>> {
             let envelope: BTreeSet<_> = parcel
                 .recipients
                 .iter()
-                .map(my_mail_model::EmailAddress::as_str)
+                .map(asya_mail_model::EmailAddress::as_str)
                 .collect();
             assert_eq!(envelope, mail.to.iter().map(String::as_str).collect());
         }

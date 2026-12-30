@@ -8,9 +8,9 @@
     reason = "helpers of the tests; not every test uses all of them"
 )]
 
-use my_mail_dav::fake::{FakeDav, Manner};
-use my_mail_dav::{Collection, Dav, Entry, Homes, Item, Kind, Known, Outcome, Saved, name_for};
-use my_mail_ical::{Calendar, Event};
+use asya_mail_dav::fake::{FakeDav, Manner};
+use asya_mail_dav::{Collection, Dav, Entry, Homes, Item, Kind, Known, Outcome, Saved, name_for};
+use asya_mail_ical::{Calendar, Event};
 
 pub struct Account {
     pub fake: FakeDav,

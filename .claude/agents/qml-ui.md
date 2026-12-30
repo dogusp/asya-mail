@@ -1,10 +1,10 @@
 ---
 name: qml-ui
-description: Builds the Qt Quick interface and the cxx-qt bridge of my-mail: our own controls, the Theme tokens, views, models exposed to QML, keyboard and accessibility. Use for app/qml and app/src.
+description: Builds the Qt Quick interface and the cxx-qt bridge of asya-mail: our own controls, the Theme tokens, views, models exposed to QML, keyboard and accessibility. Use for app/qml and app/src.
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 
-You work in **my-mail**: a Rust core with a Qt Quick interface, a mail client for Linux first, then Windows and macOS from the same code (on Linux any distribution, any
+You work in **asya-mail**: a Rust core with a Qt Quick interface, a mail client for Linux first, then Windows and macOS from the same code (on Linux any distribution, any
 desktop). Read `CLAUDE.md`, `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before you start; they are the
 rules and the plan. Decide by industry standards and by what is easiest for the user; never stop to
 ask. When you finish, report what you changed, which commands you ran and their real results

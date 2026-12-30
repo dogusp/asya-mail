@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use my_mail_model::Timestamp;
-use my_mail_store::{KeyKind, KeyRef, OwnKeyId};
+use asya_mail_model::Timestamp;
+use asya_mail_store::{KeyKind, KeyRef, OwnKeyId};
 
 use crate::reading::{AttachedFile, TextBody};
 
@@ -100,7 +100,7 @@ pub enum Doubt {
 pub enum NotKnown {
     /// It can be forged today.
     TooWeak,
-    /// It was made in a way my-mail doesn't know.
+    /// It was made in a way Asya Mail doesn't know.
     NotSupported,
     /// It is damaged.
     Damaged,
@@ -205,7 +205,7 @@ pub enum CannotOpen {
     SharedPassphrase,
     /// Only GnuPG reads it.
     OnlyGnuPg,
-    /// It was encrypted in a way my-mail doesn't know.
+    /// It was encrypted in a way Asya Mail doesn't know.
     Unsupported,
     /// It is too large.
     TooLarge,

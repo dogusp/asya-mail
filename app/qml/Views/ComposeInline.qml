@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A reply being written in the reading pane, above the mail it answers (DESIGN §3.2): the writing
 // view on a card. It is as tall as its text, up to `maximumHeight`, and scrolls inside after that.

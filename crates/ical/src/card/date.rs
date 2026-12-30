@@ -10,6 +10,8 @@ use crate::text;
 
 /// The year Apple writes for "no year", with a parameter beside it that says so.
 const NO_YEAR: &str = "X-APPLE-OMIT-YEAR";
+/// How many of Apple's dates are looked at. The label of each is searched for in the whole card.
+const MOST: usize = 200;
 /// The label of an anniversary among Apple's dates.
 const ANNIVERSARY: &str = "_$!<Anniversary>!$_";
 
@@ -185,10 +187,10 @@ impl Contact {
         self.date_of("ANNIVERSARY")
             .or_else(|| self.date_of("X-ANNIVERSARY"))
             .or_else(|| {
-                let property = self
-                    .component
-                    .all("X-ABDATE")
-                    .find(|property| self.label_text(property).as_deref() == Some(ANNIVERSARY))?;
+                let property =
+                    self.component.all("X-ABDATE").take(MOST).find(|property| {
+                        self.label_text(property).as_deref() == Some(ANNIVERSARY)
+                    })?;
                 Some(read_date(property))
             })
     }
@@ -204,6 +206,7 @@ impl Contact {
         let group = self
             .component
             .all("X-ABDATE")
+            .take(MOST)
             .find(|property| of_apple(self, property))
             .and_then(Property::group)
             .map(str::to_owned);

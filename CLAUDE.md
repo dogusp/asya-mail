@@ -1,4 +1,4 @@
-# Asya Mail (inside: my-mail)
+# Asya Mail
 
 The owner's own mail client: **Rust core, Qt Quick interface, for Linux** (any distribution,
 any desktop). Windows and macOS follow from the same code (2026-12-23). Phase 1 supports only Microsoft
@@ -18,7 +18,7 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work, and the proje
   developed and tested first; the other two follow from the same code. What belongs to one system (credential
   store, notifications, file chooser, folders, light/dark, sandbox, packages) lives behind a small interface in a
   file of its own, one per system, never scattered as `cfg` branches through logic. New code uses nothing that
-  exists on Linux alone unless it is behind such an interface. A system counts as supported only after my-mail ran on it.
+  exists on Linux alone unless it is behind such an interface. A system counts as supported only after Asya Mail ran on it.
 - **The same product on every Linux desktop.** No dependency on KDE, GNOME or any desktop: no
   Kirigami, no desktop styles, no KDE Frameworks. Our own controls draw everything; fonts are
   bundled. Only freedesktop standards and portals are used (notifications, Secret Service, file
@@ -30,7 +30,7 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work, and the proje
   themselves.
 - **Secrets.** Refresh tokens only in the OS credential store; never in files, logs, test fixtures
   or commits. The app is a public client and has no client secret.
-- **The repository is public** (github.com/dogusp/my-mail). Nothing private goes in: no real mail,
+- **The repository is public** (github.com/dogusp/asya-mail). Nothing private goes in: no real mail,
   addresses, tenant ids of real organisations, host names, IPs or credentials. Check the diff
   before every commit. The commit email is the GitHub noreply address (set in this repo's config).
 - **Decisions are recorded**: each one with its date in the list below and its reasoning in the
@@ -80,7 +80,7 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work, and the proje
   hundred, no many copies side by side to load the computer. A test that falls only now and then is understood from its log and the code, mended, and run once.
 - **On the computer's own screen** (the owner's permanent rule, 2026-12-25): every test that opens the application, and every run to look at
   it, happens on the screen of this computer, where the owner can watch, never on a hidden one. The tests with a desk of their own keep their
-  private keyring, bus, folders and keys, and show it as a window there: `MY_MAIL_SCREEN=$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY`. Only what has no
+  private keyring, bus, folders and keys, and show it as a window there: `ASYA_MAIL_SCREEN=$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY`. Only what has no
   window at all stays without one, and CI, which has no screen. Made-up data only, never the owner's own accounts or files.
 - **At most five agents at the same time** (the owner's permanent rule, 2026-12-25), writers and reviewers counted together. What
   is left waits in a queue; a message to a finished agent wakes it and counts.
@@ -345,9 +345,11 @@ Read `docs/ARCHITECTURE.md` and `docs/ROADMAP.md` before any work, and the proje
   any more (see "How to work").
 - **JMAP comes after the first release** (the owner, 2026-12-25): Fastmail works through IMAP, SMTP, CalDAV and CardDAV in the first one.
 - **The product is called Asya Mail** (the owner, 2026-12-27, from 1.1.0; it replaces the name of 2026-12-14). Everything a user reads says "Asya Mail" (`APP_NAME`);
-  the repository is `dogusp/asya-mail`, the packages are `asya-mail`. **The name inside stays `my-mail`** (`PROGRAM`): the program's file, crates, `MY_MAIL_*`, the
-  folders with mail and settings, the keyring's entries, `io.github.dogusp.my-mail`, the schemes and marks written into mail. Changing one of these loses
-  somebody's mail or sign-ins. Comments may say either.
+  the repository is `dogusp/asya-mail`, the packages are `asya-mail`. The name inside stayed `my-mail` until 1.2.2: see the last entry.
 - **The accounts at the far left, drawing A approved by the owner** (2026-12-28, board AccountRail; `docs/DESIGN.md` §3.49): with two accounts or more a strip
   of letters chooses whose folders, calendars and contacts are shown, "All" as before. **The accounts have no colours of their own**, and one account alone
   has no strip. The same day the scroll bars became thinner (3 px, 6 under the pointer).
+- **The name inside is `asya-mail` too** (the owner, 2026-12-30, from the release after 1.2.2; it replaces "The name inside stays `my-mail`" of 2026-12-27):
+  the program's file, crates, `ASYA_MAIL_*`, the folders, the keyring's entries, `io.github.dogusp.asya-mail`, the schemes and marks written into mail.
+  **Nothing is carried over**: the owner is the only user, removes the old one and adds the accounts again. The changelog, the metainfo of 1.1.0 and older
+  decisions keep the old name, as do two places outside the repository: the folder `my-mail-win` of the virtual machine and the memory's older notes.

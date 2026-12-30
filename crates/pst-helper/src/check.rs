@@ -3,8 +3,8 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::FolderName;
-use my_mail_pst::{
+use asya_mail_model::FolderName;
+use asya_mail_pst::{
     Contents, Folder, FolderId, ItemKind, LeftOut, Loss, MAX_ITEM_BYTES, MessageId, Role,
 };
 
@@ -350,7 +350,7 @@ impl Task for Content {
 }
 
 /// An appointment or a contact. What comes is what comes of a message, but for its end; and nothing in it is changed later. It goes into the
-/// memory of my-mail, so it has a size of its own ([`MAX_ITEM_BYTES`]), at which the reader stops too.
+/// memory of Asya Mail, so it has a size of its own ([`MAX_ITEM_BYTES`]), at which the reader stops too.
 #[derive(Default)]
 pub struct Thing {
     content: Content,
@@ -400,7 +400,7 @@ impl Task for Thing {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_pst::{FolderKind, LeftOut, LossKind};
+    use asya_mail_pst::{FolderKind, LeftOut, LossKind};
     use proptest::prelude::*;
 
     use super::*;

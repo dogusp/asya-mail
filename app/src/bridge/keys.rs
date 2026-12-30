@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::keys::{KeyReminder, KeysEvent};
+use asya_mail_core::{Command, Event, SearchEvent, SettingChange, Settings, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::keys::{KeyReminder, KeysEvent};
-use my_mail_core::{Command, Event, SearchEvent, SettingChange, Settings, Timestamp};
 use zeroize::Zeroizing;
 
 use super::desktop::{ffi::copy_to_clipboard, parent_window};

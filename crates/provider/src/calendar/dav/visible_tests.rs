@@ -1,4 +1,4 @@
-use my_mail_model::{
+use asya_mail_model::{
     Answer, AttendeeKind, Clock, Day, Description, EventTime, FilesWish, Invitee, LocalTime,
     Privacy, RepeatEnd, RepeatOn, RepeatRule, ShowAs, TakenBy, Telling, Timestamp,
 };
@@ -59,7 +59,7 @@ fn item(href: &str, text: &str) -> Item<Calendar> {
 }
 
 fn news(href: &str, text: &str) -> Vec<EventNews> {
-    let me = [my_mail_ical::Address::mailbox("me@example.com")];
+    let me = [asya_mail_ical::Address::mailbox("me@example.com")];
     read_file(&item(href, text), &me, &TimeZone::UTC).unwrap()
 }
 

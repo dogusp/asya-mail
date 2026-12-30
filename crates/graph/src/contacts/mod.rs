@@ -2,12 +2,12 @@
 //!
 //! - **Permission.** The user's own contacts need [`CONTACTS_PERMISSION`], on work and on personal accounts;
 //!   the organisation's directory needs [`DIRECTORY_PERMISSION`], on work accounts only. Neither is among those
-//!   my-mail signs in with so far.
+//!   Asya Mail signs in with so far.
 //! - **Administrators.** Microsoft's permissions reference says `AdminConsentRequired: No` for both. What a person
 //!   may agree to is still their organisation's decision, and Microsoft's own setting for new organisations ("Let
 //!   Microsoft manage your consent settings") lets people agree to everything *except* a list that holds
 //!   `Contacts.ReadWrite` beside `Mail.ReadWrite`, `Calendars.ReadWrite` and `MailboxSettings.ReadWrite`, but not
-//!   `User.ReadBasic.All`. There an administrator has to agree before my-mail can be used at all
+//!   `User.ReadBasic.All`. There an administrator has to agree before Asya Mail can be used at all
 //!   (<https://learn.microsoft.com/entra/identity/enterprise-apps/manage-app-consent-policies>, read 2026-12-23).
 //! - **Pictures** are never read, sent or named here, so one that is kept in a contact stays.
 

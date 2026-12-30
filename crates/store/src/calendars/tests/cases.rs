@@ -1,6 +1,6 @@
 //! What has to be so in particular: each rule of the calendars once by itself.
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, CalendarCall, CalendarOutcome, CalendarWork, Day, EventCall, EventDraft, EventId,
     EventKind, EventNews, EventOutcome, EventRecord, EventSaved, EventSeen, EventTime, EventWish,
     EventWork, ItemChangeId, Kept, MoveCall, MoveOutcome, OccurrenceRow, OccurrenceTime, RemoteId,
@@ -442,10 +442,10 @@ async fn whom_a_deleted_calendar_would_call_off_is_counted_once_for_each_series(
     assert_eq!((later.events, later.invited_count), (5, 2));
 }
 
-fn record_people() -> Vec<my_mail_model::Invited> {
-    vec![my_mail_model::Invited {
+fn record_people() -> Vec<asya_mail_model::Invited> {
+    vec![asya_mail_model::Invited {
         who: crate::testing::person("Ada"),
-        kind: my_mail_model::AttendeeKind::Required,
+        kind: asya_mail_model::AttendeeKind::Required,
         answer: Answer::None,
         note: String::new(),
         proposes: None,
@@ -909,7 +909,7 @@ async fn a_move_that_stopped_names_the_days_and_holds_nobody_off() {
 
 #[test]
 fn the_days_that_would_come_back_are_read_as_they_were_written() {
-    let day = my_mail_model::OccurrenceKey::Day(Day::from_epoch_days(20_830).unwrap());
+    let day = asya_mail_model::OccurrenceKey::Day(Day::from_epoch_days(20_830).unwrap());
     let word = format!("would_come_back {day}");
     assert_eq!(would_come_back(&word), Some(vec![day]));
     assert_eq!(would_come_back(&format!("{word} what")), Some(vec![day]));
@@ -1728,7 +1728,7 @@ async fn events_are_found_by_all_their_words_with_what_waits() {
 async fn a_search_goes_by_days_calendar_and_place_in_the_row() {
     let mut world = World::new(Kind::Files).await;
     let whole = event("holiday", |event| {
-        event.title = my_mail_model::Subject::new("planning day");
+        event.title = asya_mail_model::Subject::new("planning day");
         event.time = whole_days(2, 3);
     });
     let timed = |name: &str, hour: i64| {
@@ -1807,7 +1807,7 @@ async fn a_search_goes_by_days_calendar_and_place_in_the_row() {
 
 #[tokio::test]
 async fn when_the_user_works_is_kept_by_account() {
-    use my_mail_model::{Weekday, Weekdays, WorkTimes};
+    use asya_mail_model::{Weekday, Weekdays, WorkTimes};
     let world = World::new(Kind::Apart).await;
     let store = &world.store;
     let account = store.calendars().await.unwrap()[0].account;
@@ -1841,7 +1841,7 @@ async fn when_the_user_works_is_kept_by_account() {
     store.keep_work_times(account, None).await.unwrap();
     assert_eq!(store.work_times().await.unwrap(), []);
     // One that has gone meanwhile is no error.
-    let gone = my_mail_model::AccountId::random();
+    let gone = asya_mail_model::AccountId::random();
     store.keep_work_times(gone, Some(shorter)).await.unwrap();
     assert_eq!(store.work_times().await.unwrap(), []);
 }
@@ -1857,7 +1857,7 @@ async fn an_event_being_written_and_put_off_reminders_outlive_a_restart() {
         event: Some(event),
         is_change: true,
         fields: "{}".to_owned(),
-        time: my_mail_model::OccurrenceTime::Timed(moment(1), moment(2)),
+        time: asya_mail_model::OccurrenceTime::Timed(moment(1), moment(2)),
         files: Vec::new(),
         changed_at: moment(3),
     };
@@ -1877,7 +1877,7 @@ async fn an_event_being_written_and_put_off_reminders_outlive_a_restart() {
         minutes: 30,
         snoozed_until: Some(moment(8)),
     };
-    let time = my_mail_model::OccurrenceTime::Timed(moment(10), moment(11));
+    let time = asya_mail_model::OccurrenceTime::Timed(moment(10), moment(11));
     world.store.mark_reminder(mark, time).await.unwrap();
     world.restart().await;
     assert_eq!(
@@ -2246,7 +2246,7 @@ async fn an_answer_takes_the_place_of_one_from_the_agenda_of_before() {
     let old = |event: &str, asked_at| crate::PendingAnswer {
         account: world.account,
         event: event.parse().unwrap(),
-        message: my_mail_model::MessageId::from_raw(1).unwrap(),
+        message: asya_mail_model::MessageId::from_raw(1).unwrap(),
         answer: crate::InvitationAnswer::Accepted,
         before: None,
         propose: None,
@@ -2262,7 +2262,7 @@ async fn an_answer_takes_the_place_of_one_from_the_agenda_of_before() {
             id: id(&name),
             occurrence: None,
         },
-        reply: my_mail_model::Reply::new(answer),
+        reply: asya_mail_model::Reply::new(answer),
     };
     // As long as Undo can take the new one back the old one is still there: the user had said that.
     let work = answer(Answer::Declined);
@@ -2404,15 +2404,16 @@ async fn another_server_asks_about_what_is_lost_with_it_only() {
     let mail = |host: &str| {
         let server = |port: u16| {
             let port = std::num::NonZeroU16::new(port).unwrap();
-            my_mail_model::MailServer::new(host, port, my_mail_model::Encryption::Tls, "me")
+            asya_mail_model::MailServer::new(host, port, asya_mail_model::Encryption::Tls, "me")
                 .unwrap()
         };
-        let typed = my_mail_model::Origin::Typed;
-        my_mail_model::MailServers::new(server(993), server(465), typed)
+        let typed = asya_mail_model::Origin::Typed;
+        asya_mail_model::MailServers::new(server(993), server(465), typed)
     };
-    let dav = |address: &str| my_mail_model::DavServers {
+    let dav = |address: &str| asya_mail_model::DavServers {
         calendars: Some(
-            my_mail_model::DavServer::new(address, "me", my_mail_model::DavOrigin::Typed).unwrap(),
+            asya_mail_model::DavServer::new(address, "me", asya_mail_model::DavOrigin::Typed)
+                .unwrap(),
         ),
         contacts: None,
     };
@@ -2463,7 +2464,7 @@ async fn another_server_asks_about_what_is_lost_with_it_only() {
     );
     assert_eq!(store.dav_servers(account).await.unwrap(), here);
     assert_eq!(world.screen().await.len(), 1);
-    let always = my_mail_model::TellingChoice::ByMail;
+    let always = asya_mail_model::TellingChoice::ByMail;
     let set = store.set_telling_choice(account, Some(always)).await;
     set.unwrap();
     let mail_only = store.set_servers(account, mail("four.example.com"), here, false);
@@ -2607,11 +2608,11 @@ async fn keep_event(
     world: &World,
     name: &str,
     hour: i64,
-    people: Vec<my_mail_model::Invited>,
+    people: Vec<asya_mail_model::Invited>,
     text: &str,
 ) {
     let mut event = EventRecord::of_draft(id(name), &draft_at(hour), &[]);
-    event.title = my_mail_model::Subject::new("large");
+    event.title = asya_mail_model::Subject::new("large");
     event.people = people;
     let page = CalendarPage {
         news: vec![EventNews::Event(Box::new(StoredEvent {
@@ -3628,7 +3629,7 @@ async fn a_row_without_any_text_keeps_no_other_from_being_counted() {
     assert_eq!(found.len(), 1);
     assert!(matches!(
         found[0].what,
-        my_mail_model::Counting::Series { .. }
+        asya_mail_model::Counting::Series { .. }
     ));
 }
 

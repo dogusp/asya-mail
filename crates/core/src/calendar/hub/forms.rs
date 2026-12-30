@@ -1,14 +1,14 @@
 //! The forms in which events are written: opened, kept on the disk while they are written, sent, and brought back by Undo.
 //!
 //! **What was written is never only in memory for long**: it is stored a second after the last change, when the form is closed, before
-//! it is sent and when my-mail ends. Sending stores the change and forgets the draft at once ([`Store::send_event_draft`]), so
+//! it is sent and when Asya Mail ends. Sending stores the change and forgets the draft at once ([`Store::send_event_draft`]), so
 //! nobody is invited twice, whatever happens in between.
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, EmailAddress, EventId, EventRecord, EventTime, Kept, OccurrenceKey, OccurrenceTime,
     Reminder, RemoteId, StoredError,
 };
-use my_mail_store::{EventDraftRow, OpenEvent, ShownCalendar};
+use asya_mail_store::{EventDraftRow, OpenEvent, ShownCalendar};
 
 use super::super::allowed::{Allowed, Edits, Facts, Moves, allowed};
 use super::super::days::Wall;
@@ -80,7 +80,7 @@ pub(super) struct Form {
     /// What the server had said of it by then.
     said: Option<Said>,
     /// What somebody else changed, and when that was seen.
-    theirs: Option<(Fresh, Vec<my_mail_model::EventField>, Timestamp)>,
+    theirs: Option<(Fresh, Vec<asya_mail_model::EventField>, Timestamp)>,
     is_gone: bool,
     draft: Option<i64>,
     keeping: Keeping,
@@ -349,7 +349,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
     fn new_reminder(&self, calendar: Option<CalendarId>, time: &EventTime) -> Option<u32> {
         let usual = self.usual(calendar);
         if !usual.is_empty() {
-            return my_mail_model::Reminders::Usual.shown(usual);
+            return asya_mail_model::Reminders::Usual.shown(usual);
         }
         let reminder = self.settings.borrow().calendar.reminder;
         reminder.filter(|_| matches!(time, EventTime::Timed { .. }))
@@ -715,7 +715,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         self.save_all(due).await;
     }
 
-    /// Stores every form that has something new, before my-mail ends.
+    /// Stores every form that has something new, before Asya Mail ends.
     pub(super) async fn save_forms(&mut self) {
         self.saves_the_left();
         let new = |form: &Form| form.save_at.is_some();
@@ -843,7 +843,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
                     key: row.event.map(|event| Key::Stored { event, occurrence }),
                     is_change: row.is_change,
                     has_people: says.has_people(),
-                    is_private: says.privacy != my_mail_model::Privacy::Normal,
+                    is_private: says.privacy != asya_mail_model::Privacy::Normal,
                     repeats: says.repeats.is_some(),
                     is_online: says.online,
                     title: says.title,
@@ -1400,11 +1400,11 @@ fn written(row: &EventDraftRow) -> Option<Writing> {
 
 /// A time of the grid on the clock of the user's zone, which is what a new event is kept on.
 fn on_the_wall(time: OccurrenceTime, wall: &Wall) -> Option<EventTime> {
-    let nothing = my_mail_model::LocalTime::in_utc(Timestamp::from_unix_millis(0))?;
+    let nothing = asya_mail_model::LocalTime::in_utc(Timestamp::from_unix_millis(0))?;
     let clock = match wall.zone.iana_name() {
-        Some(name) => my_mail_model::Clock::Zone(name.to_owned()),
+        Some(name) => asya_mail_model::Clock::Zone(name.to_owned()),
         // A rule somebody set by hand has no name anybody else would know.
-        None => my_mail_model::Clock::Utc,
+        None => asya_mail_model::Clock::Utc,
     };
     let kind = match time {
         OccurrenceTime::AllDay(first, until) => EventTime::AllDay { first, until },

@@ -2,14 +2,14 @@
 
 #![allow(clippy::unwrap_used, clippy::panic)]
 
-use my_mail_cms_envelope::Purposes;
-use my_mail_layers::{Closed, Own, Unchecked};
-use my_mail_seal::facts::{Address, WhyWithdrawn, Withdrawn};
-use my_mail_seal::pgp::Fingerprint;
-use my_mail_seal::verdict::{
+use asya_mail_cms_envelope::Purposes;
+use asya_mail_layers::{Closed, Own, Unchecked};
+use asya_mail_seal::facts::{Address, WhyWithdrawn, Withdrawn};
+use asya_mail_seal::pgp::Fingerprint;
+use asya_mail_seal::verdict::{
     Chain, Known, Sender, SmimeAnswers, Use, Validity, Verdict, Withdrawal, certificate,
 };
-use my_mail_store::{KeyAddress, KeyForm, KeyKind, KeyName, KeyRef, OwnKeyId, StoreError};
+use asya_mail_store::{KeyAddress, KeyForm, KeyKind, KeyName, KeyRef, OwnKeyId, StoreError};
 
 use super::say::{Around, closed, signature, unchecked};
 use super::view::{
@@ -52,7 +52,7 @@ fn by(how: HowKnown, looked_up: LookedUp) -> Mark {
 /// good.
 #[test]
 fn what_is_written_down_is_what_the_issuer_said() {
-    use my_mail_store::WhyWithdrawn as Reason;
+    use asya_mail_store::WhyWithdrawn as Reason;
     for (said, written) in [
         (WhyWithdrawn::Unsafe, Some(Reason::Unsafe)),
         (WhyWithdrawn::Other, Some(Reason::Other)),
@@ -200,22 +200,24 @@ fn every_other_verdict_has_its_mark_and_its_notice() {
 /// The number of a key in a store, as nobody else makes them.
 async fn numbers() -> Vec<OwnKeyId> {
     let folder = tempfile::tempdir().unwrap();
-    let store = my_mail_store::KeyStore::open(folder.path()).await.unwrap();
+    let store = asya_mail_store::KeyStore::open(folder.path())
+        .await
+        .unwrap();
     let mut numbers = Vec::new();
     for no in 1..3 {
         let made = crate::keys::made_up_key(no);
         let (key, form): (KeyRef, KeyForm) = made;
         assert_eq!(key.kind(), KeyKind::OpenPgp);
-        let new = my_mail_store::NewOwnKey {
+        let new = asya_mail_store::NewOwnKey {
             key,
             form,
             addresses: Vec::<KeyAddress>::new(),
-            passphrase: my_mail_store::NewPassphrase::Asked,
+            passphrase: asya_mail_store::NewPassphrase::Asked,
             is_made_here: false,
-            at: my_mail_model::Timestamp::now(),
+            at: asya_mail_model::Timestamp::now(),
         };
         match store.add_own_key(new).await.unwrap() {
-            my_mail_store::AddedKey::Ready { key, .. } => numbers.push(key),
+            asya_mail_store::AddedKey::Ready { key, .. } => numbers.push(key),
             other => panic!("{other:?}"),
         }
     }

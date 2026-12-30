@@ -7,10 +7,12 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use my_mail_compose::{AnswerKind, FailureReason, Outcome, Recipient, Sender, ThreadHeaders, Wait};
-use my_mail_mime::{Disposition, Mime};
-use my_mail_model::{AccountId, DraftId, EmailAddress, Timestamp};
-use my_mail_store::{Agreed, NewDraft, NewDraftFile, OutboxRow, Store};
+use asya_mail_compose::{
+    AnswerKind, FailureReason, Outcome, Recipient, Sender, ThreadHeaders, Wait,
+};
+use asya_mail_mime::{Disposition, Mime};
+use asya_mail_model::{AccountId, DraftId, EmailAddress, Timestamp};
+use asya_mail_store::{Agreed, NewDraft, NewDraftFile, OutboxRow, Store};
 use proptest::prelude::*;
 
 use super::super::WritingConfig;
@@ -112,7 +114,7 @@ async fn draft(store: &Store, account: AccountId, fields: &Fields, body: &str) -
 async fn attach(store: &Store, draft: DraftId, name: &str, id: Option<&str>, bytes: &[u8]) -> i64 {
     let copy = store.copy_for_draft(&mut &*bytes, u64::MAX, &|| true);
     let file = NewDraftFile {
-        name: my_mail_model::SafeFileName::new(name),
+        name: asya_mail_model::SafeFileName::new(name),
         media_type: String::new(),
         size: bytes.len() as u64,
         content_id: id.map(str::to_owned),
@@ -145,7 +147,7 @@ async fn order(store: &Store, draft: DraftId, agreed: Agreed) {
     assert!(store.write_outbox(draft, row).await.unwrap());
 }
 
-fn names(list: &my_mail_mime::Addresses) -> Vec<&str> {
+fn names(list: &asya_mail_mime::Addresses) -> Vec<&str> {
     let all = list.mailboxes.iter();
     all.map(|one| one.address.as_str()).collect()
 }
@@ -225,7 +227,7 @@ async fn a_mail_is_sealed_with_everything_the_user_agreed_to() {
         assert_eq!(names(&message.to()), ["bo@example.org"]);
         assert_eq!(names(&message.cc()), ["cy@example.org"]);
         assert_eq!(names(&message.bcc()), bcc);
-        assert_eq!(message.importance(), my_mail_model::Importance::High);
+        assert_eq!(message.importance(), asya_mail_model::Importance::High);
         assert_eq!(
             message.in_reply_to(),
             thread.in_reply_to.clone().map_or(vec![], |id| vec![id])
@@ -425,7 +427,7 @@ async fn a_file_that_is_not_what_was_attached_does_not_go() {
     // One that was never here.
     let id = desk.draft(&to_bo(), "<p>Hi</p>").await;
     let far = NewDraftFile {
-        name: my_mail_model::SafeFileName::new("plan.pdf"),
+        name: asya_mail_model::SafeFileName::new("plan.pdf"),
         media_type: String::new(),
         size: 8,
         content_id: None,
@@ -529,7 +531,7 @@ async fn an_answer_names_what_it_answers() {
             mail.parts = None;
         });
     };
-    let thread = async |client: Option<my_mail_provider::Client<super::support::Tokens>>| {
+    let thread = async |client: Option<asya_mail_provider::Client<super::support::Tokens>>| {
         let message = bench.store.message_to_read(known).await.unwrap().unwrap();
         let opening = super::super::open::answer(
             super::super::open::Around {
@@ -542,7 +544,7 @@ async fn an_answer_names_what_it_answers() {
             AnswerKind::Reply,
             ann(account),
             Vec::new(),
-            my_mail_compose::DraftSignature::None,
+            asya_mail_compose::DraftSignature::None,
         );
         let opening = opening.await.map_err(|trouble| trouble.to_string());
         let answers = opening.unwrap().extra.answers.unwrap();
@@ -584,8 +586,8 @@ async fn an_answer_names_what_it_answers() {
     }
 
     let message = bench.store.message_to_read(known).await.unwrap().unwrap();
-    let body = my_mail_store::KeptBody {
-        kind: my_mail_store::BodyKind::Html,
+    let body = asya_mail_store::KeptBody {
+        kind: asya_mail_store::BodyKind::Html,
         content: "<p>At noon?</p>".to_owned(),
         reply_to: Vec::new(),
         bcc: Vec::new(),
@@ -876,7 +878,7 @@ async fn stopping_and_a_disk_that_refuses_the_mark_send_nothing() {
     assert_eq!(outcome(&handed, 1), expected, "{handed:?}");
     assert_eq!(counter.post().taken().len(), 0);
 
-    // After the mark nobody knows, also when my-mail stops waiting.
+    // After the mark nobody knows, also when Asya Mail stops waiting.
     counter.post().trouble(Step::End, Trouble::DoneAndSilence);
     let stop = tokio::time::sleep(Duration::from_millis(500));
     let handed = counter.hand_until(stop).await;
@@ -903,14 +905,14 @@ async fn the_pauses_grow_and_stay_at_the_last() {
         [5, 15, 60, 300, 900, 3600, 3600, 3600]
     );
     // Nobody is there.
-    let server = my_mail_smtp::Server {
+    let server = asya_mail_smtp::Server {
         port: 1,
         ..counter.post().server()
     };
-    let post = my_mail_provider::post::Post::new(
-        my_mail_net::TlsClient::load().await.unwrap(),
+    let post = asya_mail_provider::post::Post::new(
+        asya_mail_net::TlsClient::load().await.unwrap(),
         server,
-        my_mail_provider::imap::AnyCredentials::new(super::post_office::imap::Passwords::new(&[
+        asya_mail_provider::imap::AnyCredentials::new(super::post_office::imap::Passwords::new(&[
             super::post_office::imap::PASSWORD,
         ])),
     );

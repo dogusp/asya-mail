@@ -6,9 +6,9 @@
 
 use std::fmt::Write as _;
 
+use asya_mail_ical::{iana_zone, windows_zone};
 use jiff::ToSpan as _;
 use jiff::civil::{Date, DateTime, Weekday};
-use my_mail_ical::{iana_zone, windows_zone};
 
 use super::bytes::Bytes;
 
@@ -482,7 +482,7 @@ pub(super) mod tests {
 
     #[test]
     fn a_description_says_the_same_as_the_rule() {
-        use my_mail_ical::{Calendar, CalendarTime};
+        use asya_mail_ical::{Calendar, CalendarTime};
         let own = jiff::tz::TimeZone::UTC;
         for made in [
             BERLIN,

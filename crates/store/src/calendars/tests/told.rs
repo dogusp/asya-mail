@@ -1,7 +1,7 @@
 //! The mails to the guests of a meeting: stored with the outcome of the change they are about, and tied to the question whether the
 //! guests were told by the server.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Day, DraftId, EventId, EventNews, EventOutcome, EventSaved, InternetId, Subject,
     Told,
 };
@@ -153,7 +153,7 @@ async fn the_mails_come_with_the_outcome_and_once() {
     assert_eq!(tell(&world).await, (ItemEnd::Unknown, Vec::new()));
     assert_eq!(mails(&world).await, [""; 0], "nobody had asked for it");
     ask(&world, waiting).await;
-    // my-mail stops after the server did it and before that is stored: it is asked again, and nothing is on its way.
+    // Asya Mail stops after the server did it and before that is stored: it is asked again, and nothing is on its way.
     world.restart().await;
     assert_eq!(mails(&world).await, [""; 0]);
     ask(&world, waiting).await;

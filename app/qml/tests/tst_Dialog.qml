@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtTest
-import MyMail
+import AsyaMail
 
 // The dialog frame of DESIGN §3.9: size, place, look, header, focus trap and focus return.
 TestCase {

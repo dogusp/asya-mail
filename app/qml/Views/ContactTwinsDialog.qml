@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Are these the same person?" (DESIGN §3.38): two contacts of one account side by side, and what one of them would be. The core (`twins`)
 // brings one pair after the other. Esc and "Later" leave them as they are, to be asked again.

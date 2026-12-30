@@ -4,15 +4,15 @@
 
 mod common;
 
+use asya_mail_compose::ThreadHeaders;
+use asya_mail_ical::{
+    Address, Answer, Attendee, AttendeeKind, Method, Role, Series, Status, Update, Verdict,
+};
+use asya_mail_meeting_mail::{Mails, MeetingMail, MeetingMailError, Organiser};
 use common::{
     ALEX, JONAS, LENA, SAM, address, answer_in, arrived, as_alex, at, berlin, day, invite, judged,
     local, meeting, person, to, uninvite, updated, weekly,
 };
-use my_mail_compose::ThreadHeaders;
-use my_mail_ical::{
-    Address, Answer, Attendee, AttendeeKind, Method, Role, Series, Status, Update, Verdict,
-};
-use my_mail_meeting_mail::{Mails, MeetingMail, MeetingMailError, Organiser};
 
 const WHEN: &str = "When: Thursday 17 December 2026, 14:00–15:00 (Berlin time, UTC+1)";
 const HOW: &str = "You can answer in your mail program, or simply reply to this mail.";
@@ -47,7 +47,7 @@ fn at_guest(series: &Series, who: &str) -> Series {
 }
 
 /// Another version, as whoever saves it makes one.
-fn renew(event: &mut my_mail_ical::Event) {
+fn renew(event: &mut asya_mail_ical::Event) {
     event.touch(at(common::NOW), true);
 }
 
@@ -167,7 +167,7 @@ fn what_others_do_not_see_makes_no_mail() {
     let mut after = before.clone();
     let event = after.master_mut().unwrap();
     event.set_categories(&["Work"]);
-    event.set_reminders(&[my_mail_ical::Trigger::minutes_before(5)]);
+    event.set_reminders(&[asya_mail_ical::Trigger::minutes_before(5)]);
     event.set_answer(&address(LENA), Answer::Declined);
     assert_eq!(changed(&before, &after), Mails::default());
 }
@@ -508,7 +508,7 @@ fn only_who_has_not_answered_is_reminded() {
 
 #[test]
 fn the_time_stays() {
-    let ids = my_mail_compose::MessageIdHeader::parse_all("<p@example.org>");
+    let ids = asya_mail_compose::MessageIdHeader::parse_all("<p@example.org>");
     let thread = ThreadHeaders::answering(Some(&ids[0]), &[]);
     let keep = |who: &str, thread: &ThreadHeaders| {
         as_alex(|alex| {
@@ -640,7 +640,7 @@ fn all_later_ones_at_once_are_refused() {
         .set_location("Room 5");
     let text = series.to_calendar().to_text();
     let text = text.replace("RECURRENCE-ID;", "RECURRENCE-ID;RANGE=THISANDFUTURE;");
-    let mut calendar = my_mail_ical::Calendar::read(text.as_bytes()).unwrap();
+    let mut calendar = asya_mail_ical::Calendar::read(text.as_bytes()).unwrap();
     let ranged = calendar.series.remove(0);
     let error = as_alex(|alex| alex.changed(Some(&weekly()), &ranged, ""));
     assert_eq!(error, Err(MeetingMailError::LaterOnes));

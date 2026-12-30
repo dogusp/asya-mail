@@ -3,9 +3,9 @@
 use std::cmp::Reverse;
 use std::fmt;
 
-use my_mail_model::{CalendarId, Day, EventId, OccurrenceTime, Timestamp};
-use my_mail_search::{Field, Highlighter};
-use my_mail_store::{ViewRow, ViewSpan};
+use asya_mail_model::{CalendarId, Day, EventId, OccurrenceTime, Timestamp};
+use asya_mail_search::{Field, Highlighter};
+use asya_mail_store::{ViewRow, ViewSpan};
 
 use super::shown::{Here, Listed, stored_row};
 use super::view::{Row, Saving};
@@ -131,10 +131,10 @@ impl fmt::Debug for FoundRow {
 }
 
 /// What the store is asked for.
-pub(super) fn wanted(search: &EventSearch, here: &Here) -> my_mail_store::EventSearch {
+pub(super) fn wanted(search: &EventSearch, here: &Here) -> asya_mail_store::EventSearch {
     let today = here.today();
     let (first, end) = search.dates.days(today);
-    my_mail_store::EventSearch {
+    asya_mail_store::EventSearch {
         text: search.text.clone(),
         calendar: search.calendar,
         span: ViewSpan {
@@ -153,7 +153,7 @@ pub(super) fn wanted(search: &EventSearch, here: &Here) -> my_mail_store::EventS
 pub(super) fn found(
     request: u64,
     text: &str,
-    stored: &my_mail_store::EventsFound,
+    stored: &asya_mail_store::EventsFound,
     (listed, moves): (&Listed, &[(EventId, Saving)]),
     here: &Here,
 ) -> EventsFound {

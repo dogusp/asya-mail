@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What stands in a pane that has nothing to show (DESIGN §3.15, §3.16): a 32 px picture, a headline
 // (15/500), a `muted` line under it and, when something can be done, a button. Centred a little

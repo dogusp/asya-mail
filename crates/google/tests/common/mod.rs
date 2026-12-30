@@ -4,13 +4,13 @@
 
 use std::time::Duration;
 
-use my_mail_gmail::RetryPolicy;
-use my_mail_google::fake::{ADDRESS, FakeGoogle, FakeTokens};
-use my_mail_google::{
+use asya_mail_gmail::RetryPolicy;
+use asya_mail_google::fake::{ADDRESS, FakeGoogle, FakeTokens};
+use asya_mail_google::{
     CalendarClient, CalendarId, ContactsClient, EventId, EventRecord, ServiceConfig,
 };
-use my_mail_ical::{Address, Attendee, CalendarTime};
-use my_mail_model::Timestamp;
+use asya_mail_ical::{Address, Attendee, CalendarTime};
+use asya_mail_model::Timestamp;
 use serde_json::{Value, json};
 
 pub(crate) const ZONE: &str = "Europe/Berlin";

@@ -291,7 +291,7 @@ impl<T: AccessTokens> GmailClient<T> {
                 | GmailError::ServiceUnavailable { .. }
                 | GmailError::UnexpectedResponse { status: 308, .. }
         );
-        let backoff = policy.backoff(retry, my_mail_web::Jitter::Longer);
+        let backoff = policy.backoff(retry, asya_mail_web::Jitter::Longer);
         let wait = failed
             .retry_after()
             .map_or(backoff, |asked| asked.max(backoff));
@@ -353,7 +353,7 @@ impl<T: AccessTokens> GmailClient<T> {
             .await
             .map_err(|retry_after| GmailError::Paused { retry_after })?;
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::local_only(&session.0);
+        asya_mail_auth::guard::local_only(&session.0);
         let response = self
             .inner
             .http

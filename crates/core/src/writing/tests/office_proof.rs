@@ -1,16 +1,16 @@
-//! The [`Office`] itself, before anything of my-mail's writing leans on it: every fault it is asked for happens, at the moment it was
+//! The [`Office`] itself, before anything of Asya Mail's writing leans on it: every fault it is asked for happens, at the moment it was
 //! asked for, and what it says afterwards is what its servers did. The hand here is the provider's own, over the ways the hub gets.
 
 use std::future::{pending, ready};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_model::{InternetId, ServerId};
-use my_mail_provider::imap::{
+use asya_mail_model::{InternetId, ServerId};
+use asya_mail_provider::imap::{
     ImapMailbox, Kept, KeptDraft, OldDraft, OwnCopy, OwnMessage, StillThere,
 };
-use my_mail_provider::post::{Delivery, Envelope, MessageFacts, Sealed};
-use my_mail_provider::{Client, ProviderError};
+use asya_mail_provider::post::{Delivery, Envelope, MessageFacts, Sealed};
+use asya_mail_provider::{Client, ProviderError};
 
 use super::super::*;
 use super::desk::Desk;
@@ -210,7 +210,7 @@ async fn taking_a_draft_away_goes_wrong_and_a_look_too() {
         if later {
             hand.until(|hand| hand.there().is_empty()).await;
         }
-        // What is gone is remembered, as something my-mail did.
+        // What is gone is remembered, as something Asya Mail did.
         if now || later {
             let gone = hand.office.record().moved;
             assert_eq!(gone, [copy.server_id.as_str()], "{how:?}");
@@ -312,7 +312,7 @@ async fn another_device_does_each_thing_to_a_draft() {
         hand.office.act(&id, act, "theirs3");
         let record = hand.office.record();
         assert_eq!(record.acts.last(), Some(&(act, "theirs3".to_owned())));
-        // My-mail did none of it.
+        // Asya Mail did none of it.
         assert!(record.moved.is_empty(), "{act:?}");
         assert_eq!(
             hand.mailbox.is_there(&copy).await.unwrap(),
@@ -423,7 +423,7 @@ async fn what_happens_around_a_moment_happens_there() {
     }
 }
 
-/// my-mail can end at each step of a sending and of a copy, and what was sent by then is known.
+/// Asya Mail can end at each step of a sending and of a copy, and what was sent by then is known.
 #[tokio::test]
 async fn a_conversation_stands_still_where_it_is_told_to() {
     for (spot, skip, is_after, went) in [
@@ -442,7 +442,7 @@ async fn a_conversation_stands_still_where_it_is_told_to() {
             end = hand.send(word) => panic!("{at}: {end:?}"),
             () = gate.reached() => {}
         }
-        // The sending is given up here, as when my-mail is killed.
+        // The sending is given up here, as when Asya Mail is killed.
         assert_eq!(hand.went(), went, "{at}");
         assert_eq!(
             hand.is_marked.load(Ordering::SeqCst),
@@ -685,7 +685,7 @@ async fn the_disk_refuses_that_an_attempt_begins() {
 
 /// The desk stands there: accounts, folders, and a hub that begins and ends.
 #[tokio::test]
-async fn my_mail_begins_and_ends_there() {
+async fn asya_mail_begins_and_ends_there() {
     Desk::<Office<false>>::new().await.leave().await;
     Desk::<Office<true>>::new().await.leave().await;
 }

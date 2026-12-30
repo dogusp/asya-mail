@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::Timestamp;
+use asya_mail_core::writing::ComposeId;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::Timestamp;
-use my_mail_core::writing::ComposeId;
 
 use super::compose::{draft_of, run};
 use super::draft_notes_view::Face;
@@ -36,7 +36,7 @@ pub mod qobject {
         /// Which draft it is about.
         fn put_draft_id(self: Pin<&mut DraftNotes>, id: QString);
 
-        /// That the text is from before my-mail stopped was read.
+        /// That the text is from before Asya Mail stopped was read.
         #[qinvokable]
         fn dismiss_recovered(self: &DraftNotes);
 

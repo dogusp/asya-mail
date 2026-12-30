@@ -1,7 +1,7 @@
 //! What is said of the user's actions (DESIGN §3.8, §3.12, §6): the toasts of what was done, taken back
 //! or refused, and the notes over a message. Plain Rust, tested without Qt.
 
-use my_mail_core::{
+use asya_mail_core::{
     ActionCommand, ActionDone, ActionFailed, ActionKind, ActionUndone, CategoryName,
     CategoryProblem, Classification, Command, FailureReason, FlagChange, FlagDates, FolderName,
     FolderProblem, MailCommand, Subject, Timestamp, message_count,
@@ -371,7 +371,7 @@ pub(crate) fn flagged(dates: FlagDates, calendar: &Calendar) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::StepId;
+    use asya_mail_core::StepId;
 
     use super::super::when::tests::{NOW, calendar};
     use super::*;

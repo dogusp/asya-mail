@@ -1,4 +1,4 @@
-//! Windows, over `my_mail_system::private`: a folder or file of the store's own has rights for the user and the system
+//! Windows, over `asya_mail_system::private`: a folder or file of the store's own has rights for the user and the system
 //! itself and takes none from above, as `0700` and `0600` leave them to the user and root.
 //!
 //! SQLite makes the files beside the database itself, with the rights of the folder: as the folder is the store's own they
@@ -9,7 +9,7 @@ use std::io;
 use std::os::windows::fs::OpenOptionsExt as _;
 use std::path::Path;
 
-use my_mail_system::{private, replace};
+use asya_mail_system::{private, replace};
 
 /// Opens the link itself and not what it leads to (`FILE_FLAG_OPEN_REPARSE_POINT`).
 const OPEN_LINK: u32 = 0x0020_0000;
@@ -133,7 +133,7 @@ pub(crate) fn flush_directory(directory: &Path) -> io::Result<()> {
 
 /// See [`room`](super::room).
 pub(super) fn room(directory: &Path) -> Option<u64> {
-    my_mail_system::disk::room(directory)
+    asya_mail_system::disk::room(directory)
 }
 
 #[cfg(test)]

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // An event and the form of one in windows of their own (DESIGN §3.28, §3.29).

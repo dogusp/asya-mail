@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The calendar an event is in (DESIGN §3.29): its sign and "Work · Calendar", and a menu of those that can take it.
 SelectButton {

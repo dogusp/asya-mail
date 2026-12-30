@@ -6,8 +6,8 @@
 
 use std::fmt;
 
-use my_mail_imap::{MailboxName, ObjectId, ServerFolder, Uid, UidValidity};
-use my_mail_model::ServerId;
+use asya_mail_imap::{MailboxName, ObjectId, ServerFolder, Uid, UidValidity};
+use asya_mail_model::ServerId;
 
 use super::Place;
 

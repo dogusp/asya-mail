@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The place of a list in a step of import and export (DESIGN §3.43): a card (`window`, 1 px `border`, radius 8) as high as the list, as long as
 // there is room; a longer one scrolls in it. `least` is what it keeps in a low window.

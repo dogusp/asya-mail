@@ -20,7 +20,7 @@ pub(super) struct Files {
     pub(super) copy: Vec<u8>,
 }
 
-/// What lies in the folder, with my-mail closed for that moment.
+/// What lies in the folder, with Asya Mail closed for that moment.
 pub(super) async fn files(world: &mut World) -> Files {
     world.store.clone().close().await.unwrap();
     let read = |name| std::fs::read(world.folder().join(name)).unwrap();
@@ -32,7 +32,7 @@ pub(super) async fn files(world: &mut World) -> Files {
     files
 }
 
-/// A new folder with these, and my-mail closed.
+/// A new folder with these, and Asya Mail closed.
 pub(super) async fn lay(world: &mut World, main: &[u8], copy: &[u8]) -> std::path::PathBuf {
     world.store.clone().close().await.unwrap();
     world.opened += 1;
@@ -347,7 +347,7 @@ async fn two_of_different_keys_become_one() {
 }
 
 #[tokio::test]
-async fn a_copy_of_a_newer_my_mail_is_not_written_over() {
+async fn a_copy_of_a_newer_asya_mail_is_not_written_over() {
     let mut world = begun().await;
     let new = files(&mut world).await;
     let folder = lay(&mut world, &new.main, &new.copy).await;
@@ -869,7 +869,7 @@ async fn a_key_that_came_elsewhere_keeps_its_name_when_it_fails_here() {
     let folder = lay(&mut world, &coming.main, &coming.copy).await;
     world.store = KeyStore::open_in(&folder).await.unwrap();
     assert_eq!(world.store.own_keys().await.unwrap().len(), 1);
-    // The other computer's copy arrives while my-mail runs.
+    // The other computer's copy arrives while Asya Mail runs.
     std::fs::copy(&path, folder.join(file::COPY)).unwrap();
     world.store.own_key_failed(form).await.unwrap();
     let keys = world.store.own_keys().await.unwrap();
@@ -877,7 +877,7 @@ async fn a_key_that_came_elsewhere_keeps_its_name_when_it_fails_here() {
     assert_eq!(keys.len(), 2);
 }
 
-/// The same key was brought in on another computer too, whose copy arrives while my-mail runs. A removal takes both, or the key would be
+/// The same key was brought in on another computer too, whose copy arrives while Asya Mail runs. A removal takes both, or the key would be
 /// back at once.
 #[tokio::test]
 async fn a_removal_takes_what_only_the_copy_knows_of_the_key() {
@@ -898,7 +898,7 @@ async fn a_removal_takes_what_only_the_copy_knows_of_the_key() {
     assert_eq!(world.look(FIRST.key).await, None);
 }
 
-/// The bytes of a file that my-mail put aside, which is the only one.
+/// The bytes of a file that Asya Mail put aside, which is the only one.
 async fn put_aside(world: &World) -> Vec<u8> {
     let files = world.store.damaged_files().await.unwrap();
     let [file] = files.as_slice() else {
@@ -913,7 +913,7 @@ fn has(bytes: &[u8], words: &str) -> bool {
         .any(|part| part == words.as_bytes())
 }
 
-/// A damaged file is put aside as it is, also when a key is seen in it that was removed: nobody knows what else is in it. my-mail itself
+/// A damaged file is put aside as it is, also when a key is seen in it that was removed: nobody knows what else is in it. Asya Mail itself
 /// goes on without that key.
 #[tokio::test]
 async fn a_damaged_file_with_a_removed_key_stays() {
@@ -1004,7 +1004,7 @@ async fn the_only_copy_of_another_key_does_not_go_with_a_removed_one() {
     }
 }
 
-/// What isn't my-mail's at all, in the place of either file, with the bytes of the removed key in it.
+/// What isn't Asya Mail's at all, in the place of either file, with the bytes of the removed key in it.
 #[tokio::test]
 async fn a_foreign_file_with_a_removed_key_stays_as_it_is() {
     let mut world = begun().await;
@@ -1031,7 +1031,7 @@ async fn a_foreign_file_with_a_removed_key_stays_as_it_is() {
     }
 }
 
-/// my-mail ended when the damaged file was already put aside, and before the mended one was in its place. Then somebody brings another
+/// Asya Mail ended when the damaged file was already put aside, and before the mended one was in its place. Then somebody brings another
 /// file: that one isn't deleted for its number being taken.
 #[tokio::test]
 async fn a_file_that_comes_while_one_is_mended_is_not_deleted() {

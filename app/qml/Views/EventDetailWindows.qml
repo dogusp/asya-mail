@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The windows of the events that are open in one (DESIGN §3.28, ARCHITECTURE §9.14): one for each row of the core's `EventWindows`. (Rows
 // come and go one by one, so a window that opens never touches the others.)

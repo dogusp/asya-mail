@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What can be done with the link the cursor is in (DESIGN §3.2): its address, which opens it, Edit,
 // Copy and Remove. It floats under the line and leaves the focus in the text, where Ctrl+K edits the

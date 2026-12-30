@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The reading pane while several messages are selected (DESIGN §3.12): how many, what they are, the
 // buttons that act on all of them in centred lines, and Clear selection. The core says which

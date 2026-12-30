@@ -1,5 +1,5 @@
-use my_mail_core::writing::{FailureReason, OutboxState, RecipientEntry, RecipientList};
-use my_mail_core::{AccountKind, AccountSummary, Recipient, Timestamp};
+use asya_mail_core::writing::{FailureReason, OutboxState, RecipientEntry, RecipientList};
+use asya_mail_core::{AccountKind, AccountSummary, Recipient, Timestamp};
 
 use super::super::mail_data::{MailData, tests::account};
 use super::super::when::tests::calendar;
@@ -165,7 +165,7 @@ fn every_action_goes_to_the_chosen_message_and_only_while_it_is_offered() {
     assert_eq!(bench.view.take_effects(), [without], "all of them");
 }
 
-/// my-mail wrote it by itself: it is sent again or deleted, and never becomes a draft.
+/// Asya Mail wrote it by itself: it is sent again or deleted, and never becomes a draft.
 #[test]
 fn a_mail_about_a_meeting_is_never_edited() {
     let mut bench = Bench::new();
@@ -451,7 +451,7 @@ fn waits_for_key(reason: FailureReason) -> OutboxState {
 
 /// A passphrase, as the field gives it.
 fn typed() -> TypedPassphrase {
-    let words = my_mail_core::TypedPassword::new("a made-up phrase".to_owned());
+    let words = asya_mail_core::TypedPassword::new("a made-up phrase".to_owned());
     TypedPassphrase::new(words, false)
 }
 

@@ -1,6 +1,6 @@
 //! The rooms and places events were at, for the next one.
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, AttendeeKind, ClaimedAddress, DisplayName, Invited, Mailbox, PlaceName,
 };
 
@@ -24,7 +24,7 @@ fn person(name: &str, kind: AttendeeKind) -> Invited {
 }
 
 /// An event of this hour at a place, with these people.
-fn at(name: &str, hour: i64, place: &str, people: Vec<Invited>) -> my_mail_model::EventNews {
+fn at(name: &str, hour: i64, place: &str, people: Vec<Invited>) -> asya_mail_model::EventNews {
     said(name, None, |event| {
         event.time = time(hour);
         event.moments = Some((moment(hour), moment(hour + 1)));

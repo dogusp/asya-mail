@@ -5,8 +5,8 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_gmail::service::{GoogleService, ServiceRequest};
-use my_mail_gmail::{AccessTokens, GmailConfig, QuotaBudget, RetryPolicy};
+use asya_mail_gmail::service::{GoogleService, ServiceRequest};
+use asya_mail_gmail::{AccessTokens, GmailConfig, QuotaBudget, RetryPolicy};
 use serde_json::{Map, Value};
 use tokio::sync::Mutex;
 use url::Url;
@@ -150,7 +150,7 @@ impl<T> ContactsClient<T> {
 
 impl<T: AccessTokens> CalendarClient<T> {
     /// A client for the account whose access tokens `tokens` gives
-    /// ([`GoogleSession`](my_mail_gmail::sign_in::GoogleSession)).
+    /// ([`GoogleSession`](asya_mail_gmail::sign_in::GoogleSession)).
     ///
     /// # Errors
     ///
@@ -197,7 +197,7 @@ impl<T: AccessTokens> ContactsClient<T> {
 pub(crate) fn if_there<R>(answer: Result<R, GoogleError>) -> Result<Option<R>, GoogleError> {
     match answer {
         Ok(found) => Ok(Some(found)),
-        Err(error) if error.kind() == my_mail_gmail::ErrorKind::NotFound => Ok(None),
+        Err(error) if error.kind() == asya_mail_gmail::ErrorKind::NotFound => Ok(None),
         Err(error) => Err(error),
     }
 }

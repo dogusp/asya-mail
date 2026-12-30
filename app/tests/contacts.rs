@@ -15,21 +15,21 @@ use std::num::NonZeroU16;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use asya_mail_auth::{AccountSecret, Ask, CredentialStore, GoogleClientSecret};
+use asya_mail_dav::fake::{FakeDav, Manner, PASSWORD, USER};
+use asya_mail_gmail::fake::FakeGmail;
+use asya_mail_gmail::sign_in::scope::{GMAIL, Scope};
+use asya_mail_google::fake::FakeGoogle;
+use asya_mail_model::{
+    AppRegistration, ConfirmedFolders, DavOrigin, DavServer, DavServers, DisplayName, Encryption,
+    Identity, MailServer, MailServers, NewAccess, NewAccount, Origin, Permissions,
+};
+use asya_mail_net::Fingerprint;
+use asya_mail_store::Store;
 use common::{EVERYTHING, Fake};
 use desk::fake::MAIN_FOLDER;
 use desk::pointer::Eyes;
 use desk::{Answer, App, Desk, first_sign_in, keysym};
-use my_mail_auth::{AccountSecret, Ask, CredentialStore, GoogleClientSecret};
-use my_mail_dav::fake::{FakeDav, Manner, PASSWORD, USER};
-use my_mail_gmail::fake::FakeGmail;
-use my_mail_gmail::sign_in::scope::{GMAIL, Scope};
-use my_mail_google::fake::FakeGoogle;
-use my_mail_model::{
-    AppRegistration, ConfirmedFolders, DavOrigin, DavServer, DavServers, DisplayName, Encryption,
-    Identity, MailServer, MailServers, NewAccess, NewAccount, Origin, Permissions,
-};
-use my_mail_net::Fingerprint;
-use my_mail_store::Store;
 use secrecy::SecretString;
 use serde_json::{Value, json};
 use tokio::net::TcpListener;
@@ -147,7 +147,7 @@ fn new_account(identity: Identity, address: &str, name: &str, access: NewAccess)
         identity,
         address: address.parse().unwrap(),
         display_name: DisplayName::new(name),
-        registration: AppRegistration::MyMail,
+        registration: AppRegistration::AsyaMail,
         access,
         capabilities: None,
         permissions: Permissions::default(),
@@ -197,7 +197,7 @@ fn add_accounts(desk: &Desk, gmail: &FakeGmail, port: NonZeroU16, pinned: [u8; 3
     let at_server = new_account(mailbox.clone(), USER, "Ann Example", access);
 
     let connection = desk.connection();
-    let folder = desk.folder.join("data").join("my-mail");
+    let folder = desk.folder.join("data").join("asya-mail");
     desk.runtime.block_on(async move {
         let keyring = CredentialStore::on_connection(connection).await.unwrap();
         for (identity, secret) in [(subject, google_secret), (mailbox, own)] {
@@ -244,9 +244,9 @@ fn desk_with_three(size: (u32, u32)) -> Option<(Desk, Servers)> {
         .map(|(of, stands)| format!("{of}:{stands}"))
         .collect();
     desk.servers = vec![
-        (my_mail::TEST_GOOGLE_VAR, google_at.join(" ")),
+        (asya_mail::TEST_GOOGLE_VAR, google_at.join(" ")),
         (
-            my_mail::TEST_DAV_VAR,
+            asya_mail::TEST_DAV_VAR,
             format!("{} {} {}", network.dns, ports.join(","), root.display()),
         ),
     ];
@@ -371,7 +371,7 @@ fn count_at_microsoft(desk: &Desk) -> usize {
 /// The desk's name in a picture's: every size and system has its own.
 fn pictured(desk: &Desk, name: &str) {
     let system = if desk.is_wayland() { "wayland" } else { "x11" };
-    let theme = std::env::var("MY_MAIL_THEME").unwrap_or_else(|_| "light".to_owned());
+    let theme = std::env::var("ASYA_MAIL_THEME").unwrap_or_else(|_| "light".to_owned());
     desk.picture(&format!("{name}-{system}-{theme}"));
 }
 

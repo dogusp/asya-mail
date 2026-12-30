@@ -4,12 +4,12 @@
 
 mod common;
 
-use common::{at, berlin, calendar, times};
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Answer, Attendee, Calendar, CalendarTime, Event, Ignored, InMail, InstanceId, Message,
     Method, Organizer, Parties, Rule, SentBy, Series, ShowAs, Status, Trigger, Unlike, Update,
     Verdict,
 };
+use common::{at, berlin, calendar, times};
 
 const MARA: &str = "mara@example.com";
 const JONAS: &str = "jonas@example.com";
@@ -485,7 +485,10 @@ fn answers() {
     };
     assert_eq!(answer_of(series.master().unwrap(), JONAS), Answer::Declined);
     assert!(
-        !series.to_request(at(LATER)).to_text().contains("X-MY-MAIL"),
+        !series
+            .to_request(at(LATER))
+            .to_text()
+            .contains("X-ASYA-MAIL"),
         "that is hers alone"
     );
 
@@ -1040,9 +1043,9 @@ fn with_secrets() -> Series {
         X-MICROSOFT-CDO-BUSYSTATUS:OOF\r\n\
         X-CALENDARSERVER-PRIVATE-COMMENT:secret-private\r\n\
         X-CALENDARSERVER-ATTENDEE-COMMENT;X-CALENDARSERVER-ATTENDEE-REF=\"mailto:sam@example.com\":secret-answer\r\n\
-        X-SOMETHING-NEW:secret-new\r\nX-MY-MAIL-PROVED:secret-proved\r\n\
+        X-SOMETHING-NEW:secret-new\r\nX-ASYA-MAIL-PROVED:secret-proved\r\n\
         ORGANIZER;CN=Mara;SCHEDULE-STATUS=1.1;X-A=secret-organizer:mailto:mara@example.com\r\n\
-        ATTENDEE;CN=Jonas;PARTSTAT=ACCEPTED;X-RESPONSE-COMMENT=secret-response;X-MY-MAIL-ANSWERED=secret-when;\
+        ATTENDEE;CN=Jonas;PARTSTAT=ACCEPTED;X-RESPONSE-COMMENT=secret-response;X-ASYA-MAIL-ANSWERED=secret-when;\
         X-CALENDARSERVER-DTSTAMP=secret-stamp;SCHEDULE-STATUS=2.0;DIR=\"ldap://secret-directory\":mailto:jonas@example.com\r\n\
         ATTENDEE;CN=Sam;MEMBER=\"mailto:secret-list@example.com\":mailto:sam@example.com\r\n\
         ATTACH;FILENAME=\"/home/mara/secret-folder/plan.pdf\";X-LOCAL=secret-path;MANAGED-ID=secret-id:https://example.com/plan.pdf\r\n\

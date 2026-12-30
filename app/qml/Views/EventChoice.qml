@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A setting of an event that is chosen from a menu (DESIGN §3.29): what holds, and a chevron. The core gives the lines.
 SelectButton {

@@ -1,4 +1,4 @@
-//! my-mail's icon in the Mac's Dock (`docs/DESIGN.md` §3.46). **Not tried yet**: it compiles, and never ran.
+//! Asya Mail's icon in the Mac's Dock (`docs/DESIGN.md` §3.46).
 
 use objc2::MainThreadMarker;
 use objc2_app_kit::NSApplication;

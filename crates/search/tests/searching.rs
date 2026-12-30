@@ -2,12 +2,12 @@
 
 mod common;
 
-use common::{Mail, account, database, document, fill, folder, found, insert, local, person, time};
-use my_mail_model::{FolderRole, MessageId, Timestamp};
-use my_mail_search::{
+use asya_mail_model::{FolderRole, MessageId, Timestamp};
+use asya_mail_search::{
     Body, Document, Field, Indexed, Places, Reason, SearchError, Unexpressed, count, index,
     indexed, missing, remove, search, search_best, set_categories, tidy,
 };
+use common::{Mail, account, database, document, fill, folder, found, insert, local, person, time};
 use proptest::prelude::*;
 use rusqlite::Connection;
 
@@ -127,8 +127,8 @@ fn languages() {
 /// Six messages over two accounts and a third that is being removed.
 fn mailbox() -> (
     Connection,
-    Vec<my_mail_model::Account>,
-    Vec<my_mail_model::Folder>,
+    Vec<asya_mail_model::Account>,
+    Vec<asya_mail_model::Folder>,
 ) {
     let accounts = vec![
         account(1, "Work", "me@example.com", false),
@@ -381,13 +381,16 @@ fn a_huge_body_is_indexed_up_to_a_limit() {
     let id = insert(&connection, &mail);
     let body = format!(
         "start {} end",
-        "é ".repeat(my_mail_search::MAX_BODY_BYTES / 4)
+        "é ".repeat(asya_mail_search::MAX_BODY_BYTES / 4)
     );
     let mut entry = document(id, &mail);
     entry.body = Body::Text(&body);
     index(&connection, &[entry]).unwrap();
     assert_eq!(found(&connection, "end", &NOWHERE), [1]);
-    let body = format!("start {} end", "é ".repeat(my_mail_search::MAX_BODY_BYTES));
+    let body = format!(
+        "start {} end",
+        "é ".repeat(asya_mail_search::MAX_BODY_BYTES)
+    );
     entry.body = Body::Text(&body);
     index(&connection, &[entry]).unwrap();
     assert_eq!(found(&connection, "start", &NOWHERE), [1]);

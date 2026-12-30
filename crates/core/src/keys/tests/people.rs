@@ -1,7 +1,7 @@
 //! Looking for somebody's key, using what was found, and the public list.
 
-use my_mail_model::Timestamp;
-use my_mail_store::{KeyKind, KeySource, KeyWord};
+use asya_mail_model::Timestamp;
+use asya_mail_store::{KeyKind, KeySource, KeyWord};
 
 use super::bench::{DAY, ME, Made, Step, WORDS, World, secret, today};
 use crate::keys::locksmith::key_address;
@@ -317,7 +317,7 @@ async fn what_was_not_seen_for_a_year_is_forgotten() {
         (3, "ines@example.org", KeySource::File),
     ] {
         let made = Made::pgp(no);
-        let new = my_mail_store::NewPeerKey {
+        let new = asya_mail_store::NewPeerKey {
             key: made.key(),
             public: made.form(WORDS).public,
             above: Vec::new(),

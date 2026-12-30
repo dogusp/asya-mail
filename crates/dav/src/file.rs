@@ -3,13 +3,13 @@
 use std::collections::HashMap;
 use std::fmt;
 
-use my_mail_ical::{Calendar, Component, Contact, Document, Property, ReadError};
+use asya_mail_ical::{Calendar, Component, Contact, Document, Property, ReadError};
 
 use crate::href::Href;
 use crate::service::Kind;
 
 mod sealed {
-    use my_mail_ical::{Calendar, Component, Contact};
+    use asya_mail_ical::{Calendar, Component, Contact};
 
     pub trait Sealed: Sized {
         /// Reads it. With it: whether nothing was left out.
@@ -40,8 +40,8 @@ mod sealed {
         fn components(&self) -> Vec<&Component> {
             self.series
                 .iter()
-                .flat_map(my_mail_ical::Series::events)
-                .map(my_mail_ical::Event::component)
+                .flat_map(asya_mail_ical::Series::events)
+                .map(asya_mail_ical::Event::component)
                 .chain(&self.others)
                 .collect()
         }
@@ -53,7 +53,7 @@ mod sealed {
                     .others
                     .iter()
                     .find_map(|other| other.property("UID"))
-                    .map(my_mail_ical::Property::as_text)
+                    .map(asya_mail_ical::Property::as_text)
                     .unwrap_or_default(),
             }
         }
@@ -63,7 +63,7 @@ mod sealed {
         }
 
         fn told_to_nobody(mut self) -> Self {
-            self.set_schedule_agent(my_mail_ical::ScheduleAgent::Client);
+            self.set_schedule_agent(asya_mail_ical::ScheduleAgent::Client);
             self
         }
 
@@ -107,7 +107,7 @@ mod sealed {
         }
 
         fn accept(&self) -> &'static str {
-            super::card_form(self.version() == my_mail_ical::CardVersion::V4)
+            super::card_form(self.version() == asya_mail_ical::CardVersion::V4)
         }
     }
 }
@@ -175,7 +175,7 @@ pub enum Problem {
     /// It is no event or contact.
     #[error("it is no event and no contact")]
     SomethingElse,
-    /// It is larger than anything my-mail reads.
+    /// It is larger than anything Asya Mail reads.
     #[error("it is too large")]
     TooLarge,
     /// Several contacts are in one place, where only one belongs.
@@ -187,7 +187,7 @@ pub enum Problem {
     /// The server fails with it, though it answers otherwise.
     #[error("the server fails with it")]
     ServerFails,
-    /// The server sends my-mail for it to another one, which nobody confirmed.
+    /// The server sends Asya Mail for it to another one, which nobody confirmed.
     #[error("it is at another server")]
     Elsewhere,
 }

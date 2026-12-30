@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A row of the contacts (DESIGN §3.37): the letter over the names that begin with it, a person or a group with their second line and
 // their star, or what has to be said at the end. A row the core has not read yet is a bar of the same height.

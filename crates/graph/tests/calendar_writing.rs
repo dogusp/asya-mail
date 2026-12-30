@@ -7,14 +7,14 @@ mod common;
 
 use std::io::Cursor;
 
-use common::{client, fixture, json, preferences};
-use my_mail_graph::{
+use asya_mail_graph::{
     AttachmentUpload, AttendeeKind, BodyContent, CalendarDate, CalendarPlace, ChangeOutcome,
     ErrorKind, EventChanges, EventDeletion, EventDraft, EventId, EventProblem, EventRecord,
     EventTime, GraphClient, GraphError, Invitee, Mailbox, NewAttachment, Place, PlaceDetails,
     Recurrence, RecurrenceEnd, RecurrencePattern, SeriesCut, SeriesRule, Settled, TransactionId,
     WallTime, Weekday,
 };
+use common::{client, fixture, json, preferences};
 use serde_json::{Value, json as value};
 use wiremock::matchers::{body_partial_json, method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
@@ -98,7 +98,7 @@ fn transaction() -> TransactionId {
 }
 
 /// The event of a fixture, as the user saw it.
-async fn known<T: my_mail_graph::AccessTokens>(client: &GraphClient<T>, at: &str) -> EventRecord {
+async fn known<T: asya_mail_graph::AccessTokens>(client: &GraphClient<T>, at: &str) -> EventRecord {
     let id = at.rsplit('/').next().unwrap();
     client
         .whole_event(&MAIN, &EventId::from_stored(id).unwrap())
@@ -213,7 +213,7 @@ async fn an_event_is_created_in_another_calendar_or_a_colleagues() {
     )
     .await;
     let client = client(&server);
-    let mine = CalendarPlace::One(my_mail_graph::CalendarId::from_stored("FAKE-c").unwrap());
+    let mine = CalendarPlace::One(asya_mail_graph::CalendarId::from_stored("FAKE-c").unwrap());
     client
         .create_event(&mine, &invitation(), &transaction())
         .await
@@ -875,7 +875,7 @@ async fn a_change_that_contradicts_the_series_is_not_sent() {
     let mut later = weekly();
     later.recurrence.starts = CalendarDate::new(2026, 12, 9).unwrap();
     let mut one = series.clone();
-    one.event.kind = my_mail_graph::EventKind::Occurrence;
+    one.event.kind = asya_mail_graph::EventKind::Occurrence;
     let mut bare = series.clone();
     bare.is_bare = true;
     for (record, changes) in [
@@ -1219,7 +1219,7 @@ async fn a_cut_that_is_refused_is_not_in_doubt() {
     let refused = client.split_series(&MAIN, &mut late).await;
     assert!(matches!(refused, Err(GraphError::InvalidInput(_))));
     cut.series.event.is_organizer = false;
-    cut.series.event.response = my_mail_graph::ResponseState::Accepted;
+    cut.series.event.response = asya_mail_graph::ResponseState::Accepted;
     assert!(client.split_series(&MAIN, &mut cut).await.is_err());
     assert_eq!(sent(&server, "POST").await.len(), 1);
 }
@@ -1356,7 +1356,7 @@ async fn the_files_of_an_event_are_listed_read_and_removed() {
     let id = EventId::from_stored("AAkALgAAFAKEevent0101AAA=").unwrap();
     let files = client.event_attachments(&MAIN, &id).await.unwrap();
     assert_eq!(files.len(), 2);
-    let attachment = my_mail_graph::AttachmentId::from_stored("FAKE-file").unwrap();
+    let attachment = asya_mail_graph::AttachmentId::from_stored("FAKE-file").unwrap();
     let mut content = Vec::new();
     let length = client
         .download_event_attachment(&MAIN, &id, &attachment, &mut content, 100, |_| {})

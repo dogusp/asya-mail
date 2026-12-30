@@ -13,9 +13,9 @@ fn main() {
         std::env::set_var("QT_QPA_PLATFORM", "offscreen");
         std::env::set_var("QT_FORCE_STDERR_LOGGING", "1");
     }
-    let run = my_mail::test_support::run_secured_qml(
+    let run = asya_mail::test_support::run_secured_qml(
         include_str!("body_text.qml"),
-        "qrc:/my-mail-tests/body_text.qml",
+        "qrc:/asya-mail-tests/body_text.qml",
     )
     .expect("Qt starts");
     assert_eq!(

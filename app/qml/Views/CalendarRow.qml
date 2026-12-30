@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A row of the calendars in the left pane (DESIGN §3.27): an account with its chevron, or a calendar with its check box, its sign and
 // a lock when it can only be read. A calendar that is hidden is `muted`.

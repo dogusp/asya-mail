@@ -1,8 +1,8 @@
 //! What pasting and copying in the editor does (ARCHITECTURE §9.7), without Qt: what is on the
-//! clipboard goes through `my-mail-compose` before it reaches the document, and what leaves the
+//! clipboard goes through `asya-mail-compose` before it reaches the document, and what leaves the
 //! document is the HTML a message would have, not Qt's.
 
-use my_mail_compose::{Fragment, PictureSource, link_target};
+use asya_mail_compose::{Fragment, PictureSource, link_target};
 
 /// The most HTML that is read on Qt's thread; with more, only the words are pasted.
 const MAX_PASTED_HTML: usize = 1024 * 1024;
@@ -29,7 +29,7 @@ pub(crate) struct Clipboard {
 /// What to do with it.
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) enum Paste {
-    /// Put this HTML in; it is `my-mail-compose`'s own.
+    /// Put this HTML in; it is `asya-mail-compose`'s own.
     Html(String),
     /// Put this text in, with the format typing has there.
     Text(String),
@@ -337,7 +337,7 @@ mod tests {
             "{html}"
         );
         assert!(text.contains('q'), "{text}");
-        assert!(copy(&"x".repeat(my_mail_compose::MAX_EDITOR_BYTES + 1)).is_none());
+        assert!(copy(&"x".repeat(asya_mail_compose::MAX_EDITOR_BYTES + 1)).is_none());
     }
 
     #[test]

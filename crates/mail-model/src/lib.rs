@@ -1,4 +1,4 @@
-//! The plain types of my-mail: accounts, identities and addresses; folders, messages and the
+//! The plain types of asya-mail: accounts, identities and addresses; folders, messages and the
 //! message list.
 //!
 //! This crate owns the vocabulary the other crates share and nothing else: no I/O, no async, no
@@ -10,8 +10,8 @@
 //! their `Debug` output.
 //!
 //! Folders and messages are keyed under an [`AccountId`] the way an [`Account`] is keyed by it:
-//! [`Folder`] and [`MessageSummary`] are what my-mail holds, [`RemoteFolder`] and
-//! [`RemoteMessage`] what a server says before my-mail files it, and [`ListView`] what the message
+//! [`Folder`] and [`MessageSummary`] are what Asya Mail holds, [`RemoteFolder`] and
+//! [`RemoteMessage`] what a server says before Asya Mail files it, and [`ListView`] what the message
 //! list asks the store for.
 //!
 //! What differs from provider to provider is said by values, not by the provider's name: who an account is

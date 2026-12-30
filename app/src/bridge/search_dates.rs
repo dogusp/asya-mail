@@ -4,9 +4,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{Day, Timestamp};
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::{Day, Timestamp};
 
 use super::search_dates_view::{Among, Cell, DatesView, Face, WEEKDAYS};
 use super::when::Calendar;

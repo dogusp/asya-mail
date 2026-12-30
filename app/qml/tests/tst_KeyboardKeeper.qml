@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // The keyboard never stays on what is gone (DESIGN §4.3): a button that hides itself, one that is made anew and one that is taken away
 // hand it to the nearest stop, or to whom the owner says.

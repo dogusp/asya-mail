@@ -1,10 +1,10 @@
-//! Stands in for my-mail: starts a helper, lets it take its watch thread out of the way and go to work, prints its
+//! Stands in for asya-mail: starts a helper, lets it take its watch thread out of the way and go to work, prints its
 //! process number and waits to be killed.
 
 use std::io::Write;
 use std::time::Duration;
 
-use my_mail_confine::{Event, Helper, Limits, Program};
+use asya_mail_confine::{Event, Helper, Limits, Program};
 
 #[path = "../../common/words.rs"]
 mod words;

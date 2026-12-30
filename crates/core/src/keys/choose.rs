@@ -7,7 +7,7 @@
 //!    more keys that are compared or vouched for, then that of the account's own first key;
 //! 2. otherwise the way in which the fewest are missing, and those are named.
 
-use my_mail_store::{KeyAddress, KeyKind, KeyRef};
+use asya_mail_store::{KeyAddress, KeyKind, KeyRef};
 
 /// How far a key of somebody is known.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

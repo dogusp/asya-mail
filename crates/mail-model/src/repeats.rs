@@ -243,7 +243,7 @@ fn is_which(day: Day, which: WhichWeek) -> bool {
 pub enum Repeats {
     /// By a rule that can be edited.
     By(RepeatRule),
-    /// In a way my-mail has no form for: iCalendar's lines for it (RFC 5545), without a title or a name. Empty when not even
+    /// In a way Asya Mail has no form for: iCalendar's lines for it (RFC 5545), without a title or a name. Empty when not even
     /// they are known. It takes place as it says and stays as it is; giving it another rule replaces it.
     OwnWay(Vec<String>),
 }

@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::fmt;
 
-use my_mail_sanitize::{Policy, RemoteContent, sanitize};
+use asya_mail_sanitize::{Policy, RemoteContent, sanitize};
 
 use crate::body::whole_draft;
 use crate::document::{self, Block, Document, Inline, Source};

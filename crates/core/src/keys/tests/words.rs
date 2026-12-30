@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use my_mail_store::StoreError;
+use asya_mail_store::StoreError;
 
 use super::bench::{Made, WORDS, World, secret, today};
 use crate::accounts::TypedPassword;
@@ -90,7 +90,7 @@ async fn nothing_secret_is_in_what_a_log_could_show() {
     let key = world.make().await;
     let (_, _, kept) = world.stored(key).await;
     let typed = || TypedPassword::new(WORDS.to_owned());
-    let account = my_mail_model::AccountId::random();
+    let account = asya_mail_model::AccountId::random();
     let commands = [
         KeysCommand::Make {
             account,

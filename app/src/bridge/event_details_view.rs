@@ -6,13 +6,13 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Act, After, Answer, Asks, AttendeeKind, CalendarCommand, CalendarEvent, ClaimedAddress, Deed,
     Deletes, Details, Edits, EventKind, FileAct, Invited, Key, Looked, Marked, Meaning, Moves,
     Moving, Privacy, Reminders, Reply, Stands, WaitingChange, Wall, WhyNot,
 };
-use my_mail_core::commands::{KeyPlace, place_key};
-use my_mail_core::{
+use asya_mail_core::commands::{KeyPlace, place_key};
+use asya_mail_core::{
     AccountId, CalendarId, CalendarTime, CategoryName, Chosen, Countdown, EventPhase, FileChoice,
     Mailbox, OccurrenceTime, ParentWindow, Place, Recipient, Subject, Timestamp,
 };
@@ -1006,7 +1006,7 @@ fn facts(details: &Details, calendar: &Calendar, wall: &Wall) -> Vec<Fact> {
         fact("info", text, "");
     }
     let (online, service) = match &event.online {
-        my_mail_core::calendar::Online::Link { service, .. } => (true, *service),
+        asya_mail_core::calendar::Online::Link { service, .. } => (true, *service),
         _ => (false, None),
     };
     let place = Place {

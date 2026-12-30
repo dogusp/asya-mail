@@ -13,7 +13,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 use std::{env, fs, io, thread};
 
-use my_mail_sanitize::{Colour, PageColours, Policy, sanitize};
+use asya_mail_sanitize::{Colour, PageColours, Policy, sanitize};
 use proptest::prelude::*;
 use proptest::strategy::ValueTree as _;
 use proptest::test_runner::TestRunner;
@@ -169,7 +169,7 @@ fn the_page_looks_as_the_message_says() {
         // The message's body, by every name it has.
         (
             "<style>body{background:#0a0a0a;font-size:20px}</style>x",
-            "css('my-mail-body','backgroundColor')+css('my-mail-body','fontSize')",
+            "css('asya-mail-body','backgroundColor')+css('asya-mail-body','fontSize')",
             "rgb(10, 10, 10)20px",
         ),
         (
@@ -204,7 +204,7 @@ fn the_page_looks_as_the_message_says() {
         (
             "<style>*,:first-child,:last-child,:not(p){display:block;letter-spacing:3px;margin:9px}</style>x",
             "[css('body','letterSpacing'),css('body','marginTop'),css('html','letterSpacing'),\
-             css('head','display'),css('style','display'),css('my-mail-body','letterSpacing')].join()",
+             css('head','display'),css('style','display'),css('asya-mail-body','letterSpacing')].join()",
             "normal,0px,normal,none,none,3px",
         ),
         // What cannot be seen does not lie over what follows it.

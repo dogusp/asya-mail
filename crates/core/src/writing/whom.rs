@@ -4,9 +4,9 @@
 //! Only this computer is asked, so it works without a connection. The directory of an organisation is named beside it, and searched when the
 //! user presses that line ([`ContactsCommand::AskDirectory`](crate::ContactsCommand::AskDirectory)).
 
-use my_mail_compose::{AddressKey, Recipient, RecipientGroup, RecipientList};
-use my_mail_model::{AccountId, ContactGroupId, EmailAddress};
-use my_mail_store::{Store, StoreError, SuggestedContact};
+use asya_mail_compose::{AddressKey, Recipient, RecipientGroup, RecipientList};
+use asya_mail_model::{AccountId, ContactGroupId, EmailAddress};
+use asya_mail_store::{Store, StoreError, SuggestedContact};
 
 use super::people::People;
 use super::view::{Candidate, SuggestedGroup, Suggestion, Whom};

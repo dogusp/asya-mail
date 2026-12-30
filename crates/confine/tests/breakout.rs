@@ -7,8 +7,8 @@ use std::net::{TcpListener, UdpSocket};
 use std::os::unix::net::UnixListener;
 use std::time::{Duration, Instant};
 
+use asya_mail_confine::{Died, Error, Helper, Limits, Program};
 use common::{Do, PRISONER, Say, ask, file, gone, limits, number, prisoner, prisoner_with, within};
-use my_mail_confine::{Died, Error, Helper, Limits, Program};
 
 /// Tries one thing in a helper of its own.
 async fn attempt(what: Do) -> Result<Say, Error> {
@@ -38,7 +38,7 @@ fn it_opens_no_file() {
             Do::List("/".to_owned()),
             Do::Look(shown(&secret)),
             Do::Remove(shown(&secret)),
-            Do::Create("/dev/shm/my-mail-test".to_owned()),
+            Do::Create("/dev/shm/asya-mail-test".to_owned()),
         ];
         for path in [
             "/etc/passwd",
@@ -412,7 +412,7 @@ fn it_gives_no_more_than_it_may() {
         let mut helper = prisoner_with(tight).await;
         let got = common::all(&mut helper, &Do::Give(100_000), tokio::io::empty()).await;
         got.end.unwrap();
-        // The other way round, my-mail stops by itself.
+        // The other way round, Asya Mail stops by itself.
         let got = common::all(&mut helper, &Do::Echo, &vec![0; 100_000][..]).await;
         got.end.unwrap();
         let got = common::all(&mut helper, &Do::Echo, tokio::io::repeat(0)).await;

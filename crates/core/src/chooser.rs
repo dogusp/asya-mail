@@ -9,7 +9,7 @@ mod portal;
 use std::fmt;
 use std::path::PathBuf;
 
-use my_mail_model::SafeFileName;
+use asya_mail_model::SafeFileName;
 
 #[cfg(any(windows, target_os = "macos"))]
 pub(crate) use dialog::choose;

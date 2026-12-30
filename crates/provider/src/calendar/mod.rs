@@ -6,8 +6,8 @@
 //! - **Nothing is written over.** A change names only what is to be different and is made against what the user saw. What
 //!   somebody else changed since comes back as [`EventOutcome::ChangedElsewhere`].
 //! - **Nothing is done twice.** After an error whose kind is [`ErrorKind::OutcomeUnknown`](crate::ErrorKind::OutcomeUnknown),
-//!   or after my-mail was closed in the middle, the same call is made again as [`Attempt::Again`] and finds out first.
-//! - **Nobody hears of anything unasked.** Where [`Telling::Nobody`](my_mail_model::Telling::Nobody) cannot be kept, nothing
+//!   or after Asya Mail was closed in the middle, the same call is made again as [`Attempt::Again`] and finds out first.
+//! - **Nobody hears of anything unasked.** Where [`Telling::Nobody`](asya_mail_model::Telling::Nobody) cannot be kept, nothing
 //!   is done ([`Refusal::WouldTell`]).
 //! - **What cannot be done is said** ([`Refusal::Unsupported`]), never replaced by something near it.
 //!
@@ -37,17 +37,17 @@ mod words;
 mod working;
 mod zones;
 
-use jiff::tz::TimeZone;
-use my_mail_dav::Dav;
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_google::CalendarClient;
-use my_mail_graph::GraphClient;
-use my_mail_model::{
+use asya_mail_dav::Dav;
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_google::CalendarClient;
+use asya_mail_graph::GraphClient;
+use asya_mail_model::{
     AccountKind, Answer, CalendarAbilities, CalendarHabits, CalendarRecord, CutStart, EmailAddress,
     EventCall, EventNews, EventOutcome, EventTime, EventWish, EventWork, Kept, MAX_CAME,
     OccurrenceKey, RemoteId, RepeatRule, Reply, StoredEvent, TakenBy, Telling, Timestamp,
     WholeLosses, WholeStart, WorkTimes, stored,
 };
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 pub use bringing::{BroughtEvent, BroughtInto, EventLoss, bring_event, can_be_quiet};
@@ -170,7 +170,7 @@ pub struct CalendarList {
 pub enum Attempt {
     /// It never was.
     First,
-    /// It was, and may have arrived: it ended in an error, or my-mail did not live to see its end.
+    /// It was, and may have arrived: it ended in an error, or Asya Mail did not live to see its end.
     Again,
 }
 
@@ -184,7 +184,7 @@ impl<M, G> Calendars<M, G> {
     /// Those of a Google account that granted this; `None` when calendars are not among it.
     #[must_use]
     pub fn google(client: CalendarClient<G>, granted: &GrantedScopes) -> Option<Self> {
-        let can = my_mail_google::CalendarAbilities::of(granted)?;
+        let can = asya_mail_google::CalendarAbilities::of(granted)?;
         Some(Self::Google(google::Google::new(
             client,
             can,
@@ -202,7 +202,7 @@ impl<M, G> Calendars<M, G> {
     /// `None` when there is no such zone.
     #[must_use]
     pub fn in_zone(mut self, name: &str) -> Option<Self> {
-        let zone = my_mail_ical::zone_named(name)?;
+        let zone = asya_mail_ical::zone_named(name)?;
         *self.zone_mut() = zone;
         Some(self)
     }
@@ -233,11 +233,11 @@ impl<M, G> Calendars<M, G> {
         }
     }
 
-    /// When a stored event takes place within `span`: one time for a single one, all of a series that my-mail counts out
-    /// ([`CountedBy::Us`](my_mail_model::CountedBy::Us)). Nothing for a series the server counts out, whose occurrences are
+    /// When a stored event takes place within `span`: one time for a single one, all of a series that Asya Mail counts out
+    /// ([`CountedBy::Us`](asya_mail_model::CountedBy::Us)). Nothing for a series the server counts out, whose occurrences are
     /// stored as events, and for an occurrence its series speaks for.
     ///
-    /// [`OccurrenceRow::said_by`](my_mail_model::OccurrenceRow::said_by) names the occurrence whose record says what this one
+    /// [`OccurrenceRow::said_by`](asya_mail_model::OccurrenceRow::said_by) names the occurrence whose record says what this one
     /// is. Where it is `None`, the series does, **unless** that occurrence has a record or an [`EventNews::LeftOut`] of its
     /// own: then the row is not to be taken, as Google's say it all themselves. (In a file the series knows of both.)
     ///
@@ -261,7 +261,7 @@ impl<M, G> Calendars<M, G> {
     /// time or a rule that is none.
     pub fn counted(
         &self,
-        counting: &my_mail_model::Counting,
+        counting: &asya_mail_model::Counting,
         span: Span,
     ) -> Result<Occurrences, Refusal> {
         counting::of(self, counting, span)
@@ -270,8 +270,8 @@ impl<M, G> Calendars<M, G> {
 
 impl<M, G> Calendars<M, G>
 where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     /// What can be done with them.
     ///
@@ -288,7 +288,7 @@ where
 
     /// When the user works, as the mailbox has it. `None` where it says nothing, or nothing that a day has room for.
     ///
-    /// Of Google's nothing is known without [`Feature::CalendarSettings`](my_mail_google::Feature::CalendarSettings).
+    /// Of Google's nothing is known without [`Feature::CalendarSettings`](asya_mail_google::Feature::CalendarSettings).
     ///
     /// # Errors
     ///
@@ -338,7 +338,7 @@ where
         }
     }
 
-    /// Whether anything is in a calendar, whenever it is and whether or not my-mail can read it.
+    /// Whether anything is in a calendar, whenever it is and whether or not Asya Mail can read it.
     ///
     /// # Errors
     ///
@@ -402,7 +402,7 @@ where
     }
 
     /// Makes a call. `from` is what was kept of the event as the user saw it (see
-    /// [`EventCall`](my_mail_model::EventCall)); for a new one there is none.
+    /// [`EventCall`](asya_mail_model::EventCall)); for a new one there is none.
     ///
     /// # Errors
     ///
@@ -419,7 +419,7 @@ where
     }
 
     /// As [`Self::write`], with where the files are that the call names
-    /// ([`FilesWish::add`](my_mail_model::FilesWish::add)). They are at the server before anybody is invited or told.
+    /// ([`FilesWish::add`](asya_mail_model::FilesWish::add)). They are at the server before anybody is invited or told.
     ///
     /// # Errors
     ///
@@ -476,10 +476,14 @@ where
                 rule.check(times::first_day(time))?;
             }
         }
-        if matches!(wish.description, Some(my_mail_model::Description::Html(_)))
-            && !self.habits().rich_text
+        if matches!(
+            wish.description,
+            Some(asya_mail_model::Description::Html(_))
+        ) && !self.habits().rich_text
         {
-            return Err(Refusal::Unsupported(my_mail_model::EventField::Description));
+            return Err(Refusal::Unsupported(
+                asya_mail_model::EventField::Description,
+            ));
         }
         Ok(())
     }

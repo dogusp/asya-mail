@@ -2,10 +2,10 @@
 //! the time and the time zone come in with [`Here`], so midnight, daylight saving and another time
 //! zone are values in the tests.
 
+use asya_mail_model::{Day, EmailAddress, Timestamp, address_key};
+use asya_mail_store::{CalendarAnswer, CalendarEntry, CalendarTime, KeptAgenda};
 use jiff::civil;
 use jiff::tz::TimeZone;
-use my_mail_model::{Day, EmailAddress, Timestamp, address_key};
-use my_mail_store::{CalendarAnswer, CalendarEntry, CalendarTime, KeptAgenda};
 
 use super::join;
 use super::view::{
@@ -483,7 +483,7 @@ fn people(entry: &CalendarEntry, own: Option<&EmailAddress>) -> Vec<Participant>
     if entry.people.is_empty() && mine {
         return Vec::new();
     }
-    let is = |mailbox: &my_mail_model::Mailbox, address: &str| {
+    let is = |mailbox: &asya_mail_model::Mailbox, address: &str| {
         mailbox.address.key() == address_key(address)
     };
     let you = |mailbox| own.is_some_and(|own| is(mailbox, own.as_str()));

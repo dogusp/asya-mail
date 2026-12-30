@@ -1,7 +1,7 @@
 //! Keeps the calendars of an account current, and sends its server what the user changed in them.
 //!
 //! One [`CalendarEngine`] runs per account, beside the one for its mail. It reads the calendars through the account's client
-//! ([`my_mail_provider::calendar::Calendars`]) into the store, which works out what is shown; the views are read from there, and
+//! ([`asya_mail_provider::calendar::Calendars`]) into the store, which works out what is shown; the views are read from there, and
 //! the engine's [`CalendarNotice`]s say when.
 //!
 //! - `plan`: what is done next, when, and how things stand; every decision, no I/O;
@@ -35,8 +35,8 @@ pub use plan::CalendarStatus;
 
 use std::time::Duration;
 
-use my_mail_model::{CalendarId, ItemChangeId};
-use my_mail_store::ItemEnd;
+use asya_mail_model::{CalendarId, ItemChangeId};
+use asya_mail_store::ItemEnd;
 
 use crate::config::Backoff;
 

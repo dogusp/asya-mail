@@ -5,7 +5,7 @@
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarId, Counting, Day, EventId, EventTime, OccurrenceKey, OccurrenceRow,
     OccurrenceTime, Timestamp,
 };
@@ -241,7 +241,7 @@ fn once(db: Db<'_>, row: &EventRow) -> Result<Option<EventTime>, StoreError> {
         .flatten();
     if row.key.is_empty() {
         let single =
-            series.filter(|root| !matches!(root.event.kind, my_mail_model::EventKind::Series(_)));
+            series.filter(|root| !matches!(root.event.kind, asya_mail_model::EventKind::Series(_)));
         return Ok(single.map(|root| root.event.time));
     }
     let part = shown::part(db, &calendar, row, series.as_ref())?;

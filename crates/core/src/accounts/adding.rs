@@ -7,10 +7,12 @@
 use std::fmt;
 use std::path::PathBuf;
 
-use my_mail_discover::{Address, AddressProblem, Help, Problem, Server, Side, Trouble, split_host};
-use my_mail_model::{AccountId, DavServer, DavServers, Encryption};
-use my_mail_net::{Fingerprint, Host};
-use my_mail_store::Losses;
+use asya_mail_discover::{
+    Address, AddressProblem, Help, Problem, Server, Side, Trouble, split_host,
+};
+use asya_mail_model::{AccountId, DavServer, DavServers, Encryption};
+use asya_mail_net::{Fingerprint, Host};
+use asya_mail_store::Losses;
 use secrecy::zeroize::Zeroize as _;
 use secrecy::{ExposeSecret as _, SecretString};
 
@@ -510,7 +512,7 @@ pub enum GoogleProblem {
         /// For "Details".
         details: String,
     },
-    /// "Your organisation needs to allow my-mail first".
+    /// "Your organisation needs to allow Asya Mail first".
     NeedsAdmin {
         /// The client's id, for the message to the IT team.
         client_id: String,
@@ -657,9 +659,9 @@ pub enum AddingState {
     Saving,
     /// "Unlock your keyring to finish": [`AddingCommand::Continue`].
     KeyringLocked,
-    /// "my-mail needs a keyring".
+    /// "Asya Mail needs a keyring".
     NoKeyring,
-    /// "This account is already in my-mail".
+    /// "This account is already in asya-mail".
     AlreadyAdded {
         /// The account that is here.
         existing: AccountSummary,

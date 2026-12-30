@@ -5,9 +5,9 @@ mod common;
 
 use std::fs;
 
+use asya_mail_import::items::ItemKind;
+use asya_mail_import::{OpenError, ReadError, Record, Source, What};
 use common::{look, now, open, options, put, title};
-use my_mail_import::items::ItemKind;
-use my_mail_import::{OpenError, ReadError, Record, Source, What};
 
 fn event(uid: u32, title: &str) -> String {
     format!(

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Appearance, Mail and Allowed senders (DESIGN §3.18, §3.19) in the dialog, driven through the
@@ -198,7 +198,7 @@ TestCase {
 
     // The core refuses: the switch shows what is, not what was asked.
     function test_a_switch_shows_only_what_the_core_says() {
-        const item = createTemporaryQmlObject('import MyMail; Switch { text: "One" }', testCase)
+        const item = createTemporaryQmlObject('import AsyaMail; Switch { text: "One" }', testCase)
         let asked = 0
         item.toggleRequested.connect((on) => { asked += on ? 1 : 100 })
         mouseClick(item)

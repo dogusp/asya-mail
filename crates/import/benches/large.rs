@@ -1,6 +1,6 @@
 //! Large sources: the first look and every message, timed, with the memory they take.
 //!
-//! `cargo bench -p my-mail-import --bench large`, on Linux: it reads the memory from `/proc`. The files have 2 GB each,
+//! `cargo bench -p asya-mail-import --bench large`, on Linux: it reads the memory from `/proc`. The files have 2 GB each,
 //! or as many as `IMPORT_GB` says, and 300,000 messages, or `IMPORT_MESSAGES`. They are made in the build folder and
 //! deleted at the end. Each is read in a process of its own, so that the memory is that of the import alone; an
 //! Outlook file is read by one more, whose memory is shown beside it.
@@ -17,8 +17,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
 
+use asya_mail_import::{Key, Options, Overview, Source, Step};
 use maker::{Attachment, Coding, Folder, Layout, Message, Val, props, text, ticks};
-use my_mail_import::{Key, Options, Overview, Source, Step};
 
 const DAY: i64 = 1_393_841_520_000;
 
@@ -140,7 +140,7 @@ async fn go(path: PathBuf) -> Result<(), Box<dyn Error>> {
             Step::End(ended) => break ended.take(),
         };
         overview.add(&found);
-        if let my_mail_import::Found::Messages(entries) = found {
+        if let asya_mail_import::Found::Messages(entries) = found {
             keys.extend(entries.iter().map(|entry| entry.key));
         }
     };

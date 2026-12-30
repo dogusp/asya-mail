@@ -9,9 +9,9 @@ mod maker;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
+use asya_mail_import::{Source, Step};
 use common::{DAY, look, options, put};
 use maker::{Coding, File, Folder, LAYOUTS, Message, Val, props, text, ticks};
-use my_mail_import::{Source, Step};
 use proptest::prelude::*;
 
 /// What can be brought in.
@@ -175,7 +175,7 @@ async fn bring(place: PathBuf) -> Out {
     }
     drop(going);
     let seen = look(&mut source).await;
-    let expected = |what: &my_mail_import::What| matches!(what, my_mail_import::What::Aside(_));
+    let expected = |what: &asya_mail_import::What| matches!(what, asya_mail_import::What::Aside(_));
     let mut is_told = !seen.losses.left_out.iter().all(|own| expected(&own.what));
     let mut what = format!("{:?}", seen.losses);
     let mut messages = Vec::new();

@@ -8,8 +8,8 @@ mod common;
 use std::io;
 use std::sync::{Arc, Mutex};
 
-use my_mail_net::{Credential, Host, Reach, TlsClient, Trust};
-use my_mail_smtp::{Connection, Envelope, MessageFacts, Security, Server};
+use asya_mail_net::{Credential, Host, Reach, TlsClient, Trust};
+use asya_mail_smtp::{Connection, Envelope, MessageFacts, Security, Server};
 use tokio::net::TcpListener;
 
 use common::{Act, MESSAGE, Notes, PASSWORD, Script, Talk, USER};

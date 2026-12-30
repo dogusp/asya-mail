@@ -41,7 +41,7 @@ pub struct Inline {
     /// Whether it was encrypted in a way that is too old to be safe.
     pub is_old: bool,
     /// The key the person chose for it, to be remembered as with [`Layers::chosen`](crate::Layers::chosen).
-    pub chosen: Option<my_mail_seal::pgp::Fingerprint>,
+    pub chosen: Option<asya_mail_seal::pgp::Fingerprint>,
 }
 
 impl std::fmt::Debug for Inline {

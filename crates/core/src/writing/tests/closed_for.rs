@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use my_mail_compose::FailureReason;
-use my_mail_store::{DraftRow, DraftText, OwnKeyId, Protection};
+use asya_mail_compose::FailureReason;
+use asya_mail_store::{DraftRow, DraftText, OwnKeyId, Protection};
 
 use super::super::*;
 use super::locks::{self, ANOTHER_PASSPHRASE, PASSPHRASE, another, key};

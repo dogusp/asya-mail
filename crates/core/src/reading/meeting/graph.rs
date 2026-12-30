@@ -1,11 +1,11 @@
 //! Invitations at Microsoft, where Exchange judges them, and what the calendar has at their time.
 
-use my_mail_graph::{
+use asya_mail_graph::{
     CalendarDate, CalendarEvent, EventKind, GraphClient, MeetingMessage, MeetingMessageKind,
     MeetingState, MeetingTime, ResponseState, ShowAs, TimeSpan, conflicts,
 };
-use my_mail_model::Timestamp;
-use my_mail_store::InvitationAnswer;
+use asya_mail_model::Timestamp;
+use asya_mail_store::InvitationAnswer;
 
 use super::{Answer, DAY, Meeting, State, Time, midnight, moment};
 use crate::mail::Mailbox;
@@ -132,7 +132,7 @@ async fn taken<M: Mailbox>(
     // The meeting asked for stands in the calendar itself: it, or a meeting of its series.
     let own = |one: &&CalendarEvent| {
         Some(one.id.as_str()) == event
-            || one.series_id.as_ref().map(my_mail_graph::EventId::as_str) == event
+            || one.series_id.as_ref().map(asya_mail_graph::EventId::as_str) == event
                 && event.is_some()
     };
     let meeting = events.iter().find(own);

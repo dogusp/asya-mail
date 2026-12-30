@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-pictures"
+name = "asya-mail-pictures"
 description = "The pictures of a message: recognised by their bytes, checked for size, and fetched from the web when the user allowed it."
 version.workspace = true
 edition.workspace = true
@@ -9,12 +9,12 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-# Which internet addresses are public: one rule for everything a stranger may make my-mail ask.
-my-mail-model.workspace = true
+# Which internet addresses are public: one rule for everything a stranger may make Asya Mail ask.
+asya-mail-model.workspace = true
 # Which URLs a picture may come from: the sanitiser's own rule, so the two never disagree.
-my-mail-sanitize.workspace = true
+asya-mail-sanitize.workspace = true
 # Only with `test-endpoints`: the guard that ends a test which would reach a real server.
-my-mail-auth = { workspace = true, optional = true }
+asya-mail-auth = { workspace = true, optional = true }
 # rustls with the platform's certificate verifier, as crates/graph; system proxies are honoured.
 reqwest = { workspace = true, features = ["rustls", "http2", "system-proxy"] }
 thiserror.workspace = true
@@ -25,10 +25,10 @@ url.workspace = true
 [features]
 # Tests answer names themselves and trust a certificate of their own (`Fetcher::for_tests`). Off in
 # every build of the app.
-test-endpoints = ["dep:my-mail-auth", "my-mail-auth/test-endpoints"]
+test-endpoints = ["dep:asya-mail-auth", "asya-mail-auth/test-endpoints"]
 
 [dev-dependencies]
-my-mail-pictures = { path = ".", features = ["test-endpoints"] }
+asya-mail-pictures = { path = ".", features = ["test-endpoints"] }
 proptest.workspace = true
 # The fake web server speaks TLS, as every server a picture may come from does. rcgen makes its
 # certificate at run time (no key is kept in the repository); both are rustls's own companions.

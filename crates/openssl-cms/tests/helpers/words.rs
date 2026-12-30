@@ -1,8 +1,8 @@
 //! What the test and its helper say to each other.
 #![allow(unreachable_pub)]
 
-use my_mail_cms_envelope::{ContentHeader, KeyHeader};
-use my_mail_confine::Secret;
+use asya_mail_cms_envelope::{ContentHeader, KeyHeader};
+use asya_mail_confine::Secret;
 use serde::{Deserialize, Serialize};
 
 /// Two kinds of work, for two processes. None has a private key and content.

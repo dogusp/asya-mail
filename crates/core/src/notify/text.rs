@@ -4,7 +4,7 @@
 //! when they are read from the server; what a notification server would read as markup is escaped by
 //! [`super::server`], which knows whether it reads any.
 
-use my_mail_model::{AccountId, Day, MessageId};
+use asya_mail_model::{AccountId, Day, MessageId};
 
 use crate::NotificationContent;
 use crate::agenda::Countdown;

@@ -2,10 +2,10 @@
 
 use std::time::{Duration, Instant};
 
-use my_mail_discover::Problem;
-use my_mail_model::{AccountId, Encryption, FolderRole, ListScope, ListView, MailAction};
-use my_mail_store::{Chosen, Losses, StoreError, WindowStart};
-use my_mail_sync::{Activity, SyncConfig, SyncStatus};
+use asya_mail_discover::Problem;
+use asya_mail_model::{AccountId, Encryption, FolderRole, ListScope, ListView, MailAction};
+use asya_mail_store::{Chosen, Losses, StoreError, WindowStart};
+use asya_mail_sync::{Activity, SyncConfig, SyncStatus};
 use secrecy::ExposeSecret as _;
 use tokio::net::TcpListener;
 use tokio::sync::{mpsc, oneshot};
@@ -187,7 +187,7 @@ async fn an_account_that_was_just_added_gets_its_mail() {
     hub.stop().await;
 }
 
-/// The clients of mail servers write down in the store what they begin: a server without `MOVE` copied a message, the answer was lost, my-mail
+/// The clients of mail servers write down in the store what they begin: a server without `MOVE` copied a message, the answer was lost, Asya Mail
 /// ended, and the user wants the message somewhere else by the next start. It is there once.
 #[tokio::test]
 async fn a_move_that_was_cut_off_leaves_one_message() {
@@ -254,11 +254,11 @@ async fn a_password_that_works_no_longer_is_tried_once() {
     world
         .bench
         .network
-        .send_replace(my_mail_sync::Connectivity::Offline);
+        .send_replace(asya_mail_sync::Connectivity::Offline);
     world
         .bench
         .network
-        .send_replace(my_mail_sync::Connectivity::Online);
+        .send_replace(asya_mail_sync::Connectivity::Online);
     world.bench.quiet().await;
     assert_eq!(fake.state().sign_ins, before + 1);
     hub.stop().await;

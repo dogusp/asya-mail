@@ -10,10 +10,10 @@
 use std::fmt;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use my_mail_auth::Tenant;
-use my_mail_discover::Provider;
-use my_mail_model::{Account, AccountId, AccountKind, AppRegistration, ClientId, Identity};
-use my_mail_net::Host;
+use asya_mail_auth::Tenant;
+use asya_mail_discover::Provider;
+use asya_mail_model::{Account, AccountId, AccountKind, AppRegistration, ClientId, Identity};
+use asya_mail_net::Host;
 
 /// What removing an account would lose for good: what only this computer has of it. The rest is on the
 /// server.
@@ -46,7 +46,7 @@ impl RemovalFacts {
 /// One account as the interface lists it (Settings → Accounts, the folder pane).
 #[derive(Clone, PartialEq, Eq)]
 pub struct AccountSummary {
-    /// my-mail's id for the account; commands name the account by it.
+    /// Asya Mail's id for the account; commands name the account by it.
     pub id: AccountId,
     /// The name to show; empty when the provider gave none (show the address alone then).
     pub display_name: String,
@@ -68,7 +68,7 @@ pub struct AccountSummary {
 }
 
 impl AccountSummary {
-    /// The provider whose mail server it is, if my-mail knows it.
+    /// The provider whose mail server it is, if Asya Mail knows it.
     #[must_use]
     pub fn provider(&self) -> Option<Provider> {
         Provider::of_incoming(self.server.as_deref()?)
@@ -157,7 +157,7 @@ impl SignInAttempt {
 /// Which app registration a new sign-in uses.
 #[derive(Clone, PartialEq, Eq)]
 pub enum SignInTarget {
-    /// my-mail's own registration ("Add a Microsoft account").
+    /// Asya Mail's own registration ("Add a Microsoft account").
     Ours,
     /// The organisation's own registration, as the user typed it ("Your IT team registered its
     /// own app?"): an application (client) id and a directory (tenant) id or domain.
@@ -278,7 +278,7 @@ pub enum SignInState {
     /// again if still locked) or [`Command::CancelSignIn`](crate::Command::CancelSignIn) (drops
     /// it).
     KeyringLocked,
-    /// State 10, "my-mail needs a keyring": nothing was kept; the user signs in again after
+    /// State 10, "Asya Mail needs a keyring": nothing was kept; the user signs in again after
     /// starting one.
     NoKeyring,
     /// The sign-in ended without an account.
@@ -312,7 +312,7 @@ pub enum SignInFailure {
     InvalidRegistration(RegistrationProblems),
     /// State 4, "Sign-in was cancelled": the user cancelled on Microsoft's page.
     Cancelled,
-    /// State 5, "This account is already in my-mail".
+    /// State 5, "This account is already in asya-mail".
     AlreadyAdded {
         /// The account that is already here ("Go to it").
         existing: AccountSummary,
@@ -320,7 +320,7 @@ pub enum SignInFailure {
     /// State 6, "You're offline": Microsoft could not be reached.
     Offline {
         /// The sign-in starts again by itself, once, when the desktop's network monitor says the
-        /// connection is back: the card says "my-mail tries again by itself when the connection
+        /// connection is back: the card says "Asya Mail tries again by itself when the connection
         /// is back". `false` when nothing will (no network monitor portal, or this was the
         /// repetition already): the card offers "Try again" only. While it is `true`, the retry
         /// stays armed until [`Command::CancelSignIn`](crate::Command::CancelSignIn) or another
@@ -337,7 +337,7 @@ pub enum SignInFailure {
         /// Everything Microsoft said, for the IT team.
         details: String,
     },
-    /// "Your organisation needs to approve my-mail first", with the message for the IT team.
+    /// "Your organisation needs to approve Asya Mail first", with the message for the IT team.
     AdminApprovalNeeded {
         /// The application (client) id the administrator approves, for the message.
         client_id: String,
@@ -444,13 +444,13 @@ pub enum KeyringState {
     /// They can: no bar.
     #[default]
     Open,
-    /// my-mail was updated, and the system asks the user whether the new version may read them: macOS only. The card "macOS will ask for your
+    /// Asya Mail was updated, and the system asks the user whether the new version may read them: macOS only. The card "macOS will ask for your
     /// password" (`docs/DESIGN.md` §3.46) comes first. "Continue" is [`Command::UnlockKeyring`](crate::Command::UnlockKeyring), which brings
     /// the system's question up, and "Not now" [`Command::LeaveKeyring`](crate::Command::LeaveKeyring).
     NewVersion,
     /// The keyring is locked: "Unlock…" is [`Command::UnlockKeyring`](crate::Command::UnlockKeyring).
     Locked,
-    /// The user pressed "Unlock…" and it is locked still. my-mail doesn't ask again by itself.
+    /// The user pressed "Unlock…" and it is locked still. Asya Mail doesn't ask again by itself.
     StillLocked,
     /// No keyring runs, which happens on Linux only: "Try again" is
     /// [`Command::UnlockKeyring`](crate::Command::UnlockKeyring) too.
@@ -479,7 +479,7 @@ impl fmt::Debug for AccountsProblem {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{DisplayName, IdentityKey, TenantId, Timestamp};
+    use asya_mail_model::{DisplayName, IdentityKey, TenantId, Timestamp};
     use proptest::prelude::*;
 
     use super::*;
@@ -494,8 +494,8 @@ mod tests {
             .into(),
             address: address.parse().unwrap(),
             display_name: DisplayName::new(name),
-            registration: AppRegistration::MyMail,
-            access: my_mail_model::MailAccess::Graph,
+            registration: AppRegistration::AsyaMail,
+            access: asya_mail_model::MailAccess::Graph,
             added_at: Timestamp::from_unix_millis(0),
             position: 0,
             removal_pending: false,

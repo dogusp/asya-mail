@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The whole of an event (DESIGN §3.28): in its own window with the people beside it, and beside the agenda (§3.15) with the people
 // under it. The core (`details`) writes everything and says what can be done. The titles, names and words are what others wrote:

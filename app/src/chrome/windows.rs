@@ -1,7 +1,7 @@
 //! Windows: the shadow, the corners, the snap layouts and the window's menu (DESIGN §3.45).
 
-use my_mail_core::Task;
-use my_mail_system::title_bar::{self, Button};
+use asya_mail_core::Task;
+use asya_mail_system::title_bar::{self, Button};
 
 use super::{Dressed, Told};
 
@@ -56,7 +56,7 @@ pub(crate) fn place_maximise(window: u64, [left, top, width, height]: [i32; 4]) 
 
 /// The taskbar puts our windows under the icon of the Start menu.
 pub(crate) fn name_program() {
-    if let Err(error) = my_mail_system::taskbar::name_program(crate::APP_ID) {
+    if let Err(error) = asya_mail_system::taskbar::name_program(crate::APP_ID) {
         tracing::warn!(%error, "the taskbar has another name for Asya Mail");
     }
 }
@@ -69,7 +69,7 @@ pub(crate) fn started() {
     let written = std::thread::Builder::new()
         .name("taskbar".to_owned())
         .spawn(move || {
-            if let Err(error) = my_mail_system::taskbar::set_tasks(crate::APP_ID, &tasks) {
+            if let Err(error) = asya_mail_system::taskbar::set_tasks(crate::APP_ID, &tasks) {
                 tracing::warn!(%error, "the icon in the taskbar has no tasks");
             }
         });

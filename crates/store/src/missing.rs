@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use my_mail_model::{FolderId, ServerId, Timestamp};
+use asya_mail_model::{FolderId, ServerId, Timestamp};
 use rusqlite::{Connection, params};
 
 use crate::StoreError;

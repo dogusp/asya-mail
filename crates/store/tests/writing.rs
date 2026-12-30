@@ -10,12 +10,12 @@ use std::io::Read as _;
 use std::path::PathBuf;
 use std::process::Command;
 
+use asya_mail_model::{SafeFileName, Timestamp};
+use asya_mail_store::{NewDraft, NewDraftFile, OutboxRow, Store};
 use common::new_account;
-use my_mail_model::{SafeFileName, Timestamp};
-use my_mail_store::{NewDraft, NewDraftFile, OutboxRow, Store};
 
 /// Set in the child: the directory of the database it works on.
-const CHILD: &str = "MY_MAIL_STORE_WRITING_CHILD";
+const CHILD: &str = "ASYA_MAIL_STORE_WRITING_CHILD";
 
 #[tokio::test]
 async fn writing_child() {
@@ -73,7 +73,7 @@ async fn writing_child() {
 #[tokio::test]
 async fn what_was_written_survives_a_crash() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let status = Command::new(std::env::current_exe().unwrap())
         .args([
             "--exact",

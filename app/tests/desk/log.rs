@@ -149,7 +149,7 @@ impl Log {
         self.expect(&format!("focus moved item={item} "));
     }
 
-    /// As [`Self::focus`], for a button that sends, deletes, answers or confirms and that my-mail itself gave the keyboard to: for a
+    /// As [`Self::focus`], for a button that sends, deletes, answers or confirms and that Asya Mail itself gave the keyboard to: for a
     /// quarter of a second (`KeyHold.gap`) it takes no press, as that was meant for what was there before. A test that presses it waits as
     /// long, with room to spare.
     pub(crate) fn focus_and_rest(&mut self, item: &str) {
@@ -168,7 +168,7 @@ impl Log {
     }
 
     /// Nothing secret or personal reached the log: no token, no authorisation code, no ID token
-    /// (a JWT's header starts `eyJ`), no person's name or address (`MY_MAIL_DEBUG` is on: debug
+    /// (a JWT's header starts `eyJ`), no person's name or address (`ASYA_MAIL_DEBUG` is on: debug
     /// lines included).
     pub(crate) fn assert_log_keeps_secrets(&mut self) {
         self.drain();

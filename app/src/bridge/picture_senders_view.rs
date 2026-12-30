@@ -1,7 +1,7 @@
 //! The senders whose pictures are always shown (DESIGN §3.19). Plain Rust, tested without Qt. Names and
 //! addresses are what others wrote.
 
-use my_mail_core::{AllowedSender, Command, ReadingCommand, initials};
+use asya_mail_core::{AllowedSender, Command, ReadingCommand, initials};
 
 use super::reading_view::{Notice, Offer};
 use super::when::Calendar;
@@ -118,8 +118,8 @@ impl SendersView {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::Timestamp;
-    use my_mail_model::{ClaimedAddress, DisplayName};
+    use asya_mail_core::Timestamp;
+    use asya_mail_model::{ClaimedAddress, DisplayName};
 
     use super::super::when::tests::{NOW, calendar};
     use super::*;

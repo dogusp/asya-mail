@@ -9,15 +9,15 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarCommand, CalendarEvent, OpenedCalendar, SharedAct, SharedAnswer, SharedCannot,
     SharingAccount,
 };
-use my_mail_core::contacts::{ContactsCommand, ContactsEvent, Directory, Found};
-use my_mail_core::writing::{
+use asya_mail_core::contacts::{ContactsCommand, ContactsEvent, Directory, Found};
+use asya_mail_core::writing::{
     RecipientEntry, RecipientList, Suggestion, WritingCommand, WritingEvent,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountPermissions, AccountSummary, CalendarId, Command, Event, Permission,
     PermissionState, Recipient, SignInAttempt, SignInFailure, SignInState, address_key,
 };

@@ -2,7 +2,7 @@
 //! runtime's threads.
 //!
 //! - All of an export goes into a new folder of its own, which only the user can enter. What is there is never written over.
-//! - A file has its name only when it is whole and on the disk. Until then it ends with `.part`, or is called `.my-mail-….part`.
+//! - A file has its name only when it is whole and on the disk. Until then it ends with `.part`, or is called `.asya-mail-….part`.
 //! - After a restart, or a disk that was taken away, a mailbox file is cut back to where it was safe.
 
 use std::fs::{self, File, OpenOptions};
@@ -11,10 +11,10 @@ use std::io::{self, BufReader, BufWriter, ErrorKind, Read, Seek as _, SeekFrom, 
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
-use my_mail_mime::{MboxError, MboxWriter};
-use my_mail_model::Timestamp;
-use my_mail_system::private::{self, Readers};
-use my_mail_system::replace;
+use asya_mail_mime::{MboxError, MboxWriter};
+use asya_mail_model::Timestamp;
+use asya_mail_system::private::{self, Readers};
+use asya_mail_system::replace;
 use tokio::io::AsyncWriteExt as _;
 use tokio::runtime::Handle;
 use tokio::sync::watch;
@@ -158,7 +158,7 @@ pub(super) fn new_folder(place: &Path, name: &str) -> io::Result<PathBuf> {
 
 /// Where a message lies until it is in its place.
 pub(super) fn message_part(root: &Path, item: i64) -> PathBuf {
-    root.join(format!(".my-mail-{item}{PART}"))
+    root.join(format!(".asya-mail-{item}{PART}"))
 }
 
 /// The messages an earlier run left in `root`, by their number in the export.
@@ -168,7 +168,7 @@ pub(super) fn left(root: &Path) -> io::Result<Vec<(i64, PathBuf)>> {
         let entry = entry?;
         let name = entry.file_name();
         let item = name.to_str().and_then(|name| {
-            let number = name.strip_prefix(".my-mail-")?.strip_suffix(PART)?;
+            let number = name.strip_prefix(".asya-mail-")?.strip_suffix(PART)?;
             number.parse().ok()
         });
         if let Some(item) = item {
@@ -219,7 +219,7 @@ pub(super) fn named<'a>(
     all.take_while(|path| is_there(path))
 }
 
-/// Whether a file with one of the names of `stem` and `ending` in `folder` is `part` in every byte: my-mail was ended after it had put it there
+/// Whether a file with one of the names of `stem` and `ending` in `folder` is `part` in every byte: Asya Mail was ended after it had put it there
 /// and before that was written down.
 pub(super) fn is_put(part: &Path, folder: &Path, stem: &str, ending: &str) -> io::Result<bool> {
     for there in named(folder, stem, ending) {
@@ -500,7 +500,7 @@ impl Mailbox {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_mime::MboxReader;
+    use asya_mail_mime::MboxReader;
 
     use super::*;
 
@@ -617,7 +617,7 @@ mod tests {
                 .ends_with("Offer 3.eml")
         );
         assert_eq!(fs::read(root.join("Offer.eml")).unwrap(), b"of the user");
-        // my-mail was ended before it wrote that down.
+        // Asya Mail was ended before it wrote that down.
         new_part(&part).unwrap().write_all(b"message").unwrap();
         assert!(is_put(&part, root, "Offer", ".eml").unwrap());
         new_part(&part).unwrap().write_all(b"another").unwrap();
@@ -652,9 +652,9 @@ mod tests {
         fs::write(root.join("Offer.eml"), "of the user").unwrap();
         let part = message_part(root, 7);
         new_part(&part).unwrap().write_all(b"message").unwrap();
-        // my-mail can end, or the stick be pulled out, wherever this fails: then nothing has a name that a file is to get.
+        // Asya Mail can end, or the stick be pulled out, wherever this fails: then nothing has a name that a file is to get.
         let gone = |_: &Path, _: &Path| {
-            assert_eq!(names(root), [".my-mail-7.part", "Offer.eml"]);
+            assert_eq!(names(root), [".asya-mail-7.part", "Offer.eml"]);
             fs::rename(&part, root.join("aside")).unwrap();
             Err(ErrorKind::Unsupported.into())
         };

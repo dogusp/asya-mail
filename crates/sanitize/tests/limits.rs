@@ -8,8 +8,8 @@ mod shapes;
 
 use std::time::{Duration, Instant};
 
+use asya_mail_sanitize::{Limits, LimitsReached, Policy, sanitize};
 use common::{check_any, check_with};
-use my_mail_sanitize::{Limits, LimitsReached, Policy, sanitize};
 
 fn policy(change: impl FnOnce(&mut Limits)) -> Policy {
     let mut policy = Policy::default();
@@ -21,7 +21,7 @@ fn policy(change: impl FnOnce(&mut Limits)) -> Policy {
 fn a_long_message_is_cut_at_a_character() {
     let policy = policy(|limits| limits.max_input_bytes = 7);
     let result = sanitize("<p>aéé", &policy);
-    assert_eq!(result.body(), "<my-mail-body><p>aé</p></my-mail-body>");
+    assert_eq!(result.body(), "<asya-mail-body><p>aé</p></asya-mail-body>");
     assert!(result.report().limits.input);
     let result = sanitize("<p>aé", &policy);
     assert_eq!(result.report().limits, LimitsReached::default());
@@ -39,7 +39,7 @@ fn the_result_is_cut_and_closed() {
     );
     assert!(result.report().limits.output);
     assert!(
-        result.body().ends_with("&lt;</b></div></my-mail-body>"),
+        result.body().ends_with("&lt;</b></div></asya-mail-body>"),
         "{}",
         result.body()
     );
@@ -49,9 +49,9 @@ fn the_result_is_cut_and_closed() {
         &format!("<p>a</p><p title={0} class={0}>b", "x".repeat(100)),
         &policy,
     );
-    assert_eq!(result.body(), "<my-mail-body><p>a</p></my-mail-body>");
+    assert_eq!(result.body(), "<asya-mail-body><p>a</p></asya-mail-body>");
     let result = check_with(&format!("<body class={}>b", "x".repeat(100)), &policy);
-    assert_eq!(result.body(), "<my-mail-body>b</my-mail-body>");
+    assert_eq!(result.body(), "<asya-mail-body>b</asya-mail-body>");
     assert!(result.report().limits.output);
 }
 
@@ -61,7 +61,7 @@ fn elements_are_counted_and_the_rest_left_out() {
     let result = check_with(&"<p>x</p>".repeat(10), &policy);
     assert_eq!(
         result.body(),
-        format!("<my-mail-body>{}</my-mail-body>", "<p>x</p>".repeat(3))
+        format!("<asya-mail-body>{}</asya-mail-body>", "<p>x</p>".repeat(3))
     );
     assert!(result.report().limits.elements);
 }
@@ -72,7 +72,7 @@ fn deep_nesting_loses_its_markup_and_keeps_its_text() {
     let result = check_with("<div><div><div><div><i>a<br>b</i></div>c", &policy);
     assert_eq!(
         result.body(),
-        "<my-mail-body><div><div><div>a<br>bc</div></div></div></my-mail-body>"
+        "<asya-mail-body><div><div><div>a<br>bc</div></div></div></asya-mail-body>"
     );
     assert!(result.report().limits.depth);
     assert!(!result.report().limits.text_is_missing());
@@ -137,6 +137,6 @@ fn a_hostile_message_of_the_largest_size_is_finished() {
     let pairs = format!("{}{}", "<span>".repeat(520), "<p></p>x".repeat(900_000));
     let result = sanitize(&pairs, &Policy::default());
     assert!(result.report().limits.markup);
-    assert!(result.body().starts_with("<my-mail-body>x<br>x<br>"));
+    assert!(result.body().starts_with("<asya-mail-body>x<br>x<br>"));
     assert!(start.elapsed() < Duration::from_secs(120));
 }

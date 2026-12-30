@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-cms-envelope"
+name = "asya-mail-cms-envelope"
 description = "The outside of an S/MIME encrypted message: read strictly, written again, and never decrypted here."
 version.workspace = true
 edition.workspace = true

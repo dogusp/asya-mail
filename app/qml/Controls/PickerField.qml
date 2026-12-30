@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The search field of a panel or a sheet (DESIGN §3.13): 32 tall, `window` fill, 1 px `border`,
 // radius 6, a 14 px search icon and 14 px text (13 with `small`). It keeps the focus while the

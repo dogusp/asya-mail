@@ -1,4 +1,4 @@
-//! Files as other computers, backups and a second my-mail leave them: what a reviewer tried against the rule of the bringings-in.
+//! Files as other computers, backups and a second Asya Mail leave them: what a reviewer tried against the rule of the bringings-in.
 
 use super::super::records::Found;
 use super::damage::withdrawal;
@@ -89,9 +89,9 @@ async fn a_word_against_nobody_knows_which_key_is_kept() {
     let aside = world.store.damaged_files().await.unwrap();
     assert!(aside.len() == 1 && std::fs::read(&aside[0]).unwrap() == brought);
 }
-/// Removed while a second my-mail reads.
+/// Removed while a second Asya Mail reads.
 #[tokio::test(flavor = "multi_thread")]
-async fn a_key_removed_while_another_my_mail_has_it_open_is_gone_after_the_next_start() {
+async fn a_key_removed_while_another_asya_mail_has_it_open_is_gone_after_the_next_start() {
     let mut world = World::new().await;
     asked(&world.store, FIRST).await;
     asked(&world.store, SECOND).await;
@@ -115,7 +115,7 @@ async fn a_key_removed_while_another_my_mail_has_it_open_is_gone_after_the_next_
 async fn nobody_else_reads_the_folder_whatever_rights_it_came_with() {
     use std::os::unix::fs::PermissionsExt as _;
     let root = tempfile::tempdir().unwrap();
-    let data = root.path().join("my-mail");
+    let data = root.path().join("asya-mail");
     std::fs::create_dir(&data).unwrap();
     std::fs::set_permissions(&data, std::fs::Permissions::from_mode(0o777)).unwrap();
     let mode = |path: &Path| std::fs::metadata(path).unwrap().permissions().mode() & 0o777;

@@ -8,7 +8,7 @@
 
 use std::borrow::Cow;
 
-use my_mail_model::{EmailAddress, is_default_ignorable};
+use asya_mail_model::{EmailAddress, is_default_ignorable};
 use percent_encoding::percent_decode_str;
 
 use crate::recipient::RecipientEntry;
@@ -596,7 +596,7 @@ fn address_of(text: &str) -> Option<&str> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{MAX_DISPLAY_NAME_CHARS, ParseAddressError};
+    use asya_mail_model::{MAX_DISPLAY_NAME_CHARS, ParseAddressError};
     use proptest::prelude::*;
 
     use super::*;

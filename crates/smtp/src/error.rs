@@ -6,9 +6,9 @@
 use std::error::Error;
 use std::io;
 
-use my_mail_model::EmailAddress;
-use my_mail_net::NetError;
-use my_mail_net::sasl::SaslError;
+use asya_mail_model::EmailAddress;
+use asya_mail_net::NetError;
+use asya_mail_net::sasl::SaslError;
 
 use crate::content::BadMessage;
 use crate::reply::Reply;

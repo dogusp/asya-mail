@@ -1,8 +1,8 @@
 //! What is asked of Google by itself: one event, and others' busy times.
 
-use my_mail_gmail::AccessTokens;
-use my_mail_google::{EventId, FreeBusy};
-use my_mail_model::{EmailAddress, EventNews, RemoteId, ShowAs};
+use asya_mail_gmail::AccessTokens;
+use asya_mail_google::{EventId, FreeBusy};
+use asya_mail_model::{EmailAddress, EventNews, RemoteId, ShowAs};
 
 use super::{Google, calendar_id, read};
 use crate::calendar::Span;

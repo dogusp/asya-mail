@@ -5,7 +5,7 @@
 //! decision for every table is in the tests below and, with its reasons, in `docs/ARCHITECTURE.md` §9.2: a
 //! new table fails a test until somebody has decided about it.
 
-use my_mail_model::{AccountId, DraftId};
+use asya_mail_model::{AccountId, DraftId};
 
 use crate::actions::steps;
 use crate::db::Db;
@@ -117,7 +117,7 @@ fn snoozed(db: Db<'_>, account: &str) -> Result<u32, StoreError> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{MessageId, Timestamp};
+    use asya_mail_model::{MessageId, Timestamp};
 
     use super::*;
     use crate::testing::{add_account, database, path};

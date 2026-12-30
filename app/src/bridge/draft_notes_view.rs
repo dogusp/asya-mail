@@ -1,15 +1,15 @@
 //! What is said over the text of a mail being written (ARCHITECTURE §9.13; DESIGN §3.23, §3.24): that it is
-//! from before my-mail stopped, that another device changed it too, that a link wanted to attach a file.
+//! from before Asya Mail stopped, that another device changed it too, that a link wanted to attach a file.
 //! Plain Rust, tested without Qt; the notes themselves are kept with the mail (`writing_desk.rs`).
 
-use my_mail_core::Timestamp;
+use asya_mail_core::Timestamp;
 
 use super::when::Calendar;
 
 /// The notes of one mail.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub(crate) struct Notes {
-    /// It was open when my-mail stopped, then.
+    /// It was open when Asya Mail stopped, then.
     pub(crate) recovered: Option<Timestamp>,
     /// Another device changed it too.
     pub(crate) other: Option<Changed>,

@@ -6,12 +6,12 @@
 //! - **By a button** what nobody can tell for certain. What speaks against its sender has none.
 //! - **From junk and from the bin** nothing, neither way.
 
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Answer as Said, FromAttendee, Ignored, Method, SentBy, Series, Update, Verdict,
 };
-use my_mail_model::{Mailbox as Person, Timestamp};
-use my_mail_provider::sender_check::SenderCheck;
-use my_mail_store::InvitationAnswer;
+use asya_mail_model::{Mailbox as Person, Timestamp};
+use asya_mail_provider::sender_check::SenderCheck;
+use asya_mail_store::InvitationAnswer;
 use serde::{Deserialize, Serialize};
 
 use super::{ByMail, Held, InMail, Judging, person};
@@ -61,15 +61,15 @@ pub(in crate::reading) struct Delegate {
 }
 
 impl Delegate {
-    pub(in crate::reading) fn of(one: &my_mail_ical::Delegate) -> Option<Self> {
+    pub(in crate::reading) fn of(one: &asya_mail_ical::Delegate) -> Option<Self> {
         Some(Self {
             who: one.who.email()?,
             them: one.them.email()?,
         })
     }
 
-    pub(in crate::reading) fn read(&self) -> my_mail_ical::Delegate {
-        my_mail_ical::Delegate {
+    pub(in crate::reading) fn read(&self) -> asya_mail_ical::Delegate {
+        asya_mail_ical::Delegate {
             who: Address::mailbox(&self.who),
             them: Address::mailbox(&self.them),
         }
@@ -105,7 +105,7 @@ impl ByMail {
     pub(in crate::reading) fn text(&self) -> Option<&str> {
         let is_it = |part: &&(String, String)| {
             let one = std::iter::once((part.0.as_str(), part.1.as_bytes()));
-            matches!(my_mail_ical::Message::of_mail(one), InMail::One(_))
+            matches!(asya_mail_ical::Message::of_mail(one), InMail::One(_))
         };
         self.parts.iter().find(is_it).map(|(_, text)| text.as_str())
     }

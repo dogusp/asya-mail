@@ -1,10 +1,10 @@
 //! Times between the model, which knows a day, a clock and its zone, and the forms the clients have for them.
 
+use asya_mail_graph::{CalendarDate, WallTime, Zone};
+use asya_mail_ical::{CalendarTime, InstanceId, ZoneSource, Zones, zone_named};
+use asya_mail_model::{Clock, Day, EventTime, LocalTime, OccurrenceKey, Timestamp};
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::TimeZone;
-use my_mail_graph::{CalendarDate, WallTime, Zone};
-use my_mail_ical::{CalendarTime, InstanceId, ZoneSource, Zones, zone_named};
-use my_mail_model::{Clock, Day, EventTime, LocalTime, OccurrenceKey, Timestamp};
 
 use super::error::Refusal;
 
@@ -264,15 +264,15 @@ fn wall_time(at: LocalTime, clock: &Clock) -> Option<WallTime> {
 pub(super) fn graph_time(
     time: &EventTime,
     days_of: &str,
-) -> Result<my_mail_graph::EventTime, Refusal> {
+) -> Result<asya_mail_graph::EventTime, Refusal> {
     let time = match time {
         EventTime::Timed { start, end } => wall_time(start.0, &start.1)
             .zip(wall_time(end.0, &end.1))
-            .map(|(start, end)| my_mail_graph::EventTime::Timed { start, end }),
+            .map(|(start, end)| asya_mail_graph::EventTime::Timed { start, end }),
         EventTime::AllDay { first, until } => {
             graph_date(*first)
                 .zip(graph_date(*until))
-                .map(|(first, until)| my_mail_graph::EventTime::AllDay {
+                .map(|(first, until)| asya_mail_graph::EventTime::AllDay {
                     first,
                     until,
                     zone: days_of.to_owned(),
@@ -462,7 +462,7 @@ mod tests {
     #[test]
     fn microsoft_gets_the_names_it_knows() {
         let (time, _) = both("20261215T094800", Some("Europe/Berlin"));
-        let my_mail_graph::EventTime::Timed { start, .. } = graph_time(&time, "UTC").unwrap()
+        let asya_mail_graph::EventTime::Timed { start, .. } = graph_time(&time, "UTC").unwrap()
         else {
             panic!("a timed event");
         };

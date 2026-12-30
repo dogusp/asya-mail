@@ -4,8 +4,8 @@
 
 use std::time::Duration;
 
-use my_mail_gmail::fake::{FakeGmail, FakeTokens};
-use my_mail_gmail::{GmailClient, GmailConfig, RetryPolicy};
+use asya_mail_gmail::fake::{FakeGmail, FakeTokens};
+use asya_mail_gmail::{GmailClient, GmailConfig, RetryPolicy};
 
 /// Retries that a test does not have to wait for.
 pub(crate) fn quick() -> RetryPolicy {

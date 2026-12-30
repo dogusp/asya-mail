@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // When: flagging with a date and snoozing (DESIGN §3.13). First a menu whose lines say exactly
 // when each is, then, for "Choose a date…", a month to pick the day in, with a time when snoozing.

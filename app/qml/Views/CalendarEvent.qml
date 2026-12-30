@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Shapes
-import MyMail
+import AsyaMail
 
 // An event in the calendar's views (DESIGN §3.27, "An event in the grid"): among the hours (`Block`), across its days (`Bar`) or as
 // a line of a month (`Line`). The colour says whose it is and the form how its time is meant; what a screen reader hears is

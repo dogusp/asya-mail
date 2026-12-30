@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The frame of a window of the calendar (DESIGN §3.28, §3.29), as a message's and the writing window have it: our title bar with its
 // words in the middle, or the desktop's. What is in it is its `default` content.

@@ -8,7 +8,7 @@
 //!
 //! **Everything goes out at once.** Saving a meeting with people in Graph sends its invitations, changing it
 //! sends an update, deleting it sends a cancellation. There is no draft on the server: the 10 seconds of "Undo"
-//! and an unfinished event live in my-mail.
+//! and an unfinished event live in Asya Mail.
 //!
 //! **When the answer is lost**, nothing is sent again by itself:
 //!
@@ -24,7 +24,7 @@
 //! [`CHECK_HOLDS`](crate::CHECK_HOLDS) of that or not at all. An answer that came in meanwhile changes the key
 //! too; it is no reason to stop.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::{Value, json};
 
 use super::draft::{EventChanges, EventDraft, TransactionId, has_link, moments, with_own_words};

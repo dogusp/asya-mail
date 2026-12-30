@@ -4,13 +4,13 @@
 use core::pin::Pin;
 use std::collections::VecDeque;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Act, CalendarEvent, EventDraft, EventTime, EventWish, ListedCalendar, Quick, Wall, on_the_wall,
     read_title,
 };
-use my_mail_core::{CalendarId, CalendarTime, Command, Event, OccurrenceTime, Timestamp};
+use asya_mail_core::{CalendarId, CalendarTime, Command, Event, OccurrenceTime, Timestamp};
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QString, QVariant};
 
 use super::agenda_text;
 use super::calendar_change::About;

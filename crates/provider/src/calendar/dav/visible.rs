@@ -1,21 +1,21 @@
 //! Whether what a server made of a change looks to the user as they wished it.
 //!
 //! A server may write a file in its own way: it leaves out a line it has no use for, or adds a word to a guest's. Whether every line
-//! that was sent is there ([`EventSaved::is_as_wished`](my_mail_model::EventSaved::is_as_wished)) is what later changes go by. The user is
+//! that was sent is there ([`EventSaved::is_as_wished`](asya_mail_model::EventSaved::is_as_wished)) is what later changes go by. The user is
 //! only told of what they can see: the title, the time and how it repeats, the place, the words about it, the people and what they are to
 //! it, the reminders, how it shows them, who may see it, the categories, the link and the files.
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use jiff::tz::TimeZone;
-use my_mail_dav::Item;
-use my_mail_ical::{Calendar, Event, Message, Method, Series};
-use my_mail_model::{
+use asya_mail_dav::Item;
+use asya_mail_ical::{Calendar, Event, Message, Method, Series};
+use asya_mail_model::{
     AttendeeKind, CameByMail, EventCall, EventDraft, EventKind, EventNews, EventRecord, EventSeen,
     EventWish, EventWork, Kept, NewItemKey, OccurrenceKey, Reminder, Reminders, RemoteId, Repeats,
     Reply,
 };
-use my_mail_sanitize::{Policy, sanitize};
+use asya_mail_sanitize::{Policy, sanitize};
+use jiff::tz::TimeZone;
 
 use super::{Reader, Writer, read_item, remote_id};
 use crate::calendar::{moving, times};

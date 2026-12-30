@@ -1,14 +1,14 @@
 //! Signs a test account in for the live tests and keeps its refresh token in the Secret Service
 //! as a live-test credential (`purpose=live-test`, `slot=work|personal`), apart from every real
-//! account. The live tests (`MY_MAIL_LIVE=1 cargo test -p my-mail-auth -- --ignored`) load it from
+//! account. The live tests (`ASYA_MAIL_LIVE=1 cargo test -p asya-mail-auth -- --ignored`) load it from
 //! there.
 //!
 //! ```text
-//! cargo run -p my-mail-auth --example live-sign-in -- work
-//! cargo run -p my-mail-auth --example live-sign-in -- personal
+//! cargo run -p asya-mail-auth --example live-sign-in -- work
+//! cargo run -p asya-mail-auth --example live-sign-in -- personal
 //! ```
 //!
-//! It signs in with my-mail's own registration through the real Microsoft identity platform, opens
+//! It signs in with Asya Mail's own registration through the real Microsoft identity platform, opens
 //! the sign-in page in the browser, on Linux through the freedesktop `OpenURI` portal (no process is
 //! started; if that fails, open the printed address yourself) and waits until the browser comes back, or
 //! Ctrl+C. Use the test accounts only. Nothing it prints names the account or holds a token.
@@ -18,11 +18,11 @@
 use std::fmt::Write as _;
 use std::process::ExitCode;
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AuthConfig, AuthError, Authenticator, CredentialStore, LiveTestSlot, SignInRegistration,
     SignInRequest,
 };
-use my_mail_model::AccountKind;
+use asya_mail_model::AccountKind;
 
 /// The error, its codes and Microsoft's request ids; never Microsoft's description, which can
 /// name the account.
@@ -49,8 +49,8 @@ fn describe(error: &AuthError) -> String {
 /// Asks the system to open `uri` in the user's browser.
 #[cfg(any(windows, target_os = "macos"))]
 #[allow(clippy::unused_async, reason = "the same on every system")]
-async fn open_in_browser(uri: &str) -> Result<(), my_mail_system::opener::OpenError> {
-    my_mail_system::opener::open_link(uri)
+async fn open_in_browser(uri: &str) -> Result<(), asya_mail_system::opener::OpenError> {
+    asya_mail_system::opener::open_link(uri)
 }
 
 /// Asks the `OpenURI` portal to open `uri` in the user's browser.

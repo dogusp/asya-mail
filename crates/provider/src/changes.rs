@@ -1,8 +1,8 @@
 //! What came of the changes that were sent. What is to be sent, and what is reported of each, are the store's words
-//! ([`my_mail_store::Work`]): its queue decides, and a client only does.
+//! ([`asya_mail_store::Work`]): its queue decides, and a client only does.
 
-use my_mail_model::ServerId;
-use my_mail_store::{
+use asya_mail_model::ServerId;
+use asya_mail_store::{
     Answer, CategoryResult, DeletionResult, FolderResult, MessageWork, RemoteCategory, Sent,
 };
 

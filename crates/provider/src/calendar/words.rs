@@ -1,13 +1,13 @@
 //! The states of an event between the model and `crates/ical`, whose words Google's client and that for `CalDAV` share.
 
-use my_mail_ical::{Address, Attendee, Class, Role};
-use my_mail_model::{
+use asya_mail_ical::{Address, Attendee, Class, Role};
+use asya_mail_model::{
     Answer, AttendeeKind, ClaimedAddress, DisplayName, EmailAddress, Invited, Invitee, Mailbox,
     Privacy, Reminder, ReminderAt, Reminders, ShowAs,
 };
 
-pub(super) const fn show_as(said: my_mail_ical::ShowAs) -> ShowAs {
-    use my_mail_ical::ShowAs as Ical;
+pub(super) const fn show_as(said: asya_mail_ical::ShowAs) -> ShowAs {
+    use asya_mail_ical::ShowAs as Ical;
     match said {
         Ical::Busy => ShowAs::Busy,
         Ical::Free => ShowAs::Free,
@@ -17,8 +17,8 @@ pub(super) const fn show_as(said: my_mail_ical::ShowAs) -> ShowAs {
     }
 }
 
-pub(super) const fn to_show_as(wished: ShowAs) -> my_mail_ical::ShowAs {
-    use my_mail_ical::ShowAs as Ical;
+pub(super) const fn to_show_as(wished: ShowAs) -> asya_mail_ical::ShowAs {
+    use asya_mail_ical::ShowAs as Ical;
     match wished {
         ShowAs::Busy => Ical::Busy,
         ShowAs::Free => Ical::Free,
@@ -44,8 +44,8 @@ pub(super) const fn to_class(wished: Privacy) -> Class {
     }
 }
 
-pub(super) const fn answer(said: my_mail_ical::Answer) -> Answer {
-    use my_mail_ical::Answer as Ical;
+pub(super) const fn answer(said: asya_mail_ical::Answer) -> Answer {
+    use asya_mail_ical::Answer as Ical;
     match said {
         Ical::Accepted => Answer::Accepted,
         Ical::Tentative => Answer::Tentative,
@@ -54,8 +54,8 @@ pub(super) const fn answer(said: my_mail_ical::Answer) -> Answer {
     }
 }
 
-pub(super) const fn to_answer(given: Answer) -> my_mail_ical::Answer {
-    use my_mail_ical::Answer as Ical;
+pub(super) const fn to_answer(given: Answer) -> asya_mail_ical::Answer {
+    use asya_mail_ical::Answer as Ical;
     match given {
         Answer::Accepted => Ical::Accepted,
         Answer::Tentative => Ical::Tentative,
@@ -79,7 +79,7 @@ pub(super) fn shown(address: &Address) -> String {
 }
 
 pub(super) fn invited(person: &Attendee) -> Invited {
-    use my_mail_ical::AttendeeKind as Ical;
+    use asya_mail_ical::AttendeeKind as Ical;
     Invited {
         who: mailbox(&person.name, &shown(&person.address)),
         kind: match (person.kind, person.role) {
@@ -102,7 +102,7 @@ pub(super) fn attendee(who: &Invitee) -> Attendee {
 }
 
 pub(super) fn set_kind(person: &mut Attendee, kind: AttendeeKind) {
-    use my_mail_ical::AttendeeKind as Ical;
+    use asya_mail_ical::AttendeeKind as Ical;
     match kind {
         AttendeeKind::Required => person.role = Role::Required,
         AttendeeKind::Optional => person.role = Role::Optional,
@@ -118,7 +118,7 @@ pub(super) fn emails(addresses: &[Address]) -> Vec<EmailAddress> {
         .collect()
 }
 
-/// The reminders after the shown one was changed ([`EventWish::reminder`](my_mail_model::EventWish::reminder)), in place of
+/// The reminders after the shown one was changed ([`EventWish::reminder`](asya_mail_model::EventWish::reminder)), in place of
 /// those there are.
 pub(super) fn with_reminder(there: &[Reminder], minutes: Option<u32>) -> Vec<Reminder> {
     let mut left = there.to_vec();

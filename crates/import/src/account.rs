@@ -7,7 +7,7 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
-use my_mail_model::FolderName;
+use asya_mail_model::FolderName;
 
 use crate::found::{Account, FolderId, LeftOut, Losses, Question, What};
 

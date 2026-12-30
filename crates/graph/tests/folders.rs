@@ -9,11 +9,11 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use common::{client, fixture, json, preferences, query};
-use my_mail_graph::{
+use asya_mail_graph::{
     DeltaLink, ErrorKind, FolderChange, FolderDelta, FolderId, FolderKind, FolderRecord,
     GraphError, NextLink, PageNext, RemovalReason, WellKnownFolder,
 };
+use common::{client, fixture, json, preferences, query};
 use wiremock::matchers::{method, path, query_param};
 use wiremock::{Mock, MockServer, Request};
 
@@ -385,7 +385,7 @@ async fn endless(server: &MockServer, folders_per_page: usize) -> Arc<AtomicUsiz
 async fn a_round_with_more_changes_than_a_mailbox_has_is_stopped() {
     let server = MockServer::start().await;
     let pages = endless(&server, 10_000).await;
-    let graph = my_mail_graph::GraphClient::new(
+    let graph = asya_mail_graph::GraphClient::new(
         common::config(&server).with_page_size(1_000),
         Arc::new(common::FakeTokens::default()),
     )

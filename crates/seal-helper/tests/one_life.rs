@@ -4,13 +4,13 @@
 
 mod common;
 
+use asya_mail_confine::{Event, Helper, Limits, Program, Secret};
+use asya_mail_seal::pgp::{Fingerprint, Message, Pick};
+use asya_mail_seal::protocol::{Answer, ContentWork, KeyWork, PGP_TICKET, Work};
 use common::{Made, Person, TEXT, now, within};
-use my_mail_confine::{Event, Helper, Limits, Program, Secret};
-use my_mail_seal::pgp::{Fingerprint, Message, Pick};
-use my_mail_seal::protocol::{Answer, ContentWork, KeyWork, PGP_TICKET, Work};
 
 async fn helper() -> Helper {
-    let program = Program::at(env!("CARGO_BIN_EXE_my-mail-seal"));
+    let program = Program::at(env!("CARGO_BIN_EXE_asya-mail-seal"));
     Helper::start(program, Limits::default()).await.unwrap()
 }
 

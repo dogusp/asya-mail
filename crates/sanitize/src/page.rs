@@ -138,8 +138,10 @@ mod tests {
     fn the_page_holds_the_message_its_rules_and_the_policy() {
         let message = sanitize("<style>p{margin:0}</style><p>x", &Policy::default());
         let page = message.page(&COLOURS);
-        assert!(page.contains("<style>p:where(my-mail-body, my-mail-body *){margin:0}</style>"));
-        assert!(page.contains("<body><my-mail-body><p>x</p></my-mail-body></body>"));
+        assert!(
+            page.contains("<style>p:where(asya-mail-body, asya-mail-body *){margin:0}</style>")
+        );
+        assert!(page.contains("<body><asya-mail-body><p>x</p></asya-mail-body></body>"));
         assert!(page.contains(":root{color-scheme:dark;background:#1e242c;color:#ffffff}"));
         assert!(page.contains(&message.content_security_policy()));
         let light = message.page(&PageColours {
@@ -152,10 +154,10 @@ mod tests {
     #[test]
     fn the_policy_lets_remote_pictures_in_only_when_allowed() {
         let blocked = sanitize("", &Policy::default()).content_security_policy();
-        assert!(blocked.starts_with("default-src 'none'; img-src my-mail-cid: data:; "));
+        assert!(blocked.starts_with("default-src 'none'; img-src asya-mail-cid: data:; "));
         assert!(!blocked.contains("https:"));
         let allowed = sanitize("", &Policy::allowing_remote_pictures()).content_security_policy();
-        assert!(allowed.contains("img-src my-mail-cid: data: https:;"));
+        assert!(allowed.contains("img-src asya-mail-cid: data: https:;"));
         assert!(!allowed.contains("http:"));
     }
 }

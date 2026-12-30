@@ -1,4 +1,4 @@
-//! Mail folders: what a server says about a folder, how my-mail keeps it, and the order the folder
+//! Mail folders: what a server says about a folder, how Asya Mail keeps it, and the order the folder
 //! pane shows a mailbox's folders in (DESIGN §3.1, "Folder pane").
 //!
 //! A folder's name is the server's, shown as it comes, but cleaned like every untrusted text shown
@@ -29,7 +29,7 @@ pub enum FolderRole {
     JunkEmail,
     /// Messages archived (Outlook's Archive folder; a mailbox may have none).
     Archive,
-    /// A folder the user made, or one of the server's without a role my-mail knows.
+    /// A folder the user made, or one of the server's without a role Asya Mail knows.
     Regular,
 }
 
@@ -115,7 +115,7 @@ impl fmt::Debug for FolderName {
     }
 }
 
-/// A folder as a server describes it, before my-mail has filed it.
+/// A folder as a server describes it, before Asya Mail has filed it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RemoteFolder {
     /// The server's id for it.
@@ -135,10 +135,10 @@ pub struct RemoteFolder {
     pub hidden: bool,
 }
 
-/// A folder my-mail holds.
+/// A folder Asya Mail holds.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Folder {
-    /// my-mail's own id for it.
+    /// Asya Mail's own id for it.
     pub id: FolderId,
     /// The account whose mailbox it is in.
     pub account: AccountId,

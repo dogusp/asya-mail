@@ -24,9 +24,9 @@ mod shown;
 mod suggest;
 mod view;
 
-use my_mail_model::AccountId;
-use my_mail_store::Store;
-use my_mail_sync::{CalendarConfig, Connectivity};
+use asya_mail_model::AccountId;
+use asya_mail_store::Store;
+use asya_mail_sync::{CalendarConfig, Connectivity};
 use tokio::sync::{mpsc, oneshot, watch};
 
 use crate::Event;
@@ -39,20 +39,20 @@ use crate::mail::Mailbox;
 use crate::mail::clients::Clients;
 use crate::settings::Settings;
 
-pub use form::{
-    Entry, FormCard, Merged, Trouble as FormTrouble, has_room, kinds, merged, merged_again,
-    troubles,
-};
 /// The types these values carry, so that the interface needs no other dependency.
-pub use my_mail_model::{
+pub use asya_mail_model::{
     Birthday, ContactAbilities, ContactCard, ContactChat, ContactDay, ContactEmail, ContactField,
     ContactGroupId, ContactGroups, ContactId, ContactLabel, ContactLimits, ContactMore,
     ContactPage, ContactPhone, ContactPlaceId, ContactPostal, ContactRights, DirectoryPerson,
     EmailAddress, ItemChangeId, OccurrenceTime, PersonName,
 };
-pub use my_mail_store::{
+pub use asya_mail_store::{
     ContactRow, FileFrom, FoundEvent, Lately, MessageWith, SameBy, ShownGroup, SuggestedContact,
     Waits,
+};
+pub use form::{
+    Entry, FormCard, Merged, Trouble as FormTrouble, has_room, kinds, merged, merged_again,
+    troubles,
 };
 pub use suggest::{Suggested, SuggestedDirectory, Written, people_of, suggest};
 pub use view::{

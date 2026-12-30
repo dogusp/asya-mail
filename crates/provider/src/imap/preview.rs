@@ -3,12 +3,12 @@
 
 use std::collections::HashMap;
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, FolderRef, ImapError, MessageRecord, Part, PartPath, Preview as Raw, Uid,
 };
-use my_mail_mime::{TransferEncoding, decode_text};
-use my_mail_model::Preview;
-use my_mail_sanitize::{Limits, plain_text};
+use asya_mail_mime::{TransferEncoding, decode_text};
+use asya_mail_model::Preview;
+use asya_mail_sanitize::{Limits, plain_text};
 
 use super::map;
 

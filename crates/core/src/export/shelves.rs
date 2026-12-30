@@ -1,7 +1,7 @@
 //! The calendars and contacts of an export that runs, after its mail: each becomes one file.
 //!
-//! - A file is written under a name of my-mail's own, read again and counted, and only then it gets its name. So a file that was cut off
-//!   never looks like a whole one, wherever my-mail ends.
+//! - A file is written under a name of Asya Mail's own, read again and counted, and only then it gets its name. So a file that was cut off
+//!   never looks like a whole one, wherever Asya Mail ends.
 //! - One that is cut off is begun again: a calendar is small beside a mailbox.
 //! - **Nothing is left out in silence**: what a file can't hold is counted and named, and so is what the server does not have yet.
 
@@ -9,12 +9,12 @@ use std::io::{self, ErrorKind as Io};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use my_mail_import::items::{SaveError, Saving};
-use my_mail_model::{AccountId, CalendarId, RemoteId, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::SaveLoss;
-use my_mail_provider::contacts::ContactLoss;
-use my_mail_store::{
+use asya_mail_import::items::{SaveError, Saving};
+use asya_mail_model::{AccountId, CalendarId, RemoteId, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::SaveLoss;
+use asya_mail_provider::contacts::ContactLoss;
+use asya_mail_store::{
     ExportShelf, ExportShelfState, FileText, ItemCall, MAX_SHELF_LOSSES, SavedShelf, ShelfLoss,
     WaitingItem,
 };
@@ -45,8 +45,8 @@ impl From<Stop> for Miss {
     }
 }
 
-impl From<my_mail_store::StoreError> for Miss {
-    fn from(error: my_mail_store::StoreError) -> Self {
+impl From<asya_mail_store::StoreError> for Miss {
+    fn from(error: asya_mail_store::StoreError) -> Self {
         Self::Stop(error.into())
     }
 }
@@ -146,7 +146,8 @@ fn of_contacts(title: Option<&str>, own: ContactLoss) -> ShelfLoss {
 
 /// The names a shelf's file has until it is whole: that of the events, and that of the whole file. Contacts need the second one alone.
 fn parts(root: &Path, shelf: i64) -> [PathBuf; 2] {
-    ["-events", ""].map(|which| root.join(format!(".my-mail-shelf-{shelf}{which}{}", names::PART)))
+    ["-events", ""]
+        .map(|which| root.join(format!(".asya-mail-shelf-{shelf}{which}{}", names::PART)))
 }
 
 /// What a shelf's file is called, without and with what it ends with.
@@ -170,7 +171,7 @@ fn place(part: &Path, root: &Path, shelf: &ExportShelf, is_first: bool) -> io::R
             .is_ok_and(|own| own.is_file() && own.len() == shelf.bytes)
     };
     if !is_whole(part) {
-        // Where a file can't have two names it was moved, and my-mail ended before that was written down.
+        // Where a file can't have two names it was moved, and Asya Mail ended before that was written down.
         return Ok(stems
             .iter()
             .any(|stem| disk::named(root, stem, ending).any(|path| is_whole(&path))));
@@ -290,7 +291,7 @@ impl<S: Source> Run<S> {
         Ok(true)
     }
 
-    /// Removes what is under my-mail's own names.
+    /// Removes what is under Asya Mail's own names.
     async fn clear(&self, wanted: i64) {
         let parts = parts(&self.root, wanted);
         let removed = blocking(move || parts.iter().try_for_each(|part| disk::remove(part)));

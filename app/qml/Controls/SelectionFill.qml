@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The fill of a selected row or folder (DESIGN §2.1, "Two selections"): `selection`, or `accentFill` for a
 // row of a list of `content`, whose words are `accentOn` then. `selectionInactive` while the window is not active.

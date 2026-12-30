@@ -4,12 +4,12 @@ use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, FlagStatus, Folder, FolderId, RemoteMessage, ServerId, Timestamp,
 };
-use my_mail_provider::{ErrorKind, Found, Placed, ProviderError, Search, SearchOn};
-use my_mail_search::{Calendar, Facts, Filter, Places, Query, Term, admits, fold};
-use my_mail_store::{Store, StoreError};
+use asya_mail_provider::{ErrorKind, Found, Placed, ProviderError, Search, SearchOn};
+use asya_mail_search::{Calendar, Facts, Filter, Places, Query, Term, admits, fold};
+use asya_mail_store::{Store, StoreError};
 
 use crate::mail::Mailbox;
 use crate::mail::clients::Clients;
@@ -85,7 +85,7 @@ impl Plan {
         let now = jiff::Timestamp::UNIX_EPOCH.to_zoned_datetime(jiff::tz::TimeZone::UTC);
         Self {
             query: Query::parse(""),
-            calendar: Calendar::at(&now, my_mail_search::Weekday::Monday),
+            calendar: Calendar::at(&now, asya_mail_search::Weekday::Monday),
             accounts: Vec::new(),
             folders: Vec::new(),
             targets: BTreeMap::new(),
@@ -326,7 +326,7 @@ impl Plan {
         let categories: Vec<&str> = message
             .categories
             .iter()
-            .map(my_mail_model::CategoryName::as_str)
+            .map(asya_mail_model::CategoryName::as_str)
             .collect();
         let facts = Facts {
             received_at: message.received_at,
@@ -361,11 +361,11 @@ pub(super) fn problem<M: Mailbox>(error: &ProviderError, mailbox: &M) -> Problem
 
 #[cfg(test)]
 mod tests {
-    use jiff::civil::date;
-    use my_mail_model::{
+    use asya_mail_model::{
         AppRegistration, DisplayName, FolderName, FolderRole, IdentityKey, ObjectId, Timestamp,
     };
-    use my_mail_search::{Kql, Weekday};
+    use asya_mail_search::{Kql, Weekday};
+    use jiff::civil::date;
 
     use super::*;
 
@@ -381,8 +381,8 @@ mod tests {
             .into(),
             address: format!("user{number}@example.com").parse().unwrap(),
             display_name: DisplayName::new(&format!("User {number}")),
-            registration: AppRegistration::MyMail,
-            access: my_mail_model::MailAccess::Graph,
+            registration: AppRegistration::AsyaMail,
+            access: asya_mail_model::MailAccess::Graph,
             added_at: Timestamp::from_unix_millis(0),
             position: 0,
             removal_pending,

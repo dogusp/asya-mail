@@ -1,12 +1,12 @@
 //! The conversation about a change: what goes to the core, what is asked, and what is said once it is done. Now is Thursday
 //! 17 December 2026, 10:00.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarRights, CutLosses, CutPart, CutSince, EventCall, EventDraft, EventSeen, EventTime,
     EventWish, EventWork, FilesWish, ItemCall, ItemChangeId, Key, Look, MoveCall, NewEventFile,
     NewItemKey, NotNow, Shape, Shift, SinceCut, Telling, Told, WholeLosses,
 };
-use my_mail_core::{ClaimedAddress, DisplayName, Mailbox};
+use asya_mail_core::{ClaimedAddress, DisplayName, Mailbox};
 
 use super::super::calendar_rows::tests::day;
 use super::super::calendar_since::tests as since_tests;
@@ -80,7 +80,7 @@ impl Run {
             is_closed: false,
             waits: false,
             is_going: false,
-            offers: my_mail_core::calendar::Offers::default(),
+            offers: asya_mail_core::calendar::Offers::default(),
             rights: CalendarRights::default(),
         };
         let mut run = Self {
@@ -775,9 +775,9 @@ fn somebody_elses_meeting_says_whose_it_is() {
     run.effects();
     let theirs = |request| CalendarEvent::OnlyTheirs {
         request,
-        organiser: my_mail_core::Mailbox {
-            name: my_mail_core::DisplayName::new("Priya Raman"),
-            address: my_mail_core::ClaimedAddress::new("priya@example.org"),
+        organiser: asya_mail_core::Mailbox {
+            name: asya_mail_core::DisplayName::new("Priya Raman"),
+            address: asya_mail_core::ClaimedAddress::new("priya@example.org"),
         },
     };
     assert!(!run.hear(theirs(7)), "nobody asked that");
@@ -1231,7 +1231,7 @@ fn a_move_that_would_bring_meetings_back_is_only_shown() {
             "“Site visit” wasn't moved: 2 called-off meetings would come back.",
         ),
     ] {
-        let day = my_mail_core::calendar::OccurrenceKey::Day(day(29));
+        let day = asya_mail_core::calendar::OccurrenceKey::Day(day(29));
         if let Some(moved) = &mut change.moved {
             moved.come_back = vec![day; count];
         }
@@ -1710,13 +1710,13 @@ fn nobody_knows_whether_the_others_were_told() {
     let answered_by_mail = EventWork::Take {
         seen: Some(seen()),
         key: NewItemKey::random(now(0)),
-        came: Box::new(my_mail_model::CameByMail {
+        came: Box::new(asya_mail_model::CameByMail {
             text: String::new(),
             delegates: Vec::new(),
         }),
         from: "mara@example.org".parse().expect("an address"),
         is_checked: true,
-        by: my_mail_model::TakenBy::User,
+        by: asya_mail_model::TakenBy::User,
         answer: Some(Reply::new(Answer::Accepted)),
         shown: None,
     };
@@ -1767,7 +1767,7 @@ fn what_was_in_doubt_before_the_start_has_its_sign_and_no_toast() {
     let told = notices(run.effects());
     assert_eq!(told.len(), 1);
     assert_eq!(told[0].offer, Some(("Send it by mail", tell_by_mail(2))));
-    // Where my-mail can't write to them it offers nothing.
+    // Where Asya Mail can't write to them it offers nothing.
     let gone = After {
         id: 3,
         can_mail: false,
@@ -2317,7 +2317,7 @@ fn a_question_that_comes_again_shows_the_new_number_and_begins_at_the_way_back()
     let later = |count| Question::LaterLose(Box::new(lost(count)));
     let whole = |count| {
         Question::SeriesLoses(Box::new(WholeLosses {
-            called_off: vec![my_mail_core::calendar::OccurrenceKey::Day(day(29)); count],
+            called_off: vec![asya_mail_core::calendar::OccurrenceKey::Day(day(29)); count],
             ..WholeLosses::default()
         }))
     };
@@ -2514,7 +2514,7 @@ fn a_form_goes_on_when_nothing_came_of_it() {
     run.logic.back();
     assert_eq!(run.effects(), [Effect::FormStays(5, None)]);
 
-    let why = Cannot::Unfinished(my_mail_core::calendar::FormProblem::NoCalendar);
+    let why = Cannot::Unfinished(asya_mail_core::calendar::FormProblem::NoCalendar);
     run.logic.send_form(5, about(Doing::Change));
     run.effects();
     run.hear(CalendarEvent::CannotBeDone { request: 2, why });
@@ -2718,9 +2718,9 @@ fn every_event_it_takes_in_is_handed_to_it() {
         },
         CalendarEvent::OnlyTheirs {
             request: 1,
-            organiser: my_mail_core::Mailbox {
-                name: my_mail_core::DisplayName::new("Priya Raman"),
-                address: my_mail_core::ClaimedAddress::new("priya@example.org"),
+            organiser: asya_mail_core::Mailbox {
+                name: asya_mail_core::DisplayName::new("Priya Raman"),
+                address: asya_mail_core::ClaimedAddress::new("priya@example.org"),
             },
         },
         CalendarEvent::CanPropose {
@@ -3557,8 +3557,8 @@ fn a_new_event_that_is_not_saved_is_said_by_its_panel() {
     let mut run = Run::new();
     let make = Act::Make {
         calendar: id(1),
-        draft: Box::new(my_mail_core::calendar::EventDraft {
-            time: my_mail_core::calendar::EventTime::AllDay {
+        draft: Box::new(asya_mail_core::calendar::EventDraft {
+            time: asya_mail_core::calendar::EventTime::AllDay {
                 first: day(17),
                 until: day(18),
             },

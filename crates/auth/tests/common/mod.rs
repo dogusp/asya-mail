@@ -7,12 +7,12 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_auth::{
+use asya_mail_auth::{
     AuthConfig, Authenticator, IdentityPlatform, RetryPolicy, SignInRegistration, Tenant,
 };
-use my_mail_model::{ClientId, IdentityKey};
+use asya_mail_model::{ClientId, IdentityKey};
+use base64::Engine as _;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use serde_json::{Value, json};
 use sha2::{Digest as _, Sha256};
 use url::Url;
@@ -198,7 +198,7 @@ pub(crate) fn s256(verifier: &str) -> String {
 /// A browser that opens `url` on this computer: plain HTTP, no proxy, no redirects.
 pub(crate) fn browser(url: &str) -> reqwest::RequestBuilder {
     let url: url::Url = url.parse().unwrap();
-    my_mail_auth::guard::local_only(&url);
+    asya_mail_auth::guard::local_only(&url);
     reqwest::Client::builder()
         .no_proxy()
         .redirect(reqwest::redirect::Policy::none())

@@ -11,7 +11,7 @@ use std::ops::{Deref, DerefMut};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use my_mail_net::{Credential, Host, TlsClient};
+use asya_mail_net::{Credential, Host, TlsClient};
 use tokio::sync::Notify;
 use tokio::time::{Instant, sleep_until, timeout_at};
 

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls.impl as Impl
-import MyMail
+import AsyaMail
 
 // One of our SVG icons (app/resources/icons), drawn in `color`. The files are drawn in black on
 // their own grid (16 px, 12 px for window glyphs); the tint is applied when the image is

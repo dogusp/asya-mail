@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What the main window, a message's and a draft's have in common: the frame round a window that draws its own title bar, as
 // each system has it (DESIGN §3.1, §3.45, §3.46). With the desktop's title bar the desktop draws all of that.

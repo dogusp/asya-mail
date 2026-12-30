@@ -3,11 +3,11 @@
 
 use std::collections::HashSet;
 
+use asya_mail_confine::fuzzing::listen;
+use asya_mail_confine::{Event, Limits};
+use asya_mail_pst::ItemKind;
+use asya_mail_pst_helper::fuzzing::{Answer, Content, Listing, Survey, Task, Thing};
 use libfuzzer_sys::fuzz_target;
-use my_mail_confine::fuzzing::listen;
-use my_mail_confine::{Event, Limits};
-use my_mail_pst::ItemKind;
-use my_mail_pst_helper::fuzzing::{Answer, Content, Listing, Survey, Task, Thing};
 
 /// Answers and content, each after a byte that says which and one or two for its length.
 fn frames(mut bytes: &[u8]) -> Vec<u8> {

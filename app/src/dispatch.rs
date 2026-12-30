@@ -9,8 +9,8 @@ use std::io;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread::{self, JoinHandle};
 
-use my_mail_core::contacts::ContactsEvent;
-use my_mail_core::{Event, Events, RulesEvent};
+use asya_mail_core::contacts::ContactsEvent;
+use asya_mail_core::{Event, Events, RulesEvent};
 
 /// Whether a sink could take an event.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -34,7 +34,7 @@ pub(crate) enum Once {
     Contacts,
     /// A rule is gone, or may not be changed.
     Rules,
-    /// my-mail is asked to quit. Only `Session` closes the window; for any other object the request is nothing.
+    /// Asya Mail is asked to quit. Only `Session` closes the window; for any other object the request is nothing.
     Quit,
 }
 
@@ -123,7 +123,7 @@ pub(crate) fn spawn_pump(
     dispatcher: Arc<Dispatcher>,
 ) -> io::Result<JoinHandle<()>> {
     thread::Builder::new()
-        .name("my-mail-events".to_owned())
+        .name("asya-mail-events".to_owned())
         .spawn(move || {
             while let Some(event) = events.blocking_recv() {
                 dispatcher.dispatch(&event);
@@ -137,7 +137,7 @@ mod tests {
     use std::sync::mpsc;
     use std::time::Duration;
 
-    use my_mail_core::{
+    use asya_mail_core::{
         AccountAction, AccountId, AccountKind, AccountSummary, AccountsProblem, Command, Core,
         CoreConfig, Phase, QuitReason, Status,
     };
@@ -344,7 +344,7 @@ mod tests {
     fn the_pump_names_its_thread() {
         let (core, events) = Core::start(CoreConfig::default()).unwrap();
         let pump = spawn_pump(events, Arc::new(Dispatcher::default())).unwrap();
-        assert_eq!(pump.thread().name(), Some("my-mail-events"));
+        assert_eq!(pump.thread().name(), Some("asya-mail-events"));
         core.shutdown().unwrap();
         pump.join().unwrap();
     }

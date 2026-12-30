@@ -5,8 +5,8 @@
 use std::collections::{HashMap, HashSet};
 use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 
+use asya_mail_model::{FolderName, MAX_FOLDER_NAME_CHARS};
 use icu_normalizer::ComposingNormalizerBorrowed;
-use my_mail_model::{FolderName, MAX_FOLDER_NAME_CHARS};
 
 use crate::found::{Folder, FolderId, Role};
 
@@ -27,7 +27,8 @@ pub(crate) struct Node(usize, u64);
 pub(crate) const TOP: Node = Node(0, 0);
 
 impl Node {
-    const fn is_beyond(self) -> bool {
+    /// Whether it was too many. So is everything in it then.
+    pub(crate) const fn is_beyond(self) -> bool {
         self.1 != 0
     }
 }

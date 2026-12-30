@@ -4,9 +4,9 @@ use std::fmt;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use my_mail_import::Means;
-use my_mail_model::{AccountId, FolderId, FolderName, Timestamp};
-use my_mail_store::{FileText, ImportId, ImportKind, ImportResult, ImportState};
+use asya_mail_import::Means;
+use asya_mail_model::{AccountId, FolderId, FolderName, Timestamp};
+use asya_mail_store::{FileText, ImportId, ImportKind, ImportResult, ImportState};
 
 pub use super::choice::ImportTick;
 use super::losses::{ImportLossKind, ImportLossRow};
@@ -63,7 +63,7 @@ pub enum ImportCommand {
     Continue,
     /// To the step before.
     Back,
-    /// "Bring in", and "Try again" when the account did not let my-mail in.
+    /// "Bring in", and "Try again" when the account did not let Asya Mail in.
     Start {
         /// The window the browser is opened for, if it comes to that.
         window: ParentWindow,
@@ -289,7 +289,7 @@ pub enum ImportDialog {
         /// The account.
         account: AccountId,
     },
-    /// The account did not let my-mail bring mail in. Nothing has been brought in; everything that was chosen stays.
+    /// The account did not let Asya Mail bring mail in. Nothing has been brought in; everything that was chosen stays.
     NotAllowed {
         /// The account.
         account: AccountId,
@@ -316,7 +316,7 @@ pub struct ImportLabelRow {
     pub label: FolderName,
     /// How many messages have it.
     pub count: u64,
-    /// my-mail's guess.
+    /// Asya Mail's guess.
     pub guess: Option<Means>,
     /// What it means now.
     pub means: Means,
@@ -473,7 +473,7 @@ pub enum ImportTrouble {
         /// So much is free.
         free: u64,
     },
-    /// Neither has the disk of this computer, on which my-mail keeps the list of all messages.
+    /// Neither has the disk of this computer, on which Asya Mail keeps the list of all messages.
     DiskFull {
         /// So much is needed,
         needed: u64,
@@ -488,7 +488,7 @@ pub enum ImportTrouble {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum ImportRefusal {
-    /// None of the files my-mail knows.
+    /// None of the files Asya Mail knows.
     Unknown,
     /// There is no mail in it, no event and no contact.
     Empty,
@@ -514,7 +514,7 @@ pub enum ImportRefusal {
     Unreadable,
     /// The disk of this computer is full.
     NoRoom,
-    /// my-mail could not write into its own data.
+    /// Asya Mail could not write into its own data.
     Data,
 }
 
@@ -564,7 +564,7 @@ pub struct ImportRow {
     pub account: AccountId,
     /// The folder it goes into, if its name is known.
     pub folder: Option<String>,
-    /// That folder, for "Open the folder". `None` as long as my-mail's own list of folders does not have it, or not any more: ask with
+    /// That folder, for "Open the folder". `None` as long as Asya Mail's own list of folders does not have it, or not any more: ask with
     /// [`ImportCommand::Query`] when the list changed.
     pub folder_id: Option<FolderId>,
     /// How it stands.

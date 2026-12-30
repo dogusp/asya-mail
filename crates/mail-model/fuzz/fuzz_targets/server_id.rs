@@ -4,10 +4,8 @@
 
 #![no_main]
 
+use asya_mail_model::{ConversationId, DeltaLink, MAX_DELTA_LINK_LEN, MAX_SERVER_ID_LEN, ServerId};
 use libfuzzer_sys::fuzz_target;
-use my_mail_model::{
-    ConversationId, DeltaLink, MAX_DELTA_LINK_LEN, MAX_SERVER_ID_LEN, ServerId,
-};
 
 fn visible_ascii(text: &str) -> bool {
     text.bytes().all(|byte| byte.is_ascii_graphic())
@@ -29,7 +27,10 @@ fuzz_target!(|text: &str| {
         Ok(link) => {
             assert!(valid_link);
             assert_eq!(link.as_str(), text);
-            assert_eq!(format!("{link:?}"), format!("DeltaLink(<{} bytes>)", text.len()));
+            assert_eq!(
+                format!("{link:?}"),
+                format!("DeltaLink(<{} bytes>)", text.len())
+            );
         }
         Err(_) => assert!(!valid_link),
     }

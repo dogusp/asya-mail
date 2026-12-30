@@ -1,6 +1,6 @@
 //! What has to be so in particular: each rule of contacts once by itself.
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactField, ContactNews, ContactOutcome, ContactSaved, ContactWish, ContactWork, GroupKey,
     ItemChangeId, Kept, Member, RemoteId,
 };
@@ -644,7 +644,7 @@ async fn a_new_contact_in_a_new_group_is_there_at_once_and_goes_with_it() {
     world.add(vec![(0, "main", work, None)], false).await;
     assert_eq!(world.boards().await, [(0, "board".to_owned(), 1)]);
     let board = world.store.contact_groups().await.unwrap()[0].id;
-    let gone = my_mail_model::ContactId::from_raw(999).unwrap();
+    let gone = asya_mail_model::ContactId::from_raw(999).unwrap();
     let stands = world
         .store
         .contacts_stand(vec![gone, ann.id])
@@ -1078,13 +1078,13 @@ async fn another_server_asks_about_changes_and_stars() {
     let sql = "INSERT INTO account_dav_servers (account_id, service, address, login, origin, only_public) \
                VALUES (?1, 'contacts', 'https://a.example.com/', 'me', 'typed', 0)";
     run_sql(&world.store, sql, key).await;
-    let there = my_mail_model::DavServers {
+    let there = asya_mail_model::DavServers {
         calendars: None,
         contacts: Some(
-            my_mail_model::DavServer::new(
+            asya_mail_model::DavServer::new(
                 "https://b.example.com/",
                 "me",
-                my_mail_model::DavOrigin::Typed,
+                asya_mail_model::DavOrigin::Typed,
             )
             .unwrap(),
         ),

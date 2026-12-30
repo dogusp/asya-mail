@@ -16,10 +16,10 @@ use std::fs::File;
 use std::io::{self, Read, Write};
 use std::path::PathBuf;
 
-use my_mail_compose::{
+use asya_mail_compose::{
     Attachment, Body, Draft, MessageIdHeader, PictureSource, Recipient, ThreadHeaders,
 };
-use my_mail_model::{Importance, SafeFileName, Subject, Timestamp};
+use asya_mail_model::{Importance, SafeFileName, Subject, Timestamp};
 use sha2::{Digest as _, Sha256};
 
 use self::encode::{TextEncoding, write_base64};
@@ -711,7 +711,7 @@ impl Outgoing {
             add("X-Priority", vec![Word::plain(priority)]);
         }
         if let Some(mark) = draft_mark {
-            add("X-My-Mail-Draft", vec![Word::plain(&hex_of(mark))]);
+            add("X-Asya-Mail-Draft", vec![Word::plain(&hex_of(mark))]);
         }
         Ok(all)
     }

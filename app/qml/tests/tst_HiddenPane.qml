@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The main window without its reading pane (DESIGN §3.1), and where there is room for one pane only (§3.44): the

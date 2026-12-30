@@ -1,9 +1,9 @@
 //! What the command palette lists, marks and runs (DESIGN §3.4). What is found and in which order is
 //! the core's (`palette`); this holds the step, the mark and the words. Plain Rust, tested without Qt.
 
-use my_mail_core::commands::{COMMANDS, CommandId};
-use my_mail_core::palette::{self, Hit, Palette, Target};
-use my_mail_core::{
+use asya_mail_core::commands::{COMMANDS, CommandId};
+use asya_mail_core::palette::{self, Hit, Palette, Target};
+use asya_mail_core::{
     AccountId, ActionCommand, FolderId, LabelId, MailAction, ThemePreference, TimeZone, Timestamp,
     utf16_marks,
 };
@@ -466,7 +466,7 @@ mod tests {
         assert_eq!(
             run(&mut view, "Move to Receipts", &mut acting),
             Some(Does::Act(MailAction::MoveToLabel(
-                my_mail_core::CategoryName::new("Receipts").expect("a name")
+                asya_mail_core::CategoryName::new("Receipts").expect("a name")
             )))
         );
         assert_eq!(

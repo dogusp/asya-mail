@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // Prints every number and colour Theme holds, in each mode DESIGN.md's tables distinguish, as
 // one `THEME-TOKENS <mode> <json>` line. app/tests/qml.rs (`theme_matches_design`) reads these

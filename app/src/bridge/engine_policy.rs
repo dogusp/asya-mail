@@ -21,9 +21,9 @@ pub mod ffi {
         type QStringList = cxx_qt_lib::QStringList;
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/engine_policy.h");
+        include!("asya-mail/shims/engine_policy.h");
 
         /// Refuses every network request but `qrc:` and limits QML imports to the
         /// application's resources and Qt's own QML directory. Call before loading anything.

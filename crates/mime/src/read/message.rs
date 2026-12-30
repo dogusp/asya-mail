@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use my_mail_compose::MessageIdHeader;
-use my_mail_model::{ClaimedAddress, DisplayName, Importance, Mailbox, Subject, Timestamp};
+use asya_mail_compose::MessageIdHeader;
+use asya_mail_model::{ClaimedAddress, DisplayName, Importance, Mailbox, Subject, Timestamp};
 use percent_encoding::percent_decode_str;
 
 use super::{Content, Mime, Part, Protection};

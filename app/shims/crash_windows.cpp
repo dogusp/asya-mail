@@ -1,4 +1,4 @@
-#include "my-mail/shims/crash.h"
+#include "asya-mail/shims/crash.h"
 
 #include <atomic>
 #include <climits>
@@ -76,7 +76,7 @@ void noteAbort(int)
 
 } // namespace
 
-bool mymail::noteCrashesIn(rust::Slice<const std::uint8_t> path)
+bool asyamail::noteCrashesIn(rust::Slice<const std::uint8_t> path)
 {
     if (file != INVALID_HANDLE_VALUE || path.empty() || path.size() > SHRT_MAX)
         return false;

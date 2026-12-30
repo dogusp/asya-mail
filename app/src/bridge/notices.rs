@@ -3,12 +3,12 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::commands::find;
+use asya_mail_core::keys::KeysEvent;
+use asya_mail_core::writing::WritingEvent;
+use asya_mail_core::{AppCommand, Command, Event, MessageId, ReadingEvent, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::commands::find;
-use my_mail_core::keys::KeysEvent;
-use my_mail_core::writing::WritingEvent;
-use my_mail_core::{AppCommand, Command, Event, MessageId, ReadingEvent, Timestamp};
 
 use super::compose;
 use super::desktop::ffi::copy_to_clipboard;

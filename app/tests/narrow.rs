@@ -1,7 +1,7 @@
 //! One pane at a time (DESIGN §3.44) end to end, on a desk of its own ([`desk`]) with a screen as wide as the smallest window,
 //! with the keyboard only: everything can be opened there, and one comes back to where one was.
 //!
-//! `MY_MAIL_PICTURES=<folder>` keeps a picture of each place, `MY_MAIL_THEME=dark` shows them dark.
+//! `ASYA_MAIL_PICTURES=<folder>` keeps a picture of each place, `ASYA_MAIL_THEME=dark` shows them dark.
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
 #![cfg(target_os = "linux")]

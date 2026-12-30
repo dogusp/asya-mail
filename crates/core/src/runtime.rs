@@ -143,7 +143,7 @@ impl Core {
     ///   left);
     /// - [`CoreError::Signals`] when `handle_signals` is set and the handlers cannot be installed
     ///   (or another core of the process has them);
-    /// - [`CoreError::HandedOver`] when my-mail runs already and took over what this start was asked to
+    /// - [`CoreError::HandedOver`] when Asya Mail runs already and took over what this start was asked to
     ///   open, and [`CoreError::NotAnswering`] when that one does not answer;
     /// - [`CoreError::Accounts`] when `accounts` is set and the mail database cannot be opened.
     ///
@@ -159,7 +159,7 @@ impl Core {
         let late = Arc::clone(&appearance);
         let (mut core, events) =
             Self::start_inner(config, followed, |runtime, accounts, events| {
-                // Before anything of the user's is opened: another my-mail may have it.
+                // Before anything of the user's is opened: another Asya Mail may have it.
                 let application = on_runtime(runtime, Application::claim(application))?;
                 let status = StatusCell::default();
                 let portal = accounts.as_ref().map(|accounts| accounts.portal.clone());
@@ -458,7 +458,7 @@ fn build_runtime(worker_threads: usize) -> Result<Runtime, CoreError> {
     let mut builder = Builder::new_multi_thread();
     builder
         .worker_threads(worker_threads)
-        .thread_name("my-mail-core")
+        .thread_name("asya-mail-core")
         .enable_all();
     match panic::catch_unwind(AssertUnwindSafe(|| builder.build())) {
         Ok(built) => built.map_err(CoreError::Runtime),

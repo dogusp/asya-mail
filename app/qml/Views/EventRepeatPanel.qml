@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Something else…" of the repeat menu (DESIGN §3.29): how often, on which days and until when, and in a sentence what that means.
 // The core (`repeat`) counts and writes. Esc changes nothing.

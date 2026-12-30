@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The windows of single messages (ARCHITECTURE §9.13): one for each row of the core's `OpenMessages`. Rows
 // come and go one by one, so a window that opens never touches the others.
@@ -23,7 +23,7 @@ Instantiator {
     // The window in front, empty while that is another one.
     property string front
 
-    // my-mail quits, which it does only when no window is left.
+    // Asya Mail quits, which it does only when no window is left.
     function closeForQuit() {
         for (let at = count - 1; at >= 0; --at)
             (objectAt(at) as MessageWindow)?.closeForQuit()

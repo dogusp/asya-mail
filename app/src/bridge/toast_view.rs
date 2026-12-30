@@ -4,9 +4,9 @@
 
 use std::collections::VecDeque;
 
-use my_mail_core::{AccountAction, AccountId, AccountsProblem, Command};
+use asya_mail_core::{AccountAction, AccountId, AccountsProblem, Command};
 
-use my_mail_core::writing::DraftId;
+use asya_mail_core::writing::DraftId;
 
 use super::reading_view::{Notice, Offer};
 use super::writing_desk::{Offered, Told};
@@ -521,7 +521,7 @@ pub(crate) fn problem_message(problem: &AccountsProblem, listed: bool) -> String
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountKind, AccountSummary};
+    use asya_mail_core::{AccountKind, AccountSummary};
 
     use super::*;
 
@@ -548,7 +548,7 @@ mod tests {
 
     #[test]
     fn a_change_in_the_calendar_counts_down_in_one_toast() {
-        use my_mail_core::calendar::CalendarCommand;
+        use asya_mail_core::calendar::CalendarCommand;
 
         let undo = || Offer::Send(Command::Calendar(CalendarCommand::Undo { step: 7 }));
         let notice = |seconds: u8| Notice {
@@ -1243,7 +1243,7 @@ mod tests {
         Told {
             offer: Some((
                 "Undo",
-                Offered::Write(my_mail_core::writing::WritingCommand::QueryOutbox),
+                Offered::Write(asya_mail_core::writing::WritingCommand::QueryOutbox),
             )),
             undo: true,
             held: true,

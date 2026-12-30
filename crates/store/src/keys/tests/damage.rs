@@ -566,7 +566,7 @@ async fn what_only_a_check_sum_notices_is_mended() {
     }
 }
 
-/// What is damaged while my-mail runs is still whole in the copy, and no later change writes over that.
+/// What is damaged while Asya Mail runs is still whole in the copy, and no later change writes over that.
 #[tokio::test]
 async fn a_damaged_database_does_not_write_over_its_copy() {
     for sql in [
@@ -837,7 +837,7 @@ async fn a_newer_file_is_left_alone() {
     world.opened += 1;
 }
 
-/// Two my-mails: the file isn't taken away under the hands of the one that has it open.
+/// Two asya-mails: the file isn't taken away under the hands of the one that has it open.
 #[tokio::test]
 async fn a_file_in_use_is_not_mended() {
     let world = World::new().await;

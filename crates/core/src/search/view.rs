@@ -4,11 +4,11 @@
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, FolderName, FolderRole, MessageId, RemoteMessage, ServerId, Timestamp,
 };
-use my_mail_search::{DateOrder, Snippet, Weekday};
-use my_mail_store::{FolderOfResults, FoundMessage, FoundPerson, SearchOrder};
+use asya_mail_search::{DateOrder, Snippet, Weekday};
+use asya_mail_store::{FolderOfResults, FoundMessage, FoundPerson, SearchOrder};
 
 use crate::reading::Problem;
 
@@ -215,7 +215,7 @@ pub struct SearchResults {
     pub revision: u64,
     /// How many messages of this computer were found.
     pub here: u32,
-    /// There are more of them than that ([`my_mail_store::MAX_FOUND`]).
+    /// There are more of them than that ([`asya_mail_store::MAX_FOUND`]).
     pub more_here: bool,
     /// How many the server has beside them: they stand after the others.
     pub on_server: u32,
@@ -224,7 +224,7 @@ pub struct SearchResults {
     /// How far back everything on this computer was searched, the texts too; `None` while there is no
     /// mail.
     pub back_to: Option<Timestamp>,
-    /// How many messages of this computer are not in the index yet, as after an update of my-mail or in
+    /// How many messages of this computer are not in the index yet, as after an update of Asya Mail or in
     /// a first sync: others may still be found. 0 for a few, which are in it a moment later.
     pub waiting: u32,
     /// Where the server's search stands.

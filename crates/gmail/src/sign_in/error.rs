@@ -4,7 +4,7 @@ use std::fmt;
 use std::io;
 use std::time::Duration;
 
-use my_mail_auth::AccessToken;
+use asya_mail_auth::AccessToken;
 use reqwest::StatusCode;
 use serde_json::Value;
 
@@ -66,7 +66,7 @@ impl fmt::Display for OAuthError {
 pub enum SignInErrorKind {
     /// The user said no at Google.
     Declined,
-    /// The user stopped it in my-mail.
+    /// The user stopped it in Asya Mail.
     Stopped,
     /// The account has to sign in again in the browser.
     SignInAgain,
@@ -77,7 +77,7 @@ pub enum SignInErrorKind {
     /// Google does not accept the client id (deleted, for another organisation, wrong secret): the
     /// user has to look at it in Google's console.
     ClientRefused,
-    /// The user did not tick a permission my-mail cannot do without.
+    /// The user did not tick a permission Asya Mail cannot do without.
     PermissionMissing,
     /// Google is busy or failing: try again later.
     Busy,
@@ -111,7 +111,7 @@ pub enum SignInError {
     /// Google does not accept the client id.
     #[error("Google does not accept the client ID ({0})")]
     ClientRefused(OAuthError),
-    /// A permission my-mail cannot do without was not ticked.
+    /// A permission Asya Mail cannot do without was not ticked.
     #[error("the sign-in lacks a permission ({})", missing.iter().map(Scope::as_str).collect::<Vec<_>>().join(", "))]
     PermissionMissing {
         /// What was not granted.

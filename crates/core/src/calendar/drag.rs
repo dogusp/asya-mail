@@ -4,8 +4,8 @@
 //! the clocks change in between. Its length stays as it is in real time, except that what lasts a day or more ends at the
 //! same time of day as before.
 
+use asya_mail_model::{Clock, Day, EventTime, LocalTime, OccurrenceTime, Timestamp};
 use jiff::tz::TimeZone;
-use my_mail_model::{Clock, Day, EventTime, LocalTime, OccurrenceTime, Timestamp};
 
 use super::days::{DAY_MINUTES, MINUTE, Wall, WallTime};
 use super::layout::is_bar;

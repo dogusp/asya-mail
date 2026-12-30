@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The time zone of the automatic replies (DESIGN §3.22): a field that finds a city, what matches, and always
 // this computer's and the mailbox's zone. The core (`zones`, ARCHITECTURE §9.13) finds and marks; the focus

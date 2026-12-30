@@ -10,9 +10,9 @@
 //!
 //! Nothing is called saved, on or off unless an answer or a reading proves it, against all that is open.
 
+use asya_mail_model::{AccountId, Timestamp};
+use asya_mail_provider::AutomaticRepliesChange;
 use jiff::tz::TimeZone;
-use my_mail_model::{AccountId, Timestamp};
-use my_mail_provider::AutomaticRepliesChange;
 use serde::{Deserialize, Serialize};
 
 use super::form::{self, Known, Outcome, Parts, Period, Refused};
@@ -411,7 +411,7 @@ impl Course {
         }
     }
 
-    /// my-mail quits: what still waits is not sent any more. A form stays kept, and is there at the next start.
+    /// Asya Mail quits: what still waits is not sent any more. A form stays kept, and is there at the next start.
     pub(super) fn quits(&mut self) {
         self.last = None;
     }

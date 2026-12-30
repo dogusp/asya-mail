@@ -231,7 +231,7 @@ pub(super) enum Rights {
     None,
 }
 
-/// A copy of my-mail's own token with fewer rights.
+/// A copy of Asya Mail's own token with fewer rights.
 pub(super) fn token(rights: Rights) -> io::Result<OwnedHandle> {
     let access = TOKEN_DUPLICATE | TOKEN_QUERY | TOKEN_ASSIGN_PRIMARY;
     // SAFETY: takes nothing, and gives a number that stands for this process.
@@ -294,7 +294,7 @@ pub(super) fn token(rights: Rights) -> io::Result<OwnedHandle> {
     own(token)
 }
 
-/// A job: the limits of a helper, which ends when my-mail has closed its last handle to it.
+/// A job: the limits of a helper, which ends when Asya Mail has closed its last handle to it.
 pub(super) struct Job(OwnedHandle);
 
 const LIMITS: u32 = JOB_OBJECT_LIMIT_ACTIVE_PROCESS
@@ -553,7 +553,7 @@ pub(super) fn make(program: &Path, with: &With<'_>) -> io::Result<Held> {
         | DETACHED_PROCESS
         | EXTENDED_STARTUPINFO_PRESENT;
     let mut made = PROCESS_INFORMATION::default();
-    // Any other process that my-mail starts at this very moment, and that takes all it can get, would have them as well.
+    // Any other process that Asya Mail starts at this very moment, and that takes all it can get, would have them as well.
     // That is why they can be given away for this moment only.
     for file in with.handles.iter().flatten() {
         may_go(file, true)?;
@@ -762,7 +762,7 @@ pub(super) fn close_standard_handles() -> io::Result<()> {
         (1, STD_OUTPUT_HANDLE),
         (2, STD_ERROR_HANDLE),
     ] {
-        // SAFETY: C opened these three for the handles my-mail gave. Rust's own streams look for the handle each time and
+        // SAFETY: C opened these three for the handles Asya Mail gave. Rust's own streams look for the handle each time and
         // do without one.
         if unsafe { libc::close(number) } != 0 {
             return Err(io::Error::last_os_error());

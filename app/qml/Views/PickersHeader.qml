@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The top of a picker's second step (DESIGN §3.13): Back and what the step is for.
 Item {

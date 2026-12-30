@@ -2,9 +2,9 @@
 
 use std::time::Duration;
 
-use my_mail_graph::{EventId, GraphClient, GraphError, MeetingAnswer, MeetingReply, TimeSpan};
-use my_mail_model::Timestamp;
-use my_mail_store::{InvitationAnswer, PendingAnswer, Store, StoreError};
+use asya_mail_graph::{EventId, GraphClient, GraphError, MeetingAnswer, MeetingReply, TimeSpan};
+use asya_mail_model::Timestamp;
+use asya_mail_store::{InvitationAnswer, PendingAnswer, Store, StoreError};
 
 use super::meeting::answer_of;
 use super::view::Problem;

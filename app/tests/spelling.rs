@@ -21,9 +21,9 @@ fn main() {
         std::env::set_var("XDG_DATA_DIRS", dictionaries);
         std::env::set_var("LANGUAGE", "tr_TR:en_US");
     }
-    let run = my_mail::test_support::run_secured_qml(
+    let run = asya_mail::test_support::run_secured_qml(
         include_str!("spelling.qml"),
-        "qrc:/my-mail-tests/spelling.qml",
+        "qrc:/asya-mail-tests/spelling.qml",
     )
     .expect("Qt starts");
     assert_eq!(run.exit_code, 0, "the checks that failed are printed above");

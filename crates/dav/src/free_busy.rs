@@ -1,6 +1,6 @@
 //! When others are free (RFC 6638 5). Nobody is told that they were looked at, and nothing is written.
 
-use my_mail_ical::{Address, Calendar, FreeBusy, Organizer, free_busy, free_busy_request};
+use asya_mail_ical::{Address, Calendar, FreeBusy, Organizer, free_busy, free_busy_request};
 
 use crate::answer::problem;
 use crate::client::Dav;

@@ -324,7 +324,7 @@ fn kind(name: Option<&str>) -> MeetingMessageKind {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::Timestamp;
+    use asya_mail_model::Timestamp;
 
     use super::*;
 

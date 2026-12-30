@@ -4,7 +4,7 @@
 //! is read or flagged, its categories, its exact time. The messages it returns say all of that
 //! themselves, and are checked here by the rules the local index searches by.
 
-use my_mail_model::{FolderId, Mailbox, Timestamp};
+use asya_mail_model::{FolderId, Mailbox, Timestamp};
 
 use crate::dates::Calendar;
 use crate::highlight::Needle;
@@ -195,8 +195,8 @@ fn is_one_of(text: &Text, people: &[Mailbox], places: &Places<'_>) -> Option<boo
 
 #[cfg(test)]
 mod tests {
+    use asya_mail_model::{Folder, FolderName, FolderRole};
     use jiff::civil::date;
-    use my_mail_model::{Folder, FolderName, FolderRole};
 
     use super::*;
     use crate::Weekday;
@@ -241,8 +241,8 @@ mod tests {
     #[test]
     fn people_and_subjects_are_those_the_index_would_find() {
         let person = |name: &str, address: &str| Mailbox {
-            name: my_mail_model::DisplayName::new(name),
-            address: my_mail_model::ClaimedAddress::new(address),
+            name: asya_mail_model::DisplayName::new(name),
+            address: asya_mail_model::ClaimedAddress::new(address),
         };
         let from = [
             person("Ann Lee", "lee@example.org"),
@@ -290,8 +290,8 @@ mod tests {
     #[test]
     fn unwanted_words_are_those_the_index_would_find() {
         let ann = [Mailbox {
-            name: my_mail_model::DisplayName::new("Ann Lee"),
-            address: my_mail_model::ClaimedAddress::new("lee@example.org"),
+            name: asya_mail_model::DisplayName::new("Ann Lee"),
+            address: asya_mail_model::ClaimedAddress::new("lee@example.org"),
         }];
         let headers = Headers {
             subject: "Büro budget",

@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Settings → Accounts (DESIGN §3.10): the note, the account list, Add an account and the closing
 // note. The list is the core's `Accounts` model (ARCHITECTURE §9.2); this page reports moves and

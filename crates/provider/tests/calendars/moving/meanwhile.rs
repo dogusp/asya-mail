@@ -1,9 +1,9 @@
 //! What others do while an event is on its way, and what is refused in the middle of it: what somebody did counts, nobody is
 //! invited to what is gone, and nothing stays twice.
 
-use my_mail_dav::fake::Fault;
-use my_mail_model::{MoveOutcome, Telling};
-use my_mail_provider::ErrorKind;
+use asya_mail_dav::fake::Fault;
+use asya_mail_model::{MoveOutcome, Telling};
+use asya_mail_provider::ErrorKind;
 use serde_json::json;
 
 use super::{
@@ -366,7 +366,7 @@ async fn what_cannot_be_taken_back_yet_is_not_over() {
 async fn refused_invitation(
     pair: &Pair,
     call: &MoveCall,
-    plan: &my_mail_model::MovePlan,
+    plan: &asya_mail_model::MovePlan,
     (status, code): (u16, &'static str),
     with_deletion: bool,
 ) -> Result<MoveOutcome, CalendarError> {

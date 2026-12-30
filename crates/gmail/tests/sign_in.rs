@@ -9,14 +9,14 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
-use common::{config, count, quick};
-use my_mail_auth::RefreshToken;
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::sign_in::{
+use asya_mail_auth::RefreshToken;
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::sign_in::{
     GoogleAccounts, GoogleAuthenticator, GoogleClient, GoogleSession, SignInConfig, SignInError,
     SignInErrorKind, SignInRequest, SignedIn, scope,
 };
-use my_mail_gmail::{ErrorKind, GmailClient};
+use asya_mail_gmail::{ErrorKind, GmailClient};
+use common::{config, count, quick};
 use session::{Memory, account};
 
 fn authenticator(gmail: &FakeGmail) -> GoogleAuthenticator {

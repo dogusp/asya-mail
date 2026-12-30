@@ -1,7 +1,7 @@
 //! The user's own calendars at Microsoft. Outlook has nine colours: the nearest one is taken, and that it is another is said.
 
-use my_mail_graph::{AccessTokens, CalendarChanges, CalendarColor, CalendarPlace};
-use my_mail_model::{CalendarOutcome, RemoteId, Rgb};
+use asya_mail_graph::{AccessTokens, CalendarChanges, CalendarColor, CalendarPlace};
+use asya_mail_model::{CalendarOutcome, RemoteId, Rgb};
 
 use super::{Microsoft, calendar, colour, place};
 use crate::calendar::Attempt;
@@ -58,7 +58,7 @@ impl<M: AccessTokens> Microsoft<M> {
     async fn own_calendar(
         &self,
         id: &RemoteId,
-    ) -> Result<Option<my_mail_graph::Calendar>, CalendarError> {
+    ) -> Result<Option<asya_mail_graph::Calendar>, CalendarError> {
         let place = place(id)?;
         if matches!(place, CalendarPlace::Colleague(_)) {
             return Err(Refusal::NotYours.into());

@@ -11,9 +11,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
-use my_mail_compose::MessageIdHeader;
-use my_mail_mime::{CrlfWriter, MAX_HEADER_BYTES, MboxError, MboxReader};
-use my_mail_model::Timestamp;
+use asya_mail_compose::MessageIdHeader;
+use asya_mail_mime::{CrlfWriter, MAX_HEADER_BYTES, MboxError, MboxReader};
+use asya_mail_model::Timestamp;
 
 use crate::account::Ledger;
 use crate::damage::{Ending, Remains, Signs, breaks_off, is_torn_separator, search};
@@ -1196,7 +1196,10 @@ impl Look<'_, '_> {
             if !name.trim().is_empty() {
                 // `A/B` may come before `A`, which has a meaning of its own.
                 let whole = label[..end].trim_end_matches('/');
-                let role = marks.sense.role(whole, &self.answers);
+                // Of what is too deep nobody asks: a label with a hundred thousand of them would be read anew for each.
+                let role = (!folder.is_beyond())
+                    .then(|| marks.sense.role(whole, &self.answers))
+                    .flatten();
                 // The same word can be deleted mail in one message and a label of the person's own in another: those
                 // are two folders.
                 let exact = match role {

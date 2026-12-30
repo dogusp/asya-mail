@@ -1,9 +1,9 @@
 //! Why a message was not sent, and what is done about it.
 
-use my_mail_imap::{CredentialProblem, CredentialUnavailable};
-use my_mail_net::sasl::SaslError;
-use my_mail_net::{NetError, ServerText};
-use my_mail_smtp::{Broken, NotSent, OpenError, RefusedRecipient, Reply, SignInError, Step};
+use asya_mail_imap::{CredentialProblem, CredentialUnavailable};
+use asya_mail_net::sasl::SaslError;
+use asya_mail_net::{NetError, ServerText};
+use asya_mail_smtp::{Broken, NotSent, OpenError, RefusedRecipient, Reply, SignInError, Step};
 
 use crate::error::ErrorKind;
 
@@ -183,7 +183,7 @@ impl PostError {
 
     /// The address the server has no way to send to.
     #[must_use]
-    pub const fn international_address(&self) -> Option<&my_mail_model::EmailAddress> {
+    pub const fn international_address(&self) -> Option<&asya_mail_model::EmailAddress> {
         match self {
             Self::NotSent(NotSent::NeedsInternational(address)) => address.as_ref(),
             _ => None,
@@ -246,7 +246,7 @@ fn not_sent(error: &NotSent) -> Next {
         NotSent::NeedsInternational(_) => Next::Never(Refusal::International),
         NotSent::Needs8Bit => Next::Never(Refusal::EightBit),
         NotSent::BadMessage(_) | NotSent::Unreadable(_) => Next::Never(Refusal::Damaged),
-        // This computer's disk had no room, or my-mail is ending.
+        // This computer's disk had no room, or Asya Mail is ending.
         NotSent::NotMarked(_) | NotSent::Stopped => Next::Later,
         NotSent::TooSlow => Next::Never(Refusal::TooSlow),
         NotSent::Broken(broken) => after(broken),

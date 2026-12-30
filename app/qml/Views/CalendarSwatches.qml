@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The colours of a calendar as one line of its menu (DESIGN §3.27): "Colour: teal" over eight dots, the one in use with a ring. Up and
 // Down come to it as to any line, Left and Right choose there; the calendar changes at once and the menu stays open for another try.

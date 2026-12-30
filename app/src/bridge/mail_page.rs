@@ -2,9 +2,9 @@
 //!
 //! A message to be shown is [`publish`]ed as a [`Page`]; QML only ever gets its name. Each time a
 //! view shows it, the page is loaded under an address made for that one load
-//! (`my-mail-message://l7/`). The engine reports every request it wants to make to [`judge`], and those
+//! (`asya-mail-message://l7/`). The engine reports every request it wants to make to [`judge`], and those
 //! that pass are answered by [`answer`] from the load they belong to: its page once, the parts of its
-//! message, and the remote pictures of a message whose reader allowed them, which my-mail fetches
+//! message, and the remote pictures of a message whose reader allowed them, which Asya Mail fetches
 //! itself. A request that belongs to no load, or to one that is over, gets nothing.
 //!
 //! All of it lives on Qt's thread, where the engine asks.
@@ -17,17 +17,19 @@ use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use my_mail_pictures::{FetchError, Pending, Picture, PictureLoader, PictureProblem, PictureRoom};
-use my_mail_sanitize::{
+use asya_mail_pictures::{
+    FetchError, Pending, Picture, PictureLoader, PictureProblem, PictureRoom,
+};
+use asya_mail_sanitize::{
     MAX_MESSAGE_PIXELS, PageColours, RemoteContent, Sanitized, content_id_of, remote_picture_url,
 };
 
 /// The scheme of a page's address.
-const MESSAGE_SCHEME: &str = "my-mail-message";
+const MESSAGE_SCHEME: &str = "asya-mail-message";
 
 /// The address a remote picture's request is turned into: an inline part without a name, which no
 /// message has (`content_id_of` gives none for it and the sanitiser writes none).
-const PICTURE_ADDRESS: &str = "my-mail-cid:?picture=";
+const PICTURE_ADDRESS: &str = "asya-mail-cid:?picture=";
 
 /// How many requests for remote pictures one load may make. A large newsletter has a hundred.
 const MAX_REMOTE_PICTURES: usize = 1000;
@@ -347,7 +349,7 @@ impl Page {
             RemoteContent::Allow => " https:",
         };
         format!(
-            "default-src 'none'; img-src my-mail-cid:{data}{https}; style-src 'unsafe-inline'; \
+            "default-src 'none'; img-src asya-mail-cid:{data}{https}; style-src 'unsafe-inline'; \
              base-uri 'none'; form-action 'none'; frame-ancestors 'none'; \
              sandbox allow-same-origin allow-popups"
         )
@@ -629,7 +631,7 @@ pub(crate) fn judge(url: &str, purpose: Purpose, initiator: &str) -> Verdict {
 }
 
 impl LoadState {
-    /// A remote picture, if the reader allowed them: fetched by my-mail under an address of its
+    /// A remote picture, if the reader allowed them: fetched by Asya Mail under an address of its
     /// own.
     fn redirect(&self, url: &str) -> Verdict {
         if self.page.remote != RemoteContent::Allow || !url.starts_with("https:") {
@@ -787,8 +789,8 @@ mod tests {
     use std::net::TcpListener;
     use std::sync::LazyLock;
 
-    use my_mail_pictures::Fetcher;
-    use my_mail_sanitize::{Colour, Policy, sanitize};
+    use asya_mail_pictures::Fetcher;
+    use asya_mail_sanitize::{Colour, Policy, sanitize};
 
     use super::*;
 
@@ -863,8 +865,8 @@ mod tests {
         for other in [
             format!("{address}x"),
             format!("{address}?x"),
-            "my-mail-message://l999999/".to_owned(),
-            "my-mail-message:l1".to_owned(),
+            "asya-mail-message://l999999/".to_owned(),
+            "asya-mail-message:l1".to_owned(),
             "https://example.com/".to_owned(),
             "file:///etc/hostname".to_owned(),
         ] {
@@ -898,12 +900,12 @@ mod tests {
         let second = publish(page("x", RemoteContent::Block, &["b@example.com"]));
         let one = start(first.name()).unwrap();
         let two = start(second.name()).unwrap();
-        let url = "my-mail-cid:a@example.com";
+        let url = "asya-mail-cid:a@example.com";
         assert_eq!(judge(url, Purpose::Picture, &one.address()), Verdict::Pass);
         assert!(matches!(answer(url, &one.address()), Answer::Part(_)));
         assert!(is_refused(url, &two.address()));
-        assert!(is_refused("my-mail-cid:b@example.com", &one.address()));
-        for initiator in ["", "null", "https://example.com", "my-mail-message://"] {
+        assert!(is_refused("asya-mail-cid:b@example.com", &one.address()));
+        for initiator in ["", "null", "https://example.com", "asya-mail-message://"] {
             assert_eq!(judge(url, Purpose::Picture, initiator), Verdict::Refuse);
             assert!(is_refused(url, initiator), "{initiator}");
         }
@@ -945,7 +947,7 @@ mod tests {
         assert!(is_refused(&address, &no.address()));
         assert!(matches!(answer(&address, &yes.address()), Answer::Later));
         assert!(is_refused(&address, &yes.address()));
-        assert!(is_refused("my-mail-cid:?picture=x", &yes.address()));
+        assert!(is_refused("asya-mail-cid:?picture=x", &yes.address()));
     }
 
     #[test]
@@ -1003,7 +1005,7 @@ mod tests {
     fn the_messages_shown_together_share_the_room_for_pictures() {
         let room = SharedRoom::default();
         let pages = [full(&room), full(&room), full(&room)];
-        let part = |load: &Load| answer("my-mail-cid:a", &load.address());
+        let part = |load: &Load| answer("asya-mail-cid:a", &load.address());
         let first = start(pages[0].name()).unwrap();
         let second = start(pages[1].name()).unwrap();
         let third = start(pages[2].name()).unwrap();
@@ -1264,7 +1266,7 @@ mod tests {
         assert!(start(&name).is_none());
         assert!(matches!(answer(&load.address(), ""), Answer::Page { .. }));
         assert!(matches!(
-            answer("my-mail-cid:a", &load.address()),
+            answer("asya-mail-cid:a", &load.address()),
             Answer::Part(_)
         ));
         assert!(start("").is_none());

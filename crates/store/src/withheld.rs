@@ -1,6 +1,6 @@
 //! Orders to send that count no more, for the case that the database cannot be told.
 //!
-//! A message in the outbox is sent at the next start, whatever ends my-mail. When the user agreed to
+//! A message in the outbox is sent at the next start, whatever ends Asya Mail. When the user agreed to
 //! something else meanwhile ("send it without the files") and the database refuses to write that down, its row
 //! still says "send it". So this is said in a second place, which needs no room on the disk: `withheld/` beside
 //! the database (ARCHITECTURE §6) has **one file, and its name is the list**. It is made before the first order,
@@ -11,8 +11,8 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use my_mail_model::DraftId;
-use my_mail_system::replace;
+use asya_mail_model::DraftId;
+use asya_mail_system::replace;
 
 use crate::contents::{is_directory, private_directory};
 use crate::files::DataDirectory;

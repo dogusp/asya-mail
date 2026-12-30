@@ -20,7 +20,7 @@ const IN_LINE: [&str; 16] = [
     "sub", "sup", "u",
 ];
 
-/// HTML of `my-mail-compose` for an editor.
+/// HTML of `asya-mail-compose` for an editor.
 pub(crate) fn part_html(html: &str) -> Cow<'_, str> {
     part(html, true)
 }

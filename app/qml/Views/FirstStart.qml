@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // First start (DESIGN §3.3): the card, centred under the header; in a narrow window it fills what is under
 // it (§3.44). In a window too low for it (large text, a long explanation, a link that waits under it) it scrolls.

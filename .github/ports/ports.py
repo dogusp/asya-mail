@@ -310,14 +310,14 @@ def groups(workflow):
     there = {package["name"] for package in json.loads(metadata)["packages"]}
     # Each call goes on until an empty line or the next step.
     calls = re.findall(r"ports\.py crates .*?(?=\n\s*\n|\n\s*- name:|\Z)", Path(workflow).read_text(encoding="utf-8"), re.DOTALL)
-    named = set(re.findall(r"\bmy-mail[a-z-]*", "\n".join(calls)))
+    named = set(re.findall(r"\basya-mail[a-z-]*", "\n".join(calls)))
     faults = [f"{name} is in no group of {workflow}" for name in sorted(there - named)]
     faults += [f"{name} is in {workflow} and is no crate" for name in sorted(named - there)]
     # What one job takes of a crate's tests, another one leaves to it: the same words, so that none is run by nobody.
     halves = {"only": set(), "without": set()}
     for call in calls:
         for which, words in re.findall(r"--(only|without)\s+(\S+)", call):
-            halves[which] |= {(words, name) for name in re.findall(r"\bmy-mail[a-z-]*", call)}
+            halves[which] |= {(words, name) for name in re.findall(r"\basya-mail[a-z-]*", call)}
     for words, name in sorted(halves["only"] ^ halves["without"]):
         faults.append(f"{name}: the tests of {words} are not in one group and left out of the other")
     linux = re.compile(r'^#!?\[cfg\(target_os = "linux"\)\]$', re.MULTILINE)
@@ -333,7 +333,7 @@ def groups(workflow):
 
 def shims(name, qt):
     part = Part(name)
-    generated = sorted((ROOT / "target" / "debug" / "build").glob("**/out/cxxqtbuild/include/my-mail/src"))
+    generated = sorted((ROOT / "target" / "debug" / "build").glob("**/out/cxxqtbuild/include/asya-mail/src"))
     if not generated:
         return part.end(False, ["the app's build script did not get as far as its C++ headers"])
     include = max(generated, key=lambda path: path.stat().st_mtime).parents[1]

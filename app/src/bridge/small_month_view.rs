@@ -3,9 +3,11 @@
 //! It goes along with the view: when other days come on screen, their month comes too. In between one can look through other months
 //! without the view moving.
 
-use my_mail_core::Day;
-use my_mail_core::calendar::{Preferences, ShownView, Stretch, Title, View, WorkWeek, week_number};
-use my_mail_core::times::plus_months;
+use asya_mail_core::Day;
+use asya_mail_core::calendar::{
+    Preferences, ShownView, Stretch, Title, View, WorkWeek, week_number,
+};
+use asya_mail_core::times::plus_months;
 
 use super::when::Calendar;
 

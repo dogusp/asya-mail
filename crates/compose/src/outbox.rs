@@ -26,7 +26,7 @@
 
 use std::time::Duration;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 /// How often a message is tried without asking the user. Waiting for a connection does not count, nor does a server that ended
 /// the conversation before it had the message.
@@ -205,7 +205,7 @@ pub enum Outcome {
     /// It certainly did not reach the server or was turned away for now (no connection, "try again
     /// later"): worth another attempt after the wait.
     NotAccepted(Wait),
-    /// It was not made, for a reason on this side: my-mail is ending, or the disk had no room for the note that has to come before
+    /// It was not made, for a reason on this side: Asya Mail is ending, or the disk had no room for the note that has to come before
     /// it. Another goes after the wait, and it does not count as a try.
     NotMade(Wait),
     /// The server refused it for good.

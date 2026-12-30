@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactCall, ContactCard, ContactEmail, ContactField, ContactId, ContactLabel,
     ContactNews, ContactOutcome, ContactPlaceRecord, ContactRecord, ContactRights, ContactSaved,
     ContactWish, ContactWork, GroupKey, GroupMember, GroupRecord, Kept, Member, NewItemKey,
@@ -906,7 +906,7 @@ impl World {
         NewItemKey::from_stored(&format!("{:032x}", self.keys), moment(1)).unwrap()
     }
 
-    /// my-mail is ended and started again.
+    /// Asya Mail is ended and started again.
     pub(super) async fn restart(&mut self) {
         self.store.clone().close().await.unwrap();
         self.store = Store::open(self.root.path().to_owned()).await.unwrap();

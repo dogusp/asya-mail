@@ -7,7 +7,7 @@
 
 use std::sync::Arc;
 
-use my_mail_auth::AccessToken;
+use asya_mail_auth::AccessToken;
 use tokio::sync::{Mutex, OwnedSemaphorePermit, Semaphore, SemaphorePermit};
 use tokio::time::Duration;
 

@@ -11,14 +11,14 @@ mod common;
 
 use std::time::Duration;
 
+use asya_mail_dav::fake::{Fault, Manner};
+use asya_mail_dav::{
+    BadAnswer, DavError, Deleted, Item, Kind, Outcome, Second, Split, Telling, Told, name_for,
+};
+use asya_mail_ical::{Address, Answer, Calendar, CardVersion, Contact};
 use common::{
     Account, MINE, THEIRS, calendars, elsewhere, event, master, name, saved, summary, text, with,
 };
-use my_mail_dav::fake::{Fault, Manner};
-use my_mail_dav::{
-    BadAnswer, DavError, Deleted, Item, Kind, Outcome, Second, Split, Telling, Told, name_for,
-};
-use my_mail_ical::{Address, Answer, Calendar, CardVersion, Contact};
 
 const NOW: &str = "2026-12-10T08:00:00Z";
 
@@ -89,7 +89,7 @@ async fn a_creation_that_ended_without_an_answer_is_settled_by_the_same_call() {
         .await
         .unwrap_err();
     assert_eq!(error, DavError::OutcomeUnknown);
-    // A new start of my-mail: another client, and a server that answers again.
+    // A new start of asya-mail: another client, and a server that answers again.
     account.fake.recover();
     let made = calendars_again(&account)
         .await
@@ -106,7 +106,7 @@ async fn a_creation_that_ended_without_an_answer_is_settled_by_the_same_call() {
     assert_eq!(account.fake.told(), ["REQUEST ben@example.com"]);
 }
 
-async fn calendars_again(account: &Account) -> my_mail_dav::Dav {
+async fn calendars_again(account: &Account) -> asya_mail_dav::Dav {
     account.fake.client(Kind::Calendars).await
 }
 
@@ -405,7 +405,7 @@ async fn nobody_is_uninvited_because_they_could_not_be_read() {
     event.set_summary("Two");
     // The list of people as a window shows it, with one more.
     let mut people = event.attendees();
-    people.push(my_mail_ical::Attendee::new(
+    people.push(asya_mail_ical::Attendee::new(
         Address::mailbox("dan@example.com"),
         "Dan",
     ));
@@ -850,7 +850,7 @@ async fn cut(account: &Account) -> (Item<Calendar>, Calendar, Calendar) {
     let zone = jiff::tz::TimeZone::UTC;
     let series = &item.file.series[0];
     let at = series
-        .expand(&my_mail_ical::Window {
+        .expand(&asya_mail_ical::Window {
             from: "2026-12-01T00:00:00Z".parse().unwrap(),
             until: "2027-01-01T00:00:00Z".parse().unwrap(),
             zone: zone.clone(),
@@ -1229,7 +1229,7 @@ async fn a_series_is_split_once_whatever_happens() {
                 let text = account.fake.text("work", name).unwrap();
                 let calendar = Calendar::read(text.as_bytes()).unwrap();
                 calendar.series[0]
-                    .expand(&my_mail_ical::Window {
+                    .expand(&asya_mail_ical::Window {
                         from: "2026-12-01T00:00:00Z".parse().unwrap(),
                         until: "2027-01-01T00:00:00Z".parse().unwrap(),
                         zone: jiff::tz::TimeZone::UTC,
@@ -1400,7 +1400,7 @@ async fn no_change_goes_without_a_version() {
                 "/calendars/ann@example.org/work/a.ics",
                 text("a", "")
             );
-            let entry = |name: &str| my_mail_dav::Entry {
+            let entry = |name: &str| asya_mail_dav::Entry {
                 href: format!("https://dav.example.org/calendars/ann@example.org/work/{name}")
                     .parse()
                     .unwrap(),
@@ -1409,7 +1409,7 @@ async fn no_change_goes_without_a_version() {
             account.fake.fail("REPORT", "/work/", Fault::body(body), 1);
             let fetched = account
                 .dav
-                .fetch::<my_mail_ical::Calendar>(
+                .fetch::<asya_mail_ical::Calendar>(
                     &account.at,
                     &[entry("a.ics"), entry("b.ics")],
                     &[],
@@ -1518,7 +1518,7 @@ async fn an_event_is_found_by_the_name_everybody_has_for_it() {
             assert_eq!(found.unwrap_err(), BadAnswer::Incomplete.into());
         }
     }
-    // Neither does a list that was cut short say it, nor one that names what my-mail may not go to.
+    // Neither does a list that was cut short say it, nor one that names what Asya Mail may not go to.
     let list = |href: &str, status: &str| {
         let reply = format!(
             "<D:multistatus xmlns:D=\"DAV:\"><D:response><D:href>{href}</D:href>{status}</D:response></D:multistatus>"

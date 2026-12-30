@@ -4,8 +4,8 @@
 use std::io;
 use std::time::Duration;
 
-use my_mail_model::{AccountId, ServerId};
-use my_mail_provider::{Client, DownloadError, ErrorKind, ProviderError};
+use asya_mail_model::{AccountId, ServerId};
+use asya_mail_provider::{Client, DownloadError, ErrorKind, ProviderError};
 use tokio::sync::watch;
 
 use crate::accounts::tokens::Mailboxes;

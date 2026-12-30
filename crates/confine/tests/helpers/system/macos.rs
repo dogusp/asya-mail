@@ -17,7 +17,7 @@ pub(crate) fn call(_: i64, _: [i64; 6]) -> io::Result<i64> {
 
 extern "C" fn ignore(_: libc::c_int) {}
 
-/// Nothing: the watch is all that ends a helper with my-mail, and whoever has taken it over can stop it. That is said in
+/// Nothing: the watch is all that ends a helper with Asya Mail, and whoever has taken it over can stop it. That is said in
 /// the lock's own text and not tried here.
 pub(crate) fn blind() -> u64 {
     0

@@ -6,7 +6,7 @@
 #include <QtGui/QColor>
 #include <QtQuick/QQuickTextDocument>
 
-namespace mymail {
+namespace asyamail {
 
 // Gives the text of `document` its formats, replacing those it had; the text itself, and what is
 // selected in it, do not change. Every line is `lineHeight` high, each paragraph reads in the
@@ -22,4 +22,4 @@ void styleBody(QQuickTextDocument* document, double lineHeight, double quoteInde
 // script's font), and on the left whatever the direction of the words.
 void styleTitle(QQuickTextDocument* document, double lineHeight);
 
-} // namespace mymail
+} // namespace asyamail

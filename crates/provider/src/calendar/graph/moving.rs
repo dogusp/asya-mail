@@ -1,11 +1,11 @@
 //! What Microsoft says of an event that goes to another calendar. Graph has no call that moves one, so it is always made
 //! there and deleted here.
 
-use my_mail_graph::{
+use asya_mail_graph::{
     AccessTokens, CalendarEvent, EventKind as Kind, EventRecord as Record, Importance,
     OrganizerAsks, Sensitivity, TransactionId,
 };
-use my_mail_model::{
+use asya_mail_model::{
     EventDraft, EventField, EventNews, Kept, MAX_SUBJECT_CHARS, NewItemKey, RemoteId,
 };
 
@@ -15,7 +15,7 @@ use crate::calendar::moving::{Look, cut_texts, named};
 use crate::calendar::times;
 
 /// Whether Outlook knows more of a place than its name.
-fn has_details(details: &my_mail_graph::PlaceDetails) -> bool {
+fn has_details(details: &asya_mail_graph::PlaceDetails) -> bool {
     let said = serde_json::to_value(details).unwrap_or_default();
     let properties = said
         .get("properties")
@@ -29,7 +29,7 @@ fn has_details(details: &my_mail_graph::PlaceDetails) -> bool {
         })
 }
 
-/// The most of a place that is read ([`my_mail_graph`] cuts there): one that long can be longer.
+/// The most of a place that is read ([`asya_mail_graph`] cuts there): one that long can be longer.
 const LONGEST_PLACE: usize = 511;
 
 /// What of an event has no word here, by Microsoft's names. Every field is named once: one that comes to the record has to

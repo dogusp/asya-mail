@@ -6,11 +6,11 @@ mod common;
 #[path = "../../openssl-cms/tests/common/mod.rs"]
 mod people;
 
+use asya_mail_cms_envelope::{Cipher, Digest, Envelope};
+use asya_mail_seal::facts::{KeyKind, SmimeState};
+use asya_mail_seal::protocol::{Locked, SmimeReader, Unfit, Why};
+use asya_mail_seal::{Error, OwnSmime};
 use common::{TEXT, now, seals, within};
-use my_mail_cms_envelope::{Cipher, Digest, Envelope};
-use my_mail_seal::facts::{KeyKind, SmimeState};
-use my_mail_seal::protocol::{Locked, SmimeReader, Unfit, Why};
-use my_mail_seal::{Error, OwnSmime};
 use people::{PASSPHRASE, Person};
 
 fn locked(person: &Person, passphrase: &[u8]) -> Locked {

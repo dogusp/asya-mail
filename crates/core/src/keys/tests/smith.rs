@@ -2,17 +2,18 @@
 
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::{Ask, CredentialStoreError};
-use my_mail_layers::{Own, Unlock as _, Unlocked};
-use my_mail_seal::pgp::Fingerprint;
-use my_mail_store::{AskPassphrase, KeyAddress, OwnKeyId};
+use asya_mail_auth::{Ask, CredentialStoreError};
+use asya_mail_layers::{Own, Unlock as _, Unlocked};
+use asya_mail_seal::facts::Address;
+use asya_mail_seal::pgp::Fingerprint;
+use asya_mail_store::{AskPassphrase, KeyAddress, OwnKeyId};
 
 use super::bench::{DAY, ME, Made, Step, WORDS, World, file, secret, today};
 use crate::accounts::tests::support::{Door, Op};
 use crate::keys::entries::NoStore;
 use crate::keys::locksmith::{
-    For, NoKey, NoPassphrase, facts_of_certificate, is_kind, name_and_address, pem,
-    whose_certificates,
+    For, NoKey, NoPassphrase, certificates_for, facts_of_certificate, is_kind, name_and_address,
+    pem, whose_certificates,
 };
 use crate::keys::own::{Came, NotDone};
 use crate::keys::workshop::Fault;
@@ -77,7 +78,7 @@ async fn every_time_means_once_and_soon() {
 }
 
 #[tokio::test]
-async fn until_my_mail_closes_goes_before_the_rule() {
+async fn until_asya_mail_closes_goes_before_the_rule() {
     for (asks, until_the_end) in [
         (AskPassphrase::AtStart, false),
         (AskPassphrase::AfterFifteenMinutes, true),
@@ -218,7 +219,7 @@ async fn a_reader_learns_which_keys_are_here_and_which_parts_are_not() {
         panic!("one of them");
     };
     assert_eq!(pgp.name, Fingerprint::V6([1; 32]));
-    let kinds = |parts: &[my_mail_seal::pgp::Subkey]| -> Vec<u8> {
+    let kinds = |parts: &[asya_mail_seal::pgp::Subkey]| -> Vec<u8> {
         parts.iter().map(|part| part.algorithm).collect()
     };
     assert_eq!((kinds(&pgp.parts), kinds(&pgp.missing)), (vec![2], vec![1]));
@@ -507,5 +508,38 @@ fn a_file_of_certificates_says_who_is_in_it() {
     assert!(matches!(
         whose_certificates(b"nothing", now),
         Err(Fault::BadFile)
+    ));
+}
+
+/// Each certificate is kept with all the others of its file, so a file made for it could take a thousand times its size.
+#[test]
+fn a_file_with_very_many_for_one_address_is_refused() {
+    use rcgen::{CertificateParams, DnType, KeyPair, SanType};
+
+    let key = KeyPair::generate().unwrap();
+    let file = |count: usize| -> Vec<u8> {
+        let one = |number: usize| {
+            let mut params = CertificateParams::default();
+            let name = format!("{number} {}", "a".repeat(10_000));
+            params.distinguished_name.push(DnType::CommonName, name);
+            let address = "paul@example.org".try_into().unwrap();
+            params.subject_alt_names = vec![SanType::Rfc822Name(address)];
+            pem(params.self_signed(&key).unwrap().der())
+        };
+        (0..count).flat_map(one).collect()
+    };
+    let address = Address::read("paul@example.org").unwrap();
+    let now = SystemTime::now();
+
+    let few = certificates_for(&file(3), &address, now).unwrap();
+    assert_eq!(few.offers.len() + few.over.len(), 3);
+    let kept = few.offers.iter().chain(&few.over);
+    assert!(kept.into_iter().all(|one| one.above.len() == 2));
+    // Small enough to be read at all, and each of them would be kept with all of it.
+    let many = file(120);
+    assert_eq!(asya_mail_trust::certificates(&many).len(), 120);
+    assert!(matches!(
+        certificates_for(&many, &address, now),
+        Err(Fault::TooLarge)
     ));
 }

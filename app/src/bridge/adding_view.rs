@@ -1,7 +1,7 @@
 //! What the `AddAccount` object shows and sends: which card is on screen, and what each button does (DESIGN §3.32 to §3.35).
 //! The cards themselves are written in [`super::adding_card`]. Plain Rust, tested without Qt.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountSummary, AddingCommand, AddingState, AddressProblem, CheckFailure, Chosen,
     Command, FieldProblems, FileChoice, Leaving, LeftOut, MailServerNames, ParentWindow,
     ServerProblem, ServerTrouble, SignInAttempt, SignInState, Timestamp, TypedPassword,

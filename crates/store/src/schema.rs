@@ -1,4 +1,4 @@
-//! The database's schema: numbered migrations, and how a file is recognised as my-mail's.
+//! The database's schema: numbered migrations, and how a file is recognised as Asya Mail's.
 //!
 //! The schema version is SQLite's `user_version`: 0 for a new file, `n` after migration `n`.
 //! Migrations only ever add: a released migration is never edited, a change is a new migration. None may drop a table
@@ -8,8 +8,8 @@
 //! whose version is newer than this build knows is refused without being touched.
 //!
 //! The first migration also sets SQLite's `application_id` to [`APPLICATION_ID`], which marks the
-//! file as my-mail's; a database with another application id, or another program's tables, is
-//! never migrated (it is reported as [`StoreError::NotMyMail`]).
+//! file as Asya Mail's; a database with another application id, or another program's tables, is
+//! never migrated (it is reported as [`StoreError::NotAsyaMail`]).
 
 use std::path::Path;
 
@@ -18,7 +18,7 @@ use tracing::info;
 
 use crate::{StoreError, address};
 
-/// my-mail's mark in the database header: "myML" in ASCII.
+/// Asya Mail's mark in the database header: "myML" in ASCII.
 pub const APPLICATION_ID: i32 = 0x6d79_4d4c;
 
 /// The migrations, in order: the first brings version 0 to 1, the n-th n-1 to n.
@@ -575,8 +575,8 @@ pub(crate) const MIGRATIONS: &[&str] = &[
         for_new     INTEGER REFERENCES signatures(id) ON DELETE SET NULL,
         for_answers INTEGER REFERENCES signatures(id) ON DELETE SET NULL
     ) STRICT, WITHOUT ROWID;",
-    // 10 (M6): the full-text index (`my-mail-search`, which owns these tables and has their text).
-    my_mail_search::SCHEMA,
+    // 10 (M6): the full-text index (`asya-mail-search`, which owns these tables and has their text).
+    asya_mail_search::SCHEMA,
     // 11 (M6): what keeps the index true to the messages, and the last searches (`search/`).
     crate::search::KEEPING,
     // 12 (M4): what a deletion for good rests on. `bin` is the folder (Deleted Items or Junk Email) the
@@ -695,7 +695,7 @@ pub(crate) const MIGRATIONS: &[&str] = &[
     crate::calendars::SCHEMA,
     // 31: contacts: people and their groups, what waits to be written to them, and what is shown (`contacts/`).
     crate::contacts::SCHEMA,
-    // 32: what the pages of an account say: whether my-mail guessed which folder is which, and nobody has looked at it (`roles.rs`); whether a
+    // 32: what the pages of an account say: whether Asya Mail guessed which folder is which, and nobody has looked at it (`roles.rs`); whether a
     // server of calendars or contacts has a password of its own, and whether the user wants none (`dav_servers.rs`).
     "ALTER TABLE account_servers ADD COLUMN folders_guessed INTEGER NOT NULL DEFAULT 0 CHECK (folders_guessed IN (0, 1));
     ALTER TABLE account_dav_servers ADD COLUMN own_sign_in INTEGER NOT NULL DEFAULT 0 CHECK (own_sign_in IN (0, 1));
@@ -732,7 +732,7 @@ pub(crate) const MIGRATIONS: &[&str] = &[
     crate::actions::begun::OF_DELETIONS,
     // 46: what the user answered to invitations by mail (`meeting_orders.rs`).
     crate::meeting_orders::SCHEMA,
-    // 47: a draft that was to be sent when my-mail ended, of which nobody knew whether it goes encrypted (`sealed_drafts.rs`).
+    // 47: a draft that was to be sent when Asya Mail ended, of which nobody knew whether it goes encrypted (`sealed_drafts.rs`).
     crate::sealed_drafts::HELD_BACK,
     // 48: which of an event's reminders the user is done with (`calendars/keeps.rs`).
     crate::calendars::EACH_REMINDER,
@@ -765,10 +765,10 @@ const _: () = assert!(MIGRATIONS.len() == SCHEMA_VERSION as usize);
 /// What a database file is, by its header.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Recognised {
-    /// An empty database, which becomes my-mail's.
+    /// An empty database, which becomes Asya Mail's.
     New,
-    /// my-mail's database at this schema version (1 or later, at most what this build knows).
-    MyMail(u32),
+    /// Asya Mail's database at this schema version (1 or later, at most what this build knows).
+    AsyaMail(u32),
 }
 
 /// Reads the header of the database and says whose it is, without changing anything.
@@ -792,23 +792,23 @@ pub(crate) fn recognise(
             if objects == 0 {
                 Ok(Recognised::New)
             } else {
-                Err(StoreError::NotMyMail {
+                Err(StoreError::NotAsyaMail {
                     path: path.to_path_buf(),
                 })
             }
         }
         (APPLICATION_ID, version) => match u32::try_from(version) {
-            Ok(version) if version <= latest => Ok(Recognised::MyMail(version)),
+            Ok(version) if version <= latest => Ok(Recognised::AsyaMail(version)),
             Ok(found) => Err(StoreError::TooNew {
                 path: path.to_path_buf(),
                 found,
                 supported: latest,
             }),
-            Err(_) => Err(StoreError::NotMyMail {
+            Err(_) => Err(StoreError::NotAsyaMail {
                 path: path.to_path_buf(),
             }),
         },
-        _ => Err(StoreError::NotMyMail {
+        _ => Err(StoreError::NotAsyaMail {
             path: path.to_path_buf(),
         }),
     }
@@ -832,7 +832,7 @@ pub(crate) fn migrate(
             .map_err(sqlite)?;
         let current = match recognise(&transaction, path, latest)? {
             Recognised::New => 0,
-            Recognised::MyMail(version) => version,
+            Recognised::AsyaMail(version) => version,
         };
         // `current <= latest`, which `recognise` checked; equal means done.
         let Some(sql) = usize::try_from(current)
@@ -881,7 +881,7 @@ pub(crate) mod tests {
             .unwrap()
     }
 
-    const PATH: &str = "/data/my-mail/mail.db";
+    const PATH: &str = "/data/asya-mail/mail.db";
 
     /// Three steps that each leave a trace, to check that every step runs once and in order.
     const STEPS: &[&str] = &[
@@ -917,7 +917,7 @@ pub(crate) mod tests {
         assert_eq!(application_id, APPLICATION_ID);
         assert_eq!(
             recognise(&connection, Path::new(PATH), 3).unwrap(),
-            Recognised::MyMail(3)
+            Recognised::AsyaMail(3)
         );
     }
 
@@ -989,7 +989,7 @@ pub(crate) mod tests {
             connection.execute_batch(setup).unwrap();
             let error = migrate(&mut connection, Path::new(PATH), MIGRATIONS).unwrap_err();
             assert!(
-                matches!(error, StoreError::NotMyMail { .. }),
+                matches!(error, StoreError::NotAsyaMail { .. }),
                 "{setup}: {error:?}"
             );
         }
@@ -1384,9 +1384,9 @@ pub(crate) mod tests {
             "UPDATE account_servers SET folders_guessed = 1;
              UPDATE account_dav_servers SET own_sign_in = 1;
              INSERT INTO account_dav_declined SELECT id, 'contacts' FROM accounts;",
-            "INSERT INTO thread_ids SELECT id, 'm@example.com', 'my-mail:9' FROM accounts;
+            "INSERT INTO thread_ids SELECT id, 'm@example.com', 'asya-mail:9' FROM accounts;
              INSERT INTO message_refs SELECT id, '<a@example.com>' FROM messages;
-             UPDATE messages SET conversation_id = 'my-mail:9';",
+             UPDATE messages SET conversation_id = 'asya-mail:9';",
             "INSERT INTO search_documents SELECT 25, 9, 3, 0 WHERE NOT EXISTS (SELECT 1 FROM search_documents);
              INSERT INTO search_index (rowid, subject) SELECT docid, 'subject ' FROM search_documents WHERE docid = 25;
              INSERT OR IGNORE INTO search_prints VALUES (9, zeroblob(32));",
@@ -1456,9 +1456,9 @@ pub(crate) mod tests {
             migrate(&mut connection, Path::new(PATH), &MIGRATIONS[..=step]).unwrap();
             connection.execute_batch(data).unwrap();
         }
-        let before = my_mail_model::Timestamp::now().unix_millis() - 1000;
+        let before = asya_mail_model::Timestamp::now().unix_millis() - 1000;
         migrate(&mut connection, Path::new(PATH), &MIGRATIONS[..55]).unwrap();
-        let after = my_mail_model::Timestamp::now().unix_millis();
+        let after = asya_mail_model::Timestamp::now().unix_millis();
         let (first, last): (i64, i64) = connection
             .query_row(
                 "SELECT min(made_at), max(made_at) FROM item_changes",
@@ -1478,9 +1478,9 @@ pub(crate) mod tests {
             connection.execute_batch(data).unwrap();
         }
         // SQLite's time is in whole seconds.
-        let before = my_mail_model::Timestamp::now().unix_millis() - 1000;
+        let before = asya_mail_model::Timestamp::now().unix_millis() - 1000;
         migrate(&mut connection, Path::new(PATH), &MIGRATIONS[..23]).unwrap();
-        let after = my_mail_model::Timestamp::now().unix_millis();
+        let after = asya_mail_model::Timestamp::now().unix_millis();
         let (first, last): (i64, i64) = connection
             .query_row(
                 "SELECT min(begun_at), max(begun_at) FROM action_steps",
@@ -1557,7 +1557,7 @@ pub(crate) mod tests {
         assert_eq!(ours, 0);
     }
 
-    /// A database an earlier my-mail left, with something in every table it had, keeps all of it.
+    /// A database an earlier Asya Mail left, with something in every table it had, keeps all of it.
     #[test]
     fn every_version_is_brought_up_to_date_with_its_data() {
         // What does not hang off an account: the counters, what the keyring still has to lose, the steps of Undo, which can span

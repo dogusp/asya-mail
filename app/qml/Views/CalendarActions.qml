@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The buttons of an event (DESIGN §3.28), as the core offers them: `kind` is `primary`, `secondary` or `link`. They wrap where they
 // don't fit beside each other. `chosen` says which one was pressed.

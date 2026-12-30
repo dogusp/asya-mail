@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Has the text of a `RichTextArea` checked while it is written, and draws the lines under misspelt words
 // (DESIGN §3.2). Only paragraphs that changed are asked about, a moment after the last key, and never

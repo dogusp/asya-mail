@@ -7,11 +7,11 @@ mod support;
 
 use std::io::{self, Cursor};
 
+use asya_mail_pst::{
+    FolderId, Limits, LossKind, MessageError, MessageId, Options, Pst, PstError, Role, Step,
+};
 use maker::{
     Attachment, Coding, File, Folder, Layout, Made, Message, Val, What, mend, props, text,
-};
-use my_mail_pst::{
-    FolderId, Limits, LossKind, MessageError, MessageId, Options, Pst, PstError, Role, Step,
 };
 use support::{mail, next, open, read, written};
 

@@ -8,17 +8,17 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use common::{ALL_PATIENCE, PATIENCE, Patience, in_time};
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::{GmailClient, GmailConfig, LabelId, MessageId, QuotaBudget, RetryPolicy};
-use my_mail_model::{
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::{GmailClient, GmailConfig, LabelId, MessageId, QuotaBudget, RetryPolicy};
+use asya_mail_model::{
     AccountId, CategoryName, FlagChange, FlagStatus, Folder, FolderRole, MailAction,
     MessageSummary, Place, Places, Timestamp,
 };
-use my_mail_provider::Client;
-use my_mail_provider::gmail::{AnyTokens, GmailMailbox};
-use my_mail_store::{Chosen, Store};
-use my_mail_sync::{Activity, Connectivity, Engine, Notice, Parts};
+use asya_mail_provider::Client;
+use asya_mail_provider::gmail::{AnyTokens, GmailMailbox};
+use asya_mail_store::{Chosen, Store};
+use asya_mail_sync::{Activity, Connectivity, Engine, Notice, Parts};
+use common::{ALL_PATIENCE, PATIENCE, Patience, in_time};
 use proptest::prelude::*;
 use tokio::sync::{mpsc, watch};
 
@@ -44,7 +44,7 @@ impl Bench {
         Self::at(Arc::new(FakeGmail::start().await)).await
     }
 
-    /// Another my-mail at the same mailbox.
+    /// Another Asya Mail at the same mailbox.
     async fn at(gmail: Arc<FakeGmail>) -> Self {
         let dir = tempfile::tempdir().unwrap();
         let store = Store::open(dir.path()).await.unwrap();
@@ -178,7 +178,7 @@ impl Bench {
     }
 
     /// Somebody else at the same mailbox.
-    fn client(&self) -> GmailClient<my_mail_gmail::fake::FakeTokens> {
+    fn client(&self) -> GmailClient<asya_mail_gmail::fake::FakeTokens> {
         let config = GmailConfig::default().with_endpoint(self.gmail.endpoint());
         GmailClient::new(config, self.gmail.tokens()).unwrap()
     }
@@ -202,7 +202,7 @@ impl Bench {
     /// Asserts that the store holds what Gmail does, each message once and in the folder its labels say.
     async fn assert_same(&self) {
         let names = self.label_names().await;
-        // The label of ours is known by its folder; another my-mail's is a label like the user's.
+        // The label of ours is known by its folder; another Asya Mail's is a label like the user's.
         let ours: Vec<String> = self
             .folders()
             .await
@@ -323,7 +323,7 @@ async fn the_whole_mailbox_comes_and_then_what_is_new() {
     bench.stop().await;
 }
 
-/// A large mailbox is read in the end, however short my-mail runs each time.
+/// A large mailbox is read in the end, however short Asya Mail runs each time.
 #[tokio::test]
 async fn the_first_load_goes_on_with_every_start() {
     let mut bench = Bench::new().await;
@@ -782,7 +782,7 @@ async fn happen(bench: &mut Bench, event: Event, trip: &LabelId, serial: &mut u3
     }
 }
 
-/// What happens, and at which of the my-mails.
+/// What happens, and at which of the asya-mails.
 async fn play(count: usize, events: Vec<(usize, Event)>) {
     let gmail = Arc::new(FakeGmail::start().await);
     let trip = gmail.add_label("Trip");
@@ -843,9 +843,9 @@ proptest! {
         run(1, events.into_iter().map(|event| (0, event)).collect());
     }
 
-    /// Two my-mails at one mailbox, on two computers: both end up like it, and nothing goes round between them for ever.
+    /// Two asya-mails at one mailbox, on two computers: both end up like it, and nothing goes round between them for ever.
     #[test]
-    fn two_my_mails_end_up_alike(events in events(), at in prop::collection::vec(0..2_usize, 40)) {
+    fn two_asya_mails_end_up_alike(events in events(), at in prop::collection::vec(0..2_usize, 40)) {
         run(2, at.into_iter().zip(events).collect());
     }
 }

@@ -10,8 +10,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{AccountId, DraftId};
-use my_mail_store::{DraftRow, DraftText, FileCopy, OwnKeyId, Protection, SealedFrom, Store};
+use asya_mail_model::{AccountId, DraftId};
+use asya_mail_store::{DraftRow, DraftText, FileCopy, OwnKeyId, Protection, SealedFrom, Store};
 use tokio::sync::oneshot;
 use tokio::task::Id;
 use tokio::time::Instant;

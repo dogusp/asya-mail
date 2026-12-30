@@ -1,4 +1,4 @@
-//! A message opened as my-mail will do it: the private key in one process without rights, the content in another.
+//! A message opened as Asya Mail will do it: the private key in one process without rights, the content in another.
 #![cfg(target_os = "linux")]
 #![allow(clippy::unwrap_used)]
 
@@ -8,10 +8,10 @@ mod words;
 
 use std::time::Duration;
 
+use asya_mail_cms_envelope::{Cipher, Envelope};
+use asya_mail_confine::{Error, Event, Helper, Limits, Program, Secret};
+use asya_mail_openssl_cms::{Recipient, Ticket};
 use common::{PASSPHRASE, Person, encrypt, text};
-use my_mail_cms_envelope::{Cipher, Envelope};
-use my_mail_confine::{Error, Event, Helper, Limits, Program, Secret};
-use my_mail_openssl_cms::{Recipient, Ticket};
 use words::{Do, Say};
 
 async fn helper() -> Helper {

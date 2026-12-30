@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // An event in its own window (DESIGN §3.28): what it is at the left, the people and its settings at the right. It has an `EventDetails`
 // of its own, and its questions are asked here, so nothing in it follows the calendar behind it.
@@ -19,7 +19,7 @@ CalendarWindow {
     // Its keys are off under a menu or a question.
     readonly property bool listens: !menu.engaged && !picker.engaged && !ask.engaged && !proposalPanel.engaged
 
-    // my-mail quits: nothing is asked.
+    // Asya Mail quits: nothing is asked.
     function closeForQuit() {
         released = true
         close()

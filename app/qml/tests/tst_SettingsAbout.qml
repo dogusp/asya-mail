@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Keyboard (DESIGN §3.20), About and Licences (§3.21) in the dialog, driven through the stand-in core
@@ -317,7 +317,7 @@ TestCase {
         }
         const strong = find(h, "promiseStart")
         waitForRendering(promise)
-        // The first and the last row with ink, of letters that go up and down: "Nothing", "my-mail h".
+        // The first and the last row with ink, of letters that go up and down: "Nothing", "Asya Mail h".
         const ink = (item, from, to) => {
             const image = grabImage(item)
             const rows = []

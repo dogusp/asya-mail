@@ -8,12 +8,12 @@ mod common;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use asya_mail_graph::{GraphClient, TokenProblem};
+use asya_mail_model::{ListScope, Timestamp};
+use asya_mail_store::Store;
+use asya_mail_sync::{Activity, Backoff, Connectivity, Engine, Notice, Parts, ProblemKind};
 use common::fake::{FakeGraph, FakeTokens, error};
 use common::{Bench, PATIENCE, account, messages, on_demand};
-use my_mail_graph::{GraphClient, TokenProblem};
-use my_mail_model::{ListScope, Timestamp};
-use my_mail_store::Store;
-use my_mail_sync::{Activity, Backoff, Connectivity, Engine, Notice, Parts, ProblemKind};
 use serde_json::json;
 use tokio::sync::{mpsc, watch};
 use wiremock::ResponseTemplate;

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic as Basic
 import QtTest
-import MyMail
+import AsyaMail
 
 // The controls the main window brought: ChipGroup, TabGroup, LinkButton, SegmentButton,
 // SearchField, Splitter, ScrollBar, SelectionFill, PlaceholderBar, MenuLabel, and the parts added

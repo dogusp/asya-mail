@@ -4,9 +4,9 @@ use std::fmt;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use my_mail_model::{AccountId, CalendarId, Day, FolderId, FolderName, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_store::{ExportId, ExportKind, ExportShelfState, ExportState};
+use asya_mail_model::{AccountId, CalendarId, Day, FolderId, FolderName, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_store::{ExportId, ExportKind, ExportShelfState, ExportState};
 
 use crate::accounts::ParentWindow;
 use crate::import::ImportTick;
@@ -230,7 +230,7 @@ pub struct ExportWhat {
     pub last: Option<Day>,
     /// How much that is; `None` while it is being counted.
     pub sum: Option<ExportSum>,
-    /// my-mail does not know yet what all is in the folders that are chosen: their list is still being fetched. It cannot go on before.
+    /// Asya Mail does not know yet what all is in the folders that are chosen: their list is still being fetched. It cannot go on before.
     pub is_incomplete: bool,
 }
 
@@ -310,7 +310,7 @@ pub enum ExportReason {
     Offline,
     /// The account has to sign in again.
     SignIn,
-    /// The organisation or the provider does not let my-mail in.
+    /// The organisation or the provider does not let Asya Mail in.
     Blocked,
     /// The server has no time.
     Busy,
@@ -573,7 +573,7 @@ pub enum ExportLoss {
     Gone,
     /// The connection was too slow for it.
     TooSlow,
-    /// It is larger than any message my-mail takes, or than the disk takes.
+    /// It is larger than any message Asya Mail takes, or than the disk takes.
     TooLarge,
     /// The server does not give it.
     Refused,
@@ -617,7 +617,7 @@ pub struct ExportLossRow {
     pub folder: Option<FolderName>,
     /// When it came.
     pub date: Timestamp,
-    /// What it is about, if my-mail still has it.
+    /// What it is about, if Asya Mail still has it.
     pub subject: Option<String>,
     /// Why.
     pub why: ExportLoss,

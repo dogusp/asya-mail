@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A box with something to know about bringing mail in (DESIGN §3.43): its sign, a title in 600 where it has one, the words, and one thing
 // to press. The words are the core's (`MailFiles.notes`).

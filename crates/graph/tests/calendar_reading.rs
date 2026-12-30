@@ -4,14 +4,14 @@
 
 mod common;
 
-use common::{client, fixture, json, preferences, query};
-use my_mail_graph::{
+use asya_mail_graph::{
     AttendeeKind, BodyContent, CalendarChanges, CalendarColor, CalendarDate, CalendarGroupId,
     CalendarId, CalendarPlace, ErrorKind, EventChange, EventDelta, EventId, EventKind, GraphError,
     MeetingTime, OnlineMeetingProvider, PageNext, RemovalReason, ResponseState, Sensitivity,
     ShowAs, TimeSpan,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{client, fixture, json, preferences, query};
 use serde_json::{Value, json as value};
 use wiremock::matchers::{body_json, method, path, query_param, query_param_is_missing};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
@@ -1198,7 +1198,7 @@ async fn everything_in_a_calendar_is_read_page_after_page() {
     assert_eq!(first.events.len(), 1);
     assert_eq!(
         first.unreadable,
-        [] as [std::option::Option<my_mail_graph::EventId>; 0]
+        [] as [std::option::Option<asya_mail_graph::EventId>; 0]
     );
     let second = client
         .every_event(&team(), first.next.as_ref())

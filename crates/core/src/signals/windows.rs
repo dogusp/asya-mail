@@ -1,6 +1,6 @@
 //! Windows: what the console tells the programs in it (Ctrl+C, Ctrl+Break, the window closed, the user signing out). The
 //! application itself has no console and is told of the end of the session by a message to its window, which Qt answers by
-//! closing it; this is for my-mail started from a terminal.
+//! closing it; this is for Asya Mail started from a terminal.
 //!
 //! Windows gives a program some seconds after a closed console and then ends it, so the grace period may be cut short.
 

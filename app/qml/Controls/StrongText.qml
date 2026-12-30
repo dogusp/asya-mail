@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A paragraph in which some words stand out in 600 (DESIGN §3.34: the names a password goes to). The words come
 // one by one, each with its weight and with what follows it without a space, and are drawn beside each other,

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import MyMail
+import AsyaMail
 
 // The one spinner of the application, for the sign-in wait (DESIGN §2.8): a 16 px ring in
 // `border` with an `accent` arc, one turn a second, linear. It turns only while `running` and

@@ -4,11 +4,13 @@
 //! - **Anywhere else** ([`by_mail`]) the mail is all there is. Its calendar text is kept, and judged anew each time it is shown.
 //! - **The answer to such a mail** ([`reply`]) is a mail too, made of what the user pressed.
 
+use asya_mail_graph::TimeSpan;
+use asya_mail_model::{
+    Clock, Day, EventDraft, EventTime, EventWish, LocalTime, Mailbox, Timestamp,
+};
+use asya_mail_store::{InvitationAnswer, PendingAnswer};
 use jiff::civil;
 use jiff::tz::TimeZone;
-use my_mail_graph::TimeSpan;
-use my_mail_model::{Clock, Day, EventDraft, EventTime, EventWish, LocalTime, Mailbox, Timestamp};
-use my_mail_store::{InvitationAnswer, PendingAnswer};
 use serde::{Deserialize, Serialize};
 
 use super::view::{

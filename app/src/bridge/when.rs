@@ -2,9 +2,9 @@
 //! always English, the conventions the system's (`LC_TIME`): 12 or 24 hours, day or month first,
 //! the first day of the week.
 
+use asya_mail_core::{DateOrder, Day, NotifyCommand, Timestamp, Weekday};
 use cxx::UniquePtr;
 use cxx_qt_lib::{QDateTime, QTimeZone};
-use my_mail_core::{DateOrder, Day, NotifyCommand, Timestamp, Weekday};
 
 use super::desktop::ffi;
 

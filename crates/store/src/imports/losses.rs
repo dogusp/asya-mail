@@ -1,6 +1,6 @@
 //! What could not come in as it was, for the list at the end. A row says what is missing and where; the words are the core's.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rusqlite::params;
 
 use super::{FileText, ImportId, signed, time, unsigned};

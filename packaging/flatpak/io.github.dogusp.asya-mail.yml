@@ -1,15 +1,15 @@
-# The Flatpak of my-mail (ARCHITECTURE §10). Build and run it locally:
+# The Flatpak of Asya Mail (ARCHITECTURE §10). Build and run it locally:
 #
 #   flatpak-builder --user --install --install-deps-from=flathub --force-clean \
-#     build-dir packaging/flatpak/io.github.dogusp.my-mail.yml
-#   flatpak run io.github.dogusp.my-mail
+#     build-dir packaging/flatpak/io.github.dogusp.asya-mail.yml
+#   flatpak run io.github.dogusp.asya-mail
 #
 # The details (the beta runtime, regenerating cargo-sources.json) are in docs/DEVELOPMENT.md,
 # "Flatpak".
-app-id: io.github.dogusp.my-mail
+app-id: io.github.dogusp.asya-mail
 
 # The KDE runtime is used only for Qt: nothing of KDE's look is loaded (ARCHITECTURE §9).
-# my-mail is built and tested with Qt 6.12, the LTS series. From 6.12 on the runtime brings Qt
+# Asya Mail is built and tested with Qt 6.12, the LTS series. From 6.12 on the runtime brings Qt
 # WebEngine itself, with Chromium's sandbox made through Flatpak; there is no 6.12 branch of
 # io.qt.qtwebengine.BaseApp and none is coming, so there is no `base` here.
 # It has been on Flathub itself since 2026-12-25. A release is never made with a beta of it (.github/workflows/release.yml).
@@ -19,7 +19,7 @@ sdk: org.kde.Sdk
 sdk-extensions:
   # The Rust toolchain matching the runtime's freedesktop base (26.08).
   - org.freedesktop.Sdk.Extension.rust-stable
-command: my-mail
+command: asya-mail
 
 finish-args:
   # Wayland first, X11 only where there is no Wayland (ARCHITECTURE §1).
@@ -42,15 +42,15 @@ finish-args:
   # The message view's sandbox needs no permission either: Qt WebEngine asks Flatpak's own portal
   # (org.freedesktop.portal.Flatpak) for a stricter sandbox for the process that reads a message.
   #
-  # The KDE runtime grants every app KDE's settings file, read-only. my-mail takes nothing from KDE
+  # The KDE runtime grants every app KDE's settings file, read-only. Asya Mail takes nothing from KDE
   # (no KDE platform theme), so it is taken away again. The runtime also lets every app talk to a few
-  # KDE names on the session bus (progress windows, global menu, settings changes). my-mail never
+  # KDE names on the session bus (progress windows, global menu, settings changes). Asya Mail never
   # does, but they cannot be taken away: Flathub refuses every manifest with `--no-talk-name`
   # (linter: finish-args-uses-no-talk-name, "never granted").
   - --nofilesystem=xdg-config/kdeglobals
 
 modules:
-  # Linked into my-mail-seal, and into nothing else (packaging/openssl/README.md). Nothing of it stays.
+  # Linked into asya-mail-seal, and into nothing else (packaging/openssl/README.md). Nothing of it stays.
   - name: openssl
     buildsystem: simple
     build-commands:
@@ -69,40 +69,40 @@ modules:
         path: ../openssl/source.txt
         dest: openssl
 
-  - name: my-mail
+  - name: asya-mail
     buildsystem: simple
     build-options:
       append-path: /usr/lib/sdk/rust-stable/bin
       env:
         # Crates come only from cargo-sources.json, vendored into this CARGO_HOME; the build
         # never touches the network.
-        CARGO_HOME: /run/build/my-mail/cargo
+        CARGO_HOME: /run/build/asya-mail/cargo
         CARGO_NET_OFFLINE: 'true'
         # The SDK's Qt 6 has `qmake`, not `qmake6`; cxx-qt finds Qt through it.
         QMAKE: /usr/bin/qmake
         # Paths inside the build directory are the same on every build, so the binary is too.
-        RUSTFLAGS: --remap-path-prefix=/run/build/my-mail=.
+        RUSTFLAGS: --remap-path-prefix=/run/build/asya-mail=.
     build-commands:
       - cargo --offline fetch --manifest-path Cargo.toml --locked --verbose
-      - cargo --offline build --release --locked -p my-mail
-      # The two programs without rights that my-mail starts for signed and encrypted mail and for Outlook's files.
+      - cargo --offline build --release --locked -p asya-mail
+      # The two programs without rights that Asya Mail starts for signed and encrypted mail and for Outlook's files.
       # Each by itself: what one of them needs is not switched on in another.
-      - cargo --offline build --release --locked -p my-mail-pst-helper --bin my-mail-pst
-      - packaging/openssl/helper.sh ${FLATPAK_DEST}/openssl build --release --locked --bin my-mail-seal
+      - cargo --offline build --release --locked -p asya-mail-pst-helper --bin asya-mail-pst
+      - packaging/openssl/helper.sh ${FLATPAK_DEST}/openssl build --release --locked --bin asya-mail-seal
       # A test build (`test-endpoints`) takes a sign-in address from the environment; refuse to
       # package one. Fails on a missing binary too (docs/DEVELOPMENT.md, "Flatpak"), and when OpenSSL is not
       # where it belongs.
-      - packaging/check-release-binary.sh target/release/my-mail target/release/my-mail-pst target/release/my-mail-seal
-      # my-mail looks for the other two in its own folder.
-      - install -Dm755 -t ${FLATPAK_DEST}/bin target/release/my-mail target/release/my-mail-pst target/release/my-mail-seal
+      - packaging/check-release-binary.sh target/release/asya-mail target/release/asya-mail-pst target/release/asya-mail-seal
+      # Asya Mail looks for the other two in its own folder.
+      - install -Dm755 -t ${FLATPAK_DEST}/bin target/release/asya-mail target/release/asya-mail-pst target/release/asya-mail-seal
       - install -Dm644 packaging/flatpak/${FLATPAK_ID}.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
       - install -Dm644 packaging/flatpak/${FLATPAK_ID}.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
       - install -Dm644 packaging/flatpak/${FLATPAK_ID}.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
       # The fonts are compiled into the binary for the interface. The engine's page process, which
       # shows a message, finds fonts through fontconfig only, so they are installed as well.
       - install -Dm644 -t ${FLATPAK_DEST}/share/fonts/ubuntu-sans app/resources/fonts/*.ttf
-      # The licence of the fonts compiled into the binary. (flatpak-builder installs my-mail's own
-      # LICENSE by itself, to share/licenses/${FLATPAK_ID}/my-mail/.)
+      # The licence of the fonts compiled into the binary. (flatpak-builder installs Asya Mail's own
+      # LICENSE by itself, to share/licenses/${FLATPAK_ID}/asya-mail/.)
       - install -Dm644 app/resources/fonts/LICENCE.txt ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/UBUNTU-FONT-LICENCE.txt
       - install -Dm644 ${FLATPAK_DEST}/openssl/LICENSE.txt ${FLATPAK_DEST}/share/licenses/${FLATPAK_ID}/OPENSSL-LICENCE.txt
     sources:

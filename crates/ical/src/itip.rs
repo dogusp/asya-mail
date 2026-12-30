@@ -45,7 +45,7 @@ use trust::{Claims, Proved, version};
 pub use unlike::Unlike;
 
 /// On an `ATTENDEE`: when the answer that is written there was given. It stays in the organiser's own calendar.
-const ANSWERED: &str = "X-MY-MAIL-ANSWERED";
+const ANSWERED: &str = "X-ASYA-MAIL-ANSWERED";
 
 /// The most single occurrences an answer or a cancellation is about: each is looked for by itself. People send one.
 const MAX_SINGLE: usize = 200;

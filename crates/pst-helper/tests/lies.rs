@@ -1,4 +1,4 @@
-//! What my-mail makes of a program that dies, waits and lies (`helpers/linux/liar.rs`).
+//! What Asya Mail makes of a program that dies, waits and lies (`helpers/linux/liar.rs`).
 #![cfg(target_os = "linux")]
 #![allow(clippy::unwrap_used, clippy::panic)]
 
@@ -7,10 +7,10 @@ mod common;
 use std::io::Cursor;
 use std::time::Instant;
 
+use asya_mail_confine::Error as Ended;
+use asya_mail_pst::{FolderId, MessageError, MessageId, PstError};
+use asya_mail_pst_helper::{Cause, Error, Lie, Message, PstFile};
 use common::{liar, within};
-use my_mail_confine::Error as Ended;
-use my_mail_pst::{FolderId, MessageError, MessageId, PstError};
-use my_mail_pst_helper::{Cause, Error, Lie, Message, PstFile};
 
 async fn read(pst: &mut PstFile, id: u32) -> Result<(Message, String), Error> {
     // Behind what is there already.
@@ -299,13 +299,13 @@ fn a_call_that_is_dropped_ends_the_process_and_the_next_one_goes_on() {
 #[test]
 fn nothing_is_read_without_the_right_program() {
     within(20, || async {
-        for program in ["/nowhere/my-mail-pst", "/bin/true"] {
+        for program in ["/nowhere/asya-mail-pst", "/bin/true"] {
             let options = common::options(program);
             let error = PstFile::open(common::file(b"x"), options).await.err();
             assert!(matches!(error, Some(Error::NotHere(_))), "{error:?}");
         }
         // The one beside this test is not there.
-        let options = my_mail_pst_helper::Options::default();
+        let options = asya_mail_pst_helper::Options::default();
         let error = PstFile::open(common::file(b"x"), options).await.err();
         assert!(matches!(error, Some(Error::NotHere(Ended::Start(_)))));
         // Only a file that cannot be written is handed over.
@@ -390,7 +390,7 @@ fn an_item_that_is_said_to_be_a_message_is_none() {
     });
 }
 
-/// An appointment goes into the memory of my-mail: it ends long before a message would.
+/// An appointment goes into the memory of asya-mail: it ends long before a message would.
 #[test]
 fn an_item_without_an_end_is_not_taken_into_the_memory() {
     within(60, || async {
@@ -400,7 +400,7 @@ fn an_item_without_an_end_is_not_taken_into_the_memory() {
         let mut out = Cursor::new(Vec::new());
         let error = pst.write_item(MessageId::from_number(7), &mut out).await;
         assert_eq!(lie(error.err().unwrap()), Lie::TooMany);
-        assert!(out.get_ref().len() as u64 <= my_mail_pst::MAX_ITEM_BYTES);
+        assert!(out.get_ref().len() as u64 <= asya_mail_pst::MAX_ITEM_BYTES);
         read(&mut pst, 1).await.unwrap();
     });
 }

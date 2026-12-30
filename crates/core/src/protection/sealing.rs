@@ -13,20 +13,20 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::SystemTime;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD;
-use my_mail_auth::Ask;
-use my_mail_cms_envelope::{Cipher, Digest, Envelope, Owner};
-use my_mail_confine::Secret;
-use my_mail_mime::{
+use asya_mail_auth::Ask;
+use asya_mail_cms_envelope::{Cipher, Digest, Envelope, Owner};
+use asya_mail_confine::Secret;
+use asya_mail_mime::{
     Autocrypt, Cover, CoverOptions, FileContent, Hash, Outgoing, Protected, Readers,
     SubjectOutside, WriteError,
 };
-use my_mail_model::Timestamp;
-use my_mail_seal::pgp::{Message, Pick, PublicKeys};
-use my_mail_seal::protocol::{Locked, SmimeReader, Why};
-use my_mail_seal::{Error, OwnPgp, OwnSmime, Signers};
-use my_mail_store::{KeyKind, KeyRef, OwnKey, OwnKeyId, Protection, StoreError};
+use asya_mail_model::Timestamp;
+use asya_mail_seal::pgp::{Message, Pick, PublicKeys};
+use asya_mail_seal::protocol::{Locked, SmimeReader, Why};
+use asya_mail_seal::{Error, OwnPgp, OwnSmime, Signers};
+use asya_mail_store::{KeyKind, KeyRef, OwnKey, OwnKeyId, Protection, StoreError};
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
 
 use super::open::Coming;
 use crate::accounts::ports::Vault;
@@ -104,7 +104,7 @@ pub(crate) struct Unsure {
 pub(crate) struct Ready {
     pub(crate) protection: Protection,
     pub(crate) way: KeyKind,
-    own: Option<(OwnKey, my_mail_store::KeyForm)>,
+    own: Option<(OwnKey, asya_mail_store::KeyForm)>,
     /// The key of each address.
     readers: HashMap<String, Vec<u8>>,
     autocrypt: Option<Autocrypt>,
@@ -440,7 +440,7 @@ impl<V: Vault> Protecting<V> {
         failed(key, error)
     }
 
-    async fn form(&self, key: OwnKeyId) -> Result<my_mail_store::KeyForm, NotProtected> {
+    async fn form(&self, key: OwnKeyId) -> Result<asya_mail_store::KeyForm, NotProtected> {
         Ok(self.keys.store.own_key(key).await?.form)
     }
 
@@ -488,7 +488,7 @@ impl<V: Vault> Protecting<V> {
         &self,
         wish: &Wish,
         usable: &[OwnKey],
-    ) -> Result<(Reading, Vec<(my_mail_store::KeyAddress, KeyRef)>), NotProtected> {
+    ) -> Result<(Reading, Vec<(asya_mail_store::KeyAddress, KeyRef)>), NotProtected> {
         let people = self.people_of(wish).await?;
         let ways: Vec<_> = usable.iter().map(|one| one.key.kind()).collect();
         let ours = Ours {
@@ -501,7 +501,7 @@ impl<V: Vault> Protecting<V> {
             .filter(|one| key_address(one).is_none())
             .cloned()
             .collect();
-        let named = |all: &[my_mail_store::KeyAddress]| -> Vec<String> {
+        let named = |all: &[asya_mail_store::KeyAddress]| -> Vec<String> {
             let is_it = |one: &&String| key_address(one).is_some_and(|its| all.contains(&its));
             wish.people.iter().filter(is_it).cloned().collect()
         };
@@ -514,7 +514,7 @@ impl<V: Vault> Protecting<V> {
                     KeyKind::OpenPgp => KeyKind::Smime,
                 };
                 // Whoever has a key of the other kind isn't without one: it is we who can't use it.
-                let has_other = |address: &my_mail_store::KeyAddress| {
+                let has_other = |address: &asya_mail_store::KeyAddress| {
                     let mut one = people.iter().filter(|one| one.address == *address);
                     one.any(|one| one.pick(other).is_some())
                 };
@@ -546,7 +546,7 @@ impl<V: Vault> Protecting<V> {
                 keys,
                 ask_first,
             } => {
-                let new = |one: &my_mail_store::KeyAddress| {
+                let new = |one: &asya_mail_store::KeyAddress| {
                     let key = keys.iter().find(|(its, _)| its == one)?;
                     let who = named(std::slice::from_ref(one)).into_iter().next()?;
                     Some((who, key_name(&key.1)))
@@ -642,7 +642,7 @@ impl<V: Vault> Protecting<V> {
     async fn ours_locked(
         &self,
         own: &OwnKey,
-        form: &my_mail_store::KeyForm,
+        form: &asya_mail_store::KeyForm,
     ) -> Result<Locked, NotProtected> {
         let words = self.words(own, Ask::Nobody).await;
         Ok(Locked {
@@ -654,7 +654,7 @@ impl<V: Vault> Protecting<V> {
     async fn close_for(
         &self,
         helper: &Helper,
-        (own, form): (&OwnKey, &my_mail_store::KeyForm),
+        (own, form): (&OwnKey, &asya_mail_store::KeyForm),
         content: &[u8],
         signed_and_others: (bool, &[&[u8]]),
         cipher: Cipher,
@@ -969,7 +969,7 @@ impl<V: Vault> Protecting<V> {
 async fn write(
     message: Arc<Outgoing>,
     options: CoverOptions,
-    what: impl FnOnce(&my_mail_mime::Covered<'_>, &mut dyn std::io::Write) -> Result<(), WriteError>
+    what: impl FnOnce(&asya_mail_mime::Covered<'_>, &mut dyn std::io::Write) -> Result<(), WriteError>
     + Send
     + 'static,
 ) -> Result<(Vec<u8>, Arc<Outgoing>), NotProtected> {
@@ -994,7 +994,7 @@ fn read_public(key: &[u8]) -> Result<PublicKeys, NotProtected> {
 /// The header with which others can answer encrypted. Without it if the key is too large for one.
 fn autocrypt(account: &str, public: &[u8]) -> Option<Autocrypt> {
     let keys = PublicKeys::read(public).ok()?;
-    let address = my_mail_seal::facts::Address::read(account)?;
+    let address = asya_mail_seal::facts::Address::read(account)?;
     let data = STANDARD.encode(keys.only_for(&address).all().concat());
     // Each line is folded at a space.
     let lines: Vec<_> = data

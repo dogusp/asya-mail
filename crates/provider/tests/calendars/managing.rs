@@ -1,12 +1,12 @@
 //! The user's own calendars: made once, changed and deleted whichever call fails, and nobody else's touched.
 
-use my_mail_dav::Kind;
-use my_mail_model::{
+use asya_mail_dav::Kind;
+use asya_mail_model::{
     CalendarCall, CalendarOutcome, CalendarRecord, CalendarWork, Day, EventTime, NewItemKey,
     RemoteId, Rgb, Telling,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{Attempt, CalendarError, Refusal};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{Attempt, CalendarError, Refusal};
 use serde_json::json;
 
 use crate::world::{Fake, Mishap, World, at, done, titled};

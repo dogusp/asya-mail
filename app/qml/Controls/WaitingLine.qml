@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What is waited for (DESIGN §2.8): the spinner and its words ("Unlocking…"), said once when it comes and whenever the words change. With
 // reduced motion the words stand alone.

@@ -2,9 +2,9 @@
 
 use std::collections::BTreeSet;
 
+use asya_mail_model::{AccountId, Timestamp, Weekday, WorkTimes};
+use asya_mail_provider::calendar::CalendarError;
 use jiff::tz::TimeZone;
-use my_mail_model::{AccountId, Timestamp, Weekday, WorkTimes};
-use my_mail_provider::calendar::CalendarError;
 
 use super::{Answered, Hub, name};
 use crate::Event;

@@ -3,12 +3,12 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_core::commands::{KeyPlace, place_key};
-use my_mail_core::contacts::{
+use asya_mail_core::commands::{KeyPlace, place_key};
+use asya_mail_core::contacts::{
     Access, ContactGroupId, ContactsCommand, ContactsEvent, Deed, Directory, Pane, PaneAccount,
     ShownGroup,
 };
-use my_mail_core::{AccountId, SettingChange};
+use asya_mail_core::{AccountId, SettingChange};
 
 use super::contacts_doing::{Does, NewContact};
 use super::contacts_text::{MenuLine, number, people, sign, spoken, spoken_sign, worth_a_sign};
@@ -264,7 +264,7 @@ impl PaneView {
     /// The contacts, the groups and the directory of an account.
     fn add_places(&self, known: &PaneAccount, lines: &mut Vec<Line>) {
         let account = known.account;
-        let has_rights = |place: &my_mail_core::contacts::Place| {
+        let has_rights = |place: &asya_mail_core::contacts::Place| {
             place.rights.add || place.rights.change || place.rights.delete
         };
         let read_only = !known.places.is_empty() && !known.places.iter().any(has_rights);

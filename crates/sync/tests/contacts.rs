@@ -16,25 +16,25 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicI64, Ordering};
 use std::time::Duration;
 
-use gate::Gate;
-use graph::FakeTokens;
-use my_mail_dav::fake::Fault as DavFault;
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_graph::GraphClient;
-use my_mail_model::{
+use asya_mail_dav::fake::Fault as DavFault;
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_graph::GraphClient;
+use asya_mail_model::{
     AccountId, AccountKind, AppRegistration, ContactCall, ContactCard, ContactField, ContactWish,
     ContactWork, DisplayName, GroupKey, IdentityKey, Member, NewAccount, NewItemKey, PersonName,
     RemoteId, Timestamp,
 };
-use my_mail_provider::contacts::Contacts;
-use my_mail_store::{
+use asya_mail_provider::contacts::Contacts;
+use asya_mail_store::{
     ContactOrder, ContactsOf, ItemCall, ItemEnd, ItemState, ItemsAdded, NewItemChange, OpenContact,
     Store, WaitingItem, Waits, fields_changed_elsewhere,
 };
-use my_mail_sync::{
+use asya_mail_sync::{
     Activity, Backoff, CalendarConfig, Connectivity, ContactEngine, ContactNotice, ContactParts,
     ProblemKind,
 };
+use gate::Gate;
+use graph::FakeTokens;
 use tempfile::TempDir;
 use tokio::sync::{mpsc, watch};
 use world::{Elsewhere, Fake, Mishap, NEW_JOB, NEW_MOBILE, World};
@@ -98,7 +98,7 @@ impl Bench {
                 },
                 format!("me{number}@example.com").parse().unwrap(),
                 DisplayName::new("Test Person"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             ))
             .await
             .unwrap()
@@ -155,7 +155,7 @@ impl Bench {
             Fake::Microsoft(fake) => {
                 let behind = format!("{}/v1.0", fake.server().uri());
                 let gate = Gate::before(&behind.parse().unwrap()).await;
-                let at = my_mail_graph::GraphEndpoint::at(gate.url()).unwrap();
+                let at = asya_mail_graph::GraphEndpoint::at(gate.url()).unwrap();
                 let config = fake.config().with_endpoint(at);
                 let client = GraphClient::new(config, Arc::new(FakeTokens::default())).unwrap();
                 world.client = Contacts::microsoft(client, AccountKind::WorkOrSchool);
@@ -170,7 +170,7 @@ impl Bench {
                 let path = path.split('"').next().unwrap();
                 let behind = format!("http://127.0.0.1:{port}{path}");
                 let gate = Gate::before(&behind.parse().unwrap()).await;
-                let client = my_mail_google::ContactsClient::new(
+                let client = asya_mail_google::ContactsClient::new(
                     fake.contacts_config().at(gate.url()),
                     fake.tokens(),
                 );
@@ -614,7 +614,7 @@ async fn an_account_that_is_switched_off_only_sends_what_waited() {
 
 // ----- What goes wrong between the engine and its server -----
 
-/// The answer to any of its requests is lost, or the request is, and then my-mail is closed. After the start the change is asked for as one
+/// The answer to any of its requests is lost, or the request is, and then Asya Mail is closed. After the start the change is asked for as one
 /// that may have been done.
 async fn cut_off(which: usize, after: usize, mishap: Mishap, is_new: bool) {
     let mut bench = Bench::gated(which).await;
@@ -672,7 +672,7 @@ async fn a_change_cut_off_by_a_stop_is_made_once() {
     }
 }
 
-/// Its request is still on its way when my-mail ends, and arrives after all.
+/// Its request is still on its way when Asya Mail ends, and arrives after all.
 #[tokio::test]
 async fn a_change_on_its_way_at_the_end_is_made_once() {
     for which in 0..2 {
@@ -951,7 +951,7 @@ async fn the_second_of_two_is_asked_about() {
     }
 }
 
-/// Another field was changed there: both stay, and so does what my-mail doesn't show.
+/// Another field was changed there: both stay, and so does what Asya Mail doesn't show.
 #[tokio::test]
 async fn two_computers_change_two_fields() {
     for world in World::all().await {
@@ -1043,7 +1043,7 @@ async fn what_stops_without_being_asked_for_is_told_too() {
     }
 }
 
-/// The answer or the request is lost, my-mail ends, somebody else writes the same field, and only after the next start it is asked again.
+/// The answer or the request is lost, Asya Mail ends, somebody else writes the same field, and only after the next start it is asked again.
 #[tokio::test]
 async fn a_change_tried_again_after_a_start_writes_over_nobody() {
     for mishap in [Mishap::LostAnswer, Mishap::Refused] {

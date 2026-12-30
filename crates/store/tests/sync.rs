@@ -1,19 +1,19 @@
 //! Folders and messages written from the server's delta pages through the store's API: what a
-//! page adds, changes, moves and removes; full passes that start over and resume after my-mail
+//! page adds, changes, moves and removes; full passes that start over and resume after Asya Mail
 //! stopped; and an account's removal taking everything of its with it.
 
 #![allow(clippy::expect_used, clippy::unwrap_used, clippy::panic)]
 
 mod common;
 
-use common::{link, new_account, person, remote_folder, remote_message, rows};
-use my_mail_model::{
+use asya_mail_model::{
     DeltaCursor, FolderId, FolderName, FolderRole, ListScope, ListView, MAX_RECIPIENTS, Mailbox,
     Timestamp,
 };
-use my_mail_store::{
+use asya_mail_store::{
     FolderChange, FolderPage, MessageChange, MessagePage, Store, StoreError, SyncState, WindowStart,
 };
+use common::{link, new_account, person, remote_folder, remote_message, rows};
 
 fn done(text: &str) -> DeltaCursor {
     DeltaCursor::Done(link(text))
@@ -23,14 +23,14 @@ fn next(text: &str) -> DeltaCursor {
     DeltaCursor::Next(link(text))
 }
 
-fn upserts(folders: Vec<my_mail_model::RemoteFolder>, cursor: DeltaCursor) -> FolderPage {
+fn upserts(folders: Vec<asya_mail_model::RemoteFolder>, cursor: DeltaCursor) -> FolderPage {
     FolderPage {
         changes: folders.into_iter().map(FolderChange::Upsert).collect(),
         cursor,
     }
 }
 
-fn message_page(messages: Vec<my_mail_model::RemoteMessage>, cursor: DeltaCursor) -> MessagePage {
+fn message_page(messages: Vec<asya_mail_model::RemoteMessage>, cursor: DeltaCursor) -> MessagePage {
     MessagePage {
         changes: messages.into_iter().map(MessageChange::Upsert).collect(),
         cursor,
@@ -40,7 +40,7 @@ fn message_page(messages: Vec<my_mail_model::RemoteMessage>, cursor: DeltaCursor
 /// The server ids of every message in `folder`, newest first.
 async fn server_ids(store: &Store, folder: FolderId) -> Vec<String> {
     let view = ListView {
-        grouping: my_mail_model::Grouping::Messages,
+        grouping: asya_mail_model::Grouping::Messages,
         ..ListView::new(ListScope::Folder(folder))
     };
     store
@@ -175,7 +175,7 @@ async fn a_role_moves_to_the_folder_that_takes_it() {
 async fn pages_for_unknown_accounts_and_folders_change_nothing() {
     let directory = tempfile::tempdir().unwrap();
     let store = Store::open(directory.path()).await.unwrap();
-    let unknown = my_mail_model::AccountId::random();
+    let unknown = asya_mail_model::AccountId::random();
     let error = store
         .apply_folder_page(
             unknown,
@@ -356,11 +356,11 @@ async fn a_summary_carries_the_first_recipients_and_every_field() {
         .collect();
     message.sent_at = Some(Timestamp::from_unix_millis(9));
     message.draft = true;
-    message.flag = my_mail_model::FlagStatus::Complete;
-    message.importance = my_mail_model::Importance::Low;
+    message.flag = asya_mail_model::FlagStatus::Complete;
+    message.importance = asya_mail_model::Importance::Low;
     message.has_attachments = true;
-    message.meeting = Some(my_mail_model::MeetingMessage::Response);
-    message.classification = my_mail_model::Classification::Other;
+    message.meeting = Some(asya_mail_model::MeetingMessage::Response);
+    message.classification = asya_mail_model::Classification::Other;
     message.size = Some(u64::MAX);
     let id = store
         .apply_message_page(folder, message_page(vec![message.clone()], done("m")))
@@ -426,7 +426,7 @@ async fn a_full_pass_keeps_what_it_sees_and_removes_the_rest_across_a_restart() 
         .await
         .unwrap();
 
-    // The server says the delta link expired: start over. The first page arrives, then my-mail
+    // The server says the delta link expired: start over. The first page arrives, then Asya Mail
     // stops.
     store.restart_message_sync(inbox).await.unwrap();
     let state = store.message_sync_state(inbox).await.unwrap();
@@ -499,7 +499,7 @@ async fn removing_an_account_removes_everything_it_had() {
         .await
         .unwrap();
     // The removed account holds more than one purge chunk.
-    let removed_count = i64::try_from(my_mail_store::PURGE_CHUNK).unwrap() + 50;
+    let removed_count = i64::try_from(asya_mail_store::PURGE_CHUNK).unwrap() + 50;
     for (id, count) in [(account.id, removed_count), (kept.id, 50)] {
         let folder = store
             .apply_folder_page(
@@ -602,9 +602,9 @@ async fn an_update_neither_moves_a_message_nor_makes_one() {
     store.apply_message_page(archive, page).await.unwrap();
     let update = |id: &str| MessageChange::Update {
         server_id: id.parse().unwrap(),
-        patch: my_mail_model::MessagePatch {
+        patch: asya_mail_model::MessagePatch {
             read: Some(true),
-            ..my_mail_model::MessagePatch::default()
+            ..asya_mail_model::MessagePatch::default()
         },
     };
     let page = MessagePage {
@@ -612,7 +612,7 @@ async fn an_update_neither_moves_a_message_nor_makes_one() {
         cursor: done("i"),
     };
     let applied = store.apply_message_page(inbox, page).await.unwrap();
-    let nothing = my_mail_store::MessagesApplied {
+    let nothing = asya_mail_store::MessagesApplied {
         skipped: 2,
         in_full_pass: true,
         completed_full_pass: true,

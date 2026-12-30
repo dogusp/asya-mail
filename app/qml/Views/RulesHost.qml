@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Everything the rules open over the window (DESIGN §3.42): the editor, its short form, the folders to choose from,
 // and the question before the first change at Microsoft. The main window has one, over Settings too.

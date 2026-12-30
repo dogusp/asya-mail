@@ -1,9 +1,9 @@
 //! What the user does to messages: it is done once, whatever is lost on the way.
 
-use my_mail_model::{
+use asya_mail_model::{
     CategoryName, Classification, FailureReason, FlagStatus, InternetId, MessageId, Whereabouts,
 };
-use my_mail_store::{Answer, DeletionResult, DeletionWork, MessageWork, SeenIn, Send, Sent};
+use asya_mail_store::{Answer, DeletionResult, DeletionWork, MessageWork, SeenIn, Send, Sent};
 
 use super::common::{BARE, CONDSTORE, EVERYTHING, Folder as Box_, PLAIN, Trick, mail};
 use super::pages::dice_of;
@@ -72,7 +72,7 @@ pub(super) fn who(number: u32) -> Identity {
     Identity {
         internet_id: InternetId::new(&format!("<m{number}@example.org>")).unwrap(),
         // 1 March 2026, 10:00, as the scripted server has it.
-        received_at: my_mail_model::Timestamp::from_unix_millis(1_772_359_200_000),
+        received_at: asya_mail_model::Timestamp::from_unix_millis(1_772_359_200_000),
         size: mail(number).len() as u64,
     }
 }
@@ -504,9 +504,9 @@ async fn an_original_never_goes_for_a_strangers_twin() {
     }
 }
 
-/// my-mail ends in the middle of a move, at every place it can, and does not know that when it goes on.
+/// Asya Mail ends in the middle of a move, at every place it can, and does not know that when it goes on.
 #[tokio::test(start_paused = true)]
-async fn a_move_cut_short_by_the_end_of_my_mail_leaves_one_message() {
+async fn a_move_cut_short_by_the_end_of_asya_mail_leaves_one_message() {
     for capabilities in ["IMAP4rev1 UIDPLUS", BARE] {
         for command in ["UID COPY", "UID STORE", "UID EXPUNGE"] {
             for asks in [true, false] {

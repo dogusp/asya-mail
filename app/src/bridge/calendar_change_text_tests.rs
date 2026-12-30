@@ -1,7 +1,7 @@
 //! The sentences about a change in the calendar, word for word as DESIGN has them. Today is Thursday 17 December 2026.
 
-use my_mail_core::Mailbox;
-use my_mail_core::calendar::{ClaimedAddress, DisplayName, LocalTime, Weekdays};
+use asya_mail_core::Mailbox;
+use asya_mail_core::calendar::{ClaimedAddress, DisplayName, LocalTime, Weekdays};
 
 use super::super::calendar_rows::tests::day;
 use super::super::mail_data::tests::account;
@@ -309,7 +309,7 @@ fn every_reason_is_said() {
         ),
         (
             problem(FormProblem::Repeats(
-                my_mail_core::calendar::RepeatProblem::NoDay,
+                asya_mail_core::calendar::RepeatProblem::NoDay,
             )),
             "Couldn't save “Lunch”. It can't repeat like that. Choose again how it repeats.",
         ),
@@ -337,7 +337,7 @@ fn every_reason_is_said() {
 
 #[test]
 fn what_goes_with_a_change_is_counted() {
-    let numbered = |id| my_mail_core::calendar::ItemChangeId::from_raw(id).expect("a change");
+    let numbered = |id| asya_mail_core::calendar::ItemChangeId::from_raw(id).expect("a change");
     let change = |deed, stands, needed_by: i64| WaitingChange {
         id: numbered(9),
         step: 1,
@@ -348,8 +348,8 @@ fn what_goes_with_a_change_is_counted() {
         stands,
         guests: 0,
         needed_by: (0..needed_by).map(|one| numbered(10 + one)).collect(),
-        told: my_mail_core::calendar::ToldGuests::default(),
-        told_before: my_mail_core::calendar::ToldGuests::default(),
+        told: asya_mail_core::calendar::ToldGuests::default(),
+        told_before: asya_mail_core::calendar::ToldGuests::default(),
         moved: None,
     };
     let failed = Stands::Failed(WhyNot::Refused);
@@ -810,7 +810,7 @@ fn moving(stands: Stands) -> (WaitingChange, Moving, Route) {
         begins_anew: true,
     };
     let change = WaitingChange {
-        id: my_mail_core::calendar::ItemChangeId::from_raw(9).expect("a change"),
+        id: asya_mail_core::calendar::ItemChangeId::from_raw(9).expect("a change"),
         step: 1,
         account: account(AccountKind::Gmail, "alex@example.com").id,
         key: None,
@@ -819,8 +819,8 @@ fn moving(stands: Stands) -> (WaitingChange, Moving, Route) {
         stands,
         guests: 0,
         needed_by: Vec::new(),
-        told: my_mail_core::calendar::ToldGuests::default(),
-        told_before: my_mail_core::calendar::ToldGuests::default(),
+        told: asya_mail_core::calendar::ToldGuests::default(),
+        told_before: asya_mail_core::calendar::ToldGuests::default(),
         moved: Some(moved.clone()),
     };
     let route = Route {
@@ -838,14 +838,14 @@ fn a_move_names_the_calendars_and_the_server_it_can_be() {
     let home = account(AccountKind::Personal, "alex@example.org");
     let google = account(AccountKind::Gmail, "alex@example.net");
     let mut data = MailData::default();
-    data.apply(&my_mail_core::Event::Accounts(vec![
+    data.apply(&asya_mail_core::Event::Accounts(vec![
         work.clone(),
         home.clone(),
         google.clone(),
     ]));
-    let place = |account: &my_mail_core::AccountSummary| {
+    let place = |account: &asya_mail_core::AccountSummary| {
         Some(MovePlace {
-            calendar: my_mail_core::CalendarId::from_raw(1).expect("a calendar"),
+            calendar: asya_mail_core::CalendarId::from_raw(1).expect("a calendar"),
             account: account.id,
             name: "Calendar".to_owned(),
         })
@@ -975,7 +975,7 @@ fn the_notice_of_a_move_says_why_and_where_the_event_is() {
 fn within_one_account_the_calendar_is_named_that_has_nothing_left() {
     let (change, mut moved, mut route) = moving(Stands::Failed(WhyNot::Refused));
     let place = |raw, name: &str| MovePlace {
-        calendar: my_mail_core::CalendarId::from_raw(raw).expect("a calendar"),
+        calendar: asya_mail_core::CalendarId::from_raw(raw).expect("a calendar"),
         account: change.account,
         name: name.to_owned(),
     };

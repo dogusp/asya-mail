@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use my_mail_gmail::{ErrorKind as Gmail, GmailError, TokenProblem};
+use asya_mail_gmail::{ErrorKind as Gmail, GmailError, TokenProblem};
 
 use crate::error::ErrorKind;
 use crate::post::{MarkError, Next, Refusal};
@@ -26,10 +26,10 @@ pub enum GmailPostError {
     /// It could not be written down, so nothing was asked for.
     #[error("what is about to happen could not be written down")]
     NotMarked(#[source] MarkError),
-    /// my-mail is ending, or the user took it back.
+    /// Asya Mail is ending, or the user took it back.
     #[error("sending was stopped")]
     Stopped,
-    /// The stored bytes are no message my-mail made.
+    /// The stored bytes are no message Asya Mail made.
     #[error("the stored message is damaged")]
     Damaged,
     /// The header names others than those the message is for, or, though it is encrypted, somebody in Bcc beside others. Gmail would

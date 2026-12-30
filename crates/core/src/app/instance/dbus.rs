@@ -1,4 +1,4 @@
-//! Linux: the running my-mail owns its name on the session bus and serves
+//! Linux: the running Asya Mail owns its name on the session bus and serves
 //! `org.freedesktop.Application` there (Desktop Entry Specification, "D-Bus Activation"); another start
 //! hands over what it was started with and ends.
 //!
@@ -19,12 +19,12 @@ use super::{Arrived, Claimed, usable_token};
 use crate::accounts::Bus;
 
 /// The name on the bus, which is the application's id.
-const NAME: &str = "io.github.dogusp.my-mail";
+const NAME: &str = "io.github.dogusp.asya-mail";
 
 /// Its path, which the specification makes from the id.
-const PATH: &str = "/io/github/dogusp/my_mail";
+const PATH: &str = "/io/github/dogusp/asya_mail";
 
-/// How long the bus, and a running my-mail, have to answer.
+/// How long the bus, and a running Asya Mail, have to answer.
 const PATIENCE: Duration = Duration::from_secs(5);
 
 /// How often the name is asked for when its owner goes away meanwhile.
@@ -71,12 +71,12 @@ fn token(data: &HashMap<String, OwnedVariant>) -> Option<String> {
 
 #[zbus::interface(name = "org.freedesktop.Application")]
 impl Application {
-    /// my-mail was started again.
+    /// Asya Mail was started again.
     fn activate(&self, platform_data: HashMap<String, OwnedVariant>) {
         self.arrived(None, &platform_data);
     }
 
-    /// my-mail was started again with links.
+    /// Asya Mail was started again with links.
     fn open(&self, uris: Vec<String>, platform_data: HashMap<String, OwnedVariant>) {
         if uris.is_empty() {
             self.arrived(None, &platform_data);
@@ -97,7 +97,7 @@ impl Application {
     }
 }
 
-/// Becomes the running my-mail on `bus`, or gives `started_with` to the one that is.
+/// Becomes the running Asya Mail on `bus`, or gives `started_with` to the one that is.
 pub(crate) async fn claim(
     bus: &Bus,
     inputs: &mpsc::UnboundedSender<Input>,

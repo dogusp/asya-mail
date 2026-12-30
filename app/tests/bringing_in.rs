@@ -1,5 +1,5 @@
 //! Events and contacts from files (DESIGN §3.43), end to end on a desk of its own ([`desk`]): with the keyboard only, into an account of the
-//! fake Microsoft Graph. A calendar whose import is cut off by the end of my-mail, address cards after Microsoft was asked for the contacts,
+//! fake Microsoft Graph. A calendar whose import is cut off by the end of Asya Mail, address cards after Microsoft was asked for the contacts,
 //! and a Google Takeout without its mail; then the calendar is taken out again, and what was changed in it stays.
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
@@ -142,7 +142,7 @@ fn sees(desk: &Desk, eyes: &Eyes, words: &str) {
     }
 }
 
-/// my-mail ends while the events come in, and brings in the rest at its next start: none is missing and none is there twice.
+/// Asya Mail ends while the events come in, and brings in the rest at its next start: none is missing and none is there twice.
 fn a_calendar_that_is_cut_off(desk: &Desk, eyes: &Eyes, mut app: App) -> App {
     let file = put(desk, "club.ics", &club());
     page_from_the_list(&mut app);

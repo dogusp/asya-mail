@@ -1,4 +1,4 @@
-//! What my-mail remembers of its own runs, in its folder for that, readable by the user alone.
+//! What Asya Mail remembers of its own runs, in its folder for that, readable by the user alone.
 //!
 //! - `state.json`: whether a run is under way and which drafts and messages have a window (their
 //!   numbers in the database, nothing of what they say), how the last run ended, and what of the first
@@ -15,17 +15,17 @@ use std::io::{self, Read as _, Write as _};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-use my_mail_model::{DraftId, MessageId, Timestamp};
-use my_mail_system::folders;
-use my_mail_system::ours::Kind;
-use my_mail_system::private::{self, Readers};
-use my_mail_system::replace;
+use asya_mail_model::{DraftId, MessageId, Timestamp};
+use asya_mail_system::folders;
+use asya_mail_system::ours::Kind;
+use asya_mail_system::private::{self, Readers};
+use asya_mail_system::replace;
 use serde::{Deserialize, Serialize};
 
 use super::crash_names;
 use super::view::{Stopped, TaughtKey};
 
-my_mail_system::ours! {
+asya_mail_system::ours! {
     /// What is in the directory.
     pub(crate) enum Remembered {
         State = "state.json", Kind::File;
@@ -45,8 +45,8 @@ pub(super) const PATIENCE: Duration = Duration::from_secs(6);
 /// How many of the taught keys are enough.
 const ENOUGH: usize = 3;
 
-/// my-mail's folder for what it remembers, where the system keeps such things ([`folders::state`]; on Linux
-/// `$XDG_STATE_HOME/my-mail`). `None` when the system names no place.
+/// Asya Mail's folder for what it remembers, where the system keeps such things ([`folders::state`]; on Linux
+/// `$XDG_STATE_HOME/asya-mail`). `None` when the system names no place.
 #[must_use]
 pub fn default_state_directory() -> Option<PathBuf> {
     folders::state()
@@ -85,7 +85,7 @@ impl LastProblem {
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Content {
-    /// When my-mail was first started, in milliseconds since 1970.
+    /// When Asya Mail was first started, in milliseconds since 1970.
     first_used: Option<i64>,
     /// A run is under way, or did not end by itself.
     running: bool,
@@ -215,7 +215,7 @@ impl Note {
         });
     }
 
-    /// When my-mail was first used.
+    /// When Asya Mail was first used.
     pub(super) fn first_used(&self) -> Option<Timestamp> {
         self.content.first_used.map(Timestamp::from_unix_millis)
     }

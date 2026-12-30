@@ -5,12 +5,12 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::CalendarCommand;
+use asya_mail_core::writing::{OutboxMessage, WritingCommand, WritingEvent};
+use asya_mail_core::{Activation, Command, Event, MailEvent, SettingChange, Timestamp};
+use asya_mail_system::notice_rights;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::calendar::CalendarCommand;
-use my_mail_core::writing::{OutboxMessage, WritingCommand, WritingEvent};
-use my_mail_core::{Activation, Command, Event, MailEvent, SettingChange, Timestamp};
-use my_mail_system::notice_rights;
 
 use super::calendar;
 use super::desktop::ffi::follow_active_window;
@@ -58,11 +58,11 @@ pub mod qobject {
         #[qinvokable]
         fn set_show_reminders(self: &Notifications, show: bool);
 
-        /// Whether the number of unread mail is on my-mail's icon.
+        /// Whether the number of unread mail is on Asya Mail's icon.
         #[qinvokable]
         fn set_show_icon_number(self: &Notifications, show: bool);
 
-        /// Asks the system whether the user refused my-mail its notifications; `isRefused` says it a moment later. Only macOS knows.
+        /// Asks the system whether the user refused Asya Mail its notifications; `isRefused` says it a moment later. Only macOS knows.
         #[qinvokable]
         fn ask_refused(self: &Notifications);
 
@@ -92,7 +92,7 @@ pub struct NotificationsRust {
     show_icon_number: bool,
     /// The unread mail in all inboxes.
     unread: i32,
-    /// The user told the system that my-mail may show none.
+    /// The user told the system that Asya Mail may show none.
     is_refused: bool,
     view: NotificationsView,
 }

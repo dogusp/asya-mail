@@ -2,9 +2,9 @@
 
 use std::collections::HashSet;
 
-use my_mail_model::{AccountId, Answer, OccurrenceTime, RemoteId, ShowAs, Timestamp};
-use my_mail_provider::calendar::{DueReminder, DueReminders};
-use my_mail_store::{EventName, ViewRow};
+use asya_mail_model::{AccountId, Answer, OccurrenceTime, RemoteId, ShowAs, Timestamp};
+use asya_mail_provider::calendar::{DueReminder, DueReminders};
+use asya_mail_store::{EventName, ViewRow};
 use proptest::prelude::*;
 
 use super::super::ahead::{
@@ -34,7 +34,7 @@ fn changed(
     let account = "00000000-0000-4000-8000-000000000001".parse().unwrap();
     let (listed, _) = Listed::of(&[calendar(1, account, None)]);
     let mut stored = row(number, time);
-    stored.title = my_mail_model::Subject::new(title);
+    stored.title = asya_mail_model::Subject::new(title);
     (stored.signs.is_own, stored.reminder) = (false, Some(15));
     change(&mut stored);
     let shown = stored_row(&stored, &[], &listed, &here("2026-12-22T00:00")).unwrap();
@@ -289,7 +289,7 @@ struct Bench {
 }
 
 impl Bench {
-    /// my-mail starts at `time`.
+    /// Asya Mail starts at `time`.
     fn begun(events: &[Coming], time: &str) -> Self {
         let mut bench = Self {
             reminding: Reminding::default(),
@@ -804,7 +804,7 @@ fn what_another_device_did_holds_here() {
     bench.rings("09:45");
     let due = there(&[(1, "09:45"), (2, "15:45")], 0);
     assert_eq!(bench.hears(&due, &mut seen, "09:46"), []);
-    // The phone put it off, and my-mail does so too.
+    // The phone put it off, and Asya Mail does so too.
     let later = local("2026-12-22T09:55");
     let put_off = there(&[(1, "09:55"), (2, "15:45")], 0);
     assert_eq!(

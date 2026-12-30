@@ -1,6 +1,6 @@
 //! Texts the server has more of than the editor can hold.
 
-use my_mail_provider::AutomaticRepliesChange;
+use asya_mail_provider::AutomaticRepliesChange;
 
 use super::super::view::{Narrowed, RepliesForm, RepliesMode};
 use super::*;

@@ -1,6 +1,6 @@
 //! When everybody can, the places used before, and what was written and not sent: as the hub finds and tells them.
 
-use my_mail_model::{AttendeeKind, Invitee, OccurrenceTime};
+use asya_mail_model::{AttendeeKind, Invitee, OccurrenceTime};
 
 use super::form::{Sent, place, sam, title};
 use super::*;
@@ -83,7 +83,7 @@ async fn people_are_asked_about_once_they_are_in_the_form() {
     assert_eq!(mine[0].from, local("2026-12-22T09:30"));
     assert_eq!(
         own.suggestions,
-        [] as [(my_mail_model::Timestamp, my_mail_model::Timestamp); 0]
+        [] as [(asya_mail_model::Timestamp, asya_mail_model::Timestamp); 0]
     );
     assert_eq!(asked(&fake), 0);
 

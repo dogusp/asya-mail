@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The Outbox (DESIGN §3.8): what waits, what needs the user, and what can be done about it

@@ -4,10 +4,12 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_compose::{AnswerKind, FailureReason, UndoWindow};
-use my_mail_layers::Rules;
-use my_mail_model::{MessageId, MessageProtection, SafeFileName};
-use my_mail_store::{AttachmentKind, AttachmentRecord, BodyKind, DraftText, KeptBody, ParcelState};
+use asya_mail_compose::{AnswerKind, FailureReason, UndoWindow};
+use asya_mail_layers::Rules;
+use asya_mail_model::{MessageId, MessageProtection, SafeFileName};
+use asya_mail_store::{
+    AttachmentKind, AttachmentRecord, BodyKind, DraftText, KeptBody, ParcelState,
+};
 
 use super::super::*;
 use super::google::Google;
@@ -34,7 +36,7 @@ const RAY: &str = "ray@example.com";
 /// More than anything takes that must not happen.
 pub(super) const MOMENT: Duration = Duration::from_millis(400);
 
-/// The files of my-mail in which these words can be read.
+/// The files of Asya Mail in which these words can be read.
 fn on_disk(bench: &Bench, words: &[u8]) -> Vec<String> {
     let mut found = Vec::new();
     let mut folders = vec![bench.data()];
@@ -499,7 +501,7 @@ async fn cut_everywhere(fault: Fault) {
     }
 }
 
-/// my-mail ends in the middle of it, wherever that is.
+/// Asya Mail ends in the middle of it, wherever that is.
 #[tokio::test]
 async fn at_every_end_of_the_program_everybody_gets_it_once() {
     // For each of the two: it is laid there, and sent.
@@ -1048,7 +1050,7 @@ async fn at_gmail_it_goes_as_it_was_made() {
 
 fn plan() -> AttachmentRecord {
     AttachmentRecord {
-        server_id: "my-mail:inside::2".parse().unwrap(),
+        server_id: "asya-mail:inside::2".parse().unwrap(),
         name: "plan.txt".to_owned(),
         file_name: SafeFileName::new("plan.txt"),
         media_type: "text/plain".to_owned(),
@@ -1100,14 +1102,14 @@ pub(super) fn opened(is_never_quoted: bool, is_open: bool) -> Opened {
 
 const OUTSIDE: &str = "words that somebody put around it";
 
-/// An encrypted message, with what my-mail kept of it.
+/// An encrypted message, with what Asya Mail kept of it.
 pub(super) async fn encrypted(bench: &Bench) -> MessageId {
     encrypted_in(bench, kept(OUTSIDE)).await
 }
 
 /// The same, with this around it.
 async fn encrypted_in(bench: &Bench, outer: KeptBody) -> MessageId {
-    let secret = |message: &mut my_mail_model::RemoteMessage| {
+    let secret = |message: &mut asya_mail_model::RemoteMessage| {
         message.protection = Some(MessageProtection::Encrypted);
     };
     let message = bench.received("secret", OUTSIDE, &[], secret).await;
@@ -1368,7 +1370,7 @@ async fn an_answer_goes_to_nobody_a_server_wrote_in() {
 async fn a_signed_message_that_is_not_here_is_fetched_before_it_is_answered() {
     for (has_text, is_given) in [(false, true), (true, true), (false, false), (true, false)] {
         let mut bench = Bench::new().await;
-        let signed = |message: &mut my_mail_model::RemoteMessage| {
+        let signed = |message: &mut asya_mail_model::RemoteMessage| {
             message.protection = Some(MessageProtection::Signed);
         };
         let message = bench.received("signed", OUTSIDE, &[], signed).await;
@@ -1411,7 +1413,7 @@ async fn a_signed_message_that_is_not_here_is_fetched_before_it_is_answered() {
 /// A message of Microsoft's with these files, of which its list says nothing. Outside it is to Tom and Ana too.
 async fn untold(bench: &Bench, files: &[&str], has_text: bool) -> MessageId {
     let content: Vec<(&str, &[u8])> = files.iter().map(|name| (*name, FILE)).collect();
-    let silent = |message: &mut my_mail_model::RemoteMessage| message.has_attachments = false;
+    let silent = |message: &mut asya_mail_model::RemoteMessage| message.has_attachments = false;
     let message = bench.received("untold", OUTSIDE, &content, silent).await;
     if has_text {
         let record = |(at, name): (usize, &&str)| AttachmentRecord {
@@ -1580,7 +1582,7 @@ fn about_bergen(signature: Option<SignatureMark>) -> Opened {
     let mut opened = signed_alone();
     opened.view.signature = signature;
     opened.subject = Some(SubjectInside {
-        subject: my_mail_model::Subject::new("Plans for Bergen"),
+        subject: asya_mail_model::Subject::new("Plans for Bergen"),
         is_hidden: false,
     });
     opened

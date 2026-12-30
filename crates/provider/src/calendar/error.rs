@@ -2,11 +2,11 @@
 
 use std::time::Duration;
 
-use my_mail_dav::{BadAnswer, DavError};
-use my_mail_gmail::GmailError;
-use my_mail_google::GoogleError;
-use my_mail_graph::GraphError;
-use my_mail_model::{EventField, RepeatProblem};
+use asya_mail_dav::{BadAnswer, DavError};
+use asya_mail_gmail::GmailError;
+use asya_mail_google::GoogleError;
+use asya_mail_graph::GraphError;
+use asya_mail_model::{EventField, RepeatProblem};
 
 use crate::error::{ErrorKind, beneath_gmail};
 
@@ -20,7 +20,7 @@ pub enum Refusal {
     #[error("people would hear of this")]
     WouldTell,
     /// The server does not say whether it tells people by itself, and the user has to decide
-    /// ([`Telling::Chosen`](my_mail_model::Telling::Chosen)).
+    /// ([`Telling::Chosen`](asya_mail_model::Telling::Chosen)).
     #[error("the server does not say whether it tells people, and the user has to decide")]
     InvitationsUndecided {
         /// Whatever is chosen, the server may write to people as well.
@@ -50,7 +50,7 @@ pub enum Refusal {
     /// The account has no such thing.
     #[error("the account does not offer this")]
     NotOffered,
-    /// my-mail's copy of a file that was to go with it is gone, or is not what the user chose any more.
+    /// Asya Mail's copy of a file that was to go with it is gone, or is not what the user chose any more.
     #[error("the copy of a file that was to be attached is damaged or gone")]
     FileGone,
     /// A file that was to go with it is larger than the server takes.
@@ -94,7 +94,7 @@ pub enum CalendarError {
     NotSeen,
     /// The server refused a step, and what was made for it is **certainly deleted again**. People who were invited by then got an invitation and a
     /// cancellation, and would get both once more, so this ends it: only the user has it tried again. Then it is made under another
-    /// [`NewItemKey`](my_mail_model::NewItemKey), as this one is used up: Google takes no id twice, whether anybody was invited or not, and what
+    /// [`NewItemKey`](asya_mail_model::NewItemKey), as this one is used up: Google takes no id twice, whether anybody was invited or not, and what
     /// Exchange does with the `transactionId` of a deleted event is documented nowhere. At a server of one's own this is said only where it told
     /// people itself; otherwise the refusal stands alone, and the same call can be made again. Within is why it was refused.
     #[error(transparent)]
@@ -181,9 +181,9 @@ impl CalendarError {
     pub fn is_keyring_locked(&self) -> bool {
         match (self, self.google()) {
             (Self::Graph(error), _) => matches!(error.underlying(), GraphError::Token(token)
-                if token.problem() == my_mail_graph::TokenProblem::KeyringLocked),
+                if token.problem() == asya_mail_graph::TokenProblem::KeyringLocked),
             (_, Some(GmailError::Token(token))) => {
-                token.problem() == my_mail_gmail::TokenProblem::KeyringLocked
+                token.problem() == asya_mail_gmail::TokenProblem::KeyringLocked
             }
             _ => false,
         }
@@ -315,7 +315,7 @@ fn of_dav(error: &DavError) -> ErrorKind {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_dav::Network;
+    use asya_mail_dav::Network;
 
     use super::*;
 
@@ -448,9 +448,9 @@ mod tests {
     fn a_locked_keyring_is_found_beneath_an_unknown_outcome() {
         use std::sync::Arc;
 
-        use my_mail_gmail::{TokenProblem as GmailToken, TokenUnavailable as GmailUnavailable};
-        use my_mail_google::Service;
-        use my_mail_graph::{TokenProblem, TokenUnavailable};
+        use asya_mail_gmail::{TokenProblem as GmailToken, TokenUnavailable as GmailUnavailable};
+        use asya_mail_google::Service;
+        use asya_mail_graph::{TokenProblem, TokenUnavailable};
 
         let graph = GraphError::Token(TokenUnavailable::new(TokenProblem::KeyringLocked, "locked"));
         let google = GmailError::Token(GmailUnavailable::new(GmailToken::KeyringLocked, "locked"));

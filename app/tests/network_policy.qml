@@ -52,7 +52,7 @@ Item {
         source: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'/>"
     }
     // The application's own resource still loads.
-    Image { id: ownImage; source: "qrc:/qt/qml/MyMail/resources/icons/mail.svg" }
+    Image { id: ownImage; source: "qrc:/qt/qml/AsyaMail/resources/icons/mail.svg" }
 
     FontLoader { id: httpFont; source: "http://127.0.0.1:@PORT@/font.ttf" }
     FontLoader { id: fileFont; source: "file://@DIR@/font.ttf" }

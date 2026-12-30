@@ -4,8 +4,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
-use my_mail_compose::{FailureReason, UndoWindow};
-use my_mail_store::{DraftRow, NewDraft, NewDraftFile, Origin};
+use asya_mail_compose::{FailureReason, UndoWindow};
+use asya_mail_store::{DraftRow, NewDraft, NewDraftFile, Origin};
 
 use super::super::fetching::Sources;
 use super::super::server_draft::{self, Trouble};
@@ -336,7 +336,7 @@ async fn thrown_away_without_a_connection_nothing_of_it_is_left() {
         })
         .await;
     bench.stop().await;
-    let begin = my_mail_model::Timestamp::from_unix_millis(0);
+    let begin = asya_mail_model::Timestamp::from_unix_millis(0);
     bench.store.tidy_drafts(begin, Vec::new()).await.unwrap();
     assert_eq!(on_disk(&bench), BTreeSet::new());
 }
@@ -430,7 +430,7 @@ async fn a_file_is_fetched_or_taken_out_or_said_to_be_missing() {
     };
     for origin in [Some(origin("m1")), Some(origin("gone")), None] {
         let file = NewDraftFile {
-            name: my_mail_model::SafeFileName::new("a.png"),
+            name: asya_mail_model::SafeFileName::new("a.png"),
             media_type: "image/png".to_owned(),
             size: PNG.len() as u64,
             content_id: None,

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // The lines of a card (`AddAccount.lines`): the two servers in a box with their encryption (DESIGN §3.34), what
 // is being checked with how far it is, or a list of what something means.

@@ -54,7 +54,7 @@ mod tests {
 
     /// A folder of zones as systems have it, with one zone of this one rule.
     fn zones(name: &str, rule: &str) -> TimeZoneDatabase {
-        let folder = format!("my-mail-zones-{}-{name}", std::process::id());
+        let folder = format!("asya-mail-zones-{}-{name}", std::process::id());
         let folder = std::env::temp_dir().join(folder);
         // The second version of the format: an empty first part, an empty second one, and the rule for all time.
         let head = |version: u8| {

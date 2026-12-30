@@ -13,7 +13,7 @@ use crate::{MailboxLogin, ParseIdentityError};
 /// Who named the servers of an account.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Origin {
-    /// The table inside my-mail knows the address's domain.
+    /// The table inside Asya Mail knows the address's domain.
     Table,
     /// The table knows the server that takes the domain's mail, as DNS names it (MX).
     MailServer,
@@ -232,7 +232,7 @@ impl MailServers {
 /// Who named the server of an account's calendars or contacts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DavOrigin {
-    /// my-mail knows it.
+    /// Asya Mail knows it.
     Known,
     /// The user typed it.
     Typed,

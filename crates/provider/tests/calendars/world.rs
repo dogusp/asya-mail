@@ -5,18 +5,20 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_dav::Kind;
-use my_mail_dav::fake::{FakeDav, Fault as DavFault, Manner};
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_google::CalendarClient;
-use my_mail_google::fake::{ADDRESS, FakeGoogle, FakeTokens as GoogleTokens, Fault as GoogleFault};
-use my_mail_graph::{EventDeletion, GraphClient, GraphEndpoint};
-use my_mail_model::{
+use asya_mail_dav::Kind;
+use asya_mail_dav::fake::{FakeDav, Fault as DavFault, Manner};
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_google::CalendarClient;
+use asya_mail_google::fake::{
+    ADDRESS, FakeGoogle, FakeTokens as GoogleTokens, Fault as GoogleFault,
+};
+use asya_mail_graph::{EventDeletion, GraphClient, GraphEndpoint};
+use asya_mail_model::{
     AccountKind, Clock, CutStart, Day, EventCall, EventDraft, EventKind, EventNews, EventOutcome,
     EventSaved, EventSeen, EventTime, EventWish, EventWork, Kept, LocalTime, NewItemKey,
     OccurrenceKey, OccurrenceTime, RemoteId, Reply, StoredEvent, Telling, Timestamp, WholeStart,
 };
-use my_mail_provider::calendar::{
+use asya_mail_provider::calendar::{
     Attempt, CalendarError, CalendarRound, Calendars, Cursor, EventCopies, Span,
 };
 use serde_json::{Value, json};
@@ -391,7 +393,7 @@ impl World {
         };
         let fake = FakeDav::start(manner).await;
         let client = fake.patient_client(Kind::Calendars).await;
-        let me = my_mail_dav::fake::USER;
+        let me = asya_mail_dav::fake::USER;
         let client = Calendars::dav(client, me.parse().unwrap());
         let name = if schedules {
             "a scheduling server"
@@ -566,8 +568,8 @@ impl World {
         match &self.fake {
             Fake::Microsoft(fake) => {
                 let other = GraphClient::new(fake.config(), Arc::new(GraphTokens::default()));
-                let id = my_mail_graph::EventId::from_stored(id.as_str()).unwrap();
-                let place = my_mail_graph::CalendarPlace::Main;
+                let id = asya_mail_graph::EventId::from_stored(id.as_str()).unwrap();
+                let place = asya_mail_graph::CalendarPlace::Main;
                 let other = other.unwrap();
                 let deleted = other.delete_event(&place, &id).await.unwrap();
                 if let EventDeletion::HasPeople(meetings) = deleted {
@@ -951,9 +953,9 @@ pub(crate) fn done(outcome: EventOutcome) -> EventSaved {
     }
 }
 
-fn google_config(fake: &FakeGoogle) -> my_mail_google::ServiceConfig {
+fn google_config(fake: &FakeGoogle) -> asya_mail_google::ServiceConfig {
     let retry =
-        my_mail_gmail::RetryPolicy::new(3, Duration::from_millis(1), Duration::from_secs(2));
+        asya_mail_gmail::RetryPolicy::new(3, Duration::from_millis(1), Duration::from_secs(2));
     fake.calendar_config().with_retry(retry)
 }
 

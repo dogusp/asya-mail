@@ -2,8 +2,10 @@
 
 use std::time::Duration;
 
-use my_mail_imap::{CredentialUnavailable, Credentials, Greeted, ImapError, ImapServer, Security};
-use my_mail_net::{Credential, Host, NetError, TlsClient, Trust};
+use asya_mail_imap::{
+    CredentialUnavailable, Credentials, Greeted, ImapError, ImapServer, Security,
+};
+use asya_mail_net::{Credential, Host, NetError, TlsClient, Trust};
 
 pub(crate) fn var(name: &str) -> String {
     std::env::var(name).unwrap_or_else(|_| panic!("run the script beside this test: {name}"))
@@ -11,7 +13,7 @@ pub(crate) fn var(name: &str) -> String {
 
 /// The server, as soon as it answers.
 pub(crate) async fn server() -> (ImapServer, TlsClient) {
-    let port = var("MY_MAIL_IMAP_PORT").parse().unwrap();
+    let port = var("ASYA_MAIL_IMAP_PORT").parse().unwrap();
     let host = Host::new("127.0.0.1").unwrap();
     let mut server = ImapServer::new(host, port, Security::Implicit);
     let tls = TlsClient::load().await.unwrap();
@@ -37,7 +39,7 @@ pub(crate) struct Fixed(Credential);
 
 impl Fixed {
     pub(crate) fn of(user: &str) -> Self {
-        let password = var("MY_MAIL_IMAP_PASSWORD").into();
+        let password = var("ASYA_MAIL_IMAP_PASSWORD").into();
         Self(Credential::password(user, password).unwrap())
     }
 }

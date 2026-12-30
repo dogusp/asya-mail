@@ -1,4 +1,4 @@
-//! What my-mail asks of a system's credential store ([`SystemStore`]), and which file answers on which system. This is
+//! What Asya Mail asks of a system's credential store ([`SystemStore`]), and which file answers on which system. This is
 //! the only place that names the systems.
 //!
 //! | System | File | Where the secrets are |
@@ -9,7 +9,7 @@
 
 use std::future::Future;
 
-use my_mail_model::Identity;
+use asya_mail_model::Identity;
 use secrecy::zeroize::Zeroizing;
 use sha2::{Digest as _, Sha256};
 
@@ -34,7 +34,7 @@ mod one_entry;
 #[cfg_attr(not(windows), allow(dead_code))]
 mod pieces;
 
-/// The store of the system my-mail was built for.
+/// The store of the system Asya Mail was built for.
 pub(super) use here::Store;
 #[cfg(windows)]
 pub(super) use here::remove_all;
@@ -110,7 +110,7 @@ pub(super) struct Kept {
     pub(super) account: Option<String>,
 }
 
-/// One system's credential store. A secret is replaced as a whole: whatever fails, and wherever my-mail ends, either the
+/// One system's credential store. A secret is replaced as a whole: whatever fails, and wherever Asya Mail ends, either the
 /// old one or the new one is there.
 pub(super) trait SystemStore: Sized + Send + Sync {
     /// Finds the user's own. This never asks the user anything, and [`Ask::Nobody`] holds from here on: what a system has to
@@ -126,7 +126,7 @@ pub(super) trait SystemStore: Sized + Send + Sync {
     /// Whether the user has to unlock it first, or to make one.
     fn is_locked(&self) -> impl Future<Output = Result<bool, CredentialStoreError>> + Send;
 
-    /// Whether it is open and all the same asks the user before this my-mail may read what an earlier version wrote. Only macOS does.
+    /// Whether it is open and all the same asks the user before this Asya Mail may read what an earlier version wrote. Only macOS does.
     fn asks_about_new_version(&self) -> impl Future<Output = bool> + Send {
         std::future::ready(false)
     }
@@ -162,7 +162,7 @@ pub(super) trait SystemStore: Sized + Send + Sync {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::MailboxLogin;
+    use asya_mail_model::MailboxLogin;
 
     use super::*;
 
@@ -187,13 +187,13 @@ mod tests {
             Place::Account(&identity).name()
         };
         assert!(
-            name("Ann").starts_with("io.github.dogusp.my-mail/mail_server/imap.example.com/Ann/")
+            name("Ann").starts_with("io.github.dogusp.asya-mail/mail_server/imap.example.com/Ann/")
         );
         assert_eq!(name("Ann"), name("Ann"));
         assert_ne!(name("Ann").to_lowercase(), name("ann").to_lowercase());
         let key = Place::Key(KeyEntry::from_bytes([0x1f; 16])).name();
         // printf 'key/1f1f…' | sha256sum
-        let start = format!("io.github.dogusp.my-mail/key/{}/", "1f".repeat(16));
+        let start = format!("io.github.dogusp.asya-mail/key/{}/", "1f".repeat(16));
         assert!(key.starts_with(&start) && key.len() == start.len() + 16);
         assert!(is_key(&key) && key.starts_with(&start_of_keys()));
         for other in [
@@ -207,7 +207,7 @@ mod tests {
         assert!(
             Place::LiveTest(LiveTestSlot::Work)
                 .name()
-                .starts_with("io.github.dogusp.my-mail/live-test/work/")
+                .starts_with("io.github.dogusp.asya-mail/live-test/work/")
         );
     }
 }

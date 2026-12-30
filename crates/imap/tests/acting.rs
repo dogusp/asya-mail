@@ -9,13 +9,13 @@ use std::collections::BTreeSet;
 
 use tokio::io::AsyncWriteExt;
 
+use asya_mail_imap::{
+    Acted, ErrorKind, Feature, Flag, ImapError, Keyword, Moved, NewMessage, NewPlace, OldMessage,
+    Uid,
+};
 use common::{
     BARE, EVERYTHING, Fake, PLAIN, Trick, at, inbox, mail, named, next_size, numbers, uid, uids,
     validity,
-};
-use my_mail_imap::{
-    Acted, ErrorKind, Feature, Flag, ImapError, Keyword, Moved, NewMessage, NewPlace, OldMessage,
-    Uid,
 };
 
 #[tokio::test]
@@ -602,7 +602,7 @@ async fn a_message_is_added() {
         let mut source = DRAFT;
         let flags = [Flag::Draft, Flag::Seen];
         let mut new = message(&mut source, &flags);
-        new.date = Some(my_mail_model::Timestamp::from_unix_millis(0));
+        new.date = Some(asya_mail_model::Timestamp::from_unix_millis(0));
         let place = connection.append(&named("Drafts"), new).await.unwrap();
         assert_eq!(place.is_some(), connection.can(Feature::UidPlus));
         fake.folder("Drafts", |drafts| {

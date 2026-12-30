@@ -2,10 +2,12 @@
 
 use std::collections::HashMap;
 
-use my_mail_gmail::AccessTokens;
-use my_mail_google::{CalendarId, EventChange, EventId, EventKind as Kind, EventRecord as Record};
-use my_mail_ical::{CalendarTime, Class};
-use my_mail_model::{EventField, RemoteId};
+use asya_mail_gmail::AccessTokens;
+use asya_mail_google::{
+    CalendarId, EventChange, EventId, EventKind as Kind, EventRecord as Record,
+};
+use asya_mail_ical::{CalendarTime, Class};
+use asya_mail_model::{EventField, RemoteId};
 
 use super::moving::{lengths, other};
 use super::{Google, calendar_id, event, reminder};
@@ -34,7 +36,7 @@ fn part(record: &Record, own: &jiff::tz::TimeZone) -> Option<Part> {
     if cut_texts([lengths(record)]).contains(&EventField::Place) {
         losses.push(SaveLoss::Detail("location".to_owned()));
     }
-    if record.online == my_mail_google::Online::Failed {
+    if record.online == asya_mail_google::Online::Failed {
         losses.push(SaveLoss::Detail("conferenceData".to_owned()));
     }
     let mut links = Vec::new();

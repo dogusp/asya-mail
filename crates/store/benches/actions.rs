@@ -3,7 +3,7 @@
 //! "done"). While one of these runs the store answers nobody else, so each has to be short, or in
 //! pieces.
 //!
-//!   cargo bench -p my-mail-store --bench actions
+//!   cargo bench -p asya-mail-store --bench actions
 
 // A benchmark reports on standard output and may stop at the first thing that fails.
 #![allow(
@@ -15,12 +15,12 @@
 
 use std::time::{Duration, Instant};
 
-use my_mail_model::{
+use asya_mail_model::{
     AppRegistration, ClaimedAddress, Classification, DeltaCursor, DisplayName, FlagStatus,
     FolderId, FolderName, FolderRole, IdentityKey, Importance, ListScope, ListView, MailAction,
     Mailbox, NewAccount, ObjectId, Preview, RemoteFolder, RemoteMessage, Subject, Timestamp,
 };
-use my_mail_store::{
+use asya_mail_store::{
     Chosen, FolderChange, FolderPage, MessageChange, MessagePage, Sent, Store, Work,
 };
 
@@ -54,7 +54,7 @@ fn account(number: u8) -> NewAccount {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new(&format!("User {number}")),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     )
 }
 

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Every question the calendar asks (DESIGN §3.27, §3.29). "Which ones do you want to change?" is a menu at what asked it, everything
 // else a dialog. The core (`question`) writes both and is told the answer; closing either in another way is the way back, which

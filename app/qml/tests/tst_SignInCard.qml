@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Microsoft's sign-in card (DESIGN §3.3): every state and the consent card, driven

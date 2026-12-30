@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_model::{Weekday, Weekdays};
+use asya_mail_model::{Weekday, Weekdays};
 use serde_json::{Map, Value};
 
 use crate::calendar::WorkHours;

@@ -1,6 +1,6 @@
 //! What the user changed, on its way to the server: one piece of the store's queue at a time.
 //!
-//! The store decides what is sent and keeps it until the server has it ([`my_mail_store::Work`]);
+//! The store decides what is sent and keeps it until the server has it ([`asya_mail_store::Work`]);
 //! this module does it and says honestly what came of it. The rules:
 //!
 //! - **Only what was answered is done.** A request whose answer is lost is reported as unknown, and
@@ -27,22 +27,22 @@ use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use futures_util::{StreamExt as _, TryStreamExt as _};
-use jiff::tz::TimeZone;
-use my_mail_graph as graph;
-use my_mail_graph::{
+use asya_mail_graph as graph;
+use asya_mail_graph::{
     AccessTokens, ActionOutcome, Destination, Erased, ErrorKind, GraphClient, GraphError,
     MessageAction, WellKnownFolder,
 };
-use my_mail_model::{
+use asya_mail_model::{
     CategoryColour, CategoryName, Classification, FailureReason, FlagStatus, FolderRole,
     RemoteFolder, ServerId, Whereabouts, address_key,
 };
-use my_mail_store::{
+use asya_mail_store::{
     Answer, CategoryResult, CategoryTask, CategoryWork, DeletionResult, DeletionWork, FolderResult,
     FolderTask, FolderWork, MessageWork, NewParent, RemoteCategory, SeenIn, Send, SenderResult,
     SenderWork, Sent,
 };
+use futures_util::{StreamExt as _, TryStreamExt as _};
+use jiff::tz::TimeZone;
 use tokio::time::Instant;
 
 use super::sync::is_of_one_item;
@@ -679,7 +679,7 @@ fn folder_trouble(error: GraphError) -> Result<FolderSent, ProviderError> {
 
 // ----- Categories and senders -----
 
-/// A category as my-mail keeps it. One whose name is nothing once cleaned is left out: no message
+/// A category as Asya Mail keeps it. One whose name is nothing once cleaned is left out: no message
 /// shows it.
 fn category(category: &graph::Category) -> Option<RemoteCategory> {
     Some(RemoteCategory {

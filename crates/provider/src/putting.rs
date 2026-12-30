@@ -25,8 +25,8 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::task::{Context, Poll};
 use std::time::Duration;
 
-pub use my_mail_gmail::MessageFile;
-use my_mail_model::{CategoryName, FolderName, InternetId, ServerId, Timestamp};
+pub use asya_mail_gmail::MessageFile;
+use asya_mail_model::{CategoryName, FolderName, InternetId, ServerId, Timestamp};
 use sha2::{Digest as _, Sha256};
 use tokio::io::AsyncWrite;
 use tokio::sync::Semaphore;
@@ -51,7 +51,7 @@ pub enum Permission {
     Granted,
     /// The user has to agree to it first, at the provider: at Microsoft the first import asks for it.
     Missing,
-    /// The user agreed, and the server does not let my-mail in: IMAP is switched off, by the user (Outlook.com has it off at first) or by
+    /// The user agreed, and the server does not let Asya Mail in: IMAP is switched off, by the user (Outlook.com has it off at first) or by
     /// the company. The server's words name no one.
     Refused(String),
 }
@@ -629,8 +629,8 @@ impl AsyncWrite for Nowhere {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use my_mail_auth::AccessToken;
-    use my_mail_graph::{AccessTokens, TokenUnavailable};
+    use asya_mail_auth::AccessToken;
+    use asya_mail_graph::{AccessTokens, TokenUnavailable};
 
     use super::*;
     use crate::ErrorKind;

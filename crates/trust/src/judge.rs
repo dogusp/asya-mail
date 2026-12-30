@@ -2,16 +2,16 @@
 
 use std::sync::Arc;
 
-use my_mail_cms_envelope::{Identity, Purposes};
-use my_mail_seal::facts::{
+use asya_mail_cms_envelope::{Identity, Purposes};
+use asya_mail_seal::facts::{
     Address, Chain, ChainFacts, Place, SmimeSignature, Validity, Withdrawal, Withdrawn, clean_name,
     name_of_certificate,
 };
-use my_mail_seal::protocol::{Certificates, Why};
-use my_mail_seal::verdict::{
+use asya_mail_seal::protocol::{Certificates, Why};
+use asya_mail_seal::verdict::{
     Known, Record, Sender, SmimeAnswers, Use, Verdict, certificate, made_at, smime_alone,
 };
-use my_mail_seal::{Error, Seals};
+use asya_mail_seal::{Error, Seals};
 
 use crate::kept::{Found, Made};
 use crate::{Kept, Roots};
@@ -344,8 +344,8 @@ impl Certified {
 mod tests {
     #![allow(clippy::unwrap_used)]
 
-    use my_mail_cms_envelope::{Capabilities, Digest};
-    use my_mail_seal::facts::{KeyKind, SmimeState};
+    use asya_mail_cms_envelope::{Capabilities, Digest};
+    use asya_mail_seal::facts::{KeyKind, SmimeState};
 
     use super::*;
 
@@ -364,7 +364,7 @@ mod tests {
     /// Thirty-two signatures with a hundred certificates each would be two hundred megabytes.
     #[tokio::test]
     async fn the_signatures_of_a_message_share_its_certificates() {
-        let seals = Seals::at("/nonexistent/my-mail-seal");
+        let seals = Seals::at("/nonexistent/asya-mail-seal");
         let mut all = crate::certificates(include_bytes!("../roots/mozilla.pem"));
         let one = all.swap_remove(0);
         // Nobody asks the helper about whom the administrator forbade.
@@ -390,7 +390,7 @@ mod tests {
     /// Here is no helper, so whatever asks it fails.
     #[tokio::test]
     async fn what_is_clear_already_is_asked_nobody() {
-        let seals = Seals::at("/nonexistent/my-mail-seal");
+        let seals = Seals::at("/nonexistent/asya-mail-seal");
         let one = crate::certificates(include_bytes!("../roots/mozilla.pem")).swap_remove(0);
         let forbidden = Roots::forbidding(vec![one.clone()]);
         let roots = Roots::forbidding(vec![]);

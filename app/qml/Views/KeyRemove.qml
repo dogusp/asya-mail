@@ -1,7 +1,7 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
-// Before a key is removed (DESIGN §3.41): nothing can bring it back, so my-mail asks. Keeping it has the focus.
+// Before a key is removed (DESIGN §3.41): nothing can bring it back, so Asya Mail asks. Keeping it has the focus.
 KeyStep {
     id: step
 

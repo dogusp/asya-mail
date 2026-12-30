@@ -1,4 +1,4 @@
-//! What my-mail makes in its folders, by name, so that all of it can be found again: whoever removes my-mail with everything
+//! What Asya Mail makes in its folders, by name, so that all of it can be found again: whoever removes Asya Mail with everything
 //! on Windows deletes by these names and nothing else (`app/src/uninstall.rs`).
 //!
 //! There is no second list. Whoever makes something there names it with [`ours!`](crate::ours) and takes its path from
@@ -17,7 +17,7 @@ pub enum Precious {
     There,
 }
 
-/// One thing my-mail makes in a folder of its own.
+/// One thing Asya Mail makes in a folder of its own.
 #[derive(Debug, Clone, Copy)]
 pub struct Ours {
     /// Its name in the folder.
@@ -56,12 +56,12 @@ pub const fn is_name(name: &str) -> bool {
     !name.is_empty() && name[name.len() - 1] != b'.'
 }
 
-/// Names what a module makes in one of my-mail's folders: an enum of it all, whose `ALL` is what a removal goes through.
+/// Names what a module makes in one of Asya Mail's folders: an enum of it all, whose `ALL` is what a removal goes through.
 ///
 /// ```
-/// use my_mail_system::ours::Kind;
+/// use asya_mail_system::ours::Kind;
 ///
-/// my_mail_system::ours! {
+/// asya_mail_system::ours! {
 ///     /// What is kept.
 ///     pub enum Kept {
 ///         /// The notes.
@@ -74,9 +74,9 @@ pub const fn is_name(name: &str) -> bool {
 /// What is no plain name in the folder ([`is_name`](crate::ours::is_name)) does not compile: a removal would go elsewhere by it.
 ///
 /// ```compile_fail,E0080
-/// use my_mail_system::ours::Kind;
+/// use asya_mail_system::ours::Kind;
 ///
-/// my_mail_system::ours! {
+/// asya_mail_system::ours! {
 ///     pub enum Kept {
 ///         Above = "..", Kind::Everything;
 ///     }

@@ -1,7 +1,7 @@
-use my_mail_compose::{
+use asya_mail_compose::{
     AnswerKind, Answering, AttachmentId, DraftSignature, Fragment, RecipientList, Sender,
 };
-use my_mail_model::{AccountId, MessageId};
+use asya_mail_model::{AccountId, MessageId};
 use proptest::prelude::*;
 
 use super::*;
@@ -209,7 +209,7 @@ fn every_header_is_written() {
         "secret@example.com"
     );
     assert_eq!(
-        mime.message().header("x-my-mail-draft").as_deref(),
+        mime.message().header("x-asya-mail-draft").as_deref(),
         Some(&*"01".repeat(16))
     );
     assert_eq!(mime.message().importance(), Importance::Low);
@@ -224,7 +224,7 @@ fn every_header_is_written() {
 #[test]
 fn nothing_about_the_computer_is_in_it() {
     let text = write(&outgoing()).to_lowercase();
-    for word in ["my-mail", "x-mailer", "user-agent", "linux", "localhost"] {
+    for word in ["asya-mail", "x-mailer", "user-agent", "linux", "localhost"] {
         assert!(!text.contains(word), "{word}");
     }
 }
@@ -296,7 +296,7 @@ fn an_attached_message_goes_as_it_is_or_as_a_file() {
 #[test]
 fn a_picked_message_stays_and_an_own_one_loses_its_bcc() {
     let clean = b"To: a\r\nBcc: hidden@example.com,\r\n more@example.com\r\n\r\nBcc: text".to_vec();
-    let odd = "To: a\nBcc: hidden@example.com\nX-My-Mail-Draft: 1\n\nBcc: text é"
+    let odd = "To: a\nBcc: hidden@example.com\nX-Asya-Mail-Draft: 1\n\nBcc: text é"
         .as_bytes()
         .to_vec();
     for (mail, encoding) in [(clean, "7bit"), (odd, "base64")] {

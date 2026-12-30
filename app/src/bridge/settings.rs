@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::palette::SettingPlace;
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QStringList};
-use my_mail_core::palette::SettingPlace;
 
 /// The sections, in order (DESIGN §3.9).
 pub(crate) const SECTIONS: &[&str] = &[

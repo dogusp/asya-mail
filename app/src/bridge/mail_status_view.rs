@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, Activity, Event, KeyringState, LongWait, MailEvent, ProblemKind, Timestamp,
 };
 
@@ -36,7 +36,7 @@ pub(crate) struct Face {
     pub(crate) sign_in_account: String,
     /// "Bringing in mail · 38%".
     pub(crate) import_text: String,
-    /// "my-mail is 3 months old", once a month until it is looked at.
+    /// "Asya Mail is 3 months old", once a month until it is looked at.
     pub(crate) age_text: String,
 }
 
@@ -72,7 +72,7 @@ pub(crate) struct StatusView {
     import_text: String,
     /// The outbox is shown in place of the folder.
     outbox_shown: bool,
-    /// How old my-mail is, when that is told.
+    /// How old Asya Mail is, when that is told.
     age: Option<u32>,
     /// A link's address, in place of the folder's counts while it is pointed at.
     link: String,
@@ -194,7 +194,7 @@ impl StatusView {
         changes.fold(0, u32::saturating_add)
     }
 
-    /// Since when it waits, account by account, where the bar's state doesn't say why: "Rowing club: waiting since yesterday, 09:41. my-mail
+    /// Since when it waits, account by account, where the bar's state doesn't say why: "Rowing club: waiting since yesterday, 09:41. Asya Mail
     /// goes on trying."
     pub(crate) fn waiting_tip(&self, calendar: &Calendar) -> String {
         let is_fine = self
@@ -245,7 +245,7 @@ impl StatusView {
         self.outbox_shown = shown;
     }
 
-    /// my-mail is so many months old; `None` once the user has seen it.
+    /// Asya Mail is so many months old; `None` once the user has seen it.
     pub(crate) fn set_age(&mut self, months: Option<u32>) {
         self.age = months;
     }
@@ -591,7 +591,7 @@ fn synced(at: Option<Timestamp>, now: Timestamp) -> String {
 
 #[cfg(test)]
 pub(super) mod tests {
-    use my_mail_core::{AccountKind, AccountSummary, FirstLoad, SyncStatus};
+    use asya_mail_core::{AccountKind, AccountSummary, FirstLoad, SyncStatus};
 
     use super::super::mail_data::tests::{account, activity, sync};
     use super::super::when::tests::{NOW, calendar};

@@ -1,7 +1,7 @@
 //! From a mail address to its servers and its way to sign in, and whether they let the user in.
 //!
 //! ```no_run
-//! use my_mail_discover::{Address, Discoverer, Network, Outcome, Secret};
+//! use asya_mail_discover::{Address, Discoverer, Network, Outcome, Secret};
 //!
 //! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
 //! let address = Address::new("alex@example.org")?;
@@ -29,7 +29,7 @@
 //! - [`Address`] is what the user typed; its domain is what is looked up, never the address.
 //! - [`Discoverer::look_up`] asks the table inside the app, then only the domain itself.
 //!   [`Discoverer::ask_thunderbird`] asks a third party and belongs to a button.
-//! - [`Settings::ready`]: what anybody but my-mail or the user said is confirmed before a password is
+//! - [`Settings::ready`]: what anybody but Asya Mail or the user said is confirmed before a password is
 //!   typed. [`Ready`] settings are the only ones that can be signed in with.
 //! - [`Discoverer::sign_in`] checks both servers; a [`Problem`] is what the card says.
 //! - [`Provider`] knows how one signs in at the large providers, and what their cards say.

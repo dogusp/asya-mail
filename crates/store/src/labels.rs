@@ -1,4 +1,4 @@
-//! Labels as places of the folder pane (Gmail), and categories alike: a list of their own ([`ListScope::Label`](my_mail_model::ListScope)),
+//! Labels as places of the folder pane (Gmail), and categories alike: a list of their own ([`ListScope::Label`](asya_mail_model::ListScope)),
 //! how many of its messages are unread, and whether the pane shows it.
 //!
 //! A label has a number of ours ([`LabelId`]). It stays when the label gets another name, here or elsewhere, and when it is deleted and that
@@ -9,7 +9,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{AccountId, CategoryName, LabelId};
+use asya_mail_model::{AccountId, CategoryName, LabelId};
 use rusqlite::params;
 
 use crate::db::Db;

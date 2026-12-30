@@ -20,7 +20,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{FailureReason, FolderId, FolderName, MessageId, ServerId, Timestamp};
+use asya_mail_model::{FailureReason, FolderId, FolderName, MessageId, ServerId, Timestamp};
 use rusqlite::params;
 
 use super::organise::Way;
@@ -65,13 +65,13 @@ pub(crate) const SCHEMA: &str = "
     END;
     CREATE TRIGGER folders_moved AFTER UPDATE OF parent_server_id ON folders
         WHEN new.parent_server_id IS NOT old.parent_server_id
-            AND (coalesce(old.parent_server_id, '') NOT LIKE 'my-mail:new:%' OR EXISTS (SELECT 1 FROM folders AS p
+            AND (coalesce(old.parent_server_id, '') NOT LIKE 'asya-mail:new:%' OR EXISTS (SELECT 1 FROM folders AS p
                 WHERE p.account_id = new.account_id AND p.server_id = old.parent_server_id)) BEGIN
         UPDATE folders SET place_stamp = place_stamp + 1 WHERE id = new.id;
     END;
     CREATE TRIGGER folder_changes_moved AFTER UPDATE OF server_parent ON folder_changes
         WHEN new.server_parent IS NOT old.server_parent
-            AND (coalesce(old.server_parent, '') NOT LIKE 'my-mail:new:%' OR EXISTS (SELECT 1 FROM folders AS p
+            AND (coalesce(old.server_parent, '') NOT LIKE 'asya-mail:new:%' OR EXISTS (SELECT 1 FROM folders AS p
                 WHERE p.server_id = old.server_parent)) BEGIN
         UPDATE folders SET place_stamp = place_stamp + 1
             WHERE id = new.folder_id AND parent_server_id IS NOT new.server_parent;

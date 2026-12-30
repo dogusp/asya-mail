@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // An on and off switch in Settings (DESIGN §3.9): 36 × 20 in a pointer target 32 tall; off a `muted`
 // outline and knob, on the `controlOn` fill with an `accentOn` knob, so its place says it too. It

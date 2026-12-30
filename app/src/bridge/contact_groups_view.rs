@@ -1,8 +1,8 @@
 //! The panel "Groups…" (DESIGN §3.38): which groups the chosen people are in, by a box beside each, and the step that makes a new one.
 //! Plain Rust, tested without Qt.
 
-use my_mail_core::AccountId;
-use my_mail_core::contacts::{
+use asya_mail_core::AccountId;
+use asya_mail_core::contacts::{
     ContactId, ContactsCommand, ContactsEvent, Deed, Did, GroupChoice, NotDone,
 };
 

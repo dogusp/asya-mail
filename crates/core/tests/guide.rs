@@ -1,7 +1,7 @@
 //! The user guide's list of shortcuts is the one of the code.
 
-use my_mail_core::commands::{COMMANDS, Group, KeyPlace, PLACE_KEYS, place_keys};
-use my_mail_search::{Query, Term};
+use asya_mail_core::commands::{COMMANDS, Group, KeyPlace, PLACE_KEYS, place_keys};
+use asya_mail_search::{Query, Term};
 
 const START: &str = "<!-- shortcuts: start -->\n";
 const END: &str = "<!-- shortcuts: end -->";

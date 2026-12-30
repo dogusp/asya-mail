@@ -1,7 +1,7 @@
 //! What a search among the events shows. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::calendar::{CalendarRights, Look, Offers, Room, Row, Shape, ShownView};
-use my_mail_core::{AccountKind, AccountSummary, Place};
+use asya_mail_core::calendar::{CalendarRights, Look, Offers, Room, Row, Shape, ShownView};
+use asya_mail_core::{AccountKind, AccountSummary, Place};
 
 use super::super::calendar_rows::tests::{HOUR, all_day, day, row, shown, timed, wall};
 use super::super::mail_data::tests::account;
@@ -51,8 +51,8 @@ fn later(days: i64, hour: i64) -> OccurrenceTime {
     let OccurrenceTime::Timed(start, end) = timed(17, hour, 1) else {
         unreachable!("a time was asked for");
     };
-    let by = |at: my_mail_core::Timestamp| {
-        my_mail_core::Timestamp::from_unix_millis(at.unix_millis() + days * 24 * HOUR)
+    let by = |at: asya_mail_core::Timestamp| {
+        asya_mail_core::Timestamp::from_unix_millis(at.unix_millis() + days * 24 * HOUR)
     };
     OccurrenceTime::Timed(by(start), by(end))
 }

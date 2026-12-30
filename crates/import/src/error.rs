@@ -2,14 +2,14 @@
 
 use std::io;
 
-use my_mail_pst::PstError;
-use my_mail_pst_helper::Error as HelperError;
+use asya_mail_pst::PstError;
+use asya_mail_pst_helper::Error as HelperError;
 
 /// Why files cannot be read, or not any further.
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum OpenError {
-    /// None of the files my-mail knows.
+    /// None of the files Asya Mail knows.
     #[error("this is not a mail file Asya Mail knows")]
     Unknown,
     /// Files packed into one (`.zip`, `.tgz` and others). They have to be unpacked first.
@@ -47,7 +47,7 @@ pub enum OpenError {
     Read(#[source] io::Error),
     /// Outlook files cannot be read on this computer, whatever is in them.
     #[error("Outlook files cannot be read here")]
-    NotHere(#[source] my_mail_confine::Error),
+    NotHere(#[source] asya_mail_confine::Error),
 }
 
 /// Why a message did not come out. What was written of it is of no use.
@@ -91,7 +91,7 @@ impl ReadError {
 impl From<io::Error> for OpenError {
     /// What the system said about a file of the source.
     fn from(error: io::Error) -> Self {
-        if my_mail_pst::is_in_use(&error) {
+        if asya_mail_pst::is_in_use(&error) {
             return Self::InUse;
         }
         match error.kind() {
@@ -127,7 +127,7 @@ impl From<HelperError> for OpenError {
 
 impl From<HelperError> for ReadError {
     fn from(error: HelperError) -> Self {
-        use my_mail_pst::MessageError;
+        use asya_mail_pst::MessageError;
         match error {
             HelperError::Stopped(_) => Self::Stopped,
             HelperError::Message(error) => match error {
@@ -146,7 +146,7 @@ impl From<HelperError> for ReadError {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_pst::{Damage, ItemKind, MessageError};
+    use asya_mail_pst::{Damage, ItemKind, MessageError};
 
     use super::*;
 
@@ -169,7 +169,7 @@ mod tests {
             OpenError::from(HelperError::GivenUp),
             OpenError::Damaged
         ));
-        let gone = || my_mail_confine::Error::Gone;
+        let gone = || asya_mail_confine::Error::Gone;
         assert!(matches!(
             OpenError::from(HelperError::NotHere(gone())),
             OpenError::NotHere(_)

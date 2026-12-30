@@ -6,7 +6,7 @@ use std::io;
 /// Closes every file, socket and pipe from number `first` on.
 ///
 /// Only [`begin`](super::begin) calls it, as the first thing of the process and before it has opened anything:
-/// what is closed was left open by my-mail or by a library in it, and nothing here knows its number.
+/// what is closed was left open by Asya Mail or by a library in it, and nothing here knows its number.
 pub(super) fn close_from(first: u32) -> io::Result<()> {
     // SAFETY: the call takes three numbers and touches no memory. No value in this process owns one of the
     // numbers from `first` on: the standard handles are below, and `helper::run` asks its caller to have

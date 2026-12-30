@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Settings → Writing (DESIGN §3.9): the signatures, which one goes with which mail, and how long a
 // message can be taken back. Everything applies at once; the core keeps it (`writing`, ARCHITECTURE

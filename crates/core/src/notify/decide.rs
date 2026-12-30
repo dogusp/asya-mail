@@ -1,17 +1,17 @@
 //! Which mail deserves a notification. Pure.
 
-use my_mail_model::{
+use asya_mail_model::{
     Classification, FolderRole, ListScope, MessageSummary, Timestamp, address_key,
 };
 
-/// How long before my-mail started mail may have come and still be new: what the server's clock and
+/// How long before Asya Mail started mail may have come and still be new: what the server's clock and
 /// this computer's may differ.
 const TOLERANCE: i64 = 5 * 60_000;
 
 /// What the user looks at.
 #[derive(Debug, Clone, Copy, Default)]
 pub(super) struct Looking {
-    /// my-mail's window is the active one.
+    /// Asya Mail's window is the active one.
     pub(super) active: bool,
     /// The agenda is on the screen in place of the list.
     pub(super) agenda: bool,
@@ -33,20 +33,20 @@ impl Looking {
     }
 }
 
-/// Whether `message`, new in a folder with `role`, is told of. `own` are the addresses of the user's
-/// accounts, `since` is when my-mail started; `sorted` says that its account sorts mail into Focused and
+/// Whether `message`, new in a folder with `role`, is told of. `own` is the address of the account it
+/// came to: what one writes to oneself there is no news, and what comes from another account of one's own is. `since` is when Asya Mail started; `sorted` says that its account sorts mail into Focused and
 /// Other, where only Focused is told of.
 pub(super) fn deserves(
     message: &MessageSummary,
     role: FolderRole,
-    own: &[String],
+    own: Option<&str>,
     since: Timestamp,
     sorted: bool,
     looking: &Looking,
 ) -> bool {
-    let from_user = |from: &my_mail_model::Mailbox| {
+    let from_user = |from: &asya_mail_model::Mailbox| {
         let from = from.address.key();
-        own.iter().any(|own| address_key(own) == from)
+        own.is_some_and(|own| address_key(own) == from)
     };
     still_new(message, role)
         && (!sorted || message.classification == Classification::Focused)
@@ -63,7 +63,7 @@ pub(super) fn still_new(message: &MessageSummary, role: FolderRole) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{
+    use asya_mail_model::{
         AccountId, ClaimedAddress, DisplayName, FlagStatus, FolderId, Importance, Mailbox,
         MessageId, Preview, Subject,
     };
@@ -104,7 +104,7 @@ mod tests {
 
     #[test]
     fn mail_from_the_user_is_no_news_however_the_address_is_written() {
-        let own = ["me@m\u{fc}nchen.example".to_owned()];
+        let own = "me@m\u{fc}nchen.example";
         let told = |from: &str| {
             let from = Mailbox {
                 name: DisplayName::default(),
@@ -115,7 +115,7 @@ mod tests {
             deserves(
                 &message,
                 role,
-                &own,
+                Some(own),
                 message.received_at,
                 false,
                 &Looking::default(),

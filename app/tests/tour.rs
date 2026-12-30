@@ -5,7 +5,7 @@
 //! - **Linux**: on a desk of its own (`desk`), as every other end-to-end test.
 //! - **Windows and macOS** (`tour/machine.rs`): on the real desktop, with the user's own folders and credential store,
 //!   because that is what has to be seen to work. So it runs only on a machine that is thrown away afterwards, which
-//!   `MY_MAIL_THROWAWAY_MACHINE=yes` says (`.github/workflows/ports.yml`).
+//!   `ASYA_MAIL_THROWAWAY_MACHINE=yes` says (`.github/workflows/ports.yml`).
 //!
 //! There it also looks at what only that system has (`tour/windows_own.rs`, `tour/macos_own.rs`): the title bar, the menu bar, the
 //! number on the icon, a contrast theme, and the names and roles a screen reader gets. All of it is looked at before the test
@@ -13,8 +13,8 @@
 //!
 //! | Variable | |
 //! | --- | --- |
-//! | `MY_MAIL_TOUR_PROGRAM` | another program than the one just built: one that is installed. It has to be a test build |
-//! | `MY_MAIL_TOUR_FOLDER` | where the pictures and the log go |
+//! | `ASYA_MAIL_TOUR_PROGRAM` | another program than the one just built: one that is installed. It has to be a test build |
+//! | `ASYA_MAIL_TOUR_FOLDER` | where the pictures and the log go |
 #![allow(clippy::expect_used, clippy::unwrap_used, clippy::panic)]
 
 #[cfg(target_os = "linux")]

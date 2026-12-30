@@ -1,9 +1,9 @@
 pragma Singleton
 
 import QtQuick
-import MyMail
+import AsyaMail
 
-// The design tokens of my-mail, exactly as docs/DESIGN.md §2 defines them: colours for light and
+// The design tokens of Asya Mail, exactly as docs/DESIGN.md §2 defines them: colours for light and
 // dark, type, spacing, radii, sizes, density, text size and motion. Views and controls take every
 // value from here; none is written inline anywhere else. A test (app/tests/qml.rs,
 // `theme_matches_design`) compares every token with DESIGN.md's tables: change both together.

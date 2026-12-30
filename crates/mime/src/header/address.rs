@@ -6,7 +6,7 @@
 
 use std::ops::Range;
 
-use my_mail_model::{ClaimedAddress, DisplayName, Mailbox};
+use asya_mail_model::{ClaimedAddress, DisplayName, Mailbox};
 
 use super::unfold;
 use super::word::{Word, decode_words};
@@ -607,7 +607,7 @@ mod tests {
         #[test]
         fn what_compose_writes_is_read(name in "[a-zA-Zé,.\"\\\\@<>() -]{0,20}", local in "[a-z]{1,8}") {
             let address = format!("{local}@example.com").parse().unwrap();
-            let one = my_mail_compose::Recipient::new(&name, address);
+            let one = asya_mail_compose::Recipient::new(&name, address);
             let expected = (one.name().to_string(), one.address().to_string());
             prop_assert_eq!(pairs(&one.to_string()), [expected]);
         }

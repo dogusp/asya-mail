@@ -4,13 +4,13 @@
 
 mod common;
 
-use common::*;
-use my_mail_google::fake::{FakeGoogle, FakeTokens, Fault};
-use my_mail_google::{
+use asya_mail_google::fake::{FakeGoogle, FakeTokens, Fault};
+use asya_mail_google::{
     ContactCard, ContactChange, ContactField, ContactId, ContactName, ContactOutcome,
     ContactRecord, ContactsClient, ErrorKind, Feature, GoogleError, GroupId, SettledContact,
 };
-use my_mail_ical::{Email, Label, PostalAddress};
+use asya_mail_ical::{Email, Label, PostalAddress};
+use common::*;
 use serde_json::{Value, json};
 
 fn lena() -> Value {
@@ -389,7 +389,7 @@ async fn a_large_change_of_a_group_goes_in_parts() {
                 .change_members(&GroupId::starred(), &[], &[])
                 .await
                 .unwrap(),
-            my_mail_google::MembershipAnswer::default()
+            asya_mail_google::MembershipAnswer::default()
         );
     })
     .await;
@@ -418,7 +418,7 @@ async fn the_directory_is_searched_only_when_asked() {
         }
         let found = client.search_directory("jonas").await.unwrap();
         assert_eq!((found.people.len(), found.is_cut), (50, true));
-        let scopes: Vec<&str> = Feature::Contacts.scopes().iter().map(my_mail_gmail::sign_in::scope::Scope::as_str).collect();
+        let scopes: Vec<&str> = Feature::Contacts.scopes().iter().map(asya_mail_gmail::sign_in::scope::Scope::as_str).collect();
         google.grant(&scopes);
         client.contact_round(None).await.unwrap();
         assert_eq!(client.search_directory("jonas").await.unwrap_err().kind(), ErrorKind::PermissionMissing);

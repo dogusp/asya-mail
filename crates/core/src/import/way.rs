@@ -5,14 +5,14 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::{AccountId, FolderName, ServerId};
-use my_mail_provider::imap::ImapMailbox;
-use my_mail_provider::putting::{
+use asya_mail_model::{AccountId, FolderName, ServerId};
+use asya_mail_provider::imap::ImapMailbox;
+use asya_mail_provider::putting::{
     FolderMade, Found, KnownPage, Look, OldMessage, Permission, PutEnd, PutFacts, PutFolder,
     Putting, Removed,
 };
-use my_mail_provider::{Client, ErrorKind, ProviderError};
-use my_mail_store::Store;
+use asya_mail_provider::{Client, ErrorKind, ProviderError};
+use asya_mail_store::Store;
 use tokio::sync::{OnceCell, mpsc, oneshot, watch};
 
 use super::choice::Rules;
@@ -44,7 +44,7 @@ pub(crate) trait Takers: Send + Sync + 'static {
     /// Asks the user for what is missing, in the browser, and says how it is then.
     fn allow(&self, account: AccountId, window: ParentWindow) -> impl Future<Output = Can> + Send;
 
-    /// Asks the user in the browser to let my-mail use the account's contacts. The technical words when the organisation or the provider
+    /// Asks the user in the browser to let Asya Mail use the account's contacts. The technical words when the organisation or the provider
     /// does not allow it; whether the user did is seen by asking the account again.
     fn allow_contacts(
         &self,
@@ -88,7 +88,7 @@ pub(crate) trait Way: Clone + Send + Sync + 'static {
     /// Whether what a message is marked with is a folder there, as at Gmail: it is made before, and can be removed again.
     fn labels_are_folders(&self) -> bool;
 
-    /// Whether the folders have other ids on this way than those my-mail knows them by.
+    /// Whether the folders have other ids on this way than those Asya Mail knows them by.
     fn has_own_ids(&self) -> bool;
 
     /// What the mailbox takes.
@@ -417,7 +417,7 @@ impl<M: Mailbox> RealTakers<M> {
     }
 }
 
-/// What Microsoft's mail server takes, before the user lets my-mail ask it.
+/// What Microsoft's mail server takes, before the user lets Asya Mail ask it.
 const NOT_ASKED: PutFacts = PutFacts {
     largest: None,
     a_day: None,
@@ -470,7 +470,7 @@ impl<M: Mailbox> Takers for RealTakers<M> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_graph::GraphConfig;
+    use asya_mail_graph::GraphConfig;
 
     use super::*;
     use crate::reading::tests::Tokens;

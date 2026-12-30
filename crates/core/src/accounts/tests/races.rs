@@ -5,7 +5,7 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use my_mail_auth::CredentialStoreError;
+use asya_mail_auth::CredentialStoreError;
 
 use super::support::{Bench, Op, Person, failed};
 use crate::accounts::tokens::TokenError;

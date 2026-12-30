@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A time of the day (DESIGN §3.13): the usual ones as chips, and a field for any other. Where they do not fit
 // beside each other (large text), the chips have a line of their own.

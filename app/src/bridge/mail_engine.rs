@@ -3,7 +3,7 @@
 
 use std::cell::OnceCell;
 
-use my_mail_pictures::{FetchError, Fetcher, Picture, PictureLoader};
+use asya_mail_pictures::{FetchError, Fetcher, Picture, PictureLoader};
 
 use super::mail_page::{self, Answer, Purpose, Verdict};
 use crate::web_engine;
@@ -11,7 +11,7 @@ use crate::web_engine;
 #[cxx_qt::bridge]
 pub mod ffi {
     /// What the engine wants to load.
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     enum MailPurpose {
         Page,
         Picture,
@@ -19,7 +19,7 @@ pub mod ffi {
     }
 
     /// What becomes of a request.
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     struct MailVerdict {
         /// It goes on as it is.
         pass: bool,
@@ -28,7 +28,7 @@ pub mod ffi {
     }
 
     /// How a request is answered.
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     enum MailAnswerKind {
         Refuse,
         Page,
@@ -37,7 +37,7 @@ pub mod ffi {
     }
 
     /// The answer to a request.
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     struct MailAnswer {
         kind: MailAnswerKind,
         media_type: String,
@@ -45,7 +45,7 @@ pub mod ffi {
         body: Vec<u8>,
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     extern "Rust" {
         #[cxx_name = "judgeMailRequest"]
         fn judge_mail_request(url: &str, purpose: MailPurpose, initiator: &str) -> MailVerdict;
@@ -63,9 +63,9 @@ pub mod ffi {
         type QObject = cxx_qt::QObject;
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/mail_view.h");
+        include!("asya-mail/shims/mail_view.h");
 
         /// What the engine needs before the application object exists. Starts nothing.
         #[cxx_name = "prepareMailEngine"]

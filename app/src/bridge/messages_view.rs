@@ -19,8 +19,8 @@ use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 use std::rc::Rc;
 
-use my_mail_core::writing::DraftId;
-use my_mail_core::{
+use asya_mail_core::writing::DraftId;
+use asya_mail_core::{
     AccountId, AfterRemoving, Classification, ConversationAnswer, ConversationKey, ConversationRow,
     Event, FolderId, FolderRole, Grouping, ListChange, ListClosed, ListFilter, ListId, ListRow,
     ListScope, ListState, ListUpdate, ListView, MAX_AHEAD, MAX_WINDOW, MailCommand, MailEvent,
@@ -97,7 +97,7 @@ impl Row for Item {
 }
 
 impl Item {
-    pub(super) fn message(&self) -> &my_mail_core::MessageSummary {
+    pub(super) fn message(&self) -> &asya_mail_core::MessageSummary {
         match &self.source {
             Source::Top(row) => &row.message,
             Source::Under(row) => &row.message,

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Choosing a folder (DESIGN §3.13): "Move to…" and "Go to folder…". A field that filters, the
 // folders used last, then the account's tree, and creating one at the foot, always in reach. The

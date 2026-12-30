@@ -3,7 +3,7 @@
 
 #![no_main]
 
+use asya_mail_graph::fuzzing;
 use libfuzzer_sys::fuzz_target;
-use my_mail_graph::fuzzing;
 
 fuzz_target!(|body: &[u8]| fuzzing::delta_page(body));

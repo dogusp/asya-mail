@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use my_mail_store::Store;
+use asya_mail_store::Store;
 
 use super::*;
 
@@ -16,11 +16,11 @@ struct Day {
 
 /// Three windows as the store numbers them: nobody else can make their ids.
 async fn windows() -> (Vec<WindowId>, Vec<CalendarId>) {
-    use my_mail_model::{
+    use asya_mail_model::{
         AppRegistration, CalendarRecord, CalendarRights, DisplayName, IdentityKey, NewAccount,
         RemoteCalendar,
     };
-    use my_mail_store::WindowWish;
+    use asya_mail_store::WindowWish;
 
     let root = tempfile::tempdir().unwrap();
     let store = Store::open(root.path()).await.unwrap();
@@ -31,7 +31,7 @@ async fn windows() -> (Vec<WindowId>, Vec<CalendarId>) {
         },
         "me@example.com".parse().unwrap(),
         DisplayName::new("Test Person"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     ));
     let account = account.await.unwrap().id;
     let record = |name: &str| CalendarRecord {

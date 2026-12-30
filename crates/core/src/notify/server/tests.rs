@@ -446,7 +446,7 @@ async fn inside_flatpak_the_portal_shows_them() {
 #[tokio::test]
 async fn without_a_server_nothing_is_wrong() {
     let empty = FakeDesktop::empty();
-    let nowhere = Bus::Address("unix:path=/nonexistent/my-mail-bus".to_owned());
+    let nowhere = Bus::Address("unix:path=/nonexistent/asya-mail-bus".to_owned());
     for bus in [Some(empty.bus()), Some(nowhere), None] {
         let mut desk = Desk::with_ways(bus, 1, false);
         assert!(!desk.show(&note(1)).await);

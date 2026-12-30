@@ -9,8 +9,8 @@ use std::collections::HashSet;
 use std::fmt::Write as _;
 use std::path::Path;
 
+use asya_mail_import::{What, Why};
 use common::{look, open, put};
-use my_mail_import::{What, Why};
 
 /// A number from outside, for measuring: `IMPORT_SEED` begins elsewhere, `IMPORT_DAMAGES` is how often each kind of damage
 /// is done. The numbers in ARCHITECTURE are those of 500.

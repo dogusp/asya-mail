@@ -39,14 +39,14 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::MessageId;
-use my_mail_store::Store;
-use my_mail_sync::Connectivity;
+use asya_mail_model::MessageId;
+use asya_mail_store::Store;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 
-pub use from_file::is_from_file;
 /// Somebody whose pictures always load.
-pub use my_mail_store::PictureSender as AllowedSender;
+pub use asya_mail_store::PictureSender as AllowedSender;
+pub use from_file::is_from_file;
 pub use plain::MAX_LINKS;
 pub use source::MAX_SOURCE_BYTES;
 pub use view::{
@@ -86,8 +86,8 @@ pub const ANSWER_DELAY: Duration = Duration::from_secs(10);
 #[derive(Debug, Clone)]
 #[non_exhaustive]
 pub struct ReadingConfig {
-    /// The directory for copies of attachments that were opened; `None` is my-mail's cache directory
-    /// ([`cache`](my_mail_system::folders::cache)).
+    /// The directory for copies of attachments that were opened; `None` is Asya Mail's cache directory
+    /// ([`cache`](asya_mail_system::folders::cache)).
     pub cache_directory: Option<PathBuf>,
     /// How long an answer to an invitation waits before it is sent.
     pub answer_delay: Duration,

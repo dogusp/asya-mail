@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // "Lately" (DESIGN §3.37): the last three messages, meetings and files with a person, read from this computer. A press opens one.
 Column {

@@ -4,11 +4,11 @@
 /// The element that holds the message in the result and stands in for its `<body>`. The name is
 /// ours, so no selector of a message matches it by accident, and `body` in a selector weighs the
 /// same in the cascade once it is replaced by this name.
-pub const BODY_ELEMENT: &str = "my-mail-body";
+pub const BODY_ELEMENT: &str = "asya-mail-body";
 
-/// Ids, classes and anchor names that start with this (in any case) belong to my-mail and are
+/// Ids, classes and anchor names that start with this (in any case) belong to Asya Mail and are
 /// removed from messages.
-const RESERVED_PREFIX: &str = "my-mail-";
+const RESERVED_PREFIX: &str = "asya-mail-";
 
 /// Elements a message keeps, with the attributes [`attribute_allowed`] lets through: everything
 /// presentational that mail uses, nothing that runs, loads, submits or embeds.
@@ -395,10 +395,10 @@ mod tests {
     #[test]
     fn our_ids_are_reserved() {
         assert!(is_reserved(BODY_ELEMENT));
-        assert!(is_reserved(" MY-MAIL-anything"));
-        assert!(is_reserved("my-mail-"));
-        assert!(!is_reserved("my-mail"));
-        assert!(!is_reserved("mymail-body"));
+        assert!(is_reserved(" ASYA-MAIL-anything"));
+        assert!(is_reserved("asya-mail-"));
+        assert!(!is_reserved("asya-mail"));
+        assert!(!is_reserved("asyamail-body"));
         assert!(!is_reserved(""));
         assert!(!is_reserved("ç"));
     }

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A row of the people a mail goes to (DESIGN §3.2): the label, a chip for each, and the field for
 // more, with suggestions under it. The core takes what is typed apart (`recipients`) and knows whom

@@ -4,7 +4,7 @@
 //! [`phrases`] has the words that no board shows, in one place: §3.42 lists them. The words of a rule's sentence are the
 //! core's (`rules/form.rs`).
 
-use my_mail_core::{
+use asya_mail_core::{
     Rule, RuleAction, RuleFolder, RuleHome, RuleLine, RuleLock, RuleMistake, RuleObstacle,
     RuleProblem, RuleRow, RuleTest, RuleToMe, RulesAt, RulesPage,
 };
@@ -230,7 +230,7 @@ pub(crate) fn line(row: &RuleRow, at: Option<RulesAt>) -> String {
 }
 
 /// What is wrong with a rule, under it. `is_here` says of a folder whether it is there and not in the bin.
-pub(crate) fn problem(row: &RuleRow, is_here: impl Fn(my_mail_core::FolderId) -> bool) -> String {
+pub(crate) fn problem(row: &RuleRow, is_here: impl Fn(asya_mail_core::FolderId) -> bool) -> String {
     let missing = || {
         let folders: Vec<&RuleFolder> = row.rule.folders().collect();
         let gone = folders
@@ -548,7 +548,7 @@ pub(crate) fn more(count: u32) -> String {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use my_mail_core::{FolderId, FolderName, RuleId, RulesState};
+    use asya_mail_core::{FolderId, FolderName, RuleId, RulesState};
 
     use super::*;
     use crate::bridge::mail_data::tests::account;
@@ -592,7 +592,7 @@ pub(crate) mod tests {
 
     pub(crate) fn page(server: Option<RulesAt>, rules: Vec<RuleRow>) -> RulesPage {
         RulesPage {
-            account: account(my_mail_core::AccountKind::Personal, "a@example.com").id,
+            account: account(asya_mail_core::AccountKind::Personal, "a@example.com").id,
             server,
             state: RulesState::Ready,
             rules,
@@ -816,11 +816,11 @@ pub(crate) mod tests {
             "Google's rules don't know categories.",
         );
         starts(
-            RuleTest::OfImportance(my_mail_core::Importance::High),
+            RuleTest::OfImportance(asya_mail_core::Importance::High),
             "Google's rules don't know how important a message is.",
         );
         starts(
-            RuleTest::OfKind(my_mail_core::RuleMailKind::Signed),
+            RuleTest::OfKind(asya_mail_core::RuleMailKind::Signed),
             "Google's rules don't know kinds of mail.",
         );
         starts(

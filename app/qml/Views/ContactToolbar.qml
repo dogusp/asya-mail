@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What can be done with a person or a group, over their page (DESIGN §3.37, §3.44). The core says what is offered: `kind` is `words` at
 // the left or `icon` at the far edge. In the list's place it begins with the way back and the name of what one goes back to, and

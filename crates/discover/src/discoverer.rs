@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use my_mail_net::{NetError, TlsClient};
+use asya_mail_net::{NetError, TlsClient};
 
 use crate::look::Looker;
 use crate::net::Net;

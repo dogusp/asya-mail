@@ -4,11 +4,11 @@
 
 mod common;
 
-use common::*;
-use my_mail_google::fake::{ADDRESS, Fault};
-use my_mail_google::{
+use asya_mail_google::fake::{ADDRESS, Fault};
+use asya_mail_google::{
     CalendarClient, ErrorKind, EventDraft, EventId, GoogleError, ServiceConfig, Tell,
 };
+use common::*;
 use serde_json::{Value, json};
 
 #[tokio::test]

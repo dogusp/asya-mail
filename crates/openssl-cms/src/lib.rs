@@ -1,8 +1,8 @@
 //! S/MIME with OpenSSL: what the helper program for encryption computes with.
 //!
-//! **Not for my-mail itself.** OpenSSL's reader of CMS has had faults that a received message could reach
-//! (CVE-2025-15467, CVE-2026-63072). This crate belongs into a process without rights (`my-mail-confine`), and
-//! what goes in is read strictly in safe Rust before (`my-mail-cms-envelope`).
+//! **Not for Asya Mail itself.** OpenSSL's reader of CMS has had faults that a received message could reach
+//! (CVE-2025-15467, CVE-2026-63072). This crate belongs into a process without rights (`asya-mail-confine`), and
+//! what goes in is read strictly in safe Rust before (`asya-mail-cms-envelope`).
 //!
 //! | | |
 //! | --- | --- |
@@ -32,12 +32,12 @@ mod key_file;
 mod open;
 mod raw;
 
+pub use asya_mail_cms_envelope::Digest;
 pub use chain::{Back, Chain, End, Link, Question, Taken, Use, Why, judge};
 pub use check::{Checked, Content, KeyKind, Signer, State, check};
 pub use encrypt::{Recipient, encrypt};
 pub use key::{Certificate, Memory, PrivateKey, protect_memory};
 pub use key_file::{FileKey, KeyFile, LeftOut, prepare_old_key_files};
-pub use my_mail_cms_envelope::Digest;
 pub use open::{Failed, Ticket, one_point, open};
 
 /// Which OpenSSL this program really has, for example `OpenSSL 3.5.10 1 Dec 2026`.

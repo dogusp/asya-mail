@@ -1,6 +1,6 @@
 //! Whom to write to out of the contacts, and groups among the recipients, over a real store.
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactCard, ContactEmail, ContactLabel, ContactNews, ContactPlaceRecord, ContactRecord,
     ContactRights, EmailAddress, GroupKey, Kept, StoredContact, Timestamp,
 };
@@ -88,7 +88,7 @@ async fn know(bench: &Bench, people: &[Somebody]) {
             kept: Kept::new(format!("{} {}", one.name, one.is_in_team)),
         }))
     });
-    let page = my_mail_store::ContactPage {
+    let page = asya_mail_store::ContactPage {
         news: news.collect(),
         cursor: "next".to_owned(),
         is_full: false,

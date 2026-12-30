@@ -8,7 +8,7 @@ read -r sum address <<< "$line"
 failed=0
 missing() { echo "error: $1 does not have $2" >&2; failed=1; }
 grep -qxF "$line" "$here/sources.txt" || missing packaging/sources.txt "the line of openssl/source.txt"
-manifest=$here/flatpak/io.github.dogusp.my-mail.yml
+manifest=$here/flatpak/io.github.dogusp.asya-mail.yml
 for text in "url: $address" "sha256: $sum" "openssl/build.sh $(basename "$address") "; do
   grep -qF "$text" "$manifest" || missing "$manifest" "$text"
 done

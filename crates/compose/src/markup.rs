@@ -366,7 +366,7 @@ fn escape(c: char, out: &mut String) {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_sanitize::{Policy, sanitize};
+    use asya_mail_sanitize::{Policy, sanitize};
     use proptest::prelude::*;
 
     use super::*;

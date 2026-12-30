@@ -3,12 +3,12 @@
 
 use core::pin::Pin;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent, Key, Wall};
-use my_mail_core::{
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent, Key, Wall};
+use asya_mail_core::{
     AppCommand, CalendarId, Command, Event, OccurrenceTime, Timestamp, category_colour_id,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QString, QVariant};
 
 use super::acting;
 use super::calendar::menu_value;

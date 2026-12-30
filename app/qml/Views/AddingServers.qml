@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // "Your mail servers" (DESIGN §3.34): the fields of incoming and outgoing mail. What is typed stays here until
 // the card is left; `form` fills the fields in when the card comes (`fill()`) and marks what can't be right.

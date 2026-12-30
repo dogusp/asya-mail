@@ -6,13 +6,13 @@
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Act, After, Agreed, Answer, Asks, CalendarCommand, CalendarEvent, Cannot, Decision, Deed,
     EventRecord, FormAct, FormEnd, ItemCall, ItemChangeId, Key, ListedCalendar, Marked, MoveLosses,
     MoveMails, MovePlace, Moving, NotNow, Question, Reply, Stands, TellingChoice, ToldGuests,
     WaitingChange, Which, WhyNot,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountKind, CalendarId, Command, Day, Event, Mailbox, Subject, Timestamp,
 };
 
@@ -312,7 +312,7 @@ pub(crate) struct ChangeLogic {
     counting: Option<Counting>,
     /// The step whose toast is gone since its time was over, for an Undo that comes just then.
     past: Option<(i64, About)>,
-    /// What is still to be said or done after changes, and which of it was said since my-mail began.
+    /// What is still to be said or done after changes, and which of it was said since Asya Mail began.
     after: Vec<After>,
     said: BTreeSet<i64>,
     /// The same for what the server keeps in another way than it was wished, and for series that were cut while nobody could tell.
@@ -337,7 +337,7 @@ pub(crate) struct ChangeLogic {
 const BY_MAIL: &str = "mail";
 const NOBODY: &str = "nobody";
 
-/// The user has my-mail tell the people of this change.
+/// The user has Asya Mail tell the people of this change.
 fn tell_by_mail(id: i64) -> Offer {
     Offer::Send(Command::Calendar(CalendarCommand::TellByMail { id }))
 }
@@ -522,7 +522,7 @@ impl ChangeLogic {
         self.effects.push(Effect::Send(command));
     }
 
-    /// The user has my-mail tell people by mail: what is asked about that is asked in this window of the event, or in the calendar.
+    /// The user has Asya Mail tell people by mail: what is asked about that is asked in this window of the event, or in the calendar.
     pub(crate) fn mail(&mut self, command: CalendarCommand, window: Option<u64>) {
         if let CalendarCommand::TellByMail { id } | CalendarCommand::TellReadably { id, .. } =
             &command
@@ -2181,7 +2181,7 @@ fn which(
 
 /// "Every second Tuesday since 6 October".
 fn since(series: &EventRecord, calendar: &Calendar) -> String {
-    use my_mail_core::calendar::{EventKind, EventTime};
+    use asya_mail_core::calendar::{EventKind, EventTime};
     let EventKind::Series(rule) = &series.kind else {
         return String::new();
     };

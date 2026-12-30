@@ -17,18 +17,18 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, CalendarCall, CalendarId, CalendarWork, DisplayName, DraftId,
     EventCall, EventDraft, EventId, EventSeen, EventTime, EventWish, EventWork, IdentityKey, Kept,
     MoveCall, MoveStart, NewAccount, NewItemKey, OccurrenceKey, OccurrenceTime, RemoteId,
     RepeatEnd, RepeatOn, RepeatRule, Telling, Timestamp, Told, Weekday,
 };
-use my_mail_provider::calendar::Span;
-use my_mail_store::{
+use asya_mail_provider::calendar::Span;
+use asya_mail_store::{
     CHANGED_ELSEWHERE, ItemCall, ItemEnd, ItemOutcome, ItemState, ItemsAdded, NewItemChange,
     NewMeetingOrder, OpenEvent, Store, ViewRow, ViewSpan, WaitingItem, Waits,
 };
-use my_mail_sync::{
+use asya_mail_sync::{
     Activity, Afterwards, Backoff, CalendarConfig, CalendarEngine, CalendarNotice, CalendarParts,
     Connectivity, GuestMails, HeldBack, LOSES_SOMETHING, OtherAccounts, Writing, Written,
 };
@@ -116,10 +116,10 @@ impl GuestMails for Letters {
 }
 
 type GraphTokens = Arc<graph::FakeTokens>;
-type GoogleTokens = my_mail_google::fake::FakeTokens;
+type GoogleTokens = asya_mail_google::fake::FakeTokens;
 
 /// It is 1 March 2027, eight o'clock in London, and time passes.
-fn clock() -> my_mail_sync::Clock {
+fn clock() -> asya_mail_sync::Clock {
     let start = std::time::Instant::now();
     Arc::new(move || {
         let passed = i64::try_from(start.elapsed().as_millis()).unwrap();
@@ -198,13 +198,13 @@ impl Bench {
                 },
                 format!("me{number}@example.com").parse().unwrap(),
                 DisplayName::new("Test Person"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             ))
             .await
             .unwrap()
             .id;
         if !world.is_microsoft() {
-            // As an account of another provider would be: my-mail counts.
+            // As an account of another provider would be: Asya Mail counts.
             home.sql(&format!(
                 "UPDATE accounts SET provider = 'google', identity = id, access = 'gmail', kind = NULL, \
                  tenant_id = NULL, object_id = NULL WHERE id = '{account}'"
@@ -592,7 +592,7 @@ async fn an_own_calendar_whose_events_are_not_found_stays() {
     let world = World::google().await;
     world.put_review(false);
     let mut bench = Bench::ready(world).await;
-    let gone = my_mail_google::fake::Fault::status(404, "notFound");
+    let gone = asya_mail_google::fake::Fault::status(404, "notFound");
     google(&bench).fail("/events?", 100_000, gone);
     let calendars = bench.remotes().await;
     for _ in 0..6 {
@@ -663,8 +663,8 @@ async fn looking_further_away_brings_it() {
             let span = ViewSpan {
                 from: far.from,
                 until: far.until,
-                first: my_mail_model::Day::new(2029, 3, 1).unwrap(),
-                end: my_mail_model::Day::new(2029, 4, 1).unwrap(),
+                first: asya_mail_model::Day::new(2029, 3, 1).unwrap(),
+                end: asya_mail_model::Day::new(2029, 4, 1).unwrap(),
             };
             let view = bench.store().calendar_view(span).await.unwrap();
             (view.rows.len(), view.not_here.is_empty())
@@ -697,13 +697,13 @@ async fn a_calendar_that_is_gone_goes() {
         bench.ends(ItemEnd::Over).await;
         bench.has_calendar("Garden", true).await;
         let id = bench.remote("Garden").await;
-        let gone = my_mail_model::CalendarCall {
+        let gone = asya_mail_model::CalendarCall {
             work: CalendarWork::Delete { calendar: id },
             at: at("2027-03-01T08:00:00Z"),
         };
         // Somebody deletes it on another device.
         let client = bench.world.client.clone();
-        let first = my_mail_provider::calendar::Attempt::First;
+        let first = asya_mail_provider::calendar::Attempt::First;
         client.write_calendar(&gone, first).await.unwrap();
         bench.engine().refresh();
         bench.has_calendar("Garden", false).await;
@@ -820,10 +820,10 @@ async fn nothing_is_made_twice() {
 
 fn with_ben(title: &str) -> EventWish {
     EventWish {
-        people: Some(vec![my_mail_model::Invitee {
+        people: Some(vec![asya_mail_model::Invitee {
             address: world::BEN.parse().unwrap(),
             name: "Ben".to_owned(),
-            kind: my_mail_model::AttendeeKind::Required,
+            kind: asya_mail_model::AttendeeKind::Required,
         }]),
         ..titled(title)
     }
@@ -892,7 +892,7 @@ async fn guests_the_server_does_not_tell_get_a_mail() {
     }
 }
 
-/// The answer to any of the requests is lost, and my-mail is closed: after the next start Ben gets one mail, and no second one.
+/// The answer to any of the requests is lost, and Asya Mail is closed: after the next start Ben gets one mail, and no second one.
 #[tokio::test]
 async fn a_guest_gets_one_mail_whatever_is_cut_off() {
     for after in 0..5 {
@@ -936,9 +936,9 @@ async fn guests_without_an_address_are_left_to_say() {
 async fn whoever_a_mail_is_held_back_from_is_left_to_ask_about() {
     let mut bench = Bench::ready(World::dav(false).await).await;
     let held = HeldBack {
-        here: vec![my_mail_model::Mailbox {
-            name: my_mail_model::DisplayName::new("Mateo Silva"),
-            address: my_mail_model::ClaimedAddress::new("mateo@example.org"),
+        here: vec![asya_mail_model::Mailbox {
+            name: asya_mail_model::DisplayName::new("Mateo Silva"),
+            address: asya_mail_model::ClaimedAddress::new("mateo@example.org"),
         }],
         there: Vec::new(),
         is_certain: true,
@@ -971,7 +971,7 @@ async fn a_mail_waits_until_the_outcome_is_stored() {
     bench.invites().await;
     let is_storage = |notice: &CalendarNotice| {
         matches!(notice, CalendarNotice::Status(status) if matches!(status.activity,
-            Activity::Problem { kind: my_mail_sync::ProblemKind::Storage, .. }))
+            Activity::Problem { kind: asya_mail_sync::ProblemKind::Storage, .. }))
     };
     bench.hears("trouble with the store", is_storage).await;
     assert_eq!(bench.waiting().await.len(), 1);
@@ -1005,7 +1005,7 @@ async fn what_cannot_be_written_is_left_to_say() {
     }
 }
 
-/// The answer to any of its requests is lost, and then my-mail is closed. After the start the change is asked for as one that may
+/// The answer to any of its requests is lost, and then Asya Mail is closed. After the start the change is asked for as one that may
 /// have been done.
 async fn cut_off(which: usize, after: usize, is_event: bool) {
     let mut bench = Bench::ready(World::gated(which).await).await;
@@ -1069,7 +1069,7 @@ async fn a_change_cut_off_by_a_stop_is_made_once() {
     }
 }
 
-/// Its request is still on its way when my-mail ends, and arrives after all.
+/// Its request is still on its way when Asya Mail ends, and arrives after all.
 #[tokio::test]
 async fn a_change_on_its_way_at_the_end_is_made_once() {
     for which in 0..2 {
@@ -1160,7 +1160,7 @@ async fn an_outcome_that_cannot_be_stored_is_not_lost() {
             .await;
         let is_storage = |notice: &CalendarNotice| {
             matches!(notice, CalendarNotice::Status(status) if matches!(status.activity,
-                Activity::Problem { kind: my_mail_sync::ProblemKind::Storage, .. }))
+                Activity::Problem { kind: asya_mail_sync::ProblemKind::Storage, .. }))
         };
         bench.hears("trouble with the store", is_storage).await;
         bench.hears("trouble with the store", is_storage).await;
@@ -1194,7 +1194,7 @@ async fn what_others_changed_meanwhile_is_asked_about() {
         let client = bench.world.client.clone();
         let news = client.event(&bench.world.calendar, &id).await.unwrap();
         let is_theirs = news.iter().any(|news| {
-            matches!(news, my_mail_model::EventNews::Event(one) if one.event.title.as_str() == "Theirs")
+            matches!(news, asya_mail_model::EventNews::Event(one) if one.event.title.as_str() == "Theirs")
         });
         assert!(is_theirs, "{}", bench.world.name);
         // When the user lets go of theirs, what is there now shows at once.
@@ -1280,7 +1280,7 @@ async fn what_cannot_be_compared_is_read_and_asked_about() {
 async fn a_change_the_server_refuses_fails_and_keeps_nobody_waiting() {
     for world in World::all().await {
         let mut bench = Bench::ready(world).await;
-        for _ in 0..my_mail_store::MOST_TRIES {
+        for _ in 0..asya_mail_store::MOST_TRIES {
             bench.world.next_write(Write::Create, Mishap::Denied);
         }
         bench
@@ -1322,7 +1322,7 @@ async fn a_series_is_counted_and_cut_after_another_change_of_it() {
         let plan = client
             .plan_cut(&bench.world.calendar, &kept, cut, Some(&wish))
             .await;
-        let my_mail_model::CutStart::Cut(plan) = plan.unwrap() else {
+        let asya_mail_model::CutStart::Cut(plan) = plan.unwrap() else {
             panic!("{}: nothing to cut", bench.world.name)
         };
         bench.changes("Stand-up", titled("Daily")).await;
@@ -1452,7 +1452,7 @@ async fn what_has_no_zone_goes_along_with_the_computer() {
     bench.stop().await;
 }
 
-fn google(bench: &Bench) -> &my_mail_google::fake::FakeGoogle {
+fn google(bench: &Bench) -> &asya_mail_google::fake::FakeGoogle {
     let Fake::Google(fake) = &bench.world.fake else {
         panic!("not Google")
     };
@@ -1478,14 +1478,14 @@ impl Bench {
 
 fn is_denied(notice: &CalendarNotice) -> bool {
     matches!(notice, CalendarNotice::Status(status) if matches!(status.activity,
-        Activity::Problem { kind: my_mail_sync::ProblemKind::AccessDenied, .. }))
+        Activity::Problem { kind: asya_mail_sync::ProblemKind::AccessDenied, .. }))
 }
 
-/// The company does not let my-mail write: that is told, and tried again when the user gives reason to. Reading goes on.
+/// The company does not let Asya Mail write: that is told, and tried again when the user gives reason to. Reading goes on.
 #[tokio::test]
 async fn what_the_organisation_forbids_is_told_once() {
     let mut bench = Bench::ready(World::google().await).await;
-    let policy = || my_mail_google::fake::Fault::status(403, "domainPolicy");
+    let policy = || asya_mail_google::fake::Fault::status(403, "domainPolicy");
     google(&bench).fail("POST", 100_000, policy());
     let posts = |bench: &Bench| {
         let asked = google(bench).asked();
@@ -1543,7 +1543,7 @@ async fn events_that_cannot_be_read_are_not_asked_for_in_a_loop() {
         let event = serde_json::json!({"summary": "E", "start": {"dateTime": "2027-06-01T09:00:00Z"},
             "end": {"dateTime": "2027-06-01T10:00:00Z"}});
         fake.put_event(
-            my_mail_google::fake::ADDRESS,
+            asya_mail_google::fake::ADDRESS,
             &format!("event{number}"),
             &event,
         );
@@ -1552,7 +1552,7 @@ async fn events_that_cannot_be_read_are_not_asked_for_in_a_loop() {
     bench.stop().await;
     bench.home.sql("UPDATE events SET to_read = 1");
     let before = google(&bench).asked().len();
-    let broken = my_mail_google::fake::Fault::status(500, "backendError");
+    let broken = asya_mail_google::fake::Fault::status(500, "backendError");
     google(&bench).fail("/events/event", 100_000, broken);
     bench.config.backoff = Backoff {
         first: Duration::from_millis(400),
@@ -1577,13 +1577,13 @@ async fn events_that_cannot_be_read_are_not_asked_for_in_a_loop() {
     bench.shows(&["03-16 13:00 Design review"]).await;
     // One of them stays broken: all others are read, though it comes first.
     google(&bench).mend();
-    let broken = my_mail_google::fake::Fault::status(500, "backendError");
+    let broken = asya_mail_google::fake::Fault::status(500, "backendError");
     google(&bench).fail("/events/event0", 100_000, broken);
     bench.engine().refresh();
     bench.has_to_read(1).await;
     // It may not be read, which says nothing of the others: it is not asked for in a loop either.
     google(&bench).mend();
-    let refused = my_mail_google::fake::Fault::status(403, "forbidden");
+    let refused = asya_mail_google::fake::Fault::status(403, "forbidden");
     google(&bench).fail("/events/event0", 100_000, refused);
     bench.engine().refresh();
     let before = google(&bench).asked().len();
@@ -1892,7 +1892,7 @@ async fn taken_back_and_tried_again(world: World) {
     let wish = titled("Later");
     let client = bench.world.client.clone();
     let plan = client.plan_cut(&bench.world.calendar, &kept, cut, Some(&wish));
-    let my_mail_model::CutStart::Cut(plan) = plan.await.unwrap() else {
+    let asya_mail_model::CutStart::Cut(plan) = plan.await.unwrap() else {
         panic!("nothing to cut")
     };
     match &bench.world.fake {
@@ -1902,7 +1902,7 @@ async fn taken_back_and_tried_again(world: World) {
             fake.mailbox().write_fails(&old, 99, trouble);
         }
         Fake::Google(fake) => {
-            let fault = my_mail_google::fake::Fault::status(403, "forbidden");
+            let fault = asya_mail_google::fake::Fault::status(403, "forbidden");
             fake.fail("PATCH", 99, fault);
         }
         Fake::Dav(_) => unreachable!(),
@@ -1923,8 +1923,8 @@ async fn taken_back_and_tried_again(world: World) {
     assert_eq!(waiting[0].state, ItemState::Failed);
     let problem = waiting[0].problem.as_deref().unwrap();
     assert_eq!(
-        my_mail_sync::WhyNot::of(problem),
-        my_mail_sync::WhyNot::NotAllowed
+        asya_mail_sync::WhyNot::of(problem),
+        asya_mail_sync::WhyNot::NotAllowed
     );
     tokio::time::sleep(bench.config.changes_every * 3).await;
     assert_eq!(bench.world.count(), 1);
@@ -1991,7 +1991,7 @@ async fn cuts_what_would_be_lost(undo: Duration) {
     let wish = titled("Later");
     let client = bench.world.client.clone();
     let plan = client.plan_cut(&bench.world.calendar, &kept, cut, Some(&wish));
-    let my_mail_model::CutStart::Cut(plan) = plan.await.unwrap() else {
+    let asya_mail_model::CutStart::Cut(plan) = plan.await.unwrap() else {
         panic!("nothing to cut")
     };
     assert!(plan.losses.is_empty());
@@ -2079,10 +2079,10 @@ async fn moved_after(change: EventWish) -> (Bench, Bench) {
 /// There is a guest now, who would get mails about it: the user did not agree to that.
 #[tokio::test]
 async fn a_move_that_would_tell_somebody_now_is_asked_about() {
-    let ben = my_mail_model::Invitee {
+    let ben = asya_mail_model::Invitee {
         address: "ben@example.com".parse().unwrap(),
         name: "Ben".to_owned(),
-        kind: my_mail_model::AttendeeKind::Required,
+        kind: asya_mail_model::AttendeeKind::Required,
     };
     let change = EventWish {
         people: Some(vec![ben]),
@@ -2108,7 +2108,7 @@ async fn a_move_that_may_not_be_planned_fails() {
     here.ends(ItemEnd::Over).await;
     here.stop().await;
     here.others.clients.lock().unwrap().extend(other);
-    let policy = my_mail_google::fake::Fault::status(403, "domainPolicy");
+    let policy = asya_mail_google::fake::Fault::status(403, "domainPolicy");
     google(&here).fail("/events/", 100_000, policy);
     here.start();
     here.ends(ItemEnd::Failed).await;
@@ -2274,12 +2274,12 @@ async fn a_refused_sign_in_ends_no_change() {
     };
     let mut bench = Bench::new(world).await;
     let tokens = Arc::new(graph::FakeTokens::default());
-    *tokens.problem.lock().unwrap() = Some(my_mail_graph::TokenProblem::SignInAgain);
+    *tokens.problem.lock().unwrap() = Some(asya_mail_graph::TokenProblem::SignInAgain);
     let Fake::Microsoft(fake) = &bench.world.fake else {
         unreachable!()
     };
-    let client = my_mail_graph::GraphClient::new(fake.config(), Arc::clone(&tokens)).unwrap();
-    let kind = my_mail_model::AccountKind::WorkOrSchool;
+    let client = asya_mail_graph::GraphClient::new(fake.config(), Arc::clone(&tokens)).unwrap();
+    let kind = asya_mail_model::AccountKind::WorkOrSchool;
     let world = Arc::get_mut(&mut bench.world).unwrap();
     world.client = Client::microsoft(client, kind);
     bench.start();
@@ -2333,7 +2333,7 @@ async fn a_colleagues_calendar_goes_only_when_it_is_really_gone() {
         .calendar()
         .add_colleague(world::LENA, false);
     let opened = world.client.open(&who).await.unwrap();
-    let my_mail_provider::calendar::Opened::Calendar(record) = opened else {
+    let asya_mail_provider::calendar::Opened::Calendar(record) = opened else {
         panic!("not shared")
     };
     let mut bench = Bench::ready(world).await;
@@ -2397,7 +2397,7 @@ async fn a_closed_calendar_that_leaves_the_list_is_told_no_more() {
         .mailbox()
         .calendar()
         .add_colleague(world::LENA, false);
-    let my_mail_provider::calendar::Opened::Calendar(record) =
+    let asya_mail_provider::calendar::Opened::Calendar(record) =
         world.client.open(&who).await.unwrap()
     else {
         panic!("not shared")
@@ -2493,7 +2493,7 @@ async fn another_accounts_events_hold_up_nobody() {
             "end": {"dateTime": "2027-06-01T10:00:00Z"},
         });
         fake.put_event(
-            my_mail_google::fake::ADDRESS,
+            asya_mail_google::fake::ADDRESS,
             &format!("theirs{number}"),
             &event,
         );
@@ -2563,7 +2563,7 @@ async fn large_server() {
             event["recurrence"] = serde_json::json!(["RRULE:FREQ=WEEKLY"]);
         }
         fake.put_event(
-            my_mail_google::fake::ADDRESS,
+            asya_mail_google::fake::ADDRESS,
             &format!("event{number}"),
             &event,
         );
@@ -2585,7 +2585,7 @@ async fn large_server() {
 async fn a_large_calendar() {
     use std::io::{BufRead as _, Write as _};
 
-    const IS_SERVER: &str = "MY_MAIL_TEST_LARGE_SERVER";
+    const IS_SERVER: &str = "ASYA_MAIL_TEST_LARGE_SERVER";
     if std::env::var_os(IS_SERVER).is_some() {
         return large_server().await;
     }
@@ -2720,7 +2720,7 @@ async fn a_whole_series_that_would_lose_something_now_is_asked_about() {
         let kept = kept.unwrap();
         let client = bench.world.client.clone();
         let start = client.plan_whole(&bench.world.calendar, &kept, &later);
-        let my_mail_model::WholeStart::Ready(losses) = start.await.unwrap() else {
+        let asya_mail_model::WholeStart::Ready(losses) = start.await.unwrap() else {
             panic!("own {is_own_change}: another series")
         };
         assert_eq!(losses.changed.len(), 1);
@@ -2749,18 +2749,18 @@ async fn a_whole_series_that_would_lose_something_now_is_asked_about() {
 }
 
 /// A file the store has a copy of, for an event that is being written.
-async fn copied(bench: &Bench) -> my_mail_model::NewEventFile {
+async fn copied(bench: &Bench) -> asya_mail_model::NewEventFile {
     let store = bench.store().clone();
     let copied = store
         .copy_for_draft(&mut &b"plan"[..], 100, &|| true)
         .unwrap();
-    let file = my_mail_model::NewEventFile {
+    let file = asya_mail_model::NewEventFile {
         copy: copied.stored().to_owned(),
         name: "Plan.pdf".to_owned(),
         size: copied.size(),
         sha256: copied.sha256().unwrap(),
     };
-    let row = my_mail_store::EventDraftRow {
+    let row = asya_mail_store::EventDraftRow {
         id: None,
         account: bench.account,
         calendar: Some(bench.calendar().await),
@@ -2778,11 +2778,11 @@ async fn copied(bench: &Bench) -> my_mail_model::NewEventFile {
     file
 }
 
-fn with(file: &my_mail_model::NewEventFile) -> EventWish {
+fn with(file: &asya_mail_model::NewEventFile) -> EventWish {
     EventWish {
-        files: Some(my_mail_model::FilesWish {
+        files: Some(asya_mail_model::FilesWish {
             add: vec![file.clone()],
-            ..my_mail_model::FilesWish::default()
+            ..asya_mail_model::FilesWish::default()
         }),
         ..titled("Site visit")
     }
@@ -2809,12 +2809,12 @@ async fn an_event_that_could_not_be_taken_back_may_be_there() {
     assert_eq!(waiting[0].state, ItemState::Failed);
     let problem = waiting[0].problem.as_deref().unwrap();
     assert_eq!(
-        my_mail_sync::WhyNot::of(problem),
-        my_mail_sync::WhyNot::NotSeen
+        asya_mail_sync::WhyNot::of(problem),
+        asya_mail_sync::WhyNot::NotSeen
     );
     assert_eq!(bench.world.count(), 1, "made once, and still there");
     let tries = bench.world.graph().mailbox().wrote("DELETE");
-    assert_eq!(tries, usize::try_from(my_mail_store::MOST_TRIES).unwrap());
+    assert_eq!(tries, usize::try_from(asya_mail_store::MOST_TRIES).unwrap());
 }
 
 /// The store knows where a copy is, and the server has the file before the change is over.
@@ -2836,7 +2836,7 @@ async fn a_file_goes_along_with_the_event() {
     assert_eq!(files().unwrap(), ["Plan.pdf"]);
 
     // One the store does not have ends the change before anything is sent.
-    let lost = my_mail_model::NewEventFile {
+    let lost = asya_mail_model::NewEventFile {
         copy: "never made".to_owned(),
         ..file
     };
@@ -2845,7 +2845,7 @@ async fn a_file_goes_along_with_the_event() {
     let waiting = bench.waiting().await;
     let problem = waiting[0].problem.as_deref().unwrap();
     assert_eq!(
-        my_mail_sync::WhyNot::of(problem),
-        my_mail_sync::WhyNot::FileGone
+        asya_mail_sync::WhyNot::of(problem),
+        asya_mail_sync::WhyNot::FileGone
     );
 }

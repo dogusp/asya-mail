@@ -1,7 +1,7 @@
 //! What is known around contacts: which accounts show theirs, where somebody stands in a list, what there was with them lately, and two
 //! that become one.
 
-use my_mail_model::{ContactWork, DisplayName, FolderRole, Mailbox, RemoteMessage, Timestamp};
+use asya_mail_model::{ContactWork, DisplayName, FolderRole, Mailbox, RemoteMessage, Timestamp};
 
 use super::super::*;
 use super::cases::{act, deleted, one, renamed, run_sql};
@@ -75,7 +75,7 @@ async fn an_account_that_is_switched_off_is_nowhere_and_still_sends_what_waits()
 }
 
 /// The contact that stands for the person this one belongs to.
-async fn lead(store: &crate::Store, contact: my_mail_model::ContactId) -> i64 {
+async fn lead(store: &crate::Store, contact: asya_mail_model::ContactId) -> i64 {
     let sql = "SELECT person FROM contacts WHERE id = ?1";
     let found = store.step(move |db| db.first(sql, [contact.raw()], |row| row.get(0)));
     found.await.unwrap().unwrap()
@@ -125,14 +125,14 @@ fn from(server_id: &str, at: i64, address: &str) -> RemoteMessage {
     RemoteMessage {
         from: Some(Mailbox {
             name: DisplayName::new("Somebody"),
-            address: my_mail_model::ClaimedAddress::new(address),
+            address: asya_mail_model::ClaimedAddress::new(address),
         }),
         ..remote_message(server_id, at)
     }
 }
 
 /// Mail from Ann, to her and beside her, in every kind of folder.
-async fn put_mail(store: &crate::Store, account: my_mail_model::AccountId) {
+async fn put_mail(store: &crate::Store, account: asya_mail_model::AccountId) {
     let roles = [
         ("inbox", FolderRole::Inbox),
         ("own", FolderRole::Regular),

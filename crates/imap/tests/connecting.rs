@@ -8,9 +8,9 @@ mod common;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use asya_mail_imap::{ErrorKind, Feature, Greeted, ImapError, ImapServer, Security};
+use asya_mail_net::{Credential, Fingerprint, Host, NetError, Reach, TlsClient, Trust};
 use common::{Fake, PASSWORD, PLAIN, Trick, USER, credential, inbox, next_size};
-use my_mail_imap::{ErrorKind, Feature, Greeted, ImapError, ImapServer, Security};
-use my_mail_net::{Credential, Fingerprint, Host, NetError, Reach, TlsClient, Trust};
 use rcgen::{CertifiedKey, generate_simple_self_signed};
 use rustls::ServerConfig;
 use rustls::pki_types::PrivateKeyDer;
@@ -94,9 +94,12 @@ async fn a_refused_token_gets_its_closing_answer() {
             .unwrap();
         heard
     });
-    let greeted = Greeted::over(&Fake::server(143), my_mail_net::SecureStream::pipe(client))
-        .await
-        .unwrap();
+    let greeted = Greeted::over(
+        &Fake::server(143),
+        asya_mail_net::SecureStream::pipe(client),
+    )
+    .await
+    .unwrap();
     let token = Credential::bearer(USER, "tok".into()).unwrap();
     let error = greeted.sign_in(&token).await.unwrap_err();
     assert_eq!(error.kind(), ErrorKind::SignInAgain);
@@ -185,7 +188,7 @@ async fn a_server_that_drips_forever_is_left_in_the_end() {
             tokio::time::sleep(Duration::from_secs(50)).await;
         }
     });
-    let stream = my_mail_net::SecureStream::pipe(client);
+    let stream = asya_mail_net::SecureStream::pipe(client);
     let before = tokio::time::Instant::now();
     let error = Greeted::over(&Fake::server(143), stream).await.unwrap_err();
     assert!(matches!(error, ImapError::Timeout), "{error:?}");

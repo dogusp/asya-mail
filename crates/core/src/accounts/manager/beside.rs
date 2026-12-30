@@ -2,7 +2,7 @@
 //! the user in.
 //!
 //! - After an account was added both are looked for, and by themselves they come as far as nobody has to be asked: a server
-//!   my-mail knows, or the mail server itself, which the user confirmed, gets the mail's password.
+//!   Asya Mail knows, or the mail server itself, which the user confirmed, gets the mail's password.
 //! - **To every other server a password goes only after the user said so**, for its first address and for each further one it
 //!   leads to. The types of `crates/dav` say so.
 //! - The two have a task each, but sign in one after the other, and a password one server refused is not shown to it a second
@@ -17,12 +17,12 @@ use std::collections::HashSet;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_auth::{AccountSecret, CredentialStoreError};
-use my_mail_dav::{DavError, Found, Kind, Limits, NotFound, OtherHost, Service, Unconfirmed};
-use my_mail_discover::{Domain, Provider, Ready};
-use my_mail_model::{AccountId, DavOrigin, DavServer, DavServers, MailServers, Origin};
-use my_mail_net::{Credential, Host};
-use my_mail_store::{DavDeclined, StoreError};
+use asya_mail_auth::{AccountSecret, CredentialStoreError};
+use asya_mail_dav::{DavError, Found, Kind, Limits, NotFound, OtherHost, Service, Unconfirmed};
+use asya_mail_discover::{Domain, Provider, Ready};
+use asya_mail_model::{AccountId, DavOrigin, DavServer, DavServers, MailServers, Origin};
+use asya_mail_net::{Credential, Host};
+use asya_mail_store::{DavDeclined, StoreError};
 use secrecy::{ExposeSecret as _, SecretString};
 use tokio::task::AbortHandle;
 
@@ -932,13 +932,13 @@ fn own(password: Option<TypedPassword>) -> Option<SecretString> {
     Some(password.into_secret())
 }
 
-const fn origin_of(origin: my_mail_dav::Origin) -> DavOrigin {
+const fn origin_of(origin: asya_mail_dav::Origin) -> DavOrigin {
     match origin {
-        my_mail_dav::Origin::Known => DavOrigin::Known,
-        my_mail_dav::Origin::Typed => DavOrigin::Typed,
-        my_mail_dav::Origin::MailServer => DavOrigin::MailServer,
-        my_mail_dav::Origin::Dns => DavOrigin::Dns,
-        my_mail_dav::Origin::Website => DavOrigin::Website,
+        asya_mail_dav::Origin::Known => DavOrigin::Known,
+        asya_mail_dav::Origin::Typed => DavOrigin::Typed,
+        asya_mail_dav::Origin::MailServer => DavOrigin::MailServer,
+        asya_mail_dav::Origin::Dns => DavOrigin::Dns,
+        asya_mail_dav::Origin::Website => DavOrigin::Website,
     }
 }
 
@@ -1000,7 +1000,7 @@ impl<R: Records, V: Vault> Trying<'_, R, V> {
             attempt.key = key.map(|key| key.written(|password| tidy(&ready, password)));
         }
         attempt.from = Start::Server(Box::new(service.clone()), origin);
-        // Its name is known to the user or to my-mail, or it is the mail server's own: the types of `crates/dav` see to it.
+        // Its name is known to the user or to Asya Mail, or it is the mail server's own: the types of `crates/dav` see to it.
         if let Some(key) = &mut attempt.key {
             key.settle(&service);
         }
@@ -1107,7 +1107,7 @@ impl<R: Records, V: Vault> Trying<'_, R, V> {
     }
 
     /// The name one signs in with there when nobody said it: the mail's. Where only a part of the address is the mail's, a
-    /// provider my-mail knows wants the whole.
+    /// provider Asya Mail knows wants the whole.
     fn usual_user(&self, origin: DavOrigin, servers: &MailServers) -> String {
         let login = servers.incoming().login();
         if origin == DavOrigin::Known && !login.contains('@') {
@@ -1242,7 +1242,7 @@ async fn write<R: Records, V: Vault>(
 /// Takes out of the keyring what no server of the account needs any more. What stays is taken out with the next change.
 async fn tidy_up<V: Vault>(
     shared: &Shared<V>,
-    identity: &my_mail_model::Identity,
+    identity: &asya_mail_model::Identity,
     secret: &AccountSecret,
     servers: &DavServers,
 ) {

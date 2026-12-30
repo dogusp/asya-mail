@@ -53,7 +53,7 @@ pub enum Reaction {
 /// Why nothing was shown.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum NotShown {
-    /// The user, or whoever looks after the computer, allows my-mail none.
+    /// The user, or whoever looks after the computer, allows Asya Mail none.
     #[error("notifications are turned off for Asya Mail")]
     NotAllowed,
     /// The system has none for a program that is not installed.
@@ -75,7 +75,7 @@ impl Center {
     ///
     /// # Errors
     ///
-    /// When there are none for my-mail.
+    /// When there are none for Asya Mail.
     pub fn open() -> Result<Self, NotShown> {
         let (told, reactions) = mpsc::unbounded_channel();
         let here = here::Center::open(told)?;

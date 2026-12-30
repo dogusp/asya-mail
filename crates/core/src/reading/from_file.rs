@@ -16,15 +16,15 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicI64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
-use my_mail_mime::{MAX_MESSAGE_BYTES, Mime};
-use my_mail_model::{
+use asya_mail_mime::{MAX_MESSAGE_BYTES, Mime};
+use asya_mail_model::{
     AccountId, Classification, FlagStatus, FolderId, FolderRole, MessageId, MessageProtection,
     MessageSummary, Preview, SUMMARY_RECIPIENTS, SafeFileName, ServerId, Timestamp,
 };
-use my_mail_pictures::{Picture, PictureRoom};
-use my_mail_provider::{Names, Readable, loose_file, read_loose};
-use my_mail_sanitize::{RemoteContent, Sanitized};
-use my_mail_store::{BodyRevision, KeptBody, MessageToRead};
+use asya_mail_pictures::{Picture, PictureRoom};
+use asya_mail_provider::{Names, Readable, loose_file, read_loose};
+use asya_mail_sanitize::{RemoteContent, Sanitized};
+use asya_mail_store::{BodyRevision, KeptBody, MessageToRead};
 
 use super::load::{
     End, Job, Known, MAX_PARTS_BYTES, Told, files_of, fits, inside_file, page, parts_of, prepare,
@@ -297,7 +297,7 @@ async fn look(
             return None;
         }
         None
-    } else if mail.bytes().len() > my_mail_seal::MESSAGE {
+    } else if mail.bytes().len() > asya_mail_seal::MESSAGE {
         return Some(Arc::new(protection::too_large(mail.protection)));
     } else {
         Some(Arc::new(mail.bytes().to_vec()))

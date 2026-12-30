@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-discover"
+name = "asya-mail-discover"
 description = "From a mail address to its servers and its way to sign in: a table inside the app, then the domain's own DNS and web server, and a check of both sign-ins."
 version.workspace = true
 edition.workspace = true
@@ -16,13 +16,13 @@ futures-util = { workspace = true, features = ["alloc"] }
 # MIT or Apache-2.0; no TLS, no DNSSEC, no cache of ours.
 hickory-resolver = { version = "0.26.4", default-features = false, features = ["system-config", "tokio"] }
 # Only with `test-endpoints`: the guard that ends a test which would reach a real server.
-my-mail-auth = { workspace = true, optional = true }
+asya-mail-auth = { workspace = true, optional = true }
 # The two sign-ins that are checked.
-my-mail-imap.workspace = true
-my-mail-smtp.workspace = true
-my-mail-net.workspace = true
+asya-mail-imap.workspace = true
+asya-mail-smtp.workspace = true
+asya-mail-net.workspace = true
 # The checked address.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # The registrable domain of a host (`example.co.uk` of `imap.example.co.uk`), as crates/sanitize.
 psl = "2.1.282"
 # The settings file of a domain. MIT, no unsafe code, no expansion of entities (read before it was
@@ -44,9 +44,9 @@ url.workspace = true
 # Tests answer names themselves, trust a certificate of their own and use other ports
 # (`Discoverer::for_tests`). Off in every build of the app.
 test-endpoints = [
-    "dep:my-mail-auth",
-    "my-mail-auth/test-endpoints",
-    "my-mail-net/test-endpoints",
+    "dep:asya-mail-auth",
+    "asya-mail-auth/test-endpoints",
+    "asya-mail-net/test-endpoints",
 ]
 # Exposes the readers of untrusted input to the fuzz targets (`fuzz/`). Not for the app.
 fuzzing = []
@@ -54,7 +54,7 @@ fuzzing = []
 table-tool = []
 
 [dev-dependencies]
-my-mail-discover = { path = ".", features = ["test-endpoints", "fuzzing", "table-tool"] }
+asya-mail-discover = { path = ".", features = ["test-endpoints", "fuzzing", "table-tool"] }
 base64.workspace = true
 proptest.workspace = true
 rcgen = "0.14.12"

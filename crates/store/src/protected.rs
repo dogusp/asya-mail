@@ -9,7 +9,7 @@
 
 use std::sync::Arc;
 
-use my_mail_model::{MessageId, MessageProtection, Subject};
+use asya_mail_model::{MessageId, MessageProtection, Subject};
 use rusqlite::params;
 
 use crate::bodies::Keeping;

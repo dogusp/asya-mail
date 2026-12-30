@@ -7,11 +7,11 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     EventFile, FileAct, FileAt, FormFile, RemoteId, is_program, link_host,
 };
-use my_mail_core::writing::{FileFault, FileProgress, FileRow};
-use my_mail_core::{Chosen, FileChoice, FileKind, FileState, ParentWindow};
+use asya_mail_core::writing::{FileFault, FileProgress, FileRow};
+use asya_mail_core::{Chosen, FileChoice, FileKind, FileState, ParentWindow};
 
 use super::reading_text::{clean, file_line};
 use super::writing_text::{Card, card};

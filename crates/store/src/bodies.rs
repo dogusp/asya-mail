@@ -21,7 +21,7 @@ use std::fmt;
 use std::path::Path;
 use std::sync::Arc;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ClaimedAddress, ConversationKey, ConversationPlace, DisplayName, FolderRole,
     Mailbox, MeetingMessage, MessageId, MessageSummary, SafeFileName, ServerId, Timestamp,
 };
@@ -323,7 +323,7 @@ impl Store {
             for id in ids {
                 if db.exists(
                     "SELECT 1 FROM messages m WHERE m.id = ?1 \
-                     AND m.server_id NOT LIKE 'my-mail:draft:%' AND NOT EXISTS (SELECT 1 FROM \
+                     AND m.server_id NOT LIKE 'asya-mail:draft:%' AND NOT EXISTS (SELECT 1 FROM \
                      message_bodies b WHERE b.message_id = m.id AND b.revision = m.body_revision)",
                     [id.raw()],
                 )? {
@@ -980,7 +980,7 @@ fn conversation(db: Db<'_>, key: &ConversationKey) -> Result<Vec<ConversationPar
             "SELECT m.received_at, m.id, m.is_read, m.from_name, m.from_address, EXISTS (SELECT 1 \
              FROM message_bodies b WHERE b.message_id = m.id AND b.revision = m.body_revision) \
              FROM messages m WHERE m.folder_id = ?1 AND m.conversation_id = ?2 \
-             AND m.server_id NOT LIKE 'my-mail:draft:%'",
+             AND m.server_id NOT LIKE 'asya-mail:draft:%'",
             params![folder, key.conversation.as_str()],
             |row| {
                 let address: Option<String> = row.get(4)?;

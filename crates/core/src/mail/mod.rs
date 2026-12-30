@@ -17,16 +17,16 @@ mod drafts;
 mod hub;
 mod view;
 
-use my_mail_gmail::GmailConfig;
-use my_mail_graph::{AccessTokens, GraphConfig};
-use my_mail_imap::ImapServer;
-use my_mail_model::{AccountId, DavServer, EmailAddress, FolderRole, ServerId};
-use my_mail_net::TlsClient;
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_provider::imap::AnyCredentials;
-use my_mail_provider::post::Post;
-use my_mail_store::{Store, Touched};
-use my_mail_sync::{Connectivity, SyncConfig};
+use asya_mail_gmail::GmailConfig;
+use asya_mail_graph::{AccessTokens, GraphConfig};
+use asya_mail_imap::ImapServer;
+use asya_mail_model::{AccountId, DavServer, EmailAddress, FolderRole, ServerId};
+use asya_mail_net::TlsClient;
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_provider::imap::AnyCredentials;
+use asya_mail_provider::post::Post;
+use asya_mail_store::{Store, Touched};
+use asya_mail_sync::{Connectivity, SyncConfig};
 use tokio::sync::{mpsc, oneshot, watch};
 
 pub use actions::{

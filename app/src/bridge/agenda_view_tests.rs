@@ -1,8 +1,8 @@
 //! The agenda from what the core shows: its rows, its pages, the chosen row and what is brought on screen. The day is Thursday
 //! 17 December 2026, 10:00.
 
-use my_mail_core::calendar::{AgendaDays, NextStart, NowLine, Overlapped, Room, Saving, Title};
-use my_mail_core::{AccountId, AccountKind, AccountTrouble, LinkText, MeetingService, Timestamp};
+use asya_mail_core::calendar::{AgendaDays, NextStart, NowLine, Overlapped, Room, Saving, Title};
+use asya_mail_core::{AccountId, AccountKind, AccountTrouble, LinkText, MeetingService, Timestamp};
 use proptest::prelude::*;
 
 use super::super::calendar_rows::tests::{day, row, shown, wall};
@@ -32,9 +32,11 @@ fn timed(after: i64) -> OccurrenceTime {
 /// The key of the event with this title: the same in every view.
 fn id(title: &str) -> EventKey {
     EventKey::Stored {
-        event: my_mail_core::calendar::EventId::from_raw(title.bytes().fold(7, |number, byte| {
-            (number * 31 + i64::from(byte)) % 1_000_003
-        }))
+        event: asya_mail_core::calendar::EventId::from_raw(
+            title.bytes().fold(7, |number, byte| {
+                (number * 31 + i64::from(byte)) % 1_000_003
+            }),
+        )
         .expect("a number"),
         occurrence: None,
     }
@@ -349,7 +351,7 @@ fn days_without_anything_say_so_only_when_it_is_known() {
     let mut run = Run::new(agenda(24, Vec::new()));
     assert_eq!(run.list(), ["nothing Nothing in these days"]);
     let some_missing = |first| ShownView {
-        not_here: vec![my_mail_core::CalendarId::from_raw(1).expect("a calendar")],
+        not_here: vec![asya_mail_core::CalendarId::from_raw(1).expect("a calendar")],
         ..agenda(first, Vec::new())
     };
     run.told(some_missing(24));

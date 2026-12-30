@@ -6,10 +6,10 @@ use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::{Ask, KeyEntry};
-use my_mail_confine::Secret;
-use my_mail_model::{DisplayName, Timestamp};
-use my_mail_store::{
+use asya_mail_auth::{Ask, KeyEntry};
+use asya_mail_confine::Secret;
+use asya_mail_model::{DisplayName, Timestamp};
+use asya_mail_store::{
     KeyForm, KeyKind, KeyName, KeyPart, KeyRef, KeySource, KeyStore, KeyWithdrawal, OwnKey,
     OwnKeyId, StoredForm, WhyWithdrawn,
 };
@@ -635,7 +635,7 @@ impl World {
         }
     }
 
-    /// my-mail ends and starts again.
+    /// Asya Mail ends and starts again.
     pub(super) async fn start_again(&mut self) {
         self.start_again_after(|_| ()).await;
     }

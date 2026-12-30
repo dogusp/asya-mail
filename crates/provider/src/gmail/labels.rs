@@ -1,21 +1,21 @@
-//! Gmail's labels as my-mail's folders, categories and marks.
+//! Gmail's labels as Asya Mail's folders, categories and marks.
 //!
-//! - **Folders** are six, and always the same. Their names are my-mail's: the API calls them `INBOX` and `TRASH` in every
+//! - **Folders** are six, and always the same. Their names are Asya Mail's: the API calls them `INBOX` and `TRASH` in every
 //!   language. All Mail has no label; it holds what is in none of the others.
 //! - **A category is a label of the user's**, by its whole name (`Travel/Norway`). On a message the store has names, so an id nobody
 //!   knows yet has the labels read again.
-//! - **Snoozed messages have a label of my-mail's**, which is made with the first snooze (`snoozed`). It is a folder and no category, and it is ours by
+//! - **Snoozed messages have a label of Asya Mail's**, which is made with the first snooze (`snoozed`). It is a folder and no category, and it is ours by
 //!   its id alone, which the store has noted: a label of that name that somebody else made is the user's, and a category.
-//! - Gmail's tabs, Important and whatever else it adds are no marks of my-mail's and are passed over.
+//! - Gmail's tabs, Important and whatever else it adds are no marks of Asya Mail's and are passed over.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use my_mail_gmail::{Label, LabelId, SystemLabel};
-use my_mail_model::{
+use asya_mail_gmail::{Label, LabelId, SystemLabel};
+use asya_mail_model::{
     CategoryName, DeltaCursor, DeltaLink, Folder, FolderName, FolderRole, Marks, Place, Places,
     RemoteFolder, SNOOZED, ServerId,
 };
-use my_mail_store::{FolderChange, RemoteCategory};
+use asya_mail_store::{FolderChange, RemoteCategory};
 
 use super::{GmailMailbox, NAME, colours};
 use crate::error::ProviderError;
@@ -100,7 +100,7 @@ pub(super) const fn label_of(place: Place) -> Option<SystemLabel> {
 pub(super) struct Labels {
     /// The user's own, each with its category, when its name makes one.
     own: BTreeMap<LabelId, Option<CategoryName>>,
-    /// Those my-mail has nothing for: Gmail's.
+    /// Those Asya Mail has nothing for: Gmail's.
     others: BTreeSet<LabelId>,
     /// That of snoozed messages, when there is one.
     snoozed: Option<LabelId>,
@@ -172,7 +172,7 @@ impl Labels {
         &self.list
     }
 
-    /// The labels that are this category: one, unless two names differ only in what my-mail does not tell apart.
+    /// The labels that are this category: one, unless two names differ only in what Asya Mail does not tell apart.
     pub(super) fn named(&self, name: &CategoryName) -> Vec<LabelId> {
         let key = name.key();
         self.own
@@ -214,7 +214,7 @@ impl Labels {
         marks
     }
 
-    /// The labels that are marks of my-mail's.
+    /// The labels that are marks of Asya Mail's.
     pub(super) fn that_count(&self) -> Vec<LabelId> {
         let places = Place::ALL
             .into_iter()

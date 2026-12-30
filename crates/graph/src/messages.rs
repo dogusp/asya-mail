@@ -17,7 +17,7 @@
 
 use std::fmt;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
@@ -98,7 +98,7 @@ pub struct Mailbox {
     /// The display name, cleaned for one line; empty when there is none.
     pub name: String,
     /// The address as Microsoft sent it, trimmed: not checked to be deliverable (it can be an
-    /// Exchange-internal form). Check it with my-mail-model's `EmailAddress` before treating it
+    /// Exchange-internal form). Check it with asya-mail-model's `EmailAddress` before treating it
     /// as one. Empty when there is none, or it was too long, or held a control character or an
     /// invisible one (Unicode's default-ignorable code points, the bidirectional controls among
     /// them): such an address can look like another one, so it is not kept at all.

@@ -1,13 +1,13 @@
 //! A Gmail mailbox behind the seam, through the Gmail API.
 //!
-//! - `labels`: Gmail's labels as my-mail's folders, categories and marks;
-//! - `colours`: the colours of labels as my-mail's 25;
+//! - `labels`: Gmail's labels as Asya Mail's folders, categories and marks;
+//! - `colours`: the colours of labels as Asya Mail's 25;
 //! - `pages`: what is new in the mailbox, by its history, and by lists when that is gone;
 //! - `listing`: the lists of a mailbox, read beside everything else;
 //! - `meanwhile`: what happens while a mailbox is read for the first time;
 //! - `cursor`: where a round stands, as text;
-//! - `map`: messages as my-mail's types;
-//! - `snoozed`: the label of snoozed messages, the one label my-mail makes for itself;
+//! - `map`: messages as Asya Mail's types;
+//! - `snoozed`: the label of snoozed messages, the one label Asya Mail makes for itself;
 //! - `act`: the user's changes of messages and labels, and what became of them;
 //! - `reading` and `skeleton`: a message's text and files;
 //! - `putting`: old mail from an import;
@@ -15,8 +15,8 @@
 //! - `tokens`: whatever gives the access tokens.
 //!
 //! **A mailbox of Gmail's has no folders.** A message has labels: some say where it is (Inbox, Sent, Drafts, Spam, Trash), two
-//! say that it is unread and has a star, and the user's own are my-mail's categories. The six folders my-mail shows follow from the
-//! first kind ([`Places::folder`](my_mail_model::Places::folder)); in none of them, a message is in All Mail alone.
+//! say that it is unread and has a star, and the user's own are Asya Mail's categories. The six folders Asya Mail shows follow from the
+//! first kind ([`Places::folder`](asya_mail_model::Places::folder)); in none of them, a message is in All Mail alone.
 //!
 //! **What cannot be done here** is refused, and [`Capabilities::GMAIL`] says so beforehand: deleting for good, which needs a wider
 //! permission, folders of one's own, Focused and Other, and the days of a flag.
@@ -46,8 +46,8 @@ use std::fmt;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use my_mail_gmail::{ErrorKind, GmailClient, GmailError, LabelId, MessageId};
-use my_mail_model::{Capabilities, EmailAddress, ServerId};
+use asya_mail_gmail::{ErrorKind, GmailClient, GmailError, LabelId, MessageId};
+use asya_mail_model::{Capabilities, EmailAddress, ServerId};
 
 use crate::error::ProviderError;
 use crate::sync::{NewsError, Placed};
@@ -83,7 +83,7 @@ pub struct GmailMailbox {
 /// Well within the half minute after which new mail is looked for.
 const WAIT: Duration = Duration::from_secs(5);
 
-/// What was learned since my-mail started.
+/// What was learned since Asya Mail started.
 #[derive(Default)]
 struct Known {
     labels: Option<Arc<Labels>>,
@@ -167,7 +167,7 @@ impl GmailMailbox {
     /// The labels, among which are all those of `messages` that Gmail has: one may have been made since they were last seen.
     async fn labels_of<'a>(
         &self,
-        messages: impl Iterator<Item = &'a my_mail_gmail::Message>,
+        messages: impl Iterator<Item = &'a asya_mail_gmail::Message>,
     ) -> Result<Arc<Labels>, ProviderError> {
         let labels = self.labels().await?;
         let mut all = messages.flat_map(|message| &message.labels);

@@ -1,4 +1,4 @@
-//! What leaves my-mail in a file that is attached. A message the user sent has its Bcc in their own copy of it; attached to another mail
+//! What leaves Asya Mail in a file that is attached. A message the user sent has its Bcc in their own copy of it; attached to another mail
 //! it would tell everybody who else was written to. The user is asked about that ([`hidden_in`]), and what they want taken out is not in the
 //! copy that goes ([`WithoutBcc`]). The file itself stays as it is: what a user saves for themselves has all of it.
 //!
@@ -9,8 +9,8 @@ use std::fs::File;
 use std::io::{self, BufRead, BufReader, Read};
 use std::path::Path;
 
-use my_mail_mime::Mime;
-use my_mail_model::{ClaimedAddress, DisplayName, Mailbox};
+use asya_mail_mime::Mime;
+use asya_mail_model::{ClaimedAddress, DisplayName, Mailbox};
 
 /// The fields that name whom the others are not to know of.
 const HIDDEN: [&[u8]; 2] = [b"bcc", b"resent-bcc"];
@@ -29,7 +29,7 @@ pub(crate) fn regular(path: &Path) -> io::Result<File> {
     File::open(path)
 }
 
-/// Whether a file is a message, by its name. my-mail's own are called so, also those that are dragged.
+/// Whether a file is a message, by its name. Asya Mail's own are called so, also those that are dragged.
 pub(crate) fn is_message(path: &Path) -> bool {
     path.extension()
         .and_then(OsStr::to_str)

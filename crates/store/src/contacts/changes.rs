@@ -4,7 +4,7 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_model::{ContactCall, ContactField, ContactWork, GroupKey, Member, RemoteId};
+use asya_mail_model::{ContactCall, ContactField, ContactWork, GroupKey, Member, RemoteId};
 use rusqlite::params;
 
 use super::rows::{self, GroupRow, PersonRow, PlaceRow};
@@ -135,7 +135,7 @@ fn without(later: &ChangeRow, made: &ChangeRow) -> Option<ContactCall> {
     let ItemCall::Contact(making) = &made.call else {
         return Some(call.clone());
     };
-    let id = making.key().and_then(my_mail_model::NewItemKey::as_id)?;
+    let id = making.key().and_then(asya_mail_model::NewItemKey::as_id)?;
     match making.work {
         ContactWork::CreateGroup { .. } => call.without_group(&GroupKey::Item(id)),
         _ => call.without(&id),

@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Answer, CalendarId, Day, EventId, EventRecord, Kept, OccurrenceKey, OccurrenceTime,
     PlaceName, Privacy, RemoteId, ShowAs, Subject, Timestamp,
 };

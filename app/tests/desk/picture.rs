@@ -1,4 +1,4 @@
-//! Pictures of what a test shows, for whoever looks at a run: only when `MY_MAIL_PICTURES` names a folder. They are written as
+//! Pictures of what a test shows, for whoever looks at a run: only when `ASYA_MAIL_PICTURES` names a folder. They are written as
 //! PPM, which needs no library and which every viewer and converter reads.
 
 use std::collections::HashMap;
@@ -18,7 +18,7 @@ const SETTLED: Duration = Duration::from_millis(700);
 impl Desk {
     /// The screen as it is now, in the file `name`. Only for eyes: nothing is compared.
     pub(crate) fn picture(&self, name: &str) {
-        let Some(folder) = std::env::var_os("MY_MAIL_PICTURES") else {
+        let Some(folder) = std::env::var_os("ASYA_MAIL_PICTURES") else {
             return;
         };
         std::thread::sleep(SETTLED);

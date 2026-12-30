@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{AccountSummary, Beside, BesideKind, Event};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::{AccountSummary, Beside, BesideKind, Event};
 
 use super::accounts_view::name_of;
 use super::acting;
@@ -295,7 +295,7 @@ impl qobject::BesideCard {
     }
 
     /// The account's page is on screen, which says the same as the toast.
-    pub(crate) fn page_shown(self: Pin<&mut Self>, account: my_mail_core::AccountId) {
+    pub(crate) fn page_shown(self: Pin<&mut Self>, account: asya_mail_core::AccountId) {
         self.with(|view| {
             view.page_shown(account);
             Vec::new()

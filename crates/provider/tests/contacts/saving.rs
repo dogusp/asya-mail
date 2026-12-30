@@ -1,8 +1,8 @@
 //! A whole address book as cards: the same at each of the three, and what of each is named as missing.
 
-use my_mail_ical::{Contact, Member as CardMember};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::contacts::{ContactLoss, SavedContact};
+use asya_mail_ical::{Contact, Member as CardMember};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::contacts::{ContactLoss, SavedContact};
 use serde_json::json;
 
 use crate::graph::MAIN_FOLDER;

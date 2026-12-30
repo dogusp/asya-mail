@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_model::MessageId;
+use asya_mail_model::MessageId;
 
 use super::view::ListChange;
 

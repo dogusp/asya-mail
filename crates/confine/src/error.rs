@@ -20,7 +20,7 @@ pub enum Error {
     /// The helper could not be locked in, so it did nothing.
     #[error("the helper could not be locked in, so it was not used: {0}")]
     NotConfined(Refusal),
-    /// The helper belongs to another version of my-mail: my-mail was updated while it ran.
+    /// The helper belongs to another version of asya-mail: Asya Mail was updated while it ran.
     #[error("the helper is from another version of Asya Mail; Asya Mail has to be started again")]
     OtherVersion,
     /// The time was up, and the helper was ended.
@@ -61,10 +61,10 @@ pub enum Error {
     Gone,
 }
 
-/// A source file of a helper's program, as my-mail knows it: a panic may only name one of these.
+/// A source file of a helper's program, as Asya Mail knows it: a panic may only name one of these.
 ///
 /// ```
-/// use my_mail_confine::Source;
+/// use asya_mail_confine::Source;
 ///
 /// const SOURCES: &[Source] = &[Source::new(file!(), "the text of the file, by include_str!")];
 /// ```
@@ -99,7 +99,7 @@ impl Source {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Place {
-    /// In one of the files my-mail [knows](crate::Program::with_sources), at a line that is in it.
+    /// In one of the files Asya Mail [knows](crate::Program::with_sources), at a line that is in it.
     At {
         /// The file, by our own name for it.
         file: &'static str,
@@ -193,11 +193,11 @@ pub struct Refusal {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Step {
-    /// my-mail has no way to do it on this system yet.
+    /// Asya Mail has no way to do it on this system yet.
     System,
     /// No core dumps, no debugger.
     Memory,
-    /// Everything that my-mail had open is closed.
+    /// Everything that Asya Mail had open is closed.
     Handles,
     /// Limits on memory, processor time, files, processes and signals.
     Limits,
@@ -208,7 +208,7 @@ pub enum Step {
     Access,
     /// The list of system calls that are left (Linux: seccomp); what a process does without from its start (Windows).
     Calls,
-    /// What ends the helper when my-mail is gone.
+    /// What ends the helper when Asya Mail is gone.
     Watch,
     /// The attempts to use what was taken away, each of which has to fail the way its own lock makes it fail.
     Proof,

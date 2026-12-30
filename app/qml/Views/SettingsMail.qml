@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → Mail (DESIGN §3.19): reading, Focused and Other for each account, whose pictures load, how
 // much mail stays on this computer and links to addresses. Everything applies at once; the core

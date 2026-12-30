@@ -12,7 +12,7 @@
 //! (`writes`) for the keyring write and the database writes that belong to it, and so does every
 //! rotated refresh token a session saves; they never interleave. Adding an account writes its row
 //! hidden first (`removal_pending`), then its refresh token, then confirms the row; removing one
-//! marks its row, then deletes the keyring entry, then the row. Whatever step my-mail dies at, the
+//! marks its row, then deletes the keyring entry, then the row. Whatever step Asya Mail dies at, the
 //! database holds a pending removal, which the next start finishes: there is never a visible
 //! account without its sign-in, nor a sign-in without its account.
 //!
@@ -40,18 +40,18 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AccountSecret, Ask, AuthError, AuthErrorKind, CredentialStoreError, SignInRegistration,
     SignInRequest, SignInStopper, SignedIn, Tenant,
 };
-use my_mail_discover::Ready;
-use my_mail_model::{
+use asya_mail_discover::Ready;
+use asya_mail_model::{
     Account, AccountId, ClientId, DisplayName, EmailAddress, Identity, MailServers, NewAccount,
     Permissions, address_key,
 };
-use my_mail_net::{InvalidHost, NetError, TlsClient};
-use my_mail_store::{Losses, NotOnServer, StoreError};
-use my_mail_sync::Connectivity;
+use asya_mail_net::{InvalidHost, NetError, TlsClient};
+use asya_mail_store::{Losses, NotOnServer, StoreError};
+use asya_mail_sync::Connectivity;
 use tokio::sync::{Mutex, mpsc, oneshot, watch};
 use tokio::task::JoinSet;
 
@@ -297,7 +297,7 @@ pub(crate) enum Plan {
         replace: Option<Box<Account>>,
     },
     /// Give account `id` its new refresh token; `restore` takes back its pending removal (it was
-    /// added again in its undo window); `already_added` reports "already in my-mail" afterwards
+    /// added again in its undo window); `already_added` reports "already in asya-mail" afterwards
     /// (the user added an account that is here, with the same registration: its sign-in is
     /// renewed quietly).
     Renew {
@@ -683,7 +683,7 @@ impl<R: Records, V: Vault, B: Browser> Manager<R, V, B> {
                     continue;
                 }
             };
-            let identity = my_mail_auth::AccountIdentity {
+            let identity = asya_mail_auth::AccountIdentity {
                 id: *id,
                 username: Some(account.address.as_str().to_owned()),
                 display_name: Some(account.display_name.as_str().to_owned()),
@@ -907,7 +907,7 @@ impl<R: Records, V: Vault, B: Browser> Manager<R, V, B> {
         }
     }
 
-    /// my-mail was stopped while it changed an account's servers: the keyring keeps what is right for those it has.
+    /// Asya Mail was stopped while it changed an account's servers: the keyring keeps what is right for those it has.
     fn settle_change(&mut self, id: AccountId) {
         let records = self.records.clone();
         let shared = Arc::clone(&self.shared);
@@ -2389,7 +2389,7 @@ async fn add<R: Records, V: Vault>(
 }
 
 /// Saves what signs the user in, which has just worked. The keyring never writes over what it can't read; an entry that is
-/// broken helps nobody, so it is taken away first. One of a newer my-mail stays, and the user is told.
+/// broken helps nobody, so it is taken away first. One of a newer Asya Mail stays, and the user is told.
 async fn keep<V: Vault>(shared: &Shared<V>, fresh: &Fresh) -> Result<(), CredentialStoreError> {
     let entry = match fresh {
         Fresh::Microsoft(signed_in) => Entry::Token(signed_in),
@@ -2602,7 +2602,7 @@ async fn pause<V: Vault>(shared: &Arc<Shared<V>>, id: AccountId) -> bool {
 /// servers are refused, the old secret is there again.
 ///
 /// The keyring and the database can't be written in one step. Where the entry stays the same one, it has the old secret too in between, each
-/// for its own servers, so that a my-mail that is stopped there goes on right either way ([`settle_change`]). Where the new servers make
+/// for its own servers, so that an Asya Mail that is stopped there goes on right either way ([`settle_change`]). Where the new servers make
 /// another entry, the old one isn't touched, and the database knows at every moment which of the two has to go ([`clear_entries`]).
 async fn change_servers<R: Records, V: Vault>(
     records: &R,
@@ -2680,7 +2680,7 @@ enum Entered {
     Own(Option<AccountSecret>),
     /// Nothing, or what an earlier change left. The database has it noted as one to go until the account has it.
     New,
-    /// Something nobody here put there: another my-mail with the same keyring, or a database that was put aside. It isn't ours to
+    /// Something nobody here put there: another Asya Mail with the same keyring, or a database that was put aside. It isn't ours to
     /// delete. `None` when it could not be read.
     Theirs(Option<AccountSecret>),
 }
@@ -2857,7 +2857,7 @@ async fn clear_entries<R: Records, V: Vault>(
     }
 }
 
-/// Ends in the keyring what a my-mail that was stopped in the middle of [`change_servers`] left there. The database says
+/// Ends in the keyring what an Asya Mail that was stopped in the middle of [`change_servers`] left there. The database says
 /// which servers the account has.
 async fn settle_change<R: Records, V: Vault>(
     records: &R,

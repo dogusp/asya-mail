@@ -1,6 +1,6 @@
 //! A cut whose new series was deleted again is made under another key, with everything that hangs on that series; and nothing else ever is.
 
-use my_mail_model::{
+use asya_mail_model::{
     EventNews, EventOutcome, EventSeen, EventWish, EventWork, Kept, NewItemKey, RemoteId, Telling,
     Timestamp,
 };

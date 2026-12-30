@@ -1,7 +1,7 @@
 //! What an account allows beyond its mail: asked for once, in the browser, when it is first used, and never at the cost of
 //! the mail.
 
-use my_mail_model::{AccountId, Permissions};
+use asya_mail_model::{AccountId, Permissions};
 use url::Url;
 
 use super::support::{Bench, Person, Refresh, Visit, error_body};
@@ -44,10 +44,10 @@ pub(super) fn further(state: SignInState) -> (Vec<String>, Url) {
     let scope = url.query_pairs().find(|(name, _)| name == "scope");
     let scope = scope.unwrap().1.into_owned();
     let mut asked: Vec<String> = scope.split(' ').map(str::to_owned).collect();
-    for base in my_mail_auth::SCOPES {
+    for base in asya_mail_auth::SCOPES {
         assert!(asked.iter().any(|one| one == base), "{base}");
     }
-    asked.retain(|one| !my_mail_auth::SCOPES.contains(&one.as_str()));
+    asked.retain(|one| !asya_mail_auth::SCOPES.contains(&one.as_str()));
     (asked, url)
 }
 
@@ -79,7 +79,7 @@ async fn refreshed_for(bench: &Bench) -> Vec<String> {
         .filter(|form| form["grant_type"] == "refresh_token")
         .map(|form| {
             let mut asked: Vec<&str> = form["scope"].split(' ').collect();
-            asked.retain(|one| !my_mail_auth::SCOPES.contains(one));
+            asked.retain(|one| !asya_mail_auth::SCOPES.contains(one));
             asked.join(" ")
         })
         .collect()
@@ -288,6 +288,6 @@ async fn the_page_of_an_account_at_microsoft_has_no_servers() {
     let Event::AccountPage { page: Ok(page), .. } = bench.next().await else {
         panic!("expected the page");
     };
-    assert_eq!(page.can, my_mail_model::Capabilities::MICROSOFT);
+    assert_eq!(page.can, asya_mail_model::Capabilities::MICROSOFT);
     assert_eq!(page.servers, None);
 }

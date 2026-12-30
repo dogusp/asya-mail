@@ -10,23 +10,23 @@
 //! 2. **No number is left** for anything that is opened (`RLIMIT_NOFILE` 0). That is what keeps it from the network: the
 //!    sandbox alone would still let it make a connection. What is open already goes on working.
 //! 3. **Limits** on memory, processor time, processes and the size of files.
-//! 4. **The end of my-mail.** A thread waits for it, and for the channel's end, and ends the helper.
+//! 4. **The end of Asya Mail.** A thread waits for it, and for the channel's end, and ends the helper.
 //!
 //! Then it tries what must fail: a file, a connection, and more memory than it may have, in many small pieces and in one.
 //!
 //! # What macOS does not promise, unlike Linux
 //!
-//! - **Ending with my-mail** is the work of a thread inside the helper; the system does nothing by itself. A helper that was
-//!   taken over can stop that thread, and lives on if my-mail then ends without ending it: without files, network
-//!   and my-mail, but with its memory. As long as my-mail runs, it ends every helper from outside.
-//! - **Processor time.** The system gives one signal, which can be caught. my-mail counts from outside, many times
+//! - **Ending with asya-mail** is the work of a thread inside the helper; the system does nothing by itself. A helper that was
+//!   taken over can stop that thread, and lives on if Asya Mail then ends without ending it: without files, network
+//!   and Asya Mail, but with its memory. As long as Asya Mail runs, it ends every helper from outside.
+//! - **Processor time.** The system gives one signal, which can be caught. Asya Mail counts from outside, many times
 //!   a second (`child.rs`), as long as it runs.
 //! - **Memory.** Apple's manual doesn't name the limit (`RLIMIT_AS`), though the system keeps it. So it is tried at every
 //!   start, and where it doesn't hold, no helper starts. It counts what is reserved, not what is used, and is set above what
 //!   the program and the system's libraries have reserved by then. By Apple's source (xnu 11417 and 12377, `vm_map.c`) it is
 //!   held against new memory (`vm_map_enter`), on every processor alike, but not against copies of memory that is there
 //!   (`vm_map_remap`), which code that has taken the helper over can write to. The limits on what is really used
-//!   (`task_set_phys_footprint_limit`, `memorystatus_control`) are for the administrator only. So my-mail looks at that
+//!   (`task_set_phys_footprint_limit`, `memorystatus_control`) are for the administrator only. So Asya Mail looks at that
 //!   from outside, many times a second, and ends the helper (`child.rs`). What it can still not see: memory that such a
 //!   helper has filled and unmapped again while the kernel keeps it, in an entry (`mach_make_memory_entry_64`) or in a
 //!   message to itself. Nothing bounds how much that is but the time for the job and the processor time: it may be enough to
@@ -75,7 +75,7 @@ const LAST_SECONDS: u64 = 2;
 /// The code of a helper that crashed is this and the number of the signal, as shells write it. The codes it ends with otherwise
 /// (`helper::run`) are smaller.
 const CRASHED: i32 = 128;
-/// The stack of the thread that waits for my-mail's end.
+/// The stack of the thread that waits for Asya Mail's end.
 const SMALL_STACK: usize = 64 * 1024;
 /// What a helper may have in its proof that many small pieces of memory are counted. Written to at every start, so not more.
 const PROOF: u64 = 4 << 20;
@@ -258,8 +258,8 @@ fn can_reserve(bytes: u64) -> bool {
     result.is_ok()
 }
 
-/// Ends the process when my-mail is gone or has closed its end of the channel, whatever the main thread is doing.
-/// Otherwise a helper in the middle of long work would outlive a my-mail that crashed.
+/// Ends the process when Asya Mail is gone or has closed its end of the channel, whatever the main thread is doing.
+/// Otherwise a helper in the middle of long work would outlive an Asya Mail that crashed.
 fn watch(input: &File) -> io::Result<()> {
     let parent = rustix::process::getppid();
     let queue = rustix::event::kqueue::kqueue()?;

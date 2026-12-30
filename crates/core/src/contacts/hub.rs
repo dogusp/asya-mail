@@ -10,16 +10,16 @@ use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactGroupId, ContactId, ContactWork, DirectoryAnswer, ItemChangeId, Timestamp,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::contacts::{ContactError, ContactRefusal};
-use my_mail_store::{
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::contacts::{ContactError, ContactRefusal};
+use asya_mail_store::{
     ContactOrder, FATE_UNKNOWN, ItemCall, ItemEnd, ItemState, Store, StoreError, WaitingItem,
     fields_changed_elsewhere,
 };
-use my_mail_sync::{Activity, CalendarStatus, ContactNotice, ProblemKind};
+use asya_mail_sync::{Activity, CalendarStatus, ContactNotice, ProblemKind};
 use tokio::sync::{mpsc, watch};
 use tokio::task::JoinHandle;
 use tokio::time::Instant;
@@ -507,8 +507,8 @@ impl<M: Mailbox, C: Clock> Hub<M, C> {
     async fn save(
         &mut self,
         form: u64,
-        typed: (u64, &FormCard, &[my_mail_model::ContactGroupId]),
-        place: Option<my_mail_model::ContactPlaceId>,
+        typed: (u64, &FormCard, &[asya_mail_model::ContactGroupId]),
+        place: Option<asya_mail_model::ContactPlaceId>,
     ) -> Result<Option<Saved>, Failure> {
         match self.save_once(form, typed, place).await {
             Err(Failure::Not(NotDone::Gone)) => self.save_once(form, typed, place).await,
@@ -519,8 +519,8 @@ impl<M: Mailbox, C: Clock> Hub<M, C> {
     async fn save_once(
         &mut self,
         form: u64,
-        typed: (u64, &FormCard, &[my_mail_model::ContactGroupId]),
-        place: Option<my_mail_model::ContactPlaceId>,
+        typed: (u64, &FormCard, &[asya_mail_model::ContactGroupId]),
+        place: Option<asya_mail_model::ContactPlaceId>,
     ) -> Result<Option<Saved>, Failure> {
         self.fresh_accounts().await?;
         let Some(open) = self.open.form.as_ref().filter(|open| open.number == form) else {

@@ -14,7 +14,7 @@
 //! (`made_here`). One that was there already, made on another device, only gets the messages back that
 //! the user moved into it; and as nobody can say which it is when the answer was lost, it stays then too.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CategoryColour, CategoryName, Classification, FailureReason, FolderId, FolderName,
     FolderRole, LabelId, MAX_FOLDER_NAME_CHARS, MailAccess, Mailbox, RemoteFolder, ServerId,
     Timestamp, address_key,
@@ -31,7 +31,7 @@ use crate::folders::role_to_column;
 use crate::roles;
 
 /// The name of the folder snoozed messages wait in.
-pub(crate) use my_mail_model::SNOOZED;
+pub(crate) use asya_mail_model::SNOOZED;
 /// The name of the folder made for a mailbox without an Archive.
 const ARCHIVE: &str = "Archive";
 /// How many levels of folders are followed: far more than a mailbox has, so a circle ends.
@@ -398,7 +398,7 @@ pub(crate) fn snoozed_folder(db: Db<'_>, account: &str) -> Result<Option<i64>, S
     )
 }
 
-/// The folder for snoozed messages of `account`, where it is ours and no folder of the user's that has its name: my-mail made it, or messages sleep
+/// The folder for snoozed messages of `account`, where it is ours and no folder of the user's that has its name: Asya Mail made it, or messages sleep
 /// in it. `None` before the server has it.
 pub(crate) fn own_snoozed_folder(
     db: Db<'_>,
@@ -960,9 +960,9 @@ pub(crate) fn folder_work(
            WHERE p.account_id = f.account_id AND p.server_id = f.parent_server_id), '') \
          FROM folder_changes AS c JOIN folders AS f ON f.id = c.folder_id \
          WHERE f.account_id = ?1 AND f.leaving = 0 AND {} AND f.id NOT IN ({waiting}) AND (c.retry_at IS NULL OR c.retry_at <= ?2) \
-         AND (c.created = 0 OR coalesce(c.server_parent, '') NOT LIKE 'my-mail:new:%') \
+         AND (c.created = 0 OR coalesce(c.server_parent, '') NOT LIKE 'asya-mail:new:%') \
          AND (c.created = 1 OR c.moved = 0 OR coalesce(f.parent_server_id, '') \
-              NOT LIKE 'my-mail:new:%') \
+              NOT LIKE 'asya-mail:new:%') \
          AND (c.forever = 0 OR c.created = 1 OR c.renamed = 1 OR c.moved = 1 \
               OR (NOT EXISTS (SELECT 1 FROM message_deletions AS d \
                 WHERE d.shown_in = f.id OR d.was_in = f.id) \
@@ -1256,7 +1256,7 @@ fn refuse_folder(
 /// A category of an account's list.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ListedCategory {
-    /// Its number, by which its list is opened ([`ListScope::Label`](my_mail_model::ListScope::Label)). It stays when it gets another name.
+    /// Its number, by which its list is opened ([`ListScope::Label`](asya_mail_model::ListScope::Label)). It stays when it gets another name.
     pub id: LabelId,
     /// Its name.
     pub name: CategoryName,
@@ -1383,7 +1383,7 @@ fn settle_category(db: Db<'_>, account: &str, key: &str) -> Result<(), StoreErro
 
 /// The account's whole list as the server has it now. Answers whether what is shown changed.
 ///
-/// A mail server has labels and says nothing of their colours: there the colours are my-mail's own, and a list changes none of them.
+/// A mail server has labels and says nothing of their colours: there the colours are Asya Mail's own, and a list changes none of them.
 pub(crate) fn heard_categories(
     db: Db<'_>,
     account: &str,
@@ -1701,8 +1701,8 @@ pub(crate) fn sender_work(
     row.map(|(address, name, wanted, known)| {
         Ok(SenderWork {
             sender: Mailbox {
-                name: my_mail_model::DisplayName::new(&name),
-                address: my_mail_model::ClaimedAddress::new(&address),
+                name: asya_mail_model::DisplayName::new(&name),
+                address: asya_mail_model::ClaimedAddress::new(&address),
             },
             wanted: wanted
                 .map(|column| {

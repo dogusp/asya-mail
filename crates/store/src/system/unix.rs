@@ -1,4 +1,4 @@
-//! Linux and macOS: modes, owners, and `O_NOFOLLOW`. macOS was not tried yet.
+//! Linux and macOS: modes, owners, and `O_NOFOLLOW`.
 
 use std::fs::{DirBuilder, File, Metadata, OpenOptions, Permissions};
 use std::io;
@@ -7,9 +7,9 @@ use std::os::unix::fs::{
 };
 use std::path::Path;
 
-/// The mode of directories my-mail creates.
+/// The mode of directories Asya Mail creates.
 const DIRECTORY_MODE: u32 = 0o700;
-/// The mode of files my-mail creates.
+/// The mode of files Asya Mail creates.
 const FILE_MODE: u32 = 0o600;
 
 /// Makes `directory` for the user alone; with `parents` those that are missing too, and one that is there is fine.

@@ -7,7 +7,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountKind, Chosen, Command, Event, ExportId, FileChoice, FileText, FolderId,
     FolderRole, ImportCommand, ImportDialog, ImportEvent, ImportFolderRow, ImportId, ImportKind,
     ImportLabelRow, ImportLossKind, ImportLossRow, ImportPlace, ImportReason, ImportResult,

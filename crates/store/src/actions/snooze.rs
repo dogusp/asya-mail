@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_model::{ActionKind, FailureReason, FolderRole, Timestamp};
+use asya_mail_model::{ActionKind, FailureReason, FolderRole, Timestamp};
 use rusqlite::params;
 
 use super::value::{Field, Value};

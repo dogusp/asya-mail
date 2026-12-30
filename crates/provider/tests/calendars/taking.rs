@@ -1,14 +1,14 @@
 //! What comes by mail about a meeting goes into a calendar whose events are files ([`EventWork::Take`]). Who may change what is
-//! `my-mail-ical`'s and tested there; here, that nothing but that reaches the file, whatever happens meanwhile.
+//! `asya-mail-ical`'s and tested there; here, that nothing but that reaches the file, whatever happens meanwhile.
 
 use std::time::Duration;
 
-use my_mail_dav::fake::{FakeDav, Fault};
-use my_mail_model::{
+use asya_mail_dav::fake::{FakeDav, Fault};
+use asya_mail_model::{
     ActsFor, Answer, CameByMail, EventCall, EventOutcome, EventSeen, EventWork, NewItemKey, Reply,
     TakenBy, Telling, TellingChoice, Told,
 };
-use my_mail_provider::calendar::{Attempt, Refusal, meeting_of};
+use asya_mail_provider::calendar::{Attempt, Refusal, meeting_of};
 
 use crate::world::{BEN, Fake, LENA, World, at, done};
 
@@ -380,7 +380,7 @@ async fn no_invitation_comes_in_by_itself() {
     }
 }
 
-/// The user reads that my-mail can't tell who sent it, and takes it. It is marked, so that a stranger's large number doesn't keep
+/// The user reads that Asya Mail can't tell who sent it, and takes it. It is marked, so that a stranger's large number doesn't keep
 /// out what the organiser says next.
 #[tokio::test]
 async fn what_the_user_takes_without_proof_gives_way_to_the_organiser() {
@@ -397,7 +397,7 @@ async fn what_the_user_takes_without_proof_gives_way_to_the_organiser() {
         assert_eq!(saved.told, Told::ByMail);
         let text = file(&world);
         assert!(text.contains("20270317T140000"), "{text}");
-        assert!(text.contains("X-MY-MAIL-UNPROVED:TRUE"), "{text}");
+        assert!(text.contains("X-ASYA-MAIL-UNPROVED:TRUE"), "{text}");
         assert!(my_line(&text).contains("PARTSTAT=ACCEPTED"), "{text}");
 
         let real = Mail {
@@ -409,7 +409,7 @@ async fn what_the_user_takes_without_proof_gives_way_to_the_organiser() {
         done(world.act(work, Telling::Nobody).await.unwrap());
         let text = file(&world);
         assert!(text.contains("20270317T110000"), "{text}");
-        assert!(!text.contains("X-MY-MAIL-UNPROVED"), "{text}");
+        assert!(!text.contains("X-ASYA-MAIL-UNPROVED"), "{text}");
     }
 }
 
@@ -617,7 +617,7 @@ async fn a_guests_answer_comes_onto_the_list() {
     done(world.send(&call, None, Attempt::First).await.unwrap());
     let text = file(&world);
     assert!(line(&text, LENA).contains("PARTSTAT=DECLINED"), "{text}");
-    assert!(line(&text, LENA).contains("X-MY-MAIL-UNPROVED"), "{text}");
+    assert!(line(&text, LENA).contains("X-ASYA-MAIL-UNPROVED"), "{text}");
     // Once more it says nothing new.
     done(world.send(&call, None, Attempt::Again).await.unwrap());
     assert_eq!(file(&world), text);
@@ -790,7 +790,7 @@ async fn one_day_of_a_series_is_answered_alone() {
     assert_eq!(file(&world), text);
 }
 
-/// Where the mail is my-mail's to send, nobody has to be asked who sends it, even if the server doesn't say what it does.
+/// Where the mail is Asya Mail's to send, nobody has to be asked who sends it, even if the server doesn't say what it does.
 #[tokio::test]
 async fn a_server_that_does_not_say_who_invites_is_no_question_here() {
     let mut world = World::dav(true).await;
@@ -826,7 +826,7 @@ async fn what_is_no_message_is_refused_before_anything_is_asked() {
             .text()
             .replace("METHOD:REQUEST", "METHOD:PUBLISH"),
         invitation().text().replace("END:VCALENDAR\r\n", ""),
-        invitation().text() + &"X".repeat(my_mail_model::MAX_CAME),
+        invitation().text() + &"X".repeat(asya_mail_model::MAX_CAME),
         invitation().text().replace(
             "END:VCALENDAR",
             "BEGIN:VEVENT\r\nUID:other\r\nDTSTART:20270317T090000Z\r\nEND:VEVENT\r\nEND:VCALENDAR",
@@ -855,7 +855,7 @@ async fn what_is_no_message_is_refused_before_anything_is_asked() {
     assert_eq!(fake(&world).count("PUT"), 0);
 }
 
-/// Where the server judges such mails itself, my-mail doesn't.
+/// Where the server judges such mails itself, Asya Mail doesn't.
 #[tokio::test]
 async fn only_calendars_of_files_take_a_mail() {
     for mut world in [World::microsoft().await, World::google().await] {

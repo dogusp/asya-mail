@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The foot of a picker's second step (DESIGN §3.13): Cancel and the step's own act, on the right;
 // they wrap when large text leaves no room for both on a line.

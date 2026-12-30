@@ -1,7 +1,7 @@
 //! What only this computer has of events: those that were written and not sent, and reminders that were put off or done where
 //! the server keeps neither, and what is always to be done for an account.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarId, EventId, OccurrenceKey, OccurrenceTime, TellingChoice, Timestamp,
 };
 use rusqlite::params;

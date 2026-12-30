@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The message list pane (DESIGN §3.1, §3.6, §3.7): the title row, the needs-sign-in bar, Focused
 // and Other, the filter chips, then the rows, the first load or what an empty list says.

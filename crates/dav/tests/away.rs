@@ -11,13 +11,13 @@ mod common;
 
 use std::time::Duration;
 
-use common::{Account, MINE, THEIRS, calendars, event, known, name, saved, summary, text, with};
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
-use my_mail_dav::{
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_dav::{
     Changes, Choice, DavError, Deleted, Fetched, Homes, Invitations, Kind, Known, Outcome, Problem,
     Second, Split, Telling, Told, Waiting,
 };
-use my_mail_ical::{Answer, Calendar, Contact};
+use asya_mail_ical::{Answer, Calendar, Contact};
+use common::{Account, MINE, THEIRS, calendars, event, known, name, saved, summary, text, with};
 
 fn multi(inside: &str) -> Fault {
     Fault::body(format!(
@@ -431,7 +431,12 @@ async fn a_mark_of_another_calendar_is_not_taken() {
 }
 
 /// A server that would invite people and never says so.
-async fn silent() -> (FakeDav, my_mail_dav::Dav, Homes, my_mail_dav::Collection) {
+async fn silent() -> (
+    FakeDav,
+    asya_mail_dav::Dav,
+    Homes,
+    asya_mail_dav::Collection,
+) {
     let fake = FakeDav::start(Manner {
         schedules: true,
         ..Manner::default()
@@ -491,7 +496,7 @@ async fn the_user_decides_who_is_told_of_a_new_meeting() {
             .await;
         let made = saved(made.unwrap());
         assert_eq!((made.told, made.is_as_wished), (told, true));
-        // Everything later is my-mail's as well, and whether they hear of it is asked each time.
+        // Everything later is Asya Mail's as well, and whether they hear of it is asked each time.
         let error = dav.delete(&homes, &made.item, Telling::People).await;
         assert_eq!(error.unwrap_err(), undecided(false));
         let later = with(&made.item, |event| event.set_summary("Later"));
@@ -547,7 +552,7 @@ async fn a_meeting_the_server_has_can_be_told_twice() {
         let moved = with(find("a"), |event| event.set_summary("Later"));
         let answered = with(find("b"), |event| {
             event.set_answer(
-                &my_mail_ical::Address::mailbox("ann@example.org"),
+                &asya_mail_ical::Address::mailbox("ann@example.org"),
                 Answer::Accepted,
             );
         });
@@ -682,7 +687,7 @@ async fn what_was_made_is_taken_back_at_a_silent_server() {
     assert_eq!(fake.told(), [""; 0]);
 }
 
-/// Where my-mail writes to people itself, it does so only after a cut. So one that is refused was heard of by nobody, and that is said.
+/// Where Asya Mail writes to people itself, it does so only after a cut. So one that is refused was heard of by nobody, and that is said.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_cut_that_is_refused_at_a_silent_server_was_heard_of_by_nobody() {
     let (fake, dav, homes, at) = silent().await;
@@ -721,7 +726,7 @@ async fn who_was_invited_already_is_not_invited_again() {
     let by_server = |not_reached: &[&str]| Told::ByServer {
         not_reached: not_reached
             .iter()
-            .map(|who| my_mail_ical::Address::mailbox(who))
+            .map(|who| asya_mail_ical::Address::mailbox(who))
             .collect(),
     };
     let ben = "ben@example.com";
@@ -898,7 +903,7 @@ async fn three(kind: Kind, manner: Manner) -> (Account, &'static str) {
 
 /// Whatever the server says about one, the others come, and that one is stuck in the end, also where each round names
 /// everything because there are no versions.
-async fn one_keeps_back_only_itself<F: my_mail_dav::File>(kind: Kind, has_versions: bool) {
+async fn one_keeps_back_only_itself<F: asya_mail_dav::File>(kind: Kind, has_versions: bool) {
     for (what, fault, problem) in troubles(one_of(kind)) {
         let manner = Manner {
             has_versions,

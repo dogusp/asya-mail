@@ -1,6 +1,6 @@
 //! Whether a private key is under a passphrase, and whether a public one is public, seen from their form alone.
 //!
-//! `my-mail-seal` makes no other, and tries each private one by opening it. This is the last look before it is on the disk,
+//! `asya-mail-seal` makes no other, and tries each private one by opening it. This is the last look before it is on the disk,
 //! where a readable one could never be taken back for certain. It opens nothing. **What it doesn't know is refused**: a packet
 //! nobody expects, a cipher without a name, a way from the passphrase to the key it hasn't heard of. So a newer way has to be
 //! written down here first.
@@ -79,7 +79,7 @@ fn is_certificate(bytes: &[u8]) -> Option<bool> {
     Some(rest.is_empty() && after.is_empty())
 }
 
-/// `EncryptedPrivateKeyInfo` (RFC 5958): how, by PBES2 with PBKDF2 and AES, which is what my-mail writes, and then what came
+/// `EncryptedPrivateKeyInfo` (RFC 5958): how, by PBES2 with PBKDF2 and AES, which is what Asya Mail writes, and then what came
 /// out. A readable `PrivateKeyInfo` starts with a number.
 fn is_sealed_pkcs8(key: &[u8]) -> Option<bool> {
     /// 1.2.840.113549.1.5.13 and .12
@@ -155,7 +155,7 @@ fn is_public_beside(tag: u8) -> bool {
     matches!(tag, SIGNATURE | USER_ID | PUBLIC_SUBKEY | USER_ATTRIBUTE)
 }
 
-/// A packet in the newer form, the only one `my-mail-seal` writes, with its length said in one piece.
+/// A packet in the newer form, the only one `asya-mail-seal` writes, with its length said in one piece.
 fn packet(bytes: &[u8]) -> Option<(u8, &[u8], &[u8])> {
     let (&head, rest) = bytes.split_first()?;
     let (&first, rest) = rest.split_first()?;
@@ -313,7 +313,7 @@ pub(super) mod tests {
         der(0x30, &[said, der(0x30, &[]), der(3, &[0, 1])].concat())
     }
 
-    /// How a part is sealed, with this in the place of what was sealed: with Argon2 and OCB, as my-mail does it.
+    /// How a part is sealed, with this in the place of what was sealed: with Argon2 and OCB, as Asya Mail does it.
     fn sealed_by(cipher: u8, inside: &[u8]) -> Vec<u8> {
         [
             &[AEAD, cipher, 2, 4][..],
@@ -325,7 +325,7 @@ pub(super) mod tests {
         .concat()
     }
 
-    /// The older way, which my-mail writes for other programs.
+    /// The older way, which Asya Mail writes for other programs.
     fn sealed_older() -> Vec<u8> {
         [&[CFB, 9, 3, 8][..], &[1; 9], &[2; 16], &[4; SHA1 + 1]].concat()
     }
@@ -540,7 +540,7 @@ pub(super) mod tests {
             0x30,
             &[der(0x30, &der(6, PBES2)), der(4, &[7; 16])].concat(),
         );
-        // PKCS #12's own ways, which old programs used, are none of my-mail's.
+        // PKCS #12's own ways, which old programs used, are none of Asya Mail's.
         let old = der(0x30, &[der(0x30, &der(6, &[42, 1])), der(4, b"x")].concat());
         let more = [pkcs8(b"x"), vec![0]].concat();
         let by = |way, from, cipher, start: &[u8], inside: &[u8]| {

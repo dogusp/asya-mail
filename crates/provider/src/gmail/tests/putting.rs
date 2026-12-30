@@ -2,7 +2,7 @@
 
 use std::io::Cursor;
 
-use my_mail_model::{FolderName, InternetId, Timestamp};
+use asya_mail_model::{FolderName, InternetId, Timestamp};
 use sha2::{Digest as _, Sha256};
 
 use super::*;

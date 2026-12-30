@@ -59,7 +59,7 @@ const FIRST_PAUSE: Duration = Duration::from_mins(1);
 const LONGEST_PAUSE: Duration = Duration::from_hours(24);
 /// After so many tries the user should hear of it: that is an hour and a half.
 const STUCK: u32 = 5;
-/// Or when it stays away for so long, because the server wants long pauses or my-mail ran seldom.
+/// Or when it stays away for so long, because the server wants long pauses or Asya Mail ran seldom.
 const STUCK_FOR: SignedDuration = SignedDuration::from_hours(24);
 
 impl Waiting {

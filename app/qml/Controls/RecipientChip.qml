@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Somebody a mail goes to (DESIGN §3.2): 26 tall, a pill in `selectionInactive`, with a button that
 // removes them. An entry that is no address has a `negative` outline, a warning and a tooltip.

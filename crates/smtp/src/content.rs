@@ -12,7 +12,7 @@ const MAX_LINE: usize = 998;
 /// in the time that a block has.
 pub(crate) const BLOCK: usize = 16 * 1024;
 
-/// What is wrong with the bytes of a message. None of these can come from a message my-mail wrote.
+/// What is wrong with the bytes of a message. None of these can come from a message Asya Mail wrote.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum BadMessage {

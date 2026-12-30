@@ -1,4 +1,4 @@
-//! Which addresses are on the public internet: one rule for everything a stranger can make my-mail
+//! Which addresses are on the public internet: one rule for everything a stranger can make Asya Mail
 //! ask, a picture in a message as well as the mail server a domain names.
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};

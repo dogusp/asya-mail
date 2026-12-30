@@ -1,6 +1,6 @@
 //! Where an account's calendars or contacts are, and to which hosts its password may go.
 //!
-//! **A password goes to a confirmed host and to no other.** Confirmed is what my-mail knows by itself, what the user
+//! **A password goes to a confirmed host and to no other.** Confirmed is what Asya Mail knows by itself, what the user
 //! typed, and what the user agreed to. A server that sends elsewhere, by a redirect or by naming an address in an
 //! answer, gets nothing sent there: it ends in [`DavError::OtherHost`], and the user is asked.
 //!
@@ -9,7 +9,7 @@
 //! own port, and only for an account whose confirmed host is iCloud's. Nothing else is taken for family, not even the
 //! same registrable domain: at a provider of web space anybody has a host in it.
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 use url::Url;
 
 use crate::error::{DavError, OtherHost};
@@ -46,7 +46,7 @@ impl Kind {
 /// Who named the server.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Origin {
-    /// my-mail knows it.
+    /// Asya Mail knows it.
     Known,
     /// The user typed it.
     Typed,
@@ -59,7 +59,7 @@ pub enum Origin {
 }
 
 impl Origin {
-    /// Whether somebody else than my-mail and the user named it.
+    /// Whether somebody else than Asya Mail and the user named it.
     #[must_use]
     pub const fn is_outside(self) -> bool {
         matches!(self, Self::Dns | Self::Website)
@@ -284,7 +284,7 @@ fn is_icloud(host: &str) -> bool {
     matches!(service, "caldav" | "contacts")
 }
 
-/// A provider whose servers my-mail knows.
+/// A provider whose servers Asya Mail knows.
 struct Known {
     domains: &'static [&'static str],
     /// Its servers for reading mail: a domain of one's own there is known by them.
@@ -392,7 +392,7 @@ const KNOWN: [Known; 15] = [
     },
 ];
 
-/// The service of a provider my-mail knows, by the domain of the address or by where its mail is.
+/// The service of a provider Asya Mail knows, by the domain of the address or by where its mail is.
 pub(crate) fn known(kind: Kind, domain: &str, mail_server: Option<&Host>) -> Option<Service> {
     let entry = KNOWN.iter().find(|entry| {
         entry.domains.contains(&domain)

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Opening a colleague's calendar (DESIGN §3.27), step by step.

@@ -1,13 +1,13 @@
-//! What the program `my-mail-seal` does: every computation for signed and encrypted mail.
+//! What the program `asya-mail-seal` does: every computation for signed and encrypted mail.
 //!
-//! It runs without rights (`my-mail-confine`), does one piece of work in its life, and is asked by `my-mail-seal`
-//! (`crates/seal`), where the questions and the answers are described. **my-mail itself never links this crate**: a
+//! It runs without rights (`asya-mail-confine`), does one piece of work in its life, and is asked by `asya-mail-seal`
+//! (`crates/seal`), where the questions and the answers are described. **Asya Mail itself never links this crate**: a
 //! message that breaks a library here breaks a process that has nothing else.
 //!
 //! | | |
 //! | --- | --- |
 //! | `Worker` | Takes the one piece of work and gives the answer |
-//! | `smime` | S/MIME, with `my-mail-openssl-cms` |
+//! | `smime` | S/MIME, with `asya-mail-openssl-cms` |
 //! | `pgp` | OpenPGP, with Sequoia |
 //!
 //! Without the feature `program` there is nothing here.
@@ -21,19 +21,19 @@ use std::cell::Cell;
 use std::io::{self, Read, Write};
 use std::panic::Location;
 
-use my_mail_confine::helper::{Input, Output, Serve};
-use my_mail_openssl_cms::Memory;
-use my_mail_seal::protocol::{Answer, ContentWork, KeyWork, Where, Why, Work};
+use asya_mail_confine::helper::{Input, Output, Serve};
+use asya_mail_openssl_cms::Memory;
+use asya_mail_seal::protocol::{Answer, ContentWork, KeyWork, Where, Why, Work};
 
 /// The parts that read what a stranger wrote, for the fuzz target.
 #[cfg(feature = "fuzzing")]
 pub mod fuzzing {
-    use my_mail_confine::Secret;
-    use my_mail_seal::facts::{PgpKey, PgpSignature};
-    use my_mail_seal::pgp::{Cipher, Fingerprint, SecretKey};
-    use my_mail_seal::protocol::{Locked, PgpOwn, Why};
+    use asya_mail_confine::Secret;
+    use asya_mail_seal::facts::{PgpKey, PgpSignature};
+    use asya_mail_seal::pgp::{Cipher, Fingerprint, SecretKey};
+    use asya_mail_seal::protocol::{Locked, PgpOwn, Why};
 
-    /// See [`ContentWork::OpenPgp`](my_mail_seal::protocol::ContentWork::OpenPgp).
+    /// See [`ContentWork::OpenPgp`](asya_mail_seal::protocol::ContentWork::OpenPgp).
     #[must_use]
     pub fn open(
         ticket: &Secret,
@@ -45,7 +45,7 @@ pub mod fuzzing {
         crate::pgp::open(ticket, signers, readers, now, message)
     }
 
-    /// See [`ContentWork::CheckPgp`](my_mail_seal::protocol::ContentWork::CheckPgp).
+    /// See [`ContentWork::CheckPgp`](asya_mail_seal::protocol::ContentWork::CheckPgp).
     ///
     /// # Errors
     /// Any [`Why`].
@@ -59,13 +59,13 @@ pub mod fuzzing {
         crate::pgp::check(signatures, keys, readers, now, content)
     }
 
-    /// See [`ContentWork::LookAt`](my_mail_seal::protocol::ContentWork::LookAt).
+    /// See [`ContentWork::LookAt`](asya_mail_seal::protocol::ContentWork::LookAt).
     #[must_use]
     pub fn look_at(keys: &[Vec<u8>], now: i64) -> Vec<Option<PgpKey>> {
         crate::pgp::look_at(keys, now)
     }
 
-    /// See [`KeyWork::TakePgp`](my_mail_seal::protocol::KeyWork::TakePgp), for a file without a passphrase.
+    /// See [`KeyWork::TakePgp`](asya_mail_seal::protocol::KeyWork::TakePgp), for a file without a passphrase.
     ///
     /// # Errors
     /// Any [`Why`].
@@ -88,10 +88,10 @@ pub struct Worker {
 /// could not any more afterwards.
 #[must_use]
 pub fn prepare() -> Worker {
-    let memory = my_mail_openssl_cms::protect_memory();
+    let memory = asya_mail_openssl_cms::protect_memory();
     // Key files of old Windows. Where the module for them is missing they are refused, and nothing else is.
     // Sequoia happens to load the same module, but may stop doing so.
-    let _ = my_mail_openssl_cms::prepare_old_key_files();
+    let _ = asya_mail_openssl_cms::prepare_old_key_files();
     pgp::prepare();
     // Windows loads its random numbers with the first of them. A failure is told by the work that needs one.
     let _ = has_random_numbers();

@@ -10,17 +10,17 @@ use std::future::Future as _;
 use std::path::Path;
 use std::sync::Arc;
 
+use asya_mail_model::{DeltaCursor, FolderRole, MessageId};
+use asya_mail_search::{Calendar, Query, Weekday};
+use asya_mail_store::{
+    APPLICATION_ID, BodyKind, FolderChange, FolderPage, Keeping, KeptBody, MailQuery,
+    MessageChange, MessagePage, SCHEMA_VERSION, SearchOrder, Store, StoreError,
+};
 use common::test_files::{
     allow_writing, assert_open, assert_private, can_forbid, forbid_writing, is_forbidden,
     link_file, link_folder, open_up,
 };
 use common::{link, new_account, remote_folder, remote_message};
-use my_mail_model::{DeltaCursor, FolderRole, MessageId};
-use my_mail_search::{Calendar, Query, Weekday};
-use my_mail_store::{
-    APPLICATION_ID, BodyKind, FolderChange, FolderPage, Keeping, KeptBody, MailQuery,
-    MessageChange, MessagePage, SCHEMA_VERSION, SearchOrder, Store, StoreError,
-};
 use rusqlite::Connection;
 
 fn database_in(directory: &Path) -> std::path::PathBuf {
@@ -30,7 +30,7 @@ fn database_in(directory: &Path) -> std::path::PathBuf {
 #[tokio::test]
 async fn a_new_store_creates_private_directories_and_files() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("data").join("my-mail");
+    let directory = root.path().join("data").join("asya-mail");
     let store = Store::open(&directory).await.unwrap();
     let database = database_in(&directory);
     assert_eq!(store.path(), database);
@@ -51,7 +51,7 @@ async fn a_new_store_creates_private_directories_and_files() {
 #[tokio::test]
 async fn existing_files_lose_access_for_others() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     Store::open(&directory)
         .await
         .unwrap()
@@ -65,7 +65,7 @@ async fn existing_files_lose_access_for_others() {
     open_up(&directory);
     open_up(&database);
     open_up(&wal);
-    // A parent my-mail does not own keeps its mode.
+    // A parent Asya Mail does not own keeps its mode.
     open_up(root.path());
 
     let store = Store::open(&directory).await.unwrap();
@@ -78,9 +78,9 @@ async fn existing_files_lose_access_for_others() {
 
 #[tokio::test]
 async fn a_relative_directory_is_refused() {
-    let error = Store::open("relative/my-mail").await.unwrap_err();
+    let error = Store::open("relative/asya-mail").await.unwrap_err();
     assert!(
-        matches!(&error, StoreError::RelativeDirectory { path } if path == Path::new("relative/my-mail")),
+        matches!(&error, StoreError::RelativeDirectory { path } if path == Path::new("relative/asya-mail")),
         "{error:?}"
     );
 }
@@ -94,7 +94,7 @@ async fn a_read_only_parent_directory_is_a_read_only_error() {
         return;
     }
     forbid_writing(&parent);
-    let directory = parent.join("my-mail");
+    let directory = parent.join("asya-mail");
     let error = Store::open(&directory).await.unwrap_err();
     allow_writing(&parent);
     assert!(
@@ -107,7 +107,7 @@ async fn a_read_only_parent_directory_is_a_read_only_error() {
 #[tokio::test]
 async fn a_read_only_directory_without_a_database_is_a_read_only_error() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     fs::create_dir(&directory).unwrap();
     if !can_forbid(&directory) {
         return;
@@ -124,7 +124,7 @@ async fn a_read_only_directory_without_a_database_is_a_read_only_error() {
 #[tokio::test]
 async fn a_read_only_directory_with_a_database_is_a_read_only_error() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let store = Store::open(&directory).await.unwrap();
     store.add_account(new_account(1)).await.unwrap();
     store.close().await.unwrap();
@@ -146,7 +146,7 @@ async fn a_read_only_directory_with_a_database_is_a_read_only_error() {
 #[tokio::test]
 async fn a_read_only_database_file_is_a_read_only_error() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     Store::open(&directory)
         .await
         .unwrap()
@@ -171,7 +171,7 @@ async fn a_read_only_database_file_is_a_read_only_error() {
 #[tokio::test]
 async fn a_file_that_is_not_a_database_is_corrupt_and_left_alone() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     fs::create_dir(&directory).unwrap();
     let database = database_in(&directory);
     let garbage = b"This is a text file, not a database. ".repeat(200);
@@ -190,7 +190,7 @@ async fn a_file_that_is_not_a_database_is_corrupt_and_left_alone() {
 #[tokio::test]
 async fn a_damaged_database_is_corrupt() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let store = Store::open(&directory).await.unwrap();
     for number in 0..20 {
         store.add_account(new_account(number)).await.unwrap();
@@ -218,7 +218,7 @@ async fn a_damaged_database_is_corrupt() {
 #[tokio::test]
 async fn an_empty_file_becomes_a_new_database() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     fs::create_dir(&directory).unwrap();
     fs::write(database_in(&directory), b"").unwrap();
     let store = Store::open(&directory).await.unwrap();
@@ -243,11 +243,11 @@ async fn another_programs_database_is_refused_and_left_alone() {
         &format!("PRAGMA application_id = {APPLICATION_ID}; PRAGMA user_version = -3;"),
     ] {
         let root = tempfile::tempdir().unwrap();
-        let directory = root.path().join("my-mail");
+        let directory = root.path().join("asya-mail");
         let before = foreign_database(&directory, setup);
         let error = Store::open(&directory).await.unwrap_err();
         assert!(
-            matches!(&error, StoreError::NotMyMail { path } if *path == database_in(&directory)),
+            matches!(&error, StoreError::NotAsyaMail { path } if *path == database_in(&directory)),
             "{setup}: {error:?}"
         );
         assert!(error.suggests_moving_aside());
@@ -262,7 +262,7 @@ async fn another_programs_database_is_refused_and_left_alone() {
 #[tokio::test]
 async fn a_database_from_a_newer_version_is_refused_and_left_alone() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let newer = SCHEMA_VERSION + 1;
     let before = foreign_database(
         &directory,
@@ -287,7 +287,7 @@ async fn a_database_from_a_newer_version_is_refused_and_left_alone() {
 #[tokio::test]
 async fn a_new_database_is_marked_as_mine_at_the_current_version() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     Store::open(&directory)
         .await
         .unwrap()
@@ -312,7 +312,7 @@ async fn a_new_database_is_marked_as_mine_at_the_current_version() {
 #[tokio::test]
 async fn accounts_survive_closing_and_reopening() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let store = Store::open(&directory).await.unwrap();
     let first = store.add_account(new_account(1)).await.unwrap();
     let second = store.add_account(new_account(2)).await.unwrap();
@@ -328,7 +328,7 @@ async fn accounts_survive_closing_and_reopening() {
 #[tokio::test]
 async fn dropping_every_handle_closes_the_database() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let store = Store::open(&directory).await.unwrap();
     store.add_account(new_account(1)).await.unwrap();
     let wal = directory.join("mail.db-wal");
@@ -348,7 +348,7 @@ async fn dropping_every_handle_closes_the_database() {
 #[tokio::test]
 async fn an_abandoned_open_leaves_a_whole_database_behind() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     // Give up on the open at its first wait; the store's thread finishes opening on its own and,
     // finding nobody to hand the store to, closes the database again.
     let mut opening = Box::pin(Store::open(&directory));
@@ -390,7 +390,7 @@ async fn many_processes_creating_the_database_at_once_agree() {
     // race to create, mark and migrate the same new file.
     for _ in 0..10 {
         let root = tempfile::tempdir().unwrap();
-        let directory = root.path().join("my-mail");
+        let directory = root.path().join("asya-mail");
         let opens: Vec<_> = (0..8)
             .map(|_| tokio::spawn(Store::open(directory.clone())))
             .collect();
@@ -422,7 +422,7 @@ fn hold_a_read_lock(directory: &Path) -> Connection {
 #[tokio::test]
 async fn a_reader_that_lets_go_only_delays_the_open() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let reader = hold_a_read_lock(&directory);
     let started = std::time::Instant::now();
     let release = std::thread::spawn(move || {
@@ -439,7 +439,7 @@ async fn a_reader_that_lets_go_only_delays_the_open() {
 #[tokio::test]
 async fn a_reader_that_never_lets_go_makes_the_open_busy() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let reader = hold_a_read_lock(&directory);
     let started = std::time::Instant::now();
     let error = Store::open(&directory).await.unwrap_err();
@@ -537,8 +537,8 @@ async fn a_link_on_the_way_to_the_data_folder_is_followed() {
     fs::create_dir(&disk).unwrap();
     link_folder(&disk, &root.path().join("home")).unwrap();
     // The data folder and one above it do not exist yet, as on the first start.
-    write_and_find_again(&root.path().join("home").join("share").join("my-mail")).await;
-    let real = disk.join("share").join("my-mail");
+    write_and_find_again(&root.path().join("home").join("share").join("asya-mail")).await;
+    let real = disk.join("share").join("asya-mail");
     assert_private(&real);
     for name in ["mail.db", "bodies", "drafts"] {
         assert!(real.join(name).exists(), "{name}");
@@ -549,7 +549,7 @@ async fn a_link_on_the_way_to_the_data_folder_is_followed() {
 async fn a_linked_data_folder_is_followed() {
     let root = tempfile::tempdir().unwrap();
     fs::create_dir(root.path().join("disk")).unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     // A relative link, as `ln -s` makes them.
     link_folder(Path::new("disk"), &directory).unwrap();
     write_and_find_again(&directory).await;
@@ -562,7 +562,7 @@ async fn behind_a_linked_folder_the_database_itself_is_still_no_link() {
     let root = tempfile::tempdir().unwrap();
     let disk = root.path().join("disk");
     fs::create_dir(&disk).unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     link_folder(&disk, &directory).unwrap();
     link_file(&root.path().join("other.db"), &disk.join("mail.db")).unwrap();
     let error = Store::open(&directory).await.unwrap_err();
@@ -578,7 +578,7 @@ async fn an_error_behind_a_link_does_not_name_where_it_leads() {
     let root = tempfile::tempdir().unwrap();
     let disk = root.path().join("private-disk");
     fs::create_dir(&disk).unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     link_folder(&disk, &directory).unwrap();
     let store = Store::open(&directory).await.unwrap();
 

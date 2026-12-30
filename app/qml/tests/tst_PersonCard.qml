@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // A person anywhere (DESIGN §3.38): the small card, the names that open it, groups and the directory while writing, and the switch of an

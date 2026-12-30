@@ -9,9 +9,9 @@
 //! server moves the later meetings of a series with daylight saving time. What the clocks skip in spring is as
 //! much later as they skip; what they repeat in autumn is the first of the two.
 
+use asya_mail_model::{Timestamp, iana_zone, windows_zone};
 use jiff::civil::DateTime;
 use jiff::tz::TimeZone;
-use my_mail_model::{Timestamp, iana_zone, windows_zone};
 use serde_json::Value;
 
 use crate::pages::string;
@@ -234,7 +234,7 @@ pub(super) fn clock(time: &str) -> Option<(u8, u8)> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{IANA_OF_WINDOWS, Timestamp, WINDOWS_OF_IANA};
+    use asya_mail_model::{IANA_OF_WINDOWS, Timestamp, WINDOWS_OF_IANA};
     use proptest::prelude::*;
     use serde_json::json;
 

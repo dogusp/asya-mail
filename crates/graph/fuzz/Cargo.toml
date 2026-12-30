@@ -1,4 +1,4 @@
-# Fuzz targets for the parsers of my-mail-graph that read untrusted input: Microsoft Graph's delta
+# Fuzz targets for the parsers of asya-mail-graph that read untrusted input: Microsoft Graph's delta
 # pages with their folders and messages, its error answers, `Retry-After`, and its dates
 # (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly toolchain, everything
 # else in the workspace builds on stable.
@@ -8,7 +8,7 @@
 # (run from crates/graph; see the `testing` skill).
 
 [package]
-name = "my-mail-graph-fuzz"
+name = "asya-mail-graph-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -19,7 +19,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-graph = { path = "..", features = ["fuzzing"] }
+asya-mail-graph = { path = "..", features = ["fuzzing"] }
 serde_json = "1.0.157"
 
 # Its own workspace, so the main workspace neither builds it nor claims it.

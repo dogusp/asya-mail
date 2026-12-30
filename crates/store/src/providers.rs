@@ -9,7 +9,7 @@
 
 use std::num::NonZeroU16;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Capabilities, DavServers, Encryption, Identity, IdentityProvider, MailAccess,
     MailServer, MailServers, MailboxLogin, Origin, Permissions, Sending, SentCopy, SyncScope, Tags,
 };
@@ -159,7 +159,7 @@ impl RawServer {
         MailServer::new(&self.host, number, protection, &self.login)
             .map(|server| server.with_pinned(fingerprint))
             .map_err(|error| match error {
-                my_mail_model::ParseIdentityError::Login => login,
+                asya_mail_model::ParseIdentityError::Login => login,
                 _ => host,
             })
     }
@@ -413,7 +413,7 @@ pub(crate) fn change_servers(
     let is_other = if before.0 == IdentityProvider::MailServer.as_str() {
         let now = identity_of(db, account)?;
         if now != before {
-            // In this step: whenever my-mail is stopped, what is written down is what has to go.
+            // In this step: whenever Asya Mail is stopped, what is written down is what has to go.
             if let Ok(old) = Identity::from_parts(&before.0, &before.1) {
                 entries::note(db, &old)?;
             }
@@ -699,7 +699,7 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn a_server_my_mail_never_wrote_is_an_error() {
+    fn a_server_asya_mail_never_wrote_is_an_error() {
         for (column, value) in [
             ("origin", "'somebody'"),
             ("incoming_host", "'a host'"),
@@ -825,7 +825,7 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn a_word_my_mail_never_wrote_is_an_error() {
+    fn a_word_asya_mail_never_wrote_is_an_error() {
         for column in ["sync_scope", "tags", "sending", "sent_copy"] {
             let connection = database();
             let db = Db::new(&connection, path());
@@ -972,7 +972,7 @@ pub(crate) mod tests {
         write_permissions(db, microsoft, &Permissions::default()).unwrap();
         assert!(permissions(db, microsoft).unwrap().is_empty());
         assert_eq!(permissions(db, google).unwrap(), second);
-        // Two names in one row are none my-mail wrote.
+        // Two names in one row are none Asya Mail wrote.
         connection
             .execute(
                 "UPDATE account_permissions SET permission = 'a b' WHERE permission = 'openid'",

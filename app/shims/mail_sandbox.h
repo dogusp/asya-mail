@@ -2,11 +2,11 @@
 // system behind this one function.
 #pragma once
 
-namespace mymail {
+namespace asyamail {
 
 // Tries, in a child process that is over when this returns, the first thing the engine does to lock its
 // page process in. False when the system refuses it: the answer comes from the attempt, never from
 // the system's name. Waits for that child.
 bool trySandbox();
 
-} // namespace mymail
+} // namespace asyamail

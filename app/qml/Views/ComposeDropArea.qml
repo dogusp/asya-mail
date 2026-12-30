@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Files dragged over a mail being written (DESIGN §3.2). Pictures can go into the text or beside it:
 // two places say so. Everything else is attached. What the files are is only read from their names

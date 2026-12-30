@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Settings → Rules (DESIGN §3.42): one account at a time, its rules in the order they are gone through, and
 // where they run. The core (`Rules`, ARCHITECTURE §9.13) has the rows, every sentence, and what can be done with

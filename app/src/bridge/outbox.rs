@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::writing::{DraftId, TypedPassphrase, WritingCommand, WritingEvent};
+use asya_mail_core::{Command, Event, Timestamp, TypedPassword};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QStringList, QVariant};
-use my_mail_core::writing::{DraftId, TypedPassphrase, WritingCommand, WritingEvent};
-use my_mail_core::{Command, Event, Timestamp, TypedPassword};
 
 use super::compose::run;
 use super::hub;
@@ -92,7 +92,7 @@ pub mod qobject {
         #[qinvokable]
         fn act(self: Pin<&mut Outbox>, action: &QString);
 
-        /// The passphrase of our key, for the chosen message; `kept` until my-mail closes.
+        /// The passphrase of our key, for the chosen message; `kept` until Asya Mail closes.
         #[qinvokable]
         fn unlock(self: Pin<&mut Outbox>, passphrase: &QString, kept: bool);
 

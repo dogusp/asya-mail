@@ -1,11 +1,10 @@
 //! macOS: the login keychain.
 //!
-//! **Not tried on a Mac yet**, nor compiled outside GitHub's runner. The part that needs no Mac (`one_entry.rs`) is
-//! tested everywhere. Until it ran there, my-mail does not count as supported there.
+//! Its own tests need a Mac; the part that needs none (`one_entry.rs`) is tested everywhere.
 //!
 //! The newer keychain needs an entitlement that only a paid certificate gives (Apple's TN3137), so it is the login
 //! keychain, with one entry for everything (`one_entry.rs`). It is open while the user is signed in, unless they locked it
-//! or refuse my-mail.
+//! or refuse Asya Mail.
 //!
 //! The calls block, some until the user answered, so they run on a thread for that. One at a time: a change reads the
 //! entry and writes it again, and "ask nobody" holds for the whole process.
@@ -26,7 +25,7 @@ use super::one_entry::{self, Entry, Trouble, Unreadable};
 use super::{Kept, Place, SystemStore};
 use crate::keyring::{APP_ID, Ask, CredentialStoreError, SystemError};
 
-/// The entry's "account"; its "service" is my-mail's id.
+/// The entry's "account"; its "service" is Asya Mail's id.
 const ENTRY: &str = "Accounts";
 
 /// `errSecItemNotFound`.
@@ -63,7 +62,7 @@ fn read() -> Result<Option<Zeroizing<Vec<u8>>>, CredentialStoreError> {
     }
 }
 
-/// my-mail's entry in the keychain.
+/// Asya Mail's entry in the keychain.
 struct Keychain;
 
 impl Entry for Keychain {
@@ -132,8 +131,8 @@ impl SystemStore for Store {
         "login keychain"
     }
 
-    /// Whether my-mail's entry can't be read without asking, which is what matters: an open keychain may still ask about
-    /// a new version of my-mail.
+    /// Whether Asya Mail's entry can't be read without asking, which is what matters: an open keychain may still ask about
+    /// a new version of Asya Mail.
     async fn is_locked(&self) -> Result<bool, CredentialStoreError> {
         match off_the_way(Ask::Nobody, read).await {
             Ok(_) => Ok(false),
@@ -175,7 +174,7 @@ impl SystemStore for Store {
         .await
     }
 
-    /// The label is not used: there is one entry for all, named after my-mail.
+    /// The label is not used: there is one entry for all, named after Asya Mail.
     async fn save(
         &self,
         place: Place<'_>,

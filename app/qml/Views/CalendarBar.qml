@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The bar over the calendar's views (DESIGN §3.27, "The view bar"): Today, Earlier and Later, what is shown, the five views and
 // More. Where the views don't fit beside the title they are one button with a menu.

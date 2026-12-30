@@ -1,4 +1,4 @@
-//! A removal that is pending when my-mail dies survives it, and so does a sync in the middle of a
+//! A removal that is pending when Asya Mail dies survives it, and so does a sync in the middle of a
 //! full pass: the test runs itself again as a child process that syncs some mail, marks a removal
 //! pending, starts a full pass and then aborts (no destructor, no close, exactly what a crash
 //! leaves behind), and the parent opens the database afterwards.
@@ -10,16 +10,16 @@ mod common;
 use std::path::PathBuf;
 use std::process::Command;
 
+use asya_mail_model::{DeltaCursor, FolderRole, ListScope, ListView};
+use asya_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, Store};
 use common::{link, new_account, remote_folder, remote_message, rows};
-use my_mail_model::{DeltaCursor, FolderRole, ListScope, ListView};
-use my_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, Store};
 
 /// Gives `account` an Inbox holding `count` messages, and returns the Inbox.
 async fn sync_mail(
     store: &Store,
-    account: my_mail_model::AccountId,
+    account: asya_mail_model::AccountId,
     count: i64,
-) -> my_mail_model::FolderId {
+) -> asya_mail_model::FolderId {
     let inbox = store
         .apply_folder_page(
             account,
@@ -50,7 +50,7 @@ async fn sync_mail(
 }
 
 /// Set in the child: the directory of the database it works on.
-const CHILD: &str = "MY_MAIL_STORE_CRASH_CHILD";
+const CHILD: &str = "ASYA_MAIL_STORE_CRASH_CHILD";
 
 /// The child: adds two accounts with mail, marks the first one's removal pending, starts the
 /// second one's Inbox over and applies the first page of that full pass, starts adding a third
@@ -85,7 +85,7 @@ async fn crash_child() {
 #[tokio::test]
 async fn a_pending_removal_survives_a_crash() {
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let status = Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "crash_child", "--nocapture", "--test-threads=1"])
         .env(CHILD, &directory)

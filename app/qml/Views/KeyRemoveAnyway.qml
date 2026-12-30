@@ -1,8 +1,8 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Before a key is removed that drafts, or messages waiting to be sent, are encrypted for alone (DESIGN §3.41): nobody could open them
-// again, so my-mail asks with their number. Going back has the focus.
+// again, so Asya Mail asks with their number. Going back has the focus.
 KeyStep {
     id: step
 

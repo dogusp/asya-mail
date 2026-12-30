@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A few lines of plain text to go with an act (DESIGN §3.29, "Message (optional)"): it grows with what is written, up to a point.
 // Tab goes on; Enter begins a new line.

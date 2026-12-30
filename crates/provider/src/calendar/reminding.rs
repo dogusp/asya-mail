@@ -1,9 +1,9 @@
 //! Reminders that hold on every device. Only Microsoft has them; elsewhere putting one off or being done with it stays on this
-//! computer. my-mail works out by itself when to remind; what is asked here is what another device did.
+//! computer. Asya Mail works out by itself when to remind; what is asked here is what another device did.
 
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_model::{OccurrenceKey, RemoteId, Timestamp};
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_model::{OccurrenceKey, RemoteId, Timestamp};
 
 use super::error::{CalendarError, Refusal};
 use super::{Calendars, Span};
@@ -29,7 +29,7 @@ pub struct DueReminders {
 impl<M: GraphTokens, G: GoogleTokens> Calendars<M, G> {
     /// The reminders of the account's own events that take place in `span`. An event there that has a reminder and is not
     /// among these was dealt with on another device. `None` where each device has its own
-    /// ([`CalendarAbilities::shared_reminders`](my_mail_model::CalendarAbilities::shared_reminders)).
+    /// ([`CalendarAbilities::shared_reminders`](asya_mail_model::CalendarAbilities::shared_reminders)).
     ///
     /// # Errors
     ///

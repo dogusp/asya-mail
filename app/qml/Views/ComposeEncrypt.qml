@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Encrypt" beside Attach (DESIGN §3.40): one switch that signs too, and the menu under its chevron. It isn't there for an account
 // without a key. The core says how the mail goes (`DraftProtection.mode`); this only asks for another way.

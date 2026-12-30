@@ -1,4 +1,4 @@
-//! Whose database a folder has, without opening it: whoever removes my-mail asks, and the folder may be somebody else's.
+//! Whose database a folder has, without opening it: whoever removes Asya Mail asks, and the folder may be somebody else's.
 
 use std::fs::{self, File};
 use std::io::{self, ErrorKind, Read as _};
@@ -20,12 +20,12 @@ const LARGEST_PAGE: u64 = 65_536;
 /// was written first: the switch to it, and the first migration, which sets the mark.
 const START_OF_THE_LOG: u64 = 16 * 1024 * 1024;
 
-/// Whether the database in `folder` has my-mail's mark ([`APPLICATION_ID`]). Neither it nor what lies beside it is changed, whosever it is.
+/// Whether the database in `folder` has Asya Mail's mark ([`APPLICATION_ID`]). Neither it nor what lies beside it is changed, whosever it is.
 ///
-/// A my-mail that was killed soon after its first start leaves the mark in the write-ahead log alone. What the two together say is
+/// A Asya Mail that was killed soon after its first start leaves the mark in the write-ahead log alone. What the two together say is
 /// `SQLite`'s to know, and it is asked about a copy: opening the database itself would write beside it, and take the log in.
 ///
-/// An empty file is nobody's, and so is a log that says nothing of the first page: my-mail has written no mail then.
+/// An empty file is nobody's, and so is a log that says nothing of the first page: Asya Mail has written no mail then.
 ///
 /// # Errors
 ///
@@ -176,7 +176,7 @@ mod tests {
     #[tokio::test]
     async fn a_database_of_ours_is_known_while_it_is_open_after_a_crash_and_when_it_was_closed() {
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         let store = Store::open(&folder).await.unwrap();
         assert_eq!(mark_in_the_file(&folder), [0; 4], "only the log has it");
         assert!(asked(&folder));
@@ -243,7 +243,7 @@ mod tests {
         assert!(!has_our_database(&nothing.path().join("nowhere")).unwrap());
 
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         let _store = Store::open(&folder).await.unwrap();
         let (database, log) = (DATABASE_FILE_NAME, Beside::Log.name());
         let good = fs::read(folder.join(log)).unwrap();

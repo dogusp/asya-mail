@@ -1,7 +1,7 @@
-//! Which layer lies around a message or a part, by its structure alone. Nothing is guessed: `my-mail-mime` counts a part
+//! Which layer lies around a message or a part, by its structure alone. Nothing is guessed: `asya-mail-mime` counts a part
 //! as protected only if it is built as the standards say, and here come the few other shapes that servers make of one.
 
-use my_mail_mime::{
+use asya_mail_mime::{
     CrlfWriter, Disposition, MessageView, Mime, Part, PartPath, Protection, ReadError, Scheme,
     SmimeKind,
 };

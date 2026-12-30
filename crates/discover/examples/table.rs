@@ -1,7 +1,7 @@
 //! Makes `table/thunderbird.rs` from a checkout of Thunderbird's database. Run by
 //! `table/update.sh`, which fetches the pinned commit:
 //!
-//! `cargo run -p my-mail-discover --features table-tool --example table -- <checkout> <commit>`
+//! `cargo run -p asya-mail-discover --features table-tool --example table -- <checkout> <commit>`
 
 #![allow(
     clippy::print_stdout,
@@ -13,7 +13,7 @@ use std::fmt::Write as _;
 use std::path::Path;
 use std::{env, fs};
 
-use my_mail_discover::table_tool::reduce;
+use asya_mail_discover::table_tool::reduce;
 use sha2::{Digest, Sha256};
 
 /// No file of the database comes near it.

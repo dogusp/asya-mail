@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The first step to a key (DESIGN §3.41): make one, or bring one from elsewhere. The two cards are one Tab stop; the arrows
 // choose, Enter goes on.

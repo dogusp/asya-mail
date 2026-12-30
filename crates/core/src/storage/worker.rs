@@ -6,9 +6,9 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use my_mail_model::{AccountId, MessageId};
-use my_mail_store::{Store, StoreError};
-use my_mail_sync::Connectivity;
+use asya_mail_model::{AccountId, MessageId};
+use asya_mail_store::{Store, StoreError};
+use asya_mail_sync::Connectivity;
 use tokio::sync::{Notify, mpsc, watch};
 
 use super::{FreeSpace, NEARLY_FULL, Pace};
@@ -95,7 +95,7 @@ impl<M: Mailbox> Worker<M> {
                     match done {
                         Ahead::Done => {
                             let _ = self.fetched.send(());
-                            if matches!(what, my_mail_store::ToFetch::Body(_)) {
+                            if matches!(what, asya_mail_store::ToFetch::Body(_)) {
                                 self.news.notify_waiters();
                             }
                             break;

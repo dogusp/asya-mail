@@ -11,13 +11,13 @@
 
 use std::collections::HashMap;
 
-use my_mail_compose::{MessageIdHeader, RecipientEntry, Sender};
-use my_mail_mime::{
+use asya_mail_compose::{MessageIdHeader, RecipientEntry, Sender};
+use asya_mail_mime::{
     Attached, FileContent, Mime, Outgoing, Protection as Around, Seed, SentTime, SmimeKind,
 };
-use my_mail_model::{AccountId, InternetId, Mailbox as Person, ServerId, Timestamp};
-use my_mail_provider::{Client, DownloadError, loose_file, read_loose};
-use my_mail_store::{
+use asya_mail_model::{AccountId, InternetId, Mailbox as Person, ServerId, Timestamp};
+use asya_mail_provider::{Client, DownloadError, loose_file, read_loose};
+use asya_mail_store::{
     BodyKind, DraftRow, DraftText, NewDraft, NewDraftCopy, NewDraftFile, ServerCopy,
 };
 use serde::{Deserialize, Serialize};
@@ -36,9 +36,9 @@ use crate::mail::Mailbox;
 use crate::protection::{NotProtected, Protects};
 
 /// The header a draft of ours is known by.
-const MARK: &str = "x-my-mail-draft";
+const MARK: &str = "x-asya-mail-draft";
 /// The one with the [`Note`].
-const NOTE: &str = "x-my-mail-note";
+const NOTE: &str = "x-asya-mail-note";
 
 /// What belongs to a draft beside what the message says.
 #[derive(Serialize, Deserialize, Default)]
@@ -311,7 +311,7 @@ pub(super) async fn source<M: Mailbox>(
     id: &ServerId,
 ) -> Result<Vec<u8>, Trouble> {
     let mut bytes = Vec::new();
-    let limit = my_mail_seal::MESSAGE as u64;
+    let limit = asya_mail_seal::MESSAGE as u64;
     let read = client.source(id, &mut bytes, limit).await;
     read.map_err(|error| match error {
         DownloadError::Provider(error) => match Trouble::from(error) {
@@ -486,7 +486,7 @@ async fn add(
     (note, internet_id): (Note, InternetId),
     parts: Vec<Part>,
     place: Place,
-) -> Result<my_mail_model::DraftId, Trouble> {
+) -> Result<asya_mail_model::DraftId, Trouble> {
     let mut files = Vec::new();
     let mut sums = Vec::new();
     for part in parts {
@@ -543,7 +543,7 @@ async fn add(
 
 /// One that lies somewhere else than in Drafts, in memory alone.
 fn copy(
-    mut draft: my_mail_compose::Draft,
+    mut draft: asya_mail_compose::Draft,
     mut fields: Fields,
     note: Note,
     parts: Vec<Part>,

@@ -1,31 +1,31 @@
 #!/bin/bash
-# Installs, starts, reads mail with, updates and removes my-mail on Windows, in Git's bash.
+# Installs, starts, reads mail with, updates and removes Asya Mail on Windows, in Git's bash.
 #
 #   packaging/windows/test.sh <folder of build.sh, with its tests> <folder for logs and pictures>
 #
-# It uses the user's own folders, registry and Credential Manager and deletes what my-mail has there, so it runs only on a
-# machine that is thrown away afterwards, with MY_MAIL_THROWAWAY_MACHINE=yes. It refuses one where my-mail is already.
+# It uses the user's own folders, registry and Credential Manager and deletes what Asya Mail has there, so it runs only on a
+# machine that is thrown away afterwards, with ASYA_MAIL_THROWAWAY_MACHINE=yes. It refuses one where Asya Mail is already.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=packaging/tell-errors.sh
 source "$here/../tell-errors.sh"
-[[ ${MY_MAIL_THROWAWAY_MACHINE:-} == yes ]] || { echo "error: see the top of $0" >&2; exit 2; }
+[[ ${ASYA_MAIL_THROWAWAY_MACHINE:-} == yes ]] || { echo "error: see the top of $0" >&2; exit 2; }
 packages=$(cd "$1" && pwd)
 mkdir -p "$2"
 kept=$(cd "$2" && pwd)
 setup=$(echo "$packages"/asya-mail-*-setup.exe)
 local=$(cygpath -u "${LOCALAPPDATA:?}")
-place=$local/Programs/my-mail
-data=$local/my-mail
+place=$local/Programs/asya-mail
+data=$local/asya-mail
 say() { printf '\n== %s\n' "$*"; }
 export MSYS2_ARG_CONV_EXCL='*'
 
 registered() { reg.exe query "HKCU\\Software\\$1" > /dev/null 2>&1; }
-secrets() { cmdkey.exe /list | grep -c 'io.github.dogusp.my-mail/' || true; }
+secrets() { cmdkey.exe /list | grep -c 'io.github.dogusp.asya-mail/' || true; }
 install() {
   "$setup" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART "/LOG=$(cygpath -w "$kept/install-$1.log")"
-  [[ -x $place/my-mail.exe ]]
+  [[ -x $place/asya-mail.exe ]]
 }
 # Somebody else's files, with names like ours, in a folder: `foreign <folder>`; and whether each is as it was.
 others=(resources/theirs.pak plugins/platforms/theirs.dll qml/theirs.qml licences/theirs.txt translations/theirs.pak Qt6Theirs.dll)
@@ -49,7 +49,7 @@ remove() {
   done
   sleep 2
   if [[ -e $place/unins000.exe ]]; then
-    echo "error: my-mail is still there" >&2
+    echo "error: asya-mail is still there" >&2
     return 1
   fi
 }
@@ -58,14 +58,14 @@ all_gone() {
   [[ ! -e $place ]] || { find "$place" >&2; echo "error: this was left behind" >&2; exit 1; }
 }
 
-[[ ! -e $data && ! -e $place ]] || { echo "error: my-mail is here already" >&2; exit 1; }
+[[ ! -e $data && ! -e $place ]] || { echo "error: asya-mail is here already" >&2; exit 1; }
 (cd "$packages" && tr -d '\r' < SHA256SUMS | sha256sum --check)
 
 say "refuses a folder with other files, whatever their names"
-elsewhere=$local/Programs/my-mail-test-elsewhere
+elsewhere=$local/Programs/asya-mail-test-elsewhere
 foreign "$elsewhere"
 echo theirs > "$elsewhere/Qt6Core.dll"
-echo theirs > "$elsewhere/my-mail.files"
+echo theirs > "$elsewhere/asya-mail.files"
 find "$elsewhere" -type f -exec sha256sum {} + | sort > "$kept/before.txt"
 refused() {
   if "$setup" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART "/DIR=$(cygpath -w "$1")" "/LOG=$(cygpath -w "$kept/refused.log")"; then
@@ -77,26 +77,26 @@ refused "$elsewhere"
 find "$elsewhere" -type f -exec sha256sum {} + | sort | diff "$kept/before.txt" -
 refused "$data"
 [[ ! -e $data ]]
-if registered 'Microsoft\Windows\CurrentVersion\Uninstall\io.github.dogusp.my-mail_is1'; then
+if registered 'Microsoft\Windows\CurrentVersion\Uninstall\io.github.dogusp.asya-mail_is1'; then
   echo "error: Windows thinks it is installed" >&2
   exit 1
 fi
 
 say "installs, for this user"
 install first
-for key in 'Classes\my-mail.Url.mailto\shell\open\command' 'my-mail\Capabilities\UrlAssociations' \
-  'Classes\my-mail.File.eml\shell\open\command' 'my-mail\Capabilities\FileAssociations' \
-  'Classes\AppUserModelId\io.github.dogusp.my-mail'; do
+for key in 'Classes\asya-mail.Url.mailto\shell\open\command' 'asya-mail\Capabilities\UrlAssociations' \
+  'Classes\asya-mail.File.eml\shell\open\command' 'asya-mail\Capabilities\FileAssociations' \
+  'Classes\AppUserModelId\io.github.dogusp.asya-mail'; do
   registered "$key" || { echo "error: no $key" >&2; exit 1; }
 done
-reg.exe query 'HKCU\Software\RegisteredApplications' /v my-mail
-reg.exe query 'HKCU\Software\Classes\.eml\OpenWithProgids' /v my-mail.File.eml
+reg.exe query 'HKCU\Software\RegisteredApplications' /v asya-mail
+reg.exe query 'HKCU\Software\Classes\.eml\OpenWithProgids' /v asya-mail.File.eml
 test -s "$(cygpath -u "$APPDATA")/Microsoft/Windows/Start Menu/Programs/Asya Mail.lnk"
-if reg.exe query 'HKLM\Software\my-mail' > /dev/null 2>&1; then
+if reg.exe query 'HKLM\Software\asya-mail' > /dev/null 2>&1; then
   echo "error: it wrote to the whole machine" >&2
   exit 1
 fi
-"$here/../check-release-binary.sh" "$place"/my-mail{,-pst,-seal}.exe
+"$here/../check-release-binary.sh" "$place"/asya-mail{,-pst,-seal}.exe
 
 # Nothing of the machine that built it, Qt least of all.
 system=$(cygpath -u "$SYSTEMROOT")
@@ -104,13 +104,13 @@ export PATH=/usr/bin:$system/System32:$system:$system/System32/WindowsPowerShell
 unset QT QMAKE
 
 say "starts and closes"
-version=$("$place/my-mail.exe" --version | tr -d '\r')
+version=$("$place/asya-mail.exe" --version | tr -d '\r')
 echo "$version"
 [[ $version == Asya\ Mail\ * ]]
-"$here/../tests/start-installed.sh" "$place/my-mail.exe" "$kept"
+"$here/../tests/start-installed.sh" "$place/asya-mail.exe" "$kept"
 test -d "$data"
 
-say "the two programs without rights are found beside my-mail, are locked in and work"
+say "the two programs without rights are found beside asya-mail, are locked in and work"
 for one in pst seal; do
   cp "$packages/tests/${one}_installed.exe" "$place/"
   "$place/${one}_installed.exe"
@@ -120,13 +120,13 @@ done
 say "signs in, reads a formatted message and closes, with the package's Qt"
 # The test build takes the program's place; it signs in at the stand-in for Microsoft. It starts with nothing, so what the
 # start above made goes: at the top this script saw that there was nothing before.
-rm -r "${local:?}/my-mail"
-mv "$place/my-mail.exe" "$packages/shipped.exe"
-cp "$packages/tests/my-mail.exe" "$packages/tests/tour.exe" "$place/"
-MY_MAIL_TOUR_PROGRAM=$(cygpath -w "$place/my-mail.exe") MY_MAIL_TOUR_FOLDER=$(cygpath -w "$kept") \
+rm -r "${local:?}/asya-mail"
+mv "$place/asya-mail.exe" "$packages/shipped.exe"
+cp "$packages/tests/asya-mail.exe" "$packages/tests/tour.exe" "$place/"
+ASYA_MAIL_TOUR_PROGRAM=$(cygpath -w "$place/asya-mail.exe") ASYA_MAIL_TOUR_FOLDER=$(cygpath -w "$kept") \
   "$place/tour.exe" --nocapture
 rm "${place:?}/tour.exe"
-mv "$packages/shipped.exe" "$place/my-mail.exe"
+mv "$packages/shipped.exe" "$place/asya-mail.exe"
 test -s "$data/mail.db"
 [[ $(secrets) != 0 ]] || { echo "error: the sign-in is not in the Credential Manager" >&2; exit 1; }
 
@@ -134,7 +134,7 @@ say "is installed again over itself: the mail stays, other files too, and what o
 foreign "$place"
 mkdir -p "$place/plugins/old"
 echo old | tee "$place/plugins/old/one.dll" > "$place/old.dll"
-printf 'old.dll\nplugins\\old\\one.dll\n..\\outside.txt\n' >> "$place/my-mail.files"
+printf 'old.dll\nplugins\\old\\one.dll\n..\\outside.txt\n' >> "$place/asya-mail.files"
 echo theirs > "$local/Programs/outside.txt"
 install again
 test -s "$data/mail.db"
@@ -145,27 +145,27 @@ rm "${local:?}/Programs/outside.txt"
 test -s "$place/plugins/platforms/qwindows.dll"
 
 say "is mended by installing it again when its list and a library are gone, and nothing unknown is deleted"
-rm "${place:?}/my-mail.files" "${place:?}/Qt6Core.dll"
+rm "${place:?}/asya-mail.files" "${place:?}/Qt6Core.dll"
 echo unknown > "$place/unknown.dll"
 install mended
-test -s "$place/my-mail.files"
+test -s "$place/asya-mail.files"
 test -s "$place/Qt6Core.dll"
 still_there "$place"
 [[ $(cat "$place/unknown.dll") == unknown ]]
 rm "${place:?}/unknown.dll"
-[[ $("$place/my-mail.exe" --version | tr -d '\r') == "$version" ]]
+[[ $("$place/asya-mail.exe" --version | tr -d '\r') == "$version" ]]
 
 say "refuses its own old folder when only the registry still says that it is"
 mkdir "$kept/away"
-mv "$place/my-mail.files" "$place/my-mail.exe" "$kept/away/"
-echo theirs > "$place/my-mail.exe"
+mv "$place/asya-mail.files" "$place/asya-mail.exe" "$kept/away/"
+echo theirs > "$place/asya-mail.exe"
 refused "$place"
-[[ $(cat "$place/my-mail.exe") == theirs ]]
+[[ $(cat "$place/asya-mail.exe") == theirs ]]
 still_there "$place"
-mv "$kept/away/my-mail.exe" "$kept/away/my-mail.files" "$place/"
+mv "$kept/away/asya-mail.exe" "$kept/away/asya-mail.files" "$place/"
 
-say "touches nothing while my-mail runs"
-"$place/my-mail.exe" 2> "$kept/runs.log" &
+say "touches nothing while asya-mail runs"
+"$place/asya-mail.exe" 2> "$kept/runs.log" &
 running=$!
 for _ in $(seq 60); do
   grep -q 'window created' "$kept/runs.log" && break
@@ -173,18 +173,18 @@ for _ in $(seq 60); do
 done
 before=$(secrets)
 code=0
-"$place/my-mail.exe" --remove-everything 2> "$kept/refused-while-running.log" || code=$?
-taskkill.exe /im my-mail.exe
+"$place/asya-mail.exe" --remove-everything 2> "$kept/refused-while-running.log" || code=$?
+taskkill.exe /im asya-mail.exe
 wait "$running"
 [[ $code == 4 ]] || { echo "error: it ended with $code" >&2; exit 1; }
 test -s "$data/mail.db"
 [[ $(secrets) == "$before" ]]
 # Windows can hold the file of a program for a moment after its end, and the uninstaller takes that for a running one.
 for _ in $(seq 30); do
-  { : >> "$place/my-mail.exe"; } 2> /dev/null && break
+  { : >> "$place/asya-mail.exe"; } 2> /dev/null && break
   sleep 1
 done
-: >> "$place/my-mail.exe"
+: >> "$place/asya-mail.exe"
 
 say "is removed, and the mail and other files stay"
 remove first
@@ -193,10 +193,10 @@ left=$(find "$place" -type f | wc -l)
 [[ $left == "${#others[@]}" ]] || { find "$place" -type f >&2; echo "error: files of ours are left" >&2; exit 1; }
 refused "$place"
 still_there "$place"
-rm -r "${local:?}/Programs/my-mail"
+rm -r "${local:?}/Programs/asya-mail"
 test -s "$data/mail.db"
 [[ $(secrets) != 0 ]] || { echo "error: the sign-in is gone" >&2; exit 1; }
-for key in 'Classes\my-mail.Url.mailto' 'Classes\my-mail.File.eml' 'my-mail' 'Classes\AppUserModelId\io.github.dogusp.my-mail'; do
+for key in 'Classes\asya-mail.Url.mailto' 'Classes\asya-mail.File.eml' 'asya-mail' 'Classes\AppUserModelId\io.github.dogusp.asya-mail'; do
   if registered "$key"; then echo "error: $key is left" >&2; exit 1; fi
 done
 
@@ -209,7 +209,7 @@ all_gone
 
 say "is removed with the mail, and nothing else was there"
 install fourth
-"$here/../tests/start-installed.sh" "$place/my-mail.exe" "$kept"
+"$here/../tests/start-installed.sh" "$place/asya-mail.exe" "$kept"
 rm "${data:?}/theirs.txt"
 remove everything /REMOVEMAIL
 all_gone

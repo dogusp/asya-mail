@@ -8,7 +8,7 @@
 //! uses ([`Feature::to_ask`]), and the user can untick single ones, so what was granted counts
 //! ([`Feature::is_granted`]).
 
-use my_mail_gmail::sign_in::scope::{GMAIL, GMAIL_SETTINGS, GrantedScopes, Scope};
+use asya_mail_gmail::sign_in::scope::{GMAIL, GMAIL_SETTINGS, GrantedScopes, Scope};
 
 const EVENTS: Scope = Scope::new("https://www.googleapis.com/auth/calendar.events");
 const LIST: Scope = Scope::new("https://www.googleapis.com/auth/calendar.calendarlist");
@@ -25,7 +25,7 @@ const WHOLE_CALENDAR: Scope = Scope::new("https://www.googleapis.com/auth/calend
 const CONTACTS: Scope = Scope::new("https://www.googleapis.com/auth/contacts");
 const DIRECTORY: Scope = Scope::new("https://www.googleapis.com/auth/directory.readonly");
 
-/// Something my-mail does that needs a permission of its own.
+/// Something Asya Mail does that needs a permission of its own.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Feature {
     /// Calendars and their events: seeing, making, changing, answering. Without it the account has no

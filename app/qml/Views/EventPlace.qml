@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Where an event is (DESIGN §3.29): typed, with the rooms and places used before under it. Which ones match is the core's
 // (`form.places`). Down goes into them, Enter takes the marked one, Esc closes them.

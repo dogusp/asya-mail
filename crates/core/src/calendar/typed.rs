@@ -4,8 +4,8 @@
 //! What could be something else stays words: "Release 2.4", "24/7", "Chapter 3-4", "Sun cream". It is shown in words before
 //! anything is saved, so what was read wrongly is seen.
 
-use my_mail_model::{Day, Weekday};
-use my_mail_search::DateOrder;
+use asya_mail_model::{Day, Weekday};
+use asya_mail_search::DateOrder;
 
 use super::days::{DAY_MINUTES, WorkWeek, week_number};
 use crate::times::{parse_time, plus_months};

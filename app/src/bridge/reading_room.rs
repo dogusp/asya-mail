@@ -2,8 +2,8 @@
 //! that is hidden or there is no room for it, in the list's place once it is opened. Until then what the
 //! list has selected is only chosen: it is not shown, not fetched and does not count as read.
 
-use my_mail_core::ReadingTarget;
-use my_mail_core::commands::CommandId;
+use asya_mail_core::ReadingTarget;
+use asya_mail_core::commands::CommandId;
 
 /// What stands beside the folders when that is mail.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -202,7 +202,7 @@ impl Room {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::MessageId;
+    use asya_mail_core::MessageId;
 
     use super::*;
 

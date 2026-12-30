@@ -1,6 +1,6 @@
 //! What the user does with the calendars themselves.
 
-use my_mail_model::{CalendarWork, Rgb};
+use asya_mail_model::{CalendarWork, Rgb};
 
 use super::super::*;
 use super::cases::{act, ask, calendar_work, change, names, only, shown, to_other};

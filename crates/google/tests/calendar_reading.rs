@@ -4,14 +4,14 @@
 
 mod common;
 
-use common::*;
-use my_mail_google::fake::{ADDRESS, Fault};
-use my_mail_google::{
+use asya_mail_google::fake::{ADDRESS, Fault};
+use asya_mail_google::{
     CalendarColour, CalendarId, Cursor, ErrorKind, EventChange, EventKind, Feature, FreeBusy,
     GoogleError, Online, Role, SeriesCut,
 };
-use my_mail_ical::MeetingService;
-use my_mail_model::EmailAddress;
+use asya_mail_ical::MeetingService;
+use asya_mail_model::EmailAddress;
+use common::*;
 use serde_json::{Value, json};
 
 fn names(changes: &[EventChange]) -> Vec<String> {
@@ -231,7 +231,7 @@ async fn rounds_say_what_changed_and_only_that() {
             .unwrap()
             .unwrap();
         client
-            .delete_event(&own(), &meeting, my_mail_google::Tell::Nobody)
+            .delete_event(&own(), &meeting, asya_mail_google::Tell::Nobody)
             .await
             .unwrap();
         google.put_event(ADDRESS, "other", &json!({"start": {"dateTime": "soon"}}));
@@ -382,7 +382,7 @@ async fn every_feature_works_with_its_own_permissions_and_not_without() {
             let scopes: Vec<&str> = feature
                 .scopes()
                 .iter()
-                .map(my_mail_gmail::sign_in::scope::Scope::as_str)
+                .map(asya_mail_gmail::sign_in::scope::Scope::as_str)
                 .collect();
             google.grant(&scopes);
         };

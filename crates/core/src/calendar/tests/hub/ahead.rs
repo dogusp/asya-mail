@@ -98,7 +98,7 @@ impl Bench {
         self.clock.pass(eight + minutes * MINUTE - now, false);
     }
 
-    async fn stored_marks(&self, wanted: usize) -> Vec<my_mail_store::ReminderMark> {
+    async fn stored_marks(&self, wanted: usize) -> Vec<asya_mail_store::ReminderMark> {
         let read = async {
             loop {
                 let marks = self.store.reminder_marks().await.unwrap();
@@ -111,7 +111,7 @@ impl Bench {
         tokio::time::timeout(PATIENCE, read).await.unwrap()
     }
 
-    /// my-mail ends, and starts again over the same data.
+    /// Asya Mail ends, and starts again over the same data.
     pub(super) async fn starts_again(&mut self) {
         let (reply, done) = oneshot::channel();
         self.inputs.send(Input::Shutdown(reply)).unwrap();
@@ -283,7 +283,7 @@ async fn what_came_while_it_was_closed_is_in_one_list() {
     bench.stop().await;
 }
 
-/// It rang, and my-mail ended before anybody dealt with it.
+/// It rang, and Asya Mail ended before anybody dealt with it.
 #[tokio::test]
 async fn what_rang_and_was_left_alone_is_in_the_list_after_a_start() {
     let fake = with("review", "").await;
@@ -576,7 +576,7 @@ async fn a_hidden_calendar_reminds_and_the_switch_ends_all_of_them() {
     let mut bench = Bench::new(vec![at_dav(&fake).await]).await;
     bench.card("review").await;
     let calendar = bench.store.calendars().await.unwrap()[0].id;
-    let look = my_mail_store::CalendarLook {
+    let look = asya_mail_store::CalendarLook {
         is_hidden: true,
         own_shape: Some(0),
         own_colour: None,
@@ -649,12 +649,12 @@ impl Bench {
 async fn the_agenda_of_before_feeds_the_card() {
     let mut bench = Bench::new(vec![Where::Locked]).await;
     let account = bench.account(0);
-    let entry = my_mail_store::CalendarEntry {
+    let entry = asya_mail_store::CalendarEntry {
         server_id: "old".parse().unwrap(),
         series: None,
         uid: None,
         title: "Old".to_owned(),
-        time: my_mail_store::CalendarTime::Timed {
+        time: asya_mail_store::CalendarTime::Timed {
             start: local("2026-12-22T08:10"),
             end: local("2026-12-22T08:30"),
         },
@@ -664,8 +664,8 @@ async fn the_agenda_of_before_feeds_the_card() {
         preview: String::new(),
         organiser: None,
         people: Vec::new(),
-        answer: my_mail_store::CalendarAnswer::Accepted,
-        facts: my_mail_store::CalendarFacts {
+        answer: asya_mail_store::CalendarAnswer::Accepted,
+        facts: asya_mail_store::CalendarFacts {
             busy: true,
             ..Default::default()
         },

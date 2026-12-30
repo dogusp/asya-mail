@@ -6,7 +6,7 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactCall, ContactNews, ContactOutcome, ContactRecord, ContactSaved, ContactWish,
     ContactWork, GroupRecord, ItemChangeId, Kept, StoredContact, Timestamp,
 };
@@ -38,7 +38,7 @@ enum Then {
     Done,
     /// The connection is lost, before or after it did it.
     Lost { is_done: bool },
-    /// my-mail dies, before or after it did it.
+    /// Asya Mail dies, before or after it did it.
     Died { is_done: bool },
     /// It answers with an error until the change is given up. The first time it did it, or never.
     GivenUp { is_done: bool },

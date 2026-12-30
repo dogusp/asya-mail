@@ -1,4 +1,4 @@
-//! The mails about meetings, where my-mail tells people and not their calendar server (RFC 6047): the answer to an invitation,
+//! The mails about meetings, where Asya Mail tells people and not their calendar server (RFC 6047): the answer to an invitation,
 //! and what an organiser sends.
 //!
 //! This crate owns
@@ -22,10 +22,10 @@ mod words;
 
 use std::fmt;
 
-use my_mail_compose::{Recipient, RecipientList, ThreadHeaders};
-use my_mail_ical::{Address, Calendar, Method};
-use my_mail_mime::{CalendarPart, Outgoing, PlainText, Seed, SentTime};
-use my_mail_model::Subject;
+use asya_mail_compose::{Recipient, RecipientList, ThreadHeaders};
+use asya_mail_ical::{Address, Calendar, Method};
+use asya_mail_mime::{CalendarPart, Outgoing, PlainText, Seed, SentTime};
+use asya_mail_model::Subject;
 use sha2::{Digest, Sha256};
 
 pub use answer::{Answering, OtherTime};
@@ -60,7 +60,7 @@ pub enum MeetingMailError {
     /// They are not invited.
     #[error("they are not invited")]
     NotInvited,
-    /// Something is said of one meeting and all later ones at once. my-mail makes two series of that, and other programs' can't be
+    /// Something is said of one meeting and all later ones at once. Asya Mail makes two series of that, and other programs' can't be
     /// told by mail without saying too much or too little.
     #[error("a change of all later meetings can't be told by mail")]
     LaterOnes,

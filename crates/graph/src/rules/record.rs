@@ -1,4 +1,4 @@
-//! A rule as Graph has it, read without losing anything unseen: what my-mail has no words for is named.
+//! A rule as Graph has it, read without losing anything unseen: what Asya Mail has no words for is named.
 
 use std::collections::HashSet;
 use std::fmt;
@@ -194,7 +194,7 @@ impl RuleTest {
     }
 }
 
-/// What a rule does with a message, as far as my-mail makes such rules. `Debug` shows no category.
+/// What a rule does with a message, as far as Asya Mail makes such rules. `Debug` shows no category.
 #[derive(Clone, PartialEq, Eq)]
 pub enum RuleAction {
     /// Moves it.
@@ -237,7 +237,7 @@ pub enum ForwardKind {
     Redirect,
 }
 
-/// Mail sent on to somebody. my-mail shows such rules, so that one can find them, and makes none: a hidden forward is
+/// Mail sent on to somebody. Asya Mail shows such rules, so that one can find them, and makes none: a hidden forward is
 /// how a stolen mailbox is drained. `Debug` does not show to whom.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Forward {
@@ -263,7 +263,7 @@ pub enum RuleLock {
     Forwards,
     /// It deletes mail for good.
     DeletesForGood,
-    /// It has parts my-mail does not know, or not in full: their names at Microsoft, `conditions.somethingNew`.
+    /// It has parts Asya Mail does not know, or not in full: their names at Microsoft, `conditions.somethingNew`.
     Unknown(Vec<String>),
 }
 

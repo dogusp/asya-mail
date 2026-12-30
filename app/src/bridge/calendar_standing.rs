@@ -1,7 +1,7 @@
 //! How it stands with the calendars, for the status bar while they are shown (DESIGN §3.30). Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{AccountStatus, CalendarEvent, Stands, View};
-use my_mail_core::{AccountId, CalendarId, Known, Timestamp, Trouble};
+use asya_mail_core::calendar::{AccountStatus, CalendarEvent, Stands, View};
+use asya_mail_core::{AccountId, CalendarId, Known, Timestamp, Trouble};
 
 use super::calendar_text;
 use super::mail_status_view::Standing;

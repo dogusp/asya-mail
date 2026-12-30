@@ -1,10 +1,10 @@
 //! What a search among the events shows (DESIGN §3.30, ARCHITECTURE §9.14). Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarCommand, CalendarEvent, EventDates, EventSearch, EventsFound, FoundRow, Key,
     ListedCalendar, Meaning, RecentsAct, View, Wall,
 };
-use my_mail_core::{CalendarId, Day, Event, EventPhase, OccurrenceTime};
+use asya_mail_core::{CalendarId, Day, Event, EventPhase, OccurrenceTime};
 
 use super::agenda_text;
 use super::calendar_text::{Names, Words, place, shape};

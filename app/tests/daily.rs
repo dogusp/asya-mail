@@ -11,8 +11,8 @@ mod desk;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
+use asya_mail_model::{Day, Timestamp};
 use desk::{App, Desk, Visit, first_sign_in, keysym};
-use my_mail_model::{Day, Timestamp};
 use serde_json::{Value, json};
 use zbus::OwnedVariant;
 use zbus::object_server::SignalEmitter;

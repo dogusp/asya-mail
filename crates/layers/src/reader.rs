@@ -3,12 +3,12 @@
 use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use my_mail_cms_envelope::{self as cms, ContentHeader, Envelope, KeyHeader, Owner};
-use my_mail_mime::{Mime, PartPath, ReadError, Scheme, decode_text};
-use my_mail_seal::pgp::{self, Fingerprint, Message, Pick, PublicKeys, Signatures, Subkey};
-use my_mail_seal::protocol::Why;
-use my_mail_seal::{Error, LAYERS, OpenedPgp, Signers, SmimeChecked};
-use my_mail_trust::Judge;
+use asya_mail_cms_envelope::{self as cms, ContentHeader, Envelope, KeyHeader, Owner};
+use asya_mail_mime::{Mime, PartPath, ReadError, Scheme, decode_text};
+use asya_mail_seal::pgp::{self, Fingerprint, Message, Pick, PublicKeys, Signatures, Subkey};
+use asya_mail_seal::protocol::Why;
+use asya_mail_seal::{Error, LAYERS, OpenedPgp, Signers, SmimeChecked};
+use asya_mail_trust::Judge;
 
 use crate::shell::{Around, Shell, shell};
 use crate::{
@@ -70,7 +70,7 @@ struct Sealed {
 impl<U: Unlock> Reader<'_, U> {
     /// Takes the layers off that lie around a whole message. `None` if there are none: then it is shown like any other,
     /// by the rules of [where it was](Source::rules), with a frame for each
-    /// [protected part](my_mail_mime::Block::Protected) in it ([`part`](Self::part)), and it has no mark.
+    /// [protected part](asya_mail_mime::Block::Protected) in it ([`part`](Self::part)), and it has no mark.
     ///
     /// It asks nobody but the helper and [`Unlock`].
     pub async fn message(&self, source: &Source) -> Option<Layers> {
@@ -363,7 +363,7 @@ impl<U: Unlock> Reader<'_, U> {
         Ok((opened, chosen))
     }
 
-    async fn unlock(&self, own: &Own) -> Result<my_mail_seal::protocol::Locked, Closed> {
+    async fn unlock(&self, own: &Own) -> Result<asya_mail_seal::protocol::Locked, Closed> {
         match self.unlock.unlock(own).await {
             Unlocked::Key(key) => Ok(key),
             Unlocked::Ask => Err(Closed::Locked(own.clone())),

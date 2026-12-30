@@ -1,4 +1,4 @@
-//! What stays of a private key in the memory of my-mail itself, after it was read from a file.
+//! What stays of a private key in the memory of Asya Mail itself, after it was read from a file.
 //!
 //! **One test alone**, in a program of its own: it searches all the memory there is.
 #![cfg(target_os = "linux")]
@@ -7,9 +7,9 @@
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
 
+use asya_mail_seal::own::KeyFile;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use my_mail_seal::own::KeyFile;
 use zeroize::{Zeroize, Zeroizing};
 
 /// What is searched for is only ever in memory with this over it, or the search would find itself.

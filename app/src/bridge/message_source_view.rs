@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::{
+use asya_mail_core::{
     Chosen, Command, Event, FileChoice, MessageId, ParentWindow, ReadingCommand, ReadingEvent,
     SafeFileName,
 };
@@ -163,7 +163,7 @@ impl SourceView {
 mod tests {
     use std::path::PathBuf;
 
-    use my_mail_core::{FileProblem, MessageSource, Problem, ProblemReason};
+    use asya_mail_core::{FileProblem, MessageSource, Problem, ProblemReason};
 
     use super::*;
 

@@ -3,8 +3,8 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use my_mail_model::{AccountId, ContactDay, ContactGroupId, ContactId, ContactRecord};
-use my_mail_search::fold;
+use asya_mail_model::{AccountId, ContactDay, ContactGroupId, ContactId, ContactRecord};
+use asya_mail_search::fold;
 use rusqlite::params;
 
 use super::list::{self, ContactRow};

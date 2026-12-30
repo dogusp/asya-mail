@@ -1,6 +1,6 @@
 ---
 name: graph-mail
-description: Microsoft Graph for mail in my-mail: sign-in, scopes, folders and messages delta, sending, attachments, batching, throttling, errors. Read before writing or changing any Graph call.
+description: Microsoft Graph for mail in asya-mail: sign-in, scopes, folders and messages delta, sending, attachments, batching, throttling, errors. Read before writing or changing any Graph call.
 ---
 
 # Microsoft Graph: mail
@@ -15,8 +15,8 @@ Mail.Send MailboxSettings.ReadWrite Calendars.ReadWrite`. Handle `AADSTS65001` (
 clear words for the user.
 
 ## Reading
-`crates/graph` (`my-mail-graph`) does all of this; ARCHITECTURE §5 "How the Graph client is built"
-has the reasons and the documentation pages behind them. `crates/sync` (`my-mail-sync`) decides what
+`crates/graph` (`asya-mail-graph`) does all of this; ARCHITECTURE §5 "How the Graph client is built"
+has the reasons and the documentation pages behind them. `crates/sync` (`asya-mail-sync`) decides what
 to ask and when; "The sync engine" there has the intervals, the order and what each failure leads to.
 - Folders: `GET /me/mailFolders/delta`, which covers the whole mailbox flattened (build the tree
   from `parentFolderId`; the top level's parent is `msgfolderroot`). Listing `/me/mailFolders`

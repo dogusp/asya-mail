@@ -7,7 +7,7 @@
 use std::cmp::Reverse;
 use std::ops::Range;
 
-use my_mail_model::{AccountId, CategoryName, FolderId, FolderRole, LabelId, ListScope};
+use asya_mail_model::{AccountId, CategoryName, FolderId, FolderRole, LabelId, ListScope};
 
 use crate::commands::{self, COMMANDS, CommandId, On, Situation, Unavailable, availability, label};
 use crate::label_tree::nest;
@@ -848,7 +848,7 @@ fn best(text: &str, typed: &[char]) -> Option<(u32, Range<usize>)> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{DraftId, FolderName};
+    use asya_mail_model::{DraftId, FolderName};
     use proptest::prelude::*;
 
     use super::*;
@@ -1223,7 +1223,7 @@ mod tests {
         let label = |raw, name| Category {
             id: label_id(raw),
             name: CategoryName::new(name).unwrap(),
-            colour: my_mail_model::CategoryColour::NONE,
+            colour: asya_mail_model::CategoryColour::NONE,
             messages: 3,
             unread: 0,
             shown: true,

@@ -1,6 +1,6 @@
 import QtQml
 
-// A stand-in for the core's `Reminders` in the QML tests: what came while my-mail was closed, or is left of many.
+// A stand-in for the core's `Reminders` in the QML tests: what came while Asya Mail was closed, or is left of many.
 QtObject {
     id: reminders
 

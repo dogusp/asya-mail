@@ -9,9 +9,9 @@ use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::SystemTime;
 
-use my_mail_cms_envelope::Identity;
-use my_mail_model::{DisplayName, Timestamp};
-use my_mail_store::{
+use asya_mail_cms_envelope::Identity;
+use asya_mail_model::{DisplayName, Timestamp};
+use asya_mail_store::{
     CompanyId, Kept, KeyAddress, KeyKind, KeyRef, KeySource, KeyStore, KeyWord, NewPeerKey,
     PeerKeyMark, PeerRecord, RemovedPeer, TrustedCompany, WhyWithdrawn,
 };
@@ -57,7 +57,7 @@ enum Gone {
     Company(TrustedCompany),
 }
 
-/// What is remembered of others' keys while my-mail runs.
+/// What is remembered of others' keys while Asya Mail runs.
 #[derive(Default)]
 pub(crate) struct Memory {
     facts: Mutex<HashMap<KeyRef, (i64, Option<PublicFacts>)>>,
@@ -258,7 +258,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
                     // It went meanwhile.
                     Ok(None) => {}
                     // It comes again with the next mail.
-                    Err(my_mail_store::StoreError::KeyDamaged(_)) => {
+                    Err(asya_mail_store::StoreError::KeyDamaged(_)) => {
                         locked(&memory.facts).insert(mark.key.clone(), (mark.revision, None));
                     }
                     Err(error) => return Err(error.into()),
@@ -288,7 +288,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
     ) -> Result<(), NotDone> {
         let key = match self.store.peer_key(mark.key.clone()).await {
             Ok(Some(key)) => key,
-            Ok(None) | Err(my_mail_store::StoreError::KeyDamaged(_)) => return Ok(()),
+            Ok(None) | Err(asya_mail_store::StoreError::KeyDamaged(_)) => return Ok(()),
             Err(error) => return Err(error.into()),
         };
         let companies = here.companies.iter().map(|one| one.certificate.clone());
@@ -430,7 +430,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
     async fn put_back(
         &self,
         who: &KeyAddress,
-        key: &my_mail_store::PeerKey,
+        key: &asya_mail_store::PeerKey,
         record: &PeerRecord,
     ) -> Result<(), NotDone> {
         for _ in 0..TRIES {
@@ -455,7 +455,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
             match self.store.keep_peer_key(new).await {
                 Ok(Kept::Here(_)) => return Ok(()),
                 Ok(Kept::NoRoom(_)) => return Err(Fault::TooLarge.into()),
-                Err(my_mail_store::StoreError::KeyChanged) => {}
+                Err(asya_mail_store::StoreError::KeyChanged) => {}
                 Err(error) => return Err(error.into()),
             }
         }
@@ -663,7 +663,7 @@ impl Here {
         };
         let until = facts.as_ref().and_then(|facts| facts.until);
         let ended = until.filter(|until| *until <= now).map(KeyOver::Ended);
-        // What my-mail knows of its withdrawal goes before what the copy that is here says.
+        // What Asya Mail knows of its withdrawal goes before what the copy that is here says.
         let over = match &mark.withdrawal {
             Some(known) => Some(KeyOver::Withdrawn {
                 when: known.since.map(|since| since.unix_millis() / 1000),

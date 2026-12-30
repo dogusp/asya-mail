@@ -4,7 +4,7 @@
 //! A `UID` is a stranger's word and can have any length, so only its hash is stored. Two events with the same one in two calendars
 //! are both named: whoever asks does nothing then.
 
-use my_mail_model::{AccountId, Answer, CalendarId, EventId, Timestamp};
+use asya_mail_model::{AccountId, Answer, CalendarId, EventId, Timestamp};
 use rusqlite::params;
 
 use super::rows;

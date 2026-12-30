@@ -12,8 +12,8 @@
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 engine="${CONTAINER_ENGINE:-podman}"
-port="${MY_MAIL_DAV_PORT:-31980}"
-name="my-mail-dav-$$"
+port="${ASYA_MAIL_DAV_PORT:-31980}"
+name="asya-mail-dav-$$"
 radicale="ghcr.io/kozea/radicale@sha256:4a257f79ff001850d3b1e94943fc303ef22f24807e2f583289c803ca24c29cff"
 cyrus="ghcr.io/cyrusimap/cyrus-docker-test-server@sha256:41454bbd1501a1400f318b03d80cd49269ebf706b607182817d1677c1a923325"
 nextcloud="docker.io/library/nextcloud@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
@@ -47,8 +47,8 @@ wait_for() { # path, status, further options for curl
 }
 
 run() { # which server, user, password
-    MY_MAIL_SERVERS=1 MY_MAIL_DAV="$1" MY_MAIL_DAV_PORT="$port" MY_MAIL_DAV_USER="$2" MY_MAIL_DAV_PASSWORD="$3" \
-        cargo test -j "${CARGO_BUILD_JOBS:-6}" -p my-mail-dav --test servers -- --ignored --test-threads=1 --nocapture
+    ASYA_MAIL_SERVERS=1 ASYA_MAIL_DAV="$1" ASYA_MAIL_DAV_PORT="$port" ASYA_MAIL_DAV_USER="$2" ASYA_MAIL_DAV_PASSWORD="$3" \
+        cargo test -j "${CARGO_BUILD_JOBS:-6}" -p asya-mail-dav --test servers -- --ignored --test-threads=1 --nocapture
     "$engine" rm -f "$name" > /dev/null
 }
 
@@ -87,7 +87,7 @@ for server in ${1:-radicale cyrus nextcloud}; do
             occ user:add --password-from-env ben
             occ user:setting ben settings email ben@example.org
             occ user:setting ann settings email ann@example.org
-            MY_MAIL_DAV_OTHER=ben run nextcloud ann made-up-4711
+            ASYA_MAIL_DAV_OTHER=ben run nextcloud ann made-up-4711
             ;;
         *)
             echo "Unknown server: $server" >&2

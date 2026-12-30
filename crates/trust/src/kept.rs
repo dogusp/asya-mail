@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
-use my_mail_seal::facts::Place;
+use asya_mail_seal::facts::Place;
 
 /// The most that goes to the helper at once, in bytes. It takes 64 MiB, with the certificates.
 const TOGETHER: usize = 40 * 1024 * 1024;

@@ -11,14 +11,14 @@ mod common;
 
 use std::time::Duration;
 
-use common::{Account, MINE, calendars, event, known, name, saved, summary, text, with};
-use my_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD, USER};
-use my_mail_dav::{
+use asya_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD, USER};
+use asya_mail_dav::{
     BadAnswer, Dav, DavError, Deleted, Fetched, Homes, Href, Invitations, Kind, Known, Limits,
     Telling, Told,
 };
-use my_mail_ical::Calendar;
-use my_mail_net::Credential;
+use asya_mail_ical::Calendar;
+use asya_mail_net::Credential;
+use common::{Account, MINE, calendars, event, known, name, saved, summary, text, with};
 
 /// A page to sign in at, as a proxy puts it before a server.
 fn page() -> Fault {
@@ -423,7 +423,7 @@ async fn a_page_makes_no_event_unreadable() {
     assert_eq!((fetched.items.len(), fetched.unknown.len()), (29, 1));
     // Many of them, but not in a row: each is asked for.
     let mut order = round.changed.clone();
-    let place = |entry: &my_mail_dav::Entry| {
+    let place = |entry: &asya_mail_dav::Entry| {
         let number = entry.href.as_str().rsplit('/').next().unwrap();
         let number: u32 = number.trim_end_matches(".ics").parse().unwrap();
         match number {
@@ -552,7 +552,7 @@ async fn a_doubtful_password_is_not_shown_meanwhile() {
         .fail("PROPFIND", "/ann@example.org/", slowly, 1);
     let ask = || {
         let (dav, at) = (account.dav.clone(), account.at.clone());
-        let entry = my_mail_dav::Entry {
+        let entry = asya_mail_dav::Entry {
             href: format!("{}a.ics", at.href.as_str()).parse().unwrap(),
             listed: None,
         };
@@ -593,7 +593,7 @@ async fn a_changed_password_is_noticed_anywhere() {
                 .fail("PROPFIND", "ann@example.org/", unknown.clone(), 9);
             account.fake.fail("REPORT", "", refused(), 9);
         }
-        let entries = |number: u32| my_mail_dav::Entry {
+        let entries = |number: u32| asya_mail_dav::Entry {
             href: format!("https://dav.example.org/calendars/ann@example.org/work/{number}.ics")
                 .parse()
                 .unwrap(),
@@ -675,10 +675,10 @@ async fn a_number_named_by_a_server_is_never_asked() {
     }
     // An account of before, for which one was agreed to.
     let fake = FakeDav::start(Manner::default()).await;
-    let private = my_mail_net::Host::new("192.168.1.20").unwrap();
+    let private = asya_mail_net::Host::new("192.168.1.20").unwrap();
     let base = "https://dav.example.org/dav/";
     let others = vec![(private, 443)];
-    let service = my_mail_dav::Service::of_account(Kind::Calendars, base, true, others).unwrap();
+    let service = asya_mail_dav::Service::of_account(Kind::Calendars, base, true, others).unwrap();
     let dav = fake.client_with(service, PASSWORD).await;
     let away = Fault::redirect(302, "https://192.168.1.20/dav/");
     fake.fail("PROPFIND", "", away, 1);
@@ -699,7 +699,7 @@ async fn an_event_changed_while_it_is_cut_in_two_is_left_whole() {
         let item = account.only().await;
         let series = &item.file.series[0];
         let zone = jiff::tz::TimeZone::UTC;
-        let window = my_mail_ical::Window {
+        let window = asya_mail_ical::Window {
             from: "2026-12-01T00:00:00Z".parse().unwrap(),
             until: "2027-01-01T00:00:00Z".parse().unwrap(),
             zone: zone.clone(),
@@ -735,12 +735,12 @@ async fn an_event_changed_while_it_is_cut_in_two_is_left_whole() {
             .await
             .unwrap();
         let expected: &[&str] = if is_deleted {
-            assert!(matches!(split, my_mail_dav::Split::Gone));
+            assert!(matches!(split, asya_mail_dav::Split::Gone));
             &[]
         } else {
             assert!(matches!(
                 split,
-                my_mail_dav::Split::ChangedElsewhere {
+                asya_mail_dav::Split::ChangedElsewhere {
                     is_taken_back: true,
                     ..
                 }

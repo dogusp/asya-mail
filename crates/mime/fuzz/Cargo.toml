@@ -1,4 +1,4 @@
-# Fuzz targets for my-mail-mime (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the
+# Fuzz targets for asya-mail-mime (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the
 # nightly toolchain, everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run read -- -max_total_time=120 -max_len=4000 -dict=fuzz/mail.dict
@@ -6,7 +6,7 @@
 # (run from crates/mime; see the `testing` skill). `seed.sh` fills the corpora from the fixtures.
 
 [package]
-name = "my-mail-mime-fuzz"
+name = "asya-mail-mime-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -17,9 +17,9 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-compose = { path = "../../compose" }
-my-mail-mime = { path = ".." }
-my-mail-model = { path = "../../mail-model" }
+asya-mail-compose = { path = "../../compose" }
+asya-mail-mime = { path = ".." }
+asya-mail-model = { path = "../../mail-model" }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

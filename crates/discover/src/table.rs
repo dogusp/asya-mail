@@ -1,7 +1,7 @@
-//! The table of providers inside my-mail: Thunderbird's database, reduced to what is used
+//! The table of providers inside asya-mail: Thunderbird's database, reduced to what is used
 //! (`table/README.md`), and the ways to look something up in it.
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 
 use crate::address::{Address, Domain, split_host};
 use crate::provider::Provider;
@@ -151,7 +151,7 @@ pub mod tool {
     use std::collections::BTreeMap;
     use std::fmt::Write as _;
 
-    use my_mail_net::Host;
+    use asya_mail_net::Host;
 
     use crate::address::{Address, Domain};
     use crate::autoconfig::{self, File, FileServer};
@@ -195,7 +195,7 @@ pub mod tool {
     }
 
     /// Reduces the files (name and content, sorted by name) to the source of the table, without its
-    /// heading, and says which files have nothing for my-mail.
+    /// heading, and says which files have nothing for Asya Mail.
     ///
     /// # Errors
     ///

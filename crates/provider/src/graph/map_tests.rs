@@ -2,8 +2,8 @@
 
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::AccessToken;
-use my_mail_graph::{
+use asya_mail_auth::AccessToken;
+use asya_mail_graph::{
     AccessTokens, GraphClient, GraphConfig, GraphEndpoint, MessageId, TokenUnavailable,
 };
 use serde_json::{Value, json};

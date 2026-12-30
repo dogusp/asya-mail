@@ -11,7 +11,7 @@
 #include <QtCore/QStringList>
 #include <QtQuick/QQuickTextDocument>
 
-namespace mymail {
+namespace asyamail {
 
 // The paragraphs whose words changed since they were checked, and in `paragraphs` their numbers. Links
 // are U+FFFC in them, as pictures are; a quoted paragraph is empty.
@@ -37,4 +37,4 @@ void replaceWord(QQuickTextDocument* document, int start, int end, const QString
 // one Qt does not know.
 QString languageName(const QString& name, bool withRegion);
 
-} // namespace mymail
+} // namespace asyamail

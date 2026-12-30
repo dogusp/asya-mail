@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Who is in a meeting and what they answered (DESIGN §3.28): "You invited 5 people · 2 accepted", a row for each, what they wrote
 // under it, and the way to remind those who haven't answered.

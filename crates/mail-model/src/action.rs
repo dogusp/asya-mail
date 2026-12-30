@@ -267,7 +267,7 @@ pub enum FailureReason {
 }
 
 /// The mark of the first characters of our own ids for what the server does not have yet.
-const PROVISIONAL: &str = "my-mail:new:";
+const PROVISIONAL: &str = "asya-mail:new:";
 
 impl crate::ServerId {
     /// The id a folder has here until the server has created it. `number` is unique in the

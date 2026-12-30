@@ -10,8 +10,8 @@
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 engine="${CONTAINER_ENGINE:-podman}"
-port="${MY_MAIL_IMAP_PORT:-31995}"
-name="my-mail-sync-$$"
+port="${ASYA_MAIL_IMAP_PORT:-31995}"
+name="asya-mail-sync-$$"
 trap '"$engine" rm -f "$name" > /dev/null 2>&1 || true' EXIT INT TERM
 cd "$here"
 [ $# -gt 0 ] || set -- everything no-qresync no-condstore no-uidplus greenmail
@@ -26,10 +26,10 @@ for configuration in "$@"; do
     else
         "$engine" run --rm -d --name "$name" --pull never -e USER_PASSWORD=made-up \
             -p "127.0.0.1:$port:31993" \
-            -v "$here/../../imap/tests/dovecot/$configuration.conf:/etc/dovecot/conf.d/90-my-mail.conf:ro,Z" \
+            -v "$here/../../imap/tests/dovecot/$configuration.conf:/etc/dovecot/conf.d/90-asya-mail.conf:ro,Z" \
             docker.io/dovecot/dovecot:2.4.5 > /dev/null
     fi
-    MY_MAIL_IMAP_PORT="$port" MY_MAIL_IMAP_PASSWORD=made-up MY_MAIL_SERVER="$configuration" \
-        cargo test --offline -p my-mail-sync --test servers -- --ignored --test-threads=1
+    ASYA_MAIL_IMAP_PORT="$port" ASYA_MAIL_IMAP_PASSWORD=made-up ASYA_MAIL_SERVER="$configuration" \
+        cargo test --offline -p asya-mail-sync --test servers -- --ignored --test-threads=1
     "$engine" rm -f "$name" > /dev/null
 done

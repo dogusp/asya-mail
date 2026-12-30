@@ -1,7 +1,7 @@
 //! The words about keys (DESIGN §3.40, §3.41), apart from what is shown when. Plain Rust, tested without Qt.
 
-use my_mail_core::Timestamp;
-use my_mail_core::keys::{
+use asya_mail_core::Timestamp;
+use asya_mail_core::keys::{
     Easy, KeyKind, KeyOver, KeyPlace, KeyTrouble, LeftOut, Looked, PlaceTrouble, key_kind_name,
 };
 

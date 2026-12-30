@@ -108,7 +108,7 @@ impl Alarm {
         })
     }
 
-    /// Whether my-mail reminds by it: a window or a sound, not a mail.
+    /// Whether Asya Mail reminds by it: a window or a sound, not a mail.
     #[must_use]
     pub const fn is_shown(&self) -> bool {
         matches!(self.action, AlarmAction::Show | AlarmAction::Sound)

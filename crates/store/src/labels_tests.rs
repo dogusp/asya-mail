@@ -1,6 +1,6 @@
 //! The numbers of labels, what the folder pane shows of them, and the date a category on a message has.
 
-use my_mail_model::{
+use asya_mail_model::{
     Capabilities, CategoryColour, FolderRole, ListScope, ListView, MailAction, Tags,
 };
 use rusqlite::Connection;
@@ -12,7 +12,7 @@ use crate::testing::{
 };
 use crate::{Chosen, list};
 
-const NOW: my_mail_model::Timestamp = my_mail_model::Timestamp::from_unix_millis(1_000_000);
+const NOW: asya_mail_model::Timestamp = asya_mail_model::Timestamp::from_unix_millis(1_000_000);
 
 struct Bench {
     connection: Connection,
@@ -198,8 +198,8 @@ fn unread_messages_are_counted_where_the_list_has_them() {
     assert_eq!(all.iter().map(counts).collect::<Vec<_>>(), [(5, 2), (1, 1)]);
     for one in all {
         let mut view = ListView::new(ListScope::Label(one.id));
-        view.grouping = my_mail_model::Grouping::Messages;
-        view.filter = my_mail_model::ListFilter::Unread;
+        view.grouping = asya_mail_model::Grouping::Messages;
+        view.filter = asya_mail_model::ListFilter::Unread;
         assert_eq!(
             list::count(&bench.connection, path(), &view).unwrap(),
             one.unread
@@ -245,7 +245,7 @@ fn the_colours_of_a_mail_servers_labels_are_the_users() {
         // The user colours this one now.
         let (key, name) = (account.to_string(), name_of("Work"));
         bench.db(|db| {
-            let kind = my_mail_model::ActionKind::Categories {
+            let kind = asya_mail_model::ActionKind::Categories {
                 added: Vec::new(),
                 removed: Vec::new(),
             };
@@ -292,7 +292,7 @@ fn a_category_on_a_message_has_the_messages_date() {
         remove: Vec::new(),
     };
     bench.db(|db| act(db, &Chosen::Messages(vec![id]), &action, NOW));
-    message.received_at = my_mail_model::Timestamp::from_unix_millis(9);
+    message.received_at = asya_mail_model::Timestamp::from_unix_millis(9);
     testing::add_messages(&mut bench.connection, inbox, vec![message]);
     let astray: i64 = bench
         .connection

@@ -7,20 +7,20 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::AccessToken;
-use my_mail_google::fake::FakeGoogle;
-use my_mail_graph::{
+use asya_mail_auth::AccessToken;
+use asya_mail_google::fake::FakeGoogle;
+use asya_mail_graph::{
     AccessTokens, GraphConfig, GraphEndpoint, RetryPolicy, TokenProblem, TokenUnavailable,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, ClaimedAddress, Classification, ConversationKey, DavServer,
     DeltaCursor, DisplayName, FlagStatus, FolderId, FolderName, FolderRole, IdentityKey,
     Importance, Mailbox as Person, MeetingMessage, NewAccount, Preview, RemoteFolder,
     RemoteMessage, Subject, Timestamp,
 };
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_sanitize::RemoteContent;
-use my_mail_store::{
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_sanitize::RemoteContent;
+use asya_mail_store::{
     FolderChange, FolderPage, InvitationAnswer, MessageChange, MessagePage, PendingAnswer,
 };
 use serde_json::{Value, json};
@@ -168,7 +168,7 @@ pub(crate) struct Tokens {
     /// The mail server the mail is at; Microsoft without one.
     server: Option<Spot>,
     /// The calendars' server; Microsoft without one.
-    dav: Option<my_mail_dav::Dav>,
+    dav: Option<asya_mail_dav::Dav>,
     /// They are at Google.
     google: Option<Arc<FakeGoogle>>,
 }
@@ -637,7 +637,7 @@ async fn add_account_of(store: &Store, n: u8, tenant: &str) -> AccountId {
         },
         format!("me{n}@example.com").parse().unwrap(),
         DisplayName::new("Test Person"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap().id
 }
@@ -1443,7 +1443,7 @@ async fn what_is_opened_while_it_is_kept_is_fetched_once() {
     let (account, tokens) = (bench.account(), bench.tokens());
     let keeping = tokio::spawn(async move {
         let client = clients.mailbox(account, &tokens).unwrap();
-        let what = my_mail_store::ToFetch::Body(id);
+        let what = asya_mail_store::ToFetch::Body(id);
         Box::pin(ahead::fetch(
             &store,
             &client,
@@ -1551,7 +1551,7 @@ async fn a_picture_the_reader_waits_for_is_not_fetched_with_the_files() {
     bench.until_asked(&format!("GET {picture}")).await;
     let (account, tokens) = (bench.account(), bench.tokens());
     let client = bench.clients.mailbox(account, &tokens).unwrap();
-    let what = my_mail_store::ToFetch::Files(id, vec!["a1".parse().unwrap()]);
+    let what = asya_mail_store::ToFetch::Files(id, vec!["a1".parse().unwrap()]);
     let (store, locks) = (&bench.store, &bench.locks);
     let kept = Box::pin(ahead::fetch(
         store,
@@ -1589,7 +1589,7 @@ async fn a_large_file_on_its_way_does_not_hold_the_pictures() {
     let client = bench.clients.mailbox(account, &tokens).unwrap();
     let (store, locks) = (bench.store.clone(), bench.locks.clone());
     let keeping = tokio::spawn(async move {
-        let what = my_mail_store::ToFetch::Files(id, vec!["a2".parse().unwrap()]);
+        let what = asya_mail_store::ToFetch::Files(id, vec!["a2".parse().unwrap()]);
         Box::pin(ahead::fetch(
             &store,
             &client,

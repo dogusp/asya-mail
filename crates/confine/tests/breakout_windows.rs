@@ -8,8 +8,8 @@ mod common;
 use std::net::{TcpListener, UdpSocket};
 use std::time::{Duration, Instant};
 
+use asya_mail_confine::{Died, Error, Files, Helper, Limits, Program};
 use common::{Do, End, Say, ask, file, gone, limits, number, prisoner, prisoner_with, within};
-use my_mail_confine::{Died, Error, Files, Helper, Limits, Program};
 
 /// Windows refuses because this process may not.
 const DENIED: Say = Say::Denied(5);
@@ -46,9 +46,9 @@ fn it_opens_no_file() {
             attempts.push(Do::Open(path.to_owned()));
         }
         for path in [
-            format!(r"{own}\Packages\my-mail.helper\AC\new"),
-            r"C:\Users\Public\my-mail-test".to_owned(),
-            r"C:\Windows\Temp\my-mail-test".to_owned(),
+            format!(r"{own}\Packages\asya-mail.helper\AC\new"),
+            r"C:\Users\Public\asya-mail-test".to_owned(),
+            r"C:\Windows\Temp\asya-mail-test".to_owned(),
         ] {
             attempts.push(Do::Create(path));
         }
@@ -108,7 +108,7 @@ fn it_reaches_no_network() {
 #[test]
 fn it_talks_to_no_other_program() {
     within(30, || async {
-        let name = format!(r"\\.\pipe\my-mail-test-{}", std::process::id());
+        let name = format!(r"\\.\pipe\asya-mail-test-{}", std::process::id());
         let _server = tokio::net::windows::named_pipe::ServerOptions::new()
             .create(&name)
             .unwrap();

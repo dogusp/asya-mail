@@ -11,7 +11,7 @@
 use std::path::Path;
 use std::time::Duration;
 
-use my_mail_model::MessageId;
+use asya_mail_model::MessageId;
 use rusqlite::{Connection, params};
 
 use crate::database::BUSY_TIMEOUT;
@@ -220,7 +220,7 @@ impl Store {
         }
         while self
             .call(|connection, path| {
-                my_mail_search::tidy(connection, PAGES)
+                asya_mail_search::tidy(connection, PAGES)
                     .map_err(|error| crate::search::problem(path, error))
             })
             .await?

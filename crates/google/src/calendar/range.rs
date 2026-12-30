@@ -6,9 +6,9 @@
 
 use std::collections::{HashMap, HashSet};
 
-use my_mail_gmail::AccessTokens;
-use my_mail_ical::CalendarTime;
-use my_mail_model::Timestamp;
+use asya_mail_gmail::AccessTokens;
+use asya_mail_ical::CalendarTime;
+use asya_mail_model::Timestamp;
 use reqwest::Method;
 use serde_json::{Map, Value};
 

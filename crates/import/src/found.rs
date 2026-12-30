@@ -4,8 +4,8 @@ use std::collections::HashMap;
 use std::fmt;
 use std::str::FromStr;
 
-use my_mail_compose::MessageIdHeader;
-use my_mail_model::{FolderName, Timestamp};
+use asya_mail_compose::MessageIdHeader;
+use asya_mail_model::{FolderName, Timestamp};
 
 use serde::{Deserialize, Serialize};
 
@@ -73,7 +73,7 @@ impl fmt::Display for Key {
     }
 }
 
-/// Not a [`Key`] that was written by my-mail.
+/// Not a [`Key`] that was written by Asya Mail.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[error("not a place in a source")]
 pub struct ParseKeyError;
@@ -220,7 +220,7 @@ pub enum Means {
 pub struct Labels(HashMap<String, Means>);
 
 impl Labels {
-    /// Adds an answer; it goes before everything my-mail thinks to know.
+    /// Adds an answer; it goes before everything Asya Mail thinks to know.
     pub fn insert(&mut self, label: String, means: Means) {
         self.0.insert(label, means);
     }
@@ -414,7 +414,7 @@ pub enum Why {
     /// It is the last one of its file and seems to be cut off.
     Cut,
     /// Something of an Outlook message.
-    Outlook(my_mail_pst::LossKind),
+    Outlook(asya_mail_pst::LossKind),
 }
 
 /// Something that is missing in a message.

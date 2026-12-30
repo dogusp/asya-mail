@@ -1,6 +1,6 @@
 use std::io::Write as _;
 
-use my_mail_model::{DeltaCursor, FolderRole, NewAccount, RemoteMessage};
+use asya_mail_model::{DeltaCursor, FolderRole, NewAccount, RemoteMessage};
 use sha2::{Digest as _, Sha256};
 use tempfile::TempDir;
 
@@ -16,13 +16,13 @@ async fn store() -> (TempDir, Store) {
 
 async fn account(store: &Store, number: u8) -> AccountId {
     let new = NewAccount::microsoft(
-        my_mail_model::IdentityKey {
+        asya_mail_model::IdentityKey {
             tenant_id: "11111111-2222-4333-8444-555555555555".parse().unwrap(),
-            object_id: my_mail_model::ObjectId::from_bytes([number; 16]).unwrap(),
+            object_id: asya_mail_model::ObjectId::from_bytes([number; 16]).unwrap(),
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new("User"),
-        my_mail_model::AppRegistration::MyMail,
+        asya_mail_model::AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap().id
 }
@@ -381,7 +381,7 @@ async fn words_are_ours_until_they_are_confirmed() {
     assert_eq!(last.last(), Some(&[29; 32]));
 }
 
-/// Were it written in parts, my-mail could end with a copy that is one too many as a draft like any other.
+/// Were it written in parts, Asya Mail could end with a copy that is one too many as a draft like any other.
 #[tokio::test]
 async fn a_copy_too_many_is_written_down_as_thrown_away_or_not_at_all() {
     let (_root, store) = store().await;
@@ -868,7 +868,7 @@ async fn people_come_from_the_mail_with_those_written_to_first() {
     let to = |id: &str, names: &[&str], at| {
         let mut message = remote_message(id, at);
         message.to = names.iter().map(|name| person(name)).collect();
-        message.cc = vec![my_mail_model::Mailbox::default()];
+        message.cc = vec![asya_mail_model::Mailbox::default()];
         message
     };
     let mut renamed = from("r", "Mara", 50);
@@ -958,7 +958,7 @@ async fn what_the_server_lacks_is_counted_for_each_account() {
     // A draft that is not to be sent is no unsent mail.
     let d = store.add_draft(new(one, "d")).await.unwrap();
     for name in ["Red", "Blue"] {
-        let colour = my_mail_model::CategoryColour::NONE;
+        let colour = asya_mail_model::CategoryColour::NONE;
         let made = store.create_category(one, name.to_owned(), colour, None);
         made.await.unwrap().unwrap();
     }
@@ -1033,7 +1033,8 @@ async fn a_draft_is_on_the_server_when_all_of_it_is() {
 async fn in_the_drafts_list(store: &Store, account: AccountId) -> (Vec<String>, u32, u32) {
     let folders = store.folders(account).await.unwrap();
     let drafts = folders.iter().find(|one| one.role == FolderRole::Drafts);
-    let view = my_mail_model::ListView::new(my_mail_model::ListScope::Folder(drafts.unwrap().id));
+    let view =
+        asya_mail_model::ListView::new(asya_mail_model::ListScope::Folder(drafts.unwrap().id));
     let window = store.list_window(view, crate::WindowStart::Offset(0), 10);
     let window = window.await.unwrap();
     let ids = window.rows.iter();
@@ -1070,7 +1071,7 @@ async fn a_draft_that_was_thrown_away_is_out_of_the_list_until_that_is_undone() 
     assert!(hidden.accounts.contains(&account));
     let without = (vec!["older".to_owned()], 1, 1);
     assert_eq!(in_the_drafts_list(&store, account).await, without);
-    // my-mail ends before it is done: it is still to be done, and still hidden.
+    // Asya Mail ends before it is done: it is still to be done, and still hidden.
     store.close().await.unwrap();
     let store = Store::open(root.path().join("data")).await.unwrap();
     assert_eq!(in_the_drafts_list(&store, account).await, without);

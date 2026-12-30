@@ -4,9 +4,9 @@
 pub(crate) mod hub;
 mod pure;
 
+use asya_mail_model::Timestamp;
 use jiff::civil::DateTime;
 use jiff::tz::TimeZone;
-use my_mail_model::Timestamp;
 
 /// Central European time, from its rule: no test depends on the system's time zones.
 fn berlin() -> TimeZone {

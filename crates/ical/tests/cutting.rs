@@ -5,8 +5,8 @@
 
 mod common;
 
+use asya_mail_ical::{Calendar, CalendarTime, CannotCut, InstanceId, Series, Window};
 use common::berlin;
-use my_mail_ical::{Calendar, CalendarTime, CannotCut, InstanceId, Series, Window};
 
 /// The events are divided by a line with `--`.
 fn series(events: &str) -> Series {
@@ -297,7 +297,7 @@ fn a_day_that_is_left_out_stays_left_out() {
 fn what_was_called_off_stays_so_when_the_series_is_moved() {
     let to = |series: &mut Series, start: &str, end: &str| {
         let [start, end] =
-            [start, end].map(|text| my_mail_ical::CalendarTime::parse(text, None).unwrap());
+            [start, end].map(|text| asya_mail_ical::CalendarTime::parse(text, None).unwrap());
         series.move_to(&start, &end, &berlin());
     };
     // The rule says which days, so the first is moved alone: the Wednesday that was called off was back.
@@ -352,13 +352,13 @@ fn a_rule_with_its_hour_moves_with_the_series() {
         "DTSTART:20260601T100000\nRRULE:FREQ=DAILY;BYHOUR=10;BYMINUTE=0;UNTIL=20260603\nEXRULE:FREQ=DAILY;INTERVAL=2;UNTIL=20260603",
     );
     let [start, end] = ["20260601T113000", "20260601T123000"]
-        .map(|text| my_mail_ical::CalendarTime::parse(text, None).unwrap());
+        .map(|text| asya_mail_ical::CalendarTime::parse(text, None).unwrap());
     moved.move_to(&start, &end, &berlin());
     assert_eq!(times(&moved, "2027-01-01"), ["06-02 11:30+60"]);
     // Another time of the same day is no other day: the rule stays, whatever it says.
     let mut moved = series("DTSTART:20260315T100000\nRRULE:FREQ=MONTHLY;BYDAY=2SU;COUNT=3");
     let [start, end] = ["20260315T110000", "20260315T120000"]
-        .map(|text| my_mail_ical::CalendarTime::parse(text, None).unwrap());
+        .map(|text| asya_mail_ical::CalendarTime::parse(text, None).unwrap());
     moved.move_to(&start, &end, &berlin());
     assert_eq!(
         times(&moved, "2027-01-01"),
@@ -600,7 +600,7 @@ fn a_hundred_years_and_an_hour() {
 /// Where a country skipped a whole day, what was planned for it is there the day after, and is found.
 #[test]
 fn a_day_that_never_was() {
-    let apia = my_mail_ical::zone_named("Pacific/Apia").unwrap();
+    let apia = asya_mail_ical::zone_named("Pacific/Apia").unwrap();
     let series = series(
         "DTSTART;TZID=Pacific/Apia:20111223T100000\nRRULE:FREQ=WEEKLY;UNTIL=20120114T000000Z",
     );
@@ -632,7 +632,7 @@ fn a_day_that_never_was() {
 /// Changes to "all later ones" that move them by thousands of years: nobody writes them, and nothing may be lost.
 #[test]
 fn moved_by_thousands_of_years() {
-    let own = my_mail_ical::zone_named("Europe/Berlin").unwrap();
+    let own = asya_mail_ical::zone_named("Europe/Berlin").unwrap();
     let window = Window {
         from: "2026-03-01T00:00:00Z".parse().unwrap(),
         until: "2027-03-01T00:00:00Z".parse().unwrap(),

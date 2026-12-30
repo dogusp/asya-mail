@@ -1,7 +1,7 @@
 //! The server numbers a folder anew at any moment: after every command there is, the numbers known until then mean nothing, or mean
 //! another message. Nothing may be lost by that, and nothing taken for something else.
 
-use my_mail_store::{Answer, DeletionResult, Send, Sent};
+use asya_mail_store::{Answer, DeletionResult, Send, Sent};
 use proptest::prelude::*;
 
 use super::acting::{deletion, id, there as numbers, to, who, work};

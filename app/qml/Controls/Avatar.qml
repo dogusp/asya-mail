@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A round avatar with initials (DESIGN §3.1, §3.10): `avatar` fill, initials 13/600
 // (12 in the message list, `textSize`). The

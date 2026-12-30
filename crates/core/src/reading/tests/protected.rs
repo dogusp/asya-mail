@@ -4,9 +4,9 @@
 use std::collections::VecDeque;
 use std::pin::Pin;
 
-use my_mail_layers::Rules;
-use my_mail_model::{MessageProtection, ServerId};
-use my_mail_store::{AttachmentKind, AttachmentRecord, BodyKind, KeptBody, OwnKeyId};
+use asya_mail_layers::Rules;
+use asya_mail_model::{MessageProtection, ServerId};
+use asya_mail_store::{AttachmentKind, AttachmentRecord, BodyKind, KeptBody, OwnKeyId};
 
 use super::*;
 use crate::protection::{
@@ -79,9 +79,9 @@ const ENCRYPTED: Rules = Rules {
 
 fn codes() -> AttachmentRecord {
     AttachmentRecord {
-        server_id: "my-mail:inside::2".parse().unwrap(),
+        server_id: "asya-mail:inside::2".parse().unwrap(),
         name: "codes.txt".to_owned(),
-        file_name: my_mail_model::SafeFileName::new("codes.txt"),
+        file_name: asya_mail_model::SafeFileName::new("codes.txt"),
         media_type: "text/plain".to_owned(),
         size: 16,
         is_inline: false,
@@ -252,7 +252,7 @@ async fn what_was_encrypted_is_shown_and_never_written() {
     };
     assert!(touched.messages.contains(&id));
 
-    // Its file opens out of memory, from a copy that goes with my-mail.
+    // Its file opens out of memory, from a copy that goes with Asya Mail.
     bench.send(ReadingCommand::OpenAttachment {
         file: files[0].id.clone(),
         window: ParentWindow::none(),
@@ -510,13 +510,13 @@ async fn a_subject_that_could_not_be_kept_is_shown_all_the_same() {
         .message("m", |message| {
             message.has_attachments = true;
             message.subject = Subject::new("Pay at once");
-            message.importance = my_mail_model::Importance::High;
+            message.importance = asya_mail_model::Importance::High;
         })
         .await;
     bench.inputs.send(Input::Changed).unwrap();
     let shown = bench.shown().await;
     let message = &shown.messages[0].message;
-    assert_eq!(message.importance, my_mail_model::Importance::High);
+    assert_eq!(message.importance, asya_mail_model::Importance::High);
     assert_eq!(message.subject.as_str(), "Trip to Bergen");
 }
 
@@ -913,11 +913,11 @@ impl Bench {
     /// The messages that are found by a word, once everything is indexed.
     async fn found(&self, word: &str) -> Vec<MessageId> {
         while self.store.index_waiting().await.unwrap() {}
-        let search = my_mail_store::MailQuery {
-            query: my_mail_search::Query::parse(word),
-            calendar: my_mail_search::Calendar::system(my_mail_search::Weekday::Monday),
+        let search = asya_mail_store::MailQuery {
+            query: asya_mail_search::Query::parse(word),
+            calendar: asya_mail_search::Calendar::system(asya_mail_search::Weekday::Monday),
         };
-        let order = my_mail_store::SearchOrder::Newest;
+        let order = asya_mail_store::SearchOrder::Newest;
         self.store.find_messages(search, order, 10).await.unwrap()
     }
 }

@@ -3,7 +3,7 @@
 use std::fmt;
 use std::io::{self, Write};
 
-use my_mail_model::SafeFileName;
+use asya_mail_model::SafeFileName;
 
 use super::tree::{Field, Kind, Node};
 use super::{MessageView, Mime, PartPath, Protection};

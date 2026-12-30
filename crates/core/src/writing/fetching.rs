@@ -4,16 +4,16 @@
 use std::collections::BTreeMap;
 use std::io::Read as _;
 
-use my_mail_model::{AccountId, DraftId};
-use my_mail_provider::{self as provider, Client};
-use my_mail_store::{Copied, DraftFile, Protection, Store, StoreError};
+use asya_mail_model::{AccountId, DraftId};
+use asya_mail_provider::{self as provider, Client};
+use asya_mail_store::{Copied, DraftFile, Protection, Store, StoreError};
 
 use super::closing::{Closer, NotClosed};
 
 use super::server_draft::Trouble;
 use super::view::FileFault;
 use crate::mail::Mailbox;
-use my_mail_graph::MAX_ATTACHMENT_BYTES;
+use asya_mail_graph::MAX_ATTACHMENT_BYTES;
 
 /// Where the files of drafts come from.
 pub(super) struct Sources<M> {

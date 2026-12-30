@@ -181,7 +181,7 @@ pub fn place_keys(place: KeyPlace) -> impl Iterator<Item = &'static PlaceKey> {
     PLACE_KEYS.iter().filter(move |one| one.place == place)
 }
 
-/// The key that is shown for `id` in `place` on the system my-mail runs on; "" for what has none.
+/// The key that is shown for `id` in `place` on the system Asya Mail runs on; "" for what has none.
 #[must_use]
 pub fn place_key(place: KeyPlace, id: &str) -> &'static str {
     place_keys(place)

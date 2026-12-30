@@ -5,7 +5,7 @@ use std::io;
 use std::net::Ipv4Addr;
 use std::time::Duration;
 
-use my_mail_net::{Fingerprint, Host, NetError, Reach, Trust, Untrusted};
+use asya_mail_net::{Fingerprint, Host, NetError, Reach, Trust, Untrusted};
 
 use self::common::{Authority, Internet, Mail, Tls};
 use crate::check::Stop;
@@ -166,7 +166,7 @@ async fn a_network_that_wants_a_sign_in_is_recognised() {
         let problem = explain(&typed, Network::AsksForSignIn, error).await;
         assert_eq!(problem, Problem::NetworkSignIn);
     }
-    // It does not, but a server my-mail knows shows somebody else's certificate, or is in this
+    // It does not, but a server Asya Mail knows shows somebody else's certificate, or is in this
     // network. For a server the user typed both are ordinary.
     let known = settings("imap.gmail.com", Origin::Table);
     internet.address("imap.gmail.com", [10, 0, 0, 1]);

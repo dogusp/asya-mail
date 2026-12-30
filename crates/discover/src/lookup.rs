@@ -1,4 +1,4 @@
-//! From an address to its settings: the table inside my-mail, then the domain itself.
+//! From an address to its settings: the table inside Asya Mail, then the domain itself.
 //!
 //! | Step | What is asked | Who learns what |
 //! | --- | --- | --- |
@@ -12,7 +12,7 @@
 //! No step sends the address. Plain HTTP and Exchange's autodiscover are never used. What a step
 //! finds counts only when both servers have public names that lead to public addresses.
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 
 use crate::address::{Address, Domain};
 use crate::autoconfig::{self, FileServer};
@@ -308,7 +308,7 @@ fn obstacle(network: Network) -> Option<Obstacle> {
     }
 }
 
-/// What my-mail knows without asking anybody.
+/// What Asya Mail knows without asking anybody.
 fn known(address: &Address) -> Option<Settings> {
     let domain: &Domain = address.domain();
     let mut settings = match Provider::of_domain(domain) {
@@ -334,7 +334,7 @@ fn by_mail_server(host: &Host, address: &Address) -> Option<Settings> {
     Some(settings)
 }
 
-/// Settings from outside. When the incoming server is one of a provider my-mail knows, that provider's
+/// Settings from outside. When the incoming server is one of a provider Asya Mail knows, that provider's
 /// own settings are taken whole: a file could name Google's server for reading and a stranger's for
 /// sending. Any other pair stays as found and has no name; what is confirmed shows the domains of
 /// both.

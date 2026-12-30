@@ -1,4 +1,4 @@
-# The OpenSSL that every package of my-mail carries, in the program for encryption alone (README.md).
+# The OpenSSL that every package of Asya Mail carries, in the program for encryption alone (README.md).
 # The sum was compared with the one OpenSSL publishes beside the archive, and the archive's signature checked with
 # OpenSSL's key B146 647E 45A7 B339 47AB 226B 2A2C 87D1 6169 2D40.
 #

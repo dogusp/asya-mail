@@ -1,6 +1,6 @@
 //! Reading and writing a message with a file of 50 MB, and messages built to take long.
 //!
-//! `cargo bench -p my-mail-mime --bench large`, on Linux: it reads the memory from `/proc`.
+//! `cargo bench -p asya-mail-mime --bench large`, on Linux: it reads the memory from `/proc`.
 
 #![expect(clippy::expect_used, reason = "a benchmark, not library code")]
 
@@ -9,12 +9,12 @@ use std::fs::File;
 use std::io::{self, BufReader, BufWriter, Write as _};
 use std::time::Instant;
 
-use my_mail_compose::Recipient;
-use my_mail_mime::{
+use asya_mail_compose::Recipient;
+use asya_mail_mime::{
     Attached, FileContent, Html, MAX_PARTS, MboxReader, MboxWriter, MediaType, Mime, Outgoing,
     OutgoingFile, PlainText, Seed, SentTime, WriteOptions,
 };
-use my_mail_model::{SafeFileName, Timestamp};
+use asya_mail_model::{SafeFileName, Timestamp};
 
 const SIZE: usize = 50_000_000;
 

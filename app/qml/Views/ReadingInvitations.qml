@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Says that several invitations came in one mail, which have no card and are among its files (DESIGN §3.1). The words are the
 // core's bridge's; there is nothing to press.

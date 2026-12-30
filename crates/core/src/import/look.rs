@@ -6,13 +6,13 @@ use std::fs::File;
 use std::future::Future;
 use std::path::PathBuf;
 
-use my_mail_import::items::ItemKind;
-use my_mail_import::{
+use asya_mail_import::items::ItemKind;
+use asya_mail_import::{
     Account, Found, Given, GivenItem, ItemNow, Key, Kind, Losses, OpenError, Options, Overview,
     ReadError, Record, Source, Step, What,
 };
-use my_mail_model::Timestamp;
-use my_mail_store::{ImportId, ImportKind, ImportShelf, ItemToAdd, LossToAdd, Store, StoreError};
+use asya_mail_model::Timestamp;
+use asya_mail_store::{ImportId, ImportKind, ImportShelf, ItemToAdd, LossToAdd, Store, StoreError};
 use secrecy::ExposeSecret;
 use tokio::sync::mpsc;
 
@@ -246,7 +246,7 @@ pub(super) async fn run<F: Files>(
     store: Store,
     import: ImportId,
     paths: Vec<PathBuf>,
-    labels: my_mail_import::Labels,
+    labels: asya_mail_import::Labels,
     mut passwords: mpsc::Receiver<TypedPassword>,
     tell: impl Fn(News),
 ) -> Result<Seen, Failure> {
@@ -368,7 +368,7 @@ pub(super) const fn kind_of(kind: ItemKind) -> ImportKind {
 /// Makes the row a look puts its messages into.
 pub(super) async fn begin(
     store: &Store,
-    name: my_mail_store::FileText,
+    name: asya_mail_store::FileText,
 ) -> Result<ImportId, StoreError> {
     store
         .new_import(ImportKind::Mail, name, Timestamp::now())

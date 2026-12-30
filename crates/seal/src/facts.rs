@@ -3,7 +3,7 @@
 //! **A helper that a message has taken over can say anything here.** So nothing of it goes further before it was
 //! cut to size and cleaned (`Checked`).
 
-use my_mail_cms_envelope::{Capabilities, Digest};
+use asya_mail_cms_envelope::{Capabilities, Digest};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
 
@@ -37,7 +37,7 @@ pub enum SmimeState {
     OtherContent,
     /// It does not fit the key.
     Wrong,
-    /// Made in a way my-mail does not know.
+    /// Made in a way Asya Mail does not know.
     Unsupported,
     /// The certificate is missing.
     NoCertificate,
@@ -53,7 +53,7 @@ pub struct SmimeSignature {
     pub certificate: Option<Vec<u8>>,
     /// The kind of its key, and the length in bits.
     pub key: Option<(KeyKind, u32)>,
-    /// How the content was hashed, if my-mail knows it.
+    /// How the content was hashed, if Asya Mail knows it.
     pub digest: Option<Digest>,
     /// Nothing but the content was signed, not even that it is mail. Allowed, and unusual.
     pub is_bare: bool,
@@ -85,7 +85,7 @@ pub enum PgpState {
     TooWeak,
     /// It says that it was made for others, and not for us: somebody passed on what was meant for him.
     ForOthers,
-    /// It cannot be read, or was made in a way my-mail does not know.
+    /// It cannot be read, or was made in a way Asya Mail does not know.
     Unsupported,
 }
 
@@ -205,7 +205,7 @@ pub struct PgpSignature {
     pub key: Option<Fingerprint>,
     /// Which key the signature names. For [`PgpState::UnknownKey`], to look for it.
     pub named: Option<KeyName>,
-    /// How the content was hashed, if my-mail has a name for it.
+    /// How the content was hashed, if Asya Mail has a name for it.
     pub digest: Option<Digest>,
     /// Whether it was made over text, so that every line end was hashed as CRLF, whatever it is.
     pub is_of_text: bool,
@@ -425,7 +425,7 @@ impl Address {
             return None;
         }
         // Lowered here, `JÖRG` would stay another than `jörg`.
-        let key = my_mail_model::address_key(address);
+        let key = asya_mail_model::address_key(address);
         let (local, _) = key.rsplit_once('@')?;
         Some(Self {
             local: local.to_owned(),

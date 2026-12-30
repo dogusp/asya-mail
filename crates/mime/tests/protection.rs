@@ -4,7 +4,7 @@
 
 use std::fmt::Write as _;
 
-use my_mail_mime::{
+use asya_mail_mime::{
     Block, Content, FileRole, MAX_HEADER_BYTES, MAX_LAYERS, Mime, Protection, ReadError, SignedPart,
 };
 use proptest::prelude::*;

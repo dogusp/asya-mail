@@ -1,4 +1,4 @@
-//! A private key out of a file that anybody may have written, as my-mail hands it to the helper: no panic, and what is
+//! A private key out of a file that anybody may have written, as Asya Mail hands it to the helper: no panic, and what is
 //! taken is protected and can be read again. The input is the key itself, or changes to a good one.
 //!
 //! Only the Rust side is watched by the sanitizer; OpenSSL's own code is not.
@@ -6,10 +6,10 @@
 
 use std::sync::LazyLock;
 
+use asya_mail_seal::own::KeyFile;
+use asya_mail_seal::pgp::SecretKey;
+use asya_mail_seal_helper::fuzzing::take;
 use libfuzzer_sys::fuzz_target;
-use my_mail_seal::own::KeyFile;
-use my_mail_seal::pgp::SecretKey;
-use my_mail_seal_helper::fuzzing::take;
 use sequoia_openpgp::cert::CertBuilder;
 use sequoia_openpgp::serialize::MarshalInto;
 

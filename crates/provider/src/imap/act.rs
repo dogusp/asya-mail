@@ -6,7 +6,7 @@
 //! - **Every change sets a state**, so doing it twice does no harm, but for one: a copy, which a server without `MOVE` makes of a
 //!   message that moves. A move whose end nobody told is remembered ([`Moving`]), and the question after it
 //!   finishes it: the original goes, and the message is where its copy is.
-//!   When my-mail ends between the two, there are two, and never none. So the new folder is looked at before anything is
+//!   When Asya Mail ends between the two, there are two, and never none. So the new folder is looked at before anything is
 //!   copied there: a copy that is there already is not made again, and only its original goes.
 //! - **A message that is not where it was is looked for by its `Message-ID`**: where it was being moved to, among what arrived
 //!   there since. If that is not known any more, in all folders but the one with sent mail, which has a copy of everything
@@ -21,14 +21,14 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Acted, Connection, Feature, Flag, Flags, FolderRef, GmailLabel, ImapError, Keyword,
     MailboxName, MessageRecord, Moved, NewPlace, Role, ServerReply, Uid, UidSet, UidValidity,
 };
-use my_mail_model::{
+use asya_mail_model::{
     CategoryName, FailureReason, FlagStatus, InternetId, ServerId, Timestamp, Whereabouts,
 };
-use my_mail_store::{
+use asya_mail_store::{
     Answer, DeletionResult, DeletionWork, MailFacts, MessageWork, SeenIn, Send, Sent,
 };
 
@@ -726,7 +726,7 @@ impl ImapMailbox {
         self.log.begin(moves).await
     }
 
-    /// Takes up again what an earlier start of my-mail wrote down of these messages.
+    /// Takes up again what an earlier start of Asya Mail wrote down of these messages.
     pub(super) async fn take_up(&self, ids: Vec<ServerId>) -> Result<(), ProviderError> {
         let mut unknown = ids;
         unknown.retain(|id| !self.known().moving.contains_key(id));
@@ -1617,7 +1617,7 @@ pub(super) fn there(
     labelled: Option<&Labelled>,
     at: &MessageAt,
     record: &MessageRecord,
-    words: Option<&my_mail_model::Preview>,
+    words: Option<&asya_mail_model::Preview>,
 ) -> Option<Answer> {
     let placed = map::placed_by(labelled, &at.folder, at.validity, record, words)?;
     let there = placed

@@ -1,6 +1,6 @@
 //! A contact as Graph has it.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 

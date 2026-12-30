@@ -1,11 +1,11 @@
-//! Encrypting, and opening in two steps, with every way and cipher my-mail reads.
+//! Encrypting, and opening in two steps, with every way and cipher Asya Mail reads.
 #![allow(clippy::unwrap_used)]
 
 mod common;
 
+use asya_mail_cms_envelope::{Cipher, Envelope, Hash, KeyHeader, Refused, Way};
+use asya_mail_openssl_cms::{Error, Failed, PrivateKey, Recipient, Ticket, Unfit, open};
 use common::{PASSPHRASE, Person, encrypt, text};
-use my_mail_cms_envelope::{Cipher, Envelope, Hash, KeyHeader, Refused, Way};
-use my_mail_openssl_cms::{Error, Failed, PrivateKey, Recipient, Ticket, Unfit, open};
 use openssl::aes::{AesKey, unwrap_key};
 use openssl::md::Md;
 use openssl::pkey::PKey;
@@ -29,7 +29,7 @@ fn to(person: &Person, oaep: bool) -> Recipient {
     }
 }
 
-/// As my-mail does it: the header to one process, the content to the other.
+/// As Asya Mail does it: the header to one process, the content to the other.
 fn open_as(person: &Person, message: &[u8]) -> Result<Vec<u8>, Failed> {
     let ticket = person.private().unlock(&person.header(message)).unwrap();
     open_with(&ticket, message)
@@ -465,7 +465,7 @@ fn a_key_encrypted_with_two_hashes_is_read_with_both() {
         let mut encrypted = vec![];
         context.encrypt_to_vec(&key, &mut encrypted).unwrap();
         header.way = Way::Rsa {
-            padding: my_mail_cms_envelope::Padding::Oaep { hash, mask },
+            padding: asya_mail_cms_envelope::Padding::Oaep { hash, mask },
             key: encrypted,
         };
         let ticket = mara.private().unlock(&header).unwrap();
@@ -512,7 +512,7 @@ fn a_signed_message_is_no_encrypted_one() {
             b"text",
             &mara.certificate(),
             &[],
-            my_mail_openssl_cms::Digest::Sha256,
+            asya_mail_openssl_cms::Digest::Sha256,
         )
         .unwrap();
     assert_eq!(Envelope::read(&signed).unwrap_err(), Refused::NotEncrypted);

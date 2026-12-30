@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 TestCase {
@@ -585,7 +585,7 @@ TestCase {
         compare(host.signIn.calls, ["signInAgain a1"])
         compare(asked.count, 1)
         // A long name wraps instead of running under the button.
-        // The server leads into this network: its settings, and no button for a provider my-mail knows.
+        // The server leads into this network: its settings, and no button for a provider Asya Mail knows.
         host.messages.signInAccount = ""
         host.messages.signInText = "Fastmail's server leads into the network you are in. Asya Mail tries again by itself. No password was sent."
         verify(bar.visible)

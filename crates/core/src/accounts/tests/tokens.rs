@@ -4,9 +4,9 @@
 
 use std::time::Duration;
 
-use my_mail_auth::CredentialStoreError;
-use my_mail_graph::{AccessTokens, TokenProblem};
-use my_mail_model::AccountId;
+use asya_mail_auth::CredentialStoreError;
+use asya_mail_graph::{AccessTokens, TokenProblem};
+use asya_mail_model::AccountId;
 
 use super::changing::until;
 use super::support::{Bench, Op, Person, Refresh, unavailable};

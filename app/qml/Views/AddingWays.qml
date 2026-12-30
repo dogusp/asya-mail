@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What each way to connect Gmail brings (DESIGN §3.33): rows of 30, 13 px, a check or "–" under "App password"
 // and "Own client". Where the words would have too little room beside the two (large text), the ways stand below

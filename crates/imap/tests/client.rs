@@ -8,12 +8,12 @@ mod common;
 use std::sync::Arc;
 use std::time::Duration;
 
-use common::{BARE, EVERYTHING, Fake, PASSWORD, PLAIN, Passwords, Trick, at, inbox, named};
-use my_mail_imap::{
+use asya_mail_imap::{
     CredentialProblem, CredentialUnavailable, Credentials, ErrorKind, IdleEnd, IdlePeriod,
     ImapError, WatchEnd,
 };
-use my_mail_net::Credential;
+use asya_mail_net::Credential;
+use common::{BARE, EVERYTHING, Fake, PASSWORD, PLAIN, Passwords, Trick, at, inbox, named};
 use tokio::sync::oneshot;
 use tokio::time::timeout;
 

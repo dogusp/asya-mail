@@ -4,7 +4,7 @@
 //! A later change that was never asked is still free to be written anew: it gets the kept text the event has now, the id the
 //! server gave what was new, and the new name of the occurrence it means.
 
-use my_mail_model::{
+use asya_mail_model::{
     CalendarOutcome, CalendarWork, ContactOutcome, DraftId, EventNews, EventOutcome, EventSaved,
     EventWork, ItemChangeId, MoveOutcome, Moved, OccurrenceKey, RemoteId, Timestamp, Told,
 };
@@ -34,7 +34,7 @@ pub const BOTH_STAY: &str = "both_stay";
 /// Occurrences that were called off would come back. Which ones stands behind it ([`would_come_back`]).
 pub const WOULD_COME_BACK: &str = "would_come_back";
 
-/// The occurrences that would come back, when that is why a change stopped. None are named where an older my-mail wrote it.
+/// The occurrences that would come back, when that is why a change stopped. None are named where an older Asya Mail wrote it.
 #[must_use]
 pub fn would_come_back(problem: &str) -> Option<Vec<OccurrenceKey>> {
     let rest = problem.strip_prefix(WOULD_COME_BACK)?;
@@ -80,9 +80,9 @@ pub struct ItemNotice {
     /// Its number.
     pub id: i64,
     /// The account.
-    pub account: my_mail_model::AccountId,
+    pub account: asya_mail_model::AccountId,
     /// The event, while there is one.
-    pub event: Option<my_mail_model::EventId>,
+    pub event: Option<asya_mail_model::EventId>,
     /// What, in the core's words.
     pub what: String,
     /// Since when.
@@ -107,7 +107,7 @@ pub enum ItemEnd {
 impl Store {
     /// Stores how a change ended. `notice` is what has to be said or done about it afterwards (a mail to the guests, what was lost
     /// in a cut); it is stored in the same transaction, so that a crash does not lose it. So is the mail with the user's answer to a
-    /// meeting ([`Store::take_meeting`]), put into the outbox when the server leaves that to my-mail.
+    /// meeting ([`Store::take_meeting`]), put into the outbox when the server leaves that to Asya Mail.
     ///
     /// # Errors
     ///
@@ -125,7 +125,7 @@ impl Store {
     }
 
     /// As [`Store::item_change_done`], with the `mails` that tell the guests what the server doesn't: the outcome and they are stored
-    /// together or not at all. So a change whose outcome is known has its mails in the outbox, once, however often my-mail stops on the
+    /// together or not at all. So a change whose outcome is known has its mails in the outbox, once, however often Asya Mail stops on the
     /// way. When the change was not on its way there is none, as they were queued with its outcome before.
     ///
     /// The mails that were queued are returned with how it ended.
@@ -297,7 +297,7 @@ fn found(db: Db<'_>, change: &ChangeRow) -> Result<Found, StoreError> {
             let usual = rows::calendar(db, row.calendar)?
                 .map(|calendar| calendar.record.usual_reminders)
                 .unwrap_or_default();
-            let after = my_mail_model::EventRecord {
+            let after = asya_mail_model::EventRecord {
                 moments: text.moments,
                 ..text.with(wish, &usual)
             };
@@ -552,7 +552,7 @@ fn shown_name(db: Db<'_>, root: i64, part: &EventRow) -> Result<Option<Occurrenc
     )?;
     Ok(there.and_then(|(all_day, starts)| {
         if all_day {
-            my_mail_model::Day::from_epoch_days(starts).map(OccurrenceKey::Day)
+            asya_mail_model::Day::from_epoch_days(starts).map(OccurrenceKey::Day)
         } else {
             OccurrenceKey::at(Timestamp::from_unix_millis(starts))
         }

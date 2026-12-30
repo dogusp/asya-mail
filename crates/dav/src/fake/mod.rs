@@ -25,10 +25,10 @@ use std::net::Ipv4Addr;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
+use asya_mail_ical::{Address, Calendar};
+use asya_mail_net::Credential;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use my_mail_ical::{Address, Calendar};
-use my_mail_net::Credential;
 use tokio::net::TcpListener;
 use tokio::task::JoinSet;
 
@@ -361,7 +361,7 @@ impl FakeDav {
         self.client_within(service, password, limits).await
     }
 
-    /// A client that waits for an answer as long as my-mail does, for tests in which none is late: on a busy computer five
+    /// A client that waits for an answer as long as Asya Mail does, for tests in which none is late: on a busy computer five
     /// seconds can pass before an answer comes.
     pub async fn patient_client(&self, kind: Kind) -> Dav {
         let limits = Limits {
@@ -1329,7 +1329,7 @@ impl State {
             calendar
                 .iter()
                 .flat_map(|calendar| &calendar.series)
-                .flat_map(my_mail_ical::Series::events)
+                .flat_map(asya_mail_ical::Series::events)
                 .flat_map(|event| {
                     event
                         .component()

@@ -1,8 +1,8 @@
-//! Accounts: a mailbox the user added, who it belongs to at the provider, and how my-mail signs in
+//! Accounts: a mailbox the user added, who it belongs to at the provider, and how Asya Mail signs in
 //! to it.
 //!
 //! An account carries no secret. Its refresh token or password lives in the system keyring, filed under the
-//! account's [`Identity`], not under my-mail's own [`AccountId`]; access tokens live only in memory.
+//! account's [`Identity`], not under Asya Mail's own [`AccountId`]; access tokens live only in memory.
 //!
 //! Account types name people, so their `Debug` output leaves out the address and the display name:
 //! nothing that formats an account for a log can leak who it is.
@@ -87,7 +87,7 @@ impl AccountKind {
         matches!(self, Self::WorkOrSchool | Self::Personal)
     }
 
-    /// Whether my-mail can have the server answer while the user is away: at Microsoft so far.
+    /// Whether Asya Mail can have the server answer while the user is away: at Microsoft so far.
     #[must_use]
     pub const fn has_automatic_replies(self) -> bool {
         self.is_microsoft()
@@ -105,8 +105,8 @@ impl AccountKind {
 /// of its tokens.
 ///
 /// It is the account's identity across sign-ins: the address of a mailbox can change, this pair
-/// cannot. my-mail holds each identity at most once, so signing in again to an account that is
-/// already there is recognised ("This account is already in my-mail") by this key, and the
+/// cannot. Asya Mail holds each identity at most once, so signing in again to an account that is
+/// already there is recognised ("This account is already in asya-mail") by this key, and the
 /// account's refresh token is filed in the keyring under it ([`IdentityKey::keyring_key`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct IdentityKey {
@@ -133,11 +133,11 @@ impl IdentityKey {
 }
 
 /// The Entra app registration an account at Microsoft signs in through. It says nothing for the others, which have
-/// [`Self::MyMail`].
+/// [`Self::AsyaMail`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum AppRegistration {
-    /// my-mail's own multi-tenant registration, the one in the source.
-    MyMail,
+    /// Asya Mail's own multi-tenant registration, the one in the source.
+    AsyaMail,
     /// A registration the account's organisation made in its own directory, for organisations
     /// that do not approve ours. Sign-in and token refresh use this client id and the
     /// organisation's directory instead of ours and `common`.
@@ -242,7 +242,7 @@ impl NewAccess {
     }
 }
 
-/// An account as sign-in hands it over, before my-mail has filed it: everything but the id, the
+/// An account as sign-in hands it over, before Asya Mail has filed it: everything but the id, the
 /// time it was added and its place in the list, which the store assigns. It is filed all at once, so no
 /// account is ever there without its servers. Its kind is not given:
 /// it follows from the identity ([`NewAccount::kind`]), so no account can claim the wrong one.
@@ -306,10 +306,10 @@ impl fmt::Debug for NewAccount {
     }
 }
 
-/// An account my-mail holds.
+/// An account Asya Mail holds.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Account {
-    /// my-mail's own id for it.
+    /// Asya Mail's own id for it.
     pub id: AccountId,
     /// Who the account is at its provider.
     pub identity: Identity,
@@ -328,7 +328,7 @@ pub struct Account {
     pub position: u32,
     /// The user removed it and the removal is not final yet: the interface hides it, and Undo
     /// can still bring it back. It is deleted for good (its row and its keyring entry) when the
-    /// undo window ends, when my-mail quits, or at the next start if my-mail ended before.
+    /// undo window ends, when Asya Mail quits, or at the next start if Asya Mail ended before.
     pub removal_pending: bool,
 }
 
@@ -384,7 +384,7 @@ mod tests {
             .into(),
             address: "someone@example.com".parse().unwrap(),
             display_name: DisplayName::new(display_name),
-            registration: AppRegistration::MyMail,
+            registration: AppRegistration::AsyaMail,
             access: MailAccess::Graph,
             added_at: Timestamp::from_unix_millis(0),
             position: 0,
@@ -423,7 +423,7 @@ mod tests {
             work,
             "someone@example.com".parse().unwrap(),
             DisplayName::new("Someone"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         );
         assert_eq!(new.kind(), AccountKind::WorkOrSchool);
     }

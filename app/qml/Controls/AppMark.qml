@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The app's own mark (DESIGN §2.11): a letter coming out of its envelope, on a tile in the accent. The drawing
 // of the package's icon (packaging/flatpak), in the colours of the theme and of the accent chosen.

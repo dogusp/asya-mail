@@ -5,7 +5,7 @@
 
 use std::num::NonZeroU16;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Capabilities, DavOrigin, DavServer, DavServers, MailAccess, ParseIdentityError,
 };
 use rusqlite::params;
@@ -72,7 +72,7 @@ fn server(db: Db<'_>, account: &str, service: &str) -> Result<Option<DavServer>,
 }
 
 /// Whether `servers` has one that is the mail server and is let into the user's own network, though somebody on the network named
-/// that mail server, or nobody knows who did: a domain could lead my-mail there with its word.
+/// that mail server, or nobody knows who did: a domain could lead Asya Mail there with its word.
 fn is_trusted_too_much(
     db: Db<'_>,
     account: AccountId,
@@ -338,7 +338,7 @@ mod tests {
     use super::*;
     use crate::providers::tests::{mailbox, some_servers};
     use crate::testing::{add_account, database, path};
-    use my_mail_model::Origin;
+    use asya_mail_model::Origin;
 
     fn dav(address: &str, login: &str, origin: DavOrigin) -> DavServer {
         DavServer::new(address, login, origin).unwrap()
@@ -524,7 +524,7 @@ mod tests {
     }
 
     #[test]
-    fn a_server_my_mail_never_wrote_is_an_error() {
+    fn a_server_asya_mail_never_wrote_is_an_error() {
         for (table, column, value, by_table) in [
             (TABLE, "address", "'http://cal.example.com/'", true),
             (TABLE, "address", "'https://cal.example.com/?key=1'", true),

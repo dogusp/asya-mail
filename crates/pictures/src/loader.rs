@@ -8,7 +8,7 @@ use tokio::sync::oneshot;
 use tokio::task::AbortHandle;
 
 use crate::fetch::{FetchError, Fetcher};
-use my_mail_sanitize::Picture;
+use asya_mail_sanitize::Picture;
 
 /// The loader's thread could not be started.
 #[derive(Debug, thiserror::Error)]
@@ -86,7 +86,7 @@ fn start() -> Result<Worker, LoaderError> {
     let handle = runtime.handle().clone();
     let (alive, ended) = oneshot::channel::<()>();
     thread::Builder::new()
-        .name("my-mail-pictures".to_owned())
+        .name("asya-mail-pictures".to_owned())
         .spawn(move || {
             // It ends when the loader is dropped; either result says so.
             let _ = runtime.block_on(ended);

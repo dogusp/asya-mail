@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A time that can be typed (DESIGN §3.13): 62 × 32, `window` fill, 13 px. It says every change with
 // `typed`; the core reads it ("8", "0800" and "8:00" are one time) and `value` is that time as the

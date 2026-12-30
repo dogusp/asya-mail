@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The contacts as the third place: the left pane, the list, the person or group, and the keys of §4.5 (DESIGN §3.37, §3.44).

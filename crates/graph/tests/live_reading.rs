@@ -1,12 +1,12 @@
 //! Live tests of reading and meetings against the real Microsoft Graph with the test accounts
-//! (the `testing` skill). `#[ignore]`d, and run only with `MY_MAIL_LIVE=1`:
+//! (the `testing` skill). `#[ignore]`d, and run only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live_reading -- --ignored
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live_reading -- --ignored
 //! ```
 //!
 //! Each makes what it needs (a draft with attachments, events of its own calendar, an invitation
-//! from the work account to the personal one), all named `my-mail live test …`, and deletes it
+//! from the work account to the personal one), all named `asya-mail live test …`, and deletes it
 //! again; leftovers of a crashed run are deleted first.
 
 #![allow(
@@ -22,14 +22,14 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use live_support::{Live, PREFIX, Raw, client, live, session, unique};
-use my_mail_auth::LiveTestSlot;
-use my_mail_graph::{
+use asya_mail_auth::LiveTestSlot;
+use asya_mail_graph::{
     AttachedItem, AttachmentKind, BodyContent, CalendarDate, CalendarEvent, DownloadError,
     ErrorKind, EventKind, GraphClient, GraphError, MeetingAnswer, MeetingMessageKind, MeetingReply,
     MeetingState, MeetingTime, MessageId, ResponseState, TimeSpan, conflicts,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use live_support::{Live, PREFIX, Raw, client, live, session, unique};
 use serde_json::{Value, json};
 
 const HOUR: i64 = 3_600_000;
@@ -507,7 +507,7 @@ async fn delete_mail_about(raw: &Raw, subject: &str) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_reading_work() {
     if live() {
         reading(LiveTestSlot::Work).await;
@@ -515,7 +515,7 @@ async fn live_reading_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_reading_personal() {
     if live() {
         reading(LiveTestSlot::Personal).await;
@@ -523,7 +523,7 @@ async fn live_reading_personal() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_calendar_work() {
     if live() {
         calendar(LiveTestSlot::Work).await;
@@ -531,7 +531,7 @@ async fn live_calendar_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_calendar_personal() {
     if live() {
         calendar(LiveTestSlot::Personal).await;
@@ -539,7 +539,7 @@ async fn live_calendar_personal() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and both test accounts (live-sign-in work and personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and both test accounts (live-sign-in work and personal)"]
 async fn live_invitation_from_work_to_personal() {
     if live() {
         invitation().await;

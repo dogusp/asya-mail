@@ -5,9 +5,9 @@
 
 use std::time::Duration;
 
-use my_mail_model::{ContactOutcome, Timestamp};
-use my_mail_provider::contacts::{Attempt, ContactError, ContactRefusal};
-use my_mail_store::CHANGED_ELSEWHERE;
+use asya_mail_model::{ContactOutcome, Timestamp};
+use asya_mail_provider::contacts::{Attempt, ContactError, ContactRefusal};
+use asya_mail_store::CHANGED_ELSEWHERE;
 
 use crate::calendars::ending::{self as calendars, Fault};
 use crate::status::ProblemKind;
@@ -102,8 +102,8 @@ pub(super) fn ending(attempt: Attempt, answer: Result<ContactOutcome, &ContactEr
 
 #[cfg(test)]
 mod tests {
-    use my_mail_dav::{DavError, Network};
-    use my_mail_model::ContactField;
+    use asya_mail_dav::{DavError, Network};
+    use asya_mail_model::ContactField;
 
     use super::*;
 

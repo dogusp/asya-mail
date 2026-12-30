@@ -12,9 +12,11 @@
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 
-use my_mail_imap::{Acted, Connection, FolderRef, GmailLabel, ImapError, MailboxName, Uid, UidSet};
-use my_mail_model::{FailureReason, Place, Places, ServerId};
-use my_mail_store::{Answer, DeletionResult, DeletionWork, Send, Sent};
+use asya_mail_imap::{
+    Acted, Connection, FolderRef, GmailLabel, ImapError, MailboxName, Uid, UidSet,
+};
+use asya_mail_model::{FailureReason, Place, Places, ServerId};
+use asya_mail_store::{Answer, DeletionResult, DeletionWork, Send, Sent};
 
 use super::act::{
     Doomed, Identity, Of, Progress, Verdict, note_fault, read_doomed, settle_deleted, sort_doomed,
@@ -223,7 +225,7 @@ impl ImapMailbox {
         self.known().moving.insert(before, moving);
     }
 
-    /// Goes on with deletions that an earlier try began, also one before my-mail was started again: what that brought into the bin goes from there.
+    /// Goes on with deletions that an earlier try began, also one before Asya Mail was started again: what that brought into the bin goes from there.
     /// Gives those that are where they were, or were never begun.
     ///
     /// **A message that is not where it was is only gone when it is not in the bin either.** One that somebody took out of there stays.
@@ -389,7 +391,7 @@ impl ImapMailbox {
         let (work, missing): (Vec<_>, Vec<_>) = work
             .into_iter()
             .partition(|(uid, _)| answers.contains_key(uid) || unreadable.contains(*uid));
-        let may_go = |seen: &my_mail_store::SeenIn, there: &Answer| {
+        let may_go = |seen: &asya_mail_store::SeenIn, there: &Answer| {
             let Answer::There(_, place) = there else {
                 return false;
             };
@@ -493,7 +495,7 @@ impl ImapMailbox {
         }
     }
 
-    /// Deletes messages for good that my-mail put into the bin for that, each named as it was before.
+    /// Deletes messages for good that Asya Mail put into the bin for that, each named as it was before.
     async fn delete_binned(
         &self,
         connection: &mut Connection,

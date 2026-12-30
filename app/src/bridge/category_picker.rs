@@ -3,11 +3,11 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::CategoryProblem;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant, QVector,
 };
-use my_mail_core::CategoryProblem;
 
 use super::acting::{self, Acting};
 use super::actions_text::act;
@@ -212,7 +212,7 @@ pub struct CategoryPickerRust {
 
 impl Default for CategoryPickerRust {
     fn default() -> Self {
-        let colours = my_mail_core::CATEGORY_COLOURS
+        let colours = asya_mail_core::CATEGORY_COLOURS
             .iter()
             .map(|(id, name, _)| object([("colour", text(id)), ("name", text(name))]));
         Self {

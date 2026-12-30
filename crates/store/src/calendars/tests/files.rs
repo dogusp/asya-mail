@@ -1,6 +1,6 @@
 //! The copies of files that go with events: whose they are, and when they go.
 
-use my_mail_model::{
+use asya_mail_model::{
     EventDraft, EventSeen, EventWish, EventWork, FilesWish, ItemChangeId, NewEventFile,
     OccurrenceTime, Timestamp,
 };
@@ -123,7 +123,7 @@ async fn a_draft_that_cannot_be_kept_leaves_no_copy() {
     let copied = copy(&world, "one");
     let name = copied.stored().to_owned();
     let row = EventDraftRow {
-        account: my_mail_model::AccountId::random(),
+        account: asya_mail_model::AccountId::random(),
         ..row(&world, None, &[&name])
     };
     let kept = world.store.keep_event_draft_with(row, vec![copied]).await;

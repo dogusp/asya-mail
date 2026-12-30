@@ -25,9 +25,9 @@ pub mod qobject {
         type QSizeF = cxx_qt_lib::QSizeF;
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/desktop.h");
+        include!("asya-mail/shims/desktop.h");
 
         /// See there.
         ///

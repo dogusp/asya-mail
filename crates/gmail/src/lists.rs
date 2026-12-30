@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::Value;
 use url::Url;
 
@@ -427,7 +427,7 @@ impl<T: AccessTokens> GmailClient<T> {
     /// per five hundred. The lists are read at least twice, until a reading adds nothing and no
     /// message left one meanwhile; what any of them had counts.
     ///
-    /// With `since`, only messages after that moment (my-mail keeps a few months). Compare only
+    /// With `since`, only messages after that moment (Asya Mail keeps a few months). Compare only
     /// stored messages that are newer: an older one is not in the inventory and would be looked at
     /// for nothing.
     ///

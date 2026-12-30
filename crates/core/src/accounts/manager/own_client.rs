@@ -8,7 +8,7 @@
 //! 4. The new sign-in is written into the keyring, noted as one to go, and the database changes everything in one transaction, the notes
 //!    too ([`switch`]).
 //!
-//! **Until that transaction the account is the old one, and after it the new one, whole**: at every other moment my-mail can be stopped, and
+//! **Until that transaction the account is the old one, and after it the new one, whole**: at every other moment Asya Mail can be stopped, and
 //! what is noted in the database says which of the two entries of the keyring goes at the next start. The app password's entry is not
 //! touched before.
 //!
@@ -24,17 +24,17 @@ use std::fmt;
 use std::sync::{Arc, PoisonError};
 use std::time::Duration;
 
-use my_mail_auth::{Ask, CredentialStoreError, RefreshToken};
-use my_mail_discover::{Address, Provider};
-use my_mail_gmail::GmailClient;
-use my_mail_gmail::sign_in::{GoogleAccount, GoogleSession, GoogleTokenStore, SignInError};
-use my_mail_imap::{CredentialUnavailable, Credentials, ImapClient};
-use my_mail_model::{AccountId, EmailAddress, Identity, ServerId};
-use my_mail_net::Credential;
-use my_mail_provider::gmail::{AnyTokens, GmailMailbox};
-use my_mail_provider::imap::{AnyCredentials, AtGmail, ImapMailbox};
-use my_mail_provider::{ErrorKind, ProviderError};
-use my_mail_store::{
+use asya_mail_auth::{Ask, CredentialStoreError, RefreshToken};
+use asya_mail_discover::{Address, Provider};
+use asya_mail_gmail::GmailClient;
+use asya_mail_gmail::sign_in::{GoogleAccount, GoogleSession, GoogleTokenStore, SignInError};
+use asya_mail_imap::{CredentialUnavailable, Credentials, ImapClient};
+use asya_mail_model::{AccountId, EmailAddress, Identity, ServerId};
+use asya_mail_net::Credential;
+use asya_mail_provider::gmail::{AnyTokens, GmailMailbox};
+use asya_mail_provider::imap::{AnyCredentials, AtGmail, ImapMailbox};
+use asya_mail_provider::{ErrorKind, ProviderError};
+use asya_mail_store::{
     IdsAtGmail, NotYet, OwnClient as ForTheStore, OwnClientNeeds, OwnClientResult, StoreError,
 };
 use tokio::sync::watch;
@@ -502,7 +502,7 @@ impl<R: Records, V: Vault, B: Browser> Manager<R, V, B> {
         self.flow = Flow::Adding(adding);
     }
 
-    /// "Your other calendars leave my-mail".
+    /// "Your other calendars leave asya-mail".
     fn ask_about_others(&mut self, adding: &mut Adding, leaving: Leaving) {
         adding.own.asked = Some(leaving.clone());
         adding.card = Card::OthersLeave;

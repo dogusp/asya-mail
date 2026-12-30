@@ -96,7 +96,7 @@ pub(super) fn crash_quietly() -> io::Result<()> {
 
 /// Closes a file, socket or pipe by its number, if it is open.
 ///
-/// Only [`begin`](super::begin) calls it, as the first thing of the process: what is closed was left open by my-mail or by
+/// Only [`begin`](super::begin) calls it, as the first thing of the process: what is closed was left open by Asya Mail or by
 /// a library in it.
 pub(super) fn close(number: RawFd) {
     // SAFETY: no value in this process owns the number: it is none of the standard handles, `helper::run` asks its

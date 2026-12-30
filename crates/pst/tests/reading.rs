@@ -7,12 +7,12 @@ mod support;
 
 use std::io::Cursor;
 
-use maker::{
-    CODINGS, Coding, File, Folder, LAYOUTS, Layout, ROOT, TOP, Val, entry_id, props, text,
-};
-use my_mail_pst::{
+use asya_mail_pst::{
     Contents, FolderId, FolderKind, ItemKind, LeftOut, MessageError, MessageId, Options, Pst,
     PstError, Role,
+};
+use maker::{
+    CODINGS, Coding, File, Folder, LAYOUTS, Layout, ROOT, TOP, Val, entry_id, props, text,
 };
 use support::{DAY, Open, all, mail, next, open, read, written};
 
@@ -432,8 +432,8 @@ fn an_output_that_fails_is_told() {
             Ok(())
         }
     }
-    impl my_mail_pst::Output for Full {
-        fn patch(&mut self, _: my_mail_pst::Patch<'_>) -> std::io::Result<()> {
+    impl asya_mail_pst::Output for Full {
+        fn patch(&mut self, _: asya_mail_pst::Patch<'_>) -> std::io::Result<()> {
             Ok(())
         }
     }
@@ -486,11 +486,11 @@ fn nothing_private_is_in_the_debug_output() {
 fn the_numbers_of_the_maker_are_those_of_the_format() {
     assert_eq!(ROOT, 0x122);
     assert_eq!(TOP & 0x1f, 2);
-    assert!(!my_mail_pst::is_in_use(&std::io::Error::from_raw_os_error(
-        2
-    )));
+    assert!(!asya_mail_pst::is_in_use(
+        &std::io::Error::from_raw_os_error(2)
+    ));
     assert_eq!(
-        my_mail_pst::is_in_use(&std::io::Error::from_raw_os_error(32)),
+        asya_mail_pst::is_in_use(&std::io::Error::from_raw_os_error(32)),
         cfg!(windows)
     );
 }

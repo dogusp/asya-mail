@@ -1,4 +1,4 @@
-use my_mail_core::keys::{KeyOver, KeyPlace, Looked, OfferedKey, PlaceTrouble};
+use asya_mail_core::keys::{KeyOver, KeyPlace, Looked, OfferedKey, PlaceTrouble};
 
 use super::super::when::tests::{NOW, calendar};
 use super::*;

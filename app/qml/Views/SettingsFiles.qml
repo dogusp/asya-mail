@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → Import and export (DESIGN §3.43): mail, calendars and contacts from files and into files, and what runs or was done before. The core has all of it (`MailFiles`,
 // ARCHITECTURE §9.16); the steps are in a dialog of the window (`FilesDialog`).

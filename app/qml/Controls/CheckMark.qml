@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The box of a check box (DESIGN §3.12): 16 px, radius 4, a 1.4 px `muted` outline while off;
 // `controlOn` with an `accentOn` tick when on, or a dash when only some of several things have it.

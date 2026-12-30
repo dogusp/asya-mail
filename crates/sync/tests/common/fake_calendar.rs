@@ -2,14 +2,14 @@
 //! series with exceptions, the mails Exchange would send, delta rounds, others' free times, reminders.
 //!
 //! As Microsoft's pages say (`calendar-*`, `event-*`, `user-reminderview`, `delta-query-events`, read
-//! 2026-12-23). Where they are silent, it does what makes my-mail's work hardest: meetings of a series come
+//! 2026-12-23). Where they are silent, it does what makes Asya Mail's work hardest: meetings of a series come
 //! bare in a delta round, everything that changes an event changes its `changeKey`, and a repeated
 //! `transactionId` answers with the event there is. It counts series out day by day, in its own way, so that it
 //! checks the client's counting instead of repeating it.
 
 use std::collections::{BTreeMap, HashMap, VecDeque};
 
-use my_mail_graph::{CalendarDate, WallTime, Weekday, Zone};
+use asya_mail_graph::{CalendarDate, WallTime, Weekday, Zone};
 use serde_json::{Map, Value, json};
 use wiremock::{Request, ResponseTemplate};
 
@@ -253,7 +253,7 @@ fn day_text(day: CalendarDate) -> String {
 }
 
 fn utc(at: i64) -> Value {
-    let time = WallTime::utc(my_mail_model::Timestamp::from_unix_millis(at));
+    let time = WallTime::utc(asya_mail_model::Timestamp::from_unix_millis(at));
     json!({"dateTime": format!("{}.0000000", time.local()), "timeZone": "UTC"})
 }
 
@@ -1593,7 +1593,7 @@ impl State {
 
     fn change_calendar(&mut self, method: &str, parts: &[&str], body: &Value) -> Answer {
         if parts == ["findMeetingTimes"] {
-            // It needs a permission my-mail does not ask for.
+            // It needs a permission Asya Mail does not ask for.
             return refused(403, "ErrorAccessDenied");
         }
         let book = self.book.as_mut().unwrap();

@@ -1,15 +1,15 @@
 //! Calendars and contacts beside the mail, from servers that fail at will.
 
-use my_mail_ical::{Calendar, CardVersion, Contact};
-use my_mail_import::items::Shelf;
-use my_mail_model::{
+use asya_mail_ical::{Calendar, CardVersion, Contact};
+use asya_mail_import::items::Shelf;
+use asya_mail_model::{
     CalendarRecord, CalendarRights, Changeable, ContactPlaceRecord, ContactRights, EventKind,
     EventNews, EventRecord, EventTime, Kept, MoveCall, NewItemKey, Online, PlaceName, Privacy,
     Reminders, RemoteCalendar, ShowAs, StoredEvent, Telling,
 };
-use my_mail_provider::calendar::{SaveLoss, SavedEvent, SavedEvents};
-use my_mail_provider::contacts::{ContactLoss, SavedContact, SavedContacts};
-use my_mail_store::{
+use asya_mail_provider::calendar::{SaveLoss, SavedEvent, SavedEvents};
+use asya_mail_provider::contacts::{ContactLoss, SavedContact, SavedContacts};
+use asya_mail_store::{
     ExportChoice, ExportPlace, ExportShelfState, FileText, ItemCall, ItemsAdded, NewItemChange,
     SavedShelf,
 };
@@ -261,7 +261,7 @@ impl Bench {
         self.closed().await;
     }
 
-    async fn shelf_rows(&self) -> Vec<my_mail_store::ExportShelf> {
+    async fn shelf_rows(&self) -> Vec<asya_mail_store::ExportShelf> {
         let export = self.store.exports().await.unwrap()[0].id;
         self.store.export_shelves(export).await.unwrap()
     }
@@ -435,7 +435,7 @@ async fn only_what_is_chosen_is_saved_and_mail_need_not_be() {
     assert_eq!(bench.saved(), holidays.into());
 }
 
-/// my-mail ends at every question, once kindly and once not: every file is there once and whole, and nothing of its own names is left.
+/// Asya Mail ends at every question, once kindly and once not: every file is there once and whole, and nothing of its own names is left.
 #[tokio::test]
 async fn ended_at_any_question_every_file_is_there_once() {
     for is_kind in [true, false] {
@@ -478,7 +478,7 @@ async fn ended_at_any_question_every_file_is_there_once() {
     }
 }
 
-/// The file was whole, or had its name already, and my-mail ended before that was written down; or somebody took it away.
+/// The file was whole, or had its name already, and Asya Mail ended before that was written down; or somebody took it away.
 #[tokio::test]
 async fn a_whole_file_gets_its_name_once() {
     for (has_part, has_name) in [(true, false), (true, true), (false, true), (false, false)] {
@@ -512,7 +512,7 @@ async fn a_whole_file_gets_its_name_once() {
             ..SavedShelf::default()
         };
         assert!(store.export_shelf_ready(export, 1, saved).await.unwrap());
-        let part = place.join(".my-mail-shelf-1.part");
+        let part = place.join(".asya-mail-shelf-1.part");
         if has_part {
             fs::write(&part, &text).unwrap();
         }

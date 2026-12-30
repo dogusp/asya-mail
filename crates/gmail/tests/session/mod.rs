@@ -5,8 +5,8 @@
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_auth::RefreshToken;
-use my_mail_gmail::sign_in::{GoogleAccount, GoogleTokenStore};
+use asya_mail_auth::RefreshToken;
+use asya_mail_gmail::sign_in::{GoogleAccount, GoogleTokenStore};
 
 /// The fake's account.
 pub(crate) fn account() -> GoogleAccount {

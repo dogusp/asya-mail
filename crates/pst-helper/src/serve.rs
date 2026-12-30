@@ -5,19 +5,19 @@ use std::io::{self, Read, Seek, Write};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use my_mail_confine::helper::{self, Input, Output, Serve};
-use my_mail_model::Timestamp;
-use my_mail_pst::{
+use asya_mail_confine::helper::{self, Input, Output, Serve};
+use asya_mail_model::Timestamp;
+use asya_mail_pst::{
     Contents, FolderId, Limits, Loss, MessageError, MessageId, Options, Patch, Pst, PstError, Step,
     Written,
 };
 
 use crate::protocol::{Answer, Entry, FOLDERS, LOSSES, MOST_ENTRIES, NotRead, NotWritten, Request};
 
-/// After this long a list is sent as far as it is, so that my-mail can show how far it is and can stop.
+/// After this long a list is sent as far as it is, so that Asya Mail can show how far it is and can stop.
 const LIST_TIME: Duration = Duration::from_secs(1);
 
-/// The program `my-mail-pst`, all of it: locks the process in, and answers until my-mail closes the channel.
+/// The program `asya-mail-pst`, all of it: locks the process in, and answers until Asya Mail closes the channel.
 pub fn run() -> ExitCode {
     helper::run(|file: Option<File>| Reader::new(file))
 }
@@ -36,7 +36,7 @@ impl<R: Read + Seek> Reader<R> {
     }
 
     fn open(&mut self, options: Options) -> Result<Answer, PstError> {
-        // my-mail always hands a file over, and asks once.
+        // Asya Mail always hands a file over, and asks once.
         let file = self.file.take().ok_or_else(no_file)?;
         let pst = Pst::open(file, options)?;
         let about = pst.about();
@@ -258,7 +258,7 @@ impl Write for Sender<'_, '_> {
     }
 }
 
-impl my_mail_pst::Output for Sender<'_, '_> {
+impl asya_mail_pst::Output for Sender<'_, '_> {
     fn patch(&mut self, patch: Patch<'_>) -> io::Result<()> {
         self.0.answer(&Answer::Patch {
             at: patch.at,
@@ -270,7 +270,7 @@ impl my_mail_pst::Output for Sender<'_, '_> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_pst::ItemKind;
+    use asya_mail_pst::ItemKind;
 
     use super::*;
 
@@ -285,7 +285,7 @@ mod tests {
             if id > 10 {
                 return last();
             }
-            Ok(Step::Message(my_mail_pst::Entry {
+            Ok(Step::Message(asya_mail_pst::Entry {
                 id: MessageId::from_number(id),
                 subject: None,
                 date: None,

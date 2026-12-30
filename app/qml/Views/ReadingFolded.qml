@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // An older message of a conversation, folded to one line (DESIGN §3.1): avatar, name, the beginning
 // of its text and the time. A press, Enter, Space or Right opens it.

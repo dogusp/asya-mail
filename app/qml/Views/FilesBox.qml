@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One of the two things to do on Import and export (DESIGN §3.43): a sign, what it is in 500, what it does, and its buttons under the words, so
 // that they fit at every width.

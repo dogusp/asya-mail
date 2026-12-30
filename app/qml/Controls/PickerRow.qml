@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A row of a picker or of the palette (DESIGN §3.13, §3.4): an icon (or `leading` in its place),
 // the name with its found letters in 600, a grey note after it ("in Projects"), and at the far edge

@@ -1,4 +1,4 @@
-//! macOS: the running my-mail holds a lock in its folder, which is the user's alone, and listens at a socket beside it.
+//! macOS: the running Asya Mail holds a lock in its folder, which is the user's alone, and listens at a socket beside it.
 //!
 //! The system itself starts a program in a bundle once and gives it links as events, which the application hands on
 //! ([`AppCommand::LinkArrived`](crate::AppCommand::LinkArrived)). This is for the starts it does not see: from a
@@ -9,8 +9,8 @@ use std::io::{self, ErrorKind};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use my_mail_system::folders;
-use my_mail_system::private::{self, Readers};
+use asya_mail_system::folders;
+use asya_mail_system::private::{self, Readers};
 use tokio::net::{UnixListener, UnixStream};
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
@@ -19,7 +19,7 @@ use super::super::Input;
 use super::{Arrived, Claimed, words};
 use crate::accounts::Bus;
 
-/// How long the running my-mail has to answer, and a caller to speak.
+/// How long the running Asya Mail has to answer, and a caller to speak.
 const PATIENCE: Duration = Duration::from_secs(5);
 
 /// How long one that is just starting or ending is waited for.
@@ -28,7 +28,7 @@ const PAUSE: Duration = Duration::from_millis(100);
 /// How often the lock is tried when the other one goes away meanwhile.
 const TRIES: u32 = 20;
 
-/// Held as long as my-mail runs; the system lets it go however that ends.
+/// Held as long as Asya Mail runs; the system lets it go however that ends.
 const LOCK: &str = "running.lock";
 
 /// Where the running one listens. A name in a socket's address is short on macOS: with the folder's, 103 bytes.
@@ -53,7 +53,7 @@ impl Instance {
     }
 }
 
-/// Becomes the running my-mail, or gives `started_with` to the one that is. The tests give their own folder as `bus`.
+/// Becomes the running Asya Mail, or gives `started_with` to the one that is. The tests give their own folder as `bus`.
 pub(crate) async fn claim(
     bus: &Bus,
     inputs: &mpsc::UnboundedSender<Input>,

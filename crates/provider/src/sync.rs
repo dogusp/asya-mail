@@ -1,14 +1,14 @@
-//! What a mailbox says is new, in my-mail's own types.
+//! What a mailbox says is new, in Asya Mail's own types.
 
 use std::collections::HashMap;
 
-use my_mail_graph as graph;
-pub use my_mail_model::Whereabouts;
-use my_mail_model::{
+use asya_mail_graph as graph;
+pub use asya_mail_model::Whereabouts;
+use asya_mail_model::{
     DeltaCursor, Folder, FolderRole, InternetId, Marks, MessagePatch, References, RemoteMessage,
     ServerId,
 };
-use my_mail_store::{FolderChange, Renumbered};
+use asya_mail_store::{FolderChange, Renumbered};
 
 use crate::error::ProviderError;
 use crate::gmail::ListedLabels;
@@ -83,7 +83,7 @@ pub struct FolderChanges {
     pub left_out: bool,
 }
 
-/// What a page of news is read of. [`Capabilities::sync_scope`](my_mail_model::Capabilities::sync_scope) says which of the two a
+/// What a page of news is read of. [`Capabilities::sync_scope`](asya_mail_model::Capabilities::sync_scope) says which of the two a
 /// mailbox takes, and there is one cursor for each.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PageOf<'a> {
@@ -169,7 +169,7 @@ pub struct Heard {
 }
 
 /// Part of a folder whose messages have other ids than before, for
-/// [`Store::match_renumbered`](my_mail_store::Store::match_renumbered).
+/// [`Store::match_renumbered`](asya_mail_store::Store::match_renumbered).
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct RenumberedPart {
     /// What every id of the folder begins with, in this numbering and any other.

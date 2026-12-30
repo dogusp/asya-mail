@@ -4,8 +4,8 @@
 //! ```no_run
 //! use std::collections::HashMap;
 //!
-//! use my_mail_dav::{Dav, Finder, Found, Kind, Limits, Outcome, Telling};
-//! use my_mail_ical::Calendar;
+//! use asya_mail_dav::{Dav, Finder, Found, Kind, Limits, Outcome, Telling};
+//! use asya_mail_ical::Calendar;
 //!
 //! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
 //! let found = Finder::load().await?.find(Kind::Calendars, "example.org", None).await?;
@@ -14,7 +14,7 @@
 //!     // Only when the user says that these hosts are theirs.
 //!     Found::Confirm(unconfirmed) => unconfirmed.confirmed(),
 //! };
-//! let password = my_mail_net::Credential::password("ann@example.org", "from the field".to_owned().into())?;
+//! let password = asya_mail_net::Credential::password("ann@example.org", "from the field".to_owned().into())?;
 //! let dav = Dav::new(service, password, Limits::default()).await?;
 //! let homes = dav.homes().await?;
 //! for calendar in dav.collections(&homes, &[]).await?.list {

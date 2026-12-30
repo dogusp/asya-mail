@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Where do rules run?" (DESIGN §3.42): a note under the words that ask it.
 PickerPopup {

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What has to be said over an event (the notice of DESIGN §2.16, §3.29): "Were the others told?", with the two ways on. The core writes it
 // (`{ icon, title, text, actions }`); there is nothing here without one.

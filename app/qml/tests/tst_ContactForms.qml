@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // What opens over the contacts: the form, "Groups…", "Add people…" and "Are these the same person?" (DESIGN §3.37, §3.38, §4.5).

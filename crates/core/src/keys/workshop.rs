@@ -1,13 +1,13 @@
-//! What can be done with a private key, in the words of the store. The helper of `my-mail-seal` does it
+//! What can be done with a private key, in the words of the store. The helper of `asya-mail-seal` does it
 //! ([`Helper`](super::locksmith::Helper)); the tests of the rest have one that fails when they want.
 
 use std::time::SystemTime;
 
-use my_mail_confine::Secret;
-use my_mail_model::DisplayName;
-use my_mail_store::{CompanyId, KeyAddress, KeyForm, KeyKind, KeyRef};
+use asya_mail_confine::Secret;
+use asya_mail_model::DisplayName;
+use asya_mail_store::{CompanyId, KeyAddress, KeyForm, KeyKind, KeyRef};
 
-pub use my_mail_seal::passphrase::Easy;
+pub use asya_mail_seal::passphrase::Easy;
 
 /// What is known of a key without its passphrase, or a little more with it.
 #[derive(Clone, PartialEq, Eq)]
@@ -67,7 +67,7 @@ pub(crate) struct Forged {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum LeftOut {
-    /// A part of a key, of a kind my-mail can't use. The number is that of OpenPGP
+    /// A part of a key, of a kind Asya Mail can't use. The number is that of OpenPGP
     /// ([`key_kind_name`](crate::key_kind_name)).
     Part(u8),
     /// A key without its certificate.
@@ -80,7 +80,7 @@ pub enum LeftOut {
 
 /// One key out of a file, or a whole file for S/MIME, which only the helper looks into.
 pub(crate) enum InFile {
-    Pgp(my_mail_seal::pgp::SecretKey),
+    Pgp(asya_mail_seal::pgp::SecretKey),
     Smime(Secret),
 }
 

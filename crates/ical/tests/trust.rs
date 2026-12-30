@@ -9,7 +9,7 @@ use common::berlin;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Answer, Attendee, Calendar, Claim, Delegate, Event, Ignored, Known, Message, Parties,
     SentBy, Series, Update, Verdict,
 };
@@ -70,7 +70,7 @@ fn one(day: u8, lines: &str) -> String {
 fn answers(series: &Series) -> Vec<(String, Answer)> {
     let mut all: Vec<_> = series
         .events()
-        .flat_map(my_mail_ical::Event::attendees)
+        .flat_map(asya_mail_ical::Event::attendees)
         .map(|person| (person.address.email().unwrap(), person.answer))
         .collect();
     all.sort_by_key(|(who, answer)| (who.clone(), *answer as u8));
@@ -546,7 +546,7 @@ fn a_forged_answer_does_not_keep_the_attendee_out() {
     let sent = held
         .to_request("2026-12-05T00:00:00Z".parse().unwrap())
         .to_text();
-    assert!(!sent.contains("X-MY-MAIL"), "{sent}");
+    assert!(!sent.contains("X-ASYA-MAIL"), "{sent}");
 }
 
 /// One occurrence and all from it on are two things: the later word on the one leaves the other.
@@ -566,7 +566,7 @@ fn a_change_of_the_first_leaves_the_later_ones() {
     };
     let title = |day: u8| {
         let time =
-            my_mail_ical::CalendarTime::Utc(format!("2026-12-{day}T10:00:00").parse().unwrap());
+            asya_mail_ical::CalendarTime::Utc(format!("2026-12-{day}T10:00:00").parse().unwrap());
         let id = update.series.id_of(&time, &berlin()).unwrap();
         let instance = update.series.instance(id, &berlin()).unwrap();
         update.series.event_of(instance.source).unwrap().summary()
@@ -1147,14 +1147,14 @@ fn step() -> impl Strategy<Value = Step> {
 /// What an occurrence is, for the user: whether it takes place, its title and its time.
 fn shown(series: &Series, day: u8) -> [String; 3] {
     let time = format!("2026-12-{day}T10:00:00").parse().unwrap();
-    let time = my_mail_ical::CalendarTime::Utc(time);
+    let time = asya_mail_ical::CalendarTime::Utc(time);
     let id = series.id_of(&time, &berlin());
     let found = id.and_then(|id| series.instance(id, &berlin()));
     let event = found
         .as_ref()
         .and_then(|found| series.event_of(found.source));
     match (found, event) {
-        (Some(found), Some(event)) if event.status() != my_mail_ical::Status::Cancelled => [
+        (Some(found), Some(event)) if event.status() != asya_mail_ical::Status::Cancelled => [
             "on".to_owned(),
             event.summary(),
             format!("{:?}", found.time),
@@ -1375,9 +1375,9 @@ fn an_old_mail_stays_old_after_a_forged_one() {
     ]);
     // Nobody is told what we remember.
     let sent = held.to_request("2026-12-10T00:00:00Z".parse().unwrap());
-    assert!(!sent.to_text().contains("X-MY-MAIL"));
+    assert!(!sent.to_text().contains("X-ASYA-MAIL"));
     // And nobody can say it for the organiser.
-    let mark = "X-MY-MAIL-PROVED:20261217T100000Z/99/99980101T000000Z\nX-MY-MAIL-PROVED:-/99/99980101T000000Z";
+    let mark = "X-ASYA-MAIL-PROVED:20261217T100000Z/99/99980101T000000Z\nX-ASYA-MAIL-PROVED:-/99/99980101T000000Z";
     let forged = whole.replace("BEGIN:VEVENT", &format!("BEGIN:VEVENT\n{mark}"));
     let Verdict::Update(update) = judge("REQUEST", &forged, EVIL, None) else {
         panic!("an invitation")

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What has to be said about a whole account or a series, under the view bar (DESIGN §3.28 to §3.30): "Sign in again to keep the
 // calendars of Work up to date. …", with its buttons at the right, or under the words where these would be a narrow column. The

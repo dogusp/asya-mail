@@ -1,7 +1,7 @@
-//! The my-mail application: the `cxx-qt` bridge, the command line and the start-up sequence.
+//! The Asya Mail application: the `cxx-qt` bridge, the command line and the start-up sequence.
 //!
 //! [`run`] starts the core, hands the bridge what it needs, runs Qt's event loop with the
-//! `MyMail` QML module and, when the window has closed, shuts the core down cleanly. The binary
+//! `AsyaMail` QML module and, when the window has closed, shuts the core down cleanly. The binary
 //! (`src/main.rs`) only calls it. This is a library so that the integration tests link the same
 //! bridge objects the application does.
 
@@ -30,8 +30,8 @@ use std::process::ExitCode;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use asya_mail_core::{AccountsConfig, AppConfig, Core, CoreConfig, CoreError};
 use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QQuickStyle, QString, QUrl};
-use my_mail_core::{AccountsConfig, AppConfig, Core, CoreConfig, CoreError};
 
 use crate::bridge::crash::ffi as crash;
 use crate::bridge::engine_policy::ffi as engine_policy;
@@ -43,10 +43,10 @@ use crate::dispatch::Dispatcher;
 pub use crate::web_engine::{WEB_ENGINE_VARIABLES, web_engine_environment};
 
 /// The window the application opens.
-const MAIN_QML: &str = "qrc:/qt/qml/MyMail/qml/Main.qml";
+const MAIN_QML: &str = "qrc:/qt/qml/AsyaMail/qml/Main.qml";
 
 /// The application id: the desktop file's name and the Wayland `app_id`.
-const APP_ID: &str = "io.github.dogusp.my-mail";
+const APP_ID: &str = "io.github.dogusp.asya-mail";
 
 /// Exit code for a command line that could not be understood (as `sysexits.h`' `EX_USAGE`).
 const EXIT_USAGE: u8 = 64;
@@ -58,7 +58,7 @@ const EXIT_USAGE: u8 = 64;
 /// instead, read by the core. `main` sets it before anything else runs.
 ///
 /// Windows and macOS have no such portal: there Qt's own theme for the system is what knows them (`system_facts.rs`), and
-/// it loads nothing of a desktop. With `generic` in its place my-mail stayed light on a dark Mac (2026-12-30).
+/// it loads nothing of a desktop. With `generic` in its place Asya Mail stayed light on a dark Mac (2026-12-30).
 pub const PLATFORM_THEME: Option<&str> = if system_facts::FROM_QT {
     None
 } else {
@@ -76,7 +76,7 @@ pub const GC_STEP: &str = "0";
 /// The environment variable Qt reads [`GC_STEP`] from.
 pub const GC_STEP_VAR: &str = "QV4_GC_TIMELIMIT";
 
-/// The variables that have Qt load libraries, or start its engine's program, from another place than its own. Whoever starts my-mail could
+/// The variables that have Qt load libraries, or start its engine's program, from another place than its own. Whoever starts Asya Mail could
 /// have code of theirs run in it, or show messages outside the sandbox; a desktop that sets them for its own Qt would only break ours.
 /// `main` takes them away before anything else runs.
 pub const LIBRARY_VARIABLES: [&str; 6] = [
@@ -195,7 +195,7 @@ pub fn run(launch: &LaunchEnvironment) -> ExitCode {
                 tracing::info!("closed cleanly");
                 ExitCode::SUCCESS
             }
-            // The other one shows its window, and what my-mail was started for.
+            // The other one shows its window, and what Asya Mail was started for.
             Err(RunError::CoreStart(CoreError::HandedOver)) => {
                 tracing::info!("Asya Mail is running already");
                 ExitCode::SUCCESS
@@ -208,11 +208,11 @@ pub fn run(launch: &LaunchEnvironment) -> ExitCode {
         Ok(Invocation::Help) => print(&cli::usage()),
         Ok(Invocation::Version) => print(&format!(
             "{} {}\n",
-            my_mail_core::APP_NAME,
-            my_mail_core::VERSION
+            asya_mail_core::APP_NAME,
+            asya_mail_core::VERSION
         )),
         Err(error) => {
-            eprintln!("Asya Mail: {error}\nTry 'my-mail --help' for more information.");
+            eprintln!("Asya Mail: {error}\nTry 'asya-mail --help' for more information.");
             ExitCode::from(EXIT_USAGE)
         }
     }
@@ -230,9 +230,9 @@ fn log_error(error: &dyn std::error::Error) {
     tracing::error!("{text}");
 }
 
-/// Logs go to standard error; `MY_MAIL_DEBUG=1` shows my-mail's own debug messages (the
-/// `my_mail*` targets) and only warnings from every other library, whose debug output could carry
-/// what my-mail never logs (request bodies, headers). A subscriber that is already installed (a
+/// Logs go to standard error; `ASYA_MAIL_DEBUG=1` shows Asya Mail's own debug messages (the
+/// `asya_mail*` targets) and only warnings from every other library, whose debug output could carry
+/// what Asya Mail never logs (request bodies, headers). A subscriber that is already installed (a
 /// test that runs `run` twice) is kept.
 ///
 /// A log line that cannot be written is dropped silently: with `log_internal_errors` on,
@@ -243,7 +243,7 @@ fn init_logging() {
     use tracing_subscriber::layer::SubscriberExt as _;
     use tracing_subscriber::util::SubscriberInitExt as _;
 
-    let debug = std::env::var_os("MY_MAIL_DEBUG").is_some_and(|value| value == "1");
+    let debug = std::env::var_os("ASYA_MAIL_DEBUG").is_some_and(|value| value == "1");
     let layer = tracing_subscriber::fmt::layer()
         .with_writer(std::io::stderr)
         .with_ansi(std::io::stderr().is_terminal())
@@ -258,14 +258,14 @@ fn init_logging() {
     }
 }
 
-/// What is logged: everything from INFO up, or with `debug` my-mail's own DEBUG (every
-/// `my_mail*` crate: `my_mail`, `my_mail_core`, `my_mail_auth`, …) and WARN from anything else.
+/// What is logged: everything from INFO up, or with `debug` Asya Mail's own DEBUG (every
+/// `asya_mail*` crate: `asya_mail`, `asya_mail_core`, `asya_mail_auth`, …) and WARN from anything else.
 fn log_filter(debug: bool) -> tracing_subscriber::filter::Targets {
     use tracing::level_filters::LevelFilter;
 
     if debug {
         tracing_subscriber::filter::Targets::new()
-            .with_target("my_mail", LevelFilter::DEBUG)
+            .with_target("asya_mail", LevelFilter::DEBUG)
             .with_default(LevelFilter::WARN)
     } else {
         tracing_subscriber::filter::Targets::new().with_default(LevelFilter::INFO)
@@ -288,7 +288,7 @@ fn run_app(options: &Options) -> Result<(), RunError> {
     let crash_file = application
         .state_directory
         .as_deref()
-        .map(my_mail_core::crash_file);
+        .map(asya_mail_core::crash_file);
     let (accounts, appearance, teller) = system_facts::sources(accounts_config()?);
     let config = CoreConfig {
         application,
@@ -296,7 +296,7 @@ fn run_app(options: &Options) -> Result<(), RunError> {
         theme: options.theme,
         appearance,
         accounts: Some(accounts),
-        settings: my_mail_core::default_settings_directory(),
+        settings: asya_mail_core::default_settings_directory(),
         ..CoreConfig::default()
     };
     #[cfg(feature = "test-endpoints")]
@@ -304,7 +304,7 @@ fn run_app(options: &Options) -> Result<(), RunError> {
         test_pictures(std::env::var_os(TEST_PICTURES_VAR))?;
     }
     let (mut core, events) = Core::start(config).map_err(RunError::CoreStart)?;
-    // Only now: another my-mail that runs already has its own file.
+    // Only now: another Asya Mail that runs already has its own file.
     if let Some(file) = crash_file
         && !crash::note_crashes_in(file.as_os_str().as_encoded_bytes())
     {
@@ -342,7 +342,7 @@ fn run_app(options: &Options) -> Result<(), RunError> {
     pumped.map_err(|_| RunError::EventThreadPanicked)
 }
 
-/// The token whoever started my-mail gave it, to put a window in front: Wayland's, or X11's.
+/// The token whoever started Asya Mail gave it, to put a window in front: Wayland's, or X11's.
 fn activation() -> Option<String> {
     ["XDG_ACTIVATION_TOKEN", "DESKTOP_STARTUP_ID"]
         .into_iter()
@@ -352,7 +352,7 @@ fn activation() -> Option<String> {
 
 /// Where the accounts live: the user's data directory, keyring and browser, and Microsoft's
 /// identity platform. Builds with `test-endpoints` (the tests' only) take a fake platform from
-/// `MY_MAIL_TEST_IDENTITY_PLATFORM`, and stop when it is set but unusable.
+/// `ASYA_MAIL_TEST_IDENTITY_PLATFORM`, and stop when it is set but unusable.
 #[allow(clippy::unnecessary_wraps)] // fails only in builds with `test-endpoints`
 fn accounts_config() -> Result<AccountsConfig, RunError> {
     let config = AccountsConfig::system();
@@ -365,13 +365,13 @@ fn accounts_config() -> Result<AccountsConfig, RunError> {
 
 /// The environment variable the tests name their fake identity platform in.
 #[cfg(feature = "test-endpoints")]
-pub const TEST_PLATFORM_VAR: &str = "MY_MAIL_TEST_IDENTITY_PLATFORM";
+pub const TEST_PLATFORM_VAR: &str = "ASYA_MAIL_TEST_IDENTITY_PLATFORM";
 
 /// The environment variable the tests name their server for remote pictures in: the name it answers
 /// to, its address on this computer and the file with its certificate (DER), as
 /// `pictures.example.com@127.0.0.1:4433@/tmp/pictures.der`.
 #[cfg(feature = "test-endpoints")]
-pub const TEST_PICTURES_VAR: &str = "MY_MAIL_TEST_PICTURE_SERVER";
+pub const TEST_PICTURES_VAR: &str = "ASYA_MAIL_TEST_PICTURE_SERVER";
 
 /// Gets every remote picture from that server and from nowhere else, by the rules for all of them:
 /// they are only relaxed for its address. Without `server` nothing changes: a test build refuses to
@@ -388,7 +388,7 @@ fn test_pictures(server: Option<OsString>) -> Result<(), RunError> {
         let certificate = std::fs::read(file).ok()?;
         let names = [(name.to_owned(), vec![address])].into();
         (!name.is_empty() && address.ip().is_loopback())
-            .then(|| my_mail_pictures::Fetcher::for_tests(names, address, &certificate).ok())?
+            .then(|| asya_mail_pictures::Fetcher::for_tests(names, address, &certificate).ok())?
     });
     let taken = fetcher.is_some_and(bridge::mail_engine::fetch_with);
     taken.then_some(()).ok_or(RunError::TestPictures)
@@ -397,13 +397,13 @@ fn test_pictures(server: Option<OsString>) -> Result<(), RunError> {
 /// The environment variable the tests name their made-up Google in: the addresses of its sign-in, mail, calendar and contacts,
 /// with a space between them.
 #[cfg(feature = "test-endpoints")]
-pub const TEST_GOOGLE_VAR: &str = "MY_MAIL_TEST_GOOGLE";
+pub const TEST_GOOGLE_VAR: &str = "ASYA_MAIL_TEST_GOOGLE";
 
 /// The environment variable the tests name the network of their server of calendars and contacts in: the address of its name
 /// server, the ports that stand for others, and the file with the certificate authority (DER), as
 /// `127.0.0.1:5300 443:4433,80:8080 /tmp/root.der`.
 #[cfg(feature = "test-endpoints")]
-pub const TEST_DAV_VAR: &str = "MY_MAIL_TEST_DAV";
+pub const TEST_DAV_VAR: &str = "ASYA_MAIL_TEST_DAV";
 
 /// `config` with the tests' servers, where they name some; what is named but unusable is an error.
 #[cfg(feature = "test-endpoints")]
@@ -413,7 +413,7 @@ fn test_servers(config: AccountsConfig) -> Result<AccountsConfig, RunError> {
         Err(std::env::VarError::NotUnicode(_)) => Err(RunError::TestServers),
         Ok(text) => Ok(Some(text)),
     };
-    let mut servers = my_mail_core::TestServers::default();
+    let mut servers = asya_mail_core::TestServers::default();
     if let Some(text) = named(TEST_GOOGLE_VAR)? {
         servers.google = Some(test_google(&text).ok_or(RunError::TestServers)?);
     }
@@ -424,14 +424,14 @@ fn test_servers(config: AccountsConfig) -> Result<AccountsConfig, RunError> {
 }
 
 #[cfg(feature = "test-endpoints")]
-fn test_google(text: &str) -> Option<my_mail_core::TestGoogle> {
+fn test_google(text: &str) -> Option<asya_mail_core::TestGoogle> {
     let mut addresses = text.split(' ').map(url::Url::parse);
     let mut next = || addresses.next()?.ok();
-    my_mail_core::TestGoogle::at(next()?, next()?, next()?, next()?)
+    asya_mail_core::TestGoogle::at(next()?, next()?, next()?, next()?)
 }
 
 #[cfg(feature = "test-endpoints")]
-fn test_network(text: &str) -> Option<my_mail_dav::TestNetwork> {
+fn test_network(text: &str) -> Option<asya_mail_dav::TestNetwork> {
     let mut words = text.splitn(3, ' ');
     let dns: std::net::SocketAddr = words.next()?.parse().ok()?;
     let port = |pair: &str| {
@@ -442,7 +442,7 @@ fn test_network(text: &str) -> Option<my_mail_dav::TestNetwork> {
     let root = std::fs::read(words.next()?).ok()?;
     dns.ip()
         .is_loopback()
-        .then_some(my_mail_dav::TestNetwork { dns, ports, root })
+        .then_some(asya_mail_dav::TestNetwork { dns, ports, root })
 }
 
 /// `config` with the fake platform at `base`, which is Microsoft Graph too (under `/v1.0`);
@@ -463,14 +463,15 @@ fn test_platform(
     let graph = base
         .join("/v1.0")
         .ok()
-        .and_then(|graph| my_mail_core::GraphEndpoint::at(graph).ok())
+        .and_then(|graph| asya_mail_core::GraphEndpoint::at(graph).ok())
         .ok_or(RunError::TestPlatform)?;
-    let platform = my_mail_core::IdentityPlatform::at(base).map_err(|_| RunError::TestPlatform)?;
+    let platform =
+        asya_mail_core::IdentityPlatform::at(base).map_err(|_| RunError::TestPlatform)?;
     tracing::warn!("signing in against a test identity platform");
-    let graph = my_mail_core::GraphConfig::default().with_endpoint(graph);
+    let graph = asya_mail_core::GraphConfig::default().with_endpoint(graph);
     Ok(config
-        .with_auth(my_mail_core::AuthConfig::default().with_platform(platform))
-        .with_mail(my_mail_core::MailConfig::default().with_graph(graph)))
+        .with_auth(asya_mail_core::AuthConfig::default().with_platform(platform))
+        .with_mail(asya_mail_core::MailConfig::default().with_graph(graph)))
 }
 
 /// Creates the Qt application, loads the window and runs the event loop until the window closes.
@@ -493,10 +494,10 @@ fn run_qt(ready: impl FnOnce()) -> Result<(), RunError> {
 
     app_ref
         .as_mut()
-        .set_application_name(&QString::from(my_mail_core::PROGRAM));
+        .set_application_name(&QString::from(asya_mail_core::PROGRAM));
     app_ref
         .as_mut()
-        .set_application_version(&QString::from(my_mail_core::VERSION));
+        .set_application_version(&QString::from(asya_mail_core::VERSION));
     QGuiApplication::set_desktop_file_name(&QString::from(APP_ID));
     chrome::name_program();
     bridge::desktop::use_no_icon_theme();
@@ -519,7 +520,7 @@ fn run_qt(ready: impl FnOnce()) -> Result<(), RunError> {
     if failed.load(Ordering::SeqCst) {
         return Err(RunError::WindowNotCreated);
     }
-    tracing::info!(version = my_mail_core::VERSION, "window created");
+    tracing::info!(version = asya_mail_core::VERSION, "window created");
 
     chrome::started();
 
@@ -540,10 +541,10 @@ fn run_qt(ready: impl FnOnce()) -> Result<(), RunError> {
 pub mod test_support {
     use std::time::{Duration, Instant};
 
-    use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QUrl};
-    use my_mail_core::{
+    use asya_mail_core::{
         AppCommand, AppEvent, Appearance, AppearanceSource, Command, Core, CoreConfig, Event,
     };
+    use cxx_qt_lib::{QByteArray, QGuiApplication, QQmlApplicationEngine, QString, QUrl};
 
     use crate::bridge::engine_policy::ffi as engine_policy;
     use crate::bridge::links::ffi as links;
@@ -590,12 +591,12 @@ pub mod test_support {
         qml: &str,
         url: &str,
         messages: Vec<TestMessage>,
-        fetcher: my_mail_pictures::Fetcher,
+        fetcher: asya_mail_pictures::Fetcher,
         dark: bool,
     ) -> Option<SecuredRun> {
-        use my_mail_core::ThemePreference;
-        use my_mail_pictures::Picture;
-        use my_mail_sanitize::{Policy, RemoteContent, sanitize};
+        use asya_mail_core::ThemePreference;
+        use asya_mail_pictures::Picture;
+        use asya_mail_sanitize::{Policy, RemoteContent, sanitize};
 
         use crate::bridge::mail_page::{Page, PublishedPage, SharedRoom, publish};
 
@@ -682,7 +683,7 @@ pub mod test_support {
     #[must_use]
     pub fn follow_qt(accent: u32, link: &str) -> Option<FromQt> {
         const PATIENCE: Duration = Duration::from_secs(20);
-        let (teller, facts) = my_mail_core::system_facts();
+        let (teller, facts) = asya_mail_core::system_facts();
         let config = CoreConfig {
             appearance: AppearanceSource::Application(facts),
             appearance_wait: PATIENCE,
@@ -741,7 +742,7 @@ pub mod test_support {
         let mut engine_ref = engine.as_mut()?;
         app_ref
             .as_mut()
-            .set_application_name(&QString::from("my-mail-tests"));
+            .set_application_name(&QString::from("asya-mail-tests"));
         engine_policy::secure_engine(engine_ref.as_mut());
         let import_paths = engine_ref
             .import_path_list()
@@ -861,16 +862,16 @@ mod tests {
     }
 
     #[test]
-    fn debug_shows_only_my_mails_own_debug_lines() {
+    fn debug_shows_only_asya_mails_own_debug_lines() {
         use tracing::Level;
         use tracing::level_filters::LevelFilter;
 
         let debug = super::log_filter(true);
         for ours in [
-            "my_mail",
-            "my_mail::bridge::sign_in",
-            "my_mail_core::accounts",
-            "my_mail_auth",
+            "asya_mail",
+            "asya_mail::bridge::sign_in",
+            "asya_mail_core::accounts",
+            "asya_mail_auth",
         ] {
             assert!(debug.would_enable(ours, &Level::DEBUG), "{ours}");
         }
@@ -881,21 +882,21 @@ mod tests {
         assert_eq!(debug.default_level(), Some(LevelFilter::WARN));
 
         let usual = super::log_filter(false);
-        assert!(!usual.would_enable("my_mail_core", &Level::DEBUG));
-        assert!(usual.would_enable("my_mail_core", &Level::INFO));
+        assert!(!usual.would_enable("asya_mail_core", &Level::DEBUG));
+        assert!(usual.would_enable("asya_mail_core", &Level::INFO));
         assert!(usual.would_enable("zbus", &Level::INFO));
     }
 
     #[test]
     fn without_a_test_platform_the_config_is_kept() {
-        let config = super::test_platform(my_mail_core::AccountsConfig::system(), None);
+        let config = super::test_platform(asya_mail_core::AccountsConfig::system(), None);
         assert!(config.is_ok());
     }
 
     #[test]
     fn a_test_platform_on_loopback_is_taken() {
         let config = super::test_platform(
-            my_mail_core::AccountsConfig::system(),
+            asya_mail_core::AccountsConfig::system(),
             Some(OsString::from("http://127.0.0.1:9/")),
         )
         .unwrap();
@@ -913,7 +914,7 @@ mod tests {
             "ftp://127.0.0.1/",
         ] {
             let config = super::test_platform(
-                my_mail_core::AccountsConfig::system(),
+                asya_mail_core::AccountsConfig::system(),
                 Some(OsString::from(bad)),
             );
             assert!(
@@ -923,7 +924,7 @@ mod tests {
         }
         // Not UTF-8.
         let config = super::test_platform(
-            my_mail_core::AccountsConfig::system(),
+            asya_mail_core::AccountsConfig::system(),
             Some(crate::test_names::not_text_from(vec![0xff, 0xfe])),
         );
         assert!(matches!(config, Err(super::RunError::TestPlatform)));

@@ -7,7 +7,7 @@
 //! changes, snoozed) goes through [`overlay::change`] one by one; a property test holds both ways
 //! against each other.
 
-use my_mail_model::Places;
+use asya_mail_model::Places;
 use rusqlite::params;
 
 use super::labels::{Showing, Shown};
@@ -358,7 +358,7 @@ fn are_of_both_kinds(db: Db<'_>, folders: &[Value]) -> Result<bool, StoreError> 
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{Classification, FolderRole, Timestamp};
+    use asya_mail_model::{Classification, FolderRole, Timestamp};
     use proptest::prelude::*;
     use rusqlite::Connection;
 
@@ -421,12 +421,12 @@ mod tests {
             if number == 1 {
                 message.categories = vec!["Red \"one\"".into(), "Blue".into()]
                     .into_iter()
-                    .filter_map(|name: String| my_mail_model::CategoryName::new(&name))
+                    .filter_map(|name: String| asya_mail_model::CategoryName::new(&name))
                     .collect();
             }
             let page = crate::messages::MessagePage {
                 changes: vec![crate::messages::MessageChange::Upsert(message)],
-                cursor: my_mail_model::DeltaCursor::Done("m".parse().unwrap()),
+                cursor: asya_mail_model::DeltaCursor::Done("m".parse().unwrap()),
             };
             let applied = crate::messages::apply(
                 &mut connection,

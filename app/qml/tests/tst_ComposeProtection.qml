@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Writing encrypted mail (DESIGN §3.40): the switch, its menu, the bar under the tools and the notice above a quote, driven through the

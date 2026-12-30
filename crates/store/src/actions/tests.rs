@@ -1,7 +1,7 @@
 //! Tests of the user's side and of the rules a random history does not name: selections, folders,
 //! categories, senders, snoozing, deleting for good, undo and failures.
 
-use my_mail_model::{Day, DeltaCursor, FlagChange, ListFilter, RemoteFolder, Whereabouts};
+use asya_mail_model::{Day, DeltaCursor, FlagChange, ListFilter, RemoteFolder, Whereabouts};
 
 use super::pace::Turn;
 use super::*;
@@ -104,7 +104,7 @@ impl Bench {
         self.db(|db| act(db, &chosen, action, NOW))
     }
 
-    fn message(&mut self, server_id: &str) -> my_mail_model::MessageSummary {
+    fn message(&mut self, server_id: &str) -> asya_mail_model::MessageSummary {
         let id = self.id(server_id);
         messages::summary(&self.connection, path(), id)
             .unwrap()
@@ -135,11 +135,11 @@ impl Bench {
         report.len()
     }
 
-    fn folders(&mut self) -> Vec<my_mail_model::Folder> {
+    fn folders(&mut self) -> Vec<asya_mail_model::Folder> {
         folders::list(&self.connection, path(), self.account).unwrap()
     }
 
-    fn folder(&mut self, name: &str) -> my_mail_model::Folder {
+    fn folder(&mut self, name: &str) -> asya_mail_model::Folder {
         self.folders()
             .into_iter()
             .find(|folder| folder.name.as_str() == name)
@@ -646,7 +646,7 @@ fn everything_is_read_even_what_is_still_coming_in() {
     new.read = false;
     let page = |changes, cursor| MessagePage { changes, cursor };
     let inbox = bench.inbox;
-    let link: my_mail_model::DeltaLink = "next".parse().unwrap();
+    let link: asya_mail_model::DeltaLink = "next".parse().unwrap();
     messages::apply(
         &mut bench.connection,
         path(),
@@ -3061,7 +3061,7 @@ fn an_undone_waking_has_its_time_though_the_mail_came_in_anew() {
 fn a_change_that_failed_does_not_shorten_the_search() {
     let mut bench = Bench::new();
     let (inbox, account) = (bench.inbox, bench.account);
-    bench.act(&["b"], &MailAction::Flag(my_mail_model::FlagChange::Set));
+    bench.act(&["b"], &MailAction::Flag(asya_mail_model::FlagChange::Set));
     bench.send_all(&Sent::Failing);
     let page = MessagePage {
         changes: vec![MessageChange::Remove("b".parse().unwrap())],
@@ -3079,7 +3079,10 @@ fn a_change_that_failed_does_not_shorten_the_search() {
     bench.db(|db| queue::learn(db, account, &id, &answer, NOW, &mut Touched::default()));
     assert_eq!(bench.failures(), []);
     assert_eq!(bench.send_all(&Sent::Done), 1);
-    assert_eq!(bench.message("b").flag, my_mail_model::FlagStatus::Flagged);
+    assert_eq!(
+        bench.message("b").flag,
+        asya_mail_model::FlagStatus::Flagged
+    );
     assert_eq!(bench.db(steps::waiting), 0);
 }
 
@@ -3114,7 +3117,7 @@ fn part_of_a_moved_message_is_not_taken_for_all_of_it() {
     assert_eq!(bench.send_all(&Sent::Done), 1);
     let part = |read: bool| MessageChange::Update {
         server_id: "b".parse().unwrap(),
-        patch: my_mail_model::MessagePatch {
+        patch: asya_mail_model::MessagePatch {
             read: Some(read),
             ..Default::default()
         },
@@ -3133,14 +3136,17 @@ fn part_of_a_moved_message_is_not_taken_for_all_of_it() {
     assert_eq!(bench.work(NOW), Some(Work::Check(vec![id.clone()])));
     let mut whole = remote_message("b", 40);
     whole.read = false;
-    whole.flag = my_mail_model::FlagStatus::Flagged;
+    whole.flag = asya_mail_model::FlagStatus::Flagged;
     let answer = Answer::There(
         Box::new(whole),
         Whereabouts::Folder("work".parse().unwrap()),
     );
     let account = bench.account;
     bench.db(|db| queue::learn(db, account, &id, &answer, NOW, &mut Touched::default()));
-    assert_eq!(bench.message("b").flag, my_mail_model::FlagStatus::Flagged);
+    assert_eq!(
+        bench.message("b").flag,
+        asya_mail_model::FlagStatus::Flagged
+    );
     // From here on the pages of this folder tell all of it.
     assert!(!page(&mut bench, vec![part(true)]).asks);
     assert_eq!(bench.work(NOW), None);
@@ -3300,7 +3306,7 @@ impl Bench {
         there.read = false;
         let answer = folder.map_or(queue::Answer::Gone, |folder| {
             let folder = self.folders().into_iter().find(|one| one.id == folder);
-            let place = my_mail_model::Whereabouts::Folder(folder.unwrap().server_id);
+            let place = asya_mail_model::Whereabouts::Folder(folder.unwrap().server_id);
             queue::Answer::There(Box::new(there), place)
         });
         self.db(|db| queue::learn(db, account, &id, &answer, NOW, &mut Touched::default()));

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // One part of a switch between places (Mail and Calendar, DESIGN §3.1): 32 tall, padding 0 10, a
 // 16 px icon and 13/500 `textSoft` words. The current one has the `selection` fill, `text` and a

@@ -35,10 +35,10 @@ mod view;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use my_mail_auth::{AuthConfig, AuthError, Authenticator};
-use my_mail_model::Timestamp;
-use my_mail_store::{KeyStore, Store, StoreError};
-use my_mail_sync::{CalendarConfig, Connectivity};
+use asya_mail_auth::{AuthConfig, AuthError, Authenticator};
+use asya_mail_model::Timestamp;
+use asya_mail_store::{KeyStore, Store, StoreError};
+use asya_mail_sync::{CalendarConfig, Connectivity};
 use tokio::sync::{mpsc, watch};
 
 #[cfg(feature = "test-endpoints")]
@@ -100,8 +100,8 @@ pub enum Bus {
 #[derive(Debug, Clone, Default)]
 #[non_exhaustive]
 pub struct AccountsConfig {
-    /// The directory of the database; `None` is my-mail's data directory
-    /// (`$XDG_DATA_HOME/my-mail`).
+    /// The directory of the database; `None` is Asya Mail's data directory
+    /// (`$XDG_DATA_HOME/asya-mail`).
     pub data_directory: Option<PathBuf>,
     /// Where the Secret Service is (the keyring). Inside Flatpak, [`Bus::Session`] goes through
     /// the secret portal.
@@ -595,7 +595,7 @@ impl Around {
                 },
             }),
             bus: self.portal.clone(),
-            documents: my_mail_system::folders::documents(),
+            documents: asya_mail_system::folders::documents(),
             zone: jiff::tz::TimeZone::system,
             free_space: storage::free_space,
             clock: import::Clock::REAL,

@@ -248,11 +248,11 @@ fn the_note_of_a_draft_stands_inside_only() {
     assert!(!outside.to_lowercase().contains("note"));
     assert!(inside.lines().all(|line| line.len() <= 80));
     let own = read(&inside);
-    let told = own.message().header("x-my-mail-note").unwrap();
+    let told = own.message().header("x-asya-mail-note").unwrap();
     let told: String = told.split_whitespace().collect();
     assert_eq!(STANDARD.decode(told).unwrap(), note);
     let outer = all(own.message(), "HP-Outer").join("\n");
-    assert!(outer.contains("X-My-Mail-Draft") && !outer.contains("Note"));
+    assert!(outer.contains("X-Asya-Mail-Draft") && !outer.contains("Note"));
 
     // Without one nothing is said of it.
     let without = Readers::OwnDraft {
@@ -260,7 +260,7 @@ fn the_note_of_a_draft_stands_inside_only() {
         note: None,
     };
     let (inside, _) = both(&full(), &hidden(without));
-    assert!(!inside.contains("X-My-Mail"));
+    assert!(!inside.contains("X-Asya-Mail"));
 }
 
 #[test]
@@ -268,7 +268,7 @@ fn an_own_draft_keeps_bcc_and_its_mark() {
     let draft = |mark| hidden(Readers::OwnDraft { mark, note: None });
     let (inside, outside) = both(&full(), &draft(Some([0x1f; 16])));
     assert_eq!(read(&inside).message().bcc().mailboxes.len(), 2);
-    assert!(outside.contains(&format!("\r\nX-My-Mail-Draft: {}\r\n", "1f".repeat(16))));
+    assert!(outside.contains(&format!("\r\nX-Asya-Mail-Draft: {}\r\n", "1f".repeat(16))));
     assert!(outside.contains("\r\nTo: Jonas") && outside.contains("\r\nCc: Pia"));
     assert!(!outside.to_lowercase().contains("bcc") && !outside.contains("ben@"));
 
@@ -277,7 +277,7 @@ fn an_own_draft_keeps_bcc_and_its_mark() {
     (message.to, message.cc) = (vec![], vec![]);
     let (inside, outside) = both(&message, &draft(None));
     assert!(!inside.contains("undisclosed") && !outside.contains("undisclosed"));
-    assert!(!outside.contains("X-My-Mail-Draft"));
+    assert!(!outside.contains("X-Asya-Mail-Draft"));
     let (inside, outside) = both(&message, &hidden(Readers::ToAndCc));
     assert!(inside.contains("undisclosed") && outside.contains("undisclosed"));
 }

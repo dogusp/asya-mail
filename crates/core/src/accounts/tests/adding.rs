@@ -4,12 +4,12 @@
 use std::fmt::Write as _;
 use std::time::Duration;
 
-use my_mail_discover::{AddressProblem, Discoverer, Limits, Outcome, Problem, TestNetwork};
-use my_mail_imap::ImapServer;
-use my_mail_model::{AccountKind, Encryption, Identity, MailAccess, Origin};
-use my_mail_net::{Fingerprint, Host, TlsClient};
-use my_mail_store::StoreError;
-use my_mail_sync::Connectivity;
+use asya_mail_discover::{AddressProblem, Discoverer, Limits, Outcome, Problem, TestNetwork};
+use asya_mail_imap::ImapServer;
+use asya_mail_model::{AccountKind, Encryption, Identity, MailAccess, Origin};
+use asya_mail_net::{Fingerprint, Host, TlsClient};
+use asya_mail_store::StoreError;
+use asya_mail_sync::Connectivity;
 use secrecy::ExposeSecret as _;
 
 use super::internet::{Authority, Internet, Mail, PASSWORD, Page, Tls, settings_file};
@@ -414,7 +414,7 @@ async fn gmail_asks_how_and_shows_its_steps() {
     assert_eq!(card.place, "Gmail");
     assert_eq!(card.help.unwrap().title, "Gmail needs an app password");
     assert_eq!(card.confirm, None);
-    // Known from inside my-mail: nobody was asked.
+    // Known from inside asya-mail: nobody was asked.
     assert_eq!(world.internet.state().questions.len(), 0);
 }
 

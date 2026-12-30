@@ -2,10 +2,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::Timestamp;
+use asya_mail_core::contacts::{ContactId, ContactsEvent};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::Timestamp;
-use my_mail_core::contacts::{ContactId, ContactsEvent};
 
 use super::acting;
 use super::contact_form_view::{ClosedForm, Face, FormView};

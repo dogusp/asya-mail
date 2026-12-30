@@ -2,7 +2,7 @@
 //! that everybody can read is refused here, and so is anything else that is only called encrypted.
 //!
 //! Whether it was encrypted well, and for whom, can't be seen without the key; that is up to who made it. What is asked for is
-//! what `my-mail-seal` writes and nothing wider: no comments in the armour, no packets beside those that are needed.
+//! what `asya-mail-seal` writes and nothing wider: no comments in the armour, no packets beside those that are needed.
 
 use std::io::{self, Read};
 
@@ -286,7 +286,7 @@ fn is_enveloped(head: &[u8], size: u64, is_authenticated: bool) -> Option<()> {
     all(structure(head, &mut at, 0x30)?)?;
     at = usize::try_from(structure(head, &mut at, 0x02)?).ok()?;
     let begins = at as u64;
-    // The readers. Certificates of the sender, which may stand before them, my-mail doesn't write there.
+    // The readers. Certificates of the sender, which may stand before them, Asya Mail doesn't write there.
     let end = structure(head, &mut at, 0x31)?;
     (end > at as u64 && end > begins && end < size).then_some(())
 }

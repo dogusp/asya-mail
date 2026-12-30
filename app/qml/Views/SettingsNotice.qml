@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Something a page of Settings has to say (DESIGN §3.41): a sign, a bold title, the words and what can be done about it, in a 1 px
 // `border` box with radius 8 and the whole width of the page.

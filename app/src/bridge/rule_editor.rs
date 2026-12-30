@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{AccountId, Event, FolderId, MessageId, Rule, RuleFolder, RuleId};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::{AccountId, Event, FolderId, MessageId, Rule, RuleFolder, RuleId};
 
 use super::acting::{self, Acting};
 use super::hub;

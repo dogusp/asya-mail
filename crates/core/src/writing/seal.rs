@@ -15,13 +15,13 @@ use std::io::{self, BufWriter, Read, Write};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_compose::{
+use asya_mail_compose::{
     Body, Draft, FailureReason, MessageIdHeader, Recipient, RecipientEntry, Sender, ThreadHeaders,
 };
-use my_mail_mime::{Attached, FileContent, Outgoing, Seed, SentTime, WriteError, WriteOptions};
-use my_mail_model::{DraftId, EmailAddress, InternetId, Subject, Timestamp};
-use my_mail_provider::post::{Envelope, EnvelopeError, MessageFacts};
-use my_mail_store::{
+use asya_mail_mime::{Attached, FileContent, Outgoing, Seed, SentTime, WriteError, WriteOptions};
+use asya_mail_model::{DraftId, EmailAddress, InternetId, Subject, Timestamp};
+use asya_mail_provider::post::{Envelope, EnvelopeError, MessageFacts};
+use asya_mail_store::{
     Agreed, Copied, DraftFile, DraftRow, NewBytes, NewParcel, OwnKeyId, Protection, Store,
     StoreError,
 };

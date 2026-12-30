@@ -36,7 +36,7 @@ pub(crate) const ADMIN_CONSENT: &[u32] = &[
     90008, // TokenForItselfRequiresGraphPermission: the user or administrator hasn't consented
     90099, // the application has not been authorized in the tenant (partner pre-consent)
     650056, // misconfigured application: no permissions listed, or the admin has not consented in
-           // the tenant; my-mail always lists its permissions, so for it the second applies
+           // the tenant; Asya Mail always lists its permissions, so for it the second applies
 ];
 
 /// The organisation's rules forbid the sign-in. Besides these, every code of the Conditional

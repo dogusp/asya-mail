@@ -1,6 +1,6 @@
 //! A million messages of 50 GB, against a server that only writes down what it gets. Measured by hand, in a release build:
 //!
-//! `LARGE_DIR=… LARGE_STEP=make|import|remove cargo test --release -p my-mail-core --lib -- --ignored --nocapture large::`
+//! `LARGE_DIR=… LARGE_STEP=make|import|remove cargo test --release -p asya-mail-core --lib -- --ignored --nocapture large::`
 //!
 //! `make` writes the archive (`LARGE_COUNT` messages), `import` brings it in and `remove` takes it out again. Both go on where they were cut
 //! off, as the store and the server's notes are in `LARGE_DIR`: end the program as hard as you like. At the end all is compared.
@@ -10,8 +10,8 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufWriter, Read as _, Write as _};
 use std::time::Instant;
 
-use my_mail_model::{FolderName, ServerId};
-use my_mail_provider::putting::{
+use asya_mail_model::{FolderName, ServerId};
+use asya_mail_provider::putting::{
     FolderMade, Found, KnownPage, Look, OldMessage, PutEnd, PutFacts, PutFolder, Removed,
 };
 use sha2::{Digest as _, Sha256};
@@ -452,7 +452,7 @@ async fn choose(
 }
 
 /// Whether each message is at the server once, or none any more.
-fn compare(server: &Big, own: &my_mail_store::Import, step: &str, count: u64) {
+fn compare(server: &Big, own: &asya_mail_store::Import, step: &str, count: u64) {
     let notes = server.notes.lock().unwrap();
     let (here, doubles) = (notes.here() as u64, notes.doubles);
     say(&format!(

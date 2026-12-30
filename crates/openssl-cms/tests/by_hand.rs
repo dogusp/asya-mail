@@ -5,8 +5,8 @@ mod common;
 
 use std::time::{Duration, Instant};
 
+use asya_mail_openssl_cms::{Content, Digest, Error, State, check};
 use common::Person;
-use my_mail_openssl_cms::{Content, Digest, Error, State, check};
 use openssl::hash::{MessageDigest, hash};
 use openssl::rsa::Padding;
 use openssl::sign::Verifier;
@@ -200,7 +200,7 @@ fn old_hashes_are_named_by_every_name_they_have() {
 }
 
 #[test]
-fn what_my_mail_does_not_know_never_fits() {
+fn what_asya_mail_does_not_know_never_fits() {
     let mara = Person::rsa("Mara");
     let mut hand = Hand::new(&mara, b"text");
     hand.digest = (MessageDigest::ripemd160(), RIPEMD160);

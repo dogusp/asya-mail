@@ -6,7 +6,7 @@ use std::net::SocketAddr;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 use reqwest::dns::{Addrs, Name, Resolve, Resolving};
 use reqwest::header::LOCATION;
 use reqwest::redirect::Policy;
@@ -18,7 +18,7 @@ use crate::net::{Net, is_acceptable};
 /// How many redirects are followed, each held to the same rules.
 const MAX_REDIRECTS: usize = 3;
 /// It says what asks and nothing else.
-const USER_AGENT: &str = "my-mail";
+const USER_AGENT: &str = "asya-mail";
 
 /// Why there is no file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -45,8 +45,8 @@ pub(crate) struct Web {
 #[error("the web client could not be started")]
 pub struct NoWebClient;
 
-/// One small file at an address that my-mail itself knows: over HTTPS, with the limits and the checks a settings file has.
-/// The request says "my-mail" and nothing else.
+/// One small file at an address that Asya Mail itself knows: over HTTPS, with the limits and the checks a settings file has.
+/// The request says "asya-mail" and nothing else.
 #[derive(Debug, Clone)]
 pub struct SmallFile(Web);
 
@@ -162,7 +162,7 @@ impl Web {
     async fn ask(&self, host: &Host, url: &Url) -> Result<reqwest::Response, NoFile> {
         #[cfg(feature = "test-endpoints")]
         if !self.is_test {
-            my_mail_auth::guard::local_only(url);
+            asya_mail_auth::guard::local_only(url);
         }
         self.asked
             .lock()

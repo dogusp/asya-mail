@@ -3,8 +3,8 @@
 
 use std::num::NonZeroU16;
 
-use my_mail_model::{MailServer, MailServers, ParseIdentityError};
-use my_mail_net::{Fingerprint, Host, InvalidHost, Trust};
+use asya_mail_model::{MailServer, MailServers, ParseIdentityError};
+use asya_mail_net::{Fingerprint, Host, InvalidHost, Trust};
 
 use crate::settings::{Ready, Server, Side, Way};
 
@@ -79,7 +79,7 @@ fn server(kept: &MailServer) -> Result<Server, InvalidHost> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_net::Reach;
+    use asya_mail_net::Reach;
 
     use super::*;
     use crate::Provider;

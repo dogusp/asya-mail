@@ -1,12 +1,12 @@
 //! The form, what is true at the server, and the way between them. Pure, and CPU work for long texts.
 
-use jiff::tz::TimeZone;
-use my_mail_compose::Fragment;
-use my_mail_graph::{OutsideAudience, WallTime};
-use my_mail_model::Timestamp;
-use my_mail_provider::{
+use asya_mail_compose::Fragment;
+use asya_mail_graph::{OutsideAudience, WallTime};
+use asya_mail_model::Timestamp;
+use asya_mail_provider::{
     AutomaticReplies, AutomaticRepliesChange, Narrowed as NarrowedThere, ReplyPeriod,
 };
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::view::{Narrowed, Outside, RepliesForm, RepliesMistake, RepliesMode, RepliesOn};
@@ -853,7 +853,7 @@ mod tests {
 
     #[test]
     fn two_texts_that_are_far_too_long_are_two() {
-        let long = |end: &str| "a".repeat(my_mail_compose::MAX_EDITOR_BYTES) + end;
+        let long = |end: &str| "a".repeat(asya_mail_compose::MAX_EDITOR_BYTES) + end;
         assert!(from_editor(&long("b")).is_none());
         assert!(same_text(&long("b"), &long("b")));
         assert!(!same_text(&long("b"), &long("c")));

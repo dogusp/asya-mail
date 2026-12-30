@@ -45,7 +45,7 @@ pub struct Options {
     pub total: u64,
     /// The Windows code page of old texts in an Outlook file that do not say theirs, such as 1254 for Turkish.
     pub code_page: Option<u32>,
-    /// The program that reads Outlook files, if it is not the one beside my-mail.
+    /// The program that reads Outlook files, if it is not the one beside Asya Mail.
     pub program: Option<PathBuf>,
     /// What Gmail's labels mean, as the person answered a [`Question`](crate::Question). Answers change the folders:
     /// they are for a new [`Source::open`]. [`Source::resume`] takes those of the [`Record`], whatever is in here.
@@ -66,17 +66,17 @@ impl Default for Options {
 }
 
 impl Options {
-    fn of_helper(self) -> my_mail_pst_helper::Options {
-        my_mail_pst_helper::Options {
-            reading: my_mail_pst::Options {
+    fn of_helper(self) -> asya_mail_pst_helper::Options {
+        asya_mail_pst_helper::Options {
+            reading: asya_mail_pst::Options {
                 code_page: self.code_page,
-                limits: my_mail_pst::Limits {
+                limits: asya_mail_pst::Limits {
                     message: self.message,
                     total: self.total,
                 },
             },
             program: self.program,
-            ..my_mail_pst_helper::Options::default()
+            ..asya_mail_pst_helper::Options::default()
         }
     }
 }
@@ -139,7 +139,7 @@ impl Source {
     /// A folder is opened whatever is in it; the look says whether that is mail.
     ///
     /// # Errors
-    /// The first of them that is not a mail file my-mail knows, or cannot be read.
+    /// The first of them that is not a mail file Asya Mail knows, or cannot be read.
     pub async fn open(places: Vec<PathBuf>, options: Options) -> Result<Self, OpenError> {
         let checked = tokio::task::spawn_blocking(move || {
             let mut is_outlook = false;

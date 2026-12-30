@@ -883,7 +883,7 @@ impl<'a> CopyUids<'a> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_net::ServerText;
+    use asya_mail_net::ServerText;
 
     use super::*;
 

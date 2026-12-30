@@ -4,12 +4,12 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent, Key as EventKey, Wall};
+use asya_mail_core::{AgendaCommand, Command, Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant, QVector,
 };
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent, Key as EventKey, Wall};
-use my_mail_core::{AgendaCommand, Command, Event, Timestamp};
 
 use super::agenda_view::{AgendaView, Effect, Face, Row, next};
 use super::desktop::parent_window;

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Run by body_text.rs in the application's engine: the real `BodyText` styles a real document, and
 // every check that fails is printed and sets a bit of the exit code.

@@ -1,13 +1,13 @@
 //! "Done" is said only of what was looked at: when somebody else was there meanwhile, when an answer was lost, and when what
 //! is there cannot be read.
 
-use my_mail_google::fake::ADDRESS;
-use my_mail_model::{
+use asya_mail_google::fake::ADDRESS;
+use asya_mail_model::{
     Answer, CutLosses, CutStart, EventNews, EventOutcome, EventTime, EventWish, EventWork,
     RepeatEnd, RepeatOn, RepeatRule, Reply, Telling, Told,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::Attempt;
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::Attempt;
 use serde_json::json;
 
 use crate::world::*;
@@ -287,7 +287,7 @@ async fn one_that_may_be_an_unreadable_one_is_not_said_to_be_deleted() {
     let refusal = outcome.err().and_then(|error| error.refusal());
     assert_eq!(
         refusal,
-        Some(my_mail_provider::calendar::Refusal::NotReadWhole)
+        Some(asya_mail_provider::calendar::Refusal::NotReadWhole)
     );
 }
 
@@ -300,7 +300,7 @@ async fn all_later_days_far_in_the_east_are_those_and_not_the_one_before() {
     done(world.create(time, says, Telling::Nobody).await.unwrap());
     world.read().await;
     assert_eq!(world.agenda().len(), 5);
-    let third = my_mail_model::OccurrenceKey::Day(day(3, 17));
+    let third = asya_mail_model::OccurrenceKey::Day(day(3, 17));
     let plan = world.plan("Leave", third, None).await.unwrap();
     let CutStart::Cut(plan) = plan else {
         panic!("{plan:?}")

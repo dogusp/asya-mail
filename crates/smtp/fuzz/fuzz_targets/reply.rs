@@ -3,7 +3,7 @@
 
 #![no_main]
 
+use asya_mail_smtp::fuzzing;
 use libfuzzer_sys::fuzz_target;
-use my_mail_smtp::fuzzing;
 
 fuzz_target!(|input: &[u8]| fuzzing::reply(input));

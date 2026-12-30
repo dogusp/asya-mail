@@ -4,8 +4,8 @@
 
 mod common;
 
+use asya_mail_ical::{CalendarTime, InstanceId, Series, Source, Trigger};
 use common::{at, berlin, calendar, series, times};
-use my_mail_ical::{CalendarTime, InstanceId, Series, Source, Trigger};
 
 fn local(text: &str) -> CalendarTime {
     CalendarTime::parse(text, Some("Europe/Berlin")).unwrap()
@@ -22,7 +22,7 @@ const WEEKLY: &str = "SUMMARY:Choir\nDTSTAMP:20261101T000000Z\nDTSTART;TZID=Euro
 /// Written and read once more, as it comes back from the server.
 fn again(series: &Series) -> Series {
     let text = series.to_calendar().to_text();
-    let mut calendar = my_mail_ical::Calendar::read(text.as_bytes()).unwrap();
+    let mut calendar = asya_mail_ical::Calendar::read(text.as_bytes()).unwrap();
     assert_eq!(calendar.series.len(), 1);
     calendar.series.remove(0)
 }
@@ -229,7 +229,7 @@ fn one_and_all_later_ones() {
 
 #[test]
 fn a_changed_one_of_a_series_without_a_name() {
-    let mut calendar = my_mail_ical::Calendar::read(
+    let mut calendar = asya_mail_ical::Calendar::read(
         b"BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20261201T100000Z\nRRULE:FREQ=DAILY;COUNT=3\nEND:VEVENT\nEND:VCALENDAR",
     )
     .unwrap();
@@ -294,7 +294,7 @@ fn whole_days_are_those_where_the_user_is() {
         instance.time.moments(&berlin()).unwrap().0,
         at("2026-12-24T23:00:00Z")
     );
-    let tokyo = my_mail_ical::zone_named("Asia/Tokyo").unwrap();
+    let tokyo = asya_mail_ical::zone_named("Asia/Tokyo").unwrap();
     assert_eq!(
         instance.time.moments(&tokyo).unwrap().0,
         at("2026-12-24T15:00:00Z")

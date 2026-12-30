@@ -1,7 +1,7 @@
 //! Answers to messages that are files.
 
-use my_mail_compose::AnswerKind;
-use my_mail_model::MessageId;
+use asya_mail_compose::AnswerKind;
+use asya_mail_model::MessageId;
 
 use super::super::*;
 use super::protected::{
@@ -188,7 +188,7 @@ async fn an_encrypted_one_that_is_too_large_is_not_opened() {
     std::fs::write(&path, SEALED).unwrap();
     // Nothing but zeros after it, which take no room on the disk.
     let file = std::fs::File::options().write(true).open(&path).unwrap();
-    file.set_len(my_mail_seal::MESSAGE as u64 + 1).unwrap();
+    file.set_len(asya_mail_seal::MESSAGE as u64 + 1).unwrap();
     let mail = FileMail::open(&path).unwrap();
     let message = mail.id();
     bench.from_files.add(std::sync::Arc::new(mail));
@@ -221,7 +221,7 @@ async fn a_signed_one_that_is_too_large_is_answered_to_its_sender_alone() {
     let path = bench.dir.path().join("large.eml");
     std::fs::write(&path, SIGNED).unwrap();
     let file = std::fs::File::options().write(true).open(&path).unwrap();
-    file.set_len(my_mail_seal::MESSAGE as u64 + 1).unwrap();
+    file.set_len(asya_mail_seal::MESSAGE as u64 + 1).unwrap();
     let mail = FileMail::open(&path).unwrap();
     let message = mail.id();
     bench.from_files.add(std::sync::Arc::new(mail));

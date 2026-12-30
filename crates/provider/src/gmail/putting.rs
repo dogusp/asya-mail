@@ -16,11 +16,11 @@
 use std::collections::HashSet;
 use std::time::Duration;
 
-use my_mail_gmail::{
+use asya_mail_gmail::{
     GmailError, HistoryEvent, HistoryId, Insertion, LabelEdit, LabelId, ListQuery,
     MAX_INSERT_BYTES, Marked, Message, MessageFile, MessageId, PageToken, SystemLabel, ThreadId,
 };
-use my_mail_model::{FolderName, InternetId, Place, ServerId};
+use asya_mail_model::{FolderName, InternetId, Place, ServerId};
 
 use super::labels::{Labels, Target, label_of, target};
 use super::{GmailMailbox, NAME, is_of_one_item, map, message_id};
@@ -165,10 +165,12 @@ impl GmailMailbox {
             return Ok(Permission::Granted);
         };
         match error.kind() {
-            my_mail_gmail::ErrorKind::PermissionMissing => Ok(Permission::Missing),
-            my_mail_gmail::ErrorKind::BlockedByAdmin
-            | my_mail_gmail::ErrorKind::ApiDisabled
-            | my_mail_gmail::ErrorKind::AccessDenied => Ok(Permission::Refused(error.to_string())),
+            asya_mail_gmail::ErrorKind::PermissionMissing => Ok(Permission::Missing),
+            asya_mail_gmail::ErrorKind::BlockedByAdmin
+            | asya_mail_gmail::ErrorKind::ApiDisabled
+            | asya_mail_gmail::ErrorKind::AccessDenied => {
+                Ok(Permission::Refused(error.to_string()))
+            }
             _ => Err(error.into()),
         }
     }
@@ -228,7 +230,7 @@ impl GmailMailbox {
                 None => FolderMade::Refused(None),
             }),
             Err(error) => {
-                let is_taken = error.kind() == my_mail_gmail::ErrorKind::AlreadyExists;
+                let is_taken = error.kind() == asya_mail_gmail::ErrorKind::AlreadyExists;
                 if !is_taken && !matches!(error, GmailError::Rejected(_)) {
                     return Err(error.into());
                 }
@@ -411,7 +413,7 @@ impl GmailMailbox {
         } else {
             let by = |seconds: i64| {
                 let millis = message.date.unix_millis().saturating_add(seconds * 1000);
-                my_mail_model::Timestamp::from_unix_millis(millis)
+                asya_mail_model::Timestamp::from_unix_millis(millis)
             };
             aim.query().received_after(by(-2)).received_before(by(2))
         };

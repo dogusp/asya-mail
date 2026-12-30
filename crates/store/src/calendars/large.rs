@@ -1,14 +1,14 @@
-//! Large kept texts. A calendar server keeps the files of an event within it, and an address book the picture of a contact, so the text my-mail keeps of one can have many
+//! Large kept texts. A calendar server keeps the files of an event within it, and an address book the picture of a contact, so the text Asya Mail keeps of one can have many
 //! megabytes. In the database, every change of such an event would write them once more, while everything else waits. So a text over
 //! [`LARGE`] is a file named by its hash, as bodies of mail are (`contents.rs`): it is written before the transaction, on another
 //! thread, and what refers to it again writes nothing.
 //!
 //! Within a transaction such a text is a [`Kept`] that only names the file. A text of a server that looks like one goes into a file
-//! itself, whatever its size, so nobody can make my-mail take one for the other.
+//! itself, whatever its size, so nobody can make Asya Mail take one for the other.
 
 use std::sync::Arc;
 
-use my_mail_model::{ContactNews, ContactOutcome, EventNews, EventOutcome, Kept, MoveOutcome};
+use asya_mail_model::{ContactNews, ContactOutcome, EventNews, EventOutcome, Kept, MoveOutcome};
 
 use super::changes::{AskedItem, ItemState, NewItemChange, forget_words, lose, shown_with_words};
 use super::news::CalendarPage;

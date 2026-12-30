@@ -1,6 +1,6 @@
 //! One address, written as it is read and as it is sent, in rows of today and of before 2026-12-25; and one that only looks like it.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ClaimedAddress, Classification, ConversationKey, ConversationPlace, DisplayName,
     FolderRole, ListFilter, ListScope, ListView, Mailbox, RemoteMessage, Timestamp,
 };
@@ -20,7 +20,7 @@ const SENT: &str = "me@xn--mnchen-3ya.example";
 const CAPITALS: &str = "ME@M\u{dc}NCHEN.example";
 const LOOKS: &str = "me@munchen.example";
 
-/// Every table as an older my-mail wrote it.
+/// Every table as an older Asya Mail wrote it.
 const BEFORE: &str = "UPDATE recipients SET address_key = lower(address);
      UPDATE sender_rules SET address_key = lower(address);
      UPDATE contact_addresses SET address_key = lower(address);
@@ -41,8 +41,8 @@ fn mail(id: &str, from: &str, to: &str) -> RemoteMessage {
     }
 }
 
-fn new(address: &str) -> my_mail_model::NewAccount {
-    my_mail_model::NewAccount {
+fn new(address: &str) -> asya_mail_model::NewAccount {
+    asya_mail_model::NewAccount {
         address: address.parse().unwrap(),
         ..new_account(1)
     }
@@ -143,12 +143,12 @@ async fn pictures_allowed_for_an_address_are_allowed_however_it_is_written() {
         vec![],
     )
     .await;
-    let messages: Vec<my_mail_model::MessageId> = store
+    let messages: Vec<asya_mail_model::MessageId> = store
         .step(|db| {
             db.all(
                 "SELECT id FROM messages ORDER BY server_id DESC",
                 [],
-                |row| Ok(my_mail_model::MessageId::from_raw(row.get(0)?).unwrap()),
+                |row| Ok(asya_mail_model::MessageId::from_raw(row.get(0)?).unwrap()),
             )
         })
         .await

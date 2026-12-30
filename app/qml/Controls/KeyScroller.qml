@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Something to read that can be higher than its place (DESIGN §4.3): while it is, it is a Tab stop with the ring inside its edge, and the
 // arrows, Page Up, Page Down, `Space`, Home and End read on in it, from the buttons in it too (but `Space`, which presses them).

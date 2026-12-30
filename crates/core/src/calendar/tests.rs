@@ -6,9 +6,9 @@ mod free;
 mod hub;
 pub(super) mod shown;
 
+use asya_mail_model::Timestamp;
 use jiff::civil::DateTime;
 use jiff::tz::TimeZone;
-use my_mail_model::Timestamp;
 
 pub(super) fn zone(name: &str) -> TimeZone {
     TimeZone::get(name).unwrap()

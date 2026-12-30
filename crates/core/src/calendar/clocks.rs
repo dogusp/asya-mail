@@ -1,7 +1,7 @@
 //! The days on which the clocks change: which hour is missing or comes twice, and the names that tell its two halves apart.
 
+use asya_mail_model::{Day, Timestamp};
 use jiff::tz::TimeZone;
-use my_mail_model::{Day, Timestamp};
 
 use super::days::{DAY_MINUTES, MINUTE, Wall, WallTime};
 

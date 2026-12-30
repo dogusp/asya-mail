@@ -5,13 +5,13 @@
 use std::collections::BTreeMap;
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, MessageId, Rule, RuleFolder, RuleId, RuleLock, RulePerson, StepId, Timestamp,
     rule_text,
 };
-use my_mail_provider::{Client, RulesAt};
-use my_mail_store::{KeptRule, RuleSaved, Store, StoreError, Touched, mail_actions};
-use my_mail_sync::Connectivity;
+use asya_mail_provider::{Client, RulesAt};
+use asya_mail_store::{KeptRule, RuleSaved, Store, StoreError, Touched, mail_actions};
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, watch};
 use tokio::task::{AbortHandle, JoinSet};
 use tokio::time::Instant;
@@ -66,7 +66,7 @@ enum Report {
     Sorted(AccountId, Result<Sorted, StoreError>),
     Ran(
         RuleId,
-        Box<Result<Option<(my_mail_store::Acted, u32)>, StoreError>>,
+        Box<Result<Option<(asya_mail_store::Acted, u32)>, StoreError>>,
     ),
     /// Everything was said already.
     Told,
@@ -869,7 +869,7 @@ fn line(kept: KeptRule, server: Option<RulesAt>) -> RuleRow {
         sentence: form::sentence(&kept.rule),
         runs,
         is_on: kept.is_on,
-        // Off is deleted at Google, and what my-mail has no words for could not be made again.
+        // Off is deleted at Google, and what Asya Mail has no words for could not be made again.
         can_switch: !is_fixed && (kept.lock.is_none() || !is_google),
         can_delete: !is_fixed,
         can_run_now: can_run_here(&kept),
@@ -935,7 +935,7 @@ impl<M> Own<M> {
             sync_at: now,
             delete_at: None,
             lists: true,
-            // Mail that came while my-mail was closed, or that waited when it ended.
+            // Mail that came while Asya Mail was closed, or that waited when it ended.
             sort_at: now,
             problem: None,
             is_forbidden: false,

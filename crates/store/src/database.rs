@@ -53,7 +53,7 @@ struct Engine {
 }
 
 impl Engine {
-    /// The one that is there: its library can be another than the one my-mail was compiled against.
+    /// The one that is there: its library can be another than the one Asya Mail was compiled against.
     fn ours() -> Self {
         Self {
             version: rusqlite::version_number(),
@@ -153,7 +153,7 @@ fn open_prepared(
 /// `ALTER TABLE` learned then, and older ones could damage a database with a write-ahead log.
 const OLDEST_SQLITE: i32 = 3_053_000;
 
-/// my-mail brings its own SQLite, but whoever builds it can put their system's in its place.
+/// Asya Mail brings its own SQLite, but whoever builds it can put their system's in its place.
 fn require_sqlite(number: i32, name: &'static str) -> Result<(), StoreError> {
     if number < OLDEST_SQLITE {
         return Err(StoreError::SqliteTooOld { found: name });
@@ -233,7 +233,7 @@ fn switch_to_wal(connection: &Connection) -> rusqlite::Result<String> {
 /// journal is deleted.
 ///
 /// `fsync` on macOS leaves what is written in the disk's own cache; the two others are for that, and do nothing on
-/// other systems. **Not tried on macOS yet.**
+/// other systems.
 fn flush_as_needed(connection: &Connection, mode: &str) -> rusqlite::Result<()> {
     let level = if is_wal(mode) { "NORMAL" } else { "EXTRA" };
     connection.pragma_update(None, "synchronous", level)?;

@@ -25,8 +25,8 @@
 //!   address, a password, the message or the server's words.
 //!
 //! ```no_run
-//! use my_mail_net::{Credential, TlsClient};
-//! use my_mail_smtp::{Connection, Envelope, MessageFacts, SendError, Server};
+//! use asya_mail_net::{Credential, TlsClient};
+//! use asya_mail_smtp::{Connection, Envelope, MessageFacts, SendError, Server};
 //!
 //! # async fn example(server: Server, credential: Credential, envelope: Envelope, sealed: Vec<u8>)
 //! # -> Result<(), Box<dyn std::error::Error>> {

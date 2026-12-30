@@ -4,7 +4,7 @@
 use std::fmt::{self, Write as _};
 use std::io;
 
-use my_mail_model::{ClientId, is_default_ignorable};
+use asya_mail_model::{ClientId, is_default_ignorable};
 
 use crate::aadsts::{self, Class};
 
@@ -308,11 +308,11 @@ pub(crate) enum Stage {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum AuthErrorKind {
-    /// The user pressed Cancel in my-mail: go back quietly.
+    /// The user pressed Cancel in asya-mail: go back quietly.
     Stopped,
     /// "Sign-in was cancelled." with "Try again".
     Cancelled,
-    /// "Your organisation needs to approve my-mail first" with the message for the IT team.
+    /// "Your organisation needs to approve Asya Mail first" with the message for the IT team.
     AdminConsentRequired,
     /// "Your organisation's rules don't allow signing in from here." with the AADSTS code.
     BlockedByPolicy,
@@ -328,7 +328,7 @@ pub enum AuthErrorKind {
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum AuthError {
-    /// The sign-in was stopped in my-mail (its Cancel button) before it finished.
+    /// The sign-in was stopped in Asya Mail (its Cancel button) before it finished.
     #[error("the sign-in was stopped")]
     Stopped,
 

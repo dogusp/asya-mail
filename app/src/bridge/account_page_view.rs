@@ -1,14 +1,14 @@
 //! An account's own page in the settings (DESIGN §3.35): its words, from what the core says of the account, its folders and its
 //! server. Plain Rust, tested without Qt.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountCategories, AccountFolders, AccountId, AccountKind, AccountPage, AccountSummary, Beside,
     BesideKind, Capabilities, Category, FolderRole, LabelId, Leaving, PageServers, Provider,
     SentCopy, Tags,
 };
 
-use my_mail_core::calendar::{CalendarCommand, Invitations, TellingChoice};
-use my_mail_core::contacts::{Access, Pane, PaneAccount};
+use asya_mail_core::calendar::{CalendarCommand, Invitations, TellingChoice};
+use asya_mail_core::contacts::{Access, Pane, PaneAccount};
 
 use super::accounts_view::{kind_line, name_of};
 use super::adding_card::{Question, about_leaving, domain_of};
@@ -264,7 +264,7 @@ impl AccountPageView {
         self.contacts = Some(pane.clone());
     }
 
-    /// This account's contacts, when my-mail may read them.
+    /// This account's contacts, when Asya Mail may read them.
     fn contacts(&self) -> Option<&PaneAccount> {
         let account = self.account.as_ref()?.id;
         let mut accounts = self.contacts.iter().flat_map(|pane| &pane.accounts);
@@ -495,7 +495,7 @@ impl AccountPageView {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{BesideState, Event, MailEvent, SentCopies, ServerName};
+    use asya_mail_core::{BesideState, Event, MailEvent, SentCopies, ServerName};
 
     use super::*;
     use crate::bridge::mail_data::tests::{account, folder, label, labels_of, tree};
@@ -865,7 +865,7 @@ mod tests {
             row.map(|row| (row.line.clone(), row.button))
         };
         let tell = |view: &mut AccountPageView, account, event: Event| {
-            let Event::Mail(MailEvent::Did(my_mail_core::ActionEvent::Categories(mut told))) =
+            let Event::Mail(MailEvent::Did(asya_mail_core::ActionEvent::Categories(mut told))) =
                 event
             else {
                 panic!("labels");

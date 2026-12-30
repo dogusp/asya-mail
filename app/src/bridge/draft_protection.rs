@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::writing::{ComposeId, TypedPassphrase};
+use asya_mail_core::{Timestamp, TypedPassword};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::writing::{ComposeId, TypedPassphrase};
-use my_mail_core::{Timestamp, TypedPassword};
 
 use super::compose::{draft_of, run};
 use super::draft_protection_view::{Act, Face, Said, mode_of};
@@ -55,7 +55,7 @@ pub mod qobject {
         #[qinvokable]
         fn act(self: Pin<&mut DraftProtection>, action: &QString);
 
-        /// The passphrase of our key; `kept` until my-mail closes.
+        /// The passphrase of our key; `kept` until Asya Mail closes.
         #[qinvokable]
         fn unlock(self: &DraftProtection, passphrase: &QString, kept: bool);
 

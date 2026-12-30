@@ -1,4 +1,4 @@
-//! A program in the place of `my-mail-pst` that was taken over: it dies, waits, and lies. The file it is handed says
+//! A program in the place of `asya-mail-pst` that was taken over: it dies, waits, and lies. The file it is handed says
 //! how it takes the first questions, and the numbers of messages and folders say what happens there.
 
 use std::fs::File;
@@ -6,9 +6,9 @@ use std::io::{self, Read, Write};
 use std::process::ExitCode;
 use std::time::Duration;
 
-use my_mail_confine::helper::{self, Input, Output, Serve};
-use my_mail_pst::{Folder, FolderId, FolderKind, ItemKind, LeftOut, MessageId};
-use my_mail_pst_helper::fuzzing::{Answer, Entry, NotWritten, Request};
+use asya_mail_confine::helper::{self, Input, Output, Serve};
+use asya_mail_pst::{Folder, FolderId, FolderKind, ItemKind, LeftOut, MessageId};
+use asya_mail_pst_helper::fuzzing::{Answer, Entry, NotWritten, Request};
 
 pub(super) fn main() -> ExitCode {
     helper::run(|file: Option<File>| {

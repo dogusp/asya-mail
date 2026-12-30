@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What an empty list says (DESIGN §3.1, "States"): a 32 px picture, a headline (15/500) and, when
 // there is one, a muted line (13) or something to do: "Show all" as a text button, "3 new in

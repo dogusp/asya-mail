@@ -3,11 +3,14 @@
 
 use std::io::Read as _;
 
+use asya_mail_import::{Found, Options, Source, Step};
 use libfuzzer_sys::fuzz_target;
-use my_mail_import::{Found, Options, Source, Step};
 
 fuzz_target!(|bytes: &[u8]| {
-    let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
     runtime.block_on(async {
         let folder = tempfile::tempdir().unwrap();
         let path = folder.path().join("a.mbox");
@@ -17,7 +20,10 @@ fuzz_target!(|bytes: &[u8]| {
             _ => bytes.to_vec(),
         };
         std::fs::write(&path, &bytes).unwrap();
-        let options = Options { program: Some("/nowhere".into()), ..Options::default() };
+        let options = Options {
+            program: Some("/nowhere".into()),
+            ..Options::default()
+        };
         let Ok(mut source) = Source::open(vec![path.clone()], options).await else {
             return;
         };
@@ -35,7 +41,7 @@ fuzz_target!(|bytes: &[u8]| {
         assert_eq!(account.given, entries.len() as u64);
         drop(look);
         assert!(entries.is_sorted_by(|a, b| a.key < b.key));
-        let mut read = async |entry: &my_mail_import::Entry| {
+        let mut read = async |entry: &asya_mail_import::Entry| {
             let mut out = tempfile::tempfile().unwrap();
             let (message, losses) = source.read(entry.key, &out).await.unwrap().take();
             let mut written = Vec::new();

@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use my_mail_core::{
+use asya_mail_core::{
     FileText, ImportKind, ImportLeftOut, ImportLossKind, ImportNotNow, ImportRefusal, ImportResult,
     ImportStays, ImportTrouble, ImportUnsure, LabelMeans, Permission, Timestamp,
 };
@@ -145,7 +145,7 @@ pub(crate) fn what(
     )
 }
 
-/// The sentence about what my-mail has no place for. It is said when the file has any of it.
+/// The sentence about what Asya Mail has no place for. It is said when the file has any of it.
 pub(crate) fn left_out(kinds: &[ImportLeftOut]) -> &'static str {
     let has_any = kinds.iter().any(|left| {
         matches!(
@@ -233,7 +233,7 @@ pub(crate) const fn means_does(means: LabelMeans) -> &'static str {
     }
 }
 
-/// "1,204 messages", "12 messages · my-mail doesn't know this one".
+/// "1,204 messages", "12 messages · Asya Mail doesn't know this one".
 pub(crate) fn label_note(count: u64, is_known: bool) -> String {
     let count = messages(count);
     if is_known {
@@ -460,7 +460,7 @@ pub(crate) const fn dealt(result: &ImportResult) -> u64 {
     is_in(result) + result.failed + result.unsure
 }
 
-/// "my-mail isn't sure whether 5 messages arrived", when there are any.
+/// "Asya Mail isn't sure whether 5 messages arrived", when there are any.
 pub(crate) fn not_certain(parts: &[Part<'_>]) -> Option<String> {
     let unsure: Vec<Count> = (parts.iter())
         .map(|part| (part.kind, part.result.unsure))
@@ -794,7 +794,7 @@ pub(crate) fn removal(parts: &[Part<'_>], file: &str, account: &str, bin: Option
     sentences.join(" ")
 }
 
-/// "Removed on 24 December · 12 messages stay: you moved 7, and my-mail isn't sure that 5 came from this file".
+/// "Removed on 24 December · 12 messages stay: you moved 7, and Asya Mail isn't sure that 5 came from this file".
 pub(crate) fn removed(day: &str, parts: &[Part<'_>]) -> String {
     let mut words = vec![format!("Removed on {day}")];
     for part in parts {
@@ -804,7 +804,7 @@ pub(crate) fn removed(day: &str, parts: &[Part<'_>]) -> String {
     words.join(" · ")
 }
 
-/// "12 messages stay: you moved 7, and my-mail isn't sure that 5 came from this file"; nothing when none does.
+/// "12 messages stay: you moved 7, and Asya Mail isn't sure that 5 came from this file"; nothing when none does.
 fn left_in(part: &Part<'_>) -> Option<String> {
     let result = part.result;
     let stay = result.there.saturating_sub(result.removed);

@@ -5,13 +5,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::sync::{Arc, Mutex, MutexGuard};
 
+use asya_mail_compose::Recipient;
+use asya_mail_confine::Secret;
+use asya_mail_mime::{Cover, CoverOptions, Outgoing, Readers, SubjectOutside};
+use asya_mail_model::DraftId;
+use asya_mail_store::{KeyKind, OwnKeyId, Protection};
 use base64::Engine as _;
 use base64::prelude::BASE64_STANDARD;
-use my_mail_compose::Recipient;
-use my_mail_confine::Secret;
-use my_mail_mime::{Cover, CoverOptions, Outgoing, Readers, SubjectOutside};
-use my_mail_model::DraftId;
-use my_mail_store::{KeyKind, OwnKeyId, Protection};
 use tokio::sync::{mpsc, oneshot, watch};
 
 use super::support::Gate;
@@ -127,7 +127,7 @@ const LOCK: &str = "closed for ";
 pub(super) fn made_by_others(message: &str) -> String {
     let lines = message.split("\r\n");
     let lines: Vec<_> = lines
-        .filter(|line| !line.starts_with("X-My-Mail-Draft"))
+        .filter(|line| !line.starts_with("X-Asya-Mail-Draft"))
         .collect();
     lines.join("\r\n")
 }
@@ -448,7 +448,7 @@ impl Protects for Locks {
             write!(
                 whole,
                 "Subject: [...]\r\nDate: Thu, 24 Dec 2026 08:00:00 +0000\r\nMessage-ID: {}\r\n\
-                 X-My-Mail-Draft: {mark}\r\nMIME-Version: 1.0\r\n\
+                 X-Asya-Mail-Draft: {mark}\r\nMIME-Version: 1.0\r\n\
                  Content-Type: multipart/encrypted; protocol=\"application/pgp-encrypted\"; boundary=\"parts\"\r\n\r\n\
                  --parts\r\nContent-Type: application/pgp-encrypted\r\n\r\nVersion: 1\r\n\
                  --parts\r\nContent-Type: application/octet-stream; name=\"encrypted.asc\"\r\n\r\n",
@@ -586,11 +586,11 @@ impl Opens for Locks {
             };
             let inside = inside();
             let hidden = subject.map(|subject| SubjectInside {
-                subject: my_mail_model::Subject::new(subject),
+                subject: asya_mail_model::Subject::new(subject),
                 is_hidden: true,
             });
             let kept = ToKeep {
-                protection: my_mail_model::MessageProtection::Encrypted,
+                protection: asya_mail_model::MessageProtection::Encrypted,
                 subject: hidden.or_else(|| inside.subject_beside(&inside.view).cloned()),
                 key: None,
                 chosen: Vec::new(),

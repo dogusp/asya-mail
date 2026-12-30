@@ -7,9 +7,9 @@
 
 use std::sync::LazyLock;
 
+use asya_mail_cms_envelope::Signed;
+use asya_mail_openssl_cms::{Content, Digest, State, check};
 use libfuzzer_sys::fuzz_target;
-use my_mail_cms_envelope::Signed;
-use my_mail_openssl_cms::{Content, Digest, State, check};
 
 #[path = "../../tests/common/mod.rs"]
 mod common;

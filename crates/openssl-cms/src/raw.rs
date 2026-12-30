@@ -13,8 +13,8 @@
 use std::ffi::{c_char, c_int, c_long, c_uchar, c_uint, c_void};
 use std::ptr::{self, NonNull};
 
+use asya_mail_cms_envelope::{Attributes, Refused, Signed, is_attributes};
 use foreign_types::{ForeignType, ForeignTypeRef};
-use my_mail_cms_envelope::{Attributes, Refused, Signed, is_attributes};
 use openssl::asn1::{Asn1GeneralizedTimeRef, Asn1Time, Asn1TimeRef};
 use openssl::hash::MessageDigest;
 use openssl::lib_ctx::LibCtxRef;

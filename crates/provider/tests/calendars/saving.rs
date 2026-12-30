@@ -1,10 +1,10 @@
 //! A whole calendar as a file: the same at each of the three, and what of each is named as missing.
 
-use my_mail_google::fake::ADDRESS;
-use my_mail_graph::CalendarDate;
-use my_mail_ical::{Answer, Calendar, CalendarTime, Class, Gathering, ShowAs, Status};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{Refusal, SaveLoss, SavedEvent};
+use asya_mail_google::fake::ADDRESS;
+use asya_mail_graph::CalendarDate;
+use asya_mail_ical::{Answer, Calendar, CalendarTime, Class, Gathering, ShowAs, Status};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{Refusal, SaveLoss, SavedEvent};
 use serde_json::json;
 
 use crate::missing::furnish;
@@ -54,7 +54,7 @@ fn titles(all: &[SavedEvent]) -> Vec<&str> {
 fn agenda(file: &Calendar) -> Vec<String> {
     let zone = jiff::tz::TimeZone::get(BERLIN).unwrap();
     let at = |text: &str| text.parse::<jiff::Timestamp>().unwrap();
-    let window = my_mail_ical::Window {
+    let window = asya_mail_ical::Window {
         from: at("2027-03-01T00:00:00Z"),
         until: at("2027-05-01T00:00:00Z"),
         zone: zone.clone(),
@@ -290,7 +290,7 @@ async fn what_google_called_off_stays_so_or_is_named() {
         let off = json!({"status": "cancelled", "recurringEventId": series, "originalStartTime": original});
         fake.put_event(ADDRESS, &format!("{series}_{name}"), &off);
     };
-    // Another program may understand this rule; my-mail can't say what it finds.
+    // Another program may understand this rule; Asya Mail can't say what it finds.
     series("odd", "A odd", &["RRULE:FREQ=WEEKLY;BYDAY=XX"]);
     off("odd", "a", at(22, 9));
     // This one is said to be off twice.
@@ -349,7 +349,7 @@ async fn what_microsoft_called_off_stays_so_or_is_named() {
     assert_eq!(agenda(&file(&all)), left);
 }
 
-/// A file of a server is not written anew: what my-mail has no word for is in the copy too.
+/// A file of a server is not written anew: what Asya Mail has no word for is in the copy too.
 #[tokio::test]
 async fn a_file_of_a_server_stays_as_it_is() {
     let world = World::dav(true).await;
@@ -393,6 +393,6 @@ async fn a_calendar_that_is_not_there_is_an_error() {
     let refused = world.client.read_whole(&busy, None).err().unwrap();
     assert!(matches!(
         refused,
-        my_mail_provider::calendar::CalendarError::Refused(Refusal::NotShared)
+        asya_mail_provider::calendar::CalendarError::Refused(Refusal::NotShared)
     ));
 }

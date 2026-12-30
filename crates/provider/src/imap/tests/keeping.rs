@@ -1,6 +1,6 @@
 //! Drafts and the copy in Sent: there once, whatever is lost, and nobody else's message is touched.
 
-use my_mail_model::InternetId;
+use asya_mail_model::InternetId;
 
 use super::common::{BARE, EVERYTHING, Trick};
 use super::*;
@@ -57,7 +57,7 @@ pub(super) async fn file(
         internet_id: &name(1),
         source: &mut bytes.as_slice(),
         size: bytes.len() as u64,
-        date: Some(my_mail_model::Timestamp::from_unix_millis(
+        date: Some(asya_mail_model::Timestamp::from_unix_millis(
             1_772_359_200_000,
         )),
         was_tried,

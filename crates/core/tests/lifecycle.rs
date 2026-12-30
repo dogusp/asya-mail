@@ -6,7 +6,7 @@
 use std::thread;
 use std::time::Duration;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccentColour, AccentTokens, Appearance, AppearanceSource, Command, Core, CoreConfig, CoreError,
     Event, Events, MAX_WORKER_THREADS, Phase, Status, ThemePreference,
 };
@@ -369,13 +369,13 @@ fn dropping_inside_an_async_runtime_does_not_panic() {
 
 #[test]
 fn version_and_repository_come_from_the_workspace() {
-    assert_eq!(my_mail_core::VERSION, env!("CARGO_PKG_VERSION"));
-    assert_ne!(my_mail_core::VERSION, "");
+    assert_eq!(asya_mail_core::VERSION, env!("CARGO_PKG_VERSION"));
+    assert_ne!(asya_mail_core::VERSION, "");
     assert_eq!(
-        my_mail_core::REPOSITORY,
+        asya_mail_core::REPOSITORY,
         "https://github.com/dogusp/asya-mail"
     );
-    assert_eq!(my_mail_core::APP_NAME, "Asya Mail");
+    assert_eq!(asya_mail_core::APP_NAME, "Asya Mail");
 }
 
 #[test]
@@ -504,7 +504,7 @@ fn a_zero_appearance_wait_does_not_wait() {
     let began = std::time::Instant::now();
     let (core, _events) = Core::start(CoreConfig {
         // A socket nobody listens on: connecting fails, but `start` would not even wait for it.
-        appearance: AppearanceSource::Address("unix:path=/nonexistent/my-mail-bus".to_owned()),
+        appearance: AppearanceSource::Address("unix:path=/nonexistent/asya-mail-bus".to_owned()),
         appearance_wait: Duration::ZERO,
         ..CoreConfig::default()
     })
@@ -516,7 +516,7 @@ fn a_zero_appearance_wait_does_not_wait() {
     );
     assert_eq!(
         core.appearance().current(),
-        my_mail_core::Appearance::default()
+        asya_mail_core::Appearance::default()
     );
     core.shutdown().unwrap();
 }
@@ -524,23 +524,23 @@ fn a_zero_appearance_wait_does_not_wait() {
 /// The look the application tells is there for the first frame, and a change of it is an event.
 #[test]
 fn a_look_the_application_tells_is_waited_for_once() {
-    let (teller, facts) = my_mail_core::system_facts();
+    let (teller, facts) = asya_mail_core::system_facts();
     let (mut core, mut events) = Core::start(CoreConfig {
         appearance: AppearanceSource::Application(facts),
         appearance_wait: Duration::from_secs(20),
         ..CoreConfig::default()
     })
     .expect("the core starts");
-    let look = |color_scheme| my_mail_core::SystemAppearance {
+    let look = |color_scheme| asya_mail_core::SystemAppearance {
         color_scheme,
-        ..my_mail_core::SystemAppearance::default()
+        ..asya_mail_core::SystemAppearance::default()
     };
-    teller.look(look(my_mail_core::ColorScheme::PreferDark));
+    teller.look(look(asya_mail_core::ColorScheme::PreferDark));
     core.wait_for_look();
     assert!(core.appearance().current().dark);
     // Nothing to wait for any more.
     core.wait_for_look();
-    teller.look(look(my_mail_core::ColorScheme::PreferLight));
+    teller.look(look(asya_mail_core::ColorScheme::PreferLight));
     let changed = loop {
         if let Event::Appearance(appearance) = events.blocking_recv().expect("the core runs") {
             break appearance;
@@ -553,7 +553,7 @@ fn a_look_the_application_tells_is_waited_for_once() {
 /// An application that tells nothing keeps nobody waiting longer than was said.
 #[test]
 fn a_look_that_is_never_told_is_the_default() {
-    let (_teller, facts) = my_mail_core::system_facts();
+    let (_teller, facts) = asya_mail_core::system_facts();
     let (mut core, _events) = Core::start(CoreConfig {
         appearance: AppearanceSource::Application(facts),
         appearance_wait: Duration::from_millis(10),

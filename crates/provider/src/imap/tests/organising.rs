@@ -1,7 +1,7 @@
 //! What the user does to folders and categories.
 
-use my_mail_model::{CategoryColour, CategoryName, FailureReason, FolderName, Mailbox};
-use my_mail_store::{
+use asya_mail_model::{CategoryColour, CategoryName, FailureReason, FolderName, Mailbox};
+use asya_mail_store::{
     CategoryResult, CategoryTask, CategoryWork, FolderResult, FolderTask, FolderWork, NewParent,
     SenderResult, SenderWork,
 };
@@ -257,7 +257,7 @@ async fn only_an_empty_folder_in_the_bin_is_deleted_for_good() {
 }
 
 #[tokio::test(start_paused = true)]
-async fn the_list_of_categories_is_my_mails_own() {
+async fn the_list_of_categories_is_asya_mails_own() {
     let fake = Fake::new(PLAIN);
     let (mailbox, _, _) = ready(&fake).await;
     let blue = CategoryColour::preset(7).unwrap();
@@ -281,8 +281,8 @@ async fn the_list_of_categories_is_my_mails_own() {
     assert_eq!(result(CategoryTask::Delete(id)).await, CategoryResult::Gone);
     let sender = |look_first| SenderWork {
         sender: Mailbox {
-            name: my_mail_model::DisplayName::new("Bo"),
-            address: my_mail_model::ClaimedAddress::new("bo@example.org"),
+            name: asya_mail_model::DisplayName::new("Bo"),
+            address: asya_mail_model::ClaimedAddress::new("bo@example.org"),
         },
         wanted: None,
         look_first,
@@ -376,8 +376,8 @@ async fn an_outage_is_nothing_to_categories_and_senders() {
     ));
     let sender = SenderWork {
         sender: Mailbox {
-            name: my_mail_model::DisplayName::new("Bo"),
-            address: my_mail_model::ClaimedAddress::new("bo@example.org"),
+            name: asya_mail_model::DisplayName::new("Bo"),
+            address: asya_mail_model::ClaimedAddress::new("bo@example.org"),
         },
         wanted: None,
         look_first: true,

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What can be done with the chosen picture (DESIGN §3.2): three sizes, words for those who do not see
 // it, and sending it as a file instead.

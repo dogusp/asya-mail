@@ -4,15 +4,15 @@
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use my_mail_gmail::GmailClient;
-use my_mail_graph::{GraphClient, GraphConfig, GraphError, TokenProblem, TokenUnavailable};
-use my_mail_imap::{ImapClient, ImapError};
-use my_mail_model::{AccountId, Capabilities, EmailAddress};
-use my_mail_provider::gmail::GmailMailbox;
-use my_mail_provider::imap::ImapMailbox;
-use my_mail_provider::{Client, ProviderError};
-use my_mail_store::Store;
-use my_mail_sync::BegunMoves;
+use asya_mail_gmail::GmailClient;
+use asya_mail_graph::{GraphClient, GraphConfig, GraphError, TokenProblem, TokenUnavailable};
+use asya_mail_imap::{ImapClient, ImapError};
+use asya_mail_model::{AccountId, Capabilities, EmailAddress};
+use asya_mail_provider::gmail::GmailMailbox;
+use asya_mail_provider::imap::ImapMailbox;
+use asya_mail_provider::{Client, ProviderError};
+use asya_mail_store::Store;
+use asya_mail_sync::BegunMoves;
 
 use super::{At, Beside, Mailbox};
 use crate::accounts::tokens::Reached;

@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_cms_envelope::{Digest, KeyHeader, Purposes, check_key_file};
+use asya_mail_cms_envelope::{Digest, KeyHeader, Purposes, check_key_file};
 use openssl::hash::MessageDigest;
 use openssl::pkey::{Id, PKey, Private};
 use openssl::x509::X509;
@@ -110,7 +110,7 @@ impl PrivateKey {
     }
 
     /// Signs content as it is, byte for byte, and gives the signature alone (CMS, DER), with the certificate, those
-    /// above it, the time, and what my-mail can read.
+    /// above it, the time, and what Asya Mail can read.
     ///
     /// Only for what we have written ourselves: whoever signs a stranger's bytes signs what the stranger wants.
     ///

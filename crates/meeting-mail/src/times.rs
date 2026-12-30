@@ -1,9 +1,9 @@
 //! When a meeting is, for people who may be anywhere: "Thursday 17 December 2026, 14:00–15:00 (Berlin time, UTC+1)".
 
+use asya_mail_ical::{CalendarTime, Event, Frequency, Repeats, Rule, Zones};
 use jiff::civil::{Date, Weekday};
 use jiff::tz::TimeZone;
 use jiff::{ToSpan, ZonedDateTime};
-use my_mail_ical::{CalendarTime, Event, Frequency, Repeats, Rule, Zones};
 
 use crate::words::repeats as words;
 

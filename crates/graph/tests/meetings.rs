@@ -4,13 +4,13 @@
 
 mod common;
 
-use common::{client, fixture, json, preferences, query};
-use my_mail_graph::{
+use asya_mail_graph::{
     CalendarDate, CalendarEvent, ErrorKind, EventId, EventKind, GraphError, MeetingAnswer,
     MeetingMessageKind, MeetingReply, MeetingState, MeetingTime, MessageId, RecurrenceEnd,
     RecurrencePattern, ResponseState, ShowAs, TimeSpan, Weekday, conflicts,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{client, fixture, json, preferences, query};
 use serde_json::Value;
 use wiremock::matchers::{method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};

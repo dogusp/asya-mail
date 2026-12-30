@@ -4,7 +4,7 @@
 use std::collections::HashSet;
 use std::fmt;
 
-use my_mail_model::{Mailbox, Subject};
+use asya_mail_model::{Mailbox, Subject};
 
 use crate::date::SentAt;
 use crate::recipient::{AddressKey, Recipient, RecipientEntry, RecipientList};
@@ -237,7 +237,7 @@ fn entry(mailbox: &Mailbox) -> Option<RecipientEntry> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::ClaimedAddress;
+    use asya_mail_model::ClaimedAddress;
 
     use super::*;
 

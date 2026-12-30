@@ -4,14 +4,14 @@
 //! What the server has is counted first; then each waiting change is laid over it, in the order the user made them. An
 //! occurrence keeps the name the server knows it by.
 
-use jiff::civil::DateTime;
-use jiff::tz::TimeZone;
-use my_mail_ical::{Calendar, CalendarTime, Series, Skip};
-use my_mail_model::{
+use asya_mail_ical::{Calendar, CalendarTime, Series, Skip};
+use asya_mail_model::{
     Counting, Day, EventKind, EventTime, EventWish, EventWork, OccurrenceKey, OccurrenceRow,
     OccurrenceTime, RepeatOn, RepeatRule, Repeats, ShortMonths, StoredEvent, Timestamp,
     WaitingWork,
 };
+use jiff::civil::DateTime;
+use jiff::tz::TimeZone;
 
 use super::error::Refusal;
 use super::occurrences::{self, Occurrences};
@@ -25,7 +25,7 @@ pub(super) fn series_of<'l>(
     end: &CalendarTime,
     lines: impl IntoIterator<Item = &'l str>,
 ) -> Option<Series> {
-    let made = my_mail_ical::Event::new("series", start, end, jiff::Timestamp::UNIX_EPOCH);
+    let made = asya_mail_ical::Event::new("series", start, end, jiff::Timestamp::UNIX_EPOCH);
     let text = made.component().to_text();
     let (head, _) = text.rsplit_once("END:VEVENT")?;
     let mut file = format!("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n{head}");
@@ -50,7 +50,7 @@ fn zone(time: &CalendarTime, own: &TimeZone) -> TimeZone {
     match time {
         CalendarTime::Utc(_) => TimeZone::UTC,
         CalendarTime::Zoned(_, name) => {
-            my_mail_ical::zone_named(name).unwrap_or_else(|| own.clone())
+            asya_mail_ical::zone_named(name).unwrap_or_else(|| own.clone())
         }
         CalendarTime::Day(_) | CalendarTime::Floating(_) => own.clone(),
     }

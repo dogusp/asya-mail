@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What a screen reader hears about a button that is on or off. Qt's own buttons write their native
 // `checked` over `Accessible.checked` (QQuickAbstractButton), and ours never use the native one: a press

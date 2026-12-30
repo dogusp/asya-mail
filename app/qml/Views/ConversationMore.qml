@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The read messages in the middle of a long conversation, folded into one line (DESIGN §3.25): "Show 29 more
 // messages, 24 November to 13 December", dashed because something is left out here.

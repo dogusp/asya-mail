@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A page that scrolls when it is higher than its place, with a scroll bar at its edge. What the
 // keyboard goes to inside `followed` is always brought on screen, and from any button in it the keys that a button has no use for

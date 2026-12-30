@@ -8,23 +8,23 @@ mod common;
 
 use std::collections::HashSet;
 
-use common::new_account;
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, DisplayName, IdentityKey, NewAccount, TenantId, Timestamp,
 };
-use my_mail_store::{Store, StoreError};
+use asya_mail_store::{Store, StoreError};
+use common::new_account;
 
 async fn open() -> (tempfile::TempDir, Store) {
     let root = tempfile::tempdir().unwrap();
-    let store = Store::open(root.path().join("my-mail")).await.unwrap();
+    let store = Store::open(root.path().join("asya-mail")).await.unwrap();
     (root, store)
 }
 
-fn ids(accounts: &[my_mail_model::Account]) -> Vec<AccountId> {
+fn ids(accounts: &[asya_mail_model::Account]) -> Vec<AccountId> {
     accounts.iter().map(|account| account.id).collect()
 }
 
-fn positions(accounts: &[my_mail_model::Account]) -> Vec<u32> {
+fn positions(accounts: &[asya_mail_model::Account]) -> Vec<u32> {
     accounts.iter().map(|account| account.position).collect()
 }
 
@@ -46,7 +46,7 @@ async fn added_accounts_come_back_in_order_with_their_fields() {
         },
         "someone@outlook.example".parse().unwrap(),
         DisplayName::new("Someone"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     let mut organisation = new_account(2);
     organisation.registration = AppRegistration::Organisation {
@@ -122,7 +122,7 @@ async fn renaming_changes_only_the_display_name() {
     assert_eq!(renamed.display_name.as_str(), "Work mail");
     assert_eq!(
         renamed,
-        my_mail_model::Account {
+        asya_mail_model::Account {
             display_name: DisplayName::new("Work mail"),
             ..account.clone()
         }
@@ -345,7 +345,7 @@ async fn racing_to_add_one_identity_adds_it_once() {
 async fn two_stores_on_one_database_share_it_safely() {
     // Two handles opened separately are two connections, as two processes would have.
     let root = tempfile::tempdir().unwrap();
-    let directory = root.path().join("my-mail");
+    let directory = root.path().join("asya-mail");
     let (first, second) = tokio::join!(Store::open(&directory), Store::open(&directory));
     let stores = [first.unwrap(), second.unwrap()];
     // In turn: each such write is flushed to the disk while it holds the lock, and a disk with much to do can take longer for one than the
@@ -376,7 +376,7 @@ fn the_store_needs_no_runtime_drivers() {
         .build()
         .unwrap();
     let store = runtime
-        .block_on(Store::open(root.path().join("my-mail")))
+        .block_on(Store::open(root.path().join("asya-mail")))
         .unwrap();
     let account = runtime.block_on(store.add_account(new_account(1))).unwrap();
     assert_eq!(runtime.block_on(store.accounts()).unwrap(), [account]);

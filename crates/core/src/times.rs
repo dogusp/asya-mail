@@ -2,8 +2,8 @@
 //! (`docs/ARCHITECTURE.md` §9.6, `docs/DESIGN.md` §3.5 and §3.13). Pure: the caller says what time it is
 //! and where.
 
+use asya_mail_model::{Day, Timestamp};
 use jiff::tz::TimeZone;
-use my_mail_model::{Day, Timestamp};
 
 /// The hour a day begins with: what is put off to a day comes back then.
 const MORNING: u8 = 8;

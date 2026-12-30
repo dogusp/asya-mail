@@ -8,7 +8,7 @@
 //! invitations carry them, in this order: the online meeting Exchange knows, the place, the first
 //! words of the description. The first good one counts.
 
-use my_mail_model::{MeetingService, meeting_service};
+use asya_mail_model::{MeetingService, meeting_service};
 use url::Url;
 
 /// The join link written as `text`, checked again: it has been in the database.

@@ -1,13 +1,13 @@
 //! A mail server that can do everything wrong: lose its answers, be behind with its search, refuse, forget; and that can stop answering at
-//! any step, as if my-mail was ended there.
+//! any step, as if Asya Mail was ended there.
 
 use std::collections::{HashMap, VecDeque};
 use std::io::SeekFrom;
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use my_mail_model::{FolderName, InternetId, ServerId, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::putting::{
+use asya_mail_model::{FolderName, InternetId, ServerId, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::putting::{
     FolderMade, Found, Known, KnownPage, Look, OldMessage, PutEnd, PutFacts, PutFolder, PutLoss,
     PutRefusal, Removed,
 };

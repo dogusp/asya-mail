@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The question before something that cannot be undone (DESIGN §3.12): the dialog frame at 440 wide
 // without its header; the question in 18/600, what will happen in `textSoft`, smaller what else is so and, `muted`, what is

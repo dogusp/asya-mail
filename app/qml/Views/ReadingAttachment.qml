@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // An attached file of a message or of an event (DESIGN §3.1, §3.28): its name and size, and Save. Pressing the card asks for the file
 // to be opened with the desktop's program for it; a program is only ever saved, with its button. While it is

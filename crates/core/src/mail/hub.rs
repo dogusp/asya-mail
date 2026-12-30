@@ -19,13 +19,15 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Capabilities, Classification, ConversationKey, FolderId, FolderRole, Grouping,
     LabelId, ListFilter, ListScope, ListView, folder_tree,
 };
-use my_mail_provider::Client;
-use my_mail_store::{ConversationWindow, FolderCounts, MAX_WINDOW, Store, StoreError, WindowStart};
-use my_mail_sync::{
+use asya_mail_provider::Client;
+use asya_mail_store::{
+    ConversationWindow, FolderCounts, MAX_WINDOW, Store, StoreError, WindowStart,
+};
+use asya_mail_sync::{
     Activity, Connectivity, Engine, MessageChanges, Notice, Parts, ProblemKind, SyncStatus,
 };
 use tokio::sync::{mpsc, watch};
@@ -203,7 +205,7 @@ impl<M: Mailbox> Hub<M> {
         self.begin_acting().await;
         self.follow_accounts().await;
         // What is stored is shown at once, before anything is asked for: with the drafts that were written
-        // and not listed when my-mail ended.
+        // and not listed when Asya Mail ended.
         while self.list_at.is_some_and(|at| at <= Instant::now()) {
             self.list_drafts().await;
         }
@@ -641,7 +643,7 @@ impl<M: Mailbox> Hub<M> {
         list: ListId,
         start: WindowStart,
         limit: usize,
-    ) -> Result<my_mail_store::Window, WindowProblem> {
+    ) -> Result<asya_mail_store::Window, WindowProblem> {
         let Some(open) = self.open.as_ref().filter(|open| open.list == list) else {
             return Err(WindowProblem::ListClosed);
         };

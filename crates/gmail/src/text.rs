@@ -1,7 +1,7 @@
 //! Text and times as Google sends them: cleaned before anything else sees them. The rules are those
 //! of crates/graph.
 
-use my_mail_model::{Day, Timestamp, is_bidi_control, is_default_ignorable};
+use asya_mail_model::{Day, Timestamp, is_bidi_control, is_default_ignorable};
 
 /// Text for one line of the interface: control characters (line breaks and tabs too) and runs of
 /// white space become one space, bidirectional controls are removed, the ends are trimmed, and at

@@ -15,13 +15,13 @@
 use std::collections::{HashMap, HashSet};
 use std::io::SeekFrom;
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, Feature, Flag, FolderRef, ImapError, Keyword, MailboxName, MessageRecord,
     NewMessage, OpenFolder, Role, Uid, UidSet, UidValidity,
 };
-use my_mail_mime::Mime;
-use my_mail_model::{FolderId, FolderName, InternetId, MessageId, ServerId, Timestamp};
-use my_mail_store::{
+use asya_mail_mime::Mime;
+use asya_mail_model::{FolderId, FolderName, InternetId, MessageId, ServerId, Timestamp};
+use asya_mail_store::{
     DeletionResult, DeletionWork, FolderResult, FolderTask, FolderWork, MessageWork, SeenIn, Send,
     Sent,
 };
@@ -305,7 +305,7 @@ impl ImapMailbox {
                 None => FolderMade::Refused(details),
             }),
             FolderSent::Result(FolderResult::Refused(reason, details)) => {
-                if reason == my_mail_model::FailureReason::FolderGone {
+                if reason == asya_mail_model::FailureReason::FolderGone {
                     return Err(ProviderError::Gone(NAME));
                 }
                 Ok(FolderMade::Refused(details))

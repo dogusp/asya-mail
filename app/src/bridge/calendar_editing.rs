@@ -2,13 +2,13 @@
 //! and a new event while it is written. Where a drag would lead is worked out by the core's own functions, the ones that carry it out, so
 //! that it lands where it was shown.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Act, CalendarCommand, EventWish, Goal, Key, ListedCalendar, Look, Meaning, Nudge, On, Pointed,
     Pull as Drag, Row, Saving, Shift, ShownView, Step, View, Wall, WallTime, nudged, overlapping,
     pulled,
 };
-use my_mail_core::commands::{KeyPlace, place_key};
-use my_mail_core::{AccountId, CalendarId, Day, EventPhase, OccurrenceTime, Place, Timestamp};
+use asya_mail_core::commands::{KeyPlace, place_key};
+use asya_mail_core::{AccountId, CalendarId, Day, EventPhase, OccurrenceTime, Place, Timestamp};
 
 use super::super::agenda_text;
 use super::super::calendar_change::About;

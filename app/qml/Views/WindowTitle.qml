@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The title area of a message's and of a draft's window (DESIGN §3.2, §3.26): the subject in the middle, the window's buttons,
 // and a line under it. Its empty space drags the window.

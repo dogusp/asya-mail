@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // "Which folder is which?" (DESIGN §3.34): a drop-down for each role, when the server doesn't say. It is there as
 // long as the core asks (`FolderRoles`); `Esc` says nothing about any folder.

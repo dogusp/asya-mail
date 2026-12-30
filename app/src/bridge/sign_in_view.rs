@@ -1,7 +1,7 @@
 //! What the `SignIn` object shows, computed from the core's [`SignInState`]. Plain Rust, so it is
 //! tested without Qt; the `QObject` only copies it into properties (ARCHITECTURE §9.2).
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountKind, AccountSummary, AddingCommand, Command, LocalProblem, OUR_CLIENT_ID,
     ParentWindow, Permission, PermissionCommand, SignInAttempt, SignInFailure, SignInState,
     SignInTarget, check_registration,
@@ -35,7 +35,7 @@ pub(crate) mod state {
 /// How a sign-in was started, so that "Try again" starts the same one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Start {
-    /// my-mail's own registration.
+    /// Asya Mail's own registration.
     Ours,
     /// The organisation's own registration, as typed (already checked).
     Organisation {
@@ -188,7 +188,7 @@ pub(crate) struct SignInView {
 }
 
 impl Default for SignInView {
-    /// Before the core's first word: first start, with my-mail's own client id.
+    /// Before the core's first word: first start, with Asya Mail's own client id.
     fn default() -> Self {
         Self {
             state: state::FIRST_START,
@@ -489,7 +489,7 @@ mod tests {
             ),
             (
                 SignInState::Failed(SignInFailure::InvalidRegistration(
-                    my_mail_core::RegistrationProblems {
+                    asya_mail_core::RegistrationProblems {
                         client_id: true,
                         tenant: false,
                     },
@@ -647,7 +647,7 @@ mod tests {
     /// An administrator approves what is asked for, so the message has to name all of it.
     #[test]
     fn the_consent_message_names_every_scope() {
-        for scope in my_mail_auth::SCOPES {
+        for scope in asya_mail_auth::SCOPES {
             let words: &[&str] = match *scope {
                 "openid" => &["signs me in"],
                 "offline_access" => &["keeps me signed in"],

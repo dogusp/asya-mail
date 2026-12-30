@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What encrypting can't do, in plain words (DESIGN §3.41): before the first key is made, and where a mail is written.
 Column {

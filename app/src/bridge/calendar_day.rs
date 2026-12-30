@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent, Wall};
+use asya_mail_core::{Command, Day, Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent, Wall};
-use my_mail_core::{Command, Day, Event, Timestamp};
 
 use super::calendar::qobject::CalendarView;
 use super::calendar::{ROLES, cell, qt_index};

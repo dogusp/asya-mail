@@ -6,9 +6,9 @@
 
 use std::time::Duration;
 
-use my_mail_model::{Account, AccountId, CalendarId, CalendarRecord, EmailAddress};
-use my_mail_provider::calendar::{CalendarError, Opened, whose};
-use my_mail_store::{ShownCalendar, StoreError};
+use asya_mail_model::{Account, AccountId, CalendarId, CalendarRecord, EmailAddress};
+use asya_mail_provider::calendar::{CalendarError, Opened, whose};
+use asya_mail_store::{ShownCalendar, StoreError};
 use tokio::task::{AbortHandle, JoinSet};
 
 use super::{Answered, Hub};

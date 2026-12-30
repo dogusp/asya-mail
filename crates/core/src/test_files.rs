@@ -10,7 +10,7 @@ mod here;
 pub(crate) use here::held_for_a_moment;
 
 /// The file or folder has this mode, for the user alone. On Windows it is there: its rights are tested where they are
-/// set, in `my-mail-system`.
+/// set, in `asya-mail-system`.
 #[track_caller]
 pub(crate) fn assert_mode(path: &Path, mode: u32) {
     here::assert_mode(path, mode);

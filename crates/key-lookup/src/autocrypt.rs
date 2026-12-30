@@ -3,12 +3,12 @@
 //! **It is read, and decides nothing.** Whoever can write a mail in somebody's name can put a key into it, so what is found is an
 //! [offer](crate::offers) like any other; it switches no encryption on and takes the place of no key. The wish of the other
 //! side to get encrypted mail (`prefer-encrypt`) is passed over for the same reason, and none of ours is written. The
-//! message for carrying a key to another computer is not supported: my-mail has its own backup.
+//! message for carrying a key to another computer is not supported: Asya Mail has its own backup.
 
+use asya_mail_seal::facts::{Address, PgpKey};
+use asya_mail_seal::pgp::PublicKeys;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use my_mail_seal::facts::{Address, PgpKey};
-use my_mail_seal::pgp::PublicKeys;
 
 use crate::offer::for_others;
 
@@ -78,7 +78,7 @@ fn read(field: &str) -> Option<(Address, PublicKeys)> {
 
 /// The value of our own [`HEADER`], for signed and encrypted mail of an account with a key. It can be folded at each space.
 ///
-/// `own` is what [`Seals::look_at_own`](my_mail_seal::Seals::look_at_own) says of the key. `None` if mail for it could not be read
+/// `own` is what [`Seals::look_at_own`](asya_mail_seal::Seals::look_at_own) says of the key. `None` if mail for it could not be read
 /// here, if it has no name for the address, or is too long for a header, as those with thousands of signatures are.
 #[must_use]
 pub fn write(address: &str, key: &PublicKeys, own: &PgpKey) -> Option<String> {

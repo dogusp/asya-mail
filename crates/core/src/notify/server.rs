@@ -24,7 +24,7 @@ use super::text::escape_markup;
 use crate::accounts::Bus;
 
 /// The application's id, which the server finds its name and icon with.
-const APP_ID: &str = "io.github.dogusp.my-mail";
+const APP_ID: &str = "io.github.dogusp.asya-mail";
 /// How long a server may take. One that hangs costs a notification, and nothing else.
 const PATIENCE: Duration = Duration::from_secs(3);
 
@@ -164,7 +164,7 @@ pub(super) struct Desk {
 }
 
 impl Desk {
-    /// The desktop on `bus`; `run` is different for every run of my-mail.
+    /// The desktop on `bus`; `run` is different for every run of Asya Mail.
     pub(super) fn new(bus: Option<Bus>, run: i64) -> Self {
         Self::with_ways(bus, run, Path::new("/.flatpak-info").exists())
     }

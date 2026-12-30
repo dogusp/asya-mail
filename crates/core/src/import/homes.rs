@@ -9,11 +9,11 @@ use std::future::Future;
 use std::pin::Pin;
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarAbilities, CalendarHabits, ContactAbilities, ContactPlaceRecord, RemoteId,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_store::{ImportKind, Store, StoreError};
+use asya_mail_provider::ErrorKind;
+use asya_mail_store::{ImportKind, Store, StoreError};
 use tokio::sync::{mpsc, watch};
 
 use super::way::Fault;
@@ -155,7 +155,7 @@ impl<M: Mailbox> RealHomes<M> {
         let asked = async {
             let can = client.abilities().await?;
             let list = client.calendars(&[]).await?;
-            Ok::<_, my_mail_provider::calendar::CalendarError>((can, list))
+            Ok::<_, asya_mail_provider::calendar::CalendarError>((can, list))
         };
         let (can, list) = match asked.await {
             Ok(answer) => answer,

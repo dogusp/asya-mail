@@ -3,12 +3,12 @@
 
 use std::time::Duration;
 
-use my_mail_model::{AccountId, EmailAddress, RemoteId};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{CalendarError, CalendarReading, SavedEvents};
-use my_mail_provider::contacts::{ContactError, ContactReading, SavedContacts};
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{Store, StoreError};
+use asya_mail_model::{AccountId, EmailAddress, RemoteId};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{CalendarError, CalendarReading, SavedEvents};
+use asya_mail_provider::contacts::{ContactError, ContactReading, SavedContacts};
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{Store, StoreError};
 use tokio::sync::watch;
 
 use crate::accounts::tokens::Mailboxes;

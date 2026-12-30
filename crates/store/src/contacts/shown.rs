@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactCard, ContactField, ContactRecord, ContactWork, GroupKey, GroupMember, GroupRecord,
 };
 use rusqlite::params;

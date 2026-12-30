@@ -7,8 +7,8 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use my_mail_model::{AccountId, AppRegistration, DisplayName, IdentityKey, NewAccount};
-use my_mail_store::Store;
+use asya_mail_model::{AccountId, AppRegistration, DisplayName, IdentityKey, NewAccount};
+use asya_mail_store::Store;
 use proptest::prelude::*;
 
 use super::support::{Bench, CLIENT, FakeVault, Person, TENANT};
@@ -145,7 +145,7 @@ async fn run(accounts: usize, ops: Vec<Op>) {
                 person.key(),
                 person.address().parse().unwrap(),
                 DisplayName::new("Someone"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             ))
             .await
             .unwrap();
@@ -241,7 +241,7 @@ const PEOPLE: usize = 4;
 enum Step {
     /// A list change on person `n`'s account (its current one, or its last one if it has none).
     List(Op),
-    /// Person `person` signs in with my-mail's registration or the organisation's; `cancel`
+    /// Person `person` signs in with Asya Mail's registration or the organisation's; `cancel`
     /// presses Cancel once the sign-in is being saved.
     SignIn {
         person: usize,
@@ -276,7 +276,7 @@ struct Row {
 enum Ending {
     /// "Getting your mail…": added, brought back, or replaced.
     SignedIn,
-    /// "Already in my-mail"; `renewed` when its sign-in was renewed quietly (same registration),
+    /// "Already in asya-mail"; `renewed` when its sign-in was renewed quietly (same registration),
     /// which shows the list again.
     AlreadyHere { renewed: bool },
 }
@@ -562,7 +562,7 @@ async fn run_mixed(present: usize, steps: Vec<Step>) {
                 someone.key(),
                 someone.address().parse().unwrap(),
                 DisplayName::new("Someone"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             ))
             .await
             .unwrap();

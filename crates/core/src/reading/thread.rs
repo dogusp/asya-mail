@@ -5,8 +5,8 @@
 
 use std::collections::HashSet;
 
-use my_mail_model::{Mailbox, MessageId};
-use my_mail_store::ConversationPart;
+use asya_mail_model::{Mailbox, MessageId};
+use asya_mail_store::ConversationPart;
 
 use super::view::Folded;
 
@@ -120,7 +120,7 @@ pub(super) fn count(items: impl Iterator) -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{ClaimedAddress, DisplayName, Timestamp};
+    use asya_mail_model::{ClaimedAddress, DisplayName, Timestamp};
     use proptest::prelude::*;
 
     use super::*;

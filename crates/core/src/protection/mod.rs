@@ -6,7 +6,7 @@
 //! | [`opened`] | What came of it, as long as something shows it |
 //! | [`marked`] | Whom the user always encrypts to, among the people of a mail that can't be encrypted |
 //! | [`sealing`] | From what is written to a signed or encrypted message, and drafts that only their writer can open |
-//! | [`say`] | From what `my-mail-layers` found to what is shown. No I/O |
+//! | [`say`] | From what `asya-mail-layers` found to what is shown. No I/O |
 //! | [`view`] | The values the interface gets |
 
 #![allow(clippy::doc_markdown, reason = "GnuPG is a name")]

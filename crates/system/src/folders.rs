@@ -1,11 +1,11 @@
-//! Where my-mail keeps what is the user's: each a folder of its own, `None` where the system names no place.
+//! Where Asya Mail keeps what is the user's: each a folder of its own, `None` where the system names no place.
 //!
 //! | | Linux | Windows | macOS |
 //! | --- | --- | --- | --- |
-//! | [`data`] | `$XDG_DATA_HOME/my-mail` | `%LOCALAPPDATA%\my-mail` | `~/Library/Application Support/my-mail` |
-//! | [`settings`] | `$XDG_CONFIG_HOME/my-mail` | the same | the same |
-//! | [`state`] | `$XDG_STATE_HOME/my-mail` | the same | the same |
-//! | [`cache`] | `$XDG_CACHE_HOME/my-mail` | `%LOCALAPPDATA%\my-mail\cache` | `~/Library/Caches/my-mail` |
+//! | [`data`] | `$XDG_DATA_HOME/asya-mail` | `%LOCALAPPDATA%\asya-mail` | `~/Library/Application Support/asya-mail` |
+//! | [`settings`] | `$XDG_CONFIG_HOME/asya-mail` | the same | the same |
+//! | [`state`] | `$XDG_STATE_HOME/asya-mail` | the same | the same |
+//! | [`cache`] | `$XDG_CACHE_HOME/asya-mail` | `%LOCALAPPDATA%\Asya Mail\cache` | `~/Library/Caches/asya-mail` |
 //!
 //! Linux follows the XDG Base Directory specification; Flatpak sets the variables to the sandbox's folders. On Windows
 //! nothing is in the part of the profile that follows the user to other computers: a database must not.
@@ -32,8 +32,8 @@ use windows as here;
 #[cfg(not(any(windows, target_os = "macos")))]
 use xdg as here;
 
-/// The name of my-mail's folder in the system's.
-const NAME: &str = "my-mail";
+/// The name of Asya Mail's folder in the system's.
+const NAME: &str = "asya-mail";
 
 crate::ours! {
     /// What is a folder of its own on the other systems.
@@ -76,13 +76,13 @@ pub fn settings() -> Option<PathBuf> {
     here::folder(Purpose::Settings, absolute)
 }
 
-/// What my-mail remembers of its own runs.
+/// What Asya Mail remembers of its own runs.
 #[must_use]
 pub fn state() -> Option<PathBuf> {
     here::folder(Purpose::State, absolute)
 }
 
-/// Where the user keeps documents, for a first proposal of where to save something. Nothing of my-mail's own is kept there, and it need not be
+/// Where the user keeps documents, for a first proposal of where to save something. Nothing of Asya Mail's own is kept there, and it need not be
 /// there: a sandbox does not see it.
 #[must_use]
 pub fn documents() -> Option<PathBuf> {
@@ -144,10 +144,10 @@ mod tests {
         assert_eq!(
             all,
             [
-                path(&["XDG_DATA_HOME", "my-mail"]),
-                path(&["XDG_CONFIG_HOME", "my-mail"]),
-                path(&["XDG_STATE_HOME", "my-mail"]),
-                path(&["XDG_CACHE_HOME", "my-mail"]),
+                path(&["XDG_DATA_HOME", "asya-mail"]),
+                path(&["XDG_CONFIG_HOME", "asya-mail"]),
+                path(&["XDG_STATE_HOME", "asya-mail"]),
+                path(&["XDG_CACHE_HOME", "asya-mail"]),
             ]
         );
         let home = found(xdg::folder, |name| {
@@ -156,10 +156,10 @@ mod tests {
         assert_eq!(
             home,
             [
-                path(&["me", ".local", "share", "my-mail"]),
-                path(&["me", ".config", "my-mail"]),
-                path(&["me", ".local", "state", "my-mail"]),
-                path(&["me", ".cache", "my-mail"]),
+                path(&["me", ".local", "share", "asya-mail"]),
+                path(&["me", ".config", "asya-mail"]),
+                path(&["me", ".local", "state", "asya-mail"]),
+                path(&["me", ".cache", "asya-mail"]),
             ]
         );
     }
@@ -169,14 +169,14 @@ mod tests {
         let all = found(windows::folder, |name| {
             (name == "LOCALAPPDATA").then(|| PathBuf::from("local"))
         });
-        let one = path(&["local", "my-mail"]);
+        let one = path(&["local", "asya-mail"]);
         assert_eq!(all[..3], [one.clone(), one.clone(), one]);
-        assert_eq!(all[3], path(&["local", "my-mail", "cache"]));
+        assert_eq!(all[3], path(&["local", "asya-mail", "cache"]));
         // A program started without its variables.
         let profile = windows::folder(Purpose::Data, |name| {
             (name == "USERPROFILE").then(|| PathBuf::from("me"))
         });
-        assert_eq!(profile, path(&["me", "AppData", "Local", "my-mail"]));
+        assert_eq!(profile, path(&["me", "AppData", "Local", "asya-mail"]));
     }
 
     #[test]
@@ -184,9 +184,9 @@ mod tests {
         let all = found(macos::folder, |name| {
             (name == "HOME").then(|| PathBuf::from("me"))
         });
-        let support = path(&["me", "Library", "Application Support", "my-mail"]);
+        let support = path(&["me", "Library", "Application Support", "asya-mail"]);
         assert_eq!(all[..3], [support.clone(), support.clone(), support]);
-        assert_eq!(all[3], path(&["me", "Library", "Caches", "my-mail"]));
+        assert_eq!(all[3], path(&["me", "Library", "Caches", "asya-mail"]));
     }
 
     #[test]

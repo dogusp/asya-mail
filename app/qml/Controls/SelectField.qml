@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A field whose value is chosen from a list that opens elsewhere (DESIGN §3.13, "Inside"): 36 tall,
 // `window` fill, 1 px `border`, radius 6, an icon, the value and a chevron, with its label above it

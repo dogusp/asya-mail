@@ -1,8 +1,8 @@
 //! The people of a group's chip while a mail is written (DESIGN §3.38): the chip's menu, and the panel under it, in which one sees who gets
 //! the mail, or leaves somebody out of it. Plain Rust, tested without Qt; the desk of the mails holds it (`writing_desk.rs`).
 
-use my_mail_core::writing::{Field, RecipientGroup};
-use my_mail_core::{EmailAddress, Recipient, contacts::ContactGroupId};
+use asya_mail_core::writing::{Field, RecipientGroup};
+use asya_mail_core::{EmailAddress, Recipient, contacts::ContactGroupId};
 
 use super::contacts_text::{MenuLine, people, spoken};
 use super::group_people_view::Line;

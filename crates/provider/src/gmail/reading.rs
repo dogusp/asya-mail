@@ -10,10 +10,10 @@ use std::io;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use my_mail_gmail::{AttachmentId, FullMessage, GmailError, MessageId, PartBody};
-use my_mail_mime::{FileRole, Mime};
-use my_mail_model::ServerId;
-use my_mail_store::AttachmentRecord;
+use asya_mail_gmail::{AttachmentId, FullMessage, GmailError, MessageId, PartBody};
+use asya_mail_mime::{FileRole, Mime};
+use asya_mail_model::ServerId;
+use asya_mail_store::AttachmentRecord;
 use tokio::io::{AsyncWrite, AsyncWriteExt as _};
 
 use super::skeleton::{self, Contents, Leaf};
@@ -25,7 +25,7 @@ use crate::reading::{
 };
 
 /// The most that is fetched of all texts of a message: what the reader shows, in the longest way to write it.
-const MAX_TEXT: u64 = 4 * my_mail_mime::MAX_BODY_BYTES as u64;
+const MAX_TEXT: u64 = 4 * asya_mail_mime::MAX_BODY_BYTES as u64;
 /// How many texts are fetched each on its own, and how many pictures between them. With more texts the whole message is.
 const MOST_ASKED: usize = 20;
 /// The server mail to Gmail comes in at, by the name [`crate::sender_check`] has for it.

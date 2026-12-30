@@ -8,16 +8,16 @@ use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, PoisonError, Weak};
 use std::time::Duration;
 
-use futures_util::{StreamExt as _, stream};
-use my_mail_graph::CalendarAbilities;
-use my_mail_model::{Account, AccountId, MessageId, MessageProtection, ServerId};
-use my_mail_pictures::{MAX_PICTURE_BYTES, Picture, PictureRoom};
-use my_mail_provider::{Body, Client, DownloadError, ErrorKind, ProviderError};
-use my_mail_sanitize::{Policy, RemoteContent, Sanitized, draws, sanitize};
-use my_mail_store::{
+use asya_mail_graph::CalendarAbilities;
+use asya_mail_model::{Account, AccountId, MessageId, MessageProtection, ServerId};
+use asya_mail_pictures::{MAX_PICTURE_BYTES, Picture, PictureRoom};
+use asya_mail_provider::{Body, Client, DownloadError, ErrorKind, ProviderError};
+use asya_mail_sanitize::{Policy, RemoteContent, Sanitized, draws, sanitize};
+use asya_mail_store::{
     AttachmentKind, AttachmentRecord, BodyKind, Keeping, KeptBody, MessageToRead, OpenedNote,
     OpenedTexts, Store, StoreError, Touched,
 };
+use futures_util::{StreamExt as _, stream};
 use tokio::sync::mpsc;
 
 use super::calendars::{Calendars, Judged, Side};
@@ -100,7 +100,7 @@ enum Source {
     /// Nothing in it is protected, as far as anybody said.
     None,
     Here(Arc<Vec<u8>>),
-    /// It has more bytes than my-mail opens.
+    /// It has more bytes than Asya Mail opens.
     TooLarge,
 }
 
@@ -422,7 +422,7 @@ impl<M: Mailbox> Reader<M> {
 
     /// Fetches the message as it came. Nothing of it is written: it goes to the store as a whole.
     async fn fetch_source(&self, message: &MessageToRead) -> Result<Source, Failure> {
-        let limit = my_mail_seal::MESSAGE as u64;
+        let limit = asya_mail_seal::MESSAGE as u64;
         if message.message.size.is_some_and(|size| size > limit) {
             return Ok(Source::TooLarge);
         }
@@ -800,7 +800,7 @@ impl<M: Mailbox> Reader<M> {
         let message = &job.message.message;
         // Somebody's answer may propose another time, which only its own properties say.
         message.meeting?;
-        let server_id = my_mail_graph::MessageId::from_stored(message.server_id.as_str())?;
+        let server_id = asya_mail_graph::MessageId::from_stored(message.server_id.as_str())?;
         let calendar = self.client.calendar()?;
         let answer = match calendar.meeting_message(&server_id).await {
             Ok(answer) => answer?,
@@ -1184,10 +1184,10 @@ pub(super) fn to_show(answer: Body, attachments: Vec<AttachmentRecord>) -> KeptB
 
 #[cfg(test)]
 mod tests {
-    use my_mail_gmail::fake::FakeGmail;
-    use my_mail_gmail::{GmailClient, GmailConfig};
-    use my_mail_model::{FolderRole, MeetingMessage};
-    use my_mail_provider::gmail::{AnyTokens, GmailMailbox};
+    use asya_mail_gmail::fake::FakeGmail;
+    use asya_mail_gmail::{GmailClient, GmailConfig};
+    use asya_mail_model::{FolderRole, MeetingMessage};
+    use asya_mail_provider::gmail::{AnyTokens, GmailMailbox};
 
     use super::*;
     use crate::reading::tests::{Tokens, add_account, add_folder, put, remote};

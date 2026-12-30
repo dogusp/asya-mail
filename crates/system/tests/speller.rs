@@ -5,7 +5,7 @@
 
 #[cfg(any(windows, target_os = "macos"))]
 fn check() {
-    use my_mail_system::speller::{NoSpeller, Speller, preferred_languages};
+    use asya_mail_system::speller::{NoSpeller, Speller, preferred_languages};
 
     assert_ne!(preferred_languages(), [""; 0]);
     println!("test the_users_languages_are_known ... ok");

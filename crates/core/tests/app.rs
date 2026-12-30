@@ -1,4 +1,4 @@
-//! One my-mail at a time, over whole cores in a place of their own: a second start hands over to the running
+//! One Asya Mail at a time, over whole cores in a place of their own: a second start hands over to the running
 //! one, a start after it is a new one.
 
 // A test that cannot go on fails; helpers outside `#[test]` functions panic for the same reason.
@@ -6,7 +6,7 @@
 
 use std::time::{Duration, Instant};
 
-use my_mail_core::{
+use asya_mail_core::{
     AppCommand, AppConfig, AppEvent, Command, Core, CoreConfig, CoreError, Event, Events,
 };
 
@@ -86,13 +86,13 @@ fn a_second_start_hands_over_and_a_later_one_is_new() {
 fn an_owner_of_the_name_that_does_not_serve_is_an_error() {
     let bus = Place::new();
     let state = tempfile::tempdir().unwrap();
-    let my_mail_core::Bus::Address(address) = bus.bus() else {
+    let asya_mail_core::Bus::Address(address) = bus.bus() else {
         panic!("a private bus has an address");
     };
     let runtime = tokio::runtime::Runtime::new().unwrap();
     let _owner = runtime.block_on(async {
         zbus::connection::Builder::address(address.as_str())
-            .name("io.github.dogusp.my-mail")
+            .name("io.github.dogusp.asya-mail")
             .build()
             .await
             .unwrap()

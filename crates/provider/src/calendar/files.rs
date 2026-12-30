@@ -1,4 +1,4 @@
-//! The files of events. Only Microsoft takes files of this computer: Google knows links to files on Google Drive, for which my-mail has no
+//! The files of events. Only Microsoft takes files of this computer: Google knows links to files on Google Drive, for which Asya Mail has no
 //! permission, and in a file of a `CalDAV` server they would swell the event, which most servers refuse.
 //!
 //! What an event has is **somebody else's**: names are made safe, and only `https` is passed on as an address.
@@ -7,10 +7,10 @@ use std::collections::BTreeMap;
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
 
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_google::EventRecord as GoogleRecord;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_model::{
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_google::EventRecord as GoogleRecord;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_model::{
     EventCall, EventField, EventFile, EventSeen, EventWish, EventWork, FileAt, Kept,
     MAX_EVENT_FILE_BYTES, NewEventFile, RemoteId, SafeFileName,
 };
@@ -147,7 +147,9 @@ fn of_file(
         }
     };
     let (mut files, mut content) = (Vec::new(), None);
-    let all = event.into_iter().flat_map(my_mail_ical::Event::attachments);
+    let all = event
+        .into_iter()
+        .flat_map(asya_mail_ical::Event::attachments);
     for (at, one) in all.enumerate() {
         let Some(id) = numbered(at) else { continue };
         let inside = one.bytes();

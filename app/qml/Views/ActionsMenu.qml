@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A menu of the core's commands (DESIGN §3.12): the message menu, a folder's menu, More. The core
 // gives its lines (`command`, `text`, `keys`, `destructive`, `group`, and `available` when it can rest), already without what does

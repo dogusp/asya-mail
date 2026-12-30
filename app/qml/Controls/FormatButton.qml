@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A button of the formatting bar that can be on (DESIGN §3.2): then it has the `selection` fill, a 1 px
 // `accent` outline and `text` ink. The owner of the state sets `on`; a press only reports.

@@ -12,9 +12,9 @@
 
 mod common;
 
-use my_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD};
-use my_mail_dav::{Collection, Dav, Homes, Invitations, Kind, Known, Service};
-use my_mail_ical::{Address, Calendar, Contact};
+use asya_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD};
+use asya_mail_dav::{Collection, Dav, Homes, Invitations, Kind, Known, Service};
+use asya_mail_ical::{Address, Calendar, Contact};
 
 const HERE: [u8; 4] = [127, 0, 0, 1];
 const XML: &str = "<?xml version=\"1.0\" encoding=\"utf-8\"?>";
@@ -49,7 +49,7 @@ impl Provider {
 }
 
 /// What the user would see of each: name, colour, what may be done, whether events go in.
-fn shown(list: &[my_mail_dav::Collection]) -> Vec<(&str, Option<&str>, &'static str, bool)> {
+fn shown(list: &[asya_mail_dav::Collection]) -> Vec<(&str, Option<&str>, &'static str, bool)> {
     list.iter()
         .map(|one| {
             let rights = match (one.rights.add, one.is_subscribed) {
@@ -82,7 +82,7 @@ fn with_two(answer: &str, response: &str) -> String {
 }
 
 /// One round over a calendar: how many changed, how many are gone, the titles.
-async fn round(dav: &Dav, at: &my_mail_dav::Collection) -> (usize, usize, Vec<String>) {
+async fn round(dav: &Dav, at: &asya_mail_dav::Collection) -> (usize, usize, Vec<String>) {
     let changes = dav.changes(at, None, &Known::new()).await.unwrap();
     let fetched = dav
         .fetch::<Calendar>(at, &changes.changed, &[], jiff::Timestamp::now())
@@ -190,7 +190,7 @@ async fn icloud_calendars() {
         )),
         usize::MAX,
     );
-    let entries = ["a@b.ics", "gone.ics"].map(|name| my_mail_dav::Entry {
+    let entries = ["a@b.ics", "gone.ics"].map(|name| asya_mail_dav::Entry {
         href: format!("https://p42-caldav.icloud.com/1000000001/calendars/home/{name}")
             .parse()
             .unwrap(),
@@ -271,7 +271,7 @@ async fn icloud_contacts() {
     assert!(book.card_versions.v3 && !book.card_versions.v4);
     let entries: Vec<_> = ["ann.vcf", "group.vcf"]
         .iter()
-        .map(|name| my_mail_dav::Entry {
+        .map(|name| asya_mail_dav::Entry {
             href: format!("{}{name}", book.href.as_str()).parse().unwrap(),
             listed: None,
         })
@@ -582,7 +582,7 @@ async fn servers_that_only_list() {
             .remove(0);
         assert_eq!(item.version(), Some("1-2"));
         let _ = dav
-            .delete(&homes, &item, my_mail_dav::Telling::Nobody)
+            .delete(&homes, &item, asya_mail_dav::Telling::Nobody)
             .await;
         let request = fake
             .requests()

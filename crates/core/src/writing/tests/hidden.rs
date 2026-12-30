@@ -3,8 +3,8 @@
 
 use std::time::Duration;
 
-use my_mail_model::SafeFileName;
-use my_mail_store::DraftFile;
+use asya_mail_model::SafeFileName;
+use asya_mail_store::DraftFile;
 
 use super::super::*;
 use super::office::read;
@@ -507,9 +507,9 @@ async fn what_was_not_asked_about_yet_is_not_answered() {
     is_asked(&mut bench, compose).await;
 }
 
-/// What is dragged out of my-mail's own list onto a mail: nobody has seen its Bcc there, and nobody is asked about it.
+/// What is dragged out of Asya Mail's own list onto a mail: nobody has seen its Bcc there, and nobody is asked about it.
 #[tokio::test]
-async fn a_message_from_my_mail_itself_loses_them_without_a_word() {
+async fn a_message_from_asya_mail_itself_loses_them_without_a_word() {
     let mut bench = Bench::new().await;
     bench.locks.with(&[SAM]);
     let place = bench.dir.path().join("cache/opened/1");
@@ -680,7 +680,7 @@ fn nobody_is_named_in_a_log() {
         "{:?} {:?}",
         HiddenIn {
             name: SafeFileName::new("offer.eml"),
-            people: vec![my_mail_model::Mailbox::default()],
+            people: vec![asya_mail_model::Mailbox::default()],
         },
         WritingEvent::Hidden {
             compose: ComposeId(1),

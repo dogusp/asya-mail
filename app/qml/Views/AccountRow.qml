@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // One account in Settings → Accounts (DESIGN §3.10): grip, avatar, name and address, the kind
 // line, the "needs you to sign in again" line, Sign in again and More. Padding 12 10 12 8, gap

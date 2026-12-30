@@ -8,9 +8,9 @@ use std::future::{pending, ready};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
-use my_mail_imap::{CredentialProblem, CredentialUnavailable, Credentials};
-use my_mail_net::{Credential, Host, NetError, Reach, Trust};
-use my_mail_smtp::{BadAnswer, Broken, NotSent, OpenError, Security};
+use asya_mail_imap::{CredentialProblem, CredentialUnavailable, Credentials};
+use asya_mail_net::{Credential, Host, NetError, Reach, Trust};
+use asya_mail_smtp::{BadAnswer, Broken, NotSent, OpenError, Security};
 use tokio::net::TcpListener;
 
 use super::*;
@@ -456,7 +456,7 @@ async fn stopping_tells_the_truth() {
     }
 }
 
-/// my-mail ends while the disk still writes the mark: the end does not leave, and nobody waits for the disk.
+/// Asya Mail ends while the disk still writes the mark: the end does not leave, and nobody waits for the disk.
 #[tokio::test]
 async fn stopping_while_the_mark_is_written_sends_nothing() {
     let (server, notes) = serve(vec![Script::default(), Script::default()]).await;
@@ -527,7 +527,7 @@ async fn a_message_that_names_bcc_does_not_go() {
     }
 }
 
-/// A file that gives a byte at a time hides nothing, and one that never gives any is not waited for once my-mail ends.
+/// A file that gives a byte at a time hides nothing, and one that never gives any is not waited for once Asya Mail ends.
 #[tokio::test]
 async fn a_slow_file_hides_no_bcc_and_can_be_stopped() {
     let letter = b"Subject: a\r\nBcc: eve@example.org\r\n\r\nb\r\n";
@@ -666,7 +666,7 @@ fn a_way_that_is_not_secure_is_waited_for_and_named() {
         (open(NetError::CertificateDate), ErrorKind::NotSecure),
         (open(NetError::Timeout), ErrorKind::Offline),
         (
-            SignInError::from(my_mail_net::sasl::SaslError::ServerNotProven).into(),
+            SignInError::from(asya_mail_net::sasl::SaslError::ServerNotProven).into(),
             ErrorKind::NotSecure,
         ),
     ] {

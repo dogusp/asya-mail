@@ -4,12 +4,12 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{Command, Day, Event, ListScope, MailCommand, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QStringList, QVariant,
     QVector,
 };
-use my_mail_core::{Command, Day, Event, ListScope, MailCommand, Timestamp};
 
 use super::compose::run;
 use super::hub;

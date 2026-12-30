@@ -7,8 +7,8 @@
 
 use std::fmt;
 
-use my_mail_model::{Day, Timestamp};
-use my_mail_net::ServerText;
+use asya_mail_model::{Day, Timestamp};
+use asya_mail_net::ServerText;
 
 use crate::capability::Capabilities;
 use crate::lexer::{Cursor, Malformed, Piece};
@@ -115,7 +115,7 @@ pub struct Flags {
     pub answered: bool,
     /// `\Flagged`.
     pub flagged: bool,
-    /// `\Deleted`: marked to be removed; my-mail treats it as gone from the folder.
+    /// `\Deleted`: marked to be removed; Asya Mail treats it as gone from the folder.
     pub deleted: bool,
     /// `\Draft`.
     pub draft: bool,

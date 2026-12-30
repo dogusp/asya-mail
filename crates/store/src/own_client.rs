@@ -9,7 +9,7 @@
 //! | a move into a label's folder | the label is put on, and the Inbox is taken off |
 //!
 //! So whoever changes the way in asks the old one first what everything is called at the new one ([`Store::own_client_needs`]), and says it
-//! here ([`Store::use_own_client`]). **Everything happens in one transaction**: whenever my-mail is stopped, the account is the old one or the
+//! here ([`Store::use_own_client`]). **Everything happens in one transaction**: whenever Asya Mail is stopped, the account is the old one or the
 //! new one, whole.
 //!
 //! - **Nothing is loaded again.** Rows, texts and files stay; of a mail that was several rows, whatever one of them had. Only the lists are read
@@ -30,7 +30,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ActionKind, Capabilities, CategoryColour, CategoryName, ConversationId, DavServers,
     DraftId, EmailAddress, FailureReason, FolderId, FolderRole, Identity, IdentityProvider,
     MailAccess, MessageId, Permissions, Place, Places, RemoteFolder, RuleAction, RuleFolder,

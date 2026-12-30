@@ -2,11 +2,11 @@
 
 #![expect(clippy::unwrap_used, clippy::panic, reason = "the helpers of tests")]
 
-use my_mail_mime::{
+use asya_mail_mime::{
     Block, BodyText, Content, FileRole, MboxReader, MboxWriter, Mime, Protection, Scheme,
     decode_header_text,
 };
-use my_mail_model::{Importance, SafeFileName, Timestamp};
+use asya_mail_model::{Importance, SafeFileName, Timestamp};
 
 /// The text of a message in which nothing is protected.
 trait OneText {
@@ -415,7 +415,7 @@ fn the_whole_corpus_goes_through_an_mbox_file() {
     let file = writer.finish().unwrap();
     let mut reader = MboxReader::new(std::io::Cursor::new(file)).unwrap();
     for name in &names {
-        let mut out = my_mail_mime::CrlfWriter::new(Vec::new());
+        let mut out = asya_mail_mime::CrlfWriter::new(Vec::new());
         assert!(reader.read_message(&mut out).unwrap().is_some());
         assert!(out.into_inner() == load(name), "{name}");
     }

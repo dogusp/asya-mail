@@ -3,7 +3,7 @@
 //! "Always encrypt" keeps mail from going out readable, so losing it would be noticed by nobody until it is too late. It is in
 //! `keys.copy.db` too, like everything here.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 use rusqlite::{Row, params};
 
@@ -48,7 +48,7 @@ pub enum AskPassphrase {
     Never,
     /// When it wasn't used for 15 minutes.
     AfterFifteenMinutes,
-    /// Once, with the first use after my-mail started.
+    /// Once, with the first use after Asya Mail started.
     AtStart,
     /// For every use.
     EveryTime,

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Whom a mail is written as, and with which signature (DESIGN §3.2). With one account its name is
 // plain text; without a signature there is nothing to choose.

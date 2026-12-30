@@ -4,9 +4,9 @@
 //! <https://developers.google.com/workspace/calendar/api/concepts/events-calendars#recurrence_rule>
 //! (read 2026-12-23): "RRULE, EXRULE, RDATE, EXDATE lines"; "`DTSTART` and `DTEND` lines are not allowed".
 
+use asya_mail_ical::{Calendar, CalendarTime, Event, InstanceId, Property, Rule, Series, Window};
 use jiff::Timestamp;
 use jiff::civil::Time;
-use my_mail_ical::{Calendar, CalendarTime, Event, InstanceId, Property, Rule, Series, Window};
 use serde_json::{Value, json};
 
 use super::time::{moment_of, zone_of};
@@ -139,7 +139,7 @@ impl Repeats {
                 };
                 let zone = until
                     .zone()
-                    .and_then(my_mail_ical::zone_named)
+                    .and_then(asya_mail_ical::zone_named)
                     .unwrap_or_else(|| zone_of(start));
                 zone.to_timestamp(clock)
                     .map_or(until, CalendarTime::from_moment)
@@ -310,7 +310,7 @@ fn line_of(property: &Property) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_ical::Frequency;
+    use asya_mail_ical::Frequency;
     use proptest::prelude::*;
 
     use super::*;

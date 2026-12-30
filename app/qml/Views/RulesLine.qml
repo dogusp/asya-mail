@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A line of the rule editor (DESIGN §3.42): what is looked at or done, how, and with what, and × to take it away.
 // `line` is what the core shows of it (`RuleEditor.tests[n]`). The field goes under the rest where there is too

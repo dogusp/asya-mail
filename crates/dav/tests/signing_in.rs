@@ -7,10 +7,10 @@ mod common;
 use std::sync::Arc;
 use std::time::Duration;
 
+use asya_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD, Request, USER};
+use asya_mail_dav::{BadAnswer, Dav, DavError, Kind, Limits, Network, Service};
+use asya_mail_net::Credential;
 use common::{calendars, text};
-use my_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD, Request, USER};
-use my_mail_dav::{BadAnswer, Dav, DavError, Kind, Limits, Network, Service};
-use my_mail_net::Credential;
 use tracing::Level;
 use tracing_subscriber::Layer as _;
 use tracing_subscriber::filter::Targets;
@@ -248,7 +248,7 @@ async fn no_event_goes_to_another_host() {
             &account.at,
             "a.ics",
             &common::event("a", ""),
-            my_mail_dav::Telling::Nobody,
+            asya_mail_dav::Telling::Nobody,
         )
         .await
         .unwrap_err();
@@ -391,8 +391,8 @@ async fn the_log_names_nobody() {
     let to = log.clone();
     // The libraries below are the core's to keep quiet.
     let ours = Targets::new()
-        .with_target("my_mail_dav", Level::TRACE)
-        .with_target("my_mail_ical", Level::TRACE);
+        .with_target("asya_mail_dav", Level::TRACE)
+        .with_target("asya_mail_ical", Level::TRACE);
     let layer = tracing_subscriber::fmt::layer().with_writer(move || to.clone());
     let subscriber = tracing_subscriber::registry().with(layer.with_filter(ours));
     let _guard = tracing::subscriber::set_default(subscriber);
@@ -406,12 +406,17 @@ async fn the_log_names_nobody() {
     account.fake.put("work", "broken.ics", "secret nonsense");
     let changes = account
         .dav
-        .changes(&account.at, None, &my_mail_dav::Known::new())
+        .changes(&account.at, None, &asya_mail_dav::Known::new())
         .await
         .unwrap();
     let fetched = account
         .dav
-        .fetch::<my_mail_ical::Calendar>(&account.at, &changes.changed, &[], jiff::Timestamp::now())
+        .fetch::<asya_mail_ical::Calendar>(
+            &account.at,
+            &changes.changed,
+            &[],
+            jiff::Timestamp::now(),
+        )
         .await
         .unwrap();
     account.fake.set_password("other");

@@ -5,9 +5,9 @@
 //! who sent it. Servers check the sender outside; somebody who signs in his own name that another one wrote the message
 //! would otherwise have that shown with a good mark.
 
-use my_mail_mime::MessageView;
-use my_mail_seal::facts::Address;
-use my_mail_seal::verdict::Sender;
+use asya_mail_mime::MessageView;
+use asya_mail_seal::facts::Address;
+use asya_mail_seal::verdict::Sender;
 
 /// The headers of a message as the one who reads it should see them.
 #[derive(Debug, Clone, Copy)]
@@ -193,7 +193,7 @@ fn plain(text: &str) -> String {
 mod tests {
     #![allow(clippy::unwrap_used)]
 
-    use my_mail_mime::Mime;
+    use asya_mail_mime::Mime;
     use proptest::prelude::*;
 
     use super::*;

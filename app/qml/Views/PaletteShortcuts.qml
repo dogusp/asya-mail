@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The keyboard shortcuts (DESIGN §3.14; `?`, `F1`): one page of three columns, from the core's own
 // command list, so it never shows a key that does something else. Typing finds a shortcut by its

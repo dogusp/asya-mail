@@ -7,6 +7,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-31
+
+**Remove the version you have first, then add your accounts again.** Up to 1.2.2 Asya Mail was still called `my-mail` inside. Now its program, its folders and
+its sign-ins are called `asya-mail` too, and nothing is taken over from the old ones. On Windows the old version would stay beside the new one. The
+[guide](https://github.com/dogusp/asya-mail/blob/main/docs/GUIDE.md#coming-from-122-or-older) says how, step by step. Your mail comes back from the server.
+
+### Changed
+
+- The name `my-mail` is gone everywhere: the program's file, its folders, the entries in your keyring, the desktop entry and the Flatpak
+  (`io.github.dogusp.asya-mail`).
+- The entries in your keyring don't show the address of the account any more.
+- **macOS:** the window's three buttons stand on one line with the folder button.
+
+### Fixed
+
+- Mail from one of your own accounts to another is told of. Only what an account sends to itself stays quiet.
+- Holidays in Microsoft's holiday calendars were drawn over two days where your clock is not on UTC.
+- Pictures in a signature that are wider than the window were cut while you write. They are shown smaller, and are sent as they were.
+- The bottom line of a small table in a message was cut, and on a slow computer the end of a message could be missing.
+- **macOS:** quitting Asya Mail from a script or another program was answered with "cancelled", though it quit.
+- **Windows:** at 125 % screen readers were told that Close reaches two pixels past the edge of the screen.
+
+### Security
+
+- A calendar or contact file made for it could keep Asya Mail busy for ever, and so could an endless label in a file of Google Takeout.
+- A file with a great many certificates for one address could take all memory. It is refused.
+
 ## [1.2.2] - 2026-12-30
 
 A small version with a security update for Linux. If you use Asya Mail on Linux, install it. (1.2.1 was not published; what it had is in this one.)
@@ -244,5 +271,9 @@ signed: the [guide](https://github.com/dogusp/my-mail/blob/main/docs/GUIDE.md#in
   your files but those you choose. Each file comes with a proof from GitHub that it was built from my-mail's public source.
 - A user guide: `docs/GUIDE.md`.
 
-[Unreleased]: https://github.com/dogusp/my-mail/compare/v1.0.0...main
-[1.0.0]: https://github.com/dogusp/my-mail/releases/tag/v1.0.0
+[Unreleased]: https://github.com/dogusp/asya-mail/compare/v1.3.0...main
+[1.3.0]: https://github.com/dogusp/asya-mail/compare/v1.2.2...v1.3.0
+[1.2.2]: https://github.com/dogusp/asya-mail/compare/v1.2.0...v1.2.2
+[1.2.0]: https://github.com/dogusp/asya-mail/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/dogusp/asya-mail/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/dogusp/asya-mail/releases/tag/v1.0.0

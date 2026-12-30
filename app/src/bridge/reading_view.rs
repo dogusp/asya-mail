@@ -14,18 +14,18 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
 use std::rc::Rc;
 
-use my_mail_core::calendar::Key;
-use my_mail_core::keys::{KeysCommand, KeysDone, KeysEvent, KeysTask};
-use my_mail_core::protection::{FrameState, Marked, ProtectionNotice, ProtectionView};
-use my_mail_core::writing::WritingCommand;
-use my_mail_core::{
+use asya_mail_core::calendar::Key;
+use asya_mail_core::keys::{KeysCommand, KeysDone, KeysEvent, KeysTask};
+use asya_mail_core::protection::{FrameState, Marked, ProtectionNotice, ProtectionView};
+use asya_mail_core::writing::WritingCommand;
+use asya_mail_core::{
     AccountId, ActionCommand, Activity, AnswerProgress, AttachedFile, Attachments, BodyState,
     Chosen, Command, Day, FileChoice, FileId, FileKind, FileState, FlagStatus, Folded, FolderRole,
     HtmlBody, Invitation, InvitationAnswer, InvitationState, InvitationTime, KeyringState,
     MailAction, MailCommand, Mailbox, MessageId, PaneId, ParentWindow, ReadMessage, ReadingCommand,
     ReadingEvent, ReadingTarget, RemotePictures, Shown, Timestamp, TypedPassword,
 };
-use my_mail_sanitize::ReadAloud;
+use asya_mail_sanitize::ReadAloud;
 
 use super::calendar_change_text::would_be_readable;
 use super::invitation_text;
@@ -303,34 +303,34 @@ pub(crate) enum Offer {
     /// Opens the rule editor again with what was written.
     RuleEditor,
     /// Shows this message in the outbox.
-    Outbox(my_mail_core::writing::DraftId),
-    /// Opens these drafts again, which were open when my-mail stopped, then.
-    OpenDrafts(Vec<my_mail_core::writing::DraftId>, Timestamp),
+    Outbox(asya_mail_core::writing::DraftId),
+    /// Opens these drafts again, which were open when Asya Mail stopped, then.
+    OpenDrafts(Vec<asya_mail_core::writing::DraftId>, Timestamp),
     /// Settings → Accounts, at the page of this account.
-    AccountPage(my_mail_core::AccountId),
+    AccountPage(asya_mail_core::AccountId),
     /// Settings → Writing has changes of signatures that could not be written down: it asks for them again.
     SaveSignatures,
     /// The form of a contact, with what was typed when it was closed.
     ContactForm(Box<super::contact_form_view::ClosedForm>),
     /// The form of this contact.
-    EditContact(my_mail_core::contacts::ContactId),
+    EditContact(asya_mail_core::contacts::ContactId),
     /// The page of this one.
-    ShowContact(my_mail_core::contacts::ContactId),
+    ShowContact(asya_mail_core::contacts::ContactId),
     /// This event in the calendar, on this day.
-    ShowEvent(my_mail_core::calendar::Key, my_mail_core::Day),
+    ShowEvent(asya_mail_core::calendar::Key, asya_mail_core::Day),
     /// A new mail to these people of a meeting.
     WriteTo {
-        account: my_mail_core::AccountId,
-        to: Vec<my_mail_core::Recipient>,
-        subject: my_mail_core::Subject,
+        account: asya_mail_core::AccountId,
+        to: Vec<asya_mail_core::Recipient>,
+        subject: asya_mail_core::Subject,
     },
     /// The window of this event.
-    EventWindow(my_mail_core::calendar::Key),
+    EventWindow(asya_mail_core::calendar::Key),
     /// Goes on with this change of the calendar that stopped, with what has to be asked about it first.
-    GoOnWith(Box<my_mail_core::calendar::WaitingChange>),
+    GoOnWith(Box<asya_mail_core::calendar::WaitingChange>),
     /// Makes a copy of this event in the calendar for new events.
     CopyEvent {
-        key: my_mail_core::calendar::Key,
+        key: asya_mail_core::calendar::Key,
         title: String,
     },
     /// The form of an event that was kept or thrown away.
@@ -611,7 +611,7 @@ pub(crate) struct ReadingView {
     choosing: HashMap<u64, Purpose>,
     /// It is a window's own.
     in_window: bool,
-    /// The answers on their way, whichever window or run of my-mail gave them, by the titles of their
+    /// The answers on their way, whichever window or run of Asya Mail gave them, by the titles of their
     /// invitations, and how they did when last heard of. The reading pane's alone says how they end.
     answered: HashMap<MessageId, (String, AnswerProgress)>,
     /// What is said, with Undo, once something from the card of a message is held on its way into the calendar.
@@ -1490,7 +1490,7 @@ impl ReadingView {
                 .effects
                 .push(Effect::Send(Command::Mail(MailCommand::Do(
                     ActionCommand::Act {
-                        selection: my_mail_core::Selection::Messages(vec![message]),
+                        selection: asya_mail_core::Selection::Messages(vec![message]),
                         action: MailAction::Junk,
                     },
                 )))),
@@ -1689,7 +1689,7 @@ impl ReadingView {
         self.darkening.usual
     }
 
-    /// Shows this message darkened, or as it was sent, for as long as my-mail runs.
+    /// Shows this message darkened, or as it was sent, for as long as Asya Mail runs.
     pub(crate) fn set_darkened(&mut self, row: usize, on: bool) {
         if let Some((_, message)) = self.at(row) {
             let message = message.id();

@@ -1,6 +1,6 @@
 //! Events: what the core tells the interface.
 
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 use tokio::sync::mpsc;
 
 use crate::accounts::{

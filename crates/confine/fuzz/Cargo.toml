@@ -1,4 +1,4 @@
-# Fuzz targets for my-mail-confine (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
+# Fuzz targets for asya-mail-confine (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
 # toolchain, everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run from_helper -- -max_total_time=120 -max_len=4000
@@ -6,7 +6,7 @@
 # (run from crates/confine; see the `testing` skill). No process is started: both targets are the readers alone.
 
 [package]
-name = "my-mail-confine-fuzz"
+name = "asya-mail-confine-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -17,7 +17,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-confine = { path = "..", features = ["fuzzing"] }
+asya-mail-confine = { path = "..", features = ["fuzzing"] }
 tokio = { version = "1.54.2", default-features = false, features = ["rt", "io-util"] }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.

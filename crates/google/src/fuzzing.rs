@@ -1,6 +1,6 @@
 //! The parsers of untrusted input for the fuzz target (`fuzz/`). Not for the app.
 
-use my_mail_ical::CalendarTime;
+use asya_mail_ical::CalendarTime;
 use serde_json::Value;
 
 use crate::calendar::{

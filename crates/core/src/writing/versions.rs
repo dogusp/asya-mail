@@ -5,7 +5,7 @@
 //!   and without the signature.
 //! - **Nothing else puts a draft there**, and [`Courier::made`] alone says what goes up and whether whoever reads the mailbox can read it.
 //! - **A version is noted before the server is asked to take it** ([`DraftCopyState::Asked`]). After a lost answer, or a start after
-//!   my-mail was killed, it is looked for by its `Message-ID`; until it is found, or [`WritingConfig::late_patience`] is over, no other
+//!   Asya Mail was killed, it is looked for by its `Message-ID`; until it is found, or [`WritingConfig::late_patience`] is over, no other
 //!   goes up beside it. So a draft is never there twice.
 //! - **The version before goes only when the new one was seen**, and only when it is still ours. What another device made of it stays: at a
 //!   mail server that is a message of its own, and at Gmail it is the same draft. Of both the user hears.
@@ -22,19 +22,19 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::time::Duration;
 
-use my_mail_compose::Sender;
-use my_mail_graph::{GraphError, LARGEST_WHOLE, MessageId};
-use my_mail_mime::Seed;
-use my_mail_model::{AccountId, DraftId, FolderRole, InternetId, ServerId, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::gmail_post::{
+use asya_mail_compose::Sender;
+use asya_mail_graph::{GraphError, LARGEST_WHOLE, MessageId};
+use asya_mail_mime::Seed;
+use asya_mail_model::{AccountId, DraftId, FolderRole, InternetId, ServerId, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::gmail_post::{
     AtGmail, GmailPost, GmailPostError, GmailSaved, GmailStands, GmailTakenBack, GmailText,
 };
-use my_mail_provider::imap::{
+use asya_mail_provider::imap::{
     ImapMailbox, Kept, KeptDraft, OldDraft, OwnCopy, OwnLook, OwnMessage, StillThere,
 };
-use my_mail_provider::post::MarkError;
-use my_mail_store::{
+use asya_mail_provider::post::MarkError;
+use asya_mail_store::{
     DraftBefore, DraftCopy, DraftCopyState, DraftFile, DraftRow, NewDraftCopy, Protection,
     SeenDraftCopy, Store, StoreError,
 };
@@ -341,7 +341,7 @@ fn names(row: &DraftRow) -> Vec<InternetId> {
 
 /// Whether nobody knows what became of it: the request can still come through, or did. Every other error is a no.
 fn is_unknown(error: &GmailPostError) -> bool {
-    matches!(error, GmailPostError::Gmail(error) if matches!(error, my_mail_gmail::GmailError::OutcomeUnknown(_)))
+    matches!(error, GmailPostError::Gmail(error) if matches!(error, asya_mail_gmail::GmailError::OutcomeUnknown(_)))
 }
 
 impl Courier {
@@ -1279,7 +1279,7 @@ pub(super) async fn conversation(
     answers: Option<Answered>,
 ) -> Option<ServerId> {
     let answers = answers.filter(|answers| answers.account == account.to_string())?;
-    let message = my_mail_model::MessageId::from_raw(answers.message)?;
+    let message = asya_mail_model::MessageId::from_raw(answers.message)?;
     let message = store.message(message).await;
     let message = message
         .inspect_err(|error| tracing::warn!(%error, "it cannot be read what a mail answers"));
@@ -1288,7 +1288,7 @@ pub(super) async fn conversation(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::Timestamp;
+    use asya_mail_model::Timestamp;
 
     use super::*;
 

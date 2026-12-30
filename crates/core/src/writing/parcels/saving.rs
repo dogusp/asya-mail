@@ -2,7 +2,7 @@
 //! ([`super::super::versions`]): when a version goes up, when an old one goes, and what has to be looked at before the mail is sent.
 //!
 //! - Every version is the whole message with all its files. So one goes up at most once in [`WritingConfig::save_there_every`] while the
-//!   mail is open, a large one only when its window is closed, and at once when that happens or my-mail ends. On this computer the draft is
+//!   mail is open, a large one only when its window is closed, and at once when that happens or Asya Mail ends. On this computer the draft is
 //!   saved as always.
 //! - **A version that has a file nobody else has is not replaced** before that file is here.
 //! - A mail in the outbox is saved nowhere: another device could send that. What was saved before is looked at once more before the mail
@@ -12,11 +12,11 @@
 
 use std::sync::Arc;
 
-use my_mail_compose::State;
-use my_mail_model::DraftId;
-use my_mail_provider::Client;
-use my_mail_provider::gmail_post::GmailPost;
-use my_mail_store::Protection;
+use asya_mail_compose::State;
+use asya_mail_model::DraftId;
+use asya_mail_provider::Client;
+use asya_mail_provider::gmail_post::GmailPost;
+use asya_mail_store::Protection;
 use tokio::time::Instant;
 
 use super::{AFTER_REFUSAL, Job, Parcel, What, Work, new_key};

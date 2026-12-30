@@ -4,11 +4,11 @@
 
 use std::collections::VecDeque;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountKind, AccountSummary, Activity, ConversationId, ConversationSummary, ConversationWindow,
     ProblemKind, Window, WindowProblem,
 };
-use my_mail_model::ServerId;
+use asya_mail_model::ServerId;
 use proptest::prelude::*;
 
 use super::super::list_rows::Signal;
@@ -912,10 +912,10 @@ fn what_is_snoozed_comes_back_soonest_first() {
 #[test]
 fn flagged_mail_is_in_the_sections_of_its_days() {
     let calendar = calendar(NOW);
-    let mut flagged = message(1, my_mail_core::AccountId::random(), 0);
+    let mut flagged = message(1, asya_mail_core::AccountId::random(), 0);
     assert_eq!(Order::Due.section(&flagged, &calendar), "No date");
     let yesterday = calendar.today().unwrap().plus(-1);
-    flagged.flag_dates = Some(my_mail_core::FlagDates::until(yesterday, yesterday));
+    flagged.flag_dates = Some(asya_mail_core::FlagDates::until(yesterday, yesterday));
     assert_eq!(Order::Due.section(&flagged, &calendar), "Overdue");
     let mut run = Run::open(vec![mail(1, 0)]);
     run.with(|view, _| view.open(ListScope::Flagged));
@@ -1399,7 +1399,7 @@ fn drafts_of_this_computer_are_counted_apart() {
 /// The rows a command would act on.
 fn acted_on(run: &Run) -> Vec<MessageId> {
     match run.view.choice().selection {
-        Some(my_mail_core::Selection::Rows { rows, .. }) => {
+        Some(asya_mail_core::Selection::Rows { rows, .. }) => {
             let mut rows = rows;
             rows.sort_unstable();
             rows
@@ -1455,7 +1455,7 @@ fn rows_are_taken_and_left_one_by_one_and_all_at_once() {
     assert_eq!((all.known.messages, all.total), (9, Some(9)));
     assert!(matches!(
         all.selection,
-        Some(my_mail_core::Selection::AllBut { .. })
+        Some(asya_mail_core::Selection::AllBut { .. })
     ));
     run.with(|view, _| view.toggle(2));
     assert!(!run.view.choice().everything);

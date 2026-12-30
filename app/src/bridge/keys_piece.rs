@@ -8,9 +8,9 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-use my_mail_core::keys::{AskPassphrase, DamagedFile, KeyTrouble, KeysTask, KeysWork, OwnKeyId};
-use my_mail_core::writing::DraftId;
-use my_mail_core::{AccountId, TypedPassword};
+use asya_mail_core::keys::{AskPassphrase, DamagedFile, KeyTrouble, KeysTask, KeysWork, OwnKeyId};
+use asya_mail_core::writing::DraftId;
+use asya_mail_core::{AccountId, TypedPassword};
 
 /// What a chosen passphrase is for.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -1,8 +1,8 @@
 //! Where the files are that go with a change of an event: the provider is given places, and the store knows them.
 
-use my_mail_model::{EventCall, EventWork};
-use my_mail_provider::calendar::EventCopies;
-use my_mail_store::Store;
+use asya_mail_model::{EventCall, EventWork};
+use asya_mail_provider::calendar::EventCopies;
+use asya_mail_store::Store;
 
 /// The copies `call` names. One the store does not have is left out, which the provider refuses before it sends anything.
 pub(super) async fn copies(store: &Store, call: &EventCall) -> EventCopies {

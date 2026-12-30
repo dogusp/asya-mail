@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // An HTML body (DESIGN §3.1): as wide as the pane, in the theme's colours; one with colours of its
 // own on white "paper", at most 600 wide; `darkened`, that and the page on it are dark. `htmlView` draws it, locked down

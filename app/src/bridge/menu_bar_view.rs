@@ -3,9 +3,11 @@
 //!
 //! What can't be done now is dimmed and never hidden. Here every word begins with a capital, as macOS has it; nowhere else.
 
-use my_mail_core::ThemePreference;
-use my_mail_core::commands::{CommandId, asks_to_empty, availability, command, in_message_window};
-use my_mail_system::menu_bar::{Does, Entry, Item, Menu, Role, System};
+use asya_mail_core::ThemePreference;
+use asya_mail_core::commands::{
+    CommandId, asks_to_empty, availability, command, in_message_window,
+};
+use asya_mail_system::menu_bar::{Does, Entry, Item, Menu, Role, System};
 
 use super::acting::Acting;
 use super::commands_view::{offered, ready};
@@ -207,7 +209,7 @@ pub(crate) fn menus(acting: &Acting, around: Around) -> Vec<Menu> {
     };
     vec![
         plain(
-            my_mail_core::APP_NAME,
+            asya_mail_core::APP_NAME,
             grouped([
                 vec![ours(C::About, "About Asya Mail")],
                 vec![
@@ -410,8 +412,8 @@ pub(crate) fn dock() -> Vec<Item> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::SelectionFacts;
-    use my_mail_core::commands::{COMMANDS, Keyboard, signs};
+    use asya_mail_core::SelectionFacts;
+    use asya_mail_core::commands::{COMMANDS, Keyboard, signs};
 
     use super::super::acting::Choice;
     use super::*;

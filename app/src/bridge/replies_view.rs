@@ -2,7 +2,7 @@
 //! without Qt. The core keeps what is changed, sends it and says what is true; the form here is that of the
 //! core with what was changed since.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, Command, Day, Event, LocalMinute, Outside, ParentWindow, RepliesCommand,
     RepliesEvent, RepliesForm, RepliesMode, RepliesOn, RepliesPage, RepliesState, Zone, times,
 };

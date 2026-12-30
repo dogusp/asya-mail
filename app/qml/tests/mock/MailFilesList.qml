@@ -1,6 +1,6 @@
 import QtQml
 import QtQml.Models
-import MyMail
+import AsyaMail
 
 // A stand-in for the core's `MailFilesList` (ARCHITECTURE §9.16) in the QML tests: one of the lists of the stand-in `MailFiles`.
 ListModel {

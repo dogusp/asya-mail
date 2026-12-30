@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The bar over the list while several messages are selected, in place of the filter chips (DESIGN
 // §3.12): a box that takes all of them or none, how many there are, "Select all 214" while there

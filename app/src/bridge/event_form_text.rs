@@ -1,12 +1,12 @@
 //! The words of an event's form (DESIGN §3.29, §6). Everything here is an approved sentence; where DESIGN has none for a case, less is said
 //! and not something new (`words-calendar.md`). Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Elsewhere, EventField, EventTime, FormFields, FormProblem, FormValue, Key, MeetingService,
     Overlap, Privacy, RepeatDay, RepeatEnd, RepeatOn, RepeatRule, Repeats, ShowAs, ShownForm,
     WordsStand,
 };
-use my_mail_core::{CategoryName, Day, OccurrenceTime, Timestamp};
+use asya_mail_core::{CategoryName, Day, OccurrenceTime, Timestamp};
 
 use super::agenda_text::{self, ordinal};
 use super::calendar_change_text::{people, quoted, repeats_until};

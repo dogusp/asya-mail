@@ -1,8 +1,8 @@
 //! Any text a browser hands over is read, and nothing in the result can break a line or a header.
 #![no_main]
 
+use asya_mail_compose::{MAX_MAIL_LINK_RECIPIENTS, MailLink};
 use libfuzzer_sys::fuzz_target;
-use my_mail_compose::{MAX_MAIL_LINK_RECIPIENTS, MailLink};
 
 fuzz_target!(|text: &str| {
     for text in [text.to_owned(), format!("mailto:{text}")] {

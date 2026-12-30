@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The heading of a group of settings (DESIGN §3.9): 14/600, and a line that explains the group.
 Column {

@@ -19,9 +19,9 @@ mod view;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use asya_mail_store::Store;
+use asya_mail_sync::Connectivity;
 use jiff::tz::TimeZone;
-use my_mail_store::Store;
-use my_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 
 use crate::Event;

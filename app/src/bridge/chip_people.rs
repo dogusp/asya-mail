@@ -4,9 +4,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::writing::ComposeId;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::writing::ComposeId;
 
 use super::chip_people_view::{ChipPeopleView, Face};
 use super::compose::{draft_of, run};

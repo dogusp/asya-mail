@@ -3,10 +3,10 @@
 use std::collections::HashSet;
 use std::path::PathBuf;
 
+use asya_mail_ical::Address;
+use asya_mail_model::FolderName;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_ical::Address;
-use my_mail_model::FolderName;
 
 use crate::account::Ledger;
 use crate::archive::{End, Tell};

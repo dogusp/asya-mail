@@ -3,13 +3,13 @@
 
 use std::sync::Arc;
 
-use my_mail_dav::fake::Fault;
-use my_mail_google::fake::ADDRESS;
-use my_mail_graph::{GraphClient, GraphEndpoint};
-use my_mail_model::{
+use asya_mail_dav::fake::Fault;
+use asya_mail_google::fake::ADDRESS;
+use asya_mail_graph::{GraphClient, GraphEndpoint};
+use asya_mail_model::{
     AccountKind, EventNews, EventOutcome, EventWish, EventWork, NewItemKey, Telling,
 };
-use my_mail_provider::calendar::{Attempt, CalendarRound, Calendars, Cursor};
+use asya_mail_provider::calendar::{Attempt, CalendarRound, Calendars, Cursor};
 use serde_json::{Value, json};
 use wiremock::{Mock, MockServer, ResponseTemplate, matchers};
 
@@ -51,13 +51,13 @@ fn cut(world: &World) -> EventWork {
     }
 }
 
-async fn agreed(world: &World) -> my_mail_model::Kept {
+async fn agreed(world: &World) -> asya_mail_model::Kept {
     let wish = titled("Short stand-up");
     let plan = world
         .plan("Stand-up", key(4, 5, 9), Some(&wish))
         .await
         .unwrap();
-    let my_mail_model::CutStart::Cut(plan) = plan else {
+    let asya_mail_model::CutStart::Cut(plan) = plan else {
         panic!("{}: {plan:?}", world.name);
     };
     plan.kept
@@ -198,7 +198,7 @@ async fn a_day_that_comes_back_with_the_invitations_is_called_off_again() {
         let second = round.news.iter().find_map(|news| match news {
             EventNews::Event(one) if one.event.title.as_str() == "Short stand-up" => {
                 match &one.event.kind {
-                    my_mail_model::EventKind::Series(_) => Some(one.event.id.clone()),
+                    asya_mail_model::EventKind::Series(_) => Some(one.event.id.clone()),
                     _ => None,
                 }
             }
@@ -248,7 +248,7 @@ async fn google_cuts_no_series_it_does_not_show_whole() {
         world.read().await;
         let plan = world.plan("Stand-up", key(4, 5, 9), None).await;
         let refusal = plan.err().and_then(|error| error.refusal());
-        let expected = my_mail_provider::calendar::Refusal::NotReadWhole;
+        let expected = asya_mail_provider::calendar::Refusal::NotReadWhole;
         assert_eq!(refusal, Some(expected), "people: {is_people}");
     }
 }

@@ -7,7 +7,7 @@ use std::net::{IpAddr, SocketAddr};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_net::{Host, ServerText};
+use asya_mail_net::{Host, ServerText};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::crypto::{CryptoProvider, aws_lc_rs};
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
@@ -184,7 +184,7 @@ async fn connect(addresses: &[IpAddr], port: u16) -> io::Result<TcpStream> {
     for address in addresses.iter().take(MAX_ADDRESSES) {
         let address = SocketAddr::new(*address, port);
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::local_address(address.ip());
+        asya_mail_auth::guard::local_address(address.ip());
         match timeout(PER_ADDRESS, TcpStream::connect(address)).await {
             Ok(Ok(stream)) => return Ok(stream),
             Ok(Err(error)) => last = error,

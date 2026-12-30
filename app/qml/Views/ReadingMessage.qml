@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One message in the reading pane (DESIGN §3.1): who it is from and its details, the invitation,
 // the blocked pictures, the files and the body. On its own it stands on the pane; in a conversation

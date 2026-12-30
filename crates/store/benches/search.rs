@@ -4,7 +4,7 @@
 //! match, and the message list while a slow search runs, and prints the median and the slowest of each
 //! in milliseconds, with the load of the computer.
 //!
-//!   cargo bench -p my-mail-store --bench search [-- messages]
+//!   cargo bench -p asya-mail-store --bench search [-- messages]
 //!
 //! The target is a first screen of results within 50 ms (ROADMAP, M6). The words are made up and as
 //! frequent as words are (Zipf's law). The database is in the temporary directory and is removed at
@@ -25,14 +25,14 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, ClaimedAddress, Classification, DeltaCursor, DisplayName,
     FlagStatus, FolderId, FolderName, FolderRole, Grouping, IdentityKey, Importance, ListFilter,
     ListScope, ListView, Mailbox, NewAccount, ObjectId, Preview, RemoteFolder, RemoteMessage,
     SortBy, Subject, Timestamp,
 };
-use my_mail_search::{Calendar, Highlighter, Query, Weekday};
-use my_mail_store::{
+use asya_mail_search::{Calendar, Highlighter, Query, Weekday};
+use asya_mail_store::{
     BodyKind, FolderChange, FolderPage, KeptBody, MAX_FOUND, MailQuery, MessageChange, MessagePage,
     SearchOrder, Store, WindowStart,
 };
@@ -191,7 +191,7 @@ async fn main() {
             },
             "me@example.com".parse().unwrap(),
             DisplayName::new("Me"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         ))
         .await
         .unwrap()

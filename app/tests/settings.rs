@@ -1,6 +1,6 @@
 //! Settings, automatic replies and mail links end to end, on a desk of its own ([`desk`]) with the
 //! keyboard only: what is changed is there after a restart, automatic replies reach the fake
-//! Microsoft Graph, rules are made and changed there ([`rules`]), and a `mailto:` link is never lost, whether my-mail runs,
+//! Microsoft Graph, rules are made and changed there ([`rules`]), and a `mailto:` link is never lost, whether Asya Mail runs,
 //! starts, or has no account.
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
@@ -240,12 +240,12 @@ fn a_key_is_made_and_backed_up_and_is_there_after_a_restart() {
 /// goes again.
 #[test]
 fn somebodys_key_is_brought_in_and_compared() {
-    if !Path::new(env!("CARGO_BIN_EXE_my-mail"))
-        .with_file_name("my-mail-seal")
+    if !Path::new(env!("CARGO_BIN_EXE_asya-mail"))
+        .with_file_name("asya-mail-seal")
         .exists()
     {
         let missing =
-            "my-mail-seal isn't beside Asya Mail (packaging/openssl/helper.sh system build)";
+            "asya-mail-seal isn't beside Asya Mail (packaging/openssl/helper.sh system build)";
         assert!(std::env::var_os("CI").is_none(), "{missing}");
         eprintln!("skipped: {missing}");
         return;
@@ -306,7 +306,7 @@ fn a_mail_link_opens_a_writing_window_from_a_start_and_from_a_second_one() {
     first_sign_in(&desk, &mut app);
     app.quit();
 
-    // The link starts my-mail: only the writing window comes.
+    // The link starts asya-mail: only the writing window comes.
     let mut app = desk.app_with(&[LINK]);
     app.expect("writing windows shown windows=1");
     app.focus("bodyArea");
@@ -380,7 +380,7 @@ fn a_message_that_is_a_file_has_a_window_from_a_start_and_from_a_second_one() {
     end(app);
 }
 
-/// Starts my-mail while it runs, and gives what that one logged.
+/// Starts Asya Mail while it runs, and gives what that one logged.
 fn second_start(desk: &Desk, arguments: &[&str]) -> String {
     let mut command: Command = desk.command();
     let output = command
@@ -433,7 +433,7 @@ fn a_message_opens_in_its_own_window_and_is_answered_there() {
     app.press(&[keysym::CONTROL, key(b'w')]);
     app.expect("message windows windows=0");
     app.keys.as_mut().unwrap().go_back();
-    // my-mail quits while one is open with an answer in it.
+    // Asya Mail quits while one is open with an answer in it.
     app.press(&[keysym::CONTROL, key(b'o')]);
     app.expect("message windows windows=1");
     app.keys.as_mut().unwrap().go_to_new_window();
@@ -442,7 +442,7 @@ fn a_message_opens_in_its_own_window_and_is_answered_there() {
     end(app);
 }
 
-/// Taskbars and window switchers know whose window it is, and have its icon where my-mail is not installed.
+/// Taskbars and window switchers know whose window it is, and have its icon where Asya Mail is not installed.
 #[test]
 fn the_window_says_whose_it_is_and_brings_its_icon() {
     let Some(desk) = Desk::new() else {
@@ -457,14 +457,14 @@ fn the_window_says_whose_it_is_and_brings_its_icon() {
         return;
     };
     // The desktop file's `StartupWMClass`, for a desktop that knows no better way.
-    let entry = include_str!("../../packaging/flatpak/io.github.dogusp.my-mail.desktop");
+    let entry = include_str!("../../packaging/flatpak/io.github.dogusp.asya-mail.desktop");
     let class = entry
         .lines()
         .find_map(|line| line.strip_prefix("StartupWMClass="))
         .unwrap();
     assert_eq!(
         String::from_utf8_lossy(&keys.property("WM_CLASS")),
-        format!("my-mail\0{class}\0")
+        format!("asya-mail\0{class}\0")
     );
     // Each picture: its width, its height, its pixels (ARGB).
     let icon: Vec<u32> = keys

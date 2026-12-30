@@ -1,7 +1,7 @@
 //! Which messages have a window of their own (ARCHITECTURE §9.13; DESIGN §3.26), and which window is in
 //! front. Plain Rust, tested without Qt.
 
-use my_mail_core::{MessageId, PaneId};
+use asya_mail_core::{MessageId, PaneId};
 
 /// The panes of the windows are numbered from here; the reading pane counts from 1.
 const FIRST_PANE: u64 = 1 << 32;

@@ -1,6 +1,6 @@
 //! Linux and its relatives: the freedesktop Secret Service.
 //!
-//! On the host, my-mail talks to `org.freedesktop.secrets` on the session bus (GNOME Keyring,
+//! On the host, Asya Mail talks to `org.freedesktop.secrets` on the session bus (GNOME Keyring,
 //! `KeePassXC`, `KWallet` and the others that implement the Secret Service API). Inside Flatpak it uses
 //! the secret portal, `org.freedesktop.portal.Secret`: the portal hands the app a key that the
 //! host's Secret Service keeps, and the app's secrets are stored encrypted with that key in the
@@ -10,18 +10,18 @@
 //! **What can bring up a window** is unlocking the keyring, making the first one, and asking the portal. The first two are
 //! done with [`Ask::User`] alone. The portal has no way to be asked quietly: the desktop behind it may have to unlock its own
 //! keyring for it, and the sandbox can't see whether it is locked. Without the portal there is no mail at all, so it is asked
-//! at the start too, once; when that brings nothing, only [`Ask::User`] asks again. That is remembered for as long as my-mail
+//! at the start too, once; when that brings nothing, only [`Ask::User`] asks again. That is remembered for as long as Asya Mail
 //! runs ([`PORTAL`]): a store that failed is dropped and another one opened, which must not ask anew.
 //!
 //! **What is readable while the keyring is locked**: the attributes and the label of every item, by every program on the bus.
-//! So an account is found by a hash, and no label says whose it is. Microsoft's items are older: they have the ids of the
-//! account, which name nobody, and the address in the label. The passphrase of a key is found by a number by chance.
+//! So an account is found by a hash, and no label says whose it is. Microsoft's items have the ids of the
+//! account, which name nobody. The passphrase of a key is found by a number by chance.
 
 use std::collections::HashMap;
 use std::future::Future;
 use std::sync::{Arc, PoisonError};
 
-use my_mail_model::Identity;
+use asya_mail_model::Identity;
 use oo7::ashpd::{self, desktop::ResponseError};
 use oo7::dbus::{Error as DbusError, Service, ServiceError};
 use secrecy::zeroize::Zeroizing;
@@ -32,14 +32,14 @@ use crate::keyring::{APP_ID, Ask, CredentialStore, CredentialStoreError, SystemE
 
 /// The schema attribute every item carries (`xdg:schema`, as libsecret names it), so password
 /// managers can tell what the item is. This one is for Microsoft's accounts, whose items were there first.
-const SCHEMA: &str = "io.github.dogusp.my-mail.RefreshToken";
+const SCHEMA: &str = "io.github.dogusp.asya-mail.RefreshToken";
 /// The schema of every other account's item.
-const ACCOUNT_SCHEMA: &str = "io.github.dogusp.my-mail.Account";
+const ACCOUNT_SCHEMA: &str = "io.github.dogusp.asya-mail.Account";
 /// The schema of the passphrase of a private key.
-const KEY_SCHEMA: &str = "io.github.dogusp.my-mail.Key";
+const KEY_SCHEMA: &str = "io.github.dogusp.asya-mail.Key";
 /// The schema of live-test credentials: another schema and another attribute set than real
 /// accounts, so the app never finds a test account and the live tests never find a real one.
-const LIVE_TEST_SCHEMA: &str = "io.github.dogusp.my-mail.LiveTestCredential";
+const LIVE_TEST_SCHEMA: &str = "io.github.dogusp.asya-mail.LiveTestCredential";
 
 /// The attributes that find the item at a place.
 fn attributes(place: Place<'_>) -> HashMap<&'static str, String> {
@@ -390,7 +390,7 @@ mod tests {
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::time::Duration;
 
-    use my_mail_model::{GoogleSubject, IdentityKey, MailboxLogin};
+    use asya_mail_model::{GoogleSubject, IdentityKey, MailboxLogin};
     use tokio::io::{AsyncBufReadExt as _, BufReader};
 
     use super::*;
@@ -459,7 +459,7 @@ mod tests {
 
     /// Set for the program that [`a_portal_that_said_no_is_asked_again_by_the_user_alone`] starts: whether its user presses
     /// "Unlock…" too.
-    const PRESSES: &str = "MY_MAIL_TEST_PORTAL_PRESSES";
+    const PRESSES: &str = "ASYA_MAIL_TEST_PORTAL_PRESSES";
 
     /// The secret portal, which only says no.
     struct Refusing {
@@ -504,7 +504,7 @@ mod tests {
         }
     }
 
-    /// What my-mail does with a store that fails: it opens another one for the next call.
+    /// What Asya Mail does with a store that fails: it opens another one for the next call.
     async fn asks_with_a_new_store_each_time(presses: bool) {
         let google = Identity::from("1".parse::<GoogleSubject>().unwrap());
         let load = async |ask| {

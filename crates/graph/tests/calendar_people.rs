@@ -4,12 +4,12 @@
 
 mod common;
 
-use common::{client, fixture, json, preferences};
-use my_mail_graph::{
+use asya_mail_graph::{
     AttendeeKind, ErrorKind, EventProblem, GraphError, Invitee, Mailbox, MeetingWish, ShowAs,
     TimeSpan,
 };
-use my_mail_model::{EmailAddress, Timestamp};
+use asya_mail_model::{EmailAddress, Timestamp};
+use common::{client, fixture, json, preferences};
 use serde_json::{Value, json as value};
 use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
@@ -76,7 +76,7 @@ async fn free_times_come_for_everybody_asked_about_in_their_order() {
     assert_eq!(known[3].busy, known[1].busy);
     let hours = known[1].hours.as_ref().unwrap();
     // UTC+1 in winter, as Microsoft's own example is to be read.
-    let day = my_mail_graph::CalendarDate::new(2026, 12, 15).unwrap();
+    let day = asya_mail_graph::CalendarDate::new(2026, 12, 15).unwrap();
     assert_eq!(hours.on(day), Some(span(7, 16)));
 
     let request = &server.received_requests().await.unwrap()[0];

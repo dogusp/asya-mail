@@ -1,7 +1,7 @@
 //! What the index costs and how fast it answers, on 100 000 synthetic messages with bodies: the numbers
 //! behind its design (ARCHITECTURE §6).
 //!
-//!   cargo bench -p my-mail-search --bench index
+//!   cargo bench -p asya-mail-search --bench index
 //!
 //! It fills the index as a first sync does (newest first, a thousand at a time) and one message at a
 //! time, times searches, and builds the alternatives that were not chosen from the same messages
@@ -30,8 +30,8 @@ mod common;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use my_mail_model::{Mailbox, MessageId, Timestamp};
-use my_mail_search::{
+use asya_mail_model::{Mailbox, MessageId, Timestamp};
+use asya_mail_search::{
     Body, Document, Field, LocalQuery, Places, count, fold, index, search, search_best, tidy,
 };
 use rusqlite::{Connection, params};
@@ -160,7 +160,7 @@ struct File(PathBuf);
 impl File {
     fn new(name: &str) -> (Self, Connection) {
         let path =
-            std::env::temp_dir().join(format!("my-mail-search-{}-{name}.db", std::process::id()));
+            std::env::temp_dir().join(format!("asya-mail-search-{}-{name}.db", std::process::id()));
         let connection = Connection::open(&path).unwrap();
         connection
             .execute_batch("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;")

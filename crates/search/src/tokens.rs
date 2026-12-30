@@ -22,9 +22,9 @@
 
 use std::ops::Range;
 
+use asya_mail_model::is_default_ignorable;
 use icu_normalizer::properties::CanonicalCombiningClassMapBorrowed;
 use icu_normalizer::{ComposingNormalizerBorrowed, DecomposingNormalizerBorrowed};
-use my_mail_model::is_default_ignorable;
 
 /// The longest token, in characters. Longer ones (encoded data, mostly) are cut, in the index and in
 /// the query alike, so they are still found by their start.

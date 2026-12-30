@@ -7,8 +7,8 @@
 //!
 //! **What isn't known is not a "no".** At most mail servers the answer is [`SenderCheck::Unknown`], and the user decides.
 
-use my_mail_mime::{AuthenticationResult, MessageView};
-use my_mail_model::Mailbox;
+use asya_mail_mime::{AuthenticationResult, MessageView};
+use asya_mail_model::Mailbox;
 
 /// Whether a mail is from who it says.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -129,7 +129,7 @@ fn is_at(host: &str, server: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_mime::Mime;
+    use asya_mail_mime::Mime;
     use proptest::prelude::*;
 
     use super::*;

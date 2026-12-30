@@ -1,18 +1,18 @@
 //! What is counted here against what others count: `python-dateutil` for rules and Python's `zoneinfo` for time zones
 //! (`tests/oracle/make.py` wrote the files; they share no code with this crate).
 //!
-//! `MY_MAIL_ICAL_ORACLE=<folder>` compares with larger files of the same kind, made by hand.
+//! `ASYA_MAIL_ICAL_ORACLE=<folder>` compares with larger files of the same kind, made by hand.
 
 #![allow(clippy::unwrap_used, clippy::panic, reason = "the helpers of tests")]
 
 use std::path::PathBuf;
 
+use asya_mail_ical::{Calendar, CalendarTime, InstanceTime, Window, Zones};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_ical::{Calendar, CalendarTime, InstanceTime, Window, Zones};
 
 fn read(name: &str) -> String {
-    let folder = std::env::var_os("MY_MAIL_ICAL_ORACLE").map_or_else(
+    let folder = std::env::var_os("ASYA_MAIL_ICAL_ORACLE").map_or_else(
         || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/oracle"),
         PathBuf::from,
     );
@@ -120,7 +120,7 @@ fn charsets_are_read_as_python_reads_them() {
             let card = format!(
                 "BEGIN:VCARD\nVERSION:2.1\nFN;CHARSET={page};ENCODING=QUOTED-PRINTABLE:a={byte:02X}b\nEND:VCARD"
             );
-            let name = my_mail_ical::Contact::read_all(card.as_bytes()).unwrap()[0].full_name();
+            let name = asya_mail_ical::Contact::read_all(card.as_bytes()).unwrap()[0].full_name();
             assert_eq!(name, format!("a{expected}b"), "{page} {byte:02X}");
             compared += 1;
         }

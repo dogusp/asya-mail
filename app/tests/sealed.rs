@@ -13,12 +13,12 @@ mod writing;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
-use my_mail_seal::protocol::Locked;
-use my_mail_seal::{
+use asya_mail_seal::protocol::Locked;
+use asya_mail_seal::{
     OwnPgp, Seals,
     pgp::{Message, PublicKeys},
 };
-use my_mail_store::KeyStore;
+use asya_mail_store::KeyStore;
 use serde_json::json;
 use wiremock::ResponseTemplate;
 
@@ -228,7 +228,7 @@ fn an_encrypted_message_opens_and_leaves_nothing_readable_behind() {
     std::fs::remove_dir_all(folder).unwrap();
 }
 
-/// my-mail with an account that has a key of its own, and Paul's; the keyboard is on the messages. The folder has the key's backup, and is
+/// Asya Mail with an account that has a key of its own, and Paul's; the keyboard is on the messages. The folder has the key's backup, and is
 /// for the test to delete.
 fn with_keys(desk: &Desk) -> (App, PathBuf) {
     let folder = desk::new_folder();

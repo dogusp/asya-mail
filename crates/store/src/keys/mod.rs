@@ -16,7 +16,7 @@
 //! large, written all day, and may be moved aside when it is damaged. [`mod@file`] says how it mends itself, from `keys.copy.db`
 //! beside it.
 //!
-//! The store judges no key. What it takes was checked before (`my-mail-seal`); its types here are plain, so that it needs
+//! The store judges no key. What it takes was checked before (`asya-mail-seal`); its types here are plain, so that it needs
 //! none of that.
 
 #![allow(clippy::doc_markdown)] // OpenPGP is the name of a thing, not code.
@@ -70,7 +70,7 @@ use crate::paths::Beside;
 use crate::store::{self, Database, Message, QUEUE_LENGTH};
 use crate::{StoreError, actions, contents};
 
-/// The most a key may have, or the certificates above one together. `my-mail-seal` takes no more either.
+/// The most a key may have, or the certificates above one together. `asya-mail-seal` takes no more either.
 pub const MAX_KEY: usize = 5_000_000;
 
 /// `own_*` is written by [`own`], the rest by [`peers`]. What `keys.copy.db` has too is a record of its own in every row, with a check
@@ -82,10 +82,10 @@ pub const MAX_KEY: usize = 5_000_000;
 ///   is left is a damaged one: it is named, and waits for a backup.
 /// - `own_key_forms.births` has the births a form belongs to, one after the other. `number` is 0 while it is coming, until its passphrase
 ///   is kept. The highest of a key is what it is, and the others are what it was before, or what it became on another side. `run` is the
-///   run of my-mail that wrote it.
+///   run of Asya Mail that wrote it.
 /// - `removed_births` is what the user removed: **only this takes a form out of a file.** `gone_numbers` has the numbers of forms that were
 ///   let go and the marks of entries that went. Nothing in them is secret.
-/// - `own_key_entries` has every entry of the credential store that my-mail made, or was about to make, and for which form. It is
+/// - `own_key_entries` has every entry of the credential store that Asya Mail made, or was about to make, and for which form. It is
 ///   written before the entry and deleted after it, so that none is left where nobody knows of it. Then its `mark` is noted in
 ///   `gone_numbers`: another computer has a credential store of its own, and notes the entry again under another mark when the form goes there.
 /// - `own_key_uses` says with which key mail from an address is written. It may name a key that is gone; then it is none.
@@ -106,7 +106,7 @@ pub const MAX_KEY: usize = 5_000_000;
 ///   damaged somewhere.
 /// - `key_steps.count` goes up with every change of what the copy has too. It only tells the step in progress to write the copy.
 ///   `key_steps.version` is `user_version` once more, and **every step sets it**: where the two differ, a wrong byte doesn't make a file
-///   look like that of a newer my-mail. `key_steps.has_remains` says that something was deleted that may still be in the file or its log.
+///   look like that of a newer Asya Mail. `key_steps.has_remains` says that something was deleted that may still be in the file or its log.
 ///
 /// The numbered steps are this file's own, as `schema::MIGRATIONS` are the mail's.
 pub(crate) const MIGRATIONS: &[&str] = &[
@@ -362,7 +362,7 @@ impl KeyName {
     }
 
     /// The name of the key in a certificate, from the public key as it stands there (`Identity::key` of
-    /// `my-mail-cms-envelope`): its SHA-256.
+    /// `asya-mail-cms-envelope`): its SHA-256.
     #[must_use]
     pub fn of_smime(key: &[u8]) -> Self {
         Self(Sha256::digest(key).to_vec())
@@ -469,7 +469,7 @@ impl KeyRef {
 }
 
 /// An address as keys are compared by: in small letters, with the domain as the network writes it
-/// (`my_mail_seal::facts::Address`). Two ways to write one address must not be two people here, so anything else is refused.
+/// (`asya_mail_seal::facts::Address`). Two ways to write one address must not be two people here, so anything else is refused.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct KeyAddress(String);
 
@@ -569,7 +569,7 @@ enum Old {
     GoesEverywhere,
 }
 
-/// my-mail's database of keys, in a file of its own beside the mail's.
+/// Asya Mail's database of keys, in a file of its own beside the mail's.
 ///
 /// A cheap handle, as [`Store`](crate::Store) is one for the mail: clones share the one database and its thread. Whatever changes
 /// here is on the disk when it is answered.
@@ -616,7 +616,7 @@ impl KeyStore {
     /// # Errors
     ///
     /// Those of [`Store::open`](crate::Store::open), about the file of the keys. [`StoreError::Busy`] also when the file has to
-    /// be mended while another my-mail uses it. Nothing was changed then.
+    /// be mended while another Asya Mail uses it. Nothing was changed then.
     pub async fn open(directory: impl Into<PathBuf>) -> Result<Self, StoreError> {
         let directory = directory.into();
         if !directory.is_absolute() {
@@ -637,7 +637,7 @@ impl KeyStore {
         let (opened, opening) = oneshot::channel();
         let (wrote, written) = watch::channel(0);
         thread::Builder::new()
-            .name("my-mail-keys".to_owned())
+            .name("asya-mail-keys".to_owned())
             .spawn(move || {
                 let open = match file::open(&directory) {
                     Ok(open) => open,
@@ -690,7 +690,7 @@ impl KeyStore {
         store::end(&self.sender).await
     }
 
-    /// Files with keys that were damaged and are kept, as something may still be got out of them. my-mail deletes none by itself.
+    /// Files with keys that were damaged and are kept, as something may still be got out of them. Asya Mail deletes none by itself.
     /// While there is one, no key can be removed for certain ([`KeyStore::remove_own_key`]).
     ///
     /// # Errors

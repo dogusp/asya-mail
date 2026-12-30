@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // In place of the question before a key is removed (DESIGN §3.41), while a damaged file that may have it too is kept.
 KeyStep {

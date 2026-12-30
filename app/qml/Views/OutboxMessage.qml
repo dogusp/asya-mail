@@ -1,11 +1,11 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The chosen message of the Outbox in place of the reading pane (DESIGN §3.8): what it waits for or
 // what went wrong, in plain words, with what can be done about it (the core says what), and then its
-// text. "Edit" makes it a draft again; my-mail never sends anything twice by itself.
+// text. "Edit" makes it a draft again; Asya Mail never sends anything twice by itself.
 Item {
     id: root
 

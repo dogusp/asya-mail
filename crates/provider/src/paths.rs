@@ -1,10 +1,10 @@
-//! Where folders are at a server that knows them by their path alone (IMAP). A folder's [`ServerId`] is then a token my-mail made for
+//! Where folders are at a server that knows them by their path alone (IMAP). A folder's [`ServerId`] is then a token Asya Mail made for
 //! it, which stays when the folder is renamed; the store keeps both.
 
 use std::collections::HashMap;
 use std::sync::{Arc, PoisonError, RwLock};
 
-use my_mail_model::ServerId;
+use asya_mail_model::ServerId;
 
 /// The paths of an account's folders by their tokens. Every clone is the same table, so what the engine learns, reading and
 /// searching know too. A path can name a person or a project: `Debug` shows only how many there are.

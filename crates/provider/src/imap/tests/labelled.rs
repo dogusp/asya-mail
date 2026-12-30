@@ -4,11 +4,11 @@ use std::collections::BTreeSet;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
-use my_mail_imap::{GmailData, Role, ServerFolder};
-use my_mail_model::{
+use asya_mail_imap::{GmailData, Role, ServerFolder};
+use asya_mail_model::{
     CategoryColour, CategoryName, FailureReason, FlagStatus, FolderName, Place, SNOOZED, SyncScope,
 };
-use my_mail_store::{
+use asya_mail_store::{
     Answer, CategoryResult, CategoryTask, CategoryWork, DeletionResult, DeletionWork,
     FolderAtGmail, FolderResult, FolderTask, FolderWork, MailFacts, OwnClientNeeds, SeenIn, Send,
     Sent,
@@ -27,7 +27,7 @@ use crate::imap::labelled::Labelled;
 
 const INBOX: &str = "\\Inbox";
 
-/// The folders my-mail shows, by the names they have in it.
+/// The folders Asya Mail shows, by the names they have in it.
 const SHOWN: [&str; 6] = ["Inbox", "All Mail", "Drafts", "Sent Mail", "Spam", "Trash"];
 
 /// What is held here of a mail: its places and its labels.
@@ -104,7 +104,7 @@ fn number(message: &RemoteMessage) -> u32 {
     digits.parse().unwrap_or_else(|_| panic!("{subject}"))
 }
 
-/// Every connection is new, and nothing is in memory: my-mail was started again.
+/// Every connection is new, and nothing is in memory: Asya Mail was started again.
 async fn once_more(fake: &Fake, holder: &Holder) -> ImapMailbox {
     let passwords = Arc::new(Passwords::new(&[PASSWORD]));
     let client = fake.client_with(AnyCredentials::new(passwords)).await;
@@ -590,7 +590,7 @@ async fn a_category_is_a_label() {
     assert_eq!(only(&mailbox, &ids[1], new).await, Sent::Done);
     assert!(at(&fake, 2).1.contains(&"Garden".to_owned()));
     // Focused and Other are not Gmail's here.
-    let focus = Send::Focus(my_mail_model::Classification::Other);
+    let focus = Send::Focus(asya_mail_model::Classification::Other);
     let sent = only(&mailbox, &ids[1], focus).await;
     assert!(matches!(sent, Sent::Refused(..)), "{sent:?}");
 }
@@ -836,7 +836,7 @@ fn known(mail: u32) -> MailFacts {
     }
 }
 
-/// The deletion of mail 1 out of the Inbox, cut off by `trick` at `command`, and what my-mail wrote down of it.
+/// The deletion of mail 1 out of the Inbox, cut off by `trick` at `command`, and what Asya Mail wrote down of it.
 async fn cut_off(fake: &Fake, command: &str, trick: Trick) -> (Paper, Holder, DeletionWork) {
     fake.deliver(ALL_MAIL, 1, &[INBOX, "Travel"]);
     fake.deliver(BIN, 2, &[]);
@@ -852,7 +852,7 @@ async fn cut_off(fake: &Fake, command: &str, trick: Trick) -> (Paper, Holder, De
     (paper, holder, one)
 }
 
-/// my-mail ended between the two halves: the next start knows that the mail was on its way, and nobody says that it is gone while it lies in
+/// Asya Mail ended between the two halves: the next start knows that the mail was on its way, and nobody says that it is gone while it lies in
 /// the bin.
 #[tokio::test(start_paused = true)]
 async fn a_deletion_goes_on_after_a_new_start() {
@@ -1134,7 +1134,7 @@ async fn a_name_that_begins_like_gmails_own_is_no_label() {
     assert_eq!(fake.count("CREATE") + fake.count("X-GM-LABELS ("), 0);
 }
 
-// ----- What my-mail writes -----
+// ----- What Asya Mail writes -----
 
 #[tokio::test(start_paused = true)]
 async fn a_draft_is_one_mail_through_all_its_versions() {

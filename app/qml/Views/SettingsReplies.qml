@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Settings → Automatic replies (DESIGN §3.22): for each account whether they go out, from when until when, and
 // what they say. Unlike the other pages nothing goes out before the button at the foot: a half-written answer
@@ -520,7 +520,7 @@ SettingsPage {
         }
     }
 
-    // Fewer than all get it, by a setting at Google that my-mail leaves as it is.
+    // Fewer than all get it, by a setting at Google that Asya Mail leaves as it is.
     Label {
         id: narrowed
 

@@ -2,7 +2,7 @@
 //!
 //! | Step | What is asked | Who learns what |
 //! | --- | --- | --- |
-//! | 1. The providers my-mail knows | nothing | nobody |
+//! | 1. The providers Asya Mail knows | nothing | nobody |
 //! | 2. SRV and TXT | DNS | the resolver learns the domain |
 //! | 3. `/.well-known/caldav` | the domain's own web server | that somebody wants a calendar |
 //! | 4. The same | the server the account's mail is at | the same |
@@ -12,7 +12,7 @@
 
 use std::time::Duration;
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 use url::Url;
 
 use crate::error::{Certificate, DavError, Network, Result};

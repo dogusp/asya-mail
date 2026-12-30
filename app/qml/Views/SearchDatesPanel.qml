@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Between two dates…" (DESIGN §3.16): the first and the last day, chosen in the month of §3.13. The core
 // (`dates`, ARCHITECTURE §9.10) goes on to the last day once the first is chosen, keeps the two in

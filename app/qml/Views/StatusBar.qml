@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The status bar (DESIGN §3.1): the sync dot and what it means, the folder's counts, and on the
 // right the way back from a search, on the window's own surface (its lower corners are round, so nothing is filled here).

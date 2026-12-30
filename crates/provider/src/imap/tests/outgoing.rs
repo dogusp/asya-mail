@@ -3,9 +3,9 @@
 
 use std::future::{pending, ready};
 
-use my_mail_model::{InternetId, Timestamp};
-use my_mail_net::{Host, Reach, Trust};
-use my_mail_smtp::{Security, Server};
+use asya_mail_model::{InternetId, Timestamp};
+use asya_mail_net::{Host, Reach, Trust};
+use asya_mail_smtp::{Security, Server};
 
 use super::real::{self, Fixed};
 use super::*;
@@ -26,12 +26,12 @@ fn letter(name: &str, bcc: &str) -> Vec<u8> {
 #[ignore = "needs a server on this computer: tests/servers.sh"]
 async fn a_message_is_sent_found_and_filed_once() {
     let (server, tls) = real::server().await;
-    let credentials = || AnyCredentials::new(Fixed::of(&real::var("MY_MAIL_IMAP_USER")));
+    let credentials = || AnyCredentials::new(Fixed::of(&real::var("ASYA_MAIL_IMAP_USER")));
     let post = Post::new(
         tls.clone(),
         Server {
             host: Host::new("127.0.0.1").unwrap(),
-            port: real::var("MY_MAIL_SMTP_PORT").parse().unwrap(),
+            port: real::var("ASYA_MAIL_SMTP_PORT").parse().unwrap(),
             security: Security::Tls,
             reach: Reach::Anywhere,
             // The same certificate as for reading.

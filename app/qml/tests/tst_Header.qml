@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The main window's header (DESIGN §3.1): what stands where at each width and text size, the search that gives

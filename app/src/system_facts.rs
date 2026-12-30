@@ -3,7 +3,7 @@
 
 use std::sync::OnceLock;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountsConfig, AppearanceSource, ColorScheme, Contrast, ContrastTheme, Motion, Reach, Rgb,
     SystemAppearance, SystemNetwork, SystemTeller, system_facts,
 };
@@ -11,7 +11,7 @@ use my_mail_core::{
 use crate::bridge::system_facts::ffi::{SystemReach, SystemScheme, follow_system};
 
 /// Whether Qt is asked. Linux and its relatives have the portals, inside Flatpak too, and the platform theme
-/// my-mail takes there knows nothing of the desktop.
+/// Asya Mail takes there knows nothing of the desktop.
 pub(crate) const FROM_QT: bool = cfg!(any(windows, target_os = "macos"));
 
 /// Who hears what Qt says.
@@ -82,7 +82,7 @@ fn look(
 #[cfg(windows)]
 #[allow(clippy::unnecessary_wraps)] // the other systems have none
 fn contrast_theme() -> Option<ContrastTheme> {
-    use my_mail_system::contrast::{Colour, colour};
+    use asya_mail_system::contrast::{Colour, colour};
     let one = |which| {
         let [red, green, blue] = colour(which);
         Rgb(red, green, blue)

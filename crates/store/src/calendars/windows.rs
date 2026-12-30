@@ -1,7 +1,7 @@
-//! Which part of a calendar is on this computer. Where my-mail counts out series itself there is one window with one cursor
+//! Which part of a calendar is on this computer. Where Asya Mail counts out series itself there is one window with one cursor
 //! for the whole calendar, and looking further away only counts more. Where the server counts, each window is read by itself.
 
-use my_mail_model::{CalendarId, Timestamp};
+use asya_mail_model::{CalendarId, Timestamp};
 use rusqlite::params;
 
 use super::news;

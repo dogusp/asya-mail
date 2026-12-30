@@ -14,7 +14,7 @@
 use std::collections::HashSet;
 use std::sync::{MutexGuard, PoisonError};
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 use rusqlite::{Row, params};
 
@@ -155,7 +155,7 @@ pub struct KeyWithdrawal {
     pub since: Option<Timestamp>,
     /// Where that was said.
     pub source: KeySource,
-    /// When my-mail heard of it.
+    /// When Asya Mail heard of it.
     pub learnt_at: Timestamp,
 }
 

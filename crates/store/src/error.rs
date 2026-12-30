@@ -4,7 +4,7 @@ use std::error::Error as StdError;
 use std::io::{self, Write as _};
 use std::path::{Path, PathBuf};
 
-use my_mail_model::{AccountId, DraftId, FolderId, LabelId, SortBy};
+use asya_mail_model::{AccountId, DraftId, FolderId, LabelId, SortBy};
 use rusqlite::{ErrorCode, ffi};
 
 /// The underlying error of a file-system or database failure.
@@ -40,7 +40,7 @@ pub enum StoreError {
         source: Cause,
     },
 
-    /// The directory or the database file belongs to another user. my-mail keeps the user's mail
+    /// The directory or the database file belongs to another user. Asya Mail keeps the user's mail
     /// only in files the user owns, and does not change another user's files.
     #[error("the mail database's folder or file belongs to another user")]
     NotOwned {
@@ -48,7 +48,7 @@ pub enum StoreError {
         path: PathBuf,
     },
 
-    /// The database file or one of SQLite's side files beside it is a symbolic link. my-mail does
+    /// The database file or one of SQLite's side files beside it is a symbolic link. Asya Mail does
     /// not follow one there: a link could send the user's mail into a file somebody else chose.
     #[error("the mail database or a file beside it is a symbolic link")]
     SymbolicLink {
@@ -67,7 +67,7 @@ pub enum StoreError {
     },
 
     /// The file is not an SQLite database, or its content is damaged. Nothing was changed; moving
-    /// the file aside lets my-mail start over (see [`StoreError::suggests_moving_aside`]).
+    /// the file aside lets Asya Mail start over (see [`StoreError::suggests_moving_aside`]).
     #[error("the mail database is damaged or is not a database")]
     Corrupt {
         /// The database file.
@@ -77,14 +77,14 @@ pub enum StoreError {
         source: Cause,
     },
 
-    /// The file is an SQLite database, but not my-mail's. Nothing was changed.
+    /// The file is an SQLite database, but not Asya Mail's. Nothing was changed.
     #[error("the file is a database, but not Asya Mail's")]
-    NotMyMail {
+    NotAsyaMail {
         /// The database file.
         path: PathBuf,
     },
 
-    /// The database was written by a newer my-mail, whose schema this version does not know.
+    /// The database was written by a newer Asya Mail, whose schema this version does not know.
     /// Nothing was changed; the newer version can still open it.
     #[error(
         "the mail database is from a newer Asya Mail (schema {found}; this version knows up to {supported})"
@@ -98,7 +98,7 @@ pub enum StoreError {
         supported: u32,
     },
 
-    /// my-mail was built with an SQLite of its system that is too old (`LIBSQLITE3_SYS_USE_PKG_CONFIG`), in place of the
+    /// Asya Mail was built with an SQLite of its system that is too old (`LIBSQLITE3_SYS_USE_PKG_CONFIG`), in place of the
     /// one it brings. The database was not opened.
     #[error("SQLite {found} is too old for Asya Mail, which needs 3.53 or later")]
     SqliteTooOld {
@@ -116,7 +116,7 @@ pub enum StoreError {
         source: Cause,
     },
 
-    /// A row holds a value my-mail never writes (edited by hand, or a bug).
+    /// A row holds a value Asya Mail never writes (edited by hand, or a bug).
     #[error("the mail database holds an invalid value in {table}.{column}")]
     InvalidRow {
         /// The database file.
@@ -148,7 +148,7 @@ pub enum StoreError {
     },
 
     /// The account being added is already there (the same directory and user, see
-    /// [`IdentityKey`](my_mail_model::IdentityKey)).
+    /// [`IdentityKey`](asya_mail_model::IdentityKey)).
     #[error("this account is already in Asya Mail")]
     AlreadyAdded {
         /// The account that is already there.
@@ -310,7 +310,7 @@ impl StoreError {
             | Self::ReadOnly { path, .. }
             | Self::DiskFull { path, .. }
             | Self::Corrupt { path, .. }
-            | Self::NotMyMail { path }
+            | Self::NotAsyaMail { path }
             | Self::TooNew { path, .. }
             | Self::Busy { path, .. }
             | Self::InvalidRow { path, .. }
@@ -355,7 +355,7 @@ impl StoreError {
             | Self::ReadOnly { path, .. }
             | Self::DiskFull { path, .. }
             | Self::Corrupt { path, .. }
-            | Self::NotMyMail { path }
+            | Self::NotAsyaMail { path }
             | Self::TooNew { path, .. }
             | Self::Busy { path, .. }
             | Self::InvalidRow { path, .. }
@@ -394,8 +394,8 @@ impl StoreError {
     }
 
     /// Whether the way out is to move the database file aside and start with a new one: the file
-    /// is damaged, not a database, or another program's. my-mail never does that by itself; the
-    /// interface offers it. A database from a newer my-mail is not one of these: the newer
+    /// is damaged, not a database, or another program's. Asya Mail never does that by itself; the
+    /// interface offers it. A database from a newer Asya Mail is not one of these: the newer
     /// version still reads it.
     ///
     /// **Never for the database of the keys**: what is in it exists nowhere else. It mends itself at the next start as far as
@@ -404,7 +404,7 @@ impl StoreError {
     pub fn suggests_moving_aside(&self) -> bool {
         matches!(
             self,
-            Self::Corrupt { .. } | Self::NotMyMail { .. } | Self::InvalidRow { .. }
+            Self::Corrupt { .. } | Self::NotAsyaMail { .. } | Self::InvalidRow { .. }
         ) && !self.is_about_keys()
     }
 
@@ -522,7 +522,7 @@ mod tests {
     }
 
     fn path() -> &'static Path {
-        Path::new("/data/my-mail/mail.db")
+        Path::new("/data/asya-mail/mail.db")
     }
 
     #[test]
@@ -619,7 +619,7 @@ mod tests {
             StoreError::from_sqlite(path(), sqlite(ffi::SQLITE_NOTADB)),
             StoreError::from_sqlite(path(), sqlite(ffi::SQLITE_BUSY)),
             StoreError::from_sqlite(path(), sqlite(ffi::SQLITE_IOERR)),
-            StoreError::NotMyMail {
+            StoreError::NotAsyaMail {
                 path: path().into(),
             },
             StoreError::TooNew {
@@ -666,7 +666,7 @@ mod tests {
         ];
         for error in &errors {
             let message = error.to_string();
-            assert!(!message.contains("my-mail/mail.db"), "{message}");
+            assert!(!message.contains("asya-mail/mail.db"), "{message}");
             assert_ne!(message, "");
         }
         assert_eq!(
@@ -722,7 +722,7 @@ mod tests {
     fn only_unusable_files_suggest_moving_aside() {
         let aside = [
             StoreError::from_sqlite(path(), sqlite(ffi::SQLITE_CORRUPT)),
-            StoreError::NotMyMail {
+            StoreError::NotAsyaMail {
                 path: path().into(),
             },
             StoreError::InvalidRow {
@@ -761,10 +761,10 @@ mod tests {
 
     #[test]
     fn the_keys_are_never_moved_aside() {
-        let keys = Path::new("/data/my-mail").join(crate::keys::FILE);
+        let keys = Path::new("/data/asya-mail").join(crate::keys::FILE);
         for error in [
             StoreError::from_sqlite(&keys, sqlite(ffi::SQLITE_CORRUPT)),
-            StoreError::NotMyMail { path: keys.clone() },
+            StoreError::NotAsyaMail { path: keys.clone() },
             StoreError::InvalidRow {
                 path: keys,
                 table: "own_keys",

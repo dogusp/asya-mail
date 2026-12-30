@@ -2,7 +2,7 @@
 //! one list becomes the next through row moves, inserts and removals. Plain Rust, so it is
 //! tested without Qt; the `QObject` only replays the plan on the model (ARCHITECTURE §9.2).
 
-use my_mail_core::{AccountId, AccountSummary, Provider, RemovalFacts, ServerSignIn as SignIn};
+use asya_mail_core::{AccountId, AccountSummary, Provider, RemovalFacts, ServerSignIn as SignIn};
 
 use crate::bridge::contacts_text::listed;
 use crate::bridge::mail_data;
@@ -32,7 +32,7 @@ pub(crate) fn kind_line(account: &AccountSummary) -> String {
     line
 }
 
-/// "Work" or "Personal", the service, and an app password where it has one; a mail server my-mail doesn't know goes by its
+/// "Work" or "Personal", the service, and an app password where it has one; a mail server Asya Mail doesn't know goes by its
 /// name, so that two of them are told apart.
 fn service_words(account: &AccountSummary) -> Vec<&str> {
     let Some(server) = account.server.as_deref() else {
@@ -252,7 +252,7 @@ impl Moves {
 }
 
 /// The question before an account is removed with something only this computer has (DESIGN §3.10): its
-/// title, what would be lost, and with `stops` which files are no longer brought in. Snoozed mail is on the server, but only my-mail knows when it comes back.
+/// title, what would be lost, and with `stops` which files are no longer brought in. Snoozed mail is on the server, but only Asya Mail knows when it comes back.
 pub(crate) fn removal_question(facts: &RemovalFacts, stops: &str) -> [String; 2] {
     let mut lost = Vec::new();
     match facts.unsent {
@@ -368,7 +368,7 @@ impl Removal {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::AccountKind;
+    use asya_mail_core::AccountKind;
     use proptest::prelude::*;
 
     use super::*;

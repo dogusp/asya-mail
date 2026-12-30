@@ -4,15 +4,15 @@
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AttendeeKind, CalendarId, CalendarWork, EventId, EventKind, EventRecord, EventWork,
     ItemChangeId, Kept, Mailbox, OccurrenceKey, RemoteId, Telling, TellingChoice, Timestamp,
 };
-use my_mail_store::{
+use asya_mail_store::{
     CHANGED_ELSEWHERE, FATE_UNKNOWN, ItemCall, ItemState, LateTold, OpenEvent, ShownCalendar,
     Store, StoreError, ToldGuests, WHICH_OCCURRENCE, WaitingItem, would_come_back,
 };
-use my_mail_sync::{
+use asya_mail_sync::{
     INVITATIONS_UNDECIDED, LOSES_SOMETHING, SERVER_MAY_TELL, WHOLE_SERIES, WOULD_TELL, WhyNot,
 };
 
@@ -175,7 +175,7 @@ pub enum Asks {
     /// Nothing: the calendar refused the answer, and it went out by mail instead. It is only said, as trying again would tell the organiser a
     /// second time.
     MailedInstead,
-    /// Something a newer my-mail asked.
+    /// Something a newer Asya Mail asked.
     Unknown,
 }
 
@@ -243,7 +243,7 @@ pub(super) fn decided(
     let is_silent = |account| always.contains(&(account, TellingChoice::Nobody));
     match (asks, decision, &mut call) {
         (Asks::ChangedElsewhere | Asks::WasItDone, Decision::GoOn, _) => {}
-        // An account that is to be silent for good stays silent, but for a server that can't keep quiet: my-mail writes to nobody from it.
+        // An account that is to be silent for good stays silent, but for a server that can't keep quiet: Asya Mail writes to nobody from it.
         (Asks::WouldTell, Decision::GoOn, ItemCall::Event(call)) => {
             call.telling = if is_silent(account) {
                 Telling::ByServerOnly
@@ -316,7 +316,7 @@ pub(super) async fn read(
 ) -> Result<Vec<Waiting>, StoreError> {
     let mut items = store.waiting_items().await?;
     items.retain(|item| {
-        // Of what my-mail took from a mail by itself the user knows nothing: the mail's card says what is to be decided.
+        // Of what Asya Mail took from a mail by itself the user knows nothing: the mail's card says what is to be decided.
         let is_theirs = match &item.call {
             ItemCall::Contact(_) => false,
             ItemCall::Event(call) => !call.work.is_by_itself(),
@@ -537,7 +537,7 @@ fn name(item: &WaitingItem, calendars: &[ShownCalendar]) -> String {
             _ => None,
         }
         // It was never cleaned, as an event's title is.
-        .map(|title| my_mail_model::Subject::new(&title).as_str().to_owned())
+        .map(|title| asya_mail_model::Subject::new(&title).as_str().to_owned())
         .unwrap_or_default(),
         ItemCall::Calendar(call) => match &call.work {
             CalendarWork::Create { name, .. } => name.clone(),
@@ -567,7 +567,7 @@ pub(super) fn named(event: &EventRecord) -> impl Iterator<Item = &Mailbox> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{EventCall, EventSeen};
+    use asya_mail_model::{EventCall, EventSeen};
 
     use super::*;
 
@@ -675,12 +675,12 @@ mod tests {
         let silent = Telling::Chosen(TellingChoice::Nobody);
         let by_mail = Telling::Chosen(TellingChoice::ByMail);
         let call = |telling, called_off| {
-            ItemCall::Move(my_mail_model::MoveCall {
+            ItemCall::Move(asya_mail_model::MoveCall {
                 from: "c-main".parse().unwrap(),
                 event: "event-1".parse().unwrap(),
                 account: Some(account(8)),
                 to: "c-club".parse().unwrap(),
-                key: my_mail_model::NewItemKey::random(Timestamp::from_unix_millis(0)),
+                key: asya_mail_model::NewItemKey::random(Timestamp::from_unix_millis(0)),
                 telling,
                 called_off,
                 at: Timestamp::from_unix_millis(0),
@@ -751,16 +751,16 @@ mod tests {
     #[test]
     fn what_came_by_mail_is_an_answer_or_a_change() {
         let item = |answer, title: Option<&str>| {
-            let first = my_mail_model::Day::EPOCH;
+            let first = asya_mail_model::Day::EPOCH;
             let draft = title.map(|title| {
-                Box::new(my_mail_model::EventDraft {
-                    time: my_mail_model::EventTime::AllDay {
+                Box::new(asya_mail_model::EventDraft {
+                    time: asya_mail_model::EventTime::AllDay {
                         first,
                         until: first.plus(1),
                     },
-                    says: my_mail_model::EventWish {
+                    says: asya_mail_model::EventWish {
                         title: Some(title.to_owned()),
-                        ..my_mail_model::EventWish::default()
+                        ..asya_mail_model::EventWish::default()
                     },
                 })
             });
@@ -775,14 +775,14 @@ mod tests {
                     calendar: "calendar-1".parse().unwrap(),
                     work: EventWork::Take {
                         seen: None,
-                        key: my_mail_model::NewItemKey::random(Timestamp::from_unix_millis(0)),
-                        came: Box::new(my_mail_model::CameByMail {
+                        key: asya_mail_model::NewItemKey::random(Timestamp::from_unix_millis(0)),
+                        came: Box::new(asya_mail_model::CameByMail {
                             text: String::new(),
                             delegates: Vec::new(),
                         }),
                         from: "ann@example.com".parse().unwrap(),
                         is_checked: false,
-                        by: my_mail_model::TakenBy::User,
+                        by: asya_mail_model::TakenBy::User,
                         answer,
                         shown: draft,
                     },
@@ -803,13 +803,15 @@ mod tests {
                 moves: Vec::new(),
             }
         };
-        let yes = Some(my_mail_model::Reply::new(my_mail_model::Answer::Accepted));
+        let yes = Some(asya_mail_model::Reply::new(
+            asya_mail_model::Answer::Accepted,
+        ));
         let answer = item(yes, Some("Q1\u{202e} planning"));
         assert_eq!(deed(&answer.call), Deed::Answer);
         // A stranger's title is cleaned, as everywhere.
         assert_eq!(
             name(&answer, &[]),
-            my_mail_model::Subject::new("Q1\u{202e} planning").as_str()
+            asya_mail_model::Subject::new("Q1\u{202e} planning").as_str()
         );
         let change = item(None, None);
         assert_eq!(
@@ -921,12 +923,12 @@ mod tests {
     fn of_a_move_between_two_accounts_nobody_knows_which_server_leaves_it_open() {
         let [here, there] = [1, 2].map(account);
         let to = |account| {
-            ItemCall::Move(my_mail_model::MoveCall {
+            ItemCall::Move(asya_mail_model::MoveCall {
                 from: "calendar-1".parse().unwrap(),
                 event: "event-1".parse().unwrap(),
                 account,
                 to: "calendar-2".parse().unwrap(),
-                key: my_mail_model::NewItemKey::random(Timestamp::from_unix_millis(0)),
+                key: asya_mail_model::NewItemKey::random(Timestamp::from_unix_millis(0)),
                 telling: Telling::People,
                 called_off: None,
                 at: Timestamp::from_unix_millis(0),

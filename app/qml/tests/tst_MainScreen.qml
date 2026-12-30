@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The main window's content as a whole: widths, the narrow window, the panes' keys and the
@@ -253,7 +253,7 @@ TestCase {
         host.screen.focusStart()
         host.compose.raiseRequested("8")
         verify(!reply.activeFocus, "left alone")
-        // my-mail quits: its text goes to the core.
+        // Asya Mail quits: its text goes to the core.
         host.screen.settleReply()
         verify(host.parts["7"].draft.calls.some(call => call.startsWith("setContent")), "handed over")
     }

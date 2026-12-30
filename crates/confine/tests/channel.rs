@@ -5,9 +5,9 @@ use std::io::{self, Read, Write};
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use my_mail_confine::fuzzing::{Outcome, listen, serve};
-use my_mail_confine::helper::{Input, Output, Serve};
-use my_mail_confine::{Error, Event, Lie, Limits};
+use asya_mail_confine::fuzzing::{Outcome, listen, serve};
+use asya_mail_confine::helper::{Input, Output, Serve};
+use asya_mail_confine::{Error, Event, Lie, Limits};
 use proptest::prelude::*;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 
@@ -135,7 +135,7 @@ fn frame(kind: u8, body: &[u8]) -> Vec<u8> {
 }
 
 fn hello(version: &str) -> Vec<u8> {
-    let mut body = b"my-mail\x01".to_vec();
+    let mut body = b"asya-mail\x01".to_vec();
     body.push(u8::try_from(version.len()).unwrap());
     body.extend(version.as_bytes());
     body.extend((1_u64 << 30).to_le_bytes());
@@ -353,7 +353,7 @@ fn a_broken_channel_ends_the_helper() {
 #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 #[tokio::test]
 async fn nothing_runs_without_a_lock() {
-    use my_mail_confine::{Helper, Program, Step};
+    use asya_mail_confine::{Helper, Program, Step};
     let program = Program::beside_this_one("anything").unwrap();
     let Err(Error::NotConfined(refusal)) = Helper::start(program, Limits::default()).await else {
         panic!("it started")

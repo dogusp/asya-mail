@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // How far something has come (DESIGN §2.12 `progressHeight`): a 3 px line, `accent` on
 // `selectionInactive`. `value` is 0 to 1; `name` says what it is of.

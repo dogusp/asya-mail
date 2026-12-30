@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The keyboard of a popup that closes. The fade is only to be looked at: the focus goes back to
 // `returnFocusTo` as the popup begins to close, shown with the ring for `reason`, and from then

@@ -62,7 +62,7 @@ pub struct Report {
     /// Remote content in the message as it was sent.
     pub remote: RemoteFound,
     /// The Content-IDs of the inline parts the result shows, without angle brackets, each once and
-    /// in the order they appear. The viewer asks for them as `my-mail-cid:` URLs
+    /// in the order they appear. The viewer asks for them as `asya-mail-cid:` URLs
     /// ([`content_id_of`](crate::content_id_of)).
     pub inline_parts: Vec<String>,
     /// What the pictures inside the HTML (`data:` URLs) take of the message's
@@ -81,7 +81,7 @@ pub struct Report {
 
 impl Report {
     /// Whether the interface shows the message on white paper instead of the theme's ground: whatever could
-    /// have colours of its own, or draw something that passes for a part of my-mail (DESIGN §3.1).
+    /// have colours of its own, or draw something that passes for a part of Asya Mail (DESIGN §3.1).
     #[must_use]
     pub const fn wants_paper(&self) -> bool {
         !self.plain

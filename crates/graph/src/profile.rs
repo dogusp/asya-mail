@@ -8,7 +8,7 @@
 
 use std::collections::HashSet;
 
-use my_mail_model::address_key;
+use asya_mail_model::address_key;
 use serde_json::Value;
 
 use crate::text;

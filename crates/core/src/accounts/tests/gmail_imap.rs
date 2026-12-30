@@ -6,9 +6,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
+use asya_mail_model::{FolderRole, SyncScope, Tags};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use my_mail_model::{FolderRole, SyncScope, Tags};
 use tokio::io::{
     AsyncBufReadExt as _, AsyncRead, AsyncWrite, AsyncWriteExt as _, BufReader, duplex, split,
 };

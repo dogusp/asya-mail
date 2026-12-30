@@ -707,7 +707,7 @@ mod tests {
                 "",
                 "direction:rtl",
                 "color:a / b",
-                "background:url(\"my-mail-cid:a\")",
+                "background:url(\"asya-mail-cid:a\")",
             ];
             assert!(harmless.contains(&&*kept), "{css}: {kept}");
         }
@@ -751,7 +751,7 @@ mod tests {
         );
         assert_eq!(
             css,
-            "background-image:url(\"https://example.com/a').png\"), url(\"my-mail-cid:x\")"
+            "background-image:url(\"https://example.com/a').png\"), url(\"asya-mail-cid:x\")"
         );
         assert_eq!(found.remote.pictures, 1);
         assert_eq!(found.inline_parts, ["x"]);

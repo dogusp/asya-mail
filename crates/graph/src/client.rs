@@ -6,11 +6,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, SystemTime};
 
+use asya_mail_auth::AccessToken;
+use asya_mail_model::Timestamp;
+use asya_mail_web::RetryPolicy;
 use base64::Engine as _;
 use bytes::Bytes;
-use my_mail_auth::AccessToken;
-use my_mail_model::Timestamp;
-use my_mail_web::RetryPolicy;
 use reqwest::header::{ACCEPT, CONTENT_LENGTH, CONTENT_TYPE, HeaderValue};
 use reqwest::{Method, StatusCode};
 use tokio::sync::{Semaphore, SemaphorePermit};
@@ -413,7 +413,7 @@ impl<T: AccessTokens> GraphClient<T> {
     /// [`GraphError::HttpClient`] when the HTTP client cannot be set up (no TLS roots).
     pub fn new(config: GraphConfig, tokens: T) -> Result<Self, GraphError> {
         let mut builder = reqwest::Client::builder()
-            .user_agent(concat!("my-mail/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("asya-mail/", env!("CARGO_PKG_VERSION")))
             .connect_timeout(config.connect_timeout)
             .timeout(config.request_timeout)
             // Graph's mail endpoints do not redirect; the token must never follow one elsewhere.
@@ -980,7 +980,7 @@ impl<T: AccessTokens> GraphClient<T> {
             });
             let request = self.request(call, token, limit);
             #[cfg(feature = "test-endpoints")]
-            my_mail_auth::guard::local_only(&call.url);
+            asya_mail_auth::guard::local_only(&call.url);
             let response = match tokio::time::timeout(limit, request.send()).await {
                 Ok(Ok(response)) => response,
                 Ok(Err(error)) => return Err(call.failed(transport_error(error))),
@@ -1286,7 +1286,7 @@ const MAX_KEPT_TEXT: usize = 4 * 1024 * 1024;
 /// How much is received of such an answer; none of it is held but what stays.
 const MAX_SHORTENED_BYTES: usize = 256 * 1024 * 1024;
 /// What stands in the place of a text that was left out. Not a text, so that nobody can write it into one.
-const LEFT_OUT: &str = "@my-mail.leftOut";
+const LEFT_OUT: &str = "@asya-mail.leftOut";
 
 /// The answer's body without the texts longer than [`MAX_KEPT_TEXT`]; what is left is at most
 /// [`MAX_BODY_BYTES`], as in every answer.
@@ -1472,7 +1472,7 @@ mod tests {
     #[tokio::test]
     async fn tls_that_breaks_after_the_handshake_does_not_say_never_sent() {
         let server = wiremock::MockServer::start().await;
-        my_mail_auth::guard::local_only(&server.uri().parse().unwrap());
+        asya_mail_auth::guard::local_only(&server.uri().parse().unwrap());
         let error = reqwest::Client::new()
             .post(server.uri())
             .body(reqwest::Body::wrap(TlsBreaks))

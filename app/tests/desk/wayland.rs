@@ -1,4 +1,4 @@
-//! The keyboard and the pointer of a desk without X11 (`MY_MAIL_DESK=wayland`): the app is a native Wayland client of the
+//! The keyboard and the pointer of a desk without X11 (`ASYA_MAIL_DESK=wayland`): the app is a native Wayland client of the
 //! private `KWin`, which is asked to press keys (`org_kde_kwin_fake_input`, made for tests; the
 //! desk lets everybody use it). The few messages of Wayland's wire format this takes are written here.
 
@@ -30,12 +30,12 @@ workspace.windowAdded.connect(added => {
     windows.push(added);
 });
 for (let place = 0; place < 9; ++place) {
-    registerShortcut(`my-mail-test-${place}`, `Window ${place}`, `Meta+Shift+F${place + 1}`, () => {
+    registerShortcut(`asya-mail-test-${place}`, `Window ${place}`, `Meta+Shift+F${place + 1}`, () => {
         if (windows[place] && !windows[place].deleted)
             workspace.activeWindow = windows[place];
     });
 }
-registerShortcut("my-mail-test-close", "Close", "Meta+F12", () => workspace.activeWindow.closeWindow());
+registerShortcut("asya-mail-test-close", "Close", "Meta+F12", () => workspace.activeWindow.closeWindow());
 "#;
 
 /// What `KWin` finds in its folders when it starts: a US keyboard, for the computer's own may put the letters
@@ -54,13 +54,13 @@ pub(crate) fn prepare(config: &Path, data: &Path) {
     );
     write(
         &config.join("kwinrc"),
-        "[Plugins]\nmy-mail-testEnabled=true\n",
+        "[Plugins]\nasya-mail-testEnabled=true\n",
     );
-    let script = data.join("kwin/scripts/my-mail-test");
+    let script = data.join("kwin/scripts/asya-mail-test");
     std::fs::create_dir_all(script.join("contents/code")).unwrap();
     write(
         &script.join("metadata.json"),
-        r#"{"KPackageStructure": "KWin/Script", "KPlugin": {"Id": "my-mail-test", "Name": "Asya Mail's tests"},
+        r#"{"KPackageStructure": "KWin/Script", "KPlugin": {"Id": "asya-mail-test", "Name": "Asya Mail's tests"},
             "X-Plasma-API": "javascript", "X-Plasma-MainScript": "code/main.js"}"#,
     );
     write(&script.join("contents/code/main.js"), WINDOWS);
@@ -132,7 +132,7 @@ impl Keyboard {
         body.extend(INPUT.to_ne_bytes());
         keyboard.ask(REGISTRY, 0, &body);
         // org_kde_kwin_fake_input.authenticate.
-        let mut body = string("my-mail");
+        let mut body = string("asya-mail");
         body.extend(string("Asya Mail's tests type"));
         keyboard.ask(INPUT, 0, &body);
         keyboard

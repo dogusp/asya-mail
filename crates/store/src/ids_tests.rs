@@ -1,4 +1,4 @@
-use my_mail_model::{
+use asya_mail_model::{
     CategoryName, DeltaCursor, DraftId, FailureReason, FlagChange, FolderRole, MailAction,
     References, RemoteMessage, Whereabouts,
 };
@@ -984,7 +984,7 @@ fn a_mail_nobody_finds_is_not_asked_for_for_ever() {
     assert_eq!(bench.number("old"), None);
     let told = bench.db(actions::steps::failures);
     assert_eq!(told.len(), 1);
-    assert_eq!(told[0].reason, my_mail_model::FailureReason::NoAnswer);
+    assert_eq!(told[0].reason, asya_mail_model::FailureReason::NoAnswer);
     assert_eq!(bench.db(actions::steps::waiting), 0);
 }
 
@@ -1026,7 +1026,7 @@ fn a_doubt_about_a_mail_that_did_not_move_ends_too() {
     assert_eq!(bench.shown(number).flag.status, 0);
     let told = bench.db(actions::steps::failures);
     assert_eq!(told.len(), 1);
-    assert_eq!(told[0].reason, my_mail_model::FailureReason::NoAnswer);
+    assert_eq!(told[0].reason, asya_mail_model::FailureReason::NoAnswer);
     assert_eq!(
         bench.texts("SELECT CAST(message_id AS TEXT) FROM message_shadows"),
         [""; 0]

@@ -1,7 +1,7 @@
-//! What the card of an invitation that my-mail judges itself says of the user's calendar and can do there (DESIGN §3.1, "Invitations
-//! my-mail judges by itself"). The rest of the card's words are in `reading_text`.
+//! What the card of an invitation that Asya Mail judges itself says of the user's calendar and can do there (DESIGN §3.1, "Invitations
+//! Asya Mail judges by itself"). The rest of the card's words are in `reading_text`.
 
-use my_mail_core::{
+use asya_mail_core::{
     CalendarOffer, CalendarProgress, CalendarTrouble, GuestAnswer, Invitation, InvitationAnswer,
     InvitationCalendar, InvitationNote, InvitationState,
 };
@@ -163,7 +163,7 @@ pub(crate) fn listed(guest: &GuestAnswer) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{ClaimedAddress, DisplayName, Mailbox};
+    use asya_mail_core::{ClaimedAddress, DisplayName, Mailbox};
 
     use super::*;
 

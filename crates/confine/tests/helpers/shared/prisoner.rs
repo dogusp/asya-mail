@@ -11,7 +11,7 @@ use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::process::ExitCode;
 
-use my_mail_confine::helper::{self, Input, Output, Serve};
+use asya_mail_confine::helper::{self, Input, Output, Serve};
 use words::{Do, Say};
 
 struct Prisoner {
@@ -169,7 +169,7 @@ impl Serve for Prisoner {
             }
             Do::Exit(code) => std::process::exit(code),
             Do::Fail => return Err(io::ErrorKind::Other.into()),
-            Do::KeepSecret => Say::Number(my_mail_confine::Secret::zeros(100).is_locked().into()),
+            Do::KeepSecret => Say::Number(asya_mail_confine::Secret::zeros(100).is_locked().into()),
             Do::Blind => Say::Number(system::blind()),
             Do::QueueSignals => Say::Number(system::queue_signals()),
             Do::SpinOn => {

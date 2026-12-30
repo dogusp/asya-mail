@@ -1,10 +1,10 @@
-//! What my-mail needs to tell the people of a meeting by itself: the meeting in calendar text, and which addresses the user has at the
+//! What Asya Mail needs to tell the people of a meeting by itself: the meeting in calendar text, and which addresses the user has at the
 //! server. Only a server of files has both; Microsoft and Google tell people themselves.
 
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_ical::{Address, Series};
-use my_mail_model::Kept;
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_ical::{Address, Series};
+use asya_mail_model::Kept;
 
 use super::error::CalendarError;
 use super::{Calendars, dav, moving};

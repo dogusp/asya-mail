@@ -2,8 +2,8 @@
 # Lets the mail viewer make its sandbox where AppArmor forbids it (packaging/apparmor/README.md).
 set -e
 
-shipped=/opt/my-mail/share/apparmor/my-mail
-profile=/etc/apparmor.d/my-mail
+shipped=/opt/asya-mail/share/apparmor/asya-mail
+profile=/etc/apparmor.d/asya-mail
 
 if [ "$1" = configure ] && command -v apparmor_parser >/dev/null && [ -d /etc/apparmor.d ]; then
     # AppArmor 3 cannot read it, and does not need it.

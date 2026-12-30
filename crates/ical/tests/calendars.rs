@@ -6,11 +6,11 @@ mod common;
 
 use std::fmt::Write as _;
 
-use common::{at, berlin, calendar, file, files, series, times};
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, AlarmAction, Answer, Attendee, AttendeeKind, Calendar, CalendarTime, Class, Component,
     Event, Length, MeetingService, Organizer, Role, ShowAs, Status, Trigger, ZoneSource,
 };
+use common::{at, berlin, calendar, file, files, series, times};
 
 /// Every line put together again, sorted: the order of components may change, but nothing else.
 fn lines(text: &[u8]) -> Vec<String> {
@@ -342,7 +342,7 @@ fn a_new_event_is_what_the_standard_asks_for() {
     let link = "https://zoom.us/j/1?a=1;b=2,3".parse().unwrap();
     event.set_conference(Some(&link), "Zoom");
 
-    let text = my_mail_ical::Series::new(event).to_calendar().to_text();
+    let text = asya_mail_ical::Series::new(event).to_calendar().to_text();
     assert!(text.starts_with("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:"));
     assert!(text.ends_with("END:VEVENT\r\nEND:VCALENDAR\r\n"));
     assert_eq!(text.matches("BEGIN:VEVENT").count(), 1);
@@ -529,7 +529,7 @@ fn nothing_private_is_in_the_debug_output() {
         for event in calendar
             .series
             .iter()
-            .flat_map(my_mail_ical::Series::events)
+            .flat_map(asya_mail_ical::Series::events)
         {
             let _ = write!(
                 text,

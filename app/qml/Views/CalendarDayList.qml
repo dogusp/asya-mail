@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Everything one day has (DESIGN §3.27, "+3 more"): a small panel over the month or at "+2". Up and Down go through it, Enter opens
 // the event, and Esc closes it and gives the keyboard back.

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Encryption, the steps for a key and looking for somebody's (DESIGN §3.40, §3.41), driven through the stand-in

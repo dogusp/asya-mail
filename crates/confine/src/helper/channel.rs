@@ -17,11 +17,11 @@ pub(super) type Side<'a> = dyn Read + 'a;
 /// Why there are no more jobs.
 #[derive(Debug)]
 pub(super) enum Stop {
-    /// my-mail has closed the channel between two jobs.
+    /// Asya Mail has closed the channel between two jobs.
     Closed,
     /// The first word was no hello for this version.
     Hello(BadHello),
-    /// my-mail said something that has no place there.
+    /// Asya Mail said something that has no place there.
     Told(#[allow(dead_code)] Lie),
     /// The channel broke, or the work ended with an error.
     Work,
@@ -177,7 +177,7 @@ impl Read for Input<'_> {
     }
 }
 
-/// What goes back to my-mail: content by writing, and answers in between, in the order they are given.
+/// What goes back to Asya Mail: content by writing, and answers in between, in the order they are given.
 pub struct Output<'a, A> {
     channel: &'a mut (dyn Write + 'a),
     /// The head of a frame and the content gathered for it. Empty when nothing waits.
@@ -196,7 +196,7 @@ impl<A: Serialize> Output<'_, A> {
     /// Gives one answer, after all content that was written before it.
     ///
     /// # Errors
-    /// [`InvalidInput`](io::ErrorKind::InvalidInput) if it is larger than my-mail takes (`Limits::message`);
+    /// [`InvalidInput`](io::ErrorKind::InvalidInput) if it is larger than Asya Mail takes (`Limits::message`);
     /// nothing was sent then, and a smaller one can be. Every other error means that the channel is broken.
     pub fn answer(&mut self, answer: &A) -> io::Result<()> {
         let whole =

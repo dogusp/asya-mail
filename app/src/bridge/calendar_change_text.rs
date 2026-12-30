@@ -5,13 +5,13 @@
 
 use std::fmt::Write as _;
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     After, Answer, Asks, Cannot, CutLosses, CutPart, Deed, EventField, EventWork, FormProblem,
     ItemCall, LinkLoss, LostAnswer, LostChange, Marked, MeetingService, MoveLosses, MoveMails,
     MovePlace, Moving, NotNow, OccurrenceKey, RepeatDay, RepeatEnd, RepeatOn, RepeatRule, Repeats,
     Stands, WaitingChange, WhichWeek, WholeLosses, WhyNot,
 };
-use my_mail_core::{AccountKind, Day, MonthDay, RepeatPattern};
+use asya_mail_core::{AccountKind, Day, MonthDay, RepeatPattern};
 
 use super::actions_text::STORAGE;
 use super::agenda_text;
@@ -216,7 +216,7 @@ pub(crate) fn files_left(after: &After) -> Option<String> {
     let ItemCall::Event(call) = &after.call else {
         return None;
     };
-    let is_untold = after.told == my_mail_core::calendar::Told::Nobody;
+    let is_untold = after.told == asya_mail_core::calendar::Told::Nobody;
     let (files, is_doubtful) = match &call.work {
         EventWork::Change { wish, .. } => (&wish.files, is_untold && after.guests > 0),
         EventWork::Create { draft, .. } => (&draft.says.files, is_untold || after.is_doubtful()),
@@ -1348,7 +1348,7 @@ pub(crate) fn repeats(repeats: &Repeats, calendar: &Calendar) -> String {
             on: on_day(week, day),
         },
     };
-    agenda_text::repeats(&my_mail_core::Repeats::Pattern(pattern), calendar)
+    agenda_text::repeats(&asya_mail_core::Repeats::Pattern(pattern), calendar)
 }
 
 /// "Every second Tuesday until 30 March 2027", "Every Wednesday, 8 times".

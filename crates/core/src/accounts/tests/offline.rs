@@ -7,7 +7,7 @@ use std::sync::Arc;
 use super::support::{Bench, Person, Platform};
 use crate::accounts::{ParentWindow, SignInFailure, SignInState, SignInTarget};
 use crate::{Command, Event};
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 
 fn ours() -> Command {
     Command::StartSignIn {

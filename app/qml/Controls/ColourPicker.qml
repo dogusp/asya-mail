@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The ten colours of text (DESIGN §3.2), each in the shade that reads on this theme (§2.12), and Automatic, which is no colour at all. Arrows move,
 // Enter or Space takes the colour, Esc closes; the focus goes back to where it was.

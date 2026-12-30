@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What is asked about somebody else's key (DESIGN §3.41): "Is this Mateo's key?", its groups alone, and "Trust Example Ltd's
 // certificate?". Which one is open is the core's (`PeopleKeys.step`, ARCHITECTURE §9.18). Esc is "Later": it decides nothing.

@@ -1,8 +1,8 @@
 #![no_main]
 //! What a server says. The first letter chooses how it is read.
 
+use asya_mail_dav::fuzzing::{busy, listing, refusal, ways_to_sign_in};
 use libfuzzer_sys::fuzz_target;
-use my_mail_dav::fuzzing::{busy, listing, refusal, ways_to_sign_in};
 
 fuzz_target!(|bytes: &[u8]| {
     match bytes.split_first() {

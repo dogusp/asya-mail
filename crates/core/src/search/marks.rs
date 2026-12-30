@@ -2,7 +2,7 @@
 
 use std::ops::Range;
 
-use my_mail_search::{DateOrder, Field, Highlighter, Query};
+use asya_mail_search::{DateOrder, Field, Highlighter, Query};
 
 /// How much of a text is searched for marks, in the steps of [`Highlighter::matches_within`]: a million
 /// ASCII characters, or half a million Cyrillic ones. It is done on the interface's thread.

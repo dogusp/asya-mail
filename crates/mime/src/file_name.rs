@@ -5,8 +5,8 @@
 
 use std::collections::HashMap;
 
+use asya_mail_model::{MAX_FILE_NAME_LEN, SafeFileName};
 use icu_normalizer::ComposingNormalizerBorrowed;
-use my_mail_model::{MAX_FILE_NAME_LEN, SafeFileName};
 
 /// Names under which files can be saved side by side in one folder, in the same order: where a name was
 /// there before, in upper or lower case, it gets a number (`plan (2).pdf`). That the folder holds other

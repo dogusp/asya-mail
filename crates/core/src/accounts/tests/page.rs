@@ -1,9 +1,9 @@
 //! An account's own page: what the user changes on it, and what is said of the copy in Sent and of folders nobody has looked at.
 
-use my_mail_model::{
+use asya_mail_model::{
     ClaimedAddress, ConfirmedFolders, DisplayName, FolderRole, Mailbox, RemoteMessage,
 };
-use my_mail_store::StoreError;
+use asya_mail_store::StoreError;
 
 use super::adding::World;
 use super::internet::PASSWORD;
@@ -59,7 +59,7 @@ async fn nothing_is_claimed_of_the_copy_in_sent_before_a_mail_showed_it() {
     let store = world.bench.records.store.clone();
     let first = page(&mut world, account).await;
     assert_eq!(first.sent_copies, SentCopies::default());
-    // my-mail puts one there as long as it doesn't know: two are better than none.
+    // Asya Mail puts one there as long as it doesn't know: two are better than none.
     assert_eq!(first.can.sent_copy, SentCopy::Ours);
 
     store

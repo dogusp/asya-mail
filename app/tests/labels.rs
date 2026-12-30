@@ -1,10 +1,10 @@
 //! Labels in place of categories (DESIGN §3.35, §3.36), end to end on a desk of its own ([`desk`]) with the keyboard only: their rows in
 //! the folder list, a label's own list, moving to one, a new one inside another, and which of them the folder list shows.
 //!
-//! The mailbox is written into the store before my-mail starts, as Google would have answered it, and nobody is signed in: no server is
+//! The mailbox is written into the store before Asya Mail starts, as Google would have answered it, and nobody is signed in: no server is
 //! there, so everything is done on this computer and waits. What reaches Gmail is tested in `crates/gmail` and `crates/provider`.
 //!
-//! `MY_MAIL_PICTURES=<folder>` keeps pictures, `MY_MAIL_THEME=dark` shows them dark, `MY_MAIL_DESK=wayland` is without an X server.
+//! `ASYA_MAIL_PICTURES=<folder>` keeps pictures, `ASYA_MAIL_THEME=dark` shows them dark, `ASYA_MAIL_DESK=wayland` is without an X server.
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
 #![cfg(target_os = "linux")]
@@ -12,14 +12,16 @@
 
 mod desk;
 
-use desk::{App, Desk, keysym};
-use my_mail_model::{
+use asya_mail_model::{
     AppRegistration, Capabilities, CategoryColour, CategoryName, ClaimedAddress, Classification,
     DeltaCursor, DisplayName, FlagStatus, FolderName, FolderRole, Identity, Importance, Mailbox,
     NewAccess, NewAccount, Permissions, Place, Places, Preview, RemoteFolder, RemoteMessage,
     Subject, Timestamp, Whereabouts,
 };
-use my_mail_store::{FolderChange, FolderPage, MailboxChange, MailboxPage, RemoteCategory, Store};
+use asya_mail_store::{
+    FolderChange, FolderPage, MailboxChange, MailboxPage, RemoteCategory, Store,
+};
+use desk::{App, Desk, keysym};
 
 const HOUR: i64 = 3_600_000;
 
@@ -36,11 +38,11 @@ fn account() -> NewAccount {
         identity: Identity::Google("1101694844".parse().unwrap()),
         address: "alex@example.com".parse().unwrap(),
         display_name: DisplayName::new("Alex Morgan"),
-        registration: AppRegistration::MyMail,
+        registration: AppRegistration::AsyaMail,
         access: NewAccess::Gmail,
         capabilities: Some(Capabilities::GMAIL),
         permissions: Permissions::default(),
-        folders: my_mail_model::ConfirmedFolders::default(),
+        folders: asya_mail_model::ConfirmedFolders::default(),
     }
 }
 
@@ -141,7 +143,7 @@ fn rows(count: usize) -> String {
 
 /// Works in the store of the app, which may be running.
 fn in_store<T>(desk: &Desk, work: impl AsyncFnOnce(&Store) -> T) -> T {
-    let mail = desk.folder.join("data").join("my-mail");
+    let mail = desk.folder.join("data").join("asya-mail");
     desk.runtime.block_on(async move {
         let store = Store::open(mail).await.unwrap();
         let result = work(&store).await;

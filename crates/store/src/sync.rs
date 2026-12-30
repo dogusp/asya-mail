@@ -4,12 +4,12 @@
 //! A sync runs in **rounds**. A round is one or more pages; each page is applied in one
 //! transaction together with the cursor it ends at ([`DeltaCursor`]): `Next` while the server
 //! says there is more, `Done` on the last page, whose link starts the next round. A round that is
-//! interrupted (my-mail quits, the network goes) resumes from the saved `Next` link.
+//! interrupted (Asya Mail quits, the network goes) resumes from the saved `Next` link.
 //!
 //! A **full pass** is a round that starts from nothing: the first sync of a folder, or a sync the
 //! server asked to start over (Graph answers `410 Gone` when a delta link expired). The server
 //! then lists everything that exists, and only that; so a full pass keeps every row it sees (with
-//! its id, so the interface's selection and whatever my-mail keeps about a message stay), and
+//! its id, so the interface's selection and whatever Asya Mail keeps about a message stay), and
 //! when its last page arrives it deletes the rows it did not see. Each pass has a number from one
 //! counter (`sync_passes`), every row records the pass that last wrote it (`sync_mark`), and the
 //! end of a pass deletes the folder's rows marked with an older pass. The pass number survives a
@@ -21,7 +21,7 @@
 
 use std::path::Path;
 
-use my_mail_model::{DeltaCursor, DeltaLink, Timestamp};
+use asya_mail_model::{DeltaCursor, DeltaLink, Timestamp};
 use rusqlite::{Connection, OptionalExtension, params};
 
 use crate::StoreError;
@@ -280,7 +280,7 @@ mod tests {
     use super::*;
     use crate::schema;
 
-    const PATH: &str = "/data/my-mail/mail.db";
+    const PATH: &str = "/data/asya-mail/mail.db";
 
     fn database() -> Connection {
         let mut connection = Connection::open_in_memory().unwrap();

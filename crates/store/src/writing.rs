@@ -16,7 +16,7 @@ use std::fs::File;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ClaimedAddress, DisplayName, DraftId, InternetId, MessageId, SafeFileName, ServerId,
     Timestamp,
 };
@@ -126,7 +126,7 @@ pub struct DraftRow {
     pub erase: bool,
     /// The mail about a meeting this is, in the core's words ([`Store::queue_meeting`]); `None` for one that somebody writes.
     pub meeting: Option<String>,
-    /// It was to be sent, and my-mail ended before it was known whether it goes encrypted. The user has not heard of that yet
+    /// It was to be sent, and Asya Mail ended before it was known whether it goes encrypted. The user has not heard of that yet
     /// ([`Store::draft_was_held_back`], [`Store::draft_held_back_was_told`]).
     pub held_back: bool,
 }
@@ -407,7 +407,7 @@ fn in_drafts(
     db.first(
         "SELECT m.account_id, m.id FROM drafts AS d \
          JOIN messages AS m ON m.account_id = d.account_id \
-           AND m.server_id = coalesce(?2, d.server_id, 'my-mail:draft:' || d.id) \
+           AND m.server_id = coalesce(?2, d.server_id, 'asya-mail:draft:' || d.id) \
          JOIN folders AS f ON f.id = m.folder_id AND f.role = 'drafts' WHERE d.id = ?1",
         params![id.raw(), known.map(ServerId::as_str)],
         |row| Ok((row.get(0)?, row.get(1)?)),
@@ -665,7 +665,7 @@ fn files_of(db: Db<'_>, draft: i64) -> Result<Vec<DraftFile>, StoreError> {
         .collect()
 }
 
-/// A fate nobody knows, which no version of my-mail wrote, is one that has to be asked about.
+/// A fate nobody knows, which no version of Asya Mail wrote, is one that has to be asked about.
 fn hidden_from(fate: Option<String>, count: Option<i64>) -> Option<HiddenPeople> {
     Some(HiddenPeople {
         fate: HiddenFate::of_word(&fate?).unwrap_or(HiddenFate::Asks),
@@ -1022,7 +1022,7 @@ impl Store {
     /// Keeps a copy of a draft that is one too many at the server as a draft the user threw away, all of it or nothing: `new` with the
     /// server's copy, the words that say that nobody else changed it ([`Store::draft_writing`]), and that it is hidden
     /// ([`Store::drop_draft`]). `left_for` is the draft that took its place ([`DraftRow::left_for`]): it has all of this one, which is deleted for good
-    /// then ([`DraftRow::erase`]). Were these written one after the other, my-mail could end in between and the copy would be a draft like any other.
+    /// then ([`DraftRow::erase`]). Were these written one after the other, Asya Mail could end in between and the copy would be a draft like any other.
     ///
     /// # Errors
     ///
@@ -1573,7 +1573,7 @@ impl Store {
 
     // ----- Files -----
 
-    /// Copies `source` below my-mail's data, to go with a draft, and flushes it to the disk. `go_on` is
+    /// Copies `source` below Asya Mail's data, to go with a draft, and flushes it to the disk. `go_on` is
     /// asked between two pieces. The copy goes again unless it is given to
     /// [`Store::add_draft_file`] or [`Store::fill_draft_file`].
     ///

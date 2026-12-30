@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use my_mail_net::{Fingerprint, Host, ServerText};
+use asya_mail_net::{Fingerprint, Host, ServerText};
 
 use crate::provider::{Provider, SignIn};
 use crate::settings::{Side, Way};
@@ -50,7 +50,7 @@ pub enum Problem {
         fingerprint: Fingerprint,
     },
     /// A program on this computer made its own certificate: the user compares the fingerprint and may
-    /// trust exactly this one ([`my_mail_net::Trust::Pinned`]).
+    /// trust exactly this one ([`asya_mail_net::Trust::Pinned`]).
     LocalProgram {
         /// The fingerprint to compare.
         fingerprint: Fingerprint,
@@ -83,7 +83,7 @@ pub enum Problem {
     },
     /// The server is busy or failing for now, or has too many connections of this user.
     Busy,
-    /// The server offers no way to sign in that my-mail knows.
+    /// The server offers no way to sign in that Asya Mail knows.
     NoSignInMethod,
     /// The user name is missing, or it or the password has characters no sign-in can carry.
     UnusableSignIn,

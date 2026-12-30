@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-seal-helper"
-description = "The program my-mail-seal: signs, checks, encrypts and opens mail, in a process without rights."
+name = "asya-mail-seal-helper"
+description = "The program asya-mail-seal: signs, checks, encrypts and opens mail, in a process without rights."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,12 +8,12 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
-# Everything here is only for the helper. my-mail itself never links this crate.
+# Everything here is only for the helper. Asya Mail itself never links this crate.
 [dependencies]
-my-mail-cms-envelope = { workspace = true, optional = true }
-my-mail-confine = { workspace = true, optional = true }
-my-mail-openssl-cms = { workspace = true, optional = true }
-my-mail-seal = { workspace = true, optional = true }
+asya-mail-cms-envelope = { workspace = true, optional = true }
+asya-mail-confine = { workspace = true, optional = true }
+asya-mail-openssl-cms = { workspace = true, optional = true }
+asya-mail-seal = { workspace = true, optional = true }
 # OpenPGP, by the people who wrote much of its standard. It judges what a signature means, not only whether it fits.
 # LGPL-2.0-or-later. Its backend is the OpenSSL that S/MIME uses.
 sequoia-openpgp = { version = "2.6.0", default-features = false, features = ["compression", "crypto-openssl"], optional = true }
@@ -23,13 +23,13 @@ openssl = { version = "0.10.83", default-features = false, optional = true }
 
 [features]
 # The program. **Not on by itself, so that the workspace builds without libclang**, which Sequoia's way to OpenSSL
-# needs at build time. There is no my-mail-seal without it, so none can be shipped that lacks OpenPGP. Packages and CI build
-# it with `-p my-mail-seal-helper --features program`.
+# needs at build time. There is no asya-mail-seal without it, so none can be shipped that lacks OpenPGP. Packages and CI build
+# it with `-p asya-mail-seal-helper --features program`.
 program = [
-    "dep:my-mail-cms-envelope",
-    "dep:my-mail-confine",
-    "dep:my-mail-openssl-cms",
-    "dep:my-mail-seal",
+    "dep:asya-mail-cms-envelope",
+    "dep:asya-mail-confine",
+    "dep:asya-mail-openssl-cms",
+    "dep:asya-mail-seal",
     "dep:openssl",
     "dep:sequoia-openpgp",
     "dep:zeroize",
@@ -39,14 +39,14 @@ fuzzing = ["program"]
 
 [dev-dependencies]
 # To write a whole message, and read it again.
-my-mail-compose.workspace = true
-my-mail-model.workspace = true
-my-mail-key-lookup = { workspace = true, features = ["test-endpoints"] }
-my-mail-layers.workspace = true
-my-mail-mime.workspace = true
+asya-mail-compose.workspace = true
+asya-mail-model.workspace = true
+asya-mail-key-lookup = { workspace = true, features = ["test-endpoints"] }
+asya-mail-layers.workspace = true
+asya-mail-mime.workspace = true
 # Whether it takes what the helper makes, and gives it back so that it opens.
-my-mail-store.workspace = true
-my-mail-trust = { workspace = true, features = ["test-endpoints", "test-roots"] }
+asya-mail-store.workspace = true
+asya-mail-trust = { workspace = true, features = ["test-endpoints", "test-roots"] }
 openssl = { version = "0.10.83", default-features = false }
 proptest.workspace = true
 tracing-subscriber = { workspace = true, features = ["fmt"] }
@@ -57,7 +57,7 @@ tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-th
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12"] }
 
 [[bin]]
-name = "my-mail-seal"
+name = "asya-mail-seal"
 path = "src/main.rs"
 required-features = ["program"]
 doc = false

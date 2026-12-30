@@ -1,10 +1,10 @@
-//! What a helper that was taken over can say to my-mail: no panic, no end that never comes, and never more than the
+//! What a helper that was taken over can say to asya-mail: no panic, no end that never comes, and never more than the
 //! limits.
 #![no_main]
 
+use asya_mail_confine::fuzzing::{Outcome, listen};
+use asya_mail_confine::{Event, Limits};
 use libfuzzer_sys::fuzz_target;
-use my_mail_confine::fuzzing::{Outcome, listen};
-use my_mail_confine::{Event, Limits};
 
 type Answer = (u8, String, Option<Vec<(u64, String)>>);
 

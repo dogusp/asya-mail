@@ -2,9 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
-// Settings → About → Licences (DESIGN §3.21): everything my-mail is made with, on the left, and the text of
+// Settings → About → Licences (DESIGN §3.21): everything Asya Mail is made with, on the left, and the text of
 // the chosen one's licence. The list is the build's own (`licences`, ARCHITECTURE §9.13). In a narrow
 // dialog or with large text the list is above the text.
 SettingsPage {

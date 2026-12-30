@@ -21,7 +21,7 @@
 //! - **how it is written down** (`record`) and **the values** the interface sends and receives
 //!   (`view`).
 //!
-//! Two promises hold whatever fails and whenever my-mail ends: **what was written is never lost** (it is
+//! Two promises hold whatever fails and whenever Asya Mail ends: **what was written is never lost** (it is
 //! on this computer before anything else happens to it), and **a message is never sent twice by
 //! itself** (an attempt is written down before it is made, and one without an answer is only looked for).
 
@@ -55,19 +55,19 @@ mod whom;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_compose::PictureSource;
-use my_mail_model::AccountId;
-use my_mail_store::{NotOnServer, Store, StoreError};
-use my_mail_sync::Connectivity;
+use asya_mail_compose::PictureSource;
+use asya_mail_model::AccountId;
+use asya_mail_store::{NotOnServer, Store, StoreError};
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 
-pub(crate) use meeting::{MeetingLetter, MeetingTask, NotQueued, OrderNews, OrderState, order_of};
-pub use my_mail_compose::{
+pub use asya_mail_compose::{
     AnswerKind, FailureReason, Field, InvalidRecipient, MailLink, MailLinkError, Recipient,
     RecipientEntry, RecipientGroup, RecipientList, RecipientProblem, SignatureId, UndoWindow,
 };
-pub use my_mail_model::DraftId;
-pub use my_mail_store::{HiddenFate, HiddenPeople};
+pub use asya_mail_model::DraftId;
+pub use asya_mail_store::{HiddenFate, HiddenPeople};
+pub(crate) use meeting::{MeetingLetter, MeetingTask, NotQueued, OrderNews, OrderState, order_of};
 pub use view::{
     AboutMeeting, AccountSignatures, Candidate, Closed, ComposeId, Content, DraftKind, DraftState,
     FileFault, FileProgress, FileRow, HiddenIn, MailProtection, MailTask, MeetingMailKind, Missing,
@@ -131,11 +131,11 @@ pub struct WritingConfig {
     pub look_quietly: Duration,
     /// The longest such a look takes. One before the message goes once more holds it up that long at most.
     pub look_patience: Duration,
-    /// When it is looked for the copy of a mail in Sent before my-mail puts one there, besides at once.
+    /// When it is looked for the copy of a mail in Sent before Asya Mail puts one there, besides at once.
     pub copy_pauses: [Duration; 2],
     /// The same after that where the server is known to put them there.
     pub copy_pauses_kept: [Duration; 2],
-    /// When it is looked, after my-mail put its own there, whether the server's came as well.
+    /// When it is looked, after Asya Mail put its own there, whether the server's came as well.
     pub copy_late: [Duration; 2],
     /// How long a message waits for the note where the folder for sent mail ends, from the beginning of the attempt.
     pub end_patience: Duration,
@@ -189,9 +189,9 @@ impl Default for WritingConfig {
             ],
             undo_discard: Duration::from_secs(30),
             key_patience: Duration::from_secs(20),
-            send_patience: my_mail_graph::SEND_PATIENCE,
+            send_patience: asya_mail_graph::SEND_PATIENCE,
             late_patience: Duration::from_mins(10),
-            look_holds: my_mail_graph::CHECK_HOLDS,
+            look_holds: asya_mail_graph::CHECK_HOLDS,
             look_pauses: [
                 Duration::from_secs(10),
                 Duration::from_mins(1),
@@ -264,7 +264,7 @@ pub(crate) struct Parts<M> {
     pub(crate) reading: Option<mpsc::UnboundedSender<reading::Input>>,
     /// The messages that are files and open, which can be answered and forwarded.
     pub(crate) from_files: FromFiles,
-    /// Where my-mail puts what is dragged out of it and opened: a message from there goes without its Bcc, and nobody is asked.
+    /// Where Asya Mail puts what is dragged out of it and opened: a message from there goes without its Bcc, and nobody is asked.
     pub(crate) copies: Copies,
     /// The accounts, whose page shows who keeps copies in Sent. They end on their own.
     pub(crate) accounts: Option<mpsc::WeakUnboundedSender<manager::Input>>,
@@ -318,13 +318,13 @@ pub fn picture_name(source: &PictureSource) -> String {
 /// separator inside quotes, a comment or brackets ends nothing.
 #[must_use]
 pub fn split_recipients(text: &str) -> (String, String) {
-    if text.trim_end().ends_with('>') && my_mail_compose::is_complete(text) {
+    if text.trim_end().ends_with('>') && asya_mail_compose::is_complete(text) {
         return (text.to_owned(), String::new());
     }
     text.char_indices()
         .rev()
         .filter(|(_, c)| matches!(c, ',' | ';' | '\n' | '\r'))
-        .find(|(at, _)| my_mail_compose::is_complete(&text[..*at]))
+        .find(|(at, _)| asya_mail_compose::is_complete(&text[..*at]))
         .map(|(at, c)| text.split_at(at + c.len_utf8()))
         .map_or_else(
             || (String::new(), text.to_owned()),

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import MyMail
+import AsyaMail
 
 // The words beside the pointer while something is dragged (DESIGN §3.12, §3.43): what a drop would do. It lies over the whole window and is
 // never outside of it; without words there is none.

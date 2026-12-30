@@ -4,7 +4,7 @@
 //! Every change goes through here, the editor's too, because the first one at Microsoft is asked about: what the
 //! core answers with [`RulesEvent::Warn`] is kept and sent again after "Change rules".
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, ActionCommand, Command, Event, Rule, RuleFolder, RuleHome, RuleId, RuleProblem,
     RuleRow, RulesAt, RulesCommand, RulesEvent, RulesPage, RulesState,
 };

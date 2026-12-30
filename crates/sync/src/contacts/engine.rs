@@ -9,11 +9,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use my_mail_model::{AccountId, ContactId, ContactPlaceId, ItemChangeId, RemoteId, Timestamp};
-use my_mail_provider::contacts::{
+use asya_mail_model::{AccountId, ContactId, ContactPlaceId, ItemChangeId, RemoteId, Timestamp};
+use asya_mail_provider::contacts::{
     Attempt, ContactError, ContactRefusal, ContactRound, Contacts, Cursor,
 };
-use my_mail_store::{
+use asya_mail_store::{
     ContactPage, ContactPlace, ItemCall, ItemEnd, ItemOutcome, ItemState, ItemToAsk, Store,
     StoreError, WaitingItem,
 };
@@ -109,8 +109,8 @@ impl ContactEngine {
     #[must_use]
     pub fn start<M, G>(parts: ContactParts<M, G>) -> Self
     where
-        M: my_mail_graph::AccessTokens,
-        G: my_mail_gmail::AccessTokens,
+        M: asya_mail_graph::AccessTokens,
+        G: asya_mail_gmail::AccessTokens,
     {
         let (inputs, receiver) = mpsc::unbounded_channel();
         let stop = CancellationToken::new();
@@ -171,8 +171,8 @@ async fn run<M, G>(
     inputs: mpsc::UnboundedReceiver<Input>,
     stop: CancellationToken,
 ) where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     let ContactParts {
         account,
@@ -254,8 +254,8 @@ enum Heard {
 impl Desk {
     async fn run<M, G>(mut self, mut worker: Worker<M, G>)
     where
-        M: my_mail_graph::AccessTokens,
-        G: my_mail_gmail::AccessTokens,
+        M: asya_mail_graph::AccessTokens,
+        G: asya_mail_gmail::AccessTokens,
     {
         // What the owner said while a job was being done, which has the worker until then.
         let mut said = Vec::new();
@@ -294,8 +294,8 @@ impl Desk {
         said: &mut Vec<Input>,
     ) -> bool
     where
-        M: my_mail_graph::AccessTokens,
-        G: my_mail_gmail::AccessTokens,
+        M: asya_mail_graph::AccessTokens,
+        G: asya_mail_gmail::AccessTokens,
     {
         self.plan.started(job, read(&self.clock));
         self.tell_status();
@@ -482,8 +482,8 @@ struct Worker<M, G> {
 
 impl<M, G> Worker<M, G>
 where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     fn tell(&self, notice: ContactNotice) {
         let _ = self.notices.send((self.account, notice));
@@ -828,7 +828,7 @@ where
             Err(error) => {
                 tracing::debug!(%error, "a change to contacts did not go through");
                 let ending = ending(attempt, Err(&error));
-                changed.list = error.kind() == my_mail_provider::ErrorKind::NotFound;
+                changed.list = error.kind() == asya_mail_provider::ErrorKind::NotFound;
                 changed.fault = Some(self.is_refused(&error, false));
                 if has_to_be_read(&error) {
                     self.read_again(item).await;

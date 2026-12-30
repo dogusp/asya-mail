@@ -1,6 +1,6 @@
 //! How what a step was, and why it failed, are written in the database.
 
-use my_mail_model::{
+use asya_mail_model::{
     ActionKind, CategoryName, FailureReason, FlagChange, FlagStatus, FolderName, Timestamp,
 };
 use serde::{Deserialize, Serialize};
@@ -216,7 +216,7 @@ pub(crate) fn reason_from_column(name: &str) -> FailureReason {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{Classification, Day, FlagDates};
+    use asya_mail_model::{Classification, Day, FlagDates};
 
     use super::*;
 

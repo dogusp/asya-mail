@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds my-mail and lays out the folder that the .deb and the AppImage wrap. Runs inside the image of
+# Builds Asya Mail and lays out the folder that the .deb and the AppImage wrap. Runs inside the image of
 # Containerfile (packaging/build-packages.sh starts it).
 #
 #   /src     the source tree, a copy         /packaging  this folder's parent (read only)
@@ -21,24 +21,24 @@ export CARGO_HOME=/build/cargo CARGO_TARGET_DIR=/build/target CARGO_INCREMENTAL=
 # which leaves its start-up code out. The other two make the program's bytes the same wherever it is built.
 export RUSTFLAGS="-C link-arg=-fuse-ld=lld -C link-arg=-Wl,-rpath,\$ORIGIN/../lib --remap-path-prefix=/src=. --remap-path-prefix=/build/cargo=cargo"
 cd /src
-cargo build --release --locked -p my-mail
-# The two programs without rights that my-mail starts for signed and encrypted mail and for Outlook's files. Each
+cargo build --release --locked -p asya-mail
+# The two programs without rights that Asya Mail starts for signed and encrypted mail and for Outlook's files. Each
 # by itself: what one of them needs is not switched on in another.
-cargo build --release --locked -p my-mail-pst-helper --bin my-mail-pst
+cargo build --release --locked -p asya-mail-pst-helper --bin asya-mail-pst
 rm -rf /build/openssl/built
 archive=$(/packaging/openssl/fetch.sh /build/openssl) # It is there: this only checks it.
 JOBS=$CARGO_BUILD_JOBS /packaging/openssl/build.sh "$archive" /build/openssl/built
-/src/packaging/openssl/helper.sh /build/openssl/built build --release --locked --bin my-mail-seal
+/src/packaging/openssl/helper.sh /build/openssl/built build --release --locked --bin asya-mail-seal
 
-programs=("$CARGO_TARGET_DIR"/release/{my-mail,my-mail-pst,my-mail-seal})
+programs=("$CARGO_TARGET_DIR"/release/{asya-mail,asya-mail-pst,asya-mail-seal})
 /packaging/check-release-binary.sh "${programs[@]}"
 
 if [[ ${WITH_TESTS:-0} == 1 ]]; then
   # In a folder of their own: they build the app with its test hooks (packaging/test-packages.sh).
   export CARGO_TARGET_DIR=/build/tests
-  cargo test --release --locked -p my-mail --no-run --test app --test reading
-  cargo build --release --locked -p my-mail-pst-helper --example pst_installed
-  cargo build --release --locked -p my-mail-seal --example seal_installed
+  cargo test --release --locked -p asya-mail --no-run --test app --test reading
+  cargo build --release --locked -p asya-mail-pst-helper --example pst_installed
+  cargo build --release --locked -p asya-mail-seal --example seal_installed
 fi
 
 rm -rf "$OUT"
@@ -49,7 +49,7 @@ strip --strip-all "$OUT"/bin/*
 
 licences=$OUT/licences
 mkdir -p "$licences/qt"
-install -m644 /src/LICENSE "$licences/my-mail.txt"
+install -m644 /src/LICENSE "$licences/asya-mail.txt"
 install -m644 /src/app/resources/fonts/LICENCE.txt "$licences/Ubuntu-Sans.txt"
 install -m644 /packaging/bundle/licences/ICU.txt "$licences/ICU.txt"
 install -m644 /build/openssl/built/LICENSE.txt "$licences/OpenSSL.txt"

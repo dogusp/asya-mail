@@ -1,10 +1,10 @@
 //! The rows of address books, contacts and groups, and the texts of the server beside them.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactCard, ContactGroupId, ContactId, ContactPlaceId, ContactPlaceRecord,
     ContactRecord, GroupKey, GroupRecord, Kept, RemoteId, StoredContact,
 };
-use my_mail_search::fold;
+use asya_mail_search::fold;
 use rusqlite::{Row, params};
 
 use crate::StoreError;
@@ -467,5 +467,5 @@ pub(crate) fn sorted_by(text: &str) -> String {
 
 /// An address as it is compared.
 pub(crate) fn address_key(address: &str) -> String {
-    my_mail_model::ClaimedAddress::new(address).key()
+    asya_mail_model::ClaimedAddress::new(address).key()
 }

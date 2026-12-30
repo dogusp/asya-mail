@@ -3,12 +3,12 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{Act, By, CalendarChange, CalendarCommand, Key, Wall};
+use asya_mail_core::{CalendarId, Command, Day, Event, SettingChange, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QStringList, QVariant, QVector,
 };
-use my_mail_core::calendar::{Act, By, CalendarChange, CalendarCommand, Key, Wall};
-use my_mail_core::{CalendarId, Command, Day, Event, SettingChange, Timestamp};
 
 use super::agenda::qobject::Agenda;
 use super::calendar_change_text::Doing;

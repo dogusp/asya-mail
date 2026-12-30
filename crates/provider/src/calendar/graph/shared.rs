@@ -3,8 +3,8 @@
 //! Many companies share only busy times unless somebody chooses otherwise. Those are read with `getSchedule` and become a
 //! calendar of blocks. Microsoft says nothing of what changed in them, so every round is a full one.
 
-use my_mail_graph::{AccessTokens, CalendarPlace, GraphError};
-use my_mail_model::{
+use asya_mail_graph::{AccessTokens, CalendarPlace, GraphError};
+use asya_mail_model::{
     CalendarRecord, CalendarRights, Changeable, Clock, Description, EmailAddress, EventKind,
     EventNews, EventRecord, EventTime, LocalTime, Online, PlaceName, Privacy, Reminders,
     RemoteCalendar, RemoteId, StoredEvent, Subject, Timestamp,
@@ -75,7 +75,7 @@ fn block(time: &BusyTime) -> Option<EventRecord> {
 
 /// One block for each time: where several are at once, the one that says most.
 fn blocks(times: Vec<BusyTime>) -> Vec<BusyTime> {
-    use my_mail_model::ShowAs;
+    use asya_mail_model::ShowAs;
     let weight = |time: &BusyTime| match time.show_as {
         ShowAs::Free => 0,
         ShowAs::Elsewhere => 1,

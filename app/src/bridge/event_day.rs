@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{Day, TimeZone, Timestamp, times};
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::{Day, TimeZone, Timestamp, times};
 
 use super::event_desk as desk;
 use super::event_forms::{form_of, run};

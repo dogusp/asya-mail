@@ -1,4 +1,4 @@
-//! Points in time, as my-mail stores them.
+//! Points in time, as Asya Mail stores them.
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 

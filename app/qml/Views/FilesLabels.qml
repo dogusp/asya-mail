@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What Gmail's labels mean (DESIGN §3.43): a row for each, with its meaning at the right, below the words where there is no room. The list is
 // one stop: `Up` and `Down` go through it, `Enter`, `Space` or `Alt+Down` open the menu, typing goes to a label.
@@ -146,7 +146,7 @@ ListView {
             name: row.name
             choices: Array.from(row.choices)
             currentIndex: row.value
-            // Without "(my-mail's guess)", which the menu says.
+            // Without "(Asya Mail's guess)", which the menu says.
             text: row.current
             onChosen: (choice) => list.files.mean(row.index, choice)
             Accessible.ignored: true

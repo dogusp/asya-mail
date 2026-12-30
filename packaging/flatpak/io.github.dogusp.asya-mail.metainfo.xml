@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AppStream metadata of my-mail: what software centres and Flathub show. -->
+<!-- AppStream metadata of asya-mail: what software centres and Flathub show. -->
 <component type="desktop-application">
-  <id>io.github.dogusp.my-mail</id>
+  <id>io.github.dogusp.asya-mail</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <!-- my-mail's own licence, and the licence of the Ubuntu Sans fonts compiled into the binary. -->
+  <!-- asya-mail's own licence, and the licence of the Ubuntu Sans fonts compiled into the binary. -->
   <project_license>GPL-3.0-or-later AND Ubuntu-font-1.0</project_license>
 
   <name>Asya Mail</name>
@@ -32,9 +32,9 @@
     </p>
   </description>
 
-  <launchable type="desktop-id">io.github.dogusp.my-mail.desktop</launchable>
+  <launchable type="desktop-id">io.github.dogusp.asya-mail.desktop</launchable>
   <provides>
-    <binary>my-mail</binary>
+    <binary>asya-mail</binary>
   </provides>
 
   <url type="homepage">https://github.com/dogusp/asya-mail</url>
@@ -66,23 +66,23 @@
   <screenshots>
     <screenshot type="default">
       <caption>Mail: folders, the list and the open message</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.2/docs/pictures/main-window-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.3.0/docs/pictures/main-window-light.png</image>
     </screenshot>
     <screenshot environment="gnome:dark">
       <caption>The same in the dark theme</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.2/docs/pictures/main-window-dark.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.3.0/docs/pictures/main-window-dark.png</image>
     </screenshot>
     <screenshot>
       <caption>The calendar</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.2/docs/pictures/calendar-work-week-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.3.0/docs/pictures/calendar-work-week-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Contacts</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.2/docs/pictures/contacts-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.3.0/docs/pictures/contacts-light.png</image>
     </screenshot>
     <screenshot>
       <caption>Every command by its name</caption>
-      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.2.2/docs/pictures/command-palette-light.png</image>
+      <image type="source" width="1280" height="800">https://raw.githubusercontent.com/dogusp/asya-mail/v1.3.0/docs/pictures/command-palette-light.png</image>
     </screenshot>
   </screenshots>
 
@@ -93,6 +93,16 @@
 
   <!-- Each release adds its own entry on top (DEVELOPMENT.md, Releases). -->
   <releases>
+    <release version="1.3.0" type="stable" date="2026-12-31">
+      <description>
+        <p>Remove the version you have first, then add your accounts again: Asya Mail's folders and sign-ins have a new name, and nothing is taken over from the old ones.</p>
+        <ul>
+          <li>Mail from one of your own accounts to another is told of.</li>
+          <li>Holidays in Microsoft's calendars stand on one day, and wide pictures in a signature are shown whole while you write.</li>
+          <li>Files made to keep Asya Mail busy for ever, or to take all memory, are refused.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.2" type="stable" date="2026-12-30" urgency="high">
       <description>
         <p>A security update: another program on your desktop can no longer cut Asya Mail off from your keyring and notifications.</p>

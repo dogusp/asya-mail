@@ -4,17 +4,17 @@
 //! - Gmail looks for whole words, and knows their other forms.
 //! - A date alone is midnight in California to the API, so times are said in seconds.
 //! - A search goes on from page to page: Gmail names five hundred messages at once, and each of them has to be read.
-//! - Spam and the bin are searched too, as everywhere in my-mail.
+//! - Spam and the bin are searched too, as everywhere in Asya Mail.
 //!
 //! Written from <https://support.google.com/mail/answer/7190> and
 //! <https://developers.google.com/workspace/gmail/api/guides/filtering>.
 
 use std::sync::Arc;
 
+use asya_mail_gmail::{ListQuery, MessageId, PageToken};
+use asya_mail_model::{ServerId, Timestamp};
+use asya_mail_search::{Filter, State, Term, Text, fold, quotable};
 use jiff::civil::Date;
-use my_mail_gmail::{ListQuery, MessageId, PageToken};
-use my_mail_model::{ServerId, Timestamp};
-use my_mail_search::{Filter, State, Term, Text, fold, quotable};
 
 use super::labels::Target;
 use super::{GmailMailbox, NAME, map};

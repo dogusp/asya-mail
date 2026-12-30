@@ -2,8 +2,10 @@
 
 use std::time::Duration;
 
-use my_mail_model::{AccountId, Day, FolderId, FolderRole, MailAction, MessageId, MessageSummary};
-use my_mail_store::StoreError;
+use asya_mail_model::{
+    AccountId, Day, FolderId, FolderRole, MailAction, MessageId, MessageSummary,
+};
+use asya_mail_store::StoreError;
 use tokio::sync::mpsc;
 use tokio::time::Instant;
 
@@ -205,7 +207,7 @@ impl Hub {
             _ => &[],
         };
         let text = text::reminder(&event, content, self.writes);
-        if let Some(note) = self.show(text, buttons, "x-my-mail.reminder").await {
+        if let Some(note) = self.show(text, buttons, "x-asya-mail.reminder").await {
             self.reminders.push((note, event.key, event.day));
         }
     }
@@ -260,7 +262,7 @@ impl Hub {
                 continue;
             };
             meeting |= message.meeting.is_some();
-            if self.gathered.len() < MAX_GATHERED && self.is_news(&message, role, &[], &sorted) {
+            if self.gathered.len() < MAX_GATHERED && self.is_news(&message, role, None, &sorted) {
                 self.gathered.push(id);
                 let now = Instant::now();
                 let latest = self
@@ -285,12 +287,13 @@ impl Hub {
         })
     }
 
-    /// `sorted` says which accounts sort their mail into Focused and Other.
+    /// `own` is the address of the message's account, once it was read; `sorted` says which accounts sort their mail into Focused
+    /// and Other.
     fn is_news(
         &self,
         message: &MessageSummary,
         role: FolderRole,
-        own: &[String],
+        own: Option<&str>,
         sorted: &[(AccountId, bool)],
     ) -> bool {
         let sorted = !sorted.contains(&(message.account, false));
@@ -311,10 +314,6 @@ impl Hub {
                 return;
             }
         };
-        let own: Vec<String> = accounts
-            .iter()
-            .map(|account| account.address.as_str().to_owned())
-            .collect();
         let mut news = Vec::new();
         let sorted = self.sorted().await;
         for id in gathered {
@@ -322,10 +321,13 @@ impl Hub {
                 continue;
             };
             // An account that was removed waits for its Undo to pass, with its mail.
-            let there = accounts
+            let Some(account) = accounts
                 .iter()
-                .any(|account| account.id == message.account && !account.removal_pending);
-            if there && self.is_news(&message, role, &own, &sorted) {
+                .find(|account| account.id == message.account && !account.removal_pending)
+            else {
+                continue;
+            };
+            if self.is_news(&message, role, Some(account.address.as_str()), &sorted) {
                 news.push(News {
                     account: message.account,
                     message: message.id,
@@ -464,7 +466,7 @@ impl Hub {
         }
     }
 
-    /// Nothing answers the buttons once my-mail is gone.
+    /// Nothing answers the buttons once Asya Mail is gone.
     async fn clear(&mut self) {
         let shown = std::mem::take(&mut self.shown);
         let reminders = std::mem::take(&mut self.reminders);
@@ -553,7 +555,7 @@ fn more_reminders(key: u64, count: usize, is_quiet: bool) -> Note {
         title: text.title,
         body: text.body,
         buttons: &[Button::OpenReminders],
-        category: "x-my-mail.reminder",
+        category: "x-asya-mail.reminder",
         is_quiet,
     }
 }

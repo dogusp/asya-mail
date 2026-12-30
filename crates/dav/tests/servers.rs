@@ -16,15 +16,15 @@
 
 mod common;
 
-use common::{elsewhere, event, saved, summary, with};
-use my_mail_dav::fake::real;
-use my_mail_dav::{
+use asya_mail_dav::fake::real;
+use asya_mail_dav::{
     CardVersions, Changes, Collection, Dav, DavError, Deleted, Entry, Fetched, File, Finder,
     Following, Found, Homes, Invitations, Kind, Known, Limits, Look, Mark, Outcome, Service, Split,
     Telling, Told, name_for,
 };
-use my_mail_ical::{Address, Calendar, CardVersion, Contact};
-use my_mail_net::Credential;
+use asya_mail_ical::{Address, Calendar, CardVersion, Contact};
+use asya_mail_net::Credential;
+use common::{elsewhere, event, saved, summary, with};
 
 const REASON: &str = "needs a server on this computer: tests/servers/run.sh";
 
@@ -38,8 +38,8 @@ struct Server {
     homes: Homes,
 }
 
-async fn service(kind: Kind) -> (my_mail_dav::TestNetwork, Service) {
-    let network = real(set("MY_MAIL_DAV_PORT").parse().unwrap()).await;
+async fn service(kind: Kind) -> (asya_mail_dav::TestNetwork, Service) {
+    let network = real(set("ASYA_MAIL_DAV_PORT").parse().unwrap()).await;
     let finder = Finder::for_tests(network.clone()).await.unwrap();
     // Only the name, as a user types it.
     let found = finder.typed(kind, "dav.example.org").await.unwrap();
@@ -50,20 +50,20 @@ async fn service(kind: Kind) -> (my_mail_dav::TestNetwork, Service) {
 }
 
 async fn server(kind: Kind) -> Server {
-    server_as(kind, &set("MY_MAIL_DAV_USER")).await
+    server_as(kind, &set("ASYA_MAIL_DAV_USER")).await
 }
 
 async fn server_as(kind: Kind, user: &str) -> Server {
     let (network, service) = service(kind).await;
     println!("{kind:?} at {}", service.base());
-    let credential = Credential::password(user, set("MY_MAIL_DAV_PASSWORD").into()).unwrap();
+    let credential = Credential::password(user, set("ASYA_MAIL_DAV_PASSWORD").into()).unwrap();
     let dav = Dav::for_tests(network, service, credential, Limits::default())
         .await
         .unwrap();
     let homes = dav.homes().await.unwrap();
     println!("{:?}", homes.abilities());
     Server {
-        which: set("MY_MAIL_DAV"),
+        which: set("ASYA_MAIL_DAV"),
         dav,
         homes,
     }
@@ -145,7 +145,7 @@ impl Server {
         (changes, fetched)
     }
 
-    async fn create<F: File>(&self, at: &Collection, id: &str, file: &F) -> my_mail_dav::Item<F> {
+    async fn create<F: File>(&self, at: &Collection, id: &str, file: &F) -> asya_mail_dav::Item<F> {
         let name = name_for::<F>(id);
         let create = || {
             self.dav
@@ -163,7 +163,7 @@ impl Server {
 #[ignore = "needs a server on this computer: tests/servers/run.sh"]
 async fn a_wrong_password_is_refused() {
     let (network, service) = service(Kind::Calendars).await;
-    let user = set("MY_MAIL_DAV_USER");
+    let user = set("ASYA_MAIL_DAV_USER");
     // The Cyrus of the tests takes every password but this one.
     let credential = Credential::password(&user, "bad".into()).unwrap();
     let dav = Dav::for_tests(network, service, credential, Limits::default())
@@ -361,7 +361,7 @@ async fn moving_and_splitting() {
 
     let zone = jiff::tz::TimeZone::UTC;
     let series = &there.file.series[0];
-    let window = my_mail_ical::Window {
+    let window = asya_mail_ical::Window {
         from: "2026-12-01T00:00:00Z".parse().unwrap(),
         until: "2027-01-01T00:00:00Z".parse().unwrap(),
         zone: zone.clone(),
@@ -419,7 +419,7 @@ async fn meetings_tell_only_who_should_hear() {
         saved(made.await.unwrap())
     };
     // Whoever is invited has an account there as well, at a server that tells people.
-    let ben = match std::env::var("MY_MAIL_DAV_OTHER") {
+    let ben = match std::env::var("ASYA_MAIL_DAV_OTHER") {
         Ok(user) => Some(server_as(Kind::Calendars, &user).await),
         Err(_) => None,
     };

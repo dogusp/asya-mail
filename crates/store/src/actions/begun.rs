@@ -1,5 +1,5 @@
 //! What an adapter noted of a move before it began it, where the server moves in several steps (IMAP without `MOVE`: a copy, a mark, a
-//! removal). When my-mail ends in between, only this note says that the copy is the user's move and not another message.
+//! removal). When Asya Mail ends in between, only this note says that the copy is the user's move and not another message.
 //!
 //! The note belongs to the row of the message and not to its server id, so it stays with it when its folder is numbered anew. While there is
 //! one the message is **unsure** (`overlay.rs`), whatever becomes of its changes, also when the user takes the move back: it goes with the
@@ -11,7 +11,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{AccountId, ServerId};
+use asya_mail_model::{AccountId, ServerId};
 use rusqlite::params;
 
 use super::{deletions, overlay, transaction};

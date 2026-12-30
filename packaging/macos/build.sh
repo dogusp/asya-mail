@@ -4,15 +4,15 @@
 #   packaging/macos/build.sh [--test-build] <folder>
 #
 # <folder> must not exist. It receives asya-mail-<version>-universal.dmg with its SHA256SUMS, and with --test-build also
-# tests/: the test build of my-mail and the tests that packaging/macos/test.sh runs where it is installed.
+# tests/: the test build of Asya Mail and the tests that packaging/macos/test.sh runs where it is installed.
 #
 #   QT, QMAKE   Qt with Qt WebEngine for both processors, and its qmake (.github/ports/qt.txt)
 #   OPENSSL     a folder with our own OpenSSL in arm64/ and x86_64/ (packaging/openssl/build.sh, OPENSSL_TARGET)
 #
 # The bundle is laid out by macdeployqt, Qt's own tool. Everything in it is signed "ad hoc", without a certificate:
 # Apple silicon starts nothing without a signature, and there is no paid one (CLAUDE.md, 2026-12-23), so the user allows
-# my-mail once in System Settings. All its programs run in the hardened runtime; my-mail has the one exception it cannot do
-# without (my-mail.entitlements), the browser engine's process those Qt gives it, the two helpers none.
+# Asya Mail once in System Settings. All its programs run in the hardened runtime; Asya Mail has the one exception it cannot do
+# without (asya-mail.entitlements), the browser engine's process those Qt gives it, the two helpers none.
 # Nothing is published.
 #
 # macOS has bash 3.2.
@@ -68,7 +68,7 @@ echo "== licences"
 # First, as it takes a second and the rest half an hour.
 licences=$app/Contents/Resources/licences
 mkdir -p "$licences/qt"
-cp LICENSE "$licences/my-mail.txt"
+cp LICENSE "$licences/asya-mail.txt"
 cp app/resources/fonts/LICENCE.txt "$licences/Ubuntu-Sans.txt"
 cp packaging/bundle/licences/ICU.txt "$licences/ICU.txt"
 cp "$OPENSSL/arm64/LICENSE.txt" "$licences/OpenSSL.txt"
@@ -81,15 +81,15 @@ done
 echo "== the programs"
 export CARGO_TARGET_DIR=$root/target
 for processor in arm64 x86_64; do
-  for_mac "$processor" build -p my-mail --bin my-mail
-  for_mac "$processor" build -p my-mail-pst-helper --bin my-mail-pst
-  for_mac "$processor" build -p my-mail-seal-helper --features program --bin my-mail-seal
+  for_mac "$processor" build -p asya-mail --bin asya-mail
+  for_mac "$processor" build -p asya-mail-pst-helper --bin asya-mail-pst
+  for_mac "$processor" build -p asya-mail-seal-helper --features program --bin asya-mail-seal
 done
-for name in my-mail my-mail-pst my-mail-seal; do
+for name in asya-mail asya-mail-pst asya-mail-seal; do
   join "$CARGO_TARGET_DIR" "$name" "$app/Contents/MacOS/$name"
 done
-"$here/../check-release-binary.sh" "$app"/Contents/MacOS/my-mail{,-pst,-seal}
-for name in my-mail my-mail-pst my-mail-seal; do
+"$here/../check-release-binary.sh" "$app"/Contents/MacOS/asya-mail{,-pst,-seal}
+for name in asya-mail asya-mail-pst asya-mail-seal; do
   for processor in arm64 x86_64; do
     built_with=$(otool -arch "$processor" -l "$app/Contents/MacOS/$name" | awk '$1 == "sdk" { print $2 }')
     [[ $built_with == "$sdk" ]] || { echo "error: $name ($processor) was built with the SDK '$built_with', not $sdk" >&2; exit 1; }
@@ -100,12 +100,12 @@ echo "== the bundle"
 "$python" packaging/icons.py --check
 sed "s/@VERSION@/$VERSION/" "$here/Info.plist" > "$app/Contents/Info.plist"
 plutil -lint "$app/Contents/Info.plist"
-cp "$here/my-mail.icns" "$app/Contents/Resources/"
+cp "$here/asya-mail.icns" "$app/Contents/Resources/"
 
 echo "== Qt"
 # It copies, corrects the places the libraries look for each other, and strips.
 "$QT/bin/macdeployqt" "$app" -qmldir="$root/app/qml" -verbose=1 -no-codesign
-# Qt never reaches the network in my-mail, Rust does.
+# Qt never reaches the network in Asya Mail, Rust does.
 rm -rf "${app:?}/Contents/PlugIns/tls"
 
 echo "== signatures"
@@ -118,9 +118,9 @@ harden "$engine_process" "$engine_process/Contents/Resources/QtWebEngineProcess.
 for framework in "$app"/Contents/Frameworks/*.framework; do
   codesign --force --sign - "$framework/Versions/A"
 done
-harden "$app/Contents/MacOS/my-mail-pst"
-harden "$app/Contents/MacOS/my-mail-seal"
-harden "$app" "$here/my-mail.entitlements"
+harden "$app/Contents/MacOS/asya-mail-pst"
+harden "$app/Contents/MacOS/asya-mail-seal"
+harden "$app" "$here/asya-mail.entitlements"
 codesign --verify --deep --strict --verbose=2 "$app"
 
 # A part that is missing gives no error before it is needed.
@@ -134,7 +134,7 @@ for part in Contents/Frameworks/QtCore.framework "$engine/Helpers/QtWebEnginePro
   Contents/Resources/qml/QtWebEngine/qmldir; do
   [[ -e $app/$part ]] || { echo "error: $part is not in the bundle" >&2; missing=1; }
 done
-for name in my-mail my-mail-pst my-mail-seal; do
+for name in asya-mail asya-mail-pst asya-mail-seal; do
   # otool names the file itself above each part, and that one is in this machine's folders.
   if otool -L -l "$app/Contents/MacOS/$name" | grep -vF "$app/Contents/MacOS/$name (" | grep -F "$HOME"; then
     echo "error: $name looks for libraries in this machine's folders" >&2
@@ -156,24 +156,24 @@ if ((tests)); then
   export CARGO_TARGET_DIR=$root/target/package-tests
   mkdir -p "$out/tests"
   for processor in arm64 x86_64; do
-    for_mac "$processor" test -p my-mail --no-run --test tour --message-format=json > "$work/tests.json"
+    for_mac "$processor" test -p asya-mail --no-run --test tour --message-format=json > "$work/tests.json"
     cp "$("$python" packaging/tests/executable.py tour < "$work/tests.json")" "$work/tour.$processor"
-    for_mac "$processor" build -p my-mail-pst-helper --example pst_installed
-    for_mac "$processor" build -p my-mail-seal --example seal_installed
+    for_mac "$processor" build -p asya-mail-pst-helper --example pst_installed
+    for_mac "$processor" build -p asya-mail-seal --example seal_installed
   done
   lipo -create "$work/tour.arm64" "$work/tour.x86_64" -output "$out/tests/tour"
-  join "$CARGO_TARGET_DIR" my-mail "$out/tests/my-mail"
+  join "$CARGO_TARGET_DIR" asya-mail "$out/tests/asya-mail"
   join "$CARGO_TARGET_DIR" examples/pst_installed "$out/tests/pst_installed"
   join "$CARGO_TARGET_DIR" examples/seal_installed "$out/tests/seal_installed"
-  # These two are linked to Qt and stand in the bundle, beside my-mail.
-  for name in tour my-mail; do
+  # These two are linked to Qt and stand in the bundle, beside Asya Mail.
+  for name in tour asya-mail; do
     install_name_tool -add_rpath @executable_path/../Frameworks "$out/tests/$name"
   done
   for name in tour pst_installed seal_installed; do
     codesign --force --sign - "$out/tests/$name"
   done
   # As the one it stands for. The second is to show that the exception is needed.
-  cp "$out/tests/my-mail" "$out/tests/my-mail-without"
-  harden "$out/tests/my-mail" "$here/my-mail.entitlements"
-  harden "$out/tests/my-mail-without"
+  cp "$out/tests/asya-mail" "$out/tests/asya-mail-without"
+  harden "$out/tests/asya-mail" "$here/asya-mail.entitlements"
+  harden "$out/tests/asya-mail-without"
 fi

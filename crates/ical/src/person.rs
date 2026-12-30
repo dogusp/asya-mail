@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_model::address_key;
+use asya_mail_model::address_key;
 
 use crate::content::Property;
 

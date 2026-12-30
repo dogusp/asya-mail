@@ -1,7 +1,7 @@
 //! How long the store takes over calendars: 50 000 events in 8 calendars, 2 000 of them series, half of it at a server that
 //! counts occurrences itself and half counted here. While one of these runs the store answers nobody else.
 //!
-//!   cargo bench -p my-mail-store --bench items
+//!   cargo bench -p asya-mail-store --bench items
 
 // A benchmark reports on standard output and may stop at the first thing that fails.
 #![allow(
@@ -15,7 +15,7 @@
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use my_mail_model::{
+use asya_mail_model::{
     AppRegistration, CalendarId, CalendarRecord, CalendarRights, Clock, DavOrigin, DavServer,
     DavServers, Day, Description, DisplayName, Encryption, EventCall, EventDraft, EventKind,
     EventNews, EventOutcome, EventRecord, EventSaved, EventSeen, EventTime, EventWish, EventWork,
@@ -23,7 +23,7 @@ use my_mail_model::{
     ObjectId, OccurrenceKey, OccurrenceRow, OccurrenceTime, Origin, RemoteCalendar, RepeatEnd,
     RepeatOn, RepeatRule, Repeats, StoredEvent, Telling, Timestamp, Told,
 };
-use my_mail_store::{
+use asya_mail_store::{
     CalendarPage, Counted, EventSearch, ItemCall, ItemOutcome, ItemsAdded, MonthSpan,
     NewItemChange, Store, ToCount, ViewSpan, WindowWish,
 };
@@ -50,7 +50,7 @@ fn account(number: u8) -> NewAccount {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new(&format!("User {number}")),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     if number == 1 {
         return new;
@@ -202,7 +202,7 @@ async fn timed<T>(times: &mut Times, work: impl Future<Output = T>) -> T {
 }
 
 fn count(what: &ToCount) -> Vec<OccurrenceRow> {
-    let my_mail_model::Counting::Series { event, waiting } = &what.what else {
+    let asya_mail_model::Counting::Series { event, waiting } = &what.what else {
         panic!("only series are counted");
     };
     let (from, _) = event.event.moments.unwrap();
@@ -493,7 +493,7 @@ async fn large(store: &Store, calendar: CalendarId) {
     for size in [1, 8, 64] {
         let name = format!("large{size}");
         let mut event = EventRecord::of_draft(name.parse().unwrap(), &draft(1, 9 * DAY), &[]);
-        event.title = my_mail_model::Subject::new(&name);
+        event.title = asya_mail_model::Subject::new(&name);
         let page = CalendarPage {
             news: vec![EventNews::Event(Box::new(StoredEvent {
                 event,

@@ -14,12 +14,12 @@ use std::hash::{BuildHasher as _, RandomState};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_graph::AccessTokens;
-use my_mail_model::{
+use asya_mail_graph::AccessTokens;
+use asya_mail_model::{
     AccountId, DeltaCursor, FailureReason, FolderId, FolderRole, ListScope, ServerId, Timestamp,
 };
-use my_mail_provider::{CategorySent, Client, ErrorKind, FolderSent, Heard as News, Roles, Told};
-use my_mail_store::{
+use asya_mail_provider::{CategorySent, Client, ErrorKind, FolderSent, Heard as News, Roles, Told};
+use asya_mail_store::{
     Answer, FolderResult, FolderWork, MessagesReport, Stopped, Store, StoreError, Touched, Work,
 };
 use tokio::sync::{mpsc, watch};
@@ -778,7 +778,7 @@ impl<T: AccessTokens> Worker<T> {
     }
 
     /// Sends one piece of what the user changed. When this ends before its report (no answer, the
-    /// network changed, my-mail stopped) the store asks before it sends that again.
+    /// network changed, Asya Mail stopped) the store asks before it sends that again.
     async fn changes(&mut self) -> Result<Outcome, StepError> {
         let account = self.account;
         let now = Timestamp::now();
@@ -1083,9 +1083,9 @@ mod tests {
     use std::sync::Arc;
     use std::time::Duration;
 
-    use my_mail_graph::GraphError;
-    use my_mail_imap::{CredentialProblem, CredentialUnavailable, ImapError};
-    use my_mail_net::NetError;
+    use asya_mail_graph::GraphError;
+    use asya_mail_imap::{CredentialProblem, CredentialUnavailable, ImapError};
+    use asya_mail_net::NetError;
 
     use super::*;
 

@@ -8,8 +8,8 @@ use std::pin::Pin;
 use std::task::{Context, Poll};
 use std::time::Duration;
 
+use asya_mail_confine::{Error, Event, Helper, Limits, Program};
 use common::{Do, PRISONER, Say, all, ask, file, limits, number, prisoner, prisoner_with, within};
-use my_mail_confine::{Error, Event, Helper, Limits, Program};
 use tokio::io::{AsyncRead, AsyncReadExt, ReadBuf, empty, repeat};
 
 #[test]
@@ -168,7 +168,7 @@ fn a_file_is_handed_over_and_can_only_be_read() {
 }
 
 #[test]
-fn each_helper_and_my_mail_have_a_place_of_their_own_in_the_file() {
+fn each_helper_and_asya_mail_have_a_place_of_their_own_in_the_file() {
     use std::io::{Read, Seek, SeekFrom};
     within(20, || async {
         let mut file = file(b"0123456789");
@@ -313,7 +313,7 @@ fn it_says_how_well_it_is_locked_in() {
         // As this kernel says of itself, where it can be asked: not in a Flatpak or a container.
         if let Ok(list) = std::fs::read_to_string("/sys/kernel/security/lsm") {
             assert_eq!(
-                files != my_mail_confine::Files::Once,
+                files != asya_mail_confine::Files::Once,
                 list.contains("landlock"),
                 "{files:?}"
             );
@@ -346,7 +346,7 @@ fn a_helper_that_is_not_there_is_an_error() {
             assert!(matches!(error, Error::Start(_)), "{path}: {error:?}");
         }
         // Beside the test there is no helper, but there is a place for one.
-        let program = Program::beside_this_one("my-mail-seal").unwrap();
+        let program = Program::beside_this_one("asya-mail-seal").unwrap();
         assert!(Helper::start(program, limits()).await.is_err());
     });
 }

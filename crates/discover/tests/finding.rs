@@ -9,11 +9,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use common::{Internet, Mail, Page, Tls, settings_file};
-use my_mail_discover::{
+use asya_mail_discover::{
     Address, Discoverer, Limits, Network, NoFile, NotFound, Obstacle, Origin, Outcome, Provider,
     Settings, SmallFile, TestNetwork, Way,
 };
+use common::{Internet, Mail, Page, Tls, settings_file};
 
 const FILE: &str = "autoconfig.example.org/mail/config-v1.1.xml";
 const WELL_KNOWN: &str = "example.org/.well-known/autoconfig/mail/config-v1.1.xml";
@@ -217,7 +217,7 @@ async fn redirects_are_followed_a_little() {
 }
 
 #[tokio::test]
-async fn one_file_that_my_mail_knows_is_fetched_by_the_same_rules() {
+async fn one_file_that_asya_mail_knows_is_fetched_by_the_same_rules() {
     let internet = Internet::new().await;
     let network = TestNetwork {
         dns: internet.dns,
@@ -381,7 +381,7 @@ async fn hostile_files_give_nothing() {
     }
 }
 
-/// A stranger's domain cannot make my-mail knock at the user's own router.
+/// A stranger's domain cannot make Asya Mail knock at the user's own router.
 #[tokio::test]
 async fn nothing_private_is_reached_because_a_domain_says_so() {
     let mut internet = Internet::new().await;

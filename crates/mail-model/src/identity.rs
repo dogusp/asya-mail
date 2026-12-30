@@ -175,7 +175,7 @@ impl IdentityProvider {
     }
 }
 
-/// Who an account is. my-mail holds each identity at most once, and files the account's secret in the keyring under it.
+/// Who an account is. Asya Mail holds each identity at most once, and files the account's secret in the keyring under it.
 ///
 /// The same Google mailbox can be added with an app password ([`Self::Mailbox`]) and with Google's sign-in
 /// ([`Self::Google`]). Those are two identities for one address, so whoever adds an account compares the addresses too.

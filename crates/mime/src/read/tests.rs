@@ -1,6 +1,6 @@
 use std::fmt::Write as _;
 
-use my_mail_model::Importance;
+use asya_mail_model::Importance;
 use proptest::prelude::*;
 
 use super::*;

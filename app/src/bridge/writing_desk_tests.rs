@@ -1,9 +1,9 @@
-use my_mail_core::contacts::SuggestedDirectory;
-use my_mail_core::writing::{
+use asya_mail_core::contacts::SuggestedDirectory;
+use asya_mail_core::writing::{
     AboutMeeting, AccountSignatures, Candidate, FailureReason, FileFault, FileProgress, HiddenFate,
     HiddenPeople, MailTask, MeetingMailKind, SignatureRow, SuggestedGroup, Suggestion, Whom,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountKind, AccountSummary, ClaimedAddress, DisplayName, InvitationAnswer, Mailbox, Picture,
     SafeFileName,
 };
@@ -1427,7 +1427,7 @@ fn an_undone_answer_opens_where_it_was_written() {
 }
 
 #[test]
-fn a_message_that_was_held_back_when_my_mail_ended_opens_from_its_toast() {
+fn a_message_that_was_held_back_when_asya_mail_ended_opens_from_its_toast() {
     let mut bench = Bench::new();
     for (subject, text) in [
         (
@@ -2605,7 +2605,7 @@ fn protects(bench: &mut Bench, id: ComposeId, protection: WritingProtection) {
     bench.hear(WritingEvent::State(Box::new(state)));
 }
 
-fn encrypted(bar: my_mail_core::writing::ProtectionBar) -> WritingProtection {
+fn encrypted(bar: asya_mail_core::writing::ProtectionBar) -> WritingProtection {
     WritingProtection {
         can: true,
         wanted: MailProtection::Encrypted,
@@ -2629,7 +2629,7 @@ fn the_switch_moves_when_it_is_pressed() {
     let mut bench = Bench::new();
     let id = bench.new_mail();
     assert!(!protection(&bench, id).can);
-    let bar = my_mail_core::writing::ProtectionBar::Nothing;
+    let bar = asya_mail_core::writing::ProtectionBar::Nothing;
     let none = WritingProtection {
         wanted: MailProtection::None,
         ..encrypted(bar.clone())
@@ -2654,7 +2654,7 @@ fn the_switch_moves_when_it_is_pressed() {
 
 #[test]
 fn every_button_of_the_bar_does_its_work() {
-    use my_mail_core::writing::ProtectionBar;
+    use asya_mail_core::writing::ProtectionBar;
     let mut bench = Bench::new();
     let id = bench.new_mail();
     protects(
@@ -2669,7 +2669,7 @@ fn every_button_of_the_bar_does_its_work() {
         })
     };
     assert_eq!(bench.desk.act(id, Act::Find), help(None));
-    let new = my_mail_core::writing::NewKey {
+    let new = asya_mail_core::writing::NewKey {
         person: paul(),
         key: "a1b2".to_owned(),
     };
@@ -2731,7 +2731,7 @@ fn every_button_of_the_bar_does_its_work() {
 /// "Sign every message": "Send without encryption" leaves the signature, and the switch says so at once.
 #[test]
 fn without_encryption_it_is_still_signed() {
-    use my_mail_core::writing::ProtectionBar;
+    use asya_mail_core::writing::ProtectionBar;
     let mut bench = Bench::new();
     let id = bench.new_mail();
     let signs = WritingProtection {
@@ -2770,10 +2770,10 @@ fn send_that_stops_leads_to_the_bar() {
 
 #[test]
 fn a_passphrase_is_tried_once_at_a_time() {
-    use my_mail_core::writing::{OwnKeyTrouble, ProtectionBar};
+    use asya_mail_core::writing::{OwnKeyTrouble, ProtectionBar};
     let mut bench = Bench::new();
     let id = bench.new_mail();
-    let key = my_mail_core::keys::OwnKeyId::from_bytes([1; 16]);
+    let key = asya_mail_core::keys::OwnKeyId::from_bytes([1; 16]);
     let ask = encrypted(ProtectionBar::OwnKey(OwnKeyTrouble::Ask(key)));
     protects(&mut bench, id, ask.clone());
     let before = protection(&bench, id).bar;
@@ -2813,7 +2813,7 @@ fn the_chips_say_who_can_read_it() {
         entries.iter().map(|(_, mark)| mark.icon()).collect()
     };
     assert_eq!(marks(&bench), ["", ""]);
-    let bar = my_mail_core::writing::ProtectionBar::Nothing;
+    let bar = asya_mail_core::writing::ProtectionBar::Nothing;
     let to = list("Paul Novak <paul.novak@example.com>, nonsense");
     let state = DraftState {
         to,
@@ -2839,7 +2839,7 @@ fn a_draft_that_is_encrypted_is_said_to_be_here_alone() {
             },
             protection: WritingProtection {
                 wanted,
-                ..encrypted(my_mail_core::writing::ProtectionBar::Nothing)
+                ..encrypted(asya_mail_core::writing::ProtectionBar::Nothing)
             },
             ..bench.state(id, DraftKind::New)
         };

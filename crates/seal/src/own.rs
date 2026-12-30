@@ -1,6 +1,6 @@
 //! Our own keys: making and renewing them, taking them back, their passphrase, backups, and bringing them in.
 //!
-//! **What a key is kept as.** The private key lies in my-mail's own store, always under a passphrase, in the standard
+//! **What a key is kept as.** The private key lies in Asya Mail's own store, always under a passphrase, in the standard
 //! form of its kind. The system's keyring has the passphrase and never a key: Windows lets an entry have 2,560 bytes,
 //! which no RSA key fits into with certainty. If the person chose no passphrase it is [a random one](new_passphrase);
 //! if they want to be asked for theirs, the keyring has nothing.
@@ -12,10 +12,10 @@
 use std::fmt;
 use std::time::{Duration, SystemTime};
 
+use asya_mail_cms_envelope::{Identity, Owner, check_key_file};
+use asya_mail_confine::Secret;
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_cms_envelope::{Identity, Owner, check_key_file};
-use my_mail_confine::Secret;
 
 use crate::client::{Error, Seals, cannot, seconds};
 use crate::facts::{Address, PgpKey, WhyWithdrawn, are_certificates, clean_name};
@@ -128,7 +128,7 @@ pub struct Looked {
     pub key: PgpKey,
     /// The public half, to be given to others.
     pub public: PublicKeys,
-    /// Every part whose secret is not here: it is kept elsewhere, on a smart card for example, or my-mail can do nothing with its
+    /// Every part whose secret is not here: it is kept elsewhere, on a smart card for example, or Asya Mail can do nothing with its
     /// [kind](crate::pgp::kind_name).
     pub missing: Vec<Subkey>,
 }
@@ -266,7 +266,7 @@ impl Seals {
     /// # Errors
     /// [`Why::Key`] for a wrong passphrase, [`Why::Easy`] for the new one, [`Why::BadFile`], [`Why::NoKey`] if every part is kept elsewhere,
     /// [`Why::TooLarge`] if trying the passphrase would take more memory or time than anybody has, and
-    /// [`Why::Unusable`] if all of it is of [kinds](SecretKey::kinds) that my-mail can do nothing with.
+    /// [`Why::Unusable`] if all of it is of [kinds](SecretKey::kinds) that Asya Mail can do nothing with.
     pub async fn take_pgp(
         &self,
         key: &SecretKey,

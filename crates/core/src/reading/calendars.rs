@@ -1,10 +1,10 @@
-//! The calendars, as the invitations need them that my-mail judges itself (`docs/ARCHITECTURE.md` §9.8): the mail is judged against what
+//! The calendars, as the invitations need them that Asya Mail judges itself (`docs/ARCHITECTURE.md` §9.8): the mail is judged against what
 //! is there, and what it says is stored as a change of the calendar, with the user's answer beside it.
 //!
 //! - **Nothing goes to a server from here** but the question whether a meeting is there, when this computer can't say it. The changes are
 //!   rows like any other, and the calendar's own hub sends them.
 //! - **An answer to somebody the user always encrypts to** is asked about before anything is stored: its mail can't be encrypted.
-//! - **By itself** something is taken once for a mail while my-mail runs, and only from a proven sender. When it can't be done nobody is
+//! - **By itself** something is taken once for a mail while Asya Mail runs, and only from a proven sender. When it can't be done nobody is
 //!   told: the mail is still there, and its card has the button.
 //! - **Google judges such mails itself**, with a copy of its own: only the user's answer goes there. What it has can be older here than there,
 //!   so where the mail says something else it is asked first, and the card waits for that.
@@ -14,16 +14,16 @@ use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_compose::{OutboxItem, UndoWindow};
-use my_mail_ical::{Calendar, Known};
-use my_mail_meeting_mail::MeetingMail;
-use my_mail_model::{
+use asya_mail_compose::{OutboxItem, UndoWindow};
+use asya_mail_ical::{Calendar, Known};
+use asya_mail_meeting_mail::MeetingMail;
+use asya_mail_model::{
     AccountId, ActsFor, Answer, CameByMail, EmailAddress, EventCall, EventDraft, EventId,
     EventSeen, EventWork, ItemChangeId, Kept, MAX_CAME, MessageId, NewItemKey, OccurrenceKey,
     RemoteId, Reply, TakenBy, Telling, Timestamp,
 };
-use my_mail_provider::calendar::is_answered_by_mail;
-use my_mail_store::{
+use asya_mail_provider::calendar::is_answered_by_mail;
+use asya_mail_store::{
     CHANGED_ELSEWHERE, FATE_UNKNOWN, GONE, InvitationAnswer, ItemCall, ItemState, ItemsAdded,
     KeptBody, MeetingByMail, MeetingTake, MeetingTaken, NewItemChange, NewMeetingReply,
     NewMeetingTake, Store, StoreError,
@@ -136,7 +136,7 @@ pub(super) struct Taking {
 /// Who judges the mail when it is written.
 #[derive(Clone)]
 enum Way {
-    /// my-mail: the calendar is one of files.
+    /// asya-mail: the calendar is one of files.
     File(Box<ToFile>),
     /// The server, with a copy of its own (Google). Only the user's answer goes there, with this.
     Server(Option<Kept>),
@@ -181,7 +181,7 @@ async fn aside<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> 
 /// What earlier mail said of a meeting.
 struct Remembered {
     series: Option<String>,
-    delegates: Vec<my_mail_ical::Delegate>,
+    delegates: Vec<asya_mail_ical::Delegate>,
 }
 
 impl Remembered {
@@ -729,7 +729,7 @@ fn taking(
     Asked { mail, reading, key }: &Asked,
     looked: &Looked,
     found: &Found,
-    (delegates, is_the_servers): (&[my_mail_ical::Delegate], bool),
+    (delegates, is_the_servers): (&[asya_mail_ical::Delegate], bool),
 ) -> Option<Taking> {
     let key = key.as_ref()?;
     if let Looked::There(there) = looked
@@ -772,7 +772,7 @@ fn taking(
     })
 }
 
-fn acts_for(one: &my_mail_ical::Delegate) -> Option<ActsFor> {
+fn acts_for(one: &asya_mail_ical::Delegate) -> Option<ActsFor> {
     Some(ActsFor {
         who: one.who.email()?.parse().ok()?,
         them: one.them.email()?.parse().ok()?,
@@ -816,7 +816,7 @@ impl MeetingKey {
         days.map(|day| day.parse().ok()).collect()
     }
 
-    fn take(&self, order: Option<my_mail_store::NewMeetingOrder>) -> NewMeetingTake {
+    fn take(&self, order: Option<asya_mail_store::NewMeetingOrder>) -> NewMeetingTake {
         NewMeetingTake {
             uid: self.uid.clone(),
             occurrence: self.occurrence.clone(),

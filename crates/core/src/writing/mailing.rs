@@ -13,14 +13,14 @@
 use std::future::Future;
 use std::time::Duration;
 
-use my_mail_compose::Fragment;
-use my_mail_graph::{
+use asya_mail_compose::Fragment;
+use asya_mail_graph::{
     Attachment, AttachmentId, BodyContent, CHECK_HOLDS, GraphClient, GraphError, MessageBody,
     MessageId, MessageRecord, SendState,
 };
-use my_mail_model::{AccountId, InternetId, Timestamp, address_key};
-use my_mail_provider::Client;
-use my_mail_store::{ParcelRow, Store};
+use asya_mail_model::{AccountId, InternetId, Timestamp, address_key};
+use asya_mail_provider::Client;
+use asya_mail_store::{ParcelRow, Store};
 use sha2::{Digest as _, Sha256};
 use tokio::time::Instant;
 

@@ -8,18 +8,18 @@ use std::hash::{BuildHasher as _, RandomState};
 use std::rc::Rc;
 use std::sync::Once;
 
+use asya_mail_core::commands::CommandId;
+use asya_mail_core::keys::KeysEvent;
+use asya_mail_core::{
+    ActionCommand, Command, Event, InvitationAnswer, MailAction, MailCommand, MailEvent, MarkRead,
+    MessageId, PaneId, ReadingCommand, ReadingTarget, Timestamp, TypedPassword,
+};
 use cxx::UniquePtr;
 use cxx_qt::casting::Upcast;
 use cxx_qt::{CxxQtType, QObject, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QObjectMutPtr, QPointF, QString,
     QStringList, QVariant, QVector,
-};
-use my_mail_core::commands::CommandId;
-use my_mail_core::keys::KeysEvent;
-use my_mail_core::{
-    ActionCommand, Command, Event, InvitationAnswer, MailAction, MailCommand, MailEvent, MarkRead,
-    MessageId, PaneId, ReadingCommand, ReadingTarget, Timestamp, TypedPassword,
 };
 
 use super::acting;
@@ -116,7 +116,7 @@ pub mod qobject {
         #[qinvokable]
         fn act_on_protection(self: Pin<&mut Reading>, row: i32, part: &QString, action: &QString);
 
-        /// Unlocks the key it asks for, for my-mail's whole run or as the setting has it. The words are wiped.
+        /// Unlocks the key it asks for, for Asya Mail's whole run or as the setting has it. The words are wiped.
         #[qinvokable]
         fn unlock_key(
             self: Pin<&mut Reading>,
@@ -588,7 +588,7 @@ fn mark_read(target: Option<&ReadingTarget>, message: MessageId) {
         // The next key goes by it already.
         hub::acting_changed();
         send(Command::Mail(MailCommand::Do(ActionCommand::Act {
-            selection: my_mail_core::Selection::Messages(vec![message]),
+            selection: asya_mail_core::Selection::Messages(vec![message]),
             action: MailAction::Read(true),
         })));
         hub::ask_about_selection();
@@ -799,12 +799,10 @@ impl qobject::Reading {
                 Effect::ShowEvent(key, day) => calendar::show_event(key, Some(day)),
                 Effect::Write(account, to, subject) => {
                     // What is no address anybody could answer to is left out, and the user writes one.
-                    let to = to
-                        .address
-                        .as_str()
-                        .parse()
-                        .ok()
-                        .map(|address| my_mail_core::Recipient::new(to.name.as_str(), address));
+                    let to =
+                        to.address.as_str().parse().ok().map(|address| {
+                            asya_mail_core::Recipient::new(to.name.as_str(), address)
+                        });
                     compose::run(|desk| desk.write_to_one(account, to, subject, String::new()));
                 }
                 Effect::FetchAgain => hub::search(super::search::qobject::Search::fetch_again),

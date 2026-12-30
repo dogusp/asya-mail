@@ -2,11 +2,11 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ClaimedAddress, DisplayName, Folder, FolderId, FolderName, FolderRole, Mailbox,
     MessageId, MessageSummary, RemoteMessage, ServerId, Timestamp,
 };
-use my_mail_search::{
+use asya_mail_search::{
     Calendar, Field, Filter, Highlighter, Hit, LocalQuery, Places, Query, Snippet, Term,
 };
 use rusqlite::params;
@@ -364,7 +364,7 @@ impl Store {
 }
 
 /// The accounts and every folder of them.
-fn places(db: Db<'_>) -> Result<(Vec<my_mail_model::Account>, Vec<Folder>), StoreError> {
+fn places(db: Db<'_>) -> Result<(Vec<asya_mail_model::Account>, Vec<Folder>), StoreError> {
     let accounts = accounts::list(db.connection, db.path)?;
     let mut all = Vec::new();
     for account in &accounts {
@@ -385,7 +385,7 @@ fn local(db: Db<'_>, search: &MailQuery) -> Result<LocalQuery, StoreError> {
 /// The newest messages that match.
 fn find(db: Db<'_>, query: &LocalQuery, limit: u32) -> Result<Vec<MessageId>, StoreError> {
     shown(db, limit, |asked| {
-        my_mail_search::search(db.connection, query, None, asked)
+        asya_mail_search::search(db.connection, query, None, asked)
             .map_err(|error| problem(db.path, error))
     })
 }
@@ -465,7 +465,7 @@ fn locate(
 fn people(db: Db<'_>, search: &MailQuery, limit: usize) -> Result<Vec<FoundPerson>, StoreError> {
     // Each word on its own: they can be in any order, and some in the name, some in the address.
     let mut words = Vec::new();
-    let mut longest: Option<&my_mail_search::Text> = None;
+    let mut longest: Option<&asya_mail_search::Text> = None;
     for item in search
         .query
         .items()

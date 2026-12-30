@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A window's own buttons, as its system has them: the round ones on Linux (DESIGN §3.1), Windows' three (§3.45), and none on
 // a Mac, where the system draws its own at the other end (§3.46).

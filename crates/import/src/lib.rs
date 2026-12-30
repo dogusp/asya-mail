@@ -12,7 +12,7 @@
 //! | `.ics`, `.vcf` | calendars and contacts ([`items`]) |
 //! | Outlook (`.pst`) | read by a process of its own (`crates/pst-helper`) |
 //!
-//! 1. [`Source::open`] says whether my-mail knows the files.
+//! 1. [`Source::open`] says whether Asya Mail knows the files.
 //! 2. The first look ([`Source::look`]) goes through all of it once and hands over the folders and the messages as
 //!    it finds them ([`Found`]); an [`Overview`] adds them up. Nothing of it is kept here, however much it is: the
 //!    caller stores the [`Key`] of each message.
@@ -32,7 +32,7 @@
 //! ([`Account`]). What no source can see is not told: a message whose first line is destroyed in an mbox file is a part of
 //! the one before it, and a file that ends early between two lines looks like a shorter one.
 //!
-//! **Gmail's own labels are in the language of the account**, and only some of them are known. Where my-mail is not
+//! **Gmail's own labels are in the language of the account**, and only some of them are known. Where Asya Mail is not
 //! certain which label is deleted mail, it asks ([`Question`]); the answers go into [`Options::labels`], and the look is
 //! taken again.
 //!
@@ -56,13 +56,13 @@ mod tree;
 #[cfg_attr(not(feature = "test-helpers"), allow(unreachable_pub))] // `fuzzing` shows it.
 mod window;
 
+pub use asya_mail_pst::LossKind;
 pub use error::{OpenError, ReadError};
 pub use found::{
     Account, Aside, AskedLabel, Ended, Entry, Folder, FolderId, Found, Given, GivenItem, Key,
     Labels, LeftOut, Loss, Losses, Means, Message, Overview, ParseKeyError, Question, Role,
     ShelfFound, State, Step, Sum, What, Why,
 };
-pub use my_mail_pst::LossKind;
 pub use record::{Note, Record, Sign};
 pub use shelves::ItemNow;
 pub use source::{Kind, Look, Options, Source};

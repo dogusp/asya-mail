@@ -1,4 +1,4 @@
-//! Lists the licences of everything linked into my-mail, for `my_mail_core::licences()`.
+//! Lists the licences of everything linked into Asya Mail, for `asya_mail_core::licences()`.
 //!
 //! The packages are Cargo's own answer for this build's target: what the application depends on, without
 //! what only builds or tests it. The texts are the files each package ships. What is linked and is not a
@@ -14,10 +14,10 @@ use std::process::Command;
 
 use serde_json::Value;
 
-/// The packages that are the application: my-mail and the two programs beside it in every package.
-const APPLICATION: [&str; 3] = ["my-mail", "my-mail-pst-helper", "my-mail-seal-helper"];
+/// The packages that are the application: Asya Mail and the two programs beside it in every package.
+const APPLICATION: [&str; 3] = ["asya-mail", "asya-mail-pst-helper", "asya-mail-seal-helper"];
 /// Without it the last one is empty (`crates/seal-helper/Cargo.toml`).
-const FEATURES: &str = "my-mail-seal-helper/program";
+const FEATURES: &str = "asya-mail-seal-helper/program";
 
 type Failure = Box<dyn Error>;
 

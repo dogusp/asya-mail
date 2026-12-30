@@ -1,14 +1,14 @@
 //! What signs one account in: passwords, tokens, and the user's own client at Google.
 //!
 //! It is one text, kept in one entry of the credential store. An account of Microsoft has a refresh token and nothing
-//! else, and then the text is the token, as my-mail always wrote it. Everything else is JSON,
+//! else, and then the text is the token, as Asya Mail always wrote it. Everything else is JSON,
 //!
 //! ```json
-//! {"my_mail": 1, "password": "…", "password_for": "imap.example.org:993 ann", "outgoing_for": "smtp.example.org:465 ann"}
+//! {"asya_mail": 1, "password": "…", "password_for": "imap.example.org:993 ann", "outgoing_for": "smtp.example.org:465 ann"}
 //! ```
 //!
-//! where `my_mail` counts the versions of the form. A part this version does not know is kept and written back, so an
-//! older my-mail takes nothing away from a newer one. Only a change an older version could not live with raises the number;
+//! where `asya_mail` counts the versions of the form. A part this version does not know is kept and written back, so an
+//! older Asya Mail takes nothing away from a newer one. Only a change an older version could not live with raises the number;
 //! such a text is refused ([`CredentialStoreError::TooNew`]) and not written over.
 //!
 //! **A password belongs to the server it was given for.** It is kept with that server's name, port and login, and is given out
@@ -24,7 +24,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
-use my_mail_model::{DavServer, DavServers, MailServer, MailServers};
+use asya_mail_model::{DavServer, DavServers, MailServer, MailServers};
 use secrecy::zeroize::Zeroizing;
 use secrecy::{ExposeSecret as _, SecretString};
 use serde::Serialize;
@@ -64,7 +64,7 @@ pub struct AccountSecret {
     dav: BTreeMap<String, Option<SecretString>>,
     /// What signs in at the servers the account had, while they are being changed.
     before: Option<Box<AccountSecret>>,
-    /// Parts a newer my-mail wrote.
+    /// Parts a newer Asya Mail wrote.
     unknown: Map<String, Value>,
 }
 
@@ -86,7 +86,7 @@ impl fmt::Debug for AccountSecret {
 /// The form as it is written.
 #[derive(Serialize)]
 struct Written<'a> {
-    my_mail: u64,
+    asya_mail: u64,
     #[serde(skip_serializing_if = "Option::is_none")]
     refresh_token: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -264,7 +264,7 @@ impl AccountSecret {
         self
     }
 
-    /// Whether a change of the servers did not end: my-mail was stopped in the middle of it.
+    /// Whether a change of the servers did not end: Asya Mail was stopped in the middle of it.
     #[must_use]
     pub const fn is_unsettled(&self) -> bool {
         self.before.is_some()
@@ -308,7 +308,7 @@ impl AccountSecret {
     fn written(&self) -> Written<'_> {
         let client = self.google_client.as_ref();
         Written {
-            my_mail: VERSION,
+            asya_mail: VERSION,
             refresh_token: self.refresh.as_ref().map(RefreshToken::expose_secret),
             google_client_id: client.map(|client| client.id.as_str()),
             google_client_secret: shown(client.and_then(|client| client.secret.as_ref())),
@@ -359,7 +359,9 @@ impl AccountSecret {
         may_have_before: bool,
     ) -> Result<Self, CredentialStoreError> {
         const CORRUPT: CredentialStoreError = CredentialStoreError::Corrupt;
-        let version = parts.remove("my_mail").and_then(|version| version.as_u64());
+        let version = parts
+            .remove("asya_mail")
+            .and_then(|version| version.as_u64());
         match version {
             Some(0) | None => return Err(CORRUPT),
             Some(version) if version > VERSION => return Err(CredentialStoreError::TooNew),
@@ -414,7 +416,7 @@ impl AccountSecret {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{DavOrigin, Encryption, Origin};
+    use asya_mail_model::{DavOrigin, Encryption, Origin};
     use proptest::prelude::*;
 
     use super::*;
@@ -469,10 +471,11 @@ mod tests {
         let read = AccountSecret::from_text("M.C5_x").unwrap();
         assert_eq!(read.refresh.unwrap().expose_secret(), "M.C5_x");
         // One that looks like the other form is not taken for it.
-        let odd = AccountSecret::of_refresh_token(RefreshToken::new("{\"my_mail\":9}".to_owned()));
+        let odd =
+            AccountSecret::of_refresh_token(RefreshToken::new("{\"asya_mail\":9}".to_owned()));
         assert_eq!(
             again(&odd).refresh.unwrap().expose_secret(),
-            "{\"my_mail\":9}"
+            "{\"asya_mail\":9}"
         );
     }
 
@@ -532,7 +535,7 @@ mod tests {
             assert!(secret.for_outgoing(servers().incoming()).is_none());
         }
         // One that nobody knows the server of goes nowhere.
-        let lost = AccountSecret::from_text(r#"{"my_mail":1,"password":"p"}"#).unwrap();
+        let lost = AccountSecret::from_text(r#"{"asya_mail":1,"password":"p"}"#).unwrap();
         assert_eq!(both(&lost, &servers()), [None, None]);
         assert!(!lost.fits(&servers()));
     }
@@ -653,7 +656,7 @@ mod tests {
 
     #[test]
     fn what_a_newer_version_added_is_written_back() {
-        let text = r#"{"my_mail":1,"password":"p","passkey":{"a":[1]}}"#;
+        let text = r#"{"asya_mail":1,"password":"p","passkey":{"a":[1]}}"#;
         let mut secret = AccountSecret::from_text(text).unwrap();
         secret.password = Some("q".into());
         let written: Value = serde_json::from_str(&secret.to_text().unwrap()).unwrap();
@@ -671,19 +674,19 @@ mod tests {
     #[test]
     fn what_cannot_be_used_says_why() {
         for (text, is_new) in [
-            (r#"{"my_mail":2,"password":"p"}"#, true),
+            (r#"{"asya_mail":2,"password":"p"}"#, true),
             ("{", false),
             ("{}", false),
-            (r#"{"my_mail":1}"#, false),
-            (r#"{"my_mail":0,"password":"p"}"#, false),
-            (r#"{"my_mail":"1","password":"p"}"#, false),
-            (r#"{"my_mail":1,"password":7}"#, false),
-            (r#"{"my_mail":1,"password":"p","dav":7}"#, false),
-            (r#"{"my_mail":1,"password":"p","dav":{"x":7}}"#, false),
-            (r#"{"my_mail":1,"password":"p","before":{}}"#, false),
-            (r#"{"my_mail":1,"password":"p","before":7}"#, false),
+            (r#"{"asya_mail":1}"#, false),
+            (r#"{"asya_mail":0,"password":"p"}"#, false),
+            (r#"{"asya_mail":"1","password":"p"}"#, false),
+            (r#"{"asya_mail":1,"password":7}"#, false),
+            (r#"{"asya_mail":1,"password":"p","dav":7}"#, false),
+            (r#"{"asya_mail":1,"password":"p","dav":{"x":7}}"#, false),
+            (r#"{"asya_mail":1,"password":"p","before":{}}"#, false),
+            (r#"{"asya_mail":1,"password":"p","before":7}"#, false),
             (
-                r#"{"my_mail":1,"password":"p","before":{"my_mail":1,"password":"p","before":{"my_mail":1,"password":"p"}}}"#,
+                r#"{"asya_mail":1,"password":"p","before":{"asya_mail":1,"password":"p","before":{"asya_mail":1,"password":"p"}}}"#,
                 false,
             ),
         ] {

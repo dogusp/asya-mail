@@ -1,14 +1,14 @@
-//! What is ahead, as long as my-mail runs and whether the calendar is on the screen or not: the card, the reminders, "Join". What of it
+//! What is ahead, as long as Asya Mail runs and whether the calendar is on the screen or not: the card, the reminders, "Join". What of it
 //! follows from the events and the time is in [`super::super::ahead`].
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarId, Day, OccurrenceKey, OccurrenceTime, RemoteId, Timestamp,
 };
-use my_mail_provider::calendar::{CalendarError, DueReminders, Span};
-use my_mail_store::{StoreError, ViewSpan};
+use asya_mail_provider::calendar::{CalendarError, DueReminders, Span};
+use asya_mail_store::{StoreError, ViewSpan};
 use tokio::sync::mpsc;
 use tokio::time::Instant;
 
@@ -83,7 +83,7 @@ struct ToSend {
 pub(super) struct Ahead {
     events: Vec<Coming>,
     marks: Marks,
-    /// What was marked since my-mail started, whether the store took it or not.
+    /// What was marked since Asya Mail started, whether the store took it or not.
     marked: HashMap<(Key, OccurrenceTime), Mark>,
     not_here: Vec<CalendarId>,
     kept_at: BTreeMap<AccountId, Timestamp>,
@@ -210,7 +210,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         });
         let mut events: Vec<Coming> = stored.collect();
         for one in kept_events(&kept) {
-            let is_own = one.entry.answer == my_mail_store::CalendarAnswer::Organiser;
+            let is_own = one.entry.answer == asya_mail_store::CalendarAnswer::Organiser;
             let place = self.order.iter().position(|id| *id == one.id.account);
             let look = self.listed.main_look(one.id.account, place.unwrap_or(0));
             events.push(Coming::old(shown::old_row(&one, look, here), is_own));
@@ -333,7 +333,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
     }
 
     /// Marks a reminder here, for every copy of the event. It holds at once, also when the disk is full: then it is forgotten with the end of
-    /// my-mail.
+    /// Asya Mail.
     async fn mark(&mut self, one: &ToMark) {
         for key in &one.names {
             let id = (key.clone(), one.time);
@@ -416,7 +416,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
         }
     }
 
-    /// Sends what an account's server doesn't know yet. What fails is sent again with the next round, as long as my-mail runs: at worst
+    /// Sends what an account's server doesn't know yet. What fails is sent again with the next round, as long as Asya Mail runs: at worst
     /// another device reminds once more.
     fn send_reminders(&mut self, account: AccountId) {
         let Some(client) = self.client_of(account) else {
@@ -649,7 +649,7 @@ impl Ahead {
         self.again = true;
     }
 
-    /// The ids of occurrences are nowhere in the store: they are kept as long as my-mail runs.
+    /// The ids of occurrences are nowhere in the store: they are kept as long as Asya Mail runs.
     fn lay_names(&mut self) {
         let held = self.events.iter_mut().flat_map(|event| &mut event.held);
         for held in held.filter(|held| held.series.is_some()) {

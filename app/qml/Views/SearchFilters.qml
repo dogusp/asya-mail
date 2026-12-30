@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The filters over the results (DESIGN §3.16): From, Date and Folder open their choices, the others go on
 // and off; one that is set shows its value and is cleared with a click. They combine. Which there are,

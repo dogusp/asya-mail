@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A long plain text to read (DESIGN §3.21): `mono`, in a frame, scrolled with the pointer or the keys. It
 // can be selected and copied, and nothing in it is markup or a link.

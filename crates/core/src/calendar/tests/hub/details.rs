@@ -1,4 +1,4 @@
-use my_mail_model::{Reply, Timestamp};
+use asya_mail_model::{Reply, Timestamp};
 
 use super::acting::{Answer, *};
 use super::*;
@@ -49,7 +49,7 @@ pub(super) fn invitation(uid: &str, more: &str) -> String {
 pub(super) fn yes(key: Key) -> Act {
     Act::Answer {
         key,
-        reply: Reply::new(my_mail_model::Answer::Accepted),
+        reply: Reply::new(asya_mail_model::Answer::Accepted),
     }
 }
 
@@ -57,7 +57,7 @@ pub(super) fn yes(key: Key) -> Act {
 fn silently(which: Option<Which>) -> Agreed {
     Agreed {
         which,
-        tells: Some((my_mail_model::TellingChoice::Nobody, false)),
+        tells: Some((asya_mail_model::TellingChoice::Nobody, false)),
         ..Agreed::default()
     }
 }
@@ -85,7 +85,7 @@ async fn an_event_that_is_looked_at_is_told_again_when_it_changes() {
     // Only a link of a service that is known, and only by https, is one to join by.
     let linked = |url: &str| {
         let mut details = details.clone();
-        details.event.online = my_mail_model::Online::Link {
+        details.event.online = asya_mail_model::Online::Link {
             url: url.to_owned(),
             service: None,
         };
@@ -181,13 +181,13 @@ async fn an_invitation_is_answered() {
         )
     );
     for reply in [
-        Reply::new(my_mail_model::Answer::None),
+        Reply::new(asya_mail_model::Answer::None),
         Reply {
             proposes: Some((
                 Timestamp::from_unix_millis(0),
                 Timestamp::from_unix_millis(1),
             )),
-            ..Reply::new(my_mail_model::Answer::Accepted)
+            ..Reply::new(asya_mail_model::Answer::Accepted)
         },
     ] {
         let act = Act::Answer {
@@ -233,14 +233,14 @@ async fn the_first_answer_is_for_the_whole_series_and_a_later_one_is_asked_about
     let details = bench
         .details(1, |details| {
             details.saving == Saving::Saved
-                && details.event.answer == Some(my_mail_model::Answer::Accepted)
+                && details.event.answer == Some(asya_mail_model::Answer::Accepted)
         })
         .await;
     assert!(details.series.is_some());
 
     let no = Act::Answer {
         key: plan,
-        reply: Reply::new(my_mail_model::Answer::Declined),
+        reply: Reply::new(asya_mail_model::Answer::Declined),
     };
     let asked = bench.acts(&no, silently(None)).await;
     let Answer::Asks(Question::Which { one, later, .. }, false) = asked else {

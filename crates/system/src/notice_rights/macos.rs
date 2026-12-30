@@ -1,4 +1,4 @@
-//! macOS's answer. **Not tried yet**: it compiles, and never ran.
+//! macOS's answer.
 #![allow(unsafe_code)] // What the block is given is a pointer of Apple's.
 
 use std::ptr::NonNull;

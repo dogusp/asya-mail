@@ -171,7 +171,7 @@ pub(super) struct Form {
     pub(super) births: Births,
     /// 0 while it is coming. Of the others the highest is what the key is.
     pub(super) number: i64,
-    /// The run of my-mail that wrote it.
+    /// The run of Asya Mail that wrote it.
     pub(super) run: i64,
     /// When the key came.
     pub(super) added_at: i64,

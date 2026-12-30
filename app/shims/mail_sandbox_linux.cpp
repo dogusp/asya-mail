@@ -1,4 +1,4 @@
-#include "my-mail/shims/mail_sandbox.h"
+#include "asya-mail/shims/mail_sandbox.h"
 
 #include <cerrno>
 #include <csignal>
@@ -9,7 +9,7 @@
 
 // A user namespace of its own, with the right to give up the file system in it. In Flatpak the engine
 // asks Flatpak for a sandbox instead, which it always gets.
-bool mymail::trySandbox()
+bool asyamail::trySandbox()
 {
     if (access("/.flatpak-info", F_OK) == 0)
         return true;

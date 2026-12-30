@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A search filter (DESIGN §3.16): a 26 px pill, 12/500 `muted` in a 1 px `border`, with a chevron when
 // it opens choices. Set, it shows its value on `selection` with an `accent` outline and a × in its circle: a click

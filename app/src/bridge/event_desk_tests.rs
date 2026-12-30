@@ -1,8 +1,8 @@
 //! The desk of the forms: what the core hears of what is typed, and what the window shows. Now is Thursday 17 December 2026, 10:00; the
 //! meeting is on Wednesday the 16th, 11:00 to 12:00 in Berlin.
 
-use my_mail_core::AccountKind;
-use my_mail_core::calendar::{
+use asya_mail_core::AccountKind;
+use asya_mail_core::calendar::{
     CalendarRights, EventId, Keeping, LocalTime, Look, Offers, RepeatEnd, Shape, ShowAs,
 };
 
@@ -598,7 +598,7 @@ fn what_the_core_doesn_t_take_gets_the_keyboard_or_the_toast() {
     run.desk.stays(
         form,
         Some(Cannot::Unfinished(FormProblem::Repeats(
-            my_mail_core::calendar::RepeatProblem::StartsElsewhere,
+            asya_mail_core::calendar::RepeatProblem::StartsElsewhere,
         ))),
     );
     assert_eq!(run.effects(), [couldnt]);
@@ -635,8 +635,8 @@ fn a_change_elsewhere_is_told_over_what_stood_there() {
     assert_eq!(run.effects(), [], "a notice that comes says itself");
     let mut now = shown.says.clone();
     now.place = "Room 2".to_owned();
-    shown.elsewhere = Some(my_mail_core::calendar::Elsewhere {
-        fields: vec![my_mail_core::calendar::EventField::Place],
+    shown.elsewhere = Some(asya_mail_core::calendar::Elsewhere {
+        fields: vec![asya_mail_core::calendar::EventField::Place],
         now,
         at: calendar(NOW).now(),
     });
@@ -799,7 +799,7 @@ fn what_can_t_be_opened_is_named() {
     not_opened(&mut run, new, "“Lunch”");
 
     // What was written before is known by its number: from the core, and from the form that was closed.
-    let written = |id, title: &str| my_mail_core::calendar::WrittenEvent {
+    let written = |id, title: &str| asya_mail_core::calendar::WrittenEvent {
         id,
         account: AccountId::random(),
         calendar: None,
@@ -812,7 +812,7 @@ fn what_can_t_be_opened_is_named() {
         repeats: false,
         has_people: false,
         is_private: false,
-        at: my_mail_core::Timestamp::from_unix_millis(NOW),
+        at: asya_mail_core::Timestamp::from_unix_millis(NOW),
     };
     let all = CalendarEvent::Written(vec![written(3, "Dinner"), written(4, "Trip")]);
     assert!(run.desk.apply(&Event::Calendar(all)));

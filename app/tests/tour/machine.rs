@@ -82,17 +82,17 @@ pub(crate) struct Stage {
 impl Stage {
     /// The app with this mailbox. `None` where the machine is somebody's own.
     pub(crate) fn set(fill: impl FnOnce(&mut fake::State)) -> Option<Self> {
-        if std::env::var_os("MY_MAIL_THROWAWAY_MACHINE").is_none_or(|said| said != "yes") {
+        if std::env::var_os("ASYA_MAIL_THROWAWAY_MACHINE").is_none_or(|said| said != "yes") {
             eprintln!("skipped: this is not said to be a machine that is thrown away");
             return None;
         }
-        let data = my_mail_system::folders::data().unwrap();
+        let data = asya_mail_system::folders::data().unwrap();
         assert!(
             !data.exists(),
             "{} is there already: this test starts with nothing",
             data.display()
         );
-        let folder = std::env::var_os("MY_MAIL_TOUR_FOLDER").map_or_else(
+        let folder = std::env::var_os("ASYA_MAIL_TOUR_FOLDER").map_or_else(
             || Path::new(env!("CARGO_TARGET_TMPDIR")).join("tour"),
             PathBuf::from,
         );
@@ -112,12 +112,12 @@ impl Stage {
             fill(&mut mailbox);
         }
 
-        let program = std::env::var_os("MY_MAIL_TOUR_PROGRAM")
-            .unwrap_or_else(|| env!("CARGO_BIN_EXE_my-mail").into());
+        let program = std::env::var_os("ASYA_MAIL_TOUR_PROGRAM")
+            .unwrap_or_else(|| env!("CARGO_BIN_EXE_asya-mail").into());
         let mut child = Command::new(program)
-            .env("MY_MAIL_DEBUG", "1")
+            .env("ASYA_MAIL_DEBUG", "1")
             .env("QT_FORCE_STDERR_LOGGING", "1")
-            .env(my_mail::TEST_PLATFORM_VAR, graph.server().uri())
+            .env(asya_mail::TEST_PLATFORM_VAR, graph.server().uri())
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::piped())

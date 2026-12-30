@@ -1,10 +1,10 @@
 //! Text and JSON as Google sends them, cleaned before anything else sees them.
 
-use my_mail_ical::zone_named;
-use my_mail_model::{Timestamp, is_bidi_control};
+use asya_mail_ical::zone_named;
+use asya_mail_model::{Timestamp, is_bidi_control};
 use serde_json::{Map, Value};
 
-pub(crate) use my_mail_gmail::service::{identifier, one_line};
+pub(crate) use asya_mail_gmail::service::{identifier, one_line};
 
 /// The longest line kept, in characters.
 pub(crate) const MAX_LINE: usize = 1_024;
@@ -42,7 +42,7 @@ pub(crate) fn moment(text: &str) -> Option<jiff::Timestamp> {
     (text.len() <= 64).then(|| text.parse().ok()).flatten()
 }
 
-/// The same for the rest of my-mail.
+/// The same for the rest of Asya Mail.
 pub(crate) fn timestamp(value: Option<&Value>) -> Option<Timestamp> {
     moment(value?.as_str()?).map(|at| Timestamp::from_unix_millis(at.as_millisecond()))
 }

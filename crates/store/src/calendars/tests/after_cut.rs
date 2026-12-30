@@ -1,6 +1,6 @@
 //! The meetings that are named after a series was cut are found again.
 
-use my_mail_model::{Day, EventId, OccurrenceKey, Timestamp};
+use asya_mail_model::{Day, EventId, OccurrenceKey, Timestamp};
 
 use crate::FoundBy;
 

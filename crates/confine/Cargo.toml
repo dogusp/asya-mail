@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-confine"
-description = "A helper process without rights: started, talked to and ended by my-mail, for work on a stranger's bytes."
+name = "asya-mail-confine"
+description = "A helper process without rights: started, talked to and ended by asya-mail, for work on a stranger's bytes."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -36,7 +36,7 @@ rustix = { workspace = true, features = ["event", "fs", "mm", "param", "process"
 [target.'cfg(windows)'.dependencies]
 # Closing C's own standard handles. In the tree already.
 libc.workspace = true
-# The pipes of a helper, which don't block a thread of my-mail.
+# The pipes of a helper, which don't block a thread of Asya Mail.
 tokio = { workspace = true, features = ["net"] }
 # Containers, tokens, jobs and the process itself: no maintained crate has them behind safe functions. By Microsoft, only
 # declarations, in the tree already. MIT or Apache-2.0.
@@ -62,7 +62,7 @@ fuzzing = []
 test-helpers = []
 
 [dev-dependencies]
-my-mail-confine = { path = ".", features = ["fuzzing", "test-helpers"] }
+asya-mail-confine = { path = ".", features = ["fuzzing", "test-helpers"] }
 proptest.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["fs", "rt-multi-thread", "test-util"] }
@@ -85,7 +85,7 @@ required-features = ["test-helpers"]
 test = false
 doc = false
 
-# It stands in for my-mail, so that a test can kill it.
+# It stands in for Asya Mail, so that a test can kill it.
 [[bin]]
 name = "confine-test-app"
 path = "tests/helpers/app.rs"

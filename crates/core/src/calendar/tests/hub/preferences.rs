@@ -1,6 +1,6 @@
 //! What counts for the user's week, what new events have by themselves, and the search: the page, the desktop and the mailboxes.
 
-use my_mail_model::{AttendeeKind, EventTime, Invitee, OccurrenceTime, Weekday, Weekdays};
+use asya_mail_model::{AttendeeKind, EventTime, Invitee, OccurrenceTime, Weekday, Weekdays};
 
 use super::*;
 use crate::calendar::{

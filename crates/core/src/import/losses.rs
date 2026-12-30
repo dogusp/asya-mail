@@ -4,14 +4,14 @@
 use std::io::{self, Write};
 use std::path::Path;
 
+use asya_mail_discover::Provider;
+use asya_mail_import::items::{ItemLoss, ItemLossKind};
+use asya_mail_import::{Aside, LeftOut, LossKind, Record, Sign, What, Why};
+use asya_mail_model::{Account, AccountKind, FolderName, Identity, Timestamp, is_bidi_control};
+use asya_mail_provider::calendar::EventLoss;
+use asya_mail_store::{FileText, ImportId, ImportThing, LossAbout, LossToAdd, Store, StoreError};
+use asya_mail_system::private::{self, Readers};
 use jiff::tz::TimeZone;
-use my_mail_discover::Provider;
-use my_mail_import::items::{ItemLoss, ItemLossKind};
-use my_mail_import::{Aside, LeftOut, LossKind, Record, Sign, What, Why};
-use my_mail_model::{Account, AccountKind, FolderName, Identity, Timestamp, is_bidi_control};
-use my_mail_provider::calendar::EventLoss;
-use my_mail_store::{FileText, ImportId, ImportThing, LossAbout, LossToAdd, Store, StoreError};
-use my_mail_system::private::{self, Readers};
 
 use crate::reading::FileProblem;
 
@@ -34,7 +34,7 @@ macro_rules! kinds {
                 match self { $(Self::$kind => $code,)+ }
             }
 
-            /// What a newer my-mail stored is [`Something`](Self::Something) here.
+            /// What a newer Asya Mail stored is [`Something`](Self::Something) here.
             pub(crate) fn from_code(code: &str) -> Self {
                 match code { $($code => Self::$kind,)+ _ => Self::Something }
             }
@@ -640,7 +640,7 @@ fn more_missing(more: u64) -> String {
 
 fn write(to: &Path, text: &str) -> io::Result<()> {
     let folder = to.parent().ok_or(io::ErrorKind::NotFound)?;
-    let beside = folder.join(format!(".my-mail-{}.part", uuid::Uuid::new_v4().simple()));
+    let beside = folder.join(format!(".asya-mail-{}.part", uuid::Uuid::new_v4().simple()));
     let mut options = std::fs::OpenOptions::new();
     options.write(true).create_new(true);
     let mut file = private::open(&beside, &mut options, Readers::AsUsual)?;

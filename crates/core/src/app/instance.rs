@@ -1,4 +1,4 @@
-//! One my-mail at a time: another start hands over what it was started with to the running one, and ends.
+//! One Asya Mail at a time: another start hands over what it was started with to the running one, and ends.
 //!
 //! - On Linux ([`dbus`]) the running one owns a name on the session bus.
 //! - On Windows (`pipe`) it has a named pipe that this user alone can open.

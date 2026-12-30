@@ -5,11 +5,11 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Asks, CalendarCommand, CalendarEvent, Decision, Deed, Goes, ItemChangeId, ListAct, ListAnswer,
     ListCannot, ListedCalendar, Removal, SWATCHES, Stands, ToldGuests, WaitingChange,
 };
-use my_mail_core::{AccountId, AccountSummary, CATEGORY_COLOURS, CalendarId, Command, Event};
+use asya_mail_core::{AccountId, AccountSummary, CATEGORY_COLOURS, CalendarId, Command, Event};
 
 use super::actions_text::not_done;
 use super::calendar_change_text::provider as server;

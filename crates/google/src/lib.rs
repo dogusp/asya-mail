@@ -1,7 +1,7 @@
-//! Google's calendar (Calendar API v3) and contacts (People API v1) for my-mail, for one account at a time.
+//! Google's calendar (Calendar API v3) and contacts (People API v1) for Asya Mail, for one account at a time.
 //!
 //! The sign-in, the tokens and the whole transport are those of `crates/gmail`
-//! ([`my_mail_gmail::sign_in::GoogleSession`], [`my_mail_gmail::service`]); what an event and a contact are
+//! ([`asya_mail_gmail::sign_in::GoogleSession`], [`asya_mail_gmail::service`]); what an event and a contact are
 //! made of, and the counting of series, is `crates/ical`'s. This crate knows what Google's two services say
 //! and how they are changed:
 //!
@@ -12,7 +12,7 @@
 //!
 //! **Nothing is written over.** Every change is made on what is there now: the event or person is read again,
 //! compared with what the user saw, and written only on condition that it is still that version. What
-//! my-mail does not understand is kept as Google sent it and never sent changed.
+//! Asya Mail does not understand is kept as Google sent it and never sent changed.
 //!
 //! **Nobody is told without being asked for.** Whatever can send mail to people takes a [`Tell`].
 //!
@@ -36,6 +36,7 @@ mod ids;
 mod scope;
 mod text;
 
+pub use asya_mail_gmail::ErrorKind;
 pub use calendar::{
     AttachedFile, Busy, Calendar, CalendarAbilities, CalendarColour, CalendarRights, Calendars,
     ChangeOutcome, CutLosses, CutOutcome, EventChange, EventChanges, EventDraft, EventKind,
@@ -52,5 +53,4 @@ pub use contacts::{
 };
 pub use error::{GoogleError, Service};
 pub use ids::{CalendarId, ContactId, ContactName, Cursor, EventId, GroupId};
-pub use my_mail_gmail::ErrorKind;
 pub use scope::Feature;

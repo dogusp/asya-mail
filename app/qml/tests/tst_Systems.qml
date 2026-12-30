@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The windows as Windows (DESIGN §3.45) and macOS (§3.46) have them. The system's own part is a stand-in here.

@@ -1,10 +1,10 @@
-//! An encrypted draft at the server of its account, whichever that is: nobody there can read it, my-mail opens it again wherever the key
+//! An encrypted draft at the server of its account, whichever that is: nobody there can read it, Asya Mail opens it again wherever the key
 //! is, and whatever goes wrong it is there once.
 
-use my_mail_compose::FailureReason;
-use my_mail_graph::LARGEST_WHOLE;
-use my_mail_model::MessageId;
-use my_mail_store::{DraftCopyState, DraftRow, Protection};
+use asya_mail_compose::FailureReason;
+use asya_mail_graph::LARGEST_WHOLE;
+use asya_mail_model::MessageId;
+use asya_mail_store::{DraftCopyState, DraftRow, Protection};
 
 use super::super::*;
 use super::drafts_there::{Hand, MORE, is_asked};
@@ -60,7 +60,7 @@ impl<W: World> Hand<W> {
         self.bench.stop().await;
         self.bench
             .execute("PRAGMA foreign_keys = ON; DELETE FROM drafts;");
-        assert_eq!(self.rows().await, [] as [my_mail_store::DraftRow; 0]);
+        assert_eq!(self.rows().await, [] as [asya_mail_store::DraftRow; 0]);
         self.bench.start();
         self.world.folders(&self.bench).await;
         let account = self.bench.account();
@@ -198,7 +198,7 @@ async fn without_the_key_it_stays_closed<W: World>() {
     });
     // It is ours, so nobody is told of another program.
     assert_ne!(why.await, crate::ProblemReason::EncryptedElsewhere);
-    assert_eq!(hand.rows().await, [] as [my_mail_store::DraftRow; 0]);
+    assert_eq!(hand.rows().await, [] as [asya_mail_store::DraftRow; 0]);
     assert_eq!(hand.world.drafts()[0].internet_id, mail.internet_id);
     hand.bench.locks.with(&[SAM, PAUL]);
     let (_, content) = hand.bench.open(start).await;
@@ -316,7 +316,7 @@ async fn it_follows_the_switch<W: World>() {
     // Until the text is encrypted, what is here stays as it was.
     let is_encrypted = async || {
         let row = hand.bench.store.draft(draft).await.unwrap().unwrap();
-        row.protection == my_mail_store::Protection::Encrypted
+        row.protection == asya_mail_store::Protection::Encrypted
     };
     hand.bench.until("it is encrypted here", is_encrypted).await;
     keeps(&hand.bench, draft, WORDS).await;
@@ -572,7 +572,7 @@ async fn one_for_our_key_that_another_program_wrote_is_not_taken_over() {
         _ => None,
     });
     assert_eq!(why.await, crate::ProblemReason::EncryptedElsewhere);
-    assert_eq!(hand.rows().await, [] as [my_mail_store::DraftRow; 0]);
+    assert_eq!(hand.rows().await, [] as [asya_mail_store::DraftRow; 0]);
     assert_eq!(hand.closed(&[WORDS]).await.id, there.id);
     hand.bench.stop().await;
 }

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Beside the arrow back of a message that stands in the list's place (DESIGN §3.1): the name of what one goes
 // back to, and a line before the message's own buttons. Without a name there is none, nor where only its first

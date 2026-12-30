@@ -12,11 +12,11 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-use my_mail_core::keys::{
+use asya_mail_core::keys::{
     AskPassphrase, DamagedFile, KeyFacts, KeyKind, KeyReminder, KeyRow, KeyState, KeyTrouble,
     KeysCommand, KeysDone, KeysEvent, KeysPage, KeysTask, KeysWork, OwnKeyId, passphrase_trouble,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, Chosen, Command, DisplayName, Event, FileChoice, InsideEncrypted, ParentWindow,
     SafeFileName, SearchCommand, SearchEvent, TypedPassword, address_key,
 };
@@ -260,7 +260,7 @@ impl KeysView {
         }
     }
 
-    /// A step about a key that another my-mail removed.
+    /// A step about a key that another Asya Mail removed.
     fn leave_what_is_gone(&mut self) {
         let key = match self.piece.step() {
             Some(
@@ -405,7 +405,7 @@ impl KeysView {
         keys: &[OwnKeyId],
         before: &[OwnKeyId],
         not_taken: &[KeyTrouble],
-        left: &[my_mail_core::keys::LeftOut],
+        left: &[asya_mail_core::keys::LeftOut],
     ) {
         let all: Vec<OwnKeyId> = keys.iter().chain(before).copied().collect();
         let mut said = left_out(left, !all.is_empty());
@@ -495,7 +495,7 @@ impl KeysView {
             KeysWork::Publish(_) | KeysWork::Choose(_) => {
                 self.tell(trouble(why, Asked::Key));
             }
-            // Nobody asked for it, so nobody can try it again: my-mail does.
+            // Nobody asked for it, so nobody can try it again: Asya Mail does.
             KeysWork::Upkeep => self.tell(match why {
                 KeyTrouble::Failed => NOT_HERE.to_owned(),
                 why => trouble(why, Asked::Key),

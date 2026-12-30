@@ -5,11 +5,11 @@
 
 mod common;
 
-use common::{at, file, files};
-use my_mail_ical::{
+use asya_mail_ical::{
     CardDate, CardVersion, Chat, Contact, Email, Label, Member, Name, Page, PartialDate, Phone,
     PostalAddress, ReadError,
 };
+use common::{at, file, files};
 
 fn cards(name: &str) -> Vec<Contact> {
     Contact::read_all(&file(&format!("cards/{name}"))).unwrap()

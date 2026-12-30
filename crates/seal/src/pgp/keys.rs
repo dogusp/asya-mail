@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_confine::Secret;
+use asya_mail_confine::Secret;
 use serde::{Deserialize, Serialize};
 use sha1::Sha1;
 use sha2::{Digest as _, Sha256};

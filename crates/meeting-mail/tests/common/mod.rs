@@ -1,15 +1,15 @@
 //! What the tests share: a meeting, its people, and the way of a mail from one to the other.
 #![allow(dead_code, reason = "not every test uses all of it")]
 
-use jiff::Timestamp;
-use jiff::tz::TimeZone;
-use my_mail_compose::Recipient;
-use my_mail_ical::{
+use asya_mail_compose::Recipient;
+use asya_mail_ical::{
     Address, Answer, Attendee, CalendarTime, Event, InMail, InstanceId, Known, Message, Organizer,
     Parties, Rule, Series, Update, Verdict, zone_named,
 };
-use my_mail_meeting_mail::{MeetingMail, Organiser};
-use my_mail_mime::{Mime, Seed, SentTime, WriteOptions};
+use asya_mail_meeting_mail::{MeetingMail, Organiser};
+use asya_mail_mime::{Mime, Seed, SentTime, WriteOptions};
+use jiff::Timestamp;
+use jiff::tz::TimeZone;
 
 pub(crate) const ALEX: &str = "alex@example.com";
 pub(crate) const LENA: &str = "lena@example.org";
@@ -98,7 +98,7 @@ pub(crate) fn to(mail: &MeetingMail) -> Vec<&str> {
 
 /// Sends it, and reads what arrives.
 pub(crate) fn arrived(mail: &MeetingMail) -> (String, Message) {
-    let date = SentTime::new(my_mail_model::Timestamp::from_unix_millis(0), 60);
+    let date = SentTime::new(asya_mail_model::Timestamp::from_unix_millis(0), 60);
     let outgoing = mail.outgoing(date, Seed::from_bytes([7; 32]));
     let mut bytes = Vec::new();
     outgoing

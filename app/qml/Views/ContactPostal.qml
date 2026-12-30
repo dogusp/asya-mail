@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A postal address of a contact being written (DESIGN §3.37): its parts as the core names and orders them, its kind, and a × to take
 // it away.

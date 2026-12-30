@@ -2,7 +2,7 @@
 //! applications, through the freedesktop `OpenURI` portal
 //! (`org.freedesktop.portal.OpenURI`), which every desktop that follows the freedesktop standards
 //! offers, inside Flatpak and outside. The app starts no process: the portal opens the user's
-//! default browser, and the browser inherits nothing from my-mail (ARCHITECTURE §7).
+//! default browser, and the browser inherits nothing from Asya Mail (ARCHITECTURE §7).
 //!
 //! The portal answers through a request object: the call returns its path, and the outcome comes
 //! as that object's `Response` signal (0 done, 1 the user cancelled the desktop's question, 2
@@ -77,7 +77,7 @@ impl From<zbus::Error> for BrowserError {
 fn handle_token() -> String {
     static NEXT: AtomicU64 = AtomicU64::new(0);
     format!(
-        "my_mail_{}_{}",
+        "asya_mail_{}_{}",
         std::process::id(),
         NEXT.fetch_add(1, Ordering::Relaxed)
     )
@@ -442,8 +442,8 @@ pub(crate) mod tests {
     #[test]
     fn request_paths_follow_the_portal_convention() {
         assert_eq!(
-            request_path(":1.42", "my_mail_7_0"),
-            "/org/freedesktop/portal/desktop/request/1_42/my_mail_7_0"
+            request_path(":1.42", "asya_mail_7_0"),
+            "/org/freedesktop/portal/desktop/request/1_42/asya_mail_7_0"
         );
     }
 

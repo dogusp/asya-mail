@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A text button (DESIGN §3.3 `tx`): 32 tall, no fill or outline, 14/500 text in `accent`. Under
 // the pointer it gets the `hover` overlay and its text turns `accentHover`. `tone` gives the

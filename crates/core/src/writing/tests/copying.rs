@@ -3,9 +3,9 @@
 
 use std::time::Duration;
 
-use my_mail_model::SentCopy as Keeper;
-use my_mail_store::{CopyState, SentCopies};
-use my_mail_sync::Connectivity;
+use asya_mail_model::SentCopy as Keeper;
+use asya_mail_store::{CopyState, SentCopies};
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::handing::{Hand, LONG, MOMENT, WORDS};
@@ -193,7 +193,7 @@ async fn an_upload_without_an_answer_is_not_made_twice() {
     }
 }
 
-/// my-mail ends before the upload, in the middle of it or right after: the next start goes on, and nobody hears of it again.
+/// Asya Mail ends before the upload, in the middle of it or right after: the next start goes on, and nobody hears of it again.
 #[tokio::test]
 async fn after_a_crash_the_copy_goes_on() {
     for is_after in [false, true] {
@@ -220,7 +220,7 @@ async fn after_a_crash_the_copy_goes_on() {
     }
 }
 
-/// my-mail ends right after the upload, and the server's search does not know yet what came: it is found among the newest.
+/// Asya Mail ends right after the upload, and the server's search does not know yet what came: it is found among the newest.
 #[tokio::test]
 async fn a_search_that_lags_makes_no_second_copy() {
     let mut hand = Hand::unsaved_at(Keeps::Nothing, |_| ()).await;
@@ -244,7 +244,7 @@ async fn a_search_that_lags_makes_no_second_copy() {
     hand.bench.stop().await;
 }
 
-/// my-mail ends without waiting for it, and what was sent is not in the outbox meanwhile.
+/// Asya Mail ends without waiting for it, and what was sent is not in the outbox meanwhile.
 #[tokio::test]
 async fn ending_does_not_wait_for_a_copy() {
     let mut hand = Hand::unsaved_at(Keeps::Nothing, |config| {

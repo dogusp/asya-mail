@@ -13,7 +13,7 @@
 //! A change ends when the server has the value: it answered, or a page or a question showed it. A
 //! change taken back before it was sent is measured against the shadow, found done, and never sent.
 //! Between sending and the answer the shadow is **unsure**: the server may or may not have the
-//! change, so nothing cancels out, and if the answer never comes (the network went, my-mail
+//! change, so nothing cancels out, and if the answer never comes (the network went, Asya Mail
 //! stopped) the message is asked for before anything about it is sent again.
 //!
 //! **Where it is.** A message moved here from A to B is shown in B while the server has it in A. A page of

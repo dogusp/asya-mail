@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::{Map, Value, json};
 
 use super::card::{ContactCard, ContactField, compared, own_entries};
@@ -11,7 +11,7 @@ use crate::ids::{ContactId, ContactName, GroupId};
 use crate::text::timestamp;
 
 /// The word of ours beside a contact.
-pub(super) const OUR_KEY: &str = "my-mail";
+pub(super) const OUR_KEY: &str = "asya-mail";
 
 /// A contact. `Debug` shows neither names nor addresses.
 #[derive(Clone, PartialEq)]
@@ -30,7 +30,7 @@ pub struct ContactRecord {
     pub in_part: Vec<ContactField>,
     /// The groups it is in, [`GroupId::my_contacts`] among them.
     pub groups: Vec<GroupId>,
-    /// The name my-mail gave it when it was made.
+    /// The name Asya Mail gave it when it was made.
     pub made_as: Option<ContactName>,
     /// When it last changed.
     pub modified_at: Option<Timestamp>,
@@ -252,7 +252,7 @@ mod tests {
             "metadata": {"sources": sources, "previousResourceNames": ["people/c0", 7]},
             "names": [{"givenName": "Lena"}],
             "memberships": [{"contactGroupMembership": {"contactGroupResourceName": "contactGroups/starred"}}, {"domainMembership": {"inViewerDomain": true}}],
-            "clientData": [{"key": "other", "value": "x"}, {"key": "my-mail", "value": "abc"}]
+            "clientData": [{"key": "other", "value": "x"}, {"key": "asya-mail", "value": "abc"}]
         });
         let Entry::Contact(contact) = parse(person, true) else {
             panic!("a contact");

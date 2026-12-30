@@ -8,7 +8,7 @@ pub(crate) const PBKDF2: &[u8] = &[0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x0
 /// The most rounds from a passphrase to a key: some seconds.
 const ROUNDS: u32 = 10_000_000;
 
-/// Whether the key can be opened in some seconds, in the one form my-mail writes (PBES2 with PBKDF2). The number of
+/// Whether the key can be opened in some seconds, in the one form Asya Mail writes (PBES2 with PBKDF2). The number of
 /// rounds is in the file, and one with two thousand million would keep a processor busy for a quarter of an hour.
 ///
 /// # Errors

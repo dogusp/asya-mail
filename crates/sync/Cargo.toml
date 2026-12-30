@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-sync"
-description = "my-mail's sync engine: keeps an account's folders and message lists in the local store current with the server."
+name = "asya-mail-sync"
+description = "asya-mail's sync engine: keeps an account's folders and message lists in the local store current with the server."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -14,14 +14,14 @@ futures-util = { workspace = true, features = ["alloc"] }
 # The jitter of the back-off comes from the operating system's random numbers.
 getrandom = { workspace = true, features = ["std"] }
 # Only for the access tokens a client asks for.
-my-mail-gmail.workspace = true
-my-mail-graph.workspace = true
+asya-mail-gmail.workspace = true
+asya-mail-graph.workspace = true
 # The types both sides are mapped onto.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # The server, whichever it is.
-my-mail-provider.workspace = true
+asya-mail-provider.workspace = true
 # Where everything is kept, with the cursor of every sync.
-my-mail-store.workspace = true
+asya-mail-store.workspace = true
 # What is still to be done after a change is stored as text.
 serde = { workspace = true, features = ["derive"] }
 thiserror.workspace = true
@@ -34,21 +34,21 @@ tracing.workspace = true
 # The fake Graph takes files as Graph does.
 base64.workspace = true
 # The fake token source hands out auth's access tokens; the live tests sign in with it.
-my-mail-auth.workspace = true
+asya-mail-auth.workspace = true
 # The calendars' engine at a made-up server of one's own, and at a made-up Google.
-my-mail-dav = { workspace = true, features = ["test-endpoints"] }
-my-mail-google = { workspace = true, features = ["test-endpoints"] }
+asya-mail-dav = { workspace = true, features = ["test-endpoints"] }
+asya-mail-google = { workspace = true, features = ["test-endpoints"] }
 # The engine at a made-up Gmail.
-my-mail-gmail = { workspace = true, features = ["test-endpoints"] }
+asya-mail-gmail = { workspace = true, features = ["test-endpoints"] }
 # The tests' Microsoft Graph is a fake one on this computer.
-my-mail-graph = { workspace = true, features = ["test-endpoints"] }
+asya-mail-graph = { workspace = true, features = ["test-endpoints"] }
 # The day a search counts from.
 jiff = { version = "1.1.1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo", "tz-fat"] }
 # What only a mail server says, for how it is sorted, and the engine at one.
-my-mail-imap = { workspace = true, features = ["test-endpoints"] }
-my-mail-net.workspace = true
+asya-mail-imap = { workspace = true, features = ["test-endpoints"] }
+asya-mail-net.workspace = true
 # A search at a real server.
-my-mail-search.workspace = true
+asya-mail-search.workspace = true
 proptest.workspace = true
 # The live tests create and delete their own messages.
 reqwest = { workspace = true, features = ["rustls"] }

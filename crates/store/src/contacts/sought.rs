@@ -1,7 +1,7 @@
 //! Who was to join or leave a group and wasn't there under the id that was named. Google gives a contact another id when it likes, and its
 //! list says so only later: once it does, the same is asked for again under the new one.
 
-use my_mail_model::{AccountId, ContactCall, ContactWork, GroupKey, Member, RemoteId, Timestamp};
+use asya_mail_model::{AccountId, ContactCall, ContactWork, GroupKey, Member, RemoteId, Timestamp};
 use rusqlite::params;
 
 use super::news::KNOWN_DELETED;

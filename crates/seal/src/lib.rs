@@ -1,12 +1,12 @@
-//! Signed and encrypted mail, S/MIME and OpenPGP, as far as my-mail itself has to do with it: everything but
+//! Signed and encrypted mail, S/MIME and OpenPGP, as far as Asya Mail itself has to do with it: everything but
 //! computing.
 //!
-//! What computes is a program of its own without rights, `my-mail-seal` (`crates/seal-helper`), and this crate
+//! What computes is a program of its own without rights, `asya-mail-seal` (`crates/seal-helper`), and this crate
 //! links no cryptography. It has six parts:
 //!
 //! | | |
 //! | --- | --- |
-//! | [`pgp`] | Reads the outside of OpenPGP strictly and writes it anew. For S/MIME that is `my-mail-cms-envelope` |
+//! | [`pgp`] | Reads the outside of OpenPGP strictly and writes it anew. For S/MIME that is `asya-mail-cms-envelope` |
 //! | [`Seals`] | Asks the helper: a new process for each step |
 //! | [`own`] | Our own keys: made, brought in, renewed, taken back, backed up |
 //! | [`passphrase`] | Those that are easy to guess |

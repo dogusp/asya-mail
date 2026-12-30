@@ -1,4 +1,4 @@
-//! What is to be said before the interface is there. The core starts first and reads what was left when my-mail ended, and nobody hears
+//! What is to be said before the interface is there. The core starts first and reads what was left when Asya Mail ended, and nobody hears
 //! an event that comes before its listener: the toasts of that moment would be gone.
 //!
 //! So every [`Notice`](super::Notice) waits until whoever shows them says so ([`WritingCommand::Listen`](super::WritingCommand::Listen)),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the files the tests of my-mail-ical compare its counting with.
+"""Writes the files the tests of asya-mail-ical compare its counting with.
 
     python3 make.py rules [count] [seed] > rules.txt     needs python3-dateutil
     python3 make.py zones [count] [seed] > zones.txt     needs nothing but Python's own zoneinfo

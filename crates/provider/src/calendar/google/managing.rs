@@ -1,8 +1,8 @@
 //! The user's own calendars at Google. The name is the calendar's, for everybody; the colour is the user's own.
 
-use my_mail_gmail::AccessTokens;
-use my_mail_google::{Calendar, CalendarColour, CalendarId};
-use my_mail_model::{CalendarOutcome, RemoteId, Rgb};
+use asya_mail_gmail::AccessTokens;
+use asya_mail_google::{Calendar, CalendarColour, CalendarId};
+use asya_mail_model::{CalendarOutcome, RemoteId, Rgb};
 
 use super::{Google, calendar, calendar_id};
 use crate::calendar::Attempt;

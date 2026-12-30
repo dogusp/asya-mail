@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The heading of a group of menu items ("Sort by"): 12/500 `muted`, lined up with the items'
 // check marks. The keys pass over it. (Not a T.MenuSeparator: Qt hides one that starts a menu.)

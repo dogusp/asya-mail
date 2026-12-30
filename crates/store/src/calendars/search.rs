@@ -1,10 +1,10 @@
 //! Finding events by their words. What is **shown** is indexed, so a change that waits is found at once; it is indexed a little
 //! later than it is written, as cleaning a description takes time.
 
-use my_mail_model::{
+use asya_mail_model::{
     CalendarId, Day, Description, EventId, OccurrenceKey, OccurrenceTime, Subject, Timestamp,
 };
-use my_mail_search::fold;
+use asya_mail_search::fold;
 use rusqlite::params;
 
 use super::rows::{self, DAY, EventRow};
@@ -204,7 +204,7 @@ pub(crate) fn index_missing(db: Db<'_>) -> Result<usize, StoreError> {
 /// any.
 pub(crate) fn tidy(db: Db<'_>, pages: u16) -> Result<bool, StoreError> {
     let before = db.connection.total_changes();
-    // As `my_mail_search::tidy`: negative also begins a merge, and fewer than two changes say that nothing was left.
+    // As `asya_mail_search::tidy`: negative also begins a merge, and fewer than two changes say that nothing was left.
     db.run(
         "INSERT INTO event_index (event_index, rank) VALUES ('merge', ?1)",
         [-i64::from(pages)],
@@ -258,7 +258,7 @@ fn words_of(db: Db<'_>, rows: Vec<(i64, i64)>) -> Result<Vec<Words>, StoreError>
 pub(super) fn as_shown(
     db: Db<'_>,
     row: &EventRow,
-) -> Result<Option<my_mail_model::EventRecord>, StoreError> {
+) -> Result<Option<asya_mail_model::EventRecord>, StoreError> {
     let Some(calendar) = rows::calendar(db, row.calendar)? else {
         return Ok(None);
     };
@@ -310,7 +310,7 @@ fn query(text: &str) -> Option<String> {
 /// An occurrence as it is found: event, which, calendar, title, when.
 type Hit = (i64, String, i64, String, (bool, i64, i64));
 
-/// The events with somebody who has one of these addresses ([`my_mail_model::ClaimedAddress::key`]), in the calendars that are shown.
+/// The events with somebody who has one of these addresses ([`asya_mail_model::ClaimedAddress::key`]), in the calendars that are shown.
 pub(crate) fn events_with(
     db: Db<'_>,
     keys: &[String],

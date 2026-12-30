@@ -1,4 +1,4 @@
-//! OpenPGP, with Sequoia. What it gets was read and written anew by `my_mail_seal::pgp`.
+//! OpenPGP, with Sequoia. What it gets was read and written anew by `asya_mail_seal::pgp`.
 
 mod check;
 mod keys;
@@ -12,7 +12,7 @@ pub(crate) use open::{open, unlock};
 pub(crate) use own::{change, make, take};
 pub(crate) use seal::{seal, sign};
 
-use my_mail_seal::pgp::Cipher;
+use asya_mail_seal::pgp::Cipher;
 use sequoia_openpgp::policy::StandardPolicy;
 use sequoia_openpgp::types::{HashAlgorithm, SymmetricAlgorithm};
 
@@ -29,7 +29,7 @@ pub(crate) fn has_random_numbers() -> bool {
 }
 
 /// What is accepted from others. Sequoia's own rules, with the date after which each weak thing no longer counts, but for
-/// one: a message with an old cipher can still be opened, as my-mail says that it is old.
+/// one: a message with an old cipher can still be opened, as Asya Mail says that it is old.
 fn policy() -> StandardPolicy<'static> {
     let mut policy = StandardPolicy::new();
     for number in 0..=u8::MAX {

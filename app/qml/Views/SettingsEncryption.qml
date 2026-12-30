@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → Encryption (DESIGN §3.41): the key of each account, and when its passphrase is asked for. What is done with a key
 // opens over it (KeyDialog). Everything said here is the core's (`KeyPage`, ARCHITECTURE §9.18).

@@ -1,5 +1,5 @@
-use my_mail_core::writing::AccountSignatures;
-use my_mail_core::{AccountKind, AccountSummary, Picture, Problem, ProblemReason};
+use asya_mail_core::writing::AccountSignatures;
+use asya_mail_core::{AccountKind, AccountSummary, Picture, Problem, ProblemReason};
 
 use super::super::mail_data::tests::account;
 use super::super::part_missing::SENTENCE;

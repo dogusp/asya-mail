@@ -4,12 +4,12 @@
 use std::fmt::Write as _;
 use std::path::Path;
 
-use my_mail_core::{SettingChange, Settings, SpellingLanguages};
-use my_mail_spell::{Choice, Languages, MOST_LANGUAGES};
+use asya_mail_core::{SettingChange, Settings, SpellingLanguages};
+use asya_mail_spell::{Choice, Languages, MOST_LANGUAGES};
 
 use super::values::Switches;
 
-/// The words of the first row, which leaves the choice to my-mail.
+/// The words of the first row, which leaves the choice to Asya Mail.
 const DESKTOP: &str = "The languages of my desktop";
 
 /// What the object shows.
@@ -116,7 +116,7 @@ impl SpellingView {
         self.languages = languages;
     }
 
-    /// The row at `index` is chosen: the first leaves it to my-mail, another turns its language on
+    /// The row at `index` is chosen: the first leaves it to Asya Mail, another turns its language on
     /// or off.
     pub(crate) fn choose(&self, index: i32) -> Option<SettingChange> {
         let index = usize::try_from(index).ok()?;

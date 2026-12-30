@@ -1,9 +1,9 @@
 //! The panel "Add people…" of a group (DESIGN §3.38): who could be in it, with a box each. Plain Rust, tested without Qt.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     ContactGroupId, ContactId, ContactRow, ContactsCommand, ContactsEvent, Deed,
 };
-use my_mail_core::initials;
+use asya_mail_core::initials;
 
 use super::contacts_doing::Does;
 use super::contacts_text::{marks, people, second_line, spoken};

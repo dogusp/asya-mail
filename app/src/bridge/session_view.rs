@@ -1,5 +1,5 @@
 //! What the `Session` object shows, computed from the core's [`Status`] (its phase) and its
-//! [`Event::Accounts`](my_mail_core::Event::Accounts) list (how many accounts). Plain Rust, so it
+//! [`Event::Accounts`](asya_mail_core::Event::Accounts) list (how many accounts). Plain Rust, so it
 //! is tested without Qt; the `QObject` only copies it into properties.
 //!
 //! The number of accounts comes from the list, not from `Status.accounts`: the screen is decided
@@ -7,7 +7,7 @@
 //! after that event (an Undo's wait ending) is worked out against the same count (ARCHITECTURE
 //! §9.1). The status's own count follows the list in a later event and would be one event late.
 
-use my_mail_core::{Phase, Status};
+use asya_mail_core::{Phase, Status};
 
 /// The `Session` properties that follow the core.
 #[derive(Debug, Clone, PartialEq, Eq)]

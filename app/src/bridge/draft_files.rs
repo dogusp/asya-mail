@@ -2,9 +2,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::writing::ComposeId;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
-use my_mail_core::writing::ComposeId;
 
 use super::compose::{draft_of, run};
 use super::hub;

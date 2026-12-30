@@ -16,7 +16,7 @@ refused() {
   if said=$("$@" 2>&1); then echo "error: accepted: $*"; exit 1; fi
   grep -q 'is not a work folder\|no work folder' <<< "$said" || { echo "error: $* failed for another reason: $said"; exit 1; }
   [[ $(cat "$top/home/src/file" "$top/home/packages/file") == $'mine\nmine' ]] || { echo "error: $* deleted files"; exit 1; }
-  [[ ! -e $top/home/.my-mail-packages ]]
+  [[ ! -e $top/home/.asya-mail-packages ]]
 }
 ln -s "$top/home" "$top/link"
 ln -s "$top/nowhere" "$top/broken"

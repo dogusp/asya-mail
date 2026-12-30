@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The 25 category colours to choose from (DESIGN §3.13): 18 px circles in 32 px cells, nine in a
 // row; the chosen one has a 2 px `text` outline and its name is written above by whoever shows

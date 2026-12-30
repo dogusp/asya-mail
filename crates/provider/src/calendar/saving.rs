@@ -4,22 +4,22 @@
 //! is different about single times of it. **What iCalendar has no word for, or could only be said wrongly, is named** ([`SaveLoss`]): nothing
 //! is left out in silence.
 //!
-//! Nothing is taken from what is stored: my-mail follows a calendar for some years only, and a copy has all of them.
+//! Nothing is taken from what is stored: Asya Mail follows a calendar for some years only, and a copy has all of them.
 
 use std::collections::BTreeSet;
 
-use jiff::tz::TimeZone;
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_ical::{
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_ical::{
     Address, Attendee, Calendar, CalendarTime, Event, Organizer, Series, Status, Trigger,
     zone_named,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Answer, Description, EmailAddress, EventRecord, OccurrenceKey, Online, Reminder, ReminderAt,
     RemoteId,
 };
-use my_mail_sanitize::{Policy, sanitize};
+use asya_mail_sanitize::{Policy, sanitize};
+use jiff::tz::TimeZone;
 
 use super::copying::is_only_text;
 use super::error::{CalendarError, Refusal};
@@ -289,10 +289,10 @@ fn remind(event: &mut Event, reminders: &[Reminder], losses: &mut Losses) {
         }
         let trigger = match reminder.at {
             ReminderAt::BeforeStart(minutes) => {
-                Some(Trigger::Start(my_mail_ical::Length::minutes(-minutes)))
+                Some(Trigger::Start(asya_mail_ical::Length::minutes(-minutes)))
             }
             ReminderAt::BeforeEnd(minutes) => {
-                Some(Trigger::End(my_mail_ical::Length::minutes(-minutes)))
+                Some(Trigger::End(asya_mail_ical::Length::minutes(-minutes)))
             }
             ReminderAt::At(at) => times::from_model(at).map(Trigger::At),
         };
@@ -357,7 +357,7 @@ impl Part {
         let categories: Vec<&str> = said
             .categories
             .iter()
-            .map(my_mail_model::CategoryName::as_str)
+            .map(asya_mail_model::CategoryName::as_str)
             .collect();
         event.set_categories(&categories);
         event.set_priority(self.priority);
@@ -456,7 +456,7 @@ impl Whole {
         if series.leave_out(id, own) || rule_lines(&self.lines).next().is_none() {
             return Ok(true);
         }
-        // The rule has no such time, or it is one my-mail can't read and another program can.
+        // The rule has no such time, or it is one Asya Mail can't read and another program can.
         let start = &self.main.start;
         let time = original(key, start, own);
         // A day in a series with hours, or the other way round, means something else to each program.

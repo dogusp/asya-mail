@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The star of a contact (DESIGN §3.37): filled in `warning` when they are in Favourites. `starText` is what it says to a screen
 // reader ("In Favourites", "Add to Favourites") and `starTip` what pressing it does, where that is more.

@@ -25,7 +25,7 @@ use watched::Watch;
 
 mod watched;
 
-const CHILD: &str = "MY_MAIL_NETWORK_POLICY_CHILD";
+const CHILD: &str = "ASYA_MAIL_NETWORK_POLICY_CHILD";
 const HOSTILE_IMPORTS: &str = "/nonexistent/hostile-qml-imports";
 /// The files the QML asks for, all watched.
 const FILES: &[&str] = &[
@@ -46,7 +46,7 @@ fn main() {
 
 fn child(qml_path: &Path) {
     let qml = std::fs::read_to_string(qml_path).expect("the QML file");
-    let run = my_mail::test_support::run_secured_qml(&qml, "qrc:/my-mail-tests/policy.qml")
+    let run = asya_mail::test_support::run_secured_qml(&qml, "qrc:/asya-mail-tests/policy.qml")
         .expect("Qt starts");
     println!("EXIT {}", run.exit_code);
     println!("IMPORTS {}", run.import_paths.join("|"));

@@ -2,13 +2,13 @@
 //! holds nothing that was to be hidden, and the inside says what stands there.
 #![no_main]
 
-use libfuzzer_sys::fuzz_target;
-use my_mail_compose::Recipient;
-use my_mail_mime::{
+use asya_mail_compose::Recipient;
+use asya_mail_mime::{
     Attached, Autocrypt, Cover, CoverOptions, FileContent, Html, MediaType, Mime, Outgoing,
     OutgoingFile, PlainText, Protected, Readers, Seed, SentTime, SubjectOutside, WriteOptions,
 };
-use my_mail_model::{SafeFileName, Subject, Timestamp};
+use asya_mail_model::{SafeFileName, Subject, Timestamp};
+use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|text: &str| {
     // The fields, one after the other.

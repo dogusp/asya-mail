@@ -131,7 +131,7 @@ impl CutLosses {
 pub struct CutPlan {
     /// What is lost: to be asked about, unless it is empty.
     pub losses: CutLosses,
-    /// Later occurrences that were called off, in order. They stay so. Should the server not let my-mail do that, nothing is
+    /// Later occurrences that were called off, in order. They stay so. Should the server not let Asya Mail do that, nothing is
     /// changed ([`EventOutcome::WouldComeBack`](crate::EventOutcome::WouldComeBack)).
     pub called_off: Vec<OccurrenceKey>,
     /// The later occurrences that differ, as they are now. Whoever plans again compares them with what the user saw, as they go with an
@@ -215,7 +215,7 @@ pub struct SinceCut {
     /// Occurrences **before** the cut that the server put back to what the series says when it ended.
     pub put_back: Vec<LostChange>,
     /// Occurrences **before** the cut that were called off, are there again since the series ended, and cannot be called
-    /// off by my-mail.
+    /// off by Asya Mail.
     pub came_back: Vec<OccurrenceKey>,
     /// There may be more.
     pub may_be_more: bool,

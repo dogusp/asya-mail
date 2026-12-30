@@ -1,4 +1,4 @@
-use my_mail_core::{AccountId, ExportId, ExportKind};
+use asya_mail_core::{AccountId, ExportId, ExportKind};
 
 use super::super::mail_data::tests::account;
 use super::*;
@@ -34,7 +34,7 @@ fn shelf(is_contacts: bool, state: ExportShelfState) -> ExportShelfRow {
 }
 
 fn some_account() -> AccountId {
-    account(my_mail_core::AccountKind::Personal, "alex@example.org").id
+    account(asya_mail_core::AccountKind::Personal, "alex@example.org").id
 }
 
 fn row(chosen: u64) -> ExportRow {

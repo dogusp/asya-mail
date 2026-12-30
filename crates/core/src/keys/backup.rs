@@ -6,17 +6,17 @@
 //! take an older backup along, so that one stays and the new one goes elsewhere.
 //!
 //! What a program that was killed left beside a backup is removed before the next one goes into that folder. The file that is
-//! being written is locked, so another my-mail doesn't take it for such a rest.
+//! being written is locked, so another Asya Mail doesn't take it for such a rest.
 
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, ErrorKind, Read as _, Seek as _, Write as _};
 use std::path::{Path, PathBuf};
 
-use my_mail_system::private::{self, Readers};
-use my_mail_system::replace;
+use asya_mail_system::private::{self, Readers};
+use asya_mail_system::replace;
 
 /// How our files beside a backup are called: this, a UUID, and [`REST_ENDS`]. Files that are saved from mail have other names.
-const REST_BEGINS: &str = ".my-mail-key-";
+const REST_BEGINS: &str = ".asya-mail-key-";
 const REST_ENDS: &str = ".part";
 
 /// More than any backup has.
@@ -100,7 +100,7 @@ fn is_our_rest(name: &str) -> bool {
     id.is_some_and(|id| uuid::Uuid::try_parse(id).is_ok_and(|uuid| uuid.to_string() == id))
 }
 
-/// Removes what was left in `folder` when a my-mail was killed in the middle of a backup, and nothing else.
+/// Removes what was left in `folder` when an Asya Mail was killed in the middle of a backup, and nothing else.
 fn clear_rests(folder: &Path) {
     // A folder that can't be listed can still take a backup.
     for entry in fs::read_dir(folder).into_iter().flatten().flatten() {
@@ -132,7 +132,7 @@ impl Written {
         let mut options = OpenOptions::new();
         options.read(true).write(true).create_new(true);
         let file = private::open(&path, &mut options, Readers::User)?;
-        // Another my-mail that clears here just now could still take it: then it can't be put into its place, and what is
+        // Another Asya Mail that clears here just now could still take it: then it can't be put into its place, and what is
         // there stays. A disk without locks has nothing cleared either.
         if let Err(error) = file.try_lock() {
             tracing::debug!(%error, "a backup is written without a lock");
@@ -289,7 +289,7 @@ mod tests {
         let id = "0d9b7a52-6a0c-4f6e-9a3e-0f3f1b1c2d3e";
         let rest = format!("{REST_BEGINS}{id}{REST_ENDS}");
         let mut others = vec![
-            format!(".my-mail-{id}.part"),
+            format!(".asya-mail-{id}.part"),
             format!("{REST_BEGINS}notes{REST_ENDS}"),
             format!("{REST_BEGINS}{}{REST_ENDS}", id.replace('-', "")),
             format!("{rest}.bak"),
@@ -298,7 +298,7 @@ mod tests {
         for name in others.iter().chain([&rest]) {
             fs::write(place(name), "x").unwrap();
         }
-        // my-mail writes the number in small letters only. Where names don't differ by them, this is the rest itself.
+        // Asya Mail writes the number in small letters only. Where names don't differ by them, this is the rest itself.
         let in_capitals = format!("{REST_BEGINS}{}{REST_ENDS}", id.to_uppercase());
         if !place(&in_capitals).exists() {
             fs::write(place(&in_capitals), "x").unwrap();
@@ -306,7 +306,7 @@ mod tests {
         }
         let named_so = format!("{REST_BEGINS}1{}{REST_ENDS}", &id[1..]);
         fs::create_dir(place(&named_so)).unwrap();
-        // One that another my-mail is writing just now.
+        // One that another Asya Mail is writing just now.
         let writes = write(place("other.asc"), b"other".to_vec()).await.unwrap();
 
         let written = write(place("key.asc"), b"new".to_vec()).await.unwrap();

@@ -21,7 +21,7 @@ pub(crate) fn from_mailbox(address: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::calendar::REMINDERS;
+    use asya_mail_core::calendar::REMINDERS;
 
     use super::*;
 

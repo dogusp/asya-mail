@@ -1,9 +1,9 @@
 //! What has to be true before a mail about a meeting goes, and what a calendar's outcome means for it.
 
+use asya_mail_ical::{InstanceId, Series, Status};
+use asya_mail_model::{EmailAddress, Told};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
-use my_mail_ical::{InstanceId, Series, Status};
-use my_mail_model::{EmailAddress, Told};
 
 /// When an answer was given, as its text says it (`DTSTAMP`). `previous` is that of the last one for the same meeting.
 ///
@@ -39,7 +39,7 @@ pub fn is_as_agreed(
     if is_off(after.status()) || whole_is_off {
         return false;
     }
-    let time = |series: &Series, event: &my_mail_ical::Event| {
+    let time = |series: &Series, event: &asya_mail_ical::Event| {
         let start = event.start()?;
         let end = event.end().unwrap_or_else(|| start.clone());
         let moment = |time| series.zones().moment(time, own);
@@ -49,7 +49,7 @@ pub fn is_as_agreed(
         return false;
     };
     // A series on another clock is at another time from the next change of the clocks on.
-    let zone = |series: &Series, event: &my_mail_ical::Event| {
+    let zone = |series: &Series, event: &asya_mail_ical::Event| {
         let start = event.start()?;
         Some(series.zones().zone_of(&start, own))
     };

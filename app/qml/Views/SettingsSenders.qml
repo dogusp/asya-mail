@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Settings → Mail → Allowed senders (DESIGN §3.19): whose pictures load by themselves, and taking that
 // back. The rows are the core's (`PictureSenders`, ARCHITECTURE §9.13), which also searches and

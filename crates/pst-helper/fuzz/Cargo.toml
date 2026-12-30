@@ -1,4 +1,4 @@
-# Fuzz target for my-mail-pst-helper (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
+# Fuzz target for asya-mail-pst-helper (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
 # toolchain, everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run answers -- -max_total_time=120 -max_len=2000
@@ -7,7 +7,7 @@
 # fuzzed in crates/pst.
 
 [package]
-name = "my-mail-pst-helper-fuzz"
+name = "asya-mail-pst-helper-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -18,9 +18,9 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-confine = { path = "../../confine", features = ["fuzzing"] }
-my-mail-pst = { path = "../../pst" }
-my-mail-pst-helper = { path = "..", features = ["fuzzing"] }
+asya-mail-confine = { path = "../../confine", features = ["fuzzing"] }
+asya-mail-pst = { path = "../../pst" }
+asya-mail-pst-helper = { path = "..", features = ["fuzzing"] }
 tokio = { version = "1.54.2", default-features = false, features = ["rt", "io-util"] }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.

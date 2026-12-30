@@ -322,7 +322,7 @@ impl fmt::Debug for RemoteCalendar {
 pub enum Invitations {
     /// The server.
     ByServer,
-    /// my-mail, by mail.
+    /// Asya Mail, by mail.
     ByMail,
     /// It is not known yet. Nothing that could invite anybody is written until it is.
     Unknown,

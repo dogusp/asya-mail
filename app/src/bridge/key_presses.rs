@@ -1,7 +1,7 @@
 //! What a pressed key does in the calendar, among the contacts and on a rule (DESIGN §4.4 to §4.7): the core's table
-//! (`my_mail_core::commands::PLACE_KEYS`) against the numbers Qt gives a press. Plain Rust, tested without Qt.
+//! (`asya_mail_core::commands::PLACE_KEYS`) against the numbers Qt gives a press. Plain Rust, tested without Qt.
 
-use my_mail_core::commands::{KeyPlace, Keyboard, place_keys};
+use asya_mail_core::commands::{KeyPlace, Keyboard, place_keys};
 
 const SHIFT: i32 = 0x0200_0000;
 const CONTROL: i32 = 0x0400_0000;
@@ -71,7 +71,7 @@ pub(crate) fn action(place: &str, key: i32, modifiers: i32, keyboard: Keyboard) 
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::commands::{Keyboard::*, PLACE_KEYS};
+    use asya_mail_core::commands::{Keyboard::*, PLACE_KEYS};
 
     use super::*;
 

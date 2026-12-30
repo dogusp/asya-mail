@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-namespace mymail {
+namespace asyamail {
 
 // From now on a crash writes "signal seconds" to the file `path` (bytes, without a zero; UTF-8 on
 // Windows, where an exception's code stands for the signal) and goes on as it would have: with the
@@ -16,4 +16,4 @@ namespace mymail {
 // or a handler could not be installed.
 bool noteCrashesIn(rust::Slice<const std::uint8_t> path);
 
-} // namespace mymail
+} // namespace asyamail

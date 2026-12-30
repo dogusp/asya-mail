@@ -1,7 +1,7 @@
 //! Several changes of the same wait, and somebody else writes something before, between and after them: what they wrote is never gone without
 //! a question. That it is not is looked at by [`World::ask`], whenever a call reaches the server.
 
-use my_mail_model::{
+use asya_mail_model::{
     EventKind, EventNews, EventOutcome, EventSaved, EventSeen, EventWish, EventWork, Kept,
     OccurrenceKey, RemoteId, StoredEvent, Told,
 };
@@ -47,7 +47,7 @@ struct Scene {
     name: String,
     about: About,
     /// As the user sees it.
-    event: my_mail_model::EventId,
+    event: asya_mail_model::EventId,
     seen: EventSeen,
     written: u32,
     /// A change was done, and its answer was lost.
@@ -343,7 +343,7 @@ async fn a_plain_occurrence_is_changed_as_its_series_has_it() {
     let whole = scene.world.store.open_event(series, None).await;
     let whole = whole.unwrap().unwrap().event;
     let kept = |text: &str| Some(Kept::new(text.to_owned()));
-    let news = |event: &my_mail_model::EventRecord, text: &str| {
+    let news = |event: &asya_mail_model::EventRecord, text: &str| {
         EventNews::Event(Box::new(StoredEvent {
             event: event.clone(),
             kept: kept(text),
@@ -375,7 +375,7 @@ async fn a_plain_occurrence_is_changed_as_its_series_has_it() {
     assert_eq!(ask(&scene.world, first.id).await.kept, kept("the series"));
 
     let mut now = open.event.clone();
-    now.title = my_mail_model::Subject::new("this one");
+    now.title = asya_mail_model::Subject::new("this one");
     now.kind = EventKind::Occurrence {
         series: whole.id.clone(),
         key: key(SECOND),

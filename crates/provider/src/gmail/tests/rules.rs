@@ -1,5 +1,5 @@
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_graph::MailKind;
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_graph::MailKind;
 use proptest::prelude::*;
 use serde_json::{Value, json};
 

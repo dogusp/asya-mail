@@ -3,12 +3,12 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::CalendarEvent;
+use asya_mail_core::contacts::ContactsEvent;
+use asya_mail_core::writing::WritingEvent;
+use asya_mail_core::{AccountId, Command, Event, PermissionCommand};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QStringList, QVariant};
-use my_mail_core::calendar::CalendarEvent;
-use my_mail_core::contacts::ContactsEvent;
-use my_mail_core::writing::WritingEvent;
-use my_mail_core::{AccountId, Command, Event, PermissionCommand};
 
 use super::desktop::parent_window;
 use super::hub;

@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::naive_bytecount)]
 
-use my_mail_seal::pgp::{Aead, Entry};
+use asya_mail_seal::pgp::{Aead, Entry};
 use proptest::prelude::*;
 use sequoia_openpgp::packet::Key;
 use sequoia_openpgp::packet::key::{Key4, SecretParts, SubordinateRole, UnspecifiedRole};
@@ -148,7 +148,7 @@ fn an_entry_that_does_not_fit_looks_like_any_other() {
         *wrong_sum.last_mut().unwrap() ^= 1;
         for bad in [
             wrong_sum,
-            // No such cipher, one my-mail does not have, a key of another length, and next to nothing.
+            // No such cipher, one Asya Mail does not have, a key of another length, and next to nothing.
             plain(Some(99), &[7; 32]),
             plain(Some(10), &[7; 32]),
             plain(Some(9), &[7; 16]),
@@ -397,7 +397,7 @@ fn one_entry_written_in_two_ways_does_not_tell_whether_it_fits() {
         let mut pair = own.open.clone().into_keypair().unwrap();
         ticket(&mut pair, &KeyHeader { entry, lock }).unwrap()[..].to_vec()
     };
-    let somebody = Some(my_mail_seal::pgp::KeyName::Short([5; 8]));
+    let somebody = Some(asya_mail_seal::pgp::KeyName::Short([5; 8]));
     let v2 = |aead| Lock::V2 {
         cipher: Cipher::Aes256,
         aead,

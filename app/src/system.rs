@@ -1,4 +1,4 @@
-//! Whose windows my-mail draws: what differs between the systems in the interface goes by this one name (DESIGN §3.45, §3.46).
+//! Whose windows Asya Mail draws: what differs between the systems in the interface goes by this one name (DESIGN §3.45, §3.46).
 
 /// The system's name for the interface.
 pub(crate) fn name() -> &'static str {
@@ -26,4 +26,4 @@ pub(crate) fn is_mac() -> bool {
 /// Has a test build draw the windows of that system (`windows` or `macos`) on this one, to look at them. What the system itself
 /// does is not there.
 #[cfg(feature = "test-endpoints")]
-const SYSTEM_VAR: &str = "MY_MAIL_TEST_SYSTEM";
+const SYSTEM_VAR: &str = "ASYA_MAIL_TEST_SYSTEM";

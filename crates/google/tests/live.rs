@@ -1,16 +1,16 @@
 //! The live test against Google with a test account (the `testing` skill). `#[ignore]`d, and run only with
-//! `MY_MAIL_LIVE=1`:
+//! `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 \
-//! MY_MAIL_LIVE_GOOGLE_CLIENT=/path/to/client_secret.json \
-//! MY_MAIL_LIVE_GOOGLE_ACCOUNT=the-test-account@example.com \
-//! cargo test -p my-mail-google --test live -- --ignored --nocapture
+//! ASYA_MAIL_LIVE=1 \
+//! ASYA_MAIL_LIVE_GOOGLE_CLIENT=/path/to/client_secret.json \
+//! ASYA_MAIL_LIVE_GOOGLE_ACCOUNT=the-test-account@example.com \
+//! cargo test -p asya-mail-google --test live -- --ignored --nocapture
 //! ```
 //!
 //! It prints the address of Google's sign-in page once and waits for the browser; the refresh token stays in
 //! memory. It refuses every account but the named one, which must be made for tests. Everything it makes is
-//! named `my-mail live test …`, lies in a calendar of its own that is deleted at the end, invites nobody, and is
+//! named `asya-mail live test …`, lies in a calendar of its own that is deleted at the end, invites nobody, and is
 //! taken away again.
 //!
 //! What only Google can answer it prints as `LIVE:` lines, without private content.
@@ -26,19 +26,19 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail_auth::RefreshToken;
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_gmail::sign_in::{
+use asya_mail_auth::RefreshToken;
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_gmail::sign_in::{
     GoogleAccount, GoogleAuthenticator, GoogleClient, GoogleSession, GoogleTokenStore,
     SignInConfig, SignInRequest,
 };
-use my_mail_google::{
+use asya_mail_google::{
     CalendarClient, CalendarId, ChangeOutcome, ContactCard, ContactChange, ContactId, ContactName,
     ContactOutcome, ContactsClient, CutOutcome, EventChange, EventChanges, EventDraft, EventId,
     EventRecord, Feature, Online, Repeats, SeriesCut, ServiceConfig, Settled, SettledContact, Tell,
 };
-use my_mail_ical::{CalendarTime, Email, Frequency, Label, Rule};
-use my_mail_model::Timestamp;
+use asya_mail_ical::{CalendarTime, Email, Frequency, Label, Rule};
+use asya_mail_model::Timestamp;
 
 const PREFIX: &str = "Asya Mail live test";
 const ZONE: &str = "Europe/Berlin";
@@ -65,8 +65,8 @@ fn variable(name: &str) -> String {
 }
 
 async fn signed_in() -> Session {
-    let file = std::fs::read(variable("MY_MAIL_LIVE_GOOGLE_CLIENT")).expect("the client's file");
-    let account = variable("MY_MAIL_LIVE_GOOGLE_ACCOUNT");
+    let file = std::fs::read(variable("ASYA_MAIL_LIVE_GOOGLE_CLIENT")).expect("the client's file");
+    let account = variable("ASYA_MAIL_LIVE_GOOGLE_ACCOUNT");
     let client = GoogleClient::from_json(&file).unwrap();
     let authenticator = GoogleAuthenticator::new(SignInConfig::default()).unwrap();
     let wanted = [
@@ -495,7 +495,7 @@ async fn clean_contacts(client: &ContactsClient<Session>, made: Made) -> Vec<Str
 #[tokio::test]
 #[ignore = "talks to Google with a test account; see the head of this file"]
 async fn calendar_and_contacts_of_a_test_account() {
-    assert_eq!(variable("MY_MAIL_LIVE"), "1");
+    assert_eq!(variable("ASYA_MAIL_LIVE"), "1");
     let session = signed_in().await;
     let calendars = CalendarClient::new(ServiceConfig::calendar(), session.clone()).unwrap();
     let contacts = ContactsClient::new(ServiceConfig::contacts(), session).unwrap();

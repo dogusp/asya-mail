@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A name being typed in its own row, a folder's or a calendar's (DESIGN §3.12): the field stands over the name, 6 px
 // before it, with the focus ring; for a new folder its text is ready to be typed over. Enter, or

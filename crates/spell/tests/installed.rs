@@ -1,6 +1,6 @@
-//! Real dictionaries: those in `MY_MAIL_DICTIONARIES`, with the measurements a long mail needs.
+//! Real dictionaries: those in `ASYA_MAIL_DICTIONARIES`, with the measurements a long mail needs.
 //!
-//! `MY_MAIL_DICTIONARIES=/usr/share/hunspell cargo test -p my-mail-spell --release --test installed
+//! `ASYA_MAIL_DICTIONARIES=/usr/share/hunspell cargo test -p asya-mail-spell --release --test installed
 //! -- --ignored --nocapture`
 
 // A test reports what it measured, and stops at what fails.
@@ -10,12 +10,12 @@ use std::path::PathBuf;
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
-use my_mail_spell::{
+use asya_mail_spell::{
     Choice, Dictionary, Event, HunspellFiles, PersonalWords, Source as _, Speller,
 };
 
 fn folders() -> Vec<PathBuf> {
-    let paths = std::env::var_os("MY_MAIL_DICTIONARIES").expect("MY_MAIL_DICTIONARIES is set");
+    let paths = std::env::var_os("ASYA_MAIL_DICTIONARIES").expect("ASYA_MAIL_DICTIONARIES is set");
     std::env::split_paths(&paths).collect()
 }
 
@@ -26,7 +26,7 @@ fn dictionary(name: &str) -> Dictionary {
 }
 
 #[test]
-#[ignore = "needs real dictionaries: MY_MAIL_DICTIONARIES"]
+#[ignore = "needs real dictionaries: ASYA_MAIL_DICTIONARIES"]
 fn the_real_turkish_dictionary_works() {
     let turkish = dictionary("tr_TR");
     for word in "merhaba toplantıya katılabileceğinizi çalışmalarımızdan gönderdiğiniz görüşmek \
@@ -55,7 +55,7 @@ fn the_real_turkish_dictionary_works() {
 }
 
 #[test]
-#[ignore = "needs real dictionaries: MY_MAIL_DICTIONARIES"]
+#[ignore = "needs real dictionaries: ASYA_MAIL_DICTIONARIES"]
 fn the_real_english_dictionary_works() {
     let english = dictionary("en_US");
     for word in
@@ -96,7 +96,7 @@ fn both() -> (Speller, mpsc::Receiver<Event>) {
 }
 
 #[test]
-#[ignore = "needs real dictionaries: MY_MAIL_DICTIONARIES"]
+#[ignore = "needs real dictionaries: ASYA_MAIL_DICTIONARIES"]
 fn with_two_languages_the_right_word_is_still_first() {
     let (speller, events) = both();
     let mixed = "Dün toplantida konuştuğumuz gibi planlari gönderiyorum, I will recieve them";
@@ -133,7 +133,7 @@ fn with_two_languages_the_right_word_is_still_first() {
 }
 
 #[test]
-#[ignore = "needs real dictionaries: MY_MAIL_DICTIONARIES"]
+#[ignore = "needs real dictionaries: ASYA_MAIL_DICTIONARIES"]
 fn a_long_mail_is_checked_while_nobody_waits() {
     let (speller, events) = both();
     let line = "Merhaba, yarınki toplantıya katılabileceğinizi umuyoruz; the agenda is attached, please \

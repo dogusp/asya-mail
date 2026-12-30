@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → Notifications (DESIGN §3.17): whether there are notifications and how much of a new message
 // they tell, and whether the next meeting has its card. Everything applies at once; the core keeps it

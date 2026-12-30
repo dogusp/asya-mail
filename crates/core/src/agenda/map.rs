@@ -1,9 +1,9 @@
 //! From Microsoft Graph's events to what the store keeps, and how series repeat.
 
-use my_mail_graph as graph;
-use my_mail_graph::{AgendaItem, CalendarDate, EventKind, MeetingTime, ResponseState};
-use my_mail_model::{ClaimedAddress, Day, DisplayName, Mailbox};
-use my_mail_store::{CalendarAnswer, CalendarEntry, CalendarFacts, CalendarPerson, CalendarTime};
+use asya_mail_graph as graph;
+use asya_mail_graph::{AgendaItem, CalendarDate, EventKind, MeetingTime, ResponseState};
+use asya_mail_model::{ClaimedAddress, Day, DisplayName, Mailbox};
+use asya_mail_store::{CalendarAnswer, CalendarEntry, CalendarFacts, CalendarPerson, CalendarTime};
 
 use super::join;
 use super::view::{MonthDay, RepeatPattern};
@@ -134,7 +134,7 @@ fn weekday(week: graph::WeekOfMonth, days: &[graph::Weekday]) -> MonthDay {
     }
 }
 
-/// The days from Monday on, which is where my-mail's weeks are counted from ([`Day::weekday`]).
+/// The days from Monday on, which is where Asya Mail's weeks are counted from ([`Day::weekday`]).
 fn weekdays(days: &[graph::Weekday]) -> Vec<u8> {
     let mut days: Vec<u8> = days
         .iter()

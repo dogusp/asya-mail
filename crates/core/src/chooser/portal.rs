@@ -172,7 +172,7 @@ mod tests {
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
-    use my_mail_model::SafeFileName;
+    use asya_mail_model::SafeFileName;
 
     use super::*;
     use crate::accounts::network::tests::PrivateBus;

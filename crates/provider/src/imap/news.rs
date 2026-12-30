@@ -1,8 +1,8 @@
 //! The server's own word that something changed (`IDLE`, `NOTIFY`). It is a sign to look, never the news itself: what
 //! changed is read by the ordinary round, so nothing depends on a line that can be missed.
 
-use my_mail_imap::{FolderRef, WatchEnd};
-use my_mail_model::ServerId;
+use asya_mail_imap::{FolderRef, WatchEnd};
+use asya_mail_model::ServerId;
 
 use super::{ImapMailbox, validity_of};
 use crate::error::ProviderError;

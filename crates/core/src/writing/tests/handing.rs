@@ -4,9 +4,9 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_compose::FailureReason;
-use my_mail_store::{DraftRow, ParcelState};
-use my_mail_sync::Connectivity;
+use asya_mail_compose::FailureReason;
+use asya_mail_store::{DraftRow, ParcelState};
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::office::{Office, read};
@@ -490,7 +490,7 @@ async fn an_account_that_changes_meanwhile_stops_only_what_is_not_out() {
     }
 }
 
-/// The disk does not take that, and my-mail is killed: stored is an attempt that never came to its end, which would go again by itself.
+/// The disk does not take that, and Asya Mail is killed: stored is an attempt that never came to its end, which would go again by itself.
 #[tokio::test]
 async fn refused_for_good_on_a_full_disk_it_does_not_go_after_a_restart() {
     let mut hand = Hand::new().await;
@@ -558,7 +558,7 @@ async fn an_address_the_server_cannot_take_stops_the_next_mail_before_it_goes() 
     hand.bench.stop().await;
 }
 
-// ----- my-mail ends -----
+// ----- Asya Mail ends -----
 
 #[tokio::test]
 async fn killed_before_the_mark_it_goes_and_after_it_the_user_is_asked() {
@@ -588,7 +588,7 @@ async fn killed_before_the_mark_it_goes_and_after_it_the_user_is_asked() {
 #[tokio::test]
 async fn quitting_sends_what_is_held_and_waits_for_the_answer() {
     let mut hand = Hand::with(|config| config.quit_patience = Duration::from_secs(15)).await;
-    let long = |all: &mut Settings| all.undo_send = my_mail_compose::UndoWindow::Seconds5;
+    let long = |all: &mut Settings| all.undo_send = asya_mail_compose::UndoWindow::Seconds5;
     hand.bench.settings.send_modify(long);
     let gate = hand.office.hold(Spot::End, 0, true);
     let draft = hand.sends(WORDS).await;
@@ -606,7 +606,7 @@ async fn quitting_sends_what_is_held_and_waits_for_the_answer() {
     hand.bench.stop().await;
 }
 
-/// A server that says nothing keeps my-mail from ending no longer than that, and what did not reach its end goes at the next start.
+/// A server that says nothing keeps Asya Mail from ending no longer than that, and what did not reach its end goes at the next start.
 #[tokio::test]
 async fn quitting_stops_what_did_not_reach_its_end() {
     let mut hand = Hand::with(|config| config.quit_patience = Duration::from_secs(1)).await;
@@ -693,7 +693,7 @@ async fn refused_without_a_doubt_it_is_not_taken_as_sent() {
     hand.bench.stop().await;
 }
 
-/// What was sealed is damaged on the disk, and nothing of it is out: "Try again" makes it anew from what was written. Also when my-mail ends
+/// What was sealed is damaged on the disk, and nothing of it is out: "Try again" makes it anew from what was written. Also when Asya Mail ends
 /// before it is made.
 #[tokio::test]
 async fn a_damaged_mail_is_sealed_anew_when_it_is_tried_again() {

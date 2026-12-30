@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The keyboard focus indicator: a 2 px accent outline drawn 1 px outside its parent's edge
 // (DESIGN §2.5). The 1 px gap shows the surface behind the control, so the ring stays visible

@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use my_mail_seal::pgp::{Fingerprint, Subkey};
-use my_mail_seal::protocol::Locked;
+use asya_mail_seal::pgp::{Fingerprint, Subkey};
+use asya_mail_seal::protocol::Locked;
 
 /// What is known of our own keys without opening any: old ones too, as old mail was encrypted for them.
 #[derive(Debug, Clone, Default)]
@@ -20,9 +20,9 @@ pub struct OwnPgpKey {
     /// Its name.
     pub name: Fingerprint,
     /// Every part of it that messages were encrypted for
-    /// ([`PgpKey::subkeys`](my_mail_seal::facts::PgpKey::subkeys)).
+    /// ([`PgpKey::subkeys`](asya_mail_seal::facts::PgpKey::subkeys)).
     pub parts: Vec<Subkey>,
-    /// The parts that are not here ([`Looked::missing`](my_mail_seal::own::Looked::missing)).
+    /// The parts that are not here ([`Looked::missing`](asya_mail_seal::own::Looked::missing)).
     pub missing: Vec<Subkey>,
 }
 

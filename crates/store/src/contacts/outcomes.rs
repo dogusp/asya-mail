@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactCall, ContactField, ContactNews, ContactOutcome, ContactSaved, ContactWork, GroupKey,
     RemoteId, Timestamp,
 };
@@ -256,7 +256,7 @@ fn is_nowhere(db: Db<'_>, change: &ChangeRow) -> Result<bool, StoreError> {
     let ItemCall::Contact(call) = &change.call else {
         return Ok(false);
     };
-    let Some(id) = call.key().and_then(my_mail_model::NewItemKey::as_id) else {
+    let Some(id) = call.key().and_then(asya_mail_model::NewItemKey::as_id) else {
         return Ok(false);
     };
     db.exists(

@@ -6,9 +6,9 @@
 
 mod common;
 
+use asya_mail_model::{Account, AccountId, DisplayName};
+use asya_mail_store::{Store, StoreError};
 use common::new_account;
-use my_mail_model::{Account, AccountId, DisplayName};
-use my_mail_store::{Store, StoreError};
 use proptest::prelude::*;
 
 #[derive(Debug, Clone)]
@@ -81,7 +81,7 @@ async fn set_removal_pending(
 
 async fn run(operations: Vec<Operation>) -> Result<(), TestCaseError> {
     let root = tempfile::tempdir().unwrap();
-    let store = Store::open(root.path().join("my-mail")).await.unwrap();
+    let store = Store::open(root.path().join("asya-mail")).await.unwrap();
     let mut model = Model {
         accounts: Vec::new(),
     };
@@ -169,7 +169,7 @@ async fn run(operations: Vec<Operation>) -> Result<(), TestCaseError> {
 
     // And the same holds after the database is closed and opened again.
     store.close().await.unwrap();
-    let store = Store::open(root.path().join("my-mail")).await.unwrap();
+    let store = Store::open(root.path().join("asya-mail")).await.unwrap();
     prop_assert_eq!(store.accounts().await.unwrap(), model.accounts);
     store.close().await.unwrap();
     Ok(())

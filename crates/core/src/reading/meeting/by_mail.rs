@@ -1,5 +1,5 @@
-//! An invitation that came by mail, where nobody but my-mail judges it: at a mail server and at Gmail (DESIGN §3.1,
-//! "Invitations my-mail judges by itself").
+//! An invitation that came by mail, where nobody but Asya Mail judges it: at a mail server and at Gmail (DESIGN §3.1,
+//! "Invitations Asya Mail judges by itself").
 //!
 //! The mail's own calendar text is kept, not what it was found to mean: that depends on the calendar of the moment, and is
 //! worked out each time the mail is shown. **Nothing here changes a calendar or sends anything**, and everything in the text
@@ -9,17 +9,17 @@
 //! nothing about it: neither that a meeting is there, nor that it is not. What the mail does to a calendar, by a button or by itself, is
 //! found out in [`offers`].
 
-use jiff::civil::Date;
-use jiff::tz::TimeZone;
-use my_mail_compose::MessageIdHeader;
-use my_mail_ical::{
+use asya_mail_compose::MessageIdHeader;
+use asya_mail_ical::{
     Address, Answer as Said, CalendarTime, Event, Ignored, InMail, Known, Message, Method, Parties,
     SentBy, Series, Status, Unlike, Update, Verdict,
 };
-use my_mail_model::{ClaimedAddress, DisplayName, FolderRole, Mailbox as Person, Subject};
-use my_mail_provider::sender_check::SenderCheck;
-use my_mail_provider::{Body, MailInvitation};
-use my_mail_store::{AttachmentRecord, MessageToRead};
+use asya_mail_model::{ClaimedAddress, DisplayName, FolderRole, Mailbox as Person, Subject};
+use asya_mail_provider::sender_check::SenderCheck;
+use asya_mail_provider::{Body, MailInvitation};
+use asya_mail_store::{AttachmentRecord, MessageToRead};
+use jiff::civil::Date;
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::{Answer, FromMail, Meeting, State, Time};

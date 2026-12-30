@@ -4,9 +4,9 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::{AccountId, MessageId, ServerId};
-use my_mail_provider::{Client, DownloadError, ErrorKind};
-use my_mail_store::{Store, StoreError, ToFetch};
+use asya_mail_model::{AccountId, MessageId, ServerId};
+use asya_mail_provider::{Client, DownloadError, ErrorKind};
+use asya_mail_store::{Store, StoreError, ToFetch};
 
 use super::calendars::Calendars;
 use super::files::most_bytes;

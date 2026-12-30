@@ -1,11 +1,11 @@
-//! Addresses in the database: they are compared by [`my_mail_model::address_key`], in queries too.
+//! Addresses in the database: they are compared by [`asya_mail_model::address_key`], in queries too.
 //!
 //! Rows written before 2026-12-25 have in their `address_key` the address as it was written, with only its ASCII letters made
 //! small, and an index is on `lower(messages.from_address)`. For addresses of ASCII letters that is the key. The few others are
 //! found all the same: small tables are compared with `address_key()` around the column, and those with an index are asked for
 //! each way the address can have been written ([`written`]).
 
-use my_mail_model::{address_key, address_spellings};
+use asya_mail_model::{address_key, address_spellings};
 use rusqlite::Connection;
 use rusqlite::functions::FunctionFlags;
 

@@ -1,7 +1,7 @@
 //! Who signed in, from the ID token's claims.
 //!
 //! The ID token's signature is **not** checked, and does not need to be. The token comes in the
-//! token endpoint's answer, over a TLS connection to the identity platform that my-mail opened
+//! token endpoint's answer, over a TLS connection to the identity platform that Asya Mail opened
 //! itself and whose certificate was verified, in exchange for a code only this sign-in's PKCE
 //! verifier can redeem. `OpenID` Connect Core 1.0 §3.1.3.7 (6) allows exactly this: "If the ID
 //! Token is received via direct communication between the Client and the Token Endpoint (which it
@@ -13,10 +13,10 @@
 //! What is checked is that the token belongs to this sign-in: its audience is the client id, and
 //! its tenant fits the authority that was asked.
 
+use asya_mail_model::{ClientId, IdentityKey, ObjectId, TenantId, is_default_ignorable};
 use base64::Engine as _;
 use base64::alphabet::URL_SAFE;
 use base64::engine::{DecodePaddingMode, GeneralPurpose, GeneralPurposeConfig};
-use my_mail_model::{ClientId, IdentityKey, ObjectId, TenantId, is_default_ignorable};
 use serde::Deserialize;
 
 use crate::AuthError;

@@ -1,10 +1,10 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
-// How links to addresses come to open in my-mail (DESIGN §3.23): three steps in the desktop's settings, or a
-// command, and a link to try. my-mail cannot do it itself, and says so.
+// How links to addresses come to open in Asya Mail (DESIGN §3.23): three steps in the desktop's settings, or a
+// command, and a link to try. Asya Mail cannot do it itself, and says so.
 Dialog {
     id: dialog
 

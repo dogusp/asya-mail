@@ -6,7 +6,7 @@
 
 use std::ops::Range;
 
-use my_mail_model::{Account, AccountId, Folder, FolderId, FolderRole, Timestamp};
+use asya_mail_model::{Account, AccountId, Folder, FolderId, FolderRole, Timestamp};
 use rusqlite::types::Value;
 
 use crate::dates::{Calendar, When};

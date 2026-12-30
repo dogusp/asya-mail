@@ -3,7 +3,7 @@
 //! the signals' default actions apply again.
 //!
 //! The handlers are process-wide and some cases end the process, so every case runs in a child
-//! process: the test re-runs its own binary with only itself selected and `MY_MAIL_TEST_CHILD`
+//! process: the test re-runs its own binary with only itself selected and `ASYA_MAIL_TEST_CHILD`
 //! set. The child sends signals to itself with the system's `kill` command and reports on
 //! standard output what it saw; the parent checks the child's exit status and report.
 
@@ -19,10 +19,10 @@ use std::os::unix::process::ExitStatusExt as _;
 use std::process::{Command as Process, ExitStatus};
 use std::time::{Duration, Instant};
 
-use my_mail_core::{Command, Core, CoreConfig, CoreError, Event, Events, Phase, QuitReason};
+use asya_mail_core::{Command, Core, CoreConfig, CoreError, Event, Events, Phase, QuitReason};
 
 /// Set in the child to the name of the test it runs.
-const CHILD: &str = "MY_MAIL_TEST_CHILD";
+const CHILD: &str = "ASYA_MAIL_TEST_CHILD";
 
 fn is_child(test: &str) -> bool {
     std::env::var(CHILD).is_ok_and(|name| name == test)

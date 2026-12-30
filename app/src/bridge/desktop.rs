@@ -2,8 +2,8 @@
 //! system writes dates, from the C++
 //! shim (`app/shims/desktop.cpp`).
 
+use asya_mail_core::ParentWindow;
 use cxx_qt_lib::QString;
-use my_mail_core::ParentWindow;
 
 use crate::{chrome, raise};
 
@@ -15,9 +15,9 @@ pub mod ffi {
         type QString = cxx_qt_lib::QString;
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/desktop.h");
+        include!("asya-mail/shims/desktop.h");
 
         /// Puts `text` on the clipboard, whole.
         #[cxx_name = "copyToClipboard"]
@@ -75,10 +75,15 @@ pub mod ffi {
         #[cxx_name = "keyboardWritesIn"]
         fn keyboard_writes_in() -> i32;
 
-        /// my-mail goes on without a window, and shows the main one when the user comes back.
+        /// Asya Mail goes on without a window, and shows the main one when the user comes back.
         #[allow(dead_code)] // on a Mac alone
         #[cxx_name = "stayWithoutWindows"]
         fn stay_without_windows();
+
+        /// Ends Asya Mail as the desktop's own "quit" does, and says whether it does.
+        #[allow(dead_code)] // on a Mac alone
+        #[cxx_name = "quitNow"]
+        fn quit_now() -> bool;
 
         /// Shows the main window again when it was closed.
         #[allow(dead_code)] // on a Mac alone
@@ -110,7 +115,7 @@ pub mod ffi {
 /// The icon of the package, for the desktops that do not find it by our name: one that is not installed there, or
 /// that asks the window for its picture (X11).
 const WINDOW_ICON: &[u8] =
-    include_bytes!("../../../packaging/flatpak/io.github.dogusp.my-mail.svg");
+    include_bytes!("../../../packaging/flatpak/io.github.dogusp.asya-mail.svg");
 
 /// Has Qt look for no icon outside of the program: each one costs milliseconds, and the window has hundreds.
 pub(crate) fn use_no_icon_theme() {

@@ -1,6 +1,6 @@
 //! The `cxx-qt` bridge: Qt objects that expose the core to QML, and nothing else.
 //!
-//! Each object lives in its own file and is registered in the `MyMail` QML module by
+//! Each object lives in its own file and is registered in the `AsyaMail` QML module by
 //! `build.rs`. The code `cxx-qt` generates for them needs `unsafe` (the C++ boundary); it is
 //! allowed here and nowhere else in the application.
 

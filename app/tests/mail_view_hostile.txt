@@ -30,6 +30,6 @@
 <style>p::before{content:url(http://example.com/a.png)}p{cursor:url(http://example.com/a.cur),auto;shape-outside:url(http://example.com/a.png);float:left}</style><p>x
 <svg><use href="http://example.com/a.svg#x"/><image href="http://example.com/a.png"/><feImage href="http://example.com/a.png"/></svg>
 <img src="blob:http://example.com/a"><img src="filesystem:http://example.com/a"><img src="view-source:http://example.com/a"><img src="chrome://favicon/http://example.com/">
-<iframe src="my-mail-message://l1/"></iframe><iframe src="my-mail-cid:logo@example.com"></iframe><img src="my-mail-cid:?picture=1">
-<img src="qrc:/qt/qml/MyMail/resources/icons/mail.svg"><iframe src="qrc:/qt/qml/MyMail/qml/Main.qml"></iframe>
+<iframe src="asya-mail-message://l1/"></iframe><iframe src="asya-mail-cid:logo@example.com"></iframe><img src="asya-mail-cid:?picture=1">
+<img src="qrc:/qt/qml/AsyaMail/resources/icons/mail.svg"><iframe src="qrc:/qt/qml/AsyaMail/qml/Main.qml"></iframe>
 <iframe src="data:text/html,<img src=http://example.com/a.png>"></iframe><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><image href='http://example.com/a.png'/></svg>">

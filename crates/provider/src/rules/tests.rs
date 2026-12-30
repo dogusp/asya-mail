@@ -1,4 +1,4 @@
-use my_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::fake::{FakeGmail, Fault};
 use serde_json::json;
 
 use super::*;
@@ -11,11 +11,11 @@ struct NotMicrosoft;
 impl AccessTokens for NotMicrosoft {
     fn access_token(
         &self,
-    ) -> impl Future<Output = Result<my_mail_auth::AccessToken, graph::TokenUnavailable>> {
+    ) -> impl Future<Output = Result<asya_mail_auth::AccessToken, graph::TokenUnavailable>> {
         std::future::pending()
     }
 
-    fn reject(&self, _: &my_mail_auth::AccessToken) -> impl Future<Output = ()> {
+    fn reject(&self, _: &asya_mail_auth::AccessToken) -> impl Future<Output = ()> {
         std::future::pending()
     }
 }

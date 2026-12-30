@@ -13,15 +13,15 @@
 
 use std::collections::{HashMap, HashSet};
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Connection, Feature, FolderRef, FolderStatus, ImapError, MailboxName, Query, Role,
     ServerFolder, Term,
 };
-use my_mail_model::{
+use asya_mail_model::{
     CategoryName, DeltaCursor, DeltaLink, Folder, FolderName, FolderRole, Place, RemoteFolder,
     SNOOZED, ServerId,
 };
-use my_mail_store::FolderChange;
+use asya_mail_store::FolderChange;
 
 use super::labelled::{Followed, label_of};
 use super::{ImapMailbox, NAME, ids};
@@ -421,7 +421,7 @@ impl ImapMailbox {
             .map(|(token, _)| token.clone())
     }
 
-    /// One folder of a list, as my-mail keeps it, with its path.
+    /// One folder of a list, as Asya Mail keeps it, with its path.
     pub(super) fn described_one(
         &self,
         folders: Vec<ServerFolder>,
@@ -442,7 +442,7 @@ impl ImapMailbox {
             .find(|(_, path)| ids::read_path(path).is_some_and(|place| place.name == *name)))
     }
 
-    /// The folders as my-mail keeps them, with their paths.
+    /// The folders as Asya Mail keeps them, with their paths.
     fn described(
         &self,
         round: &ListedFolders,

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The command palette (DESIGN §3.4) and the shortcut sheet (§3.14).

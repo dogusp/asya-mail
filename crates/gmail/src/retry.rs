@@ -2,13 +2,13 @@
 //!
 //! Google: "Start retry periods at least one second after the error" and double them
 //! (<https://developers.google.com/workspace/gmail/api/guides/handle-errors>), with "a random
-//! number of milliseconds" on top (the uploads guide): [`Jitter::Longer`](my_mail_web::Jitter::Longer). A request is never
+//! number of milliseconds" on top (the uploads guide): [`Jitter::Longer`](asya_mail_web::Jitter::Longer). A request is never
 //! sent again sooner than an answer asked; when that is longer than [`RetryPolicy::max_delay`] the client stops and reports
 //! it.
 
 use std::time::{Duration, SystemTime};
 
-use my_mail_web::RetryPolicy;
+use asya_mail_web::RetryPolicy;
 use reqwest::header::{HeaderMap, RETRY_AFTER};
 
 /// Five retries, starting at one second, waiting at most a minute at a time: together a little over
@@ -21,7 +21,7 @@ const MAX_RETRY_AFTER: Duration = Duration::from_hours(48);
 
 /// A `Retry-After`: a number of seconds or an HTTP date.
 pub(crate) fn parse_retry_after(value: &str, now: SystemTime) -> Option<Duration> {
-    my_mail_web::retry_after(value, now, MAX_RETRY_AFTER)
+    asya_mail_web::retry_after(value, now, MAX_RETRY_AFTER)
 }
 
 pub(crate) fn retry_after(headers: &HeaderMap, now: SystemTime) -> Option<Duration> {

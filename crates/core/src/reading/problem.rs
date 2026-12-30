@@ -1,8 +1,8 @@
 //! Errors as the reasons the interface has words for.
 
-use my_mail_graph::{GraphError, TokenProblem};
-use my_mail_provider::{ErrorKind, ProviderError};
-use my_mail_store::StoreError;
+use asya_mail_graph::{GraphError, TokenProblem};
+use asya_mail_provider::{ErrorKind, ProviderError};
+use asya_mail_store::StoreError;
 
 use super::view::{Problem, ProblemReason};
 use crate::accounts::error_details;
@@ -89,7 +89,7 @@ impl Problem {
         }
     }
 
-    /// A mail my-mail was to send by itself did not go.
+    /// A mail Asya Mail was to send by itself did not go.
     pub(crate) fn not_mailed() -> Self {
         Self {
             reason: ProblemReason::Unexpected,

@@ -4,21 +4,21 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail_auth::AccessToken;
-use my_mail_graph::{
+use asya_mail_auth::AccessToken;
+use asya_mail_graph::{
     AccessTokens, GraphConfig, GraphEndpoint, RetryPolicy, TokenProblem, TokenUnavailable,
 };
-use my_mail_imap::Pipes;
-use my_mail_model::{
+use asya_mail_imap::Pipes;
+use asya_mail_model::{
     AccountId, AppRegistration, Capabilities, ClaimedAddress, Classification, DeltaCursor,
     DisplayName, Encryption, FlagStatus, FolderId, FolderName, FolderRole, IdentityKey, Importance,
     MailServer, Mailbox as Person, MessageId, NewAccount, ObjectId, Preview, RemoteFolder,
     RemoteMessage, SUMMARY_RECIPIENTS, Subject, Timestamp,
 };
-use my_mail_net::TlsClient;
-use my_mail_provider::imap::AnyCredentials;
-use my_mail_search::{DateOrder, Query, Weekday};
-use my_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, SearchOrder};
+use asya_mail_net::TlsClient;
+use asya_mail_provider::imap::AnyCredentials;
+use asya_mail_search::{DateOrder, Query, Weekday};
+use asya_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, SearchOrder};
 use serde_json::{Value, json};
 use tokio::task::JoinHandle;
 use wiremock::{Mock, MockServer, Request, Respond, ResponseTemplate, matchers};
@@ -56,7 +56,7 @@ pub(super) async fn add_account(store: &Store, number: u8) -> AccountId {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new(&format!("User {number}")),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap().id
 }
@@ -204,12 +204,12 @@ impl Spot {
             server,
             tls: TlsClient::load().await.unwrap(),
             kept: kept("imap.example.org", 993),
-            outgoing: my_mail_smtp::Server {
-                host: my_mail_net::Host::new("smtp.example.org").unwrap(),
+            outgoing: asya_mail_smtp::Server {
+                host: asya_mail_net::Host::new("smtp.example.org").unwrap(),
                 port: 465,
-                security: my_mail_smtp::Security::Tls,
-                reach: my_mail_net::Reach::Internet,
-                trust: my_mail_net::Trust::default(),
+                security: asya_mail_smtp::Security::Tls,
+                reach: asya_mail_net::Reach::Internet,
+                trust: asya_mail_net::Trust::default(),
             },
             outgoing_kept: kept("smtp.example.org", 465),
             can: Capabilities::IMAP,
@@ -989,7 +989,7 @@ async fn the_rest_of_several_folders_begins_with_the_newest() {
         let plan = Plan::new(
             &bench.store,
             Query::parse("hello in:inbox in:archive"),
-            my_mail_search::Calendar::at(&now, Weekday::Monday),
+            asya_mail_search::Calendar::at(&now, Weekday::Monday),
             Box::new(|_, _| true),
         );
         let plan = plan.await.unwrap().unwrap();
@@ -1356,7 +1356,7 @@ async fn the_shutdown_keeps_the_last_search_and_lets_the_store_close() {
     assert_eq!(
         bench
             .store
-            .recent_searches(my_mail_store::Searched::Mail)
+            .recent_searches(asya_mail_store::Searched::Mail)
             .await
             .unwrap(),
         ["budget"]
@@ -1497,7 +1497,7 @@ async fn whoever_asks_after_a_failure_can_try_again() {
 }
 
 #[tokio::test]
-async fn what_was_not_deleted_before_my_mail_was_closed_is_at_the_next_start() {
+async fn what_was_not_deleted_before_asya_mail_was_closed_is_at_the_next_start() {
     let (mut bench, _) = Bench::new(1).await;
     bench.hub.abort();
     bench.sql("INSERT INTO opened_text_rule VALUES (1, 'leaving')");

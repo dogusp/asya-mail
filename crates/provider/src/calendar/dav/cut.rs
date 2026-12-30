@@ -1,13 +1,13 @@
 //! "This one and all later ones" at a `CalDAV` server. A file says everything, so everything comes along but the answers:
-//! what differs, what was called off, the link to join, files, and what my-mail does not know.
+//! what differs, what was called off, the link to join, files, and what Asya Mail does not know.
 //!
 //! The server's client takes the new series back when a part is refused for good. Here stands what that means: people who heard of it get no
 //! second round ([`CalendarError::TakenBack`]), and where nobody did the same call can be made again. One that is made again after a stop, and
 //! finds no new series, sends it as a later version: guests may have an invitation to the first one, and its cancellation.
 
-use my_mail_dav::{DavError, Item, Second, Split};
-use my_mail_ical::{Address, Calendar, CannotCut, Series};
-use my_mail_model::{
+use asya_mail_dav::{DavError, Item, Second, Split};
+use asya_mail_ical::{Address, Calendar, CannotCut, Series};
+use asya_mail_model::{
     CutLosses, CutPlan, CutSince, CutStart, EventField, EventOutcome, EventSaved, EventSeen,
     EventWish, Kept, NewItemKey, OccurrenceKey, Told,
 };
@@ -32,7 +32,7 @@ impl CalDav {
         let writer = Writer {
             me: &me,
             own: &self.own,
-            at: my_mail_model::Timestamp::from_unix_millis(0),
+            at: asya_mail_model::Timestamp::from_unix_millis(0),
             is_by_mail: false,
         };
         let series = writer.to_cut(&item)?;
@@ -120,13 +120,13 @@ impl CalDav {
 
 /// What a cut that was refused comes to, by what became of the new series.
 fn refused(error: DavError, second: &Second) -> CalendarError {
-    use my_mail_dav::Told as There;
+    use asya_mail_dav::Told as There;
 
     match second {
         Second::TakenBack(There::ByServer { .. } | There::Unknown) => {
             CalendarError::TakenBack(Box::new(error.into()))
         }
-        // my-mail writes to people only once a change is done.
+        // Asya Mail writes to people only once a change is done.
         Second::TakenBack(There::Nobody | There::ByMail) | Second::Missing => error.into(),
         Second::Unsure => CalendarError::NotSeen,
     }

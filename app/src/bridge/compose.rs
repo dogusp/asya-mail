@@ -4,13 +4,13 @@
 
 use core::pin::Pin;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
-use my_mail_core::contacts::ContactsEvent;
-use my_mail_core::writing::{ComposeId, WritingCommand};
-use my_mail_core::{
+use asya_mail_core::contacts::ContactsEvent;
+use asya_mail_core::writing::{ComposeId, WritingCommand};
+use asya_mail_core::{
     AccountId, AppEvent, Command, Event, Permission, PermissionCommand, SignInAttempt,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
 
 use super::contacts_doing::{Does, carry_out};
 use super::desktop::parent_window;

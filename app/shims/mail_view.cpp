@@ -1,4 +1,4 @@
-#include "my-mail/shims/mail_view.h"
+#include "asya-mail/shims/mail_view.h"
 
 #include <memory>
 #include <utility>
@@ -28,13 +28,13 @@
 #include <QtWebEngineCore/QWebEngineUrlSchemeHandler>
 #include <QtWebEngineQuick/QQuickWebEngineProfile>
 
-#include "my-mail/shims/mail_sandbox.h"
-#include "my-mail/src/bridge/mail_engine.cxxqt.h"
+#include "asya-mail/shims/mail_sandbox.h"
+#include "asya-mail/src/bridge/mail_engine.cxxqt.h"
 
 namespace {
 
-const QByteArray messageScheme = QByteArrayLiteral("my-mail-message");
-const QByteArray partScheme = QByteArrayLiteral("my-mail-cid");
+const QByteArray messageScheme = QByteArrayLiteral("asya-mail-message");
+const QByteArray partScheme = QByteArrayLiteral("asya-mail-cid");
 
 rust::Str view(const QByteArray& text)
 {
@@ -59,17 +59,17 @@ public:
 
     void interceptRequest(QWebEngineUrlRequestInfo& info) override
     {
-        mymail::MailPurpose purpose = mymail::MailPurpose::Other;
+        asyamail::MailPurpose purpose = asyamail::MailPurpose::Other;
         if (info.requestMethod() == "GET" && !info.isDownload()) {
             if (info.resourceType() == QWebEngineUrlRequestInfo::ResourceTypeMainFrame)
-                purpose = mymail::MailPurpose::Page;
+                purpose = asyamail::MailPurpose::Page;
             else if (info.resourceType() == QWebEngineUrlRequestInfo::ResourceTypeImage)
-                purpose = mymail::MailPurpose::Picture;
+                purpose = asyamail::MailPurpose::Picture;
         }
         const QByteArray url = info.requestUrl().toEncoded();
         const QByteArray initiator = info.initiator().toEncoded();
-        const mymail::MailVerdict verdict =
-            mymail::judgeMailRequest(view(url), purpose, view(initiator));
+        const asyamail::MailVerdict verdict =
+            asyamail::judgeMailRequest(view(url), purpose, view(initiator));
         if (!verdict.redirect.empty())
             info.redirect(QUrl::fromEncoded(bytes(verdict.redirect)));
         else
@@ -92,10 +92,10 @@ public:
         const std::uint64_t number = ++last;
         const QByteArray url = job->requestUrl().toEncoded();
         const QByteArray initiator = job->initiator().toEncoded();
-        const mymail::MailAnswer answer =
-            mymail::answerMailRequest(view(url), view(initiator), number);
+        const asyamail::MailAnswer answer =
+            asyamail::answerMailRequest(view(url), view(initiator), number);
         switch (answer.kind) {
-        case mymail::MailAnswerKind::Page: {
+        case asyamail::MailAnswerKind::Page: {
             QMultiMap<QByteArray, QByteArray> headers;
             headers.insert(QByteArrayLiteral("Content-Security-Policy"), bytes(answer.policy));
             headers.insert(QByteArrayLiteral("Referrer-Policy"), QByteArrayLiteral("no-referrer"));
@@ -104,14 +104,14 @@ public:
             reply(job, headers, QByteArrayLiteral("text/html; charset=utf-8"), bytes(answer.body));
             return;
         }
-        case mymail::MailAnswerKind::Picture:
+        case asyamail::MailAnswerKind::Picture:
             reply(job, {}, bytes(answer.media_type), bytes(answer.body));
             return;
-        case mymail::MailAnswerKind::Later:
+        case asyamail::MailAnswerKind::Later:
             waiting.insert(number, job);
             connect(job, &QObject::destroyed, this, [this, number] {
                 if (waiting.remove(number) > 0)
-                    mymail::mailRequestOver(number);
+                    asyamail::mailRequestOver(number);
             });
             return;
         default:
@@ -328,7 +328,7 @@ constexpr const char* settingsOn[] = {
 
 } // namespace
 
-namespace mymail {
+namespace asyamail {
 
 void prepareMailEngine()
 {
@@ -495,4 +495,4 @@ void refuseMailPicture(std::uint64_t request)
         job->fail(QWebEngineUrlRequestJob::RequestFailed);
 }
 
-} // namespace mymail
+} // namespace asyamail

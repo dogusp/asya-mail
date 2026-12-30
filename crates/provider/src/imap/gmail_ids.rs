@@ -1,5 +1,5 @@
 //! What the folders and messages of a Gmail account are called by the Gmail API, for an account that had an app password and gets the user's
-//! own Google client ([`Store::use_own_client`](my_mail_store::Store::use_own_client)). Gmail tells it over IMAP (`X-GM-EXT-1`), so nothing is
+//! own Google client ([`Store::use_own_client`](asya_mail_store::Store::use_own_client)). Gmail tells it over IMAP (`X-GM-EXT-1`), so nothing is
 //! compared and nothing is read anew.
 //!
 //! - **A folder is what the server says it is** (`SPECIAL-USE`), never what it is called: a folder of the user's named "Sent" is a label.
@@ -9,11 +9,11 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use my_mail_imap::{
+use asya_mail_imap::{
     FolderRef, GmailIds, ImapError, MailboxName, Role, ServerFolder, Uid, UidSet, UidValidity,
 };
-use my_mail_model::{CategoryName, Place, ServerId};
-use my_mail_store::{FolderAtGmail, IdsAtGmail, OwnClientNeeds};
+use asya_mail_model::{CategoryName, Place, ServerId};
+use asya_mail_store::{FolderAtGmail, IdsAtGmail, OwnClientNeeds};
 
 use super::folders::is_in;
 use super::ids::MessageAt;

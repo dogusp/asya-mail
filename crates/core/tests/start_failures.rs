@@ -2,7 +2,7 @@
 //! descriptors left, or no threads. Both must end in [`CoreError::Runtime`], never in a panic.
 //!
 //! The limits are process-wide, so each case runs in a child process: the test re-runs its own
-//! binary with only itself selected and `MY_MAIL_TEST_CHILD` set, and the child lowers its own
+//! binary with only itself selected and `ASYA_MAIL_TEST_CHILD` set, and the child lowers its own
 //! limit with the system's `prlimit` command before starting the core. The child prints a marker
 //! once its checks passed, so a child that ran nothing (a filter that matched no test) fails
 //! the parent.
@@ -19,10 +19,10 @@ use std::fs::File;
 use std::io;
 use std::process::Command;
 
-use my_mail_core::{Core, CoreConfig, CoreError};
+use asya_mail_core::{Core, CoreConfig, CoreError};
 
 /// Set in the child to the name of the test it runs.
-const CHILD: &str = "MY_MAIL_TEST_CHILD";
+const CHILD: &str = "ASYA_MAIL_TEST_CHILD";
 /// Printed by the child when every check passed.
 const PASSED: &str = "child checks passed";
 
@@ -60,7 +60,7 @@ fn limit_self(resource: &str, value: u32) {
     assert!(status.success(), "prlimit --{resource}={value} failed");
 }
 
-fn assert_runtime_error(result: Result<(Core, my_mail_core::Events), CoreError>) -> io::Error {
+fn assert_runtime_error(result: Result<(Core, asya_mail_core::Events), CoreError>) -> io::Error {
     let Err(error) = result else {
         panic!("the core started although the runtime could not be built");
     };

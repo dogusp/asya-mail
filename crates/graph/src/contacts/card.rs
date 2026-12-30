@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-use my_mail_model::is_bidi_control;
+use asya_mail_model::is_bidi_control;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 

@@ -25,10 +25,10 @@ use std::fmt;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, OnceLock};
 
+use asya_mail_model::iana_zone;
 use jiff::Timestamp;
 use jiff::civil::Date;
 use jiff::tz::{Offset, TimeZone};
-use my_mail_model::iana_zone;
 
 use crate::content::{Component, Property};
 use crate::text::unescape;

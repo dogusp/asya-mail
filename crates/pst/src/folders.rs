@@ -8,7 +8,7 @@ use std::fmt;
 use std::io::{Read, Seek};
 use std::sync::Arc;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 use crate::entry_id::node_of;
 use crate::error::{Damage, Fault, whole};

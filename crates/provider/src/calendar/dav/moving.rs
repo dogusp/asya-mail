@@ -1,9 +1,9 @@
 //! An event that goes to another calendar at a `CalDAV` server. Within an account its file is moved, with everything in it,
 //! and nobody hears of that: it is the same meeting.
 
-use my_mail_dav::{BadAnswer, DavError, Entry, Fetched, Href, Item, Outcome, name_for};
-use my_mail_ical::{Address, Calendar, Component, Event, Property, Series};
-use my_mail_model::{
+use asya_mail_dav::{BadAnswer, DavError, Entry, Fetched, Href, Item, Outcome, name_for};
+use asya_mail_ical::{Address, Calendar, Component, Event, Property, Series};
+use asya_mail_model::{
     EventField, EventNews, Kept, MAX_PLACE_CHARS, MAX_SUBJECT_CHARS, MoveCall, MoveOutcome, Moved,
     NewItemKey, OccurrenceKey, RemoteId, Told,
 };

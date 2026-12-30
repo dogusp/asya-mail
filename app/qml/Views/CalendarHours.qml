@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Day, Work week and Week (DESIGN §3.27): the days beside each other, what lasts all day over them, and the hours under it. What
 // stands where comes from the core in minutes, columns and rows (`calendar`); here it becomes pixels.

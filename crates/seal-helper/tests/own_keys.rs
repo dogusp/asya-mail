@@ -8,16 +8,16 @@ mod common;
 
 use std::time::SystemTime;
 
+use asya_mail_confine::Secret;
+use asya_mail_key_lookup::autocrypt;
+use asya_mail_seal::facts::WhyWithdrawn;
+use asya_mail_seal::own::{KeyFile, OwnKey, Stored, new_passphrase, usual_end};
+use asya_mail_seal::passphrase::Easy;
+use asya_mail_seal::pgp::{Fingerprint, PublicKeys, Refused, SecretKey};
+use asya_mail_seal::protocol::{LeftOut, Locked, Why, Withdraw};
+use asya_mail_seal::{Error, OwnPgp, Signers};
 use authority::{Authority, Wish};
 use common::{PASSPHRASE, POLICY, Person, TEXT, days, everybody, now, seals, within};
-use my_mail_confine::Secret;
-use my_mail_key_lookup::autocrypt;
-use my_mail_seal::facts::WhyWithdrawn;
-use my_mail_seal::own::{KeyFile, OwnKey, Stored, new_passphrase, usual_end};
-use my_mail_seal::passphrase::Easy;
-use my_mail_seal::pgp::{Fingerprint, PublicKeys, Refused, SecretKey};
-use my_mail_seal::protocol::{LeftOut, Locked, Why, Withdraw};
-use my_mail_seal::{Error, OwnPgp, Signers};
 use openssl::hash::MessageDigest;
 use openssl::nid::Nid;
 use openssl::pkcs12::Pkcs12;
@@ -95,9 +95,9 @@ async fn round(own: &OwnKey, passphrase: &Secret) -> Result<Vec<u8>, Error> {
 }
 
 async fn open(own: &OwnKey, passphrase: &Secret, sealed: &[u8]) -> Vec<u8> {
-    let message = my_mail_seal::pgp::Message::read(sealed).unwrap();
+    let message = asya_mail_seal::pgp::Message::read(sealed).unwrap();
     let parts = &own.key.subkeys;
-    let my_mail_seal::pgp::Pick::Ours { key, header } = message.pick(parts).unwrap() else {
+    let asya_mail_seal::pgp::Pick::Ours { key, header } = message.pick(parts).unwrap() else {
         unreachable!()
     };
     let signers = Signers {
@@ -557,7 +557,7 @@ fn parts_of_unknown_kinds_are_named() {
         let kinds: Vec<_> = own
             .left_out
             .iter()
-            .map(|one| my_mail_seal::pgp::kind_name(one.algorithm))
+            .map(|one| asya_mail_seal::pgp::kind_name(one.algorithm))
             .collect();
         assert_eq!(kinds, [Some("ElGamal")]);
         assert_eq!(own.missing, own.left_out);
@@ -692,7 +692,7 @@ fn keys_for_smime_come_and_go_with_their_certificates() {
                 own(&one.key, &ours),
                 mara.der(),
                 vec![],
-                my_mail_cms_envelope::Digest::Sha256,
+                asya_mail_cms_envelope::Digest::Sha256,
             )
             .await;
         assert!(signed.is_ok());
@@ -821,7 +821,7 @@ fn a_key_without_its_part_for_reading_is_not_whole() {
         assert_eq!(own.left_out, []);
         assert_eq!(own.missing, mara.look().await.subkeys);
         assert!(!own.is_whole() && own.can_be_renewed());
-        // It signs. Nobody gets it to encrypt for, and my-mail does not do so itself.
+        // It signs. Nobody gets it to encrypt for, and Asya Mail does not do so itself.
         assert!(own.key.signs && !own.key.encrypts);
         assert_eq!(own.key.subkeys, []);
         let passphrase = words(NEW);

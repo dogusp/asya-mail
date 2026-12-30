@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The main window's content (DESIGN §3.1): the header, the folder pane, the message list, the
 // reading area and the status bar, on the window's own surface; the agenda and the chosen meeting stand
@@ -49,7 +49,7 @@ FocusScope {
     required property var calendarZones
     // What is looked for among the events.
     required property var calendarSearch
-    // What can be done with a reminder on the card, and those that came while my-mail was closed.
+    // What can be done with a reminder on the card, and those that came while Asya Mail was closed.
     required property var meetingReminder
     required property var reminders
     required property var search
@@ -651,7 +651,7 @@ FocusScope {
     readonly property var replyMade: ({ draftId: "" })
     readonly property ComposeInline reply: readingPane.reply as ComposeInline
 
-    // my-mail quits: the core gets the reply as it is now.
+    // Asya Mail quits: the core gets the reply as it is now.
     function settleReply() {
         if (reply)
             reply.view.settle()

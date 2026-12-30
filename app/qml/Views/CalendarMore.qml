@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What stands for the events without room (DESIGN §3.27): "+2" among the hours, outlined, "2 more" over them and "+3 more" in a
 // month. It opens the list of the day.

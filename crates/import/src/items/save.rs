@@ -7,14 +7,14 @@
 //! Where the files are, what they are called and who removes one that is given up is the caller's. One that is cut off is begun again: a file
 //! of events is small beside one of mail.
 //!
-//! Events and contacts are written as they are given here, also what my-mail has no place for. Everything here blocks: it belongs off the
+//! Events and contacts are written as they are given here, also what Asya Mail has no place for. Everything here blocks: it belongs off the
 //! threads of the runtime.
 
 use std::fmt;
 use std::fs::File;
 use std::io::{self, BufWriter, Read, Seek as _, Write};
 
-use my_mail_ical::{Calendar, Contact, Gathering};
+use asya_mail_ical::{Calendar, Contact, Gathering};
 use sha2::{Digest as _, Sha256};
 
 use super::index::{Index, MOST_PIECES};
@@ -231,7 +231,7 @@ mod tests {
     use std::fs::{self, OpenOptions};
     use std::path::PathBuf;
 
-    use my_mail_ical::CardVersion;
+    use asya_mail_ical::CardVersion;
     use proptest::prelude::*;
 
     use super::super::{Shelf, find};
@@ -314,7 +314,7 @@ mod tests {
         let read = Calendar::read(text.as_bytes()).unwrap();
         let before = [event("a", ""), changed("b")];
         for (read, given) in read.series.iter().zip(&before) {
-            let events = |own: &my_mail_ical::Series| {
+            let events = |own: &asya_mail_ical::Series| {
                 let all = own.events().map(|one| one.component().clone());
                 all.collect::<Vec<_>>()
             };

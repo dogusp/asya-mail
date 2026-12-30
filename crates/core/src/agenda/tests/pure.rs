@@ -1,7 +1,7 @@
 //! Days, countdowns and the details, at any time and in any time zone.
 
-use my_mail_model::{AccountId, ClaimedAddress, Day, DisplayName, Mailbox};
-use my_mail_store::{
+use asya_mail_model::{AccountId, ClaimedAddress, Day, DisplayName, Mailbox};
+use asya_mail_store::{
     CalendarAnswer, CalendarEntry, CalendarFacts, CalendarPerson, CalendarTime, KeptAgenda,
 };
 use proptest::prelude::*;
@@ -476,7 +476,7 @@ fn the_user_and_the_organiser_are_known_however_their_address_is_written() {
 
 #[test]
 fn how_a_series_repeats_is_read_and_kept() {
-    use my_mail_graph::{RecurrencePattern as Pattern, WeekOfMonth, Weekday};
+    use asya_mail_graph::{RecurrencePattern as Pattern, WeekOfMonth, Weekday};
     let days = vec![Weekday::Sunday, Weekday::Friday, Weekday::Monday];
     let on = |week| MonthDay::Weekday {
         week,

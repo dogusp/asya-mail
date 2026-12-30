@@ -1,4 +1,4 @@
-use my_mail_model::{NewAccount, SafeFileName};
+use asya_mail_model::{NewAccount, SafeFileName};
 use tempfile::TempDir;
 
 use super::*;
@@ -53,13 +53,13 @@ impl Bench {
 
     async fn account(store: &Store, number: u8) -> AccountId {
         let new = NewAccount::microsoft(
-            my_mail_model::IdentityKey {
+            asya_mail_model::IdentityKey {
                 tenant_id: "11111111-2222-4333-8444-555555555555".parse().unwrap(),
-                object_id: my_mail_model::ObjectId::from_bytes([number; 16]).unwrap(),
+                object_id: asya_mail_model::ObjectId::from_bytes([number; 16]).unwrap(),
             },
             format!("me{number}@example.com").parse().unwrap(),
-            my_mail_model::DisplayName::new("Me"),
-            my_mail_model::AppRegistration::MyMail,
+            asya_mail_model::DisplayName::new("Me"),
+            asya_mail_model::AppRegistration::AsyaMail,
         );
         store.add_account(new).await.unwrap().id
     }

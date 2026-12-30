@@ -10,12 +10,12 @@ import base64
 import hashlib
 import sys
 
-# Whom Mozilla trusts and my-mail does not. Only for a reason that somebody else can check at its source.
+# Whom Mozilla trusts and Asya Mail does not. Only for a reason that somebody else can check at its source.
 LEFT_OUT = [
     {
         "name": "Comodo AAA Services root",
         "sha256": "d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4",
-        # my-mail asks nobody whether a certificate was taken back unless the person wants it, so it cannot count on
+        # Asya Mail asks nobody whether a certificate was taken back unless the person wants it, so it cannot count on
         # hearing of those. What Sectigo issues today has roots of its own here.
         "reason": "compromise of intermediates signed by this root",
         "source": "Fedora, rpms/ca-certificates, commit c1ced1e of 2026-10-21",

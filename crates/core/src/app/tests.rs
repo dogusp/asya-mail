@@ -4,8 +4,8 @@ use std::path::Path;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::Duration;
 
-use my_mail_model::{AccountKind, DraftId, MessageId};
-use my_mail_sync::Connectivity;
+use asya_mail_model::{AccountKind, DraftId, MessageId};
+use asya_mail_sync::Connectivity;
 use tokio::task::JoinHandle;
 
 use super::*;
@@ -235,7 +235,7 @@ async fn after_a_crash_the_windows_come_back_once() {
     assert_eq!(bench.ready().await.stopped, None);
 }
 
-/// Makes the first use of my-mail in `directory` be `hours` ago.
+/// Makes the first use of Asya Mail in `directory` be `hours` ago.
 fn used_since(directory: &Path, hours: i64) {
     let since = Timestamp::now().unix_millis() - hours * 3_600_000;
     let state = format!("{{\"first_used\": {since}}}");
@@ -454,7 +454,7 @@ async fn an_old_version_says_so_once_a_month() {
         bench.quiet().await;
         bench.stop().await;
     }
-    // my-mail ended before anybody could show it: the next run says it.
+    // Asya Mail ended before anybody could show it: the next run says it.
     let mut bench = start(ago(5)).await;
     bench.quiet().await;
     bench.stop().await;
@@ -467,7 +467,7 @@ async fn an_old_version_says_so_once_a_month() {
 #[test]
 fn nothing_of_a_link_reaches_a_log() {
     let config = AppConfig::system().started_with(Some("mailto:secret@example.com".into()), None);
-    let link = Box::new(my_mail_compose::MailLink::parse("mailto:secret@example.com").unwrap());
+    let link = Box::new(asya_mail_compose::MailLink::parse("mailto:secret@example.com").unwrap());
     let to = link.to.clone();
     let texts = [
         format!("{config:?}"),

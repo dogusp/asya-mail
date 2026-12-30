@@ -556,7 +556,7 @@ pub(crate) fn can_match(selector: &str, there: &HashSet<Part<'_>>) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_sanitize::{Policy, sanitize};
+    use asya_mail_sanitize::{Policy, sanitize};
     use proptest::prelude::*;
 
     use super::*;

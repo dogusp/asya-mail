@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, AppRegistration, ClaimedAddress, Classification, ConversationId,
     DeltaCursor, DisplayName, FlagStatus, FolderId, FolderName, FolderRole, IdentityKey,
     Importance, Mailbox, NewAccount, ObjectId, Preview, RemoteFolder, RemoteMessage, Subject,
@@ -17,7 +17,7 @@ use crate::{accounts, schema};
 
 /// The path errors name in these tests.
 pub(crate) fn path() -> &'static Path {
-    Path::new("/data/my-mail/mail.db")
+    Path::new("/data/asya-mail/mail.db")
 }
 
 /// A migrated database in memory, with foreign keys on as the store sets them.
@@ -47,7 +47,7 @@ pub(crate) fn new_account(number: u8) -> NewAccount {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new(&format!("User {number}")),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     )
 }
 

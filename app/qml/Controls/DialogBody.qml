@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What a small dialog says, over its buttons (DESIGN §5): in a window that is lower than its words the words scroll and the buttons stay, so
 // what has the keyboard is always in sight. The keys that scroll do so from any of the buttons, and the scroll bar shows that there is

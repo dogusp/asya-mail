@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The menu of a text (DESIGN §3.2): Cut, Copy, Paste and Select all, over them what was meant by a word
 // that is misspelt, and what to do about that word. It decides nothing: the text says what can be done

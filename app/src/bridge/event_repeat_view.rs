@@ -1,8 +1,10 @@
 //! "Something else…" of the repeat menu (DESIGN §3.29): how often an event repeats, on which days and until when. Plain Rust, tested without
 //! Qt; whether a day belongs to a rule is the core's to say.
 
-use my_mail_core::Day;
-use my_mail_core::calendar::{RepeatDay, RepeatEnd, RepeatOn, RepeatProblem, RepeatRule, Repeats};
+use asya_mail_core::Day;
+use asya_mail_core::calendar::{
+    RepeatDay, RepeatEnd, RepeatOn, RepeatProblem, RepeatRule, Repeats,
+};
 
 use super::calendar_change_text::{repeats, repeats_until, short_day};
 use super::event_form_text::{Choice, Choices};
@@ -101,7 +103,7 @@ impl RepeatView {
             days: vec![RepeatDay::of(first)],
             on: None,
             ends: Ends::Never,
-            until: my_mail_core::times::plus_months(first, 3),
+            until: asya_mail_core::times::plus_months(first, 3),
             times: USUAL_TIMES,
         };
         let Some(rule) = rule else {

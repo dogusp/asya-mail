@@ -3,14 +3,14 @@
 
 use std::sync::Arc;
 
+use asya_mail_graph::GraphConfig;
+use asya_mail_imap::{ImapServer, Security};
+use asya_mail_model::{AccountId, EmailAddress};
+use asya_mail_net::{Host, TlsClient};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::imap::ImapMailbox;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use my_mail_graph::GraphConfig;
-use my_mail_imap::{ImapServer, Security};
-use my_mail_model::{AccountId, EmailAddress};
-use my_mail_net::{Host, TlsClient};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::imap::ImapMailbox;
 use tokio::io::{AsyncRead, AsyncWrite, duplex, split};
 use tokio::net::TcpListener;
 use tokio::task::JoinHandle;
@@ -28,7 +28,7 @@ use crate::import::{Can, RealTakers, Takers as _, Way as _};
 use crate::mail::clients::Clients;
 use crate::{Command, Event};
 
-const IMAP: &str = my_mail_auth::IMAP_PERMISSION;
+const IMAP: &str = asya_mail_auth::IMAP_PERMISSION;
 /// What the server says of itself, with the one way to sign in that Microsoft left.
 const OUTLOOK: &str =
     "IMAP4rev1 AUTH=XOAUTH2 SASL-IR UIDPLUS MOVE ID UNSELECT IDLE NAMESPACE LITERAL+";

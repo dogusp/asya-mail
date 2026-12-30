@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use my_mail_model::{EmailAddress, ParseAddressError};
-use my_mail_net::Host;
+use asya_mail_model::{EmailAddress, ParseAddressError};
+use asya_mail_net::Host;
 
 /// Why an address cannot be looked up.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -141,7 +141,7 @@ impl Address {
             && filled.len() <= MAX_USER
             && !filled
                 .chars()
-                .any(|c| c.is_control() || my_mail_model::is_default_ignorable(c));
+                .any(|c| c.is_control() || asya_mail_model::is_default_ignorable(c));
         usable.then_some(filled)
     }
 }

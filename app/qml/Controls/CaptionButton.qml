@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // One of Windows' three window buttons (DESIGN §3.45): a sign of 12 px in a rectangle, `hover` under the pointer, and red
 // with a white sign where it closes. A click leaves the keyboard focus where it was; Tab reaches the button.

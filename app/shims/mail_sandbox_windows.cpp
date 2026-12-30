@@ -1,4 +1,4 @@
-#include "my-mail/shims/mail_sandbox.h"
+#include "asya-mail/shims/mail_sandbox.h"
 
 #include <cstddef>
 #include <string>
@@ -86,7 +86,7 @@ bool isLockedIn(HANDLE process)
 
 // The restricted token and the job the engine starts its page process with. The child is this program,
 // suspended: it never runs an instruction.
-bool mymail::trySandbox()
+bool asyamail::trySandbox()
 {
     std::wstring program(MAX_PATH, L'\0');
     for (;;) {

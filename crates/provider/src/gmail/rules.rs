@@ -14,14 +14,14 @@
 
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use my_mail_gmail::{
+use asya_mail_gmail::{
     Filter, FilterAction, FilterCriteria, FilterId, FilterSize, GmailError, LabelId, SystemLabel,
 };
-use my_mail_graph::{
+use asya_mail_graph::{
     FolderId, Importance, Mailbox, RuleAction, RuleLine, RuleTest, RuleWish, ToMe, WishedAction,
 };
-use my_mail_model::{CategoryName, EmailAddress};
-use my_mail_search::fold;
+use asya_mail_model::{CategoryName, EmailAddress};
+use asya_mail_search::fold;
 
 use super::GmailMailbox;
 use super::labels::{ALL_MAIL, Labels};
@@ -64,7 +64,7 @@ pub enum FilterObstacle {
 pub enum FilterLock {
     /// It sends mail on.
     Forwards,
-    /// It says something my-mail has no words for.
+    /// It says something Asya Mail has no words for.
     Unknown,
 }
 

@@ -1,8 +1,8 @@
 //! Random orders of everything that can happen, against a model of the server and of the user. What is expected
 //! comes from those two alone; of the course only what it says is looked at: the page, the steps and what is kept.
 
-use my_mail_graph::OutsideAudience;
-use my_mail_provider::{AutomaticReplies, ReplyPeriod};
+use asya_mail_graph::OutsideAudience;
+use asya_mail_provider::{AutomaticReplies, ReplyPeriod};
 use proptest::prelude::*;
 
 use super::super::view::{LocalMinute, RepliesMode};
@@ -81,8 +81,8 @@ impl When {
             Self::Dates(from, until) => {
                 let (from, until) = Self::moments(from, until);
                 ReplyPeriod::Between {
-                    start: my_mail_graph::WallTime::utc(from),
-                    end: my_mail_graph::WallTime::utc(until),
+                    start: asya_mail_graph::WallTime::utc(from),
+                    end: asya_mail_graph::WallTime::utc(until),
                 }
             }
         }
@@ -110,8 +110,8 @@ impl When {
                 from,
                 until: Some(until),
             } => Self::of(&ReplyPeriod::Between {
-                start: my_mail_graph::WallTime::utc(*from),
-                end: my_mail_graph::WallTime::utc(*until),
+                start: asya_mail_graph::WallTime::utc(*from),
+                end: asya_mail_graph::WallTime::utc(*until),
             }),
             RepliesOn::OnUntil { .. } => panic!("they begin tomorrow"),
         }
@@ -458,7 +458,7 @@ impl World {
         };
         if let Some(period) = &change.period {
             // Microsoft does not take a beginning without an end.
-            self.server.period = my_mail_graph::ReplyPeriod::from(period.clone()).into();
+            self.server.period = asya_mail_graph::ReplyPeriod::from(period.clone()).into();
         }
         if let Some(outside) = change.outside {
             self.server.outside = outside;
@@ -1167,7 +1167,7 @@ fn what_is_typed_into_a_text_that_is_far_too_long_is_kept() {
     let mut before = world.page().form.unwrap();
     for end in ["b", "bc"] {
         let mut form = before.clone();
-        form.organisation = "a".repeat(my_mail_compose::MAX_EDITOR_BYTES) + end;
+        form.organisation = "a".repeat(asya_mail_compose::MAX_EDITOR_BYTES) + end;
         world.course.edit(&before, form.clone());
         assert!(world.page().form.unwrap() == form, "{end}");
         before = form;
@@ -1257,7 +1257,7 @@ fn an_answer_from_before_the_connection_went_is_not_current() {
 }
 
 #[test]
-fn what_waits_when_my_mail_quits_is_not_sent_and_its_text_is_kept() {
+fn what_waits_when_asya_mail_quits_is_not_sent_and_its_text_is_kept() {
     let mut world = run([Act::Write(text(1)), Act::Write(text(2))]);
     world.act(Act::Quits(Way::Made));
     assert!(world.on_its_way.is_none());

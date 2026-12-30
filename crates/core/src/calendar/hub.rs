@@ -18,17 +18,17 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AttendeeKind, CalendarAbilities, CalendarId, ClaimedAddress, CutSince, Day,
     DisplayName, EventId, EventWork, Invitations, ItemChangeId, TellingChoice, Timestamp,
     WorkTimes,
 };
-use my_mail_provider::calendar::{CalendarError, Calendars, Opened, Span};
-use my_mail_store::{
+use asya_mail_provider::calendar::{CalendarError, Calendars, Opened, Span};
+use asya_mail_store::{
     EventSight, Exchanged, ItemCall, ItemEnd, ItemsAdded, LateTold, LetGone, MonthSpan,
     NewItemChange, SeriesInPart, ShownCalendar, Store, StoreError, ToldGuests, ViewSpan,
 };
-use my_mail_sync::{Activity, CalendarNotice, CalendarStatus, ProblemKind};
+use asya_mail_sync::{Activity, CalendarNotice, CalendarStatus, ProblemKind};
 use tokio::sync::{mpsc, watch};
 use tokio::time::Instant;
 
@@ -1013,7 +1013,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
     }
 
     /// Who hears that a meeting takes place at another time.
-    async fn whom(&self, ready: &Ready) -> Result<Vec<my_mail_model::Mailbox>, StoreError> {
+    async fn whom(&self, ready: &Ready) -> Result<Vec<asya_mail_model::Mailbox>, StoreError> {
         let ItemCall::Event(call) = &ready.change.call else {
             return Ok(Vec::new());
         };
@@ -1027,7 +1027,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
             let guests = people
                 .iter()
                 .filter(|one| one.kind != AttendeeKind::Resource);
-            let guests = guests.map(|one| my_mail_model::Mailbox {
+            let guests = guests.map(|one| asya_mail_model::Mailbox {
                 name: DisplayName::new(&one.name),
                 address: ClaimedAddress::new(one.address.as_str()),
             });
@@ -1586,7 +1586,7 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
     async fn keep_look(
         &self,
         id: CalendarId,
-        look: my_mail_store::CalendarLook,
+        look: asya_mail_store::CalendarLook,
     ) -> Result<(), StoreError> {
         match self.store.set_calendar_look(id, look).await {
             // It went a moment ago.

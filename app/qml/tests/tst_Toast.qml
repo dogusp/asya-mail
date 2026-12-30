@@ -1,7 +1,7 @@
 import QtQuick
 import QtTest
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The toast (DESIGN §3.8) and its host: look, width, timing, pausing, keys and the core's part.

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The small panel for a new event (DESIGN §3.29, "Quick"): a title is enough. The day and the time are read from what is typed and
 // said in words before saving; the event stands in the grid meanwhile. All of it is the core's (`quick`). Enter saves, Esc throws it

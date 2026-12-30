@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Settings → Encryption → People's keys (DESIGN §3.41): whose keys are here and what is known of each, then the companies the user
 // trusts. The rows and their words are the core's (`PeopleKeys`, ARCHITECTURE §9.18). Nothing here asks a server: "Find a key…"

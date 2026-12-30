@@ -1,7 +1,7 @@
 //! Answers to invitations on their way to the organiser: they wait out their Undo here, and for a
 //! connection, and survive a restart (`docs/DESIGN.md` §3.1, "Invitation card").
 
-use my_mail_model::{AccountId, MessageId, ServerId, Timestamp};
+use asya_mail_model::{AccountId, MessageId, ServerId, Timestamp};
 use rusqlite::{Row, params};
 
 use crate::accounts::durably;
@@ -73,7 +73,7 @@ pub(crate) fn from_column(value: i64) -> Option<InvitationAnswer> {
     }
 }
 
-/// A row, or `None` when it holds what my-mail never writes.
+/// A row, or `None` when it holds what Asya Mail never writes.
 fn read(row: &Row<'_>) -> rusqlite::Result<Option<PendingAnswer>> {
     let time = |column: usize| -> rusqlite::Result<Option<Timestamp>> {
         Ok(row

@@ -1,6 +1,6 @@
 //! The rows of calendars as Rust sees them: ids, codes, stored texts, and what waits. No rule of what is shown is here.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Answer, CalendarId, CalendarRecord, Description, EventId, EventKind, EventRecord,
     ItemChangeId, Kept, OccurrenceKey, OccurrenceTime, Online, Privacy, RemoteId, ShowAs,
     StoredEvent, Timestamp,

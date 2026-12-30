@@ -2,8 +2,8 @@
 //!
 //! <https://developers.google.com/workspace/calendar/api/v3/reference/freebusy/query> (read 2026-12-23).
 
-use my_mail_gmail::AccessTokens;
-use my_mail_model::{EmailAddress, Timestamp, address_key};
+use asya_mail_gmail::AccessTokens;
+use asya_mail_model::{EmailAddress, Timestamp, address_key};
 use reqwest::Method;
 use serde_json::{Value, json};
 

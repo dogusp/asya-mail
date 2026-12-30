@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The calendar's five views, their bar and the list of a day (DESIGN §3.27, §3.30, §3.44, §4.4).

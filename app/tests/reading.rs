@@ -20,9 +20,9 @@ mod pictures;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use asya_mail_core::Day;
 use desk::{App, Desk, Visit, fake, first_sign_in, keysym, open_accounts};
 use fake::Message;
-use my_mail_core::Day;
 use serde_json::{Value, json};
 use wiremock::ResponseTemplate;
 

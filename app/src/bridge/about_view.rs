@@ -1,6 +1,6 @@
 //! The words of Settings → About (DESIGN §3.21). Plain Rust, tested without Qt.
 
-use my_mail_core::{AppPage, Licence, Package, REPOSITORY, VERSION};
+use asya_mail_core::{AppPage, Licence, Package, REPOSITORY, VERSION};
 
 use super::reading_view::{Notice, Offer};
 
@@ -17,7 +17,7 @@ pub(crate) fn source() -> &'static str {
 
 /// "Qt, SQLite, Ubuntu Sans and 214 Rust libraries".
 pub(crate) fn made_with(licences: &[Licence]) -> String {
-    // Of what is not a Rust package only my-mail itself, the first, has a version.
+    // Of what is not a Rust package only Asya Mail itself, the first, has a version.
     let packages = licences.iter().skip(1);
     let packages = packages.filter(|own| !own.version.is_empty()).count();
     format!("Qt, SQLite, Ubuntu Sans and {packages} Rust libraries")
@@ -61,7 +61,7 @@ pub(crate) fn licence_name(expression: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::licences;
+    use asya_mail_core::licences;
 
     use super::*;
 

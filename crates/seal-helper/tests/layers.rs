@@ -8,24 +8,24 @@ mod common;
 
 use std::sync::Mutex;
 
-use authority::{Authority, Wish};
-use common::{Made, PASSPHRASE, Person, builder, everybody, seals, within};
-use my_mail_cms_envelope::{Cipher, Digest};
-use my_mail_compose::Recipient;
-use my_mail_layers::{
+use asya_mail_cms_envelope::{Cipher, Digest};
+use asya_mail_compose::Recipient;
+use asya_mail_layers::{
     Closed, Layers, Mark, Own, OwnKeys, OwnPgpKey, Place, Reader, Records, Rules, Source,
     Unchecked, Unlock, Unlocked, inline_messages,
 };
-use my_mail_mime::{
+use asya_mail_mime::{
     Attached, Block, Cover, CoverOptions, FileContent, Hash, MediaType, MessageView, Mime,
     Outgoing, OutgoingFile, PlainText, Protected, Readers, Scheme, Seed, SentTime, SubjectOutside,
 };
-use my_mail_model::{SafeFileName, Subject, Timestamp};
-use my_mail_seal::pgp::{Fingerprint, PublicKeys};
-use my_mail_seal::protocol::{Locked, SmimeReader};
-use my_mail_seal::verdict::{Found, Known, Record, Verdict};
-use my_mail_seal::{OwnSmime, Seals};
-use my_mail_trust::{Judge, Kept, Roots};
+use asya_mail_model::{SafeFileName, Subject, Timestamp};
+use asya_mail_seal::pgp::{Fingerprint, PublicKeys};
+use asya_mail_seal::protocol::{Locked, SmimeReader};
+use asya_mail_seal::verdict::{Found, Known, Record, Verdict};
+use asya_mail_seal::{OwnSmime, Seals};
+use asya_mail_trust::{Judge, Kept, Roots};
+use authority::{Authority, Wish};
+use common::{Made, PASSPHRASE, Person, builder, everybody, seals, within};
 use openssl::pkcs7::{Pkcs7, Pkcs7Flags};
 use openssl::stack::Stack;
 use sequoia_openpgp::PacketPile;
@@ -588,7 +588,7 @@ fn why_there_is_nothing_to_show_is_said() {
         us.own.pgp.push(half.clone());
         let why = Closed::PartElsewhere(mara.name());
         assert_eq!(closed(us.read(&elsewhere).await), why);
-        // Of a kind that my-mail does not open at all, it does not matter where it is.
+        // Of a kind that Asya Mail does not open at all, it does not matter where it is.
         half.missing.iter_mut().for_each(|part| part.algorithm = 16);
         *us.own.pgp.last_mut().unwrap() = half;
         assert_eq!(closed(us.read(&elsewhere).await), Closed::Unsupported);
@@ -791,7 +791,7 @@ fn without_the_helper_signed_text_is_still_shown() {
         let layers = us.read(&(FROM_MARA.to_owned() + &broken)).await.unwrap();
         assert_eq!(layers.unchecked(), Some(Unchecked::Damaged));
 
-        us.seals = Seals::at("/nonexistent/my-mail-seal");
+        us.seals = Seals::at("/nonexistent/asya-mail-seal");
         for text in [signed, smime_signed(TEXT, &by_mara).await] {
             let layers = us.read(&(FROM_MARA.to_owned() + &text)).await.unwrap();
             assert_eq!(layers.unchecked(), Some(Unchecked::Unavailable));

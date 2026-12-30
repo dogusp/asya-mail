@@ -163,6 +163,844 @@ dependencies = [
 ]
 
 [[package]]
+name = "asya-mail"
+version = "1.3.0"
+dependencies = [
+ "asya-mail",
+ "asya-mail-auth",
+ "asya-mail-compose",
+ "asya-mail-core",
+ "asya-mail-dav",
+ "asya-mail-discover",
+ "asya-mail-gmail",
+ "asya-mail-google",
+ "asya-mail-graph",
+ "asya-mail-imap",
+ "asya-mail-model",
+ "asya-mail-net",
+ "asya-mail-pictures",
+ "asya-mail-sanitize",
+ "asya-mail-seal",
+ "asya-mail-spell",
+ "asya-mail-store",
+ "asya-mail-system",
+ "base64 0.23.1",
+ "cxx",
+ "cxx-qt",
+ "cxx-qt-build",
+ "cxx-qt-lib",
+ "getrandom 0.4.4",
+ "libc",
+ "objc2-application-services",
+ "objc2-core-foundation",
+ "proptest",
+ "rcgen",
+ "reqwest",
+ "rustix",
+ "secrecy",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "windows",
+ "wiremock",
+ "x11rb",
+ "zbus",
+ "zeroize",
+]
+
+[[package]]
+name = "asya-mail-auth"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-model",
+ "asya-mail-system",
+ "asya-mail-web",
+ "base64 0.23.1",
+ "futures-util",
+ "getrandom 0.4.4",
+ "oo7",
+ "proptest",
+ "reqwest",
+ "secrecy",
+ "security-framework",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+ "uuid",
+ "windows-sys 0.61.2",
+ "wiremock",
+ "zbus",
+]
+
+[[package]]
+name = "asya-mail-cms-envelope"
+version = "1.3.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "asya-mail-compose"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-model",
+ "asya-mail-sanitize",
+ "base64 0.23.1",
+ "cssparser",
+ "html5ever",
+ "idna",
+ "percent-encoding",
+ "proptest",
+ "thiserror 2.0.21",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "asya-mail-confine"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-confine",
+ "landlock",
+ "libc",
+ "postcard",
+ "proptest",
+ "rustix",
+ "seccompiler",
+ "serde",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "windows-sys 0.61.2",
+ "zeroize",
+]
+
+[[package]]
+name = "asya-mail-core"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-cms-envelope",
+ "asya-mail-compose",
+ "asya-mail-confine",
+ "asya-mail-dav",
+ "asya-mail-discover",
+ "asya-mail-gmail",
+ "asya-mail-google",
+ "asya-mail-graph",
+ "asya-mail-ical",
+ "asya-mail-imap",
+ "asya-mail-import",
+ "asya-mail-key-lookup",
+ "asya-mail-layers",
+ "asya-mail-meeting-mail",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "asya-mail-net",
+ "asya-mail-pictures",
+ "asya-mail-provider",
+ "asya-mail-sanitize",
+ "asya-mail-seal",
+ "asya-mail-search",
+ "asya-mail-smtp",
+ "asya-mail-store",
+ "asya-mail-sync",
+ "asya-mail-system",
+ "asya-mail-trust",
+ "base64 0.23.1",
+ "flate2",
+ "futures-util",
+ "jiff",
+ "proptest",
+ "rcgen",
+ "reqwest",
+ "rusqlite",
+ "rustix",
+ "secrecy",
+ "serde",
+ "serde_json",
+ "sha2",
+ "signal-hook",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "url",
+ "uuid",
+ "wiremock",
+ "zbus",
+]
+
+[[package]]
+name = "asya-mail-dav"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-dav",
+ "asya-mail-ical",
+ "asya-mail-model",
+ "asya-mail-net",
+ "base64 0.23.1",
+ "bytes",
+ "getrandom 0.4.4",
+ "hickory-resolver",
+ "httpdate",
+ "jiff",
+ "md-5",
+ "proptest",
+ "psl",
+ "quick-xml",
+ "rcgen",
+ "reqwest",
+ "rustls",
+ "secrecy",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "asya-mail-discover"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-discover",
+ "asya-mail-imap",
+ "asya-mail-model",
+ "asya-mail-net",
+ "asya-mail-smtp",
+ "base64 0.23.1",
+ "futures-util",
+ "hickory-resolver",
+ "proptest",
+ "psl",
+ "quick-xml",
+ "rcgen",
+ "reqwest",
+ "rustls",
+ "rustls-platform-verifier",
+ "secrecy",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+]
+
+[[package]]
+name = "asya-mail-gmail"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-gmail",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "asya-mail-web",
+ "base64 0.23.1",
+ "bytes",
+ "getrandom 0.4.4",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "proptest",
+ "reqwest",
+ "rustls",
+ "secrecy",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "asya-mail-google"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-gmail",
+ "asya-mail-google",
+ "asya-mail-ical",
+ "asya-mail-model",
+ "bytes",
+ "getrandom 0.4.4",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "jiff",
+ "proptest",
+ "reqwest",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "asya-mail-graph"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-graph",
+ "asya-mail-model",
+ "asya-mail-web",
+ "base64 0.23.1",
+ "bytes",
+ "futures-util",
+ "getrandom 0.4.4",
+ "hyper",
+ "jiff",
+ "proptest",
+ "reqwest",
+ "rustls",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "asya-mail-ical"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-model",
+ "base64 0.23.1",
+ "encoding_rs",
+ "jiff",
+ "proptest",
+ "thiserror 2.0.21",
+ "url",
+]
+
+[[package]]
+name = "asya-mail-imap"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-imap",
+ "asya-mail-model",
+ "asya-mail-net",
+ "base64 0.23.1",
+ "proptest",
+ "rcgen",
+ "rustls",
+ "secrecy",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+]
+
+[[package]]
+name = "asya-mail-import"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-compose",
+ "asya-mail-confine",
+ "asya-mail-ical",
+ "asya-mail-import",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "asya-mail-pst",
+ "asya-mail-pst-helper",
+ "icu_normalizer",
+ "jiff",
+ "libc",
+ "memchr",
+ "miniz_oxide",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "asya-mail-key-lookup"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-key-lookup",
+ "asya-mail-model",
+ "asya-mail-net",
+ "asya-mail-seal",
+ "base64 0.23.1",
+ "hickory-resolver",
+ "proptest",
+ "rcgen",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha1",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "asya-mail-layers"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-cms-envelope",
+ "asya-mail-mime",
+ "asya-mail-seal",
+ "asya-mail-trust",
+ "proptest",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "asya-mail-meeting-mail"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-compose",
+ "asya-mail-ical",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "jiff",
+ "proptest",
+ "sha2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "asya-mail-mime"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-compose",
+ "asya-mail-model",
+ "base64 0.23.1",
+ "encoding_rs",
+ "getrandom 0.4.4",
+ "icu_normalizer",
+ "idna",
+ "percent-encoding",
+ "proptest",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "asya-mail-model"
+version = "1.3.0"
+dependencies = [
+ "icu_normalizer",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "asya-mail-net"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-model",
+ "asya-mail-net",
+ "base64 0.23.1",
+ "getrandom 0.4.4",
+ "hmac",
+ "icu_normalizer",
+ "pbkdf2",
+ "proptest",
+ "rcgen",
+ "rustls",
+ "rustls-platform-verifier",
+ "secrecy",
+ "sha1",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "asya-mail-openssl-cms"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-cms-envelope",
+ "asya-mail-confine",
+ "asya-mail-openssl-cms",
+ "foreign-types",
+ "libc",
+ "openssl",
+ "openssl-sys",
+ "serde",
+ "thiserror 2.0.21",
+ "tokio",
+ "zeroize",
+]
+
+[[package]]
+name = "asya-mail-pictures"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-model",
+ "asya-mail-pictures",
+ "asya-mail-sanitize",
+ "proptest",
+ "rcgen",
+ "reqwest",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "asya-mail-provider"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-dav",
+ "asya-mail-gmail",
+ "asya-mail-google",
+ "asya-mail-graph",
+ "asya-mail-ical",
+ "asya-mail-imap",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "asya-mail-net",
+ "asya-mail-sanitize",
+ "asya-mail-search",
+ "asya-mail-smtp",
+ "asya-mail-store",
+ "base64 0.23.1",
+ "bytes",
+ "futures-util",
+ "getrandom 0.4.4",
+ "hmac",
+ "jiff",
+ "pbkdf2",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "asya-mail-pst"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-compose",
+ "asya-mail-ical",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "asya-mail-sanitize",
+ "base64 0.23.1",
+ "jiff",
+ "miniz_oxide",
+ "proptest",
+ "serde",
+ "sha2",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "asya-mail-pst-helper"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-confine",
+ "asya-mail-model",
+ "asya-mail-pst",
+ "asya-mail-pst-helper",
+ "miniz_oxide",
+ "proptest",
+ "serde",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "asya-mail-sanitize"
+version = "1.3.0"
+dependencies = [
+ "ammonia",
+ "asya-mail-model",
+ "base64 0.23.1",
+ "cssparser",
+ "html5ever",
+ "percent-encoding",
+ "proptest",
+ "psl",
+ "thiserror 2.0.21",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "asya-mail-seal"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-cms-envelope",
+ "asya-mail-confine",
+ "asya-mail-model",
+ "asya-mail-seal",
+ "base64 0.23.1",
+ "getrandom 0.4.4",
+ "proptest",
+ "serde",
+ "sha1",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "zeroize",
+]
+
+[[package]]
+name = "asya-mail-seal-helper"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-cms-envelope",
+ "asya-mail-compose",
+ "asya-mail-confine",
+ "asya-mail-key-lookup",
+ "asya-mail-layers",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "asya-mail-openssl-cms",
+ "asya-mail-seal",
+ "asya-mail-store",
+ "asya-mail-trust",
+ "openssl",
+ "proptest",
+ "rcgen",
+ "sequoia-openpgp",
+ "tempfile",
+ "tokio",
+ "tokio-rustls",
+ "tracing-subscriber",
+ "zeroize",
+]
+
+[[package]]
+name = "asya-mail-search"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-model",
+ "asya-mail-sanitize",
+ "icu_normalizer",
+ "jiff",
+ "proptest",
+ "rusqlite",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "asya-mail-smtp"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-model",
+ "asya-mail-net",
+ "asya-mail-smtp",
+ "base64 0.23.1",
+ "hmac",
+ "idna",
+ "pbkdf2",
+ "proptest",
+ "rcgen",
+ "rustls",
+ "secrecy",
+ "sha2",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "asya-mail-spell"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-system",
+ "encoding_rs",
+ "icu_locale",
+ "icu_normalizer",
+ "proptest",
+ "spellbook",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "asya-mail-store"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-model",
+ "asya-mail-sanitize",
+ "asya-mail-search",
+ "asya-mail-system",
+ "libc",
+ "proptest",
+ "rusqlite",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "asya-mail-sync"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-dav",
+ "asya-mail-gmail",
+ "asya-mail-google",
+ "asya-mail-graph",
+ "asya-mail-imap",
+ "asya-mail-model",
+ "asya-mail-net",
+ "asya-mail-provider",
+ "asya-mail-search",
+ "asya-mail-store",
+ "base64 0.23.1",
+ "futures-util",
+ "getrandom 0.4.4",
+ "jiff",
+ "proptest",
+ "reqwest",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "asya-mail-system"
+version = "1.3.0"
+dependencies = [
+ "block2",
+ "dispatch2",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "objc2-user-notifications",
+ "raw-window-handle",
+ "rfd",
+ "rustix",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "windows",
+]
+
+[[package]]
+name = "asya-mail-trust"
+version = "1.3.0"
+dependencies = [
+ "asya-mail-auth",
+ "asya-mail-cms-envelope",
+ "asya-mail-compose",
+ "asya-mail-mime",
+ "asya-mail-model",
+ "asya-mail-seal",
+ "asya-mail-trust",
+ "base64 0.23.1",
+ "proptest",
+ "reqwest",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+ "url",
+ "wiremock",
+]
+
+[[package]]
+name = "asya-mail-web"
+version = "1.3.0"
+dependencies = [
+ "base64 0.23.1",
+ "getrandom 0.4.4",
+ "http-body-util",
+ "httpdate",
+ "hyper",
+ "hyper-util",
+ "libc",
+ "proptest",
+ "secrecy",
+ "sha2",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+]
+
+[[package]]
 name = "async-compression"
 version = "0.4.54"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2197,844 +3035,6 @@ name = "multiversion_no_op"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
-
-[[package]]
-name = "my-mail"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "cxx",
- "cxx-qt",
- "cxx-qt-build",
- "cxx-qt-lib",
- "getrandom 0.4.4",
- "libc",
- "my-mail",
- "my-mail-auth",
- "my-mail-compose",
- "my-mail-core",
- "my-mail-dav",
- "my-mail-discover",
- "my-mail-gmail",
- "my-mail-google",
- "my-mail-graph",
- "my-mail-imap",
- "my-mail-model",
- "my-mail-net",
- "my-mail-pictures",
- "my-mail-sanitize",
- "my-mail-seal",
- "my-mail-spell",
- "my-mail-store",
- "my-mail-system",
- "objc2-application-services",
- "objc2-core-foundation",
- "proptest",
- "rcgen",
- "reqwest",
- "rustix",
- "secrecy",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "tracing-subscriber",
- "url",
- "windows",
- "wiremock",
- "x11rb",
- "zbus",
- "zeroize",
-]
-
-[[package]]
-name = "my-mail-auth"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "futures-util",
- "getrandom 0.4.4",
- "my-mail-auth",
- "my-mail-model",
- "my-mail-system",
- "my-mail-web",
- "oo7",
- "proptest",
- "reqwest",
- "secrecy",
- "security-framework",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
- "url",
- "uuid",
- "windows-sys 0.61.2",
- "wiremock",
- "zbus",
-]
-
-[[package]]
-name = "my-mail-cms-envelope"
-version = "1.2.2"
-dependencies = [
- "proptest",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "my-mail-compose"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "cssparser",
- "html5ever",
- "idna",
- "my-mail-model",
- "my-mail-sanitize",
- "percent-encoding",
- "proptest",
- "thiserror 2.0.21",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "my-mail-confine"
-version = "1.2.2"
-dependencies = [
- "landlock",
- "libc",
- "my-mail-confine",
- "postcard",
- "proptest",
- "rustix",
- "seccompiler",
- "serde",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "windows-sys 0.61.2",
- "zeroize",
-]
-
-[[package]]
-name = "my-mail-core"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "flate2",
- "futures-util",
- "jiff",
- "my-mail-auth",
- "my-mail-cms-envelope",
- "my-mail-compose",
- "my-mail-confine",
- "my-mail-dav",
- "my-mail-discover",
- "my-mail-gmail",
- "my-mail-google",
- "my-mail-graph",
- "my-mail-ical",
- "my-mail-imap",
- "my-mail-import",
- "my-mail-key-lookup",
- "my-mail-layers",
- "my-mail-meeting-mail",
- "my-mail-mime",
- "my-mail-model",
- "my-mail-net",
- "my-mail-pictures",
- "my-mail-provider",
- "my-mail-sanitize",
- "my-mail-seal",
- "my-mail-search",
- "my-mail-smtp",
- "my-mail-store",
- "my-mail-sync",
- "my-mail-system",
- "my-mail-trust",
- "proptest",
- "rcgen",
- "reqwest",
- "rusqlite",
- "rustix",
- "secrecy",
- "serde",
- "serde_json",
- "sha2",
- "signal-hook",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "url",
- "uuid",
- "wiremock",
- "zbus",
-]
-
-[[package]]
-name = "my-mail-dav"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "bytes",
- "getrandom 0.4.4",
- "hickory-resolver",
- "httpdate",
- "jiff",
- "md-5",
- "my-mail-auth",
- "my-mail-dav",
- "my-mail-ical",
- "my-mail-model",
- "my-mail-net",
- "proptest",
- "psl",
- "quick-xml",
- "rcgen",
- "reqwest",
- "rustls",
- "secrecy",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "tracing-subscriber",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "my-mail-discover"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "futures-util",
- "hickory-resolver",
- "my-mail-auth",
- "my-mail-discover",
- "my-mail-imap",
- "my-mail-model",
- "my-mail-net",
- "my-mail-smtp",
- "proptest",
- "psl",
- "quick-xml",
- "rcgen",
- "reqwest",
- "rustls",
- "rustls-platform-verifier",
- "secrecy",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "tracing-subscriber",
- "url",
-]
-
-[[package]]
-name = "my-mail-gmail"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "bytes",
- "getrandom 0.4.4",
- "http-body-util",
- "hyper",
- "hyper-util",
- "my-mail-auth",
- "my-mail-gmail",
- "my-mail-mime",
- "my-mail-model",
- "my-mail-web",
- "proptest",
- "reqwest",
- "rustls",
- "secrecy",
- "serde_json",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "my-mail-google"
-version = "1.2.2"
-dependencies = [
- "bytes",
- "getrandom 0.4.4",
- "http-body-util",
- "hyper",
- "hyper-util",
- "jiff",
- "my-mail-auth",
- "my-mail-gmail",
- "my-mail-google",
- "my-mail-ical",
- "my-mail-model",
- "proptest",
- "reqwest",
- "serde_json",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "my-mail-graph"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "bytes",
- "futures-util",
- "getrandom 0.4.4",
- "hyper",
- "jiff",
- "my-mail-auth",
- "my-mail-graph",
- "my-mail-model",
- "my-mail-web",
- "proptest",
- "reqwest",
- "rustls",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "my-mail-ical"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "encoding_rs",
- "jiff",
- "my-mail-model",
- "proptest",
- "thiserror 2.0.21",
- "url",
-]
-
-[[package]]
-name = "my-mail-imap"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "my-mail-imap",
- "my-mail-model",
- "my-mail-net",
- "proptest",
- "rcgen",
- "rustls",
- "secrecy",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
-]
-
-[[package]]
-name = "my-mail-import"
-version = "1.2.2"
-dependencies = [
- "icu_normalizer",
- "jiff",
- "libc",
- "memchr",
- "miniz_oxide",
- "my-mail-compose",
- "my-mail-confine",
- "my-mail-ical",
- "my-mail-import",
- "my-mail-mime",
- "my-mail-model",
- "my-mail-pst",
- "my-mail-pst-helper",
- "proptest",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "my-mail-key-lookup"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "hickory-resolver",
- "my-mail-auth",
- "my-mail-key-lookup",
- "my-mail-model",
- "my-mail-net",
- "my-mail-seal",
- "proptest",
- "rcgen",
- "reqwest",
- "serde",
- "serde_json",
- "sha1",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "my-mail-layers"
-version = "1.2.2"
-dependencies = [
- "my-mail-cms-envelope",
- "my-mail-mime",
- "my-mail-seal",
- "my-mail-trust",
- "proptest",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "my-mail-meeting-mail"
-version = "1.2.2"
-dependencies = [
- "jiff",
- "my-mail-compose",
- "my-mail-ical",
- "my-mail-mime",
- "my-mail-model",
- "proptest",
- "sha2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "my-mail-mime"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "encoding_rs",
- "getrandom 0.4.4",
- "icu_normalizer",
- "idna",
- "my-mail-compose",
- "my-mail-model",
- "percent-encoding",
- "proptest",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "my-mail-model"
-version = "1.2.2"
-dependencies = [
- "icu_normalizer",
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "url",
- "uuid",
-]
-
-[[package]]
-name = "my-mail-net"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "getrandom 0.4.4",
- "hmac",
- "icu_normalizer",
- "my-mail-auth",
- "my-mail-model",
- "my-mail-net",
- "pbkdf2",
- "proptest",
- "rcgen",
- "rustls",
- "rustls-platform-verifier",
- "secrecy",
- "sha1",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "my-mail-openssl-cms"
-version = "1.2.2"
-dependencies = [
- "foreign-types",
- "libc",
- "my-mail-cms-envelope",
- "my-mail-confine",
- "my-mail-openssl-cms",
- "openssl",
- "openssl-sys",
- "serde",
- "thiserror 2.0.21",
- "tokio",
- "zeroize",
-]
-
-[[package]]
-name = "my-mail-pictures"
-version = "1.2.2"
-dependencies = [
- "my-mail-auth",
- "my-mail-model",
- "my-mail-pictures",
- "my-mail-sanitize",
- "proptest",
- "rcgen",
- "reqwest",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "my-mail-provider"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "bytes",
- "futures-util",
- "getrandom 0.4.4",
- "hmac",
- "jiff",
- "my-mail-auth",
- "my-mail-dav",
- "my-mail-gmail",
- "my-mail-google",
- "my-mail-graph",
- "my-mail-ical",
- "my-mail-imap",
- "my-mail-mime",
- "my-mail-model",
- "my-mail-net",
- "my-mail-sanitize",
- "my-mail-search",
- "my-mail-smtp",
- "my-mail-store",
- "pbkdf2",
- "proptest",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "my-mail-pst"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "jiff",
- "miniz_oxide",
- "my-mail-compose",
- "my-mail-ical",
- "my-mail-mime",
- "my-mail-model",
- "my-mail-sanitize",
- "proptest",
- "serde",
- "sha2",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "my-mail-pst-helper"
-version = "1.2.2"
-dependencies = [
- "miniz_oxide",
- "my-mail-confine",
- "my-mail-model",
- "my-mail-pst",
- "my-mail-pst-helper",
- "proptest",
- "serde",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "my-mail-sanitize"
-version = "1.2.2"
-dependencies = [
- "ammonia",
- "base64 0.23.1",
- "cssparser",
- "html5ever",
- "my-mail-model",
- "percent-encoding",
- "proptest",
- "psl",
- "thiserror 2.0.21",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "my-mail-seal"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "getrandom 0.4.4",
- "my-mail-cms-envelope",
- "my-mail-confine",
- "my-mail-model",
- "my-mail-seal",
- "proptest",
- "serde",
- "sha1",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "url",
- "zeroize",
-]
-
-[[package]]
-name = "my-mail-seal-helper"
-version = "1.2.2"
-dependencies = [
- "my-mail-cms-envelope",
- "my-mail-compose",
- "my-mail-confine",
- "my-mail-key-lookup",
- "my-mail-layers",
- "my-mail-mime",
- "my-mail-model",
- "my-mail-openssl-cms",
- "my-mail-seal",
- "my-mail-store",
- "my-mail-trust",
- "openssl",
- "proptest",
- "rcgen",
- "sequoia-openpgp",
- "tempfile",
- "tokio",
- "tokio-rustls",
- "tracing-subscriber",
- "zeroize",
-]
-
-[[package]]
-name = "my-mail-search"
-version = "1.2.2"
-dependencies = [
- "icu_normalizer",
- "jiff",
- "my-mail-model",
- "my-mail-sanitize",
- "proptest",
- "rusqlite",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "my-mail-smtp"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "hmac",
- "idna",
- "my-mail-model",
- "my-mail-net",
- "my-mail-smtp",
- "pbkdf2",
- "proptest",
- "rcgen",
- "rustls",
- "secrecy",
- "sha2",
- "thiserror 2.0.21",
- "tokio",
- "tokio-rustls",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "my-mail-spell"
-version = "1.2.2"
-dependencies = [
- "encoding_rs",
- "icu_locale",
- "icu_normalizer",
- "my-mail-system",
- "proptest",
- "spellbook",
- "tempfile",
- "thiserror 2.0.21",
- "tracing",
-]
-
-[[package]]
-name = "my-mail-store"
-version = "1.2.2"
-dependencies = [
- "libc",
- "my-mail-model",
- "my-mail-sanitize",
- "my-mail-search",
- "my-mail-system",
- "proptest",
- "rusqlite",
- "rustix",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "my-mail-sync"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "futures-util",
- "getrandom 0.4.4",
- "jiff",
- "my-mail-auth",
- "my-mail-dav",
- "my-mail-gmail",
- "my-mail-google",
- "my-mail-graph",
- "my-mail-imap",
- "my-mail-model",
- "my-mail-net",
- "my-mail-provider",
- "my-mail-search",
- "my-mail-store",
- "proptest",
- "reqwest",
- "rusqlite",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tokio-util",
- "tracing",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "my-mail-system"
-version = "1.2.2"
-dependencies = [
- "block2",
- "dispatch2",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "objc2-user-notifications",
- "raw-window-handle",
- "rfd",
- "rustix",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "windows",
-]
-
-[[package]]
-name = "my-mail-trust"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "my-mail-auth",
- "my-mail-cms-envelope",
- "my-mail-compose",
- "my-mail-mime",
- "my-mail-model",
- "my-mail-seal",
- "my-mail-trust",
- "proptest",
- "reqwest",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
- "url",
- "wiremock",
-]
-
-[[package]]
-name = "my-mail-web"
-version = "1.2.2"
-dependencies = [
- "base64 0.23.1",
- "getrandom 0.4.4",
- "http-body-util",
- "httpdate",
- "hyper",
- "hyper-util",
- "libc",
- "proptest",
- "secrecy",
- "sha2",
- "tokio",
- "tokio-util",
- "tracing",
- "url",
-]
 
 [[package]]
 name = "ndk-context"

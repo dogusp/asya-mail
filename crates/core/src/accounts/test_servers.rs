@@ -1,10 +1,10 @@
 //! Google and the servers of calendars and contacts that a test of the whole application puts up on this computer (feature
 //! `test-endpoints`). No build that is shipped has it.
 
-use my_mail_dav::{Finder, TestNetwork};
-use my_mail_gmail::sign_in::{GoogleAccounts, GoogleAuthenticator, SignInConfig};
-use my_mail_gmail::{GmailConfig, GmailEndpoint};
-use my_mail_google::ServiceConfig;
+use asya_mail_dav::{Finder, TestNetwork};
+use asya_mail_gmail::sign_in::{GoogleAccounts, GoogleAuthenticator, SignInConfig};
+use asya_mail_gmail::{GmailConfig, GmailEndpoint};
+use asya_mail_google::ServiceConfig;
 use url::Url;
 
 use super::ports::Vault;

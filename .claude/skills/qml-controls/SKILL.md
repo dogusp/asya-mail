@@ -1,6 +1,6 @@
 ---
 name: qml-controls
-description: my-mail's own Qt Quick control set and design tokens: how to build and use controls, the Theme singleton, light/dark, accessibility, keyboard. Read before writing any QML.
+description: Asya Mail's own Qt Quick control set and design tokens: how to build and use controls, the Theme singleton, light/dark, accessibility, keyboard. Read before writing any QML.
 ---
 
 # Our controls and the Theme

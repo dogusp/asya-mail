@@ -64,10 +64,10 @@ mod waiting;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use asya_mail_model::{AccountId, Timestamp};
+use asya_mail_store::Store;
+use asya_mail_sync::{CalendarConfig, Connectivity};
 use jiff::tz::TimeZone;
-use my_mail_model::{AccountId, Timestamp};
-use my_mail_store::Store;
-use my_mail_sync::{CalendarConfig, Connectivity};
 use tokio::sync::{mpsc, oneshot, watch};
 
 use self::places::Places;
@@ -91,6 +91,21 @@ pub use ahead::{
 };
 pub(crate) use ahead::{Note, Ringing};
 pub use allowed::{Allowed, Deletes, Edits, Facts, Moves, NotNow, Times, allowed};
+pub use asya_mail_model::{
+    Answer, AttendeeKind, CalendarRights, Changeable, ClaimedAddress, Clock as EventClock,
+    CutLosses, CutPart, CutSince, DisplayName, EventCall, EventDraft, EventField, EventFile,
+    EventId, EventKind, EventRecord, EventSeen, EventTime, EventWish, EventWork, FileAt, FilesWish,
+    Invitations, Invited, Invitee, ItemChangeId, LinkLoss, LocalTime, LostAnswer, LostChange,
+    MeetingService, MoveCall, MoveLosses, MoveMails, NewEventFile, NewItemKey, OccurrenceKey,
+    Online, PlaceName, Privacy, Reminder as EventReminder, ReminderAt, Reminders, RemoteId,
+    RepeatEnd, RepeatOn, RepeatProblem, RepeatRule, Repeats, Reply, ShowAs, SinceCut, Telling,
+    TellingChoice, Told, Weekday as RepeatDay, Weekdays, WhichWeek, WholeLosses,
+};
+pub use asya_mail_provider::calendar::Colleague;
+pub use asya_mail_store::{
+    CalendarContents, ItemCall, MissingMeetings, NextEvent, SeriesInPart, ToldGuests, UsedPlace,
+};
+pub use asya_mail_sync::WhyNot;
 pub use chosen::half_hours;
 pub use clocks::ClockChange;
 pub use days::{Direction, Stretch, View, Wall, WallTime, WorkHours, WorkWeek, week_number};
@@ -113,21 +128,6 @@ pub use layout::{
     MonthGrid, MonthWeek, More, Room, grid, month,
 };
 pub use look::{Look, SHAPES, SWATCHES, Shape, looks, nearest_swatch};
-pub use my_mail_model::{
-    Answer, AttendeeKind, CalendarRights, Changeable, ClaimedAddress, Clock as EventClock,
-    CutLosses, CutPart, CutSince, DisplayName, EventCall, EventDraft, EventField, EventFile,
-    EventId, EventKind, EventRecord, EventSeen, EventTime, EventWish, EventWork, FileAt, FilesWish,
-    Invitations, Invited, Invitee, ItemChangeId, LinkLoss, LocalTime, LostAnswer, LostChange,
-    MeetingService, MoveCall, MoveLosses, MoveMails, NewEventFile, NewItemKey, OccurrenceKey,
-    Online, PlaceName, Privacy, Reminder as EventReminder, ReminderAt, Reminders, RemoteId,
-    RepeatEnd, RepeatOn, RepeatProblem, RepeatRule, Repeats, Reply, ShowAs, SinceCut, Telling,
-    TellingChoice, Told, Weekday as RepeatDay, Weekdays, WhichWeek, WholeLosses,
-};
-pub use my_mail_provider::calendar::Colleague;
-pub use my_mail_store::{
-    CalendarContents, ItemCall, MissingMeetings, NextEvent, SeriesInPart, ToldGuests, UsedPlace,
-};
-pub use my_mail_sync::WhyNot;
 pub use pane::{Goes, ListAct, ListAnswer, ListCannot, Offers, Removal};
 pub use preferences::Preferences;
 pub use search::{EventDates, EventSearch, EventsFound, FoundRow, RecentsAct};
@@ -185,7 +185,7 @@ pub(crate) struct Parts<M, D, C> {
     pub(crate) network: watch::Receiver<Connectivity>,
     pub(crate) settings: watch::Receiver<Settings>,
     pub(crate) config: CalendarConfig,
-    /// Where copies of files go that are opened; `None` for my-mail's own folder.
+    /// Where copies of files go that are opened; `None` for Asya Mail's own folder.
     pub(crate) cache: Option<PathBuf>,
     /// What opens the links of meetings.
     pub(crate) desktop: D,

@@ -1,6 +1,6 @@
 //! What contacts can do at Google. The fields are those of the same list for Microsoft (`crates/graph`).
 
-use my_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
 
 use crate::scope::Feature;
 
@@ -17,7 +17,7 @@ pub struct ContactAbilities {
     pub favourites: bool,
     /// The organisation's directory can be searched now. Without the permission it can still be asked for,
     /// when the account belongs to an organisation
-    /// ([`GoogleAccount::domain`](my_mail_gmail::sign_in::GoogleAccount::domain)).
+    /// ([`GoogleAccount::domain`](asya_mail_gmail::sign_in::GoogleAccount::domain)).
     pub directory: bool,
     /// An email address says what it is for.
     pub kinds_of_email: bool,

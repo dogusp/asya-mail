@@ -1,10 +1,10 @@
 //! What is said of the calendars themselves (DESIGN §3.27): their rows, the question before one is deleted, and why something can't be
 //! done with one. Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Deed, Goes, ListCannot, NextEvent, Removal, Stands, WaitingChange, WhyNot,
 };
-use my_mail_core::{OccurrenceTime, utf16_marks};
+use asya_mail_core::{OccurrenceTime, utf16_marks};
 
 use super::actions_text::STORAGE;
 use super::calendar_change_text::{not_saved, quoted, short_day, why_stopped};

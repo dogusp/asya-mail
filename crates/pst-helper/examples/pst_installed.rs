@@ -1,7 +1,7 @@
-//! Whether the `my-mail-pst` of a package works where the package was installed: found beside this program as my-mail finds
+//! Whether the `asya-mail-pst` of a package works where the package was installed: found beside this program as Asya Mail finds
 //! it, locked in, and able to read a file.
 //!
-//! `packaging/tests` puts it beside my-mail. With an argument it takes the program of that folder instead.
+//! `packaging/tests` puts it beside Asya Mail. With an argument it takes the program of that folder instead.
 #![allow(clippy::unwrap_used)] // The first thing that goes wrong ends it, and says what.
 
 #[path = "../../pst/tests/maker/mod.rs"]
@@ -10,11 +10,11 @@ mod maker;
 use std::io::{Cursor, Write as _};
 use std::path::PathBuf;
 
+use asya_mail_confine::{Helper, Limits, Program};
+use asya_mail_pst_helper::{Options, PstFile};
 use maker::{Coding, File, Folder, Layout, Message, Val, props, text};
-use my_mail_confine::{Helper, Limits, Program};
-use my_mail_pst_helper::{Options, PstFile};
 
-const PROGRAM: &str = "my-mail-pst";
+const PROGRAM: &str = "asya-mail-pst";
 
 #[tokio::main]
 async fn main() {

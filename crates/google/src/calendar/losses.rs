@@ -4,8 +4,8 @@
 //! second one, and what it said of a single meeting with the series: whatever is not the same is named, also a field
 //! nobody has heard of. Left out is only what this file lists, with the reason.
 
-use my_mail_ical::{Attendee, CalendarTime, MeetingService};
-use my_mail_model::address_key;
+use asya_mail_ical::{Attendee, CalendarTime, MeetingService};
+use asya_mail_model::address_key;
 use serde_json::{Map, Value};
 
 use super::draft::EventDraft;

@@ -9,7 +9,7 @@
 //! What would be lost is counted first, and nothing is changed until somebody said to go on. Folders that were only collapsed are named with
 //! the rest, and nobody is asked about them alone.
 
-use my_mail_model::{AccountId, DraftId, Timestamp};
+use asya_mail_model::{AccountId, DraftId, Timestamp};
 
 use crate::db::Db;
 use crate::{StoreError, calendars, contacts, imports, losses, parcels, rules, writing};

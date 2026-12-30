@@ -1,8 +1,8 @@
 //! Times: units of 100 ns since 1601, in UTC ([MS-DTYP] 2.3.3).
 
+use asya_mail_model::Timestamp;
 use jiff::SignedDuration;
 use jiff::civil::DateTime;
-use my_mail_model::Timestamp;
 
 /// 1601 to 1970, in milliseconds.
 const TO_1970: i64 = 11_644_473_600_000;

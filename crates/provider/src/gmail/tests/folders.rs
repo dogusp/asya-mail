@@ -1,9 +1,9 @@
 //! Labels as folders and as categories.
 
-use my_mail_model::{
+use asya_mail_model::{
     CategoryColour, FailureReason, Folder, FolderId, FolderName, FolderRole, RemoteFolder, SNOOZED,
 };
-use my_mail_store::{
+use asya_mail_store::{
     CategoryResult, CategoryTask, CategoryWork, FolderChange, FolderResult, FolderTask, FolderWork,
     SenderResult,
 };
@@ -113,7 +113,7 @@ fn stored(id: &ServerId, name: &str) -> Folder {
     }
 }
 
-fn names(gmail: &FakeGmail, all: &[my_mail_gmail::Label]) -> Vec<String> {
+fn names(gmail: &FakeGmail, all: &[asya_mail_gmail::Label]) -> Vec<String> {
     assert!(gmail.units() > 0);
     let own = all.iter().filter(|label| !label.is_system);
     own.map(|label| label.name.clone()).collect()
@@ -195,7 +195,7 @@ async fn the_label_of_snoozed_messages_is_a_folder_and_no_category() {
     );
 
     // Deleted at Gmail, its folder goes.
-    let id = my_mail_gmail::LabelId::new(label).unwrap();
+    let id = asya_mail_gmail::LabelId::new(label).unwrap();
     next.client.delete_label(&id).await.unwrap();
     let (_, listed) = next.folder_round().await.unwrap();
     let changes = folder_changes(&listed, &noted, &mut Roles::default()).changes;
@@ -350,7 +350,7 @@ async fn a_change_of_labels_can_fail() {
     ));
 }
 
-/// my-mail made it by the old way in, so it is ours by its name this once; from here on by its id.
+/// Asya Mail made it by the old way in, so it is ours by its name this once; from here on by its id.
 #[tokio::test]
 async fn the_label_of_the_old_way_in_is_ours() {
     let gmail = FakeGmail::start().await;

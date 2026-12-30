@@ -5,10 +5,10 @@ use core::pin::Pin;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use asya_mail_core::calendar::{Act, CalendarCommand};
+use asya_mail_core::{Command, Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{Act, CalendarCommand};
-use my_mail_core::{Command, Event, Timestamp};
 
 use super::calendar::qobject::CalendarView;
 use super::calendar::{menu_line, show_event};

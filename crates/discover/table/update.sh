@@ -22,7 +22,7 @@ git -C "$work/source" -c core.symlinks=false checkout --quiet FETCH_HEAD
 [[ $(git -C "$work/source" rev-parse HEAD) == "$commit" ]]
 
 cd "$here/../../.."
-cargo run --quiet --locked -p my-mail-discover --features table-tool --example table -- \
+cargo run --quiet --locked -p asya-mail-discover --features table-tool --example table -- \
     "$work/source" "$commit" > "$work/thunderbird.rs"
 
 if [[ ${1:-} == --check ]]; then

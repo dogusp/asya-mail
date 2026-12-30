@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use my_mail_mime::{Mime, PartPath, ReadError};
+use asya_mail_mime::{Mime, PartPath, ReadError};
 
 use crate::{Encryption, Rules};
 

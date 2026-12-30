@@ -9,8 +9,8 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use my_mail_core::writing::DraftId;
-use my_mail_core::{
+use asya_mail_core::writing::DraftId;
+use asya_mail_core::{
     AccountId, Activity, BodyState, Choices, ChoicesOf, DateOrder, DateRange, Day, Event,
     FilterValue, FlagStatus, FolderRole, FoundPerson, Importance, ListScope, MAX_AHEAD, MAX_ROWS,
     MailEvent, Mailbox, MessageId, Problem, ProblemReason, ReadMessage, ReadingTarget, ResultKey,

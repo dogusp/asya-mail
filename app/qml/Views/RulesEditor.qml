@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The editor of a rule (DESIGN §3.42). The core (`RuleEditor`, ARCHITECTURE §9.13) has every line, says where the
 // rule would run and what is wrong with it, and keeps what is written until it is saved or thrown away; Esc leaves

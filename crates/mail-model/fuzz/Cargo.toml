@@ -1,4 +1,4 @@
-# Fuzz targets for the parsers of my-mail-model (cargo-fuzz, libFuzzer). Not a workspace member:
+# Fuzz targets for the parsers of asya-mail-model (cargo-fuzz, libFuzzer). Not a workspace member:
 # fuzzing needs the nightly toolchain, everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run email_address -- -max_total_time=120
@@ -6,7 +6,7 @@
 # (run from crates/mail-model; see the `testing` skill).
 
 [package]
-name = "my-mail-model-fuzz"
+name = "asya-mail-model-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -17,7 +17,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-model = { path = ".." }
+asya-mail-model = { path = ".." }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

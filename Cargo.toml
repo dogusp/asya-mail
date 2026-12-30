@@ -3,7 +3,7 @@ resolver = "3"
 members = ["app", "crates/*"]
 
 [workspace.package]
-version = "1.2.2"
+version = "1.3.0"
 edition = "2024"
 rust-version = "1.95"
 license = "GPL-3.0-or-later"
@@ -11,40 +11,40 @@ repository = "https://github.com/dogusp/asya-mail"
 publish = false
 
 [workspace.dependencies]
-my-mail-cms-envelope = { path = "crates/cms-envelope" }
-my-mail-compose = { path = "crates/compose" }
-my-mail-core = { path = "crates/core" }
-my-mail-auth = { path = "crates/auth" }
-my-mail-confine = { path = "crates/confine" }
-my-mail-dav = { path = "crates/dav" }
-my-mail-discover = { path = "crates/discover" }
-my-mail-gmail = { path = "crates/gmail" }
-my-mail-google = { path = "crates/google" }
-my-mail-graph = { path = "crates/graph" }
-my-mail-ical = { path = "crates/ical" }
-my-mail-imap = { path = "crates/imap" }
-my-mail-import = { path = "crates/import" }
-my-mail-key-lookup = { path = "crates/key-lookup" }
-my-mail-layers = { path = "crates/layers" }
-my-mail-mime = { path = "crates/mime" }
-my-mail-meeting-mail = { path = "crates/meeting-mail" }
-my-mail-model = { path = "crates/mail-model" }
-my-mail-net = { path = "crates/mail-net" }
-my-mail-openssl-cms = { path = "crates/openssl-cms" }
-my-mail-pictures = { path = "crates/pictures" }
-my-mail-provider = { path = "crates/provider" }
-my-mail-pst = { path = "crates/pst" }
-my-mail-pst-helper = { path = "crates/pst-helper" }
-my-mail-sanitize = { path = "crates/sanitize" }
-my-mail-search = { path = "crates/search" }
-my-mail-seal = { path = "crates/seal" }
-my-mail-smtp = { path = "crates/smtp" }
-my-mail-spell = { path = "crates/spell" }
-my-mail-store = { path = "crates/store" }
-my-mail-sync = { path = "crates/sync" }
-my-mail-system = { path = "crates/system" }
-my-mail-trust = { path = "crates/trust" }
-my-mail-web = { path = "crates/web" }
+asya-mail-cms-envelope = { path = "crates/cms-envelope" }
+asya-mail-compose = { path = "crates/compose" }
+asya-mail-core = { path = "crates/core" }
+asya-mail-auth = { path = "crates/auth" }
+asya-mail-confine = { path = "crates/confine" }
+asya-mail-dav = { path = "crates/dav" }
+asya-mail-discover = { path = "crates/discover" }
+asya-mail-gmail = { path = "crates/gmail" }
+asya-mail-google = { path = "crates/google" }
+asya-mail-graph = { path = "crates/graph" }
+asya-mail-ical = { path = "crates/ical" }
+asya-mail-imap = { path = "crates/imap" }
+asya-mail-import = { path = "crates/import" }
+asya-mail-key-lookup = { path = "crates/key-lookup" }
+asya-mail-layers = { path = "crates/layers" }
+asya-mail-mime = { path = "crates/mime" }
+asya-mail-meeting-mail = { path = "crates/meeting-mail" }
+asya-mail-model = { path = "crates/mail-model" }
+asya-mail-net = { path = "crates/mail-net" }
+asya-mail-openssl-cms = { path = "crates/openssl-cms" }
+asya-mail-pictures = { path = "crates/pictures" }
+asya-mail-provider = { path = "crates/provider" }
+asya-mail-pst = { path = "crates/pst" }
+asya-mail-pst-helper = { path = "crates/pst-helper" }
+asya-mail-sanitize = { path = "crates/sanitize" }
+asya-mail-search = { path = "crates/search" }
+asya-mail-seal = { path = "crates/seal" }
+asya-mail-smtp = { path = "crates/smtp" }
+asya-mail-spell = { path = "crates/spell" }
+asya-mail-store = { path = "crates/store" }
+asya-mail-sync = { path = "crates/sync" }
+asya-mail-system = { path = "crates/system" }
+asya-mail-trust = { path = "crates/trust" }
+asya-mail-web = { path = "crates/web" }
 
 cxx = "1.0.206"
 cxx-qt = "0.10.0"
@@ -100,6 +100,11 @@ unimplemented = "warn"
 [profile.release]
 lto = "thin"
 codegen-units = 1
+
+# Where in the code a test fell, and no more. With all of it the programs of the tests are 100 GB, and six of them being linked at once
+# take more than 12 GB of memory. For a debugger: `CARGO_PROFILE_DEV_DEBUG=full`.
+[profile.dev]
+debug = "line-tables-only"
 
 # Turning a passphrase into a key is slow on purpose. Without this it takes a second and more for each part of a key in
 # the tests, and nothing is learned from it.

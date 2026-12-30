@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Find a key for Paul Novak" (DESIGN §3.40): his mail domain and the public list, asked only when Look is pressed, and a file
 // he gave the user. The words of what came of it are the core's (`KeySearch`, ARCHITECTURE §9.18).

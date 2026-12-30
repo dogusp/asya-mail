@@ -5,7 +5,7 @@ use std::error::Error as StdError;
 use std::future::Future;
 use std::sync::Arc;
 
-use my_mail_auth::AccessToken;
+use asya_mail_auth::AccessToken;
 
 /// Why no access token could be had, sorted by what the caller does about it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -5,7 +5,7 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_gmail::{ErrorKind, GmailError, ServiceError};
+use asya_mail_gmail::{ErrorKind, GmailError, ServiceError};
 
 /// Which of Google's services.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -205,7 +205,7 @@ impl std::error::Error for GoogleError {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_gmail::{TokenProblem, TokenUnavailable};
+    use asya_mail_gmail::{TokenProblem, TokenUnavailable};
 
     use super::*;
 

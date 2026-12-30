@@ -3,8 +3,8 @@
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use my_mail_cms_envelope::{Envelope, KeyHeader, Owner};
-use my_mail_openssl_cms::{Certificate, Error, PrivateKey, Recipient};
+use asya_mail_cms_envelope::{Envelope, KeyHeader, Owner};
+use asya_mail_openssl_cms::{Certificate, Error, PrivateKey, Recipient};
 use openssl::asn1::Asn1Time;
 use openssl::bn::BigNum;
 use openssl::hash::MessageDigest;
@@ -119,9 +119,9 @@ fn day(days: i64) -> Asn1Time {
 pub fn encrypt(
     content: &[u8],
     all: &[Recipient],
-    cipher: my_mail_cms_envelope::Cipher,
+    cipher: asya_mail_cms_envelope::Cipher,
 ) -> Result<Vec<u8>, Error> {
-    my_mail_openssl_cms::encrypt(content, all, cipher, SystemTime::now())
+    asya_mail_openssl_cms::encrypt(content, all, cipher, SystemTime::now())
 }
 
 /// Text that is no more than text, always the same.

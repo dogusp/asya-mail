@@ -1,5 +1,5 @@
 //! One's own calendars end to end, on a desk of its own ([`desk`]) with the fake Microsoft Graph: what the server has is read, kept
-//! and drawn; what is changed there comes, also while my-mail is offline or starts again. Nothing here reaches the screen of whoever
+//! and drawn; what is changed there comes, also while Asya Mail is offline or starts again. Nothing here reaches the screen of whoever
 //! runs the tests.
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
@@ -8,9 +8,9 @@
 
 mod desk;
 
+use asya_mail_model::{Day, Timestamp};
 use desk::pointer::Eyes;
 use desk::{App, Desk, first_sign_in, keysym};
-use my_mail_model::{Day, Timestamp};
 use serde_json::{Value, json};
 
 const F2: u32 = 0xffbf;
@@ -461,7 +461,7 @@ fn comes(desk: &Desk, app: &App, event: &Value) {
 }
 
 /// The calendar's left pane and the reminders, with the keyboard only: the day a week on by the small month, a reminder put off, and one that
-/// came while my-mail was closed.
+/// came while Asya Mail was closed.
 #[test]
 fn the_small_month_and_the_reminders() {
     let Some(desk) = Desk::new() else {
@@ -514,7 +514,7 @@ fn the_small_month_and_the_reminders() {
     app.expect("calendar shown state=\"ready\" view=\"day\" pieces=2");
     app.quit();
 
-    // It comes due while my-mail is closed. The one that was put off is not in the list.
+    // It comes due while Asya Mail is closed. The one that was put off is not in the list.
     std::thread::sleep(due.saturating_duration_since(std::time::Instant::now()));
     let mut app = desk.app_at_noon();
     app.expect_each(&[

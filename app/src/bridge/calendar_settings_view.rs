@@ -2,11 +2,11 @@
 //!
 //! What the user chose is in the settings, at once; what counts where they chose nothing (the desktop's, the mailbox's) the core tells.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarChange, CalendarEvent, CalendarSettings, ListedCalendar, Preferences, REMINDERS,
     RepeatDay, Weekdays, WorkHours, WorkWeek, ZoneName,
 };
-use my_mail_core::{CalendarId, Event};
+use asya_mail_core::{CalendarId, Event};
 
 use super::calendar_settings_text as words;
 use super::event_repeat_view::{DayFace, Days};

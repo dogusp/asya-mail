@@ -6,7 +6,7 @@
 //!
 //! - harmless when it is done twice **to a draft** (writing the text over itself, removing a file). A message
 //!   that was sent meanwhile is no draft: a file added to it or taken out would change what Sent Items
-//!   says was sent, so that it still is one is asked right before (`my-mail-graph` does that for files);
+//!   says was sent, so that it still is one is asked right before (`asya-mail-graph` does that for files);
 //! - looked up before it is done again, because the store says it was begun (`asked`): creating the
 //!   draft, by its key, and attaching a file, by the draft's list;
 //! - **sending, which is never done again** by itself. The hub writes the attempt down before
@@ -33,16 +33,16 @@ use std::pin::Pin;
 use std::task::{Context, Poll};
 use std::time::Duration;
 
-use my_mail_compose::{FailureReason, Outcome, State, Wait};
-use my_mail_graph::{
+use asya_mail_compose::{FailureReason, Outcome, State, Wait};
+use asya_mail_graph::{
     Attachment, AttachmentId, AttachmentUpload, DownloadError, DraftKey, ErrorKind, FolderId,
     GraphClient, GraphError, MAX_ATTACHMENT_BYTES, MessageBody, MessageId, MessageRecord,
     NewAttachment, SavedDraft, SendState, WellKnownFolder,
 };
-use my_mail_model::{AccountId, DraftId, FolderRole, ServerId, Timestamp};
-use my_mail_provider::gmail_post::GmailPostError;
-use my_mail_provider::{ErrorKind as Kind, ProviderError};
-use my_mail_store::{DraftFile, DraftRow, ServerCopy, Store, StoreError, Touched};
+use asya_mail_model::{AccountId, DraftId, FolderRole, ServerId, Timestamp};
+use asya_mail_provider::gmail_post::GmailPostError;
+use asya_mail_provider::{ErrorKind as Kind, ProviderError};
+use asya_mail_store::{DraftFile, DraftRow, ServerCopy, Store, StoreError, Touched};
 
 use sha2::{Digest as _, Sha256};
 use tokio::io::AsyncWrite;
@@ -307,7 +307,7 @@ pub(super) enum TextEnd {
     Saved,
     /// The server's copy was changed or sent on another device, so this has to become a draft of its own.
     /// Nothing is done about it yet: the hub first writes down what follows from it, or a request that fails,
-    /// or my-mail's end, would make it forgotten.
+    /// or Asya Mail's end, would make it forgotten.
     Parted(Other),
     /// The message was sent already.
     WasSent { is_ours: bool },
@@ -383,7 +383,7 @@ pub(super) enum End<M> {
         result: Result<(), Trouble>,
     },
     Sent {
-        attempt: my_mail_compose::AttemptId,
+        attempt: asya_mail_compose::AttemptId,
         result: Result<(), GraphError>,
         /// After a refusal: what became of the message.
         found: Option<Found>,
@@ -393,7 +393,7 @@ pub(super) enum End<M> {
     },
     /// The same of one that was sealed here.
     Handed {
-        attempt: my_mail_compose::AttemptId,
+        attempt: asya_mail_compose::AttemptId,
         laid: Laid,
     },
     Looked(Result<Found, Trouble>),
@@ -428,7 +428,7 @@ pub(super) enum Left {
 pub(super) struct Discarded {
     pub(super) left: Left,
     /// What of the lists it touched that its row is gone. `None` while the row is there: the hub says first what is
-    /// left, and only then the last trace here is given up, for my-mail may end in between.
+    /// left, and only then the last trace here is given up, for Asya Mail may end in between.
     pub(super) touched: Option<Touched>,
     /// Its message on the server, unless that stays in Drafts.
     pub(super) gone: Option<ServerId>,
@@ -942,7 +942,7 @@ impl<M: Mailbox> Courier<M> {
         &self,
         row: &DraftRow,
         fields: &Fields,
-        draft: &my_mail_graph::Draft,
+        draft: &asya_mail_graph::Draft,
         words: Option<[u8; 32]>,
     ) -> Result<Created, Trouble> {
         let Some(key) = DraftKey::from_stored(&row.key) else {
@@ -1140,7 +1140,7 @@ impl<M: Mailbox> Courier<M> {
             if count(&given, name) == 0 {
                 continue;
             }
-            let is_file = attachment.kind == my_mail_graph::AttachmentKind::File;
+            let is_file = attachment.kind == asya_mail_graph::AttachmentKind::File;
             if (is_forward || !is_file) && !is_late && count(&there, name) <= count(&given, name) {
                 same.push(attachment.clone());
                 continue;
@@ -1231,7 +1231,7 @@ impl<M: Mailbox> Courier<M> {
         attachment: &Attachment,
         file: &DraftFile,
     ) -> Result<bool, Trouble> {
-        if attachment.kind != my_mail_graph::AttachmentKind::File {
+        if attachment.kind != asya_mail_graph::AttachmentKind::File {
             return Ok(false);
         }
         let own = file.server_id.as_ref();
@@ -1442,7 +1442,7 @@ impl<M: Mailbox> Courier<M> {
     pub(super) async fn send(
         &self,
         cleared: Cleared<M>,
-        attempt: my_mail_compose::AttemptId,
+        attempt: asya_mail_compose::AttemptId,
     ) -> End<M> {
         let Cleared {
             client,
@@ -2079,7 +2079,7 @@ fn matching<'a>(
         let name = attachment.file_name();
         // An attached message has a title here and a file name there.
         name == file.name
-            || attachment.kind == my_mail_graph::AttachmentKind::Item
+            || attachment.kind == asya_mail_graph::AttachmentKind::Item
                 && stem(name.as_str()) == stem(file.name.as_str())
     })
     .filter(|attachment| attachment.size.abs_diff(file.size) <= 64 * 1024 + file.size / 2)
@@ -2219,7 +2219,7 @@ pub(super) async fn save_past_store<M: Mailbox>(
     client: &GraphClient<M>,
     account: AccountId,
     before: Option<&Past>,
-    draft: my_mail_graph::Draft,
+    draft: asya_mail_graph::Draft,
 ) -> Result<(Past, Option<PastChange>), Trouble> {
     let (draft, words) = blocking(move || {
         let words = words_sent(&draft);

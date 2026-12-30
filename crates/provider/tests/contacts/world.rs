@@ -4,18 +4,18 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use my_mail_dav::Kind;
-use my_mail_dav::fake::{FakeDav, Fault as DavFault, Manner};
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_google::ContactsClient;
-use my_mail_google::fake::{FakeGoogle, FakeTokens as GoogleTokens, Fault as GoogleFault};
-use my_mail_graph::GraphClient;
-use my_mail_model::{
+use asya_mail_dav::Kind;
+use asya_mail_dav::fake::{FakeDav, Fault as DavFault, Manner};
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_google::ContactsClient;
+use asya_mail_google::fake::{FakeGoogle, FakeTokens as GoogleTokens, Fault as GoogleFault};
+use asya_mail_graph::GraphClient;
+use asya_mail_model::{
     AccountKind, ContactCall, ContactCard, ContactNews, ContactOutcome, ContactRecord,
     ContactSaved, ContactWish, ContactWork, GroupKey, GroupMember, GroupRecord, Kept, Member,
     RemoteId, StoredContact, Timestamp,
 };
-use my_mail_provider::contacts::{Attempt, ContactError, ContactRound, Contacts, Cursor};
+use asya_mail_provider::contacts::{Attempt, ContactError, ContactRound, Contacts, Cursor};
 use serde_json::{Value, json};
 
 use crate::graph::{FakeGraph, FakeTokens as GraphTokens, MAIN_FOLDER, Trouble};
@@ -271,7 +271,7 @@ impl World {
 
     // ----- What others do -----
 
-    /// Lena Fischer, with something my-mail does not show.
+    /// Lena Fischer, with something Asya Mail does not show.
     pub(crate) fn put_lena(&self) -> RemoteId {
         self.put(
             "lena",
@@ -373,7 +373,7 @@ impl World {
         }
     }
 
-    /// Whom the server says Lena is married to, which my-mail does not show.
+    /// Whom the server says Lena is married to, which Asya Mail does not show.
     pub(crate) fn spouse(&self, id: &RemoteId) -> bool {
         let text = match &self.fake {
             Fake::Microsoft(fake) => fake

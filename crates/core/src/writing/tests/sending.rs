@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::support::{Bench, Fault};
@@ -501,7 +501,7 @@ async fn queued_and_stopped(bench: &mut Bench) -> DraftId {
     draft
 }
 
-/// Writes into the store that an attempt began, as it is when my-mail ends right after that.
+/// Writes into the store that an attempt began, as it is when Asya Mail ends right after that.
 async fn attempt_was_stored(bench: &Bench, draft: DraftId) {
     let row = bench.store.draft(draft).await.unwrap().unwrap();
     let mut outbox = row.outbox.unwrap();

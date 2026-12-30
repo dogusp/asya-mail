@@ -8,26 +8,26 @@
 //! - **Never by themselves to whoever the user always encrypts to**: these mails can't be encrypted. The others get theirs, and those a
 //!   mail was held back from are left to ask about ([`HeldBack`]), stored in the same step.
 //!
-//! What is in them is `my-mail-meeting-mail`'s, and sending them is the writing hub's ([`crate::writing`]).
+//! What is in them is `asya-mail-meeting-mail`'s, and sending them is the writing hub's ([`crate::writing`]).
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use jiff::tz::TimeZone;
-use my_mail_compose::{OutboxItem, Recipient, ThreadHeaders, UndoWindow};
-use my_mail_ical::{
+use asya_mail_compose::{OutboxItem, Recipient, ThreadHeaders, UndoWindow};
+use asya_mail_ical::{
     Address, Answer as Said, AttendeeKind, CalendarTime, InstanceId, Message, Method, Series,
 };
-use my_mail_meeting_mail::{Answering, Mails, MeetingMailError, Organiser};
-use my_mail_model::{
+use asya_mail_meeting_mail::{Answering, Mails, MeetingMailError, Organiser};
+use asya_mail_model::{
     AccountId, Answer, CameByMail, DraftId, EmailAddress, EventCall, EventId, EventNews,
     EventOutcome, EventWork, Kept, Mailbox, MoveOutcome, NewItemKey, OccurrenceKey, Reply, Subject,
     Timestamp, Told, address_key,
 };
-use my_mail_provider::calendar::meeting_in;
-use my_mail_store::{
+use asya_mail_provider::calendar::meeting_in;
+use asya_mail_store::{
     InvitationAnswer, ItemCall, ItemOutcome, NewMeetingOrder, NewMeetingReply, Store, StoreError,
 };
-use my_mail_sync::{Afterwards, GuestMails, HeldBack, Writing, Written};
+use asya_mail_sync::{Afterwards, GuestMails, HeldBack, Writing, Written};
+use jiff::tz::TimeZone;
 use tokio::sync::{mpsc, oneshot};
 
 use super::details::{After, left_to_do};
@@ -107,7 +107,7 @@ impl Mailer {
         }
     }
 
-    /// The user wants my-mail to tell the people the notice `id` is about, and `agreed` to have it go to these readable.
+    /// The user wants Asya Mail to tell the people the notice `id` is about, and `agreed` to have it go to these readable.
     pub(super) async fn tell(&self, id: i64, agreed: Option<Marked>) -> Mailed {
         let made = match on_request(&self.store, id).await {
             Ok(Some(made)) => made,
@@ -220,7 +220,7 @@ impl GuestMails for Mailer {
     fn queued(&self, mails: Vec<DraftId>) {
         let mut writer = self.writer();
         match &writer.hears {
-            // It ends only with my-mail, and reads what is stored at the next start.
+            // It ends only with Asya Mail, and reads what is stored at the next start.
             Some(hears) => {
                 let _ = hears.send(writing::Input::Meeting(MeetingTask::Stored(mails)));
             }
@@ -337,7 +337,7 @@ impl Texts {
         let name = key.map(|key| key.id());
         let (mut now, mut made) = (None, None);
         for series in self.after.iter().filter_map(meeting_in) {
-            // What my-mail makes has the name it was given.
+            // What Asya Mail makes has the name it was given.
             if name.as_deref() == Some(series.uid().as_str()) {
                 made.get_or_insert(series);
             } else {
@@ -485,7 +485,7 @@ async fn letters(
             _ => None,
         };
         let given = store.meeting_replies(account, series.uid()).await?;
-        let is_same = |one: &&my_mail_store::MeetingReply| {
+        let is_same = |one: &&asya_mail_store::MeetingReply| {
             which.as_ref().is_none_or(|which| one.occurrence == *which)
         };
         let same = given.iter().filter(is_same);
@@ -655,7 +655,7 @@ fn days_of(
     if said.master().is_some() && message.method != Method::Add {
         return Ok(vec![None]);
     }
-    let day = |event: &my_mail_ical::Event| {
+    let day = |event: &asya_mail_ical::Event| {
         let which = match event.occurrence() {
             Some(which) => which.original,
             // One more date is named by when it is.
@@ -688,14 +688,14 @@ fn written(
             silent.push(guest.address.clone());
         }
     }
-    let knew = |mail: &my_mail_meeting_mail::MeetingMail| {
+    let knew = |mail: &asya_mail_meeting_mail::MeetingMail| {
         let guests = before.into_iter().flat_map(Series::events);
-        let mut guests = guests.flat_map(my_mail_ical::Event::attendees);
+        let mut guests = guests.flat_map(asya_mail_ical::Event::attendees);
         let first = mail.to.first();
         let first = first.map(|one| Address::mailbox(one.address().as_str()));
         first.is_some_and(|first| guests.any(|guest| guest.address.is_same(&first)))
     };
-    let letter = |mail: my_mail_meeting_mail::MeetingMail| MeetingLetter {
+    let letter = |mail: asya_mail_meeting_mail::MeetingMail| MeetingLetter {
         account: side.account,
         kind: match mail.method {
             Method::Cancel => MeetingMailKind::Cancellation,
@@ -949,8 +949,8 @@ async fn named(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_ical::Calendar;
-    use my_mail_model::{CutSince, EventSeen, EventWish, TakenBy, Telling};
+    use asya_mail_ical::Calendar;
+    use asya_mail_model::{CutSince, EventSeen, EventWish, TakenBy, Telling};
 
     use super::*;
 
@@ -1012,8 +1012,8 @@ mod tests {
 
     fn mailbox(address: &str) -> Mailbox {
         Mailbox {
-            name: my_mail_model::DisplayName::default(),
-            address: my_mail_model::ClaimedAddress::new(address),
+            name: asya_mail_model::DisplayName::default(),
+            address: asya_mail_model::ClaimedAddress::new(address),
         }
     }
 

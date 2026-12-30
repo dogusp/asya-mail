@@ -1,7 +1,7 @@
 //! The parts of a message a user can change, their values, and how those are written in the
 //! database.
 
-use my_mail_model::{CategoryName, Classification, Day, FlagDates, FlagStatus, Marks, Places};
+use asya_mail_model::{CategoryName, Classification, Day, FlagDates, FlagStatus, Marks, Places};
 use serde::{Deserialize, Serialize};
 
 use super::labels::Labels;

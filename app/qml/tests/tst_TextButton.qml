@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // The text button (DESIGN §3.3 `tx`): Back, Details, the sign-in links and a toast's action.
 TestCase {

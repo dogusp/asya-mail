@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A static bar where text is about to be (DESIGN §3.1, first load): `selectionInactive`, radius 4,
 // `part` of the space it has. It never moves or shimmers, and screen readers pass over it.

@@ -3,8 +3,8 @@
 
 #![no_main]
 
+use asya_mail_model::{DisplayName, MAX_DISPLAY_NAME_CHARS, is_default_ignorable};
 use libfuzzer_sys::fuzz_target;
-use my_mail_model::{DisplayName, MAX_DISPLAY_NAME_CHARS, is_default_ignorable};
 
 fuzz_target!(|text: &str| {
     let name = DisplayName::new(text);

@@ -1,7 +1,7 @@
 //! Our own keys: making, bringing in, backing up, renewing, removing, and what is left to do after a start.
 //!
 //! A private key is in the store and its passphrase in the credential store, and the two can't be written at once. The order is
-//! that of `my_mail_store::keys::own`: the new form as *coming*, its passphrase, that read back, the key opened with it, and only
+//! that of `asya_mail_store::keys::own`: the new form as *coming*, its passphrase, that read back, the key opened with it, and only
 //! then it is the key. Whatever fails before takes the new form back, and what was the key goes on.
 //!
 //! One change at a time: two could each be made from the same form.
@@ -10,11 +10,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, Mutex as StdMutex, PoisonError};
 use std::time::SystemTime;
 
-use my_mail_auth::Ask;
-use my_mail_confine::Secret;
-use my_mail_model::Timestamp;
-use my_mail_seal::pgp::PublicKeys;
-use my_mail_store::{
+use asya_mail_auth::Ask;
+use asya_mail_confine::Secret;
+use asya_mail_model::Timestamp;
+use asya_mail_seal::pgp::PublicKeys;
+use asya_mail_store::{
     AddedKey, AskPassphrase, FormId, KeyAddress, KeyForm, KeyKind, KeyStore, NewOwnKey,
     NewPassphrase, OwnKey, OwnKeyId, StoreError, StoredForm,
 };
@@ -61,7 +61,7 @@ pub(crate) enum NotDone {
     /// The user is to be asked for passphrases, and gave none.
     #[error("a passphrase is needed")]
     NoWords,
-    /// Another my-mail changed it meanwhile.
+    /// Another Asya Mail changed it meanwhile.
     #[error("the key was changed meanwhile")]
     Changed,
     /// It was taken back for good, and only opens old mail.
@@ -737,7 +737,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
         Ok(settled)
     }
 
-    /// A form that was only coming when my-mail ended is the key now, or goes.
+    /// A form that was only coming when Asya Mail ended is the key now, or goes.
     async fn finish_left(&self, key: OwnKeyId, form: FormId) -> Result<Left, NotDone> {
         match self.opens(key, form).await? {
             Opens::Yes => self.store.own_key_proved(form).await?,

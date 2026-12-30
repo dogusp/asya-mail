@@ -10,15 +10,15 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use common::{PATIENCE, Patience, in_time};
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Capabilities, CategoryName, DeltaCursor, FailureReason, Folder, FolderId,
     FolderRole, MailAction, MessageId, MessageSummary, ServerId, StepId, Timestamp,
 };
-use my_mail_provider::Client;
-use my_mail_provider::imap::{AnyCredentials, ImapMailbox, MoveLog};
-use my_mail_store::{Chosen, MailboxPage, Store};
-use my_mail_sync::{Activity, BegunMoves, Connectivity, Engine, Notice, Parts};
+use asya_mail_provider::Client;
+use asya_mail_provider::imap::{AnyCredentials, ImapMailbox, MoveLog};
+use asya_mail_store::{Chosen, MailboxPage, Store};
+use asya_mail_sync::{Activity, BegunMoves, Connectivity, Engine, Notice, Parts};
+use common::{PATIENCE, Patience, in_time};
 use server::{ALL_MAIL, BIN, EVERYTHING, Fake, PASSWORD, Passwords, SPAM, Trick, mail};
 use tokio::sync::{mpsc, watch};
 
@@ -195,7 +195,7 @@ impl Bench {
         }
     }
 
-    /// Nothing that waits is due for an hour, or before [`Self::time_passes`]. While my-mail is stopped.
+    /// Nothing that waits is due for an hour, or before [`Self::time_passes`]. While Asya Mail is stopped.
     fn wait_long(&self) {
         let database = rusqlite::Connection::open(self.dir.path().join("mail.db")).unwrap();
         database
@@ -522,7 +522,7 @@ async fn what_waits_goes_on_when_folders_turn_into_labels() {
     bench.stop().await;
 }
 
-/// Deleting for good goes by the bin at Gmail. my-mail ended when the mail was in it, or a page says first that it left its folder: it isn't gone
+/// Deleting for good goes by the bin at Gmail. Asya Mail ended when the mail was in it, or a page says first that it left its folder: it isn't gone
 /// before it is gone from there.
 #[tokio::test]
 async fn a_deletion_that_was_cut_off_in_the_bin_is_carried_out() {
@@ -602,7 +602,7 @@ async fn what_the_user_does_reaches_the_server() {
     bench.stop().await;
 }
 
-/// While my-mail was away, another program moved a message the user had deleted here. The first look says so, and it is found by
+/// While Asya Mail was away, another program moved a message the user had deleted here. The first look says so, and it is found by
 /// what it is known by, and deleted there.
 #[tokio::test]
 async fn a_message_that_was_moved_away_is_found() {
@@ -654,7 +654,7 @@ async fn deleted_and_moved_away(times: usize) -> (Bench, MessageId, usize) {
     (bench, one, failures)
 }
 
-/// What the user did, and which messages are which, outlives other numbers: when it happens, and when my-mail was not there.
+/// What the user did, and which messages are which, outlives other numbers: when it happens, and when Asya Mail was not there.
 #[tokio::test]
 async fn messages_are_the_same_ones_in_a_folder_numbered_anew() {
     for runs in [true, false] {
@@ -701,7 +701,7 @@ async fn messages_are_the_same_ones_in_a_folder_numbered_anew() {
 /// once, and nothing waits for ever.
 #[tokio::test]
 async fn a_deletion_ends_when_its_mail_is_not_found_under_the_new_numbers() {
-    // While my-mail runs, before it starts, and when it ended just before the search.
+    // While Asya Mail runs, before it starts, and when it ended just before the search.
     for (runs, was_cut_off) in [(true, false), (false, false), (false, true)] {
         let mut bench = Bench::new(1).await;
         bench.start().await;
@@ -901,7 +901,7 @@ async fn a_long_outage_ends_no_change() {
     bench.stop().await;
 }
 
-/// At a server that moves by copying, my-mail ends when the copy was made and the answer had not come. The user marks the message before
+/// At a server that moves by copying, Asya Mail ends when the copy was made and the answer had not come. The user marks the message before
 /// the next start: it is there once, and marked.
 #[tokio::test]
 async fn a_mark_given_while_a_move_was_cut_off_goes_with_the_message() {
@@ -942,7 +942,7 @@ async fn a_mark_given_while_a_move_was_cut_off_goes_with_the_message() {
     bench.stop().await;
 }
 
-/// At a server that moves by copying, my-mail ends in the middle of a move and hears nothing. Before it starts again the user marks the
+/// At a server that moves by copying, Asya Mail ends in the middle of a move and hears nothing. Before it starts again the user marks the
 /// message, and leaves it, wants it back or somewhere else, and the server numbers folders anew: it is there once, where he wants it,
 /// marked, and nothing is told.
 #[tokio::test]

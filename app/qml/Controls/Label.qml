@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Text in one of the type styles of docs/DESIGN.md §2.4. `textStyle` sets size, fixed line height
 // and default weight; `weight` may pick another of the style's weights; `tone` sets the colour.

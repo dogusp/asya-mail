@@ -8,11 +8,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ConfirmFolderError, ConfirmedFolders, FolderId, FolderRole, LabelId, MailAction,
     MessageId, ServerId, StepId, Timestamp,
 };
-use my_mail_store::{Acted, Chosen, Deletion, LongWait, StepFailure, StoreError, Touched};
+use asya_mail_store::{Acted, Chosen, Deletion, LongWait, StepFailure, StoreError, Touched};
 use tokio::time::Instant;
 
 use super::super::Mailbox;
@@ -416,9 +416,9 @@ impl<M: Mailbox> Hub<M> {
     fn folder_answer(
         &mut self,
         request: u64,
-        folder: Option<my_mail_model::FolderId>,
+        folder: Option<asya_mail_model::FolderId>,
         done: Result<
-            Result<(Option<my_mail_model::FolderId>, Acted), my_mail_store::FolderProblem>,
+            Result<(Option<asya_mail_model::FolderId>, Acted), asya_mail_store::FolderProblem>,
             StoreError,
         >,
     ) {
@@ -508,7 +508,7 @@ impl<M: Mailbox> Hub<M> {
     fn category_changed(
         &mut self,
         account: AccountId,
-        changed: Result<Result<Acted, my_mail_store::CategoryProblem>, StoreError>,
+        changed: Result<Result<Acted, asya_mail_store::CategoryProblem>, StoreError>,
     ) {
         // The list is told again whatever came of it: what the user sees is then what there is.
         self.acting.categories.remove(&account);

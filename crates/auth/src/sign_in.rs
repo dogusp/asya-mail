@@ -5,8 +5,8 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::{AppRegistration, IdentityKey};
-use my_mail_web::{Answer, AnswerError, Loopback, LoopbackHost, Pkce, RetryPolicy, State};
+use asya_mail_model::{AppRegistration, IdentityKey};
+use asya_mail_web::{Answer, AnswerError, Loopback, LoopbackHost, Pkce, RetryPolicy, State};
 use secrecy::ExposeSecret as _;
 use tokio_util::sync::CancellationToken;
 use url::Url;
@@ -91,7 +91,7 @@ pub struct Tokens {
 #[derive(Clone)]
 pub struct SignedIn {
     /// Who signed in. Compare [`AccountIdentity::id`] with the accounts already added to tell
-    /// "This account is already in my-mail".
+    /// "This account is already in asya-mail".
     pub account: AccountIdentity,
     /// The registration the account signed in with, as refreshes use it: an organisation's
     /// registration names the directory the account signed in to ([`Tenant::Id`](crate::Tenant)),
@@ -102,7 +102,7 @@ pub struct SignedIn {
 }
 
 impl SignedIn {
-    /// The registration to keep with the account (my-mail-model's [`AppRegistration`]).
+    /// The registration to keep with the account (asya-mail-model's [`AppRegistration`]).
     #[must_use]
     pub fn app_registration(&self) -> AppRegistration {
         self.registration

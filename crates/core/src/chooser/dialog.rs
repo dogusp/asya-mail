@@ -1,6 +1,6 @@
 //! Windows and macOS: the system's own dialogs.
 
-use my_mail_system::chooser::{Choice, choose as ask};
+use asya_mail_system::chooser::{Choice, choose as ask};
 
 use super::{Chosen, FileChoice, OLD_MAIL, endings, title};
 use crate::accounts::{Bus, ParentWindow};

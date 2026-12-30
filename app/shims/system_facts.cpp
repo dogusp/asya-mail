@@ -1,4 +1,4 @@
-#include "my-mail/shims/system_facts.h"
+#include "asya-mail/shims/system_facts.h"
 
 #include <QtCore/QEvent>
 #include <QtCore/QObject>
@@ -9,7 +9,7 @@
 #include <QtGui/QStyleHints>
 #include <QtNetwork/QNetworkInformation>
 
-#include "my-mail/src/bridge/system_facts.cxxqt.h"
+#include "asya-mail/src/bridge/system_facts.cxxqt.h"
 
 namespace {
 
@@ -79,7 +79,7 @@ public:
 
 } // namespace
 
-void mymail::followSystem()
+void asyamail::followSystem()
 {
     auto* follower = new Follower(qGuiApp);
     qGuiApp->installEventFilter(follower);
@@ -96,12 +96,12 @@ void mymail::followSystem()
     QTimer::singleShot(0, follower, [follower] { followNetwork(follower); });
 }
 
-std::int32_t mymail::doubleClickInterval()
+std::int32_t asyamail::doubleClickInterval()
 {
     return QGuiApplication::styleHints()->mouseDoubleClickInterval();
 }
 
-void mymail::changeAccent(std::uint32_t accent)
+void asyamail::changeAccent(std::uint32_t accent)
 {
     QPalette palette = QGuiApplication::palette();
     palette.setColor(QPalette::Accent, QColor::fromRgb(accent));

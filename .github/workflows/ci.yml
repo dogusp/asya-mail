@@ -152,7 +152,7 @@ jobs:
       # WebEngine), a C++ compiler, dbus-daemon (the portal tests start a private session bus) and
       # gnome-keyring (the keyring tests start gnome-keyring-daemon on that private bus), at-spi2-core (the
       # pointer test finds controls by their accessible names), OpenSSL's headers and pkgconf (encrypted
-      # mail; the job `openssl` tests against the version that ships) and libclang, which my-mail-seal needs to be
+      # mail; the job `openssl` tests against the version that ships) and libclang, which asya-mail-seal needs to be
       # built. The rest is for CI: Xvfb and
       # xauth for the live X11 test, git for the checkout, tar and zstd for the cache, util-linux
       # for `kill`, `prlimit` (the tests) and `setpriv`, shadow-utils for `useradd`, rustup.
@@ -209,11 +209,11 @@ jobs:
       matrix:
         include:
           - part: the application
-            what: "-p my-mail"
+            what: "-p asya-mail"
           - part: the other crates
             what: >-
-              --workspace --exclude my-mail
-              --exclude my-mail-core --exclude my-mail-store --exclude my-mail-sync --exclude my-mail-provider
+              --workspace --exclude asya-mail
+              --exclude asya-mail-core --exclude asya-mail-store --exclude asya-mail-sync --exclude asya-mail-provider
     runs-on: ubuntu-24.04
     # A run that is cut off never says why a test failed that its unfinished test program had already seen, so there
     # is room: the application takes about 85 minutes (2026-12-26), a quarter of that to build.
@@ -259,7 +259,7 @@ jobs:
 
       # `cargo test` leaves this program out (its feature needs libclang), and the application looks for it beside
       # itself: the test that makes a key in the running application fails without it (`CI` is set).
-      - name: my-mail-seal, for the tests of the application
+      - name: asya-mail-seal, for the tests of the application
         run: packaging/openssl/helper.sh system build --locked
 
       # The application: the bridge, the QML tests (qmltestrunner and qmllint, offscreen),
@@ -277,7 +277,7 @@ jobs:
       # the guard's list is stale.
       - name: The release-binary guard knows every test hook
         if: matrix.part == 'the application'
-        run: packaging/check-release-binary.sh --test-build target/debug/my-mail
+        run: packaging/check-release-binary.sh --test-build target/debug/asya-mail
 
   test-core:
     name: Tests of ${{ matrix.part }} (Fedora 45)
@@ -288,11 +288,11 @@ jobs:
       matrix:
         include:
           - part: the core
-            what: "-p my-mail-core --features my-mail-core/real-helper -- --skip writing::"
+            what: "-p asya-mail-core --features asya-mail-core/real-helper -- --skip writing::"
           - part: the core's writing
-            what: "-p my-mail-core --features my-mail-core/real-helper -- writing::"
+            what: "-p asya-mail-core --features asya-mail-core/real-helper -- writing::"
           - part: the store, sync and providers
-            what: "-p my-mail-store -p my-mail-sync -p my-mail-provider"
+            what: "-p asya-mail-store -p asya-mail-sync -p asya-mail-provider"
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     container: *fedora-tests
@@ -309,12 +309,12 @@ jobs:
       - *own-cache
 
       # The tests of the keys work with the program that ships, not with a made-up one (`real-helper`).
-      - name: my-mail-seal, for the tests of the keys
+      - name: asya-mail-seal, for the tests of the keys
         run: packaging/openssl/helper.sh system build --locked
 
       - name: cargo test
         run: >-
-          MY_MAIL_SEAL="$PWD/target/debug/my-mail-seal" cargo test --locked --no-fail-fast
+          ASYA_MAIL_SEAL="$PWD/target/debug/asya-mail-seal" cargo test --locked --no-fail-fast
           ${{ matrix.what }}
 
   # Encrypted mail is computed with an OpenSSL of our own (packaging/openssl), not with the system's, which the
@@ -361,10 +361,10 @@ jobs:
       - name: cargo test
         run: |
           export OPENSSL_DIR="$HOME/openssl/built" OPENSSL_STATIC=1 OPENSSL_NO_VENDOR=1
-          cargo test -p my-mail-cms-envelope -p my-mail-openssl-cms -p my-mail-seal --locked --no-fail-fast
+          cargo test -p asya-mail-cms-envelope -p asya-mail-openssl-cms -p asya-mail-seal --locked --no-fail-fast
 
       # The helper program that ships. The jobs above leave it out: its feature needs libclang.
-      - name: my-mail-seal
+      - name: asya-mail-seal
         run: |
           packaging/openssl/helper.sh "$HOME/openssl/built" clippy --all-targets --locked -- -D warnings
           packaging/openssl/helper.sh "$HOME/openssl/built" test --locked --no-fail-fast
@@ -383,8 +383,8 @@ jobs:
 
       - name: Validate the desktop file and the AppStream metadata
         run: |
-          desktop-file-validate packaging/flatpak/io.github.dogusp.my-mail.desktop
-          appstreamcli validate --no-net --explain packaging/flatpak/io.github.dogusp.my-mail.metainfo.xml
+          desktop-file-validate packaging/flatpak/io.github.dogusp.asya-mail.desktop
+          appstreamcli validate --no-net --explain packaging/flatpak/io.github.dogusp.asya-mail.metainfo.xml
 
       # The manifest builds against the KDE 6.12 runtime (Qt WebEngine is in it), from Flathub like the Rust
       # extension.
@@ -396,15 +396,15 @@ jobs:
 
       - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
         with:
-          manifest-path: packaging/flatpak/io.github.dogusp.my-mail.yml
-          bundle: my-mail.flatpak
+          manifest-path: packaging/flatpak/io.github.dogusp.asya-mail.yml
+          bundle: asya-mail.flatpak
           # The bundle fetches its runtime from here when it is installed.
           repository-name: flathub
           repository-url: https://dl.flathub.org/repo/flathub.flatpakrepo
           # The action appends the architecture, and falls back to the newest cache whose key
           # starts with `flatpak-builder-x86_64` when this exact one does not exist yet.
           cache-key: flatpak-builder-x86_64-${{ hashFiles('Cargo.lock', 'packaging/flatpak/**') }}
-          artifact-name: my-mail-x86_64.flatpak
+          artifact-name: asya-mail-x86_64.flatpak
           # A tag builds the release bundle: from scratch, never from a cache another run left
           # behind (a poisoned cache must not reach a release).
           cache: ${{ github.ref_type != 'tag' }}
@@ -417,10 +417,10 @@ jobs:
       - name: The shipped binary has no test hooks
         shell: bash
         run: |
-          packaging/check-release-binary.sh flatpak_app/files/bin/my-mail
+          packaging/check-release-binary.sh flatpak_app/files/bin/asya-mail
           # A throwaway installation: the bundle is unpacked there and nowhere else. `--no-deps`,
           # because only the app's files are read; the runtime is not needed for that.
           export FLATPAK_USER_DIR="$RUNNER_TEMP/bundle-check"
-          flatpak --user install -y --noninteractive --no-deps --bundle my-mail.flatpak
-          location="$(flatpak --user info --show-location io.github.dogusp.my-mail)"
-          packaging/check-release-binary.sh "$location/files/bin/my-mail"
+          flatpak --user install -y --noninteractive --no-deps --bundle asya-mail.flatpak
+          location="$(flatpak --user info --show-location io.github.dogusp.asya-mail)"
+          packaging/check-release-binary.sh "$location/files/bin/asya-mail"

@@ -13,7 +13,7 @@
 
 use std::time::{Duration, SystemTime};
 
-use my_mail_model::{is_bidi_control, is_default_ignorable};
+use asya_mail_model::{is_bidi_control, is_default_ignorable};
 use reqwest::StatusCode;
 use reqwest::header::{HeaderMap, HeaderValue, RETRY_AFTER};
 
@@ -385,7 +385,7 @@ pub fn timestamp(value: &str) {
         let again = text::parse_timestamp(&written);
         assert!(again.is_some());
         // Whole seconds survive the round trip (the format has no fraction).
-        let seconds = |t: my_mail_model::Timestamp| t.unix_millis().div_euclid(1000);
+        let seconds = |t: asya_mail_model::Timestamp| t.unix_millis().div_euclid(1000);
         if (0..=253_402_300_799).contains(&seconds(time)) {
             assert_eq!(again.map(seconds), Some(seconds(time)));
         }

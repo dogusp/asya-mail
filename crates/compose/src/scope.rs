@@ -6,7 +6,7 @@
 //! style sheets understands. All rules of the quote weigh one class more then, so they stand to
 //! each other as they did.
 
-use my_mail_sanitize::BODY_ELEMENT;
+use asya_mail_sanitize::BODY_ELEMENT;
 
 use crate::style::split_outside_strings;
 
@@ -125,7 +125,7 @@ fn block_end(css: &str) -> usize {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_sanitize::{Policy, sanitize};
+    use asya_mail_sanitize::{Policy, sanitize};
     use proptest::prelude::*;
 
     use super::*;

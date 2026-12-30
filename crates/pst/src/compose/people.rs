@@ -7,9 +7,9 @@
 
 use std::io::{Read, Seek};
 
-use my_mail_compose::Recipient;
-use my_mail_mime::{Outgoing, Seed, SentTime};
-use my_mail_model::{EmailAddress, Timestamp, address_key};
+use asya_mail_compose::Recipient;
+use asya_mail_mime::{Outgoing, Seed, SentTime};
+use asya_mail_model::{EmailAddress, Timestamp, address_key};
 
 use super::Composer;
 use crate::LossKind;

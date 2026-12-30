@@ -4,14 +4,14 @@
 //! What Google refuses for good while the old series goes on as it was takes the new one back. Its id is used up by that: Google never takes
 //! one a second time. So the change ends there ([`CalendarError::TakenBack`]), with guests or without.
 
-use my_mail_gmail::AccessTokens;
-use my_mail_google::{
+use asya_mail_gmail::AccessTokens;
+use asya_mail_google::{
     CalendarId, ChangeOutcome, CutOutcome, EventId, EventKind as Kind, EventRecord as Record,
     LostAnswer as GoogleAnswer, LostChange as GoogleChange, OnlineLoss, Part, SeriesCut,
     SeriesExceptions, Settled, Since,
 };
-use my_mail_ical::CalendarTime;
-use my_mail_model::{
+use asya_mail_ical::CalendarTime;
+use asya_mail_model::{
     CutLosses, CutPart, CutPlan, CutSince, CutStart, EventField, EventNews, EventOutcome,
     EventSaved, EventSeen, EventWish, Kept, LinkLoss, LostAnswer, LostChange, MeetingService,
     NewItemKey, OccurrenceKey, SinceCut, Telling, stored,
@@ -102,14 +102,15 @@ fn answer(lost: &GoogleAnswer) -> LostAnswer {
 
 impl<G> Google<G> {
     fn lost(&self, series: &Record, lost: &GoogleChange) -> Option<LostChange> {
-        let of_series = |who: &my_mail_ical::Attendee| {
+        let of_series = |who: &asya_mail_ical::Attendee| {
             let mut people = series.people.iter();
             people.find(|known| known.address.is_same(&who.address))
         };
         let people = lost.meeting.people.iter();
         let invited = people.clone().filter(|who| of_series(who).is_none());
         let answers = people.filter(|who| {
-            let usual = of_series(who).map_or(my_mail_ical::Answer::NeedsAction, |who| who.answer);
+            let usual =
+                of_series(who).map_or(asya_mail_ical::Answer::NeedsAction, |who| who.answer);
             who.answer != usual
         });
         Some(LostChange {
@@ -130,7 +131,7 @@ impl<G> Google<G> {
         changed
     }
 
-    fn losses(&self, series: &Record, lost: &my_mail_google::CutLosses) -> CutLosses {
+    fn losses(&self, series: &Record, lost: &asya_mail_google::CutLosses) -> CutLosses {
         CutLosses {
             changed: self.changes_lost(series, &lost.changed),
             answers: lost.answers.iter().map(answer).collect(),
@@ -182,7 +183,7 @@ impl<G: AccessTokens> Google<G> {
     /// What the cut of a series at an occurrence comes to.
     pub(in crate::calendar) async fn plan_cut(
         &self,
-        calendar: &my_mail_model::RemoteId,
+        calendar: &asya_mail_model::RemoteId,
         kept: &Kept,
         key: OccurrenceKey,
         wish: Option<&EventWish>,
@@ -266,7 +267,7 @@ impl<G: AccessTokens> Google<G> {
         calendar: &CalendarId,
         mut cut: SeriesCut,
         wish: &EventWish,
-    ) -> Result<(SeriesCut, my_mail_google::EventChanges), CalendarError> {
+    ) -> Result<(SeriesCut, asya_mail_google::EventChanges), CalendarError> {
         // When it is and how it repeats are said of the first meeting after the cut, not of the series.
         let beside_time = EventWish {
             time: None,
@@ -291,9 +292,12 @@ impl<G: AccessTokens> Google<G> {
                 rule.check(times::day(new.start.date()).ok_or(Refusal::Kept)?)
                     .map_err(Refusal::from)?;
                 let made = rules::to_ical(rule, &new.start, &self.own)?;
-                let mut lines = my_mail_google::Repeats::by(&made).lines().to_vec();
+                let mut lines = asya_mail_google::Repeats::by(&made).lines().to_vec();
                 // What was called off stays so by any rule.
-                let there = new.repeats.iter().flat_map(my_mail_google::Repeats::lines);
+                let there = new
+                    .repeats
+                    .iter()
+                    .flat_map(asya_mail_google::Repeats::lines);
                 let is_day = |line: &&String| line.to_ascii_uppercase().starts_with("EXDATE");
                 lines.extend(there.filter(is_day).cloned());
                 new.repeats = Some(with_lines(&cut.series, &lines).ok_or(Refusal::Kept)?);
@@ -504,8 +508,8 @@ impl<G: AccessTokens> Google<G> {
                 ChangeOutcome::Changed(now) | ChangeOutcome::ChangedElsewhere(now) => made = *now,
             }
         }
-        Err(my_mail_google::GoogleError::Unconfirmed {
-            service: my_mail_google::Service::Calendar,
+        Err(asya_mail_google::GoogleError::Unconfirmed {
+            service: asya_mail_google::Service::Calendar,
             problem: "what is to be deleted is changed all the time",
         }
         .into())
@@ -571,8 +575,8 @@ impl<G: AccessTokens> Google<G> {
 }
 
 /// Whether a new series an earlier try made is still that, and nobody else wrote anything in it.
-fn is_ours(made: &my_mail_google::EventDraft, now: &Record) -> bool {
-    let changes = my_mail_google::EventChanges {
+fn is_ours(made: &asya_mail_google::EventDraft, now: &Record) -> bool {
+    let changes = asya_mail_google::EventChanges {
         title: Some(made.title.clone()),
         description: Some(made.description.clone()),
         place: Some(made.place.clone()),
@@ -580,10 +584,12 @@ fn is_ours(made: &my_mail_google::EventDraft, now: &Record) -> bool {
         people: Some(made.people.clone()),
         show_as: Some(made.show_as),
         class: Some(made.class),
-        ..my_mail_google::EventChanges::default()
+        ..asya_mail_google::EventChanges::default()
     };
-    let rules = |repeats: Option<&my_mail_google::Repeats>| -> Vec<String> {
-        let lines = repeats.into_iter().flat_map(my_mail_google::Repeats::lines);
+    let rules = |repeats: Option<&asya_mail_google::Repeats>| -> Vec<String> {
+        let lines = repeats
+            .into_iter()
+            .flat_map(asya_mail_google::Repeats::lines);
         let lines = lines.map(|line| line.to_ascii_uppercase());
         lines.filter(|line| line.starts_with("RRULE")).collect()
     };
@@ -591,7 +597,7 @@ fn is_ours(made: &my_mail_google::EventDraft, now: &Record) -> bool {
 }
 
 /// Lines about repeating as Google would have them of an event.
-fn with_lines(series: &Record, lines: &[String]) -> Option<my_mail_google::Repeats> {
+fn with_lines(series: &Record, lines: &[String]) -> Option<asya_mail_google::Repeats> {
     let mut stored: serde_json::Value = serde_json::from_str(&series.to_stored()).ok()?;
     *stored.get_mut("event")?.get_mut("recurrence")? = lines.into();
     Record::from_stored(&stored.to_string())?.repeats

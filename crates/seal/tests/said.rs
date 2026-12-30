@@ -9,9 +9,9 @@ use std::io;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 
-use my_mail_cms_envelope::Cipher;
-use my_mail_seal::protocol::{Locked, SmimeReader, Why};
-use my_mail_seal::{Error, OwnSmime, Seals};
+use asya_mail_cms_envelope::Cipher;
+use asya_mail_seal::protocol::{Locked, SmimeReader, Why};
+use asya_mail_seal::{Error, OwnSmime, Seals};
 
 #[path = "../../cms-envelope/tests/common/mod.rs"]
 mod envelopes;

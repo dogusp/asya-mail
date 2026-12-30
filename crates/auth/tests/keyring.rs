@@ -17,11 +17,11 @@ use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use my_mail_auth::{
+use asya_mail_auth::{
     APP_ID, AccountIdentity, AccountSecret, Ask, CredentialStore, CredentialStoreError, KeyEntry,
     LiveTestSlot, RefreshToken, RefreshTokenStore,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Encryption, Identity, IdentityKey, MailServer, MailServers, MailboxLogin, ObjectId, Origin,
 };
 use secrecy::ExposeSecret as _;
@@ -229,12 +229,12 @@ async fn a_refresh_token_is_saved_loaded_replaced_and_deleted() {
     assert_eq!(items.len(), 1);
     assert_eq!(
         items[0].label().await.unwrap(),
-        "Asya Mail: person@example.com"
+        "Asya Mail: sign-in of an account"
     );
     let attributes = items[0].attributes().await.unwrap();
     assert_eq!(
         attributes["xdg:schema"],
-        "io.github.dogusp.my-mail.RefreshToken"
+        "io.github.dogusp.asya-mail.RefreshToken"
     );
     assert_eq!(attributes["account"], person.id.keyring_key());
     assert_eq!(&*items[0].secret().await.unwrap(), b"FAKE-RT-2");
@@ -365,7 +365,7 @@ async fn accounts_and_live_test_credentials_stay_apart() {
         "{labels:?}"
     );
     assert!(
-        labels.contains(&format!("Asya Mail: {}", b.id.keyring_key())),
+        labels.contains(&"Asya Mail: sign-in of an account".to_owned()),
         "{labels:?}"
     );
 
@@ -400,7 +400,7 @@ async fn an_unreadable_item_is_reported_not_used() {
     let attributes = HashMap::from([
         (
             "xdg:schema",
-            "io.github.dogusp.my-mail.RefreshToken".to_owned(),
+            "io.github.dogusp.asya-mail.RefreshToken".to_owned(),
         ),
         ("application", APP_ID.to_owned()),
         ("account", person.id.keyring_key()),
@@ -429,7 +429,7 @@ async fn an_unreadable_item_is_reported_not_used() {
     let live = HashMap::from([
         (
             "xdg:schema",
-            "io.github.dogusp.my-mail.LiveTestCredential".to_owned(),
+            "io.github.dogusp.asya-mail.LiveTestCredential".to_owned(),
         ),
         ("application", APP_ID.to_owned()),
         ("purpose", "live-test".to_owned()),
@@ -535,7 +535,7 @@ async fn a_password_has_one_entry_for_each_account() {
     let (ann, bob) = (mailbox("ann@example.com"), mailbox("bob@example.com"));
     let google = Identity::from(
         "1101694844"
-            .parse::<my_mail_model::GoogleSubject>()
+            .parse::<asya_mail_model::GoogleSubject>()
             .unwrap(),
     );
     for (account, text) in [
@@ -557,7 +557,7 @@ async fn a_password_has_one_entry_for_each_account() {
     let items = desk.raw().await;
     let items = items
         .search_items(&HashMap::from([
-            ("xdg:schema", "io.github.dogusp.my-mail.Account"),
+            ("xdg:schema", "io.github.dogusp.asya-mail.Account"),
             ("application", APP_ID),
         ]))
         .await
@@ -636,7 +636,7 @@ async fn an_entry_of_a_newer_version_is_told_from_a_broken_one() {
     let ann = mailbox("ann");
     let raw = desk.raw().await;
     let attributes = HashMap::from([
-        ("xdg:schema", "io.github.dogusp.my-mail.Account"),
+        ("xdg:schema", "io.github.dogusp.asya-mail.Account"),
         ("application", APP_ID),
         // printf 'mail_server/imap.example.com/ann' | sha256sum
         (
@@ -644,7 +644,7 @@ async fn an_entry_of_a_newer_version_is_told_from_a_broken_one() {
             "29b6c0943bb67157eb19fb623a9e804e25387ad597146e38d606d84ca1be1e90",
         ),
     ]);
-    for (text, is_new) in [("{\"my_mail\":2}", true), ("{\"my_mail\":", false)] {
+    for (text, is_new) in [("{\"asya_mail\":2}", true), ("{\"asya_mail\":", false)] {
         let secret = oo7::Secret::text(text);
         raw.create_item("x", &attributes, secret, true)
             .await
@@ -696,7 +696,7 @@ async fn an_entry_that_is_more_than_a_token_is_neither_handed_out_nor_lost() {
     let attributes = HashMap::from([
         (
             "xdg:schema",
-            "io.github.dogusp.my-mail.RefreshToken".to_owned(),
+            "io.github.dogusp.asya-mail.RefreshToken".to_owned(),
         ),
         ("application", APP_ID.to_owned()),
         ("account", person.id.keyring_key()),
@@ -708,8 +708,8 @@ async fn an_entry_that_is_more_than_a_token_is_neither_handed_out_nor_lost() {
             .unwrap();
     };
     for (text, is_new) in [
-        (r#"{"my_mail":2,"refresh_token":"FAKE-RT-NEW"}"#, true),
-        (r#"{"my_mail":1,"refresh_token":7}"#, false),
+        (r#"{"asya_mail":2,"refresh_token":"FAKE-RT-NEW"}"#, true),
+        (r#"{"asya_mail":1,"refresh_token":7}"#, false),
         ("{", false),
     ] {
         put(text).await;
@@ -734,7 +734,7 @@ async fn an_entry_that_is_more_than_a_token_is_neither_handed_out_nor_lost() {
     }
 
     // One with more beside the token gives the token alone, and keeps the rest when it changes.
-    put(r#"{"my_mail":1,"refresh_token":"FAKE-RT-2","passkey":"x"}"#).await;
+    put(r#"{"asya_mail":1,"refresh_token":"FAKE-RT-2","passkey":"x"}"#).await;
     let loaded = store.load(&person.id).await.unwrap().unwrap();
     assert_eq!(loaded.expose_secret(), "FAKE-RT-2");
     store
@@ -757,13 +757,13 @@ async fn an_entry_that_is_more_than_a_token_is_neither_handed_out_nor_lost() {
         "{text}"
     );
     // One without a token has none.
-    put(r#"{"my_mail":1,"password":"FAKE-1"}"#).await;
+    put(r#"{"asya_mail":1,"password":"FAKE-1"}"#).await;
     assert!(store.load(&person.id).await.unwrap().is_none());
     // What can't be read can be removed.
     put("{").await;
     store.delete_secret(&account, Ask::Nobody).await.unwrap();
     assert!(store.load(&person.id).await.unwrap().is_none());
-    put(r#"{"my_mail":2}"#).await;
+    put(r#"{"asya_mail":2}"#).await;
     store.delete(&person.id).await.unwrap();
     assert!(raw.search_items(&attributes).await.unwrap().is_empty());
 }
@@ -827,7 +827,7 @@ async fn the_passphrase_of_a_key_has_an_entry_that_names_nobody() {
     let mut keys = 0;
     for item in &items {
         let attributes = item.attributes().await.unwrap();
-        if attributes["xdg:schema"] != "io.github.dogusp.my-mail.Key" {
+        if attributes["xdg:schema"] != "io.github.dogusp.asya-mail.Key" {
             continue;
         }
         keys += 1;
@@ -859,7 +859,7 @@ async fn a_passphrase_that_is_locked_or_unreadable_is_not_missing() {
     let raw = desk.raw().await;
     let number = KEY.to_string();
     let attributes = HashMap::from([
-        ("xdg:schema", "io.github.dogusp.my-mail.Key"),
+        ("xdg:schema", "io.github.dogusp.asya-mail.Key"),
         ("application", APP_ID),
         ("entry", number.as_str()),
     ]);

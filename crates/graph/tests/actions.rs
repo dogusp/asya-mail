@@ -10,12 +10,12 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use common::{FakeTokens, client, client_with, config, fixture, json, query};
-use my_mail_graph::{
+use asya_mail_graph::{
     ActionOutcome, ErrorKind, FlagChange, FolderId, GraphClient, GraphError, MessageAction,
     MessageId, WellKnownFolder,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{FakeTokens, client, client_with, config, fixture, json, query};
 use serde_json::{Value, json as value};
 use wiremock::matchers::{header, method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};

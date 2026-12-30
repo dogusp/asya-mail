@@ -1,8 +1,8 @@
 //! The user's wall clock, and the days a view shows.
 
+use asya_mail_model::{Day, Timestamp, Weekday, Weekdays};
 use jiff::civil;
 use jiff::tz::TimeZone;
-use my_mail_model::{Day, Timestamp, Weekday, Weekdays};
 
 use crate::times::plus_months;
 

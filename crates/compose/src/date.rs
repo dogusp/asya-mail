@@ -4,7 +4,7 @@
 //! does not follow the user's own settings as the dates in the interface do: the month is a word,
 //! the clock has 24 hours, and nothing can be read two ways.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 const DAY: i64 = 24 * 60 * 60;
 const WEEKDAYS: [&str; 7] = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];

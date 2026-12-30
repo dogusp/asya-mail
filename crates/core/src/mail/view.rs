@@ -5,11 +5,11 @@
 //! `Debug` shows no name, address or subject: those are types of the mail model that redact
 //! themselves.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ConversationKey, FolderId, FolderName, FolderRole, ListView, MessageId,
 };
-use my_mail_store::{ConversationWindow, FavouriteCounts, PaneRow, Window, WindowStart};
-use my_mail_sync::SyncStatus;
+use asya_mail_store::{ConversationWindow, FavouriteCounts, PaneRow, Window, WindowStart};
+use asya_mail_sync::SyncStatus;
 
 use super::actions::{ActionCommand, ActionEvent};
 
@@ -49,7 +49,7 @@ pub enum MailCommand {
         request: u64,
         /// Where the window starts.
         start: WindowStart,
-        /// How many rows it holds at most ([`MAX_WINDOW`](my_mail_store::MAX_WINDOW); more are
+        /// How many rows it holds at most ([`MAX_WINDOW`](asya_mail_store::MAX_WINDOW); more are
         /// cut to that).
         limit: usize,
     },
@@ -57,7 +57,7 @@ pub enum MailCommand {
     /// Always answered, with [`MailEvent::Conversation`]. They are the ones the list holds (its
     /// filter and Focused/Other tab), in the list's order, the row's own message among them:
     /// together as many as the row's
-    /// [`ConversationSummary::count`](my_mail_model::ConversationSummary::count).
+    /// [`ConversationSummary::count`](asya_mail_model::ConversationSummary::count).
     RequestConversation {
         /// The list.
         list: ListId,
@@ -67,7 +67,7 @@ pub enum MailCommand {
         conversation: ConversationKey,
         /// Where the window starts, among the conversation's messages.
         start: WindowStart,
-        /// How many messages it holds at most (cut to [`MAX_WINDOW`](my_mail_store::MAX_WINDOW)).
+        /// How many messages it holds at most (cut to [`MAX_WINDOW`](asya_mail_store::MAX_WINDOW)).
         limit: usize,
     },
     /// Collapse or expand an account or a folder of the folder pane. Kept between runs. Answered
@@ -190,7 +190,7 @@ pub struct AccountFolders {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FolderRow {
     /// The folder; a list of it is opened with
-    /// [`ListScope::Folder`](my_mail_model::ListScope::Folder).
+    /// [`ListScope::Folder`](asya_mail_model::ListScope::Folder).
     pub id: FolderId,
     /// Its name, the server's.
     pub name: FolderName,
@@ -213,7 +213,7 @@ pub struct FolderRow {
 }
 
 /// The top of the folder pane: the three favourites every user has (All inboxes, Flagged and
-/// Drafts, opened with [`ListScope`](my_mail_model::ListScope)'s variants of those names), and the
+/// Drafts, opened with [`ListScope`](asya_mail_model::ListScope)'s variants of those names), and the
 /// folders the user added.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Favourites {

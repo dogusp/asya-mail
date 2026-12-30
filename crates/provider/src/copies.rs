@@ -2,8 +2,8 @@
 
 use std::collections::VecDeque;
 
-use my_mail_dav::{Collection, Dav, DavError, Entry, File, Item, Known};
-use my_mail_model::RemoteId;
+use asya_mail_dav::{Collection, Dav, DavError, Entry, File, Item, Known};
+use asya_mail_model::RemoteId;
 use sha2::{Digest as _, Sha256};
 
 /// How many files are fetched at a time.

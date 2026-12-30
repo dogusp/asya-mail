@@ -13,9 +13,9 @@
 
 use std::sync::Arc;
 
-use my_mail_gmail::{GmailError, Vacation};
-use my_mail_graph::{OutsideAudience, WallTime};
-use my_mail_model::Timestamp;
+use asya_mail_gmail::{GmailError, Vacation};
+use asya_mail_graph::{OutsideAudience, WallTime};
+use asya_mail_model::Timestamp;
 
 use super::GmailMailbox;
 use crate::error::ProviderError;
@@ -157,7 +157,7 @@ impl GmailMailbox {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_gmail::fake::{FakeGmail, Fault};
+    use asya_mail_gmail::fake::{FakeGmail, Fault};
 
     use super::super::tests::mailbox;
     use super::*;
@@ -166,15 +166,15 @@ mod tests {
     /// Only Microsoft Graph asks it for a token.
     struct NotMicrosoft;
 
-    impl my_mail_graph::AccessTokens for NotMicrosoft {
+    impl asya_mail_graph::AccessTokens for NotMicrosoft {
         fn access_token(
             &self,
-        ) -> impl Future<Output = Result<my_mail_auth::AccessToken, my_mail_graph::TokenUnavailable>>
+        ) -> impl Future<Output = Result<asya_mail_auth::AccessToken, asya_mail_graph::TokenUnavailable>>
         {
             std::future::pending()
         }
 
-        fn reject(&self, _: &my_mail_auth::AccessToken) -> impl Future<Output = ()> {
+        fn reject(&self, _: &asya_mail_auth::AccessToken) -> impl Future<Output = ()> {
             std::future::pending()
         }
     }

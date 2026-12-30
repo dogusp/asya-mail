@@ -4,11 +4,11 @@
 use std::collections::HashMap;
 use std::fmt::Write as _;
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     ClockChange, ListedCalendar, Meaning, MissingMeetings, NowLine, Row, Saving, Shape, ShownDay,
     Title, View, Wall,
 };
-use my_mail_core::{AccountId, CalendarId, Day, EventPhase, OccurrenceTime, Timestamp};
+use asya_mail_core::{AccountId, CalendarId, Day, EventPhase, OccurrenceTime, Timestamp};
 
 use super::agenda_text::{self, overlaps};
 use super::calendar_change_text::{quoted, short_day};

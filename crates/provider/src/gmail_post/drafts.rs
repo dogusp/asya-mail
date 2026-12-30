@@ -8,15 +8,15 @@
 
 use std::time::Duration;
 
+use asya_mail_gmail::{Draft, GmailError, ThreadId};
+use asya_mail_model::{InternetId, ServerId, Timestamp};
 use bytes::Bytes;
-use my_mail_gmail::{Draft, GmailError, ThreadId};
-use my_mail_model::{InternetId, ServerId, Timestamp};
 
 use super::note::State;
 use super::{AtGmail, GmailPost, GmailPostError, GmailTakenBack, name_of, server_id};
 use crate::post::MarkError;
 
-/// A version of a draft, as my-mail wrote it. Cheap to clone.
+/// A version of a draft, as Asya Mail wrote it. Cheap to clone.
 #[derive(Clone)]
 pub struct GmailText {
     /// Its `Message-ID`, which no other version has.
@@ -166,7 +166,7 @@ impl GmailPost {
             Err(GmailError::DraftChanged) => {}
             Err(error) => return Err(error.into()),
         }
-        // Perhaps by us: an answer was lost, or my-mail ended before it was written down.
+        // Perhaps by us: an answer was lost, or Asya Mail ended before it was written down.
         let now = self.now(last_seen).await?.ok_or(GmailPostError::Gone)?;
         match now.named {
             Some(name) if name == text.internet_id => there(now.draft),

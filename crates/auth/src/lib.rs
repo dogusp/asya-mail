@@ -1,6 +1,6 @@
-//! Sign-in for my-mail: Microsoft accounts through the Microsoft identity platform (v2).
+//! Sign-in for asya-mail: Microsoft accounts through the Microsoft identity platform (v2).
 //!
-//! my-mail is a **public client**: it has no client secret and needs none. A sign-in is the OAuth
+//! Asya Mail is a **public client**: it has no client secret and needs none. A sign-in is the OAuth
 //! 2.0 authorisation code flow with PKCE (`S256`) and a loopback redirect (RFC 8252):
 //!
 //! 1. [`Authenticator::start_sign_in`] opens a listener on `127.0.0.1` (and `[::1]`) at a free
@@ -12,7 +12,7 @@
 //! 3. Microsoft sends the browser back to `http://localhost:<port>/?code=…&state=…`; the listener
 //!    takes that one answer, shows a small static page, and closes.
 //! 4. The code is redeemed at the token endpoint with the PKCE verifier; the ID token names the
-//!    account ([`AccountIdentity`], unique by its [`IdentityKey`](my_mail_model::IdentityKey):
+//!    account ([`AccountIdentity`], unique by its [`IdentityKey`](asya_mail_model::IdentityKey):
 //!    tenant and object id).
 //!
 //! The refresh token goes to the system's credential store ([`CredentialStore`]); a [`Session`] keeps the
@@ -21,8 +21,8 @@
 //! (`docs/DESIGN.md` §3.3).
 //!
 //! ```no_run
-//! use my_mail_auth::{AuthConfig, Authenticator, SignInRegistration, SignInRequest, Tenant};
-//! use my_mail_model::ClientId;
+//! use asya_mail_auth::{AuthConfig, Authenticator, SignInRegistration, SignInRequest, Tenant};
+//! use asya_mail_model::ClientId;
 //!
 //! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
 //! let client_id: ClientId = "00001111-aaaa-2222-bbbb-3333cccc4444".parse()?;
@@ -58,6 +58,7 @@ mod token;
 pub mod fuzzing;
 
 pub use account_secret::{AccountSecret, GoogleClientSecret};
+pub use asya_mail_web::RetryPolicy;
 pub use error::{AuthError, AuthErrorKind, Endpoint, ServerError};
 pub use ids::{
     AccountIdentity, InvalidId, OUR_CLIENT_ID, SignInRegistration, Tenant, TenantDomain,
@@ -68,7 +69,6 @@ pub use keyring::{
 };
 #[cfg(windows)]
 pub use keyring::{WhichSecrets, remove_all_secrets};
-pub use my_mail_web::RetryPolicy;
 pub use platform::{IMAP_PERMISSION, IdentityPlatform, SCOPES, is_granted};
 pub use secret::{AccessToken, RefreshToken};
 pub use session::{EXPIRY_MARGIN, RefreshTokenStore, Session};

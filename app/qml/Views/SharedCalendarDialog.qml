@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // "Open a shared calendar…" (DESIGN §3.27): whose calendar, and what comes of asking for it. The core (`SharedCalendar`) knows at
 // which step it is: the question (`form`), the permission in the browser (`waiting`), only busy times (`busy`) or no way in

@@ -1,14 +1,14 @@
-//! Messages of OpenPGP, opened as my-mail does it: by two real helpers without rights.
+//! Messages of OpenPGP, opened as Asya Mail does it: by two real helpers without rights.
 #![allow(clippy::unwrap_used, clippy::doc_markdown)]
 #![cfg(all(feature = "program", target_os = "linux"))]
 
 mod common;
 
+use asya_mail_seal::facts::PgpState;
+use asya_mail_seal::pgp::{Cipher, Lock, Message, Pick, PublicKeys};
+use asya_mail_seal::protocol::Why;
+use asya_mail_seal::{Error, Seals, Signers};
 use common::{Made, PASSPHRASE, Person, TEXT, locked, now, seal, seals, within};
-use my_mail_seal::facts::PgpState;
-use my_mail_seal::pgp::{Cipher, Lock, Message, Pick, PublicKeys};
-use my_mail_seal::protocol::Why;
-use my_mail_seal::{Error, Seals, Signers};
 use sequoia_openpgp::Profile;
 use sequoia_openpgp::cert::prelude::CipherSuite;
 
@@ -245,7 +245,7 @@ fn only_a_wrong_passphrase_is_told() {
         let bare = open(seals(), locked(&bare, PASSPHRASE)).await;
         assert!(matches!(bare, Error::Cannot(Why::Key)));
         // Without the program nothing is opened, and that is said.
-        for program in ["/nowhere/my-mail-seal", "/usr/bin/true"] {
+        for program in ["/nowhere/asya-mail-seal", "/usr/bin/true"] {
             let missing = open(Seals::at(program), pia.locked()).await;
             assert!(matches!(missing, Error::Unavailable(_)));
         }

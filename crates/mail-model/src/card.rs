@@ -135,7 +135,7 @@ pub enum ContactDay {
 
 macro_rules! card {
     ($($(#[$doc:meta])* $field:ident: $type:ty, $name:ident;)*) => {
-        /// What a contact says, as far as my-mail shows it. Text is cleaned for showing. `Debug` tells only which fields say
+        /// What a contact says, as far as Asya Mail shows it. Text is cleaned for showing. `Debug` tells only which fields say
         /// something.
         #[derive(Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
         pub struct ContactCard {
@@ -396,7 +396,7 @@ pub enum GroupMember {
     Contact(String),
     /// Somebody without a contact, by their address.
     Address(String),
-    /// Something my-mail does not know. It is kept.
+    /// Something Asya Mail does not know. It is kept.
     Unknown,
 }
 

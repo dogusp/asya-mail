@@ -1,4 +1,4 @@
-//! Starting a helper on Linux and macOS, where it takes its rights away itself. On macOS my-mail counts its processor
+//! Starting a helper on Linux and macOS, where it takes its rights away itself. On macOS Asya Mail counts its processor
 //! time as well, so `macos/child.rs` puts something around the process made here.
 
 use std::fs::File;

@@ -1,13 +1,13 @@
 //! Whether a message left, by what Sent shows, and that a stranger's twin is never taken for ours.
 
-use my_mail_model::{InternetId, Timestamp};
+use asya_mail_model::{InternetId, Timestamp};
 
 use super::common::{BARE, EVERYTHING, Parts, Trick, mail};
 use super::*;
 use crate::error::ErrorKind;
 
 const NAME: &str = "9b1f2c7de04a4d518a6e3f70c2b5d8e1@example.org";
-/// The date in the header, with the milliseconds my-mail knows and a header does not.
+/// The date in the header, with the milliseconds Asya Mail knows and a header does not.
 const WRITTEN: i64 = 1_798_099_200_250;
 const DATE: &str = "Thu, 24 Dec 2026 08:00:00 +0000";
 

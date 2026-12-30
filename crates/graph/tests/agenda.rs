@@ -4,9 +4,9 @@
 
 mod common;
 
+use asya_mail_graph::{ErrorKind, TimeSpan};
+use asya_mail_model::Timestamp;
 use common::{base, client};
-use my_mail_graph::{ErrorKind, TimeSpan};
-use my_mail_model::Timestamp;
 use serde_json::json;
 use wiremock::matchers::{method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};

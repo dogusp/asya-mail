@@ -5,8 +5,8 @@
 #   /packages  receives the .AppImage and its .zsync    VERSION, SOURCE_DATE_EPOCH  from build-packages.sh
 set -euo pipefail
 
-APP_ID=io.github.dogusp.my-mail
-app=$(mktemp -d)/my-mail.AppDir
+APP_ID=io.github.dogusp.asya-mail
+app=$(mktemp -d)/asya-mail.AppDir
 trap 'rm -rf "$(dirname "$app")"' EXIT
 
 mkdir -p "$app"
@@ -22,12 +22,12 @@ for library in /out/carried/lib/*; do
 done
 
 # Which package this copy came with (packaging/deb/build.sh).
-mkdir -p "$app/usr/share/my-mail"
-echo AppImage > "$app/usr/share/my-mail/package"
+mkdir -p "$app/usr/share/asya-mail"
+echo AppImage > "$app/usr/share/asya-mail/package"
 
-# The program itself, not a script that sets variables: those would reach every program my-mail starts.
+# The program itself, not a script that sets variables: those would reach every program Asya Mail starts.
 # Everything is found from the place of the files.
-ln -s usr/bin/my-mail "$app/AppRun"
+ln -s usr/bin/asya-mail "$app/AppRun"
 install -m644 "/src/packaging/flatpak/$APP_ID.desktop" "$app/$APP_ID.desktop"
 install -Dm644 "/src/packaging/flatpak/$APP_ID.desktop" -t "$app/usr/share/applications"
 install -Dm644 "/src/packaging/flatpak/$APP_ID.metainfo.xml" -t "$app/usr/share/metainfo"
@@ -47,7 +47,7 @@ find "$app" -exec touch --no-dereference --date="@$SOURCE_DATE_EPOCH" {} +
 # `~` has no place in the name of a download.
 name=asya-mail-${VERSION//\~/-}-x86_64.AppImage
 cd /packages
-# The address is for tools such as AppImageUpdate, which ask it when the user starts them. my-mail never does.
+# The address is for tools such as AppImageUpdate, which ask it when the user starts them. Asya Mail never does.
 ARCH=x86_64 /opt/appimagetool --no-appstream --comp zstd \
   --mksquashfs-opt -Xcompression-level --mksquashfs-opt 22 --mksquashfs-opt -b --mksquashfs-opt 1M \
   --runtime-file /opt/appimage-runtime \

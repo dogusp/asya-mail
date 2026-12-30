@@ -2,7 +2,7 @@
 //!
 //! A window manager lets a window take the focus when the user's last action was meant for it, and it
 //! knows that by the action's time. The click was on the desktop, not in our window, so Qt has only
-//! the time of the last key or click my-mail got itself, and the window would only blink in the
+//! the time of the last key or click Asya Mail got itself, and the window would only blink in the
 //! taskbar. The desktop gives the click's time in the notification's activation token, which on
 //! X11 is a startup notification id: `…_TIME<milliseconds>`. `_NET_ACTIVE_WINDOW` (EWMH) takes it.
 //! The connection is our own (x11rb), as in `compositing.rs`.

@@ -4,14 +4,14 @@
 //! invited to every occurrence gets a series without the others, in a mail of their own; who is uninvited is told alone; who gets nothing new gets no mail. A mail that says a time is new asks for the answer again, also in its
 //! calendar text.
 
-use jiff::Timestamp;
-use jiff::tz::TimeZone;
-use my_mail_compose::{Recipient, RecipientList, ThreadHeaders};
-use my_mail_ical::{
+use asya_mail_compose::{Recipient, RecipientList, ThreadHeaders};
+use asya_mail_ical::{
     Address, Answer, Attendee, AttendeeKind, Calendar, Differences, Event, InstanceId, Method,
     Role, Series, Status, Zones,
 };
-use my_mail_model::EmailAddress;
+use asya_mail_model::EmailAddress;
+use jiff::Timestamp;
+use jiff::tz::TimeZone;
 
 use crate::times::When;
 use crate::words::{self, Before, Meeting, Words};

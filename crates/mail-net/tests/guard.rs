@@ -2,9 +2,9 @@
 
 #![allow(clippy::unwrap_used)]
 
-use my_mail_net::{Host, NetError, PlainStream, Reach};
+use asya_mail_net::{Host, NetError, PlainStream, Reach};
 
-const PROBE: &str = "MY_MAIL_GUARD_PROBE";
+const PROBE: &str = "ASYA_MAIL_GUARD_PROBE";
 
 /// Whether this is the process that is to end.
 fn is_probe() -> bool {
@@ -15,7 +15,7 @@ fn ends(test: &str, whom: &str) {
     let output = std::process::Command::new(std::env::current_exe().unwrap())
         .args(["--exact", test])
         .env(PROBE, "1")
-        .env_remove("MY_MAIL_LIVE")
+        .env_remove("ASYA_MAIL_LIVE")
         .output()
         .unwrap();
     let error = String::from_utf8_lossy(&output.stderr);

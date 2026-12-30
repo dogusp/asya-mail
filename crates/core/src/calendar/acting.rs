@@ -4,21 +4,21 @@
 //! while a question is open, and a question nobody answers leaves nothing behind. All of it works beside the hub, as a server may have
 //! to be asked what a change takes from an event.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Answer, AttendeeKind, CalendarAbilities, CalendarId, CalendarRights, Clock,
     CutLosses, CutStart, Description, EventCall, EventDraft, EventId, EventNews, EventRecord,
     EventSeen, EventTime, EventWish, EventWork, Invitations, ItemChangeId, Kept, MoveCall,
     MoveLosses, MoveMails, MoveStart, NewItemKey, OccurrenceKey, OccurrenceTime, Online, Privacy,
     RemoteId, Reply, ShowAs, Telling, TellingChoice, Timestamp, WholeLosses, WholeStart,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{CalendarError, Calendars};
-use my_mail_sanitize::{Policy, sanitize};
-use my_mail_store::{
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{CalendarError, Calendars};
+use asya_mail_sanitize::{Policy, sanitize};
+use asya_mail_store::{
     EventSight, ItemCall, ItemState, NewItemChange, OpenEvent, Store, StoreError, ToldGuests,
     WaitingItem, Waits,
 };
-use my_mail_sync::{LOSES_SOMETHING, WHOLE_SERIES, WhyNot};
+use asya_mail_sync::{LOSES_SOMETHING, WHOLE_SERIES, WhyNot};
 
 use super::allowed::{Allowed, Deletes, Edits, Facts, Moves, NotNow, Times, allowed};
 use super::clients::Client;
@@ -468,7 +468,7 @@ pub(super) fn time_of(event: &EventRecord, wall: &Wall) -> OccurrenceTime {
         (EventTime::Timed { .. }, Some((start, end))) => OccurrenceTime::Timed(start, end),
         // On a floating clock it is at that hour wherever the user is.
         (EventTime::Timed { start, end }, None) => {
-            let at = |time: my_mail_model::LocalTime| {
+            let at = |time: asya_mail_model::LocalTime| {
                 let minutes = time.as_utc().unix_millis().div_euclid(60_000);
                 wall.moment(WallTime {
                     day: time.day(),
@@ -535,7 +535,7 @@ enum Plan {
 /// How many of these are people.
 fn invited(wish: &EventWish) -> usize {
     let people = wish.people.as_deref().unwrap_or_default();
-    let is_person = |one: &&my_mail_model::Invitee| one.kind != AttendeeKind::Resource;
+    let is_person = |one: &&asya_mail_model::Invitee| one.kind != AttendeeKind::Resource;
     people.iter().filter(is_person).count()
 }
 
@@ -831,7 +831,7 @@ impl<M: Mailbox> Desk<M> {
         if self.seen.as_ref().is_some_and(|seen| *seen != sight) {
             return Err(Stop::Other);
         }
-        let is_series = matches!(open.event.kind, my_mail_model::EventKind::Series(_));
+        let is_series = matches!(open.event.kind, asya_mail_model::EventKind::Series(_));
         let key = occurrence.or(open.event.key());
         Ok(Subject {
             calendar: self.calendar(open.calendar).await?,
@@ -877,7 +877,7 @@ impl<M: Mailbox> Desk<M> {
         }
         let asked = undecided.or_else(|| open(Invitations::Unknown));
         // Each server's mails go by what holds for its own account. That the others are told is said now for those the user was asked
-        // about, and that nobody is, for all of the move: the question doesn't say that my-mail would write for the other account too.
+        // about, and that nobody is, for all of the move: the question doesn't say that Asya Mail would write for the other account too.
         let tells = |(account, can): &(AccountId, Option<&CalendarAbilities>)| {
             let invitations = invites(*can);
             let choice = if servers.len() == 1 {
@@ -1462,7 +1462,7 @@ impl<M: Mailbox> Desk<M> {
         remote: &RemoteId,
     ) -> Result<CalendarHere, Stop> {
         let calendars = self.store.calendars().await?;
-        let is_it = |one: &&my_mail_store::ShownCalendar| {
+        let is_it = |one: &&asya_mail_store::ShownCalendar| {
             one.account == account && one.record.calendar.id == *remote
         };
         let id = calendars.iter().find(is_it).ok_or(Cannot::Gone)?.id;
@@ -1575,8 +1575,8 @@ impl<M: Mailbox> Desk<M> {
 
 #[cfg(test)]
 mod tests {
+    use asya_mail_model::{Day, LocalTime, PlaceName, Reminders, Subject};
     use jiff::tz::TimeZone;
-    use my_mail_model::{Day, LocalTime, PlaceName, Reminders, Subject};
 
     use super::super::telling::tests::meeting;
     use super::*;

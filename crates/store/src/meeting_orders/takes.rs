@@ -2,7 +2,7 @@
 //!
 //! The change itself is a row of `item_changes` like any other ([`EventWork::Take`]). `meeting_takes` has beside it which meeting it is,
 //! for the card of the mail, and the finished mail with the user's answer. **That mail is put into the outbox in the transaction that ends
-//! the change**, when the calendar's server leaves telling the organiser to my-mail: before it nothing is there to be sent, after it both
+//! the change**, when the calendar's server leaves telling the organiser to asya-mail: before it nothing is there to be sent, after it both
 //! are. It goes too when the calendar refuses the meeting for good, as people matter more than the entry. It goes neither when somebody
 //! changed the meeting meanwhile, so that the user answered another one, nor when nobody knows whether the server told the organiser.
 //!
@@ -16,7 +16,7 @@
 //!
 //! A row goes with its change: an answer that was taken back leaves nothing.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, DraftId, EventOutcome, EventWork, ItemChangeId, Telling, Timestamp, Told,
 };
 use rusqlite::{Row, params};
@@ -163,7 +163,7 @@ impl Store {
             .await
     }
 
-    /// Lets everything go that my-mail wanted to take over by itself and that can't be; how many. The user pressed nothing, and the mail is
+    /// Lets everything go that Asya Mail wanted to take over by itself and that can't be; how many. The user pressed nothing, and the mail is
     /// still there.
     ///
     /// # Errors
@@ -412,7 +412,7 @@ pub(crate) fn follow(
 const fn is_by_the_server(call: &ItemCall) -> bool {
     matches!(
         call,
-        ItemCall::Event(my_mail_model::EventCall {
+        ItemCall::Event(asya_mail_model::EventCall {
             work: EventWork::Answer { .. },
             ..
         })
@@ -472,7 +472,7 @@ pub(crate) fn doubt(db: Db<'_>, id: i64) -> Result<(), StoreError> {
     Ok(())
 }
 
-/// The same for all of `account` that were on their way when my-mail ended.
+/// The same for all of `account` that were on their way when Asya Mail ended.
 pub(crate) fn doubt_all(db: Db<'_>, account: AccountId) -> Result<(), StoreError> {
     db.run(
         "UPDATE meeting_takes SET is_doubted = 1 WHERE change_id IN \

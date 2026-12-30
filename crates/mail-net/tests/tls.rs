@@ -6,7 +6,7 @@ use std::net::{Ipv4Addr, SocketAddr};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_net::{
+use asya_mail_net::{
     Fingerprint, Host, NetError, PlainStream, Reach, SecureStream, TlsClient, Trust,
 };
 use rcgen::{BasicConstraints, CertificateParams, CertifiedIssuer, IsCa, KeyPair, date_time_ymd};

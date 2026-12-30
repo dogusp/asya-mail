@@ -1,10 +1,10 @@
 //! What is said of a series after it was cut, word for word as DESIGN has it. Today is Thursday 17 December 2026.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     AfterCut, Answer, ClaimedAddress, DisplayName, EventCall, EventId, EventSeen, EventWork,
     ItemCall, LostAnswer, NewItemKey, Telling, Told,
 };
-use my_mail_core::{Mailbox, Timestamp};
+use asya_mail_core::{Mailbox, Timestamp};
 
 use super::super::calendar_rows::tests::day;
 use super::super::mail_data::tests::account;
@@ -37,7 +37,11 @@ pub(crate) fn change(date: u8, parts: &[CutPart]) -> LostChange {
 pub(crate) fn after(id: i64, since: CutSince) -> After {
     let mut after = After {
         id,
-        account: account(my_mail_core::AccountKind::WorkOrSchool, "alex@example.com").id,
+        account: account(
+            asya_mail_core::AccountKind::WorkOrSchool,
+            "alex@example.com",
+        )
+        .id,
         event: EventId::from_raw(2),
         call: ItemCall::Event(EventCall {
             calendar: "1".parse().expect("an id"),
@@ -298,7 +302,7 @@ fn earlier_meetings_that_were_set_back_are_said_with_microsofts_name() {
         Some("“Design review”: Microsoft changed earlier meetings when the series ended.")
     );
 
-    // Of what Microsoft lets nobody call off there is nothing my-mail could do.
+    // Of what Microsoft lets nobody call off there is nothing Asya Mail could do.
     let face = said(SinceCut {
         came_back: vec![on(8), on(9)],
         ..SinceCut::default()

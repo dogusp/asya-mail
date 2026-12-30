@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_cms_envelope::{Attributes, Capabilities, Digest, Signature};
+use asya_mail_cms_envelope::{Attributes, Capabilities, Digest, Signature};
 use openssl::pkey::Id;
 
 use crate::{Certificate, Error, raw};
@@ -58,7 +58,7 @@ pub enum State {
     /// it can mean only that this system forbids them to its library (Fedora does with SHA-1). So look at
     /// [`Signer::digest`] first, and call such a signature too old, not altered.
     Wrong,
-    /// It was made with a hash or in a way that my-mail does not know. Nothing was computed.
+    /// It was made with a hash or in a way that Asya Mail does not know. Nothing was computed.
     Unsupported,
     /// The certificate it names is neither in the message nor among those that were given.
     NoCertificate,
@@ -74,7 +74,7 @@ pub struct Signer {
     pub certificate: Option<Certificate>,
     /// The kind of that key, and its length in bits.
     pub key: Option<(KeyKind, u32)>,
-    /// How the content was hashed, or `None` for a hash my-mail does not know; that is never [`State::Fits`].
+    /// How the content was hashed, or `None` for a hash Asya Mail does not know; that is never [`State::Fits`].
     pub digest: Option<Digest>,
     /// Whether the content itself was signed, without the time or anything else beside it. Mail programs do not do
     /// that, though they may. Then nothing says that it was signed as mail.
@@ -106,7 +106,7 @@ impl fmt::Debug for Checked {
 }
 
 /// Checks every signature of a message (CMS, BER or DER), each for itself. `known` are certificates that may be
-/// missing in it. It is read strictly in safe Rust first ([`my_mail_cms_envelope::Signed`]).
+/// missing in it. It is read strictly in safe Rust first ([`asya_mail_cms_envelope::Signed`]).
 ///
 /// # Errors
 /// [`Error::Damaged`] if it is no signed message, has no signature, or has the content in two places;

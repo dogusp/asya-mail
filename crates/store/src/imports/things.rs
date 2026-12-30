@@ -1,7 +1,7 @@
 //! The events and contacts of an import. What is to be made of each is a waiting change like any other of the user's
 //! (`calendars/changes.rs`), and the engines of calendars and contacts do it. Here is how far each thing is.
 //!
-//! - **A thing and its change are one transaction**, when the change is stored and when it is over. So however my-mail ends, nothing is asked
+//! - **A thing and its change are one transaction**, when the change is stored and when it is over. So however Asya Mail ends, nothing is asked
 //!   twice and nothing is forgotten: whoever stored the change has it, and its key makes it one call.
 //! - **A thing is made in steps.** An event out of a file can be a series with times that were called off or moved: each of these is a change
 //!   of its own, and is stored when the one before it is over. The core counts the steps, and makes the same ones from the same file.
@@ -11,7 +11,7 @@
 //! - **The calendar goes only when nothing of the user's is in it or on its way there** ([`Store::remove_import_target`]). They delete a
 //!   calendar with what waits in it themselves, and are asked first ([`Store::delete_calendar`]); here nobody was.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarCall, CalendarWork, ContactCall, ContactNews, ContactWork, EventNews,
     EventOutcome, FolderName, GroupKey, Kept, RemoteId, Timestamp,
 };
@@ -505,7 +505,7 @@ fn made_by(outcome: &ItemOutcome, before: Option<&RemoteId>) -> Option<Known> {
                 version: (stored.event.version.as_ref()).map(|own| own.as_str().to_owned()),
             })
         }),
-        ItemOutcome::Contact(my_mail_model::ContactOutcome::Done(saved)) => {
+        ItemOutcome::Contact(asya_mail_model::ContactOutcome::Done(saved)) => {
             saved.news.iter().find_map(|news| match news {
                 ContactNews::Contact(stored) => Some(Known {
                     id: stored.contact.id.clone(),
@@ -584,7 +584,7 @@ fn is_another_now(db: Db<'_>, call: &Call) -> Result<bool, StoreError> {
     if remote.as_deref() != Some(now.id.as_str()) {
         return Ok(false);
     }
-    // The text can differ by what my-mail keeps with it, and be of the same version.
+    // The text can differ by what Asya Mail keeps with it, and be of the same version.
     if version.is_some() && now.version.is_some() {
         return Ok(version != now.version);
     }
@@ -1593,7 +1593,7 @@ impl Store {
             let Some(number) = add_change(db, change)? else {
                 return Ok(false);
             };
-            // It may have been in use when this was tried before my-mail ended.
+            // It may have been in use when this was tried before Asya Mail ended.
             note_use(db, id, kind, false)?;
             let call = Call {
                 change: number,

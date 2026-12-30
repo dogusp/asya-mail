@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The month (DESIGN §3.27, §3.44): five or six weeks that fill the height. Under a day's number stand bars for what lasts all day
 // and a line for each event; in a narrow window marks take their place. The layout is the core's.

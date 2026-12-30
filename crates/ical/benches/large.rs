@@ -1,6 +1,6 @@
 //! Reading, counting out and writing 10,000 events and 10,000 contacts, and the rules that take longest.
 //!
-//! `cargo bench -p my-mail-ical --bench large`; the memory is shown on Linux only.
+//! `cargo bench -p asya-mail-ical --bench large`; the memory is shown on Linux only.
 
 #![expect(clippy::expect_used, reason = "a benchmark, not library code")]
 
@@ -8,8 +8,8 @@ use std::fmt::Write as _;
 use std::io::{self, Write as _};
 use std::time::Instant;
 
+use asya_mail_ical::{Calendar, Contact, Window, zone_named};
 use jiff::tz::TimeZone;
-use my_mail_ical::{Calendar, Contact, Window, zone_named};
 
 const MANY: usize = 10_000;
 

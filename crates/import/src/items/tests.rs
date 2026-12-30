@@ -1,9 +1,9 @@
 use std::io::Write as _;
 use std::path::Path;
 
+use asya_mail_ical::{Address, Event, Trigger};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_ical::{Address, Event, Trigger};
 use proptest::prelude::*;
 
 use super::index::Index;
@@ -522,7 +522,7 @@ proptest! {
             let Item::Event { calendar, .. } = read(&mut shelf, at).unwrap() else {
                 panic!("a contact");
             };
-            let events = |series: &my_mail_ical::Series| {
+            let events = |series: &asya_mail_ical::Series| {
                 series.events().map(|event| (event.uid(), event.start())).collect::<Vec<_>>()
             };
             prop_assert_eq!(events(&calendar.series[0]), events(series));

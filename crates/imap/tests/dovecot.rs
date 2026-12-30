@@ -14,23 +14,23 @@ mod common;
 
 use std::time::Duration;
 
-use common::{named, uids};
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Connection, Content, ErrorKind, Feature, Flag, FolderCheck, FolderRef, Greeted,
     IdleEnd, IdlePeriod, ImapError, ImapServer, KnownFolder, NewMessage, Query, Role, Security,
     SyncLevel, Term, UidSet,
 };
-use my_mail_net::{Credential, Host, NetError, TlsClient, Trust};
+use asya_mail_net::{Credential, Host, NetError, TlsClient, Trust};
+use common::{named, uids};
 
 const ANN: &str = "ann@example.org";
 
 async fn connect() -> Connection {
     assert_eq!(
-        std::env::var("MY_MAIL_SERVERS").as_deref(),
+        std::env::var("ASYA_MAIL_SERVERS").as_deref(),
         Ok("1"),
         "run tests/dovecot/run.sh"
     );
-    let port = std::env::var("MY_MAIL_DOVECOT_PORT").map_or(31_993, |port| port.parse().unwrap());
+    let port = std::env::var("ASYA_MAIL_DOVECOT_PORT").map_or(31_993, |port| port.parse().unwrap());
     let host = Host::new("127.0.0.1").unwrap();
     let mut server = ImapServer::new(host, port, Security::Implicit);
     let tls = TlsClient::load().await.unwrap();
@@ -70,7 +70,7 @@ async fn check(
     connection: &mut Connection,
     folder: &str,
     known: Option<(&KnownFolder<'_>, SyncLevel)>,
-) -> my_mail_imap::FolderChanges {
+) -> asya_mail_imap::FolderChanges {
     let name = named(folder);
     let open = connection.open(&name).await.unwrap().clone();
     let none = UidSet::new();
@@ -98,7 +98,7 @@ async fn check(
 #[ignore = "needs a Dovecot on this computer: tests/dovecot/run.sh"]
 #[allow(clippy::too_many_lines, reason = "one story, each step on the last")]
 async fn a_mailbox_from_the_first_folder_to_the_last_message() {
-    let configuration = std::env::var("MY_MAIL_DOVECOT").unwrap_or_default();
+    let configuration = std::env::var("ASYA_MAIL_DOVECOT").unwrap_or_default();
     let mut connection = connect().await;
     let level = match configuration.as_str() {
         "no-qresync" => SyncLevel::CondStore,
@@ -349,7 +349,7 @@ async fn the_server_is_the_one_that_was_asked_for() {
         Feature::UidPlus,
     ]
     .map(|feature| connection.can(feature));
-    let wanted = match std::env::var("MY_MAIL_DOVECOT").unwrap().as_str() {
+    let wanted = match std::env::var("ASYA_MAIL_DOVECOT").unwrap().as_str() {
         "everything" => [true; 4],
         "no-qresync" => [false, true, true, true],
         "no-condstore" => [false, false, false, true],

@@ -1,12 +1,12 @@
 //! Live tests of actions, drafts, sending, attachments and settings against the real Microsoft
 //! Graph with the test accounts (the `testing` skill). `#[ignore]`d, and run only with
-//! `MY_MAIL_LIVE=1`:
+//! `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live_write -- --ignored --test-threads=1
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live_write -- --ignored --test-threads=1
 //! ```
 //!
-//! Mail goes only from a test account to itself. Everything is named `my-mail live test …` and
+//! Mail goes only from a test account to itself. Everything is named `asya-mail live test …` and
 //! deleted for good at the end; what a crashed run left is deleted first. The automatic replies are
 //! set to what they were.
 
@@ -23,16 +23,16 @@ use std::future::pending;
 use std::io::Cursor;
 use std::time::{Duration, Instant};
 
-use live_support::{Live, PREFIX, Raw, client, live, session, unique};
-use my_mail_auth::LiveTestSlot;
-use my_mail_graph::{
+use asya_mail_auth::LiveTestSlot;
+use asya_mail_graph::{
     ActionOutcome, AnswerKind, AttachmentUpload, AutomaticReplies, AutomaticRepliesChange,
     BodyContent, CategoryColor, Draft, DraftKey, Erased, ErrorKind, FlagChange, FolderId,
     GraphClient, Importance, Inference, Mailbox, MessageAction, MessageId, MessageRecord,
     NewAttachment, OutsideAudience, ReplyPeriod, SEND_PATIENCE, SendState, WallTime,
     WellKnownFolder,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use live_support::{Live, PREFIX, Raw, client, live, session, unique};
 use serde_json::json;
 
 fn draft(subject: &str, to: Vec<Mailbox>) -> Draft {
@@ -339,13 +339,13 @@ async fn writing(slot: LiveTestSlot) {
     let subject = unique();
     let mut text = draft(&subject, vec![myself]);
     let id = graph.create_draft(&key(), &text).await.unwrap().message.id;
-    text.body = BodyContent::Html("<p>Changed. <img src=\"cid:dot@my-mail\"></p>".into());
+    text.body = BodyContent::Html("<p>Changed. <img src=\"cid:dot@asya-mail\"></p>".into());
     graph.update_draft(&id, &text).await.unwrap();
 
     let large = 3_500_000;
     for (name, size, content_id) in [
         ("small.txt", 10, None),
-        ("dot.png", 20, Some("dot@my-mail".to_owned())),
+        ("dot.png", 20, Some("dot@asya-mail".to_owned())),
         ("large.bin", large, None),
     ] {
         let mut upload = AttachmentUpload::new(
@@ -467,7 +467,7 @@ async fn settings(slot: LiveTestSlot) {
 
     let sender = Mailbox {
         name: PREFIX.into(),
-        address: "my-mail-live-test@example.com".into(),
+        address: "asya-mail-live-test@example.com".into(),
     };
     let first = graph
         .set_sender_inference(&sender, Inference::Other)
@@ -552,7 +552,7 @@ async fn settings(slot: LiveTestSlot) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_actions_work() {
     if live() {
         actions(LiveTestSlot::Work).await;
@@ -560,7 +560,7 @@ async fn live_actions_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_actions_personal() {
     if live() {
         actions(LiveTestSlot::Personal).await;
@@ -568,7 +568,7 @@ async fn live_actions_personal() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_writing_work() {
     if live() {
         writing(LiveTestSlot::Work).await;
@@ -576,7 +576,7 @@ async fn live_writing_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_writing_personal() {
     if live() {
         writing(LiveTestSlot::Personal).await;
@@ -584,7 +584,7 @@ async fn live_writing_personal() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_settings_work() {
     if live() {
         settings(LiveTestSlot::Work).await;
@@ -592,7 +592,7 @@ async fn live_settings_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_settings_personal() {
     if live() {
         settings(LiveTestSlot::Personal).await;

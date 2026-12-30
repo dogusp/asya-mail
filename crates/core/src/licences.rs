@@ -1,7 +1,7 @@
-//! The licences of my-mail and of everything it is made with, for the page that shows them. The packages
+//! The licences of Asya Mail and of everything it is made with, for the page that shows them. The packages
 //! are listed by the build script (`build.rs`).
 
-/// Something my-mail is made with, and its licence.
+/// Something Asya Mail is made with, and its licence.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Licence {
     /// Its name.
@@ -16,7 +16,7 @@ pub struct Licence {
 
 const FONTS: &str = include_str!("../../../app/resources/fonts/LICENCE.txt");
 
-/// What is not a Rust package; my-mail itself is the first.
+/// What is not a Rust package; Asya Mail itself is the first.
 const OTHERS: &[Licence] = &[
     Licence {
         name: "Asya Mail",
@@ -130,7 +130,7 @@ static ALL: [Licence; OTHERS.len() + PACKAGES.len()] = {
     all
 };
 
-/// my-mail's own licence, then those of everything it is made with.
+/// Asya Mail's own licence, then those of everything it is made with.
 #[must_use]
 pub fn licences() -> &'static [Licence] {
     &ALL
@@ -160,7 +160,7 @@ mod tests {
         );
         assert!(of("cxx-qt").unwrap().text.contains("KDAB"));
         assert!(of("rusqlite").is_some_and(|own| !own.version.is_empty()));
-        // What the programs beside my-mail are made with.
+        // What the programs beside Asya Mail are made with.
         assert!(
             of("sequoia-openpgp")
                 .unwrap()
@@ -193,7 +193,7 @@ mod tests {
         // Only what this system's build has.
         assert_eq!(of("landlock").is_some(), cfg!(target_os = "linux"));
         // Neither the tests' tools, nor what runs in the compiler, nor our own crates.
-        for not_linked in ["wiremock", "proptest", "serde_derive", "my-mail-store"] {
+        for not_linked in ["wiremock", "proptest", "serde_derive", "asya-mail-store"] {
             assert_eq!(of(not_linked), None);
         }
     }

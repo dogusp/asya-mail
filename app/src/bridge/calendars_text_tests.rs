@@ -1,12 +1,12 @@
 //! The words about the calendars themselves. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::Subject;
-use my_mail_core::calendar::{Asks, CalendarContents, EventId, ItemChangeId, ToldGuests};
+use asya_mail_core::Subject;
+use asya_mail_core::calendar::{Asks, CalendarContents, EventId, ItemChangeId, ToldGuests};
 
 use super::super::calendar_rows::tests::day;
 use super::super::when::tests::{NOW, calendar};
 use super::*;
-use my_mail_core::{AccountId, Timestamp};
+use asya_mail_core::{AccountId, Timestamp};
 
 const MINUTE: i64 = 60_000;
 

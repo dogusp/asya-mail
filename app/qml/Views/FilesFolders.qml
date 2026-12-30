@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The folders of a file or of an account with their check boxes and numbers, and its calendars and contacts below them (DESIGN §3.43). The list is one stop: `Up`, `Down`, `Home` and `End` go through it,
 // `Space` and `Enter` check, typing goes to a folder. The core decides what a check takes along (`MailFiles.want`).

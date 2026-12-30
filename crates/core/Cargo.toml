@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-core"
-description = "The core of my-mail: the facade the interface talks to, commands in and events out."
+name = "asya-mail-core"
+description = "The core of asya-mail: the facade the interface talks to, commands in and events out."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,61 +13,61 @@ publish.workspace = true
 base64.workspace = true
 futures-util.workspace = true
 # Sign-in, token refresh and the keyring.
-my-mail-auth.workspace = true
+asya-mail-auth.workspace = true
 # Certificates of one's own, read without the helper.
-my-mail-cms-envelope.workspace = true
+asya-mail-cms-envelope.workspace = true
 # Passphrases in memory that is locked and wiped.
-my-mail-confine.workspace = true
+asya-mail-confine.workspace = true
 # Mail being written: drafts, recipients, quotes, signatures, and what may be sent.
-my-mail-compose.workspace = true
+asya-mail-compose.workspace = true
 # From an address to its servers, and whether they let the user in.
-my-mail-discover.workspace = true
+asya-mail-discover.workspace = true
 # Old mail in files, as one kind of source.
-my-mail-import.workspace = true
+asya-mail-import.workspace = true
 # The layers of signed and encrypted mail.
-my-mail-layers.workspace = true
+asya-mail-layers.workspace = true
 # Looks for somebody's key, only when the user presses for it.
-my-mail-key-lookup.workspace = true
+asya-mail-key-lookup.workspace = true
 # The mailbox at a mail server: its connections and what they sign in with.
-my-mail-imap.workspace = true
+asya-mail-imap.workspace = true
 # A mail as it leaves: written whole on this computer.
-my-mail-mime.workspace = true
+asya-mail-mime.workspace = true
 # Which certificate the user trusts.
-my-mail-net.workspace = true
+asya-mail-net.workspace = true
 # The plain types: accounts, identities, addresses.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # Invitations that come by mail: what they say, and the mails that answer them.
-my-mail-ical.workspace = true
-my-mail-meeting-mail.workspace = true
+asya-mail-ical.workspace = true
+asya-mail-meeting-mail.workspace = true
 # The pictures inside a message, recognised by their bytes before the interface gets them.
-my-mail-pictures.workspace = true
+asya-mail-pictures.workspace = true
 # Message bodies made safe to show.
-my-mail-sanitize.workspace = true
+asya-mail-sanitize.workspace = true
 # The helper that opens, signs and encrypts. Only `keys/locksmith.rs` starts it.
-my-mail-seal.workspace = true
+asya-mail-seal.workspace = true
 # What is typed in the search box, and the same for the server's search.
-my-mail-search.workspace = true
+asya-mail-search.workspace = true
 # The local database: the accounts, and a removal waiting for its undo window.
-my-mail-store.workspace = true
+asya-mail-store.workspace = true
 # Microsoft Graph's client, which the accounts' token services give access tokens.
-my-mail-graph.workspace = true
+asya-mail-graph.workspace = true
 # Google's sign-in and the Gmail API, with the user's own client; and which permissions Google's calendar and contacts need.
-my-mail-gmail.workspace = true
-my-mail-google.workspace = true
+asya-mail-gmail.workspace = true
+asya-mail-google.workspace = true
 # Finding calendars and contacts beside a mail server, and signing in to them.
-my-mail-dav.workspace = true
+asya-mail-dav.workspace = true
 # The mailbox of an account, whoever keeps it.
-my-mail-provider.workspace = true
+asya-mail-provider.workspace = true
 # Where the mails of an account at a mail server leave.
-my-mail-smtp.workspace = true
+asya-mail-smtp.workspace = true
 # Folders, private files, and what Windows and macOS do by themselves.
-my-mail-system.workspace = true
+asya-mail-system.workspace = true
 # One sync engine per account.
-my-mail-sync.workspace = true
+asya-mail-sync.workspace = true
 # Certificates in a file, as text or as they are.
-my-mail-trust.workspace = true
+asya-mail-trust.workspace = true
 # When a day starts where the user is, for meetings of whole days: the system's time zone and its
-# database, in pure Rust (Unlicense or MIT; the same version as my-mail-search). Windows has no database, so there one is built in.
+# database, in pure Rust (Unlicense or MIT; the same version as asya-mail-search). Windows has no database, so there one is built in.
 jiff = { version = "1.1.1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo", "tz-fat", "tzdb-bundle-platform"] }
 # Passwords on their way from the field to the keyring.
 secrecy.workspace = true
@@ -93,18 +93,18 @@ signal-hook.workspace = true
 # (Apache-2.0, Apache-2.0 with LLVM exception or MIT; already built for tempfile and others).
 rustix = { workspace = true, features = ["event", "time"] }
 # The freedesktop portals (light/dark, links, files, network, notifications). Pure Rust, runs on the core's Tokio runtime,
-# no C library. `service`: `org.freedesktop.Application`, by which a second start of my-mail reaches the running one.
+# no C library. `service`: `org.freedesktop.Application`, by which a second start of Asya Mail reaches the running one.
 zbus = { workspace = true, features = ["tokio", "proxy", "service"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
-# The socket at which another start of my-mail reaches the running one.
+# The socket at which another start of Asya Mail reaches the running one.
 tokio = { workspace = true, features = ["net"] }
 
 [features]
 # Tests of the whole application: Google and the servers of calendars and contacts can be made-up ones on this computer. No build
 # that is shipped has it.
-test-endpoints = ["my-mail-dav/test-endpoints", "my-mail-gmail/test-endpoints", "my-mail-google/test-endpoints"]
-# Tests with the real helper: `MY_MAIL_SEAL` names the program `my-mail-seal` at build time. Without it they don't compile.
+test-endpoints = ["asya-mail-dav/test-endpoints", "asya-mail-gmail/test-endpoints", "asya-mail-google/test-endpoints"]
+# Tests with the real helper: `ASYA_MAIL_SEAL` names the program `asya-mail-seal` at build time. Without it they don't compile.
 real-helper = []
 
 [build-dependencies]
@@ -116,23 +116,23 @@ workspace = true
 
 [dev-dependencies]
 # The tests' identity platform is a fake one on this computer, which auth accepts only with this.
-my-mail-auth = { workspace = true, features = ["test-endpoints"] }
+asya-mail-auth = { workspace = true, features = ["test-endpoints"] }
 # The tests' internet: a name server, a web server and mail servers on this computer, with certificates of their own.
-my-mail-discover = { workspace = true, features = ["test-endpoints"] }
+asya-mail-discover = { workspace = true, features = ["test-endpoints"] }
 # A test never asks a real server for a key.
-my-mail-key-lookup = { workspace = true, features = ["test-endpoints"] }
+asya-mail-key-lookup = { workspace = true, features = ["test-endpoints"] }
 rcgen = "0.14.12"
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12"] }
 # Every other client that can reach a server: in a test build only one on this computer (`tests/guard.rs`).
-my-mail-dav = { workspace = true, features = ["test-endpoints"] }
-my-mail-gmail = { workspace = true, features = ["test-endpoints"] }
-my-mail-google = { workspace = true, features = ["test-endpoints"] }
-my-mail-pictures = { workspace = true, features = ["test-endpoints"] }
-my-mail-imap = { workspace = true, features = ["test-endpoints"] }
+asya-mail-dav = { workspace = true, features = ["test-endpoints"] }
+asya-mail-gmail = { workspace = true, features = ["test-endpoints"] }
+asya-mail-google = { workspace = true, features = ["test-endpoints"] }
+asya-mail-pictures = { workspace = true, features = ["test-endpoints"] }
+asya-mail-imap = { workspace = true, features = ["test-endpoints"] }
 # The post office of the writing tests: an outgoing server in front of a mailbox.
-my-mail-smtp = { workspace = true, features = ["test-endpoints"] }
+asya-mail-smtp = { workspace = true, features = ["test-endpoints"] }
 # The same for the tests' Microsoft Graph.
-my-mail-graph = { workspace = true, features = ["test-endpoints"] }
+asya-mail-graph = { workspace = true, features = ["test-endpoints"] }
 proptest.workspace = true
 # A database of an earlier version is kept packed. The crates that read archives bring it in already.
 flate2 = "1.1.11"

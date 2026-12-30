@@ -1,4 +1,4 @@
-use my_mail_model::{FolderRole, ListScope, MailAction, Place, RemoteFolder};
+use asya_mail_model::{FolderRole, ListScope, MailAction, Place, RemoteFolder};
 
 use super::*;
 use crate::actions::{act, mark_all_read, queue, transaction};
@@ -393,7 +393,7 @@ fn what_the_user_deleted_for_good_is_not_missed() {
     assert_eq!(bench.work(), None);
 }
 
-/// At Gmail over IMAP it goes into the bin first, and out of it then. That it left its folder says no more than that my-mail began.
+/// At Gmail over IMAP it goes into the bin first, and out of it then. That it left its folder says no more than that Asya Mail began.
 #[test]
 fn a_deletion_that_was_begun_is_not_ended_by_a_page() {
     let mut bench = Bench::new();

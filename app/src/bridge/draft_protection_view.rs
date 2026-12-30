@@ -2,8 +2,8 @@
 //! and what stands above the quote of an encrypted message. Plain Rust, tested without Qt; what is so is the core's
 //! ([`WritingProtection`]), and is kept with the mail (`writing_desk.rs`).
 
-use my_mail_core::keys::KeyOver;
-use my_mail_core::writing::{
+use asya_mail_core::keys::KeyOver;
+use asya_mail_core::writing::{
     MailProtection, NewKey, OwnKeyTrouble, ProtectionBar, QuoteNotice, Recipient, WritingProtection,
 };
 

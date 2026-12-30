@@ -1,4 +1,4 @@
-//! `NSMenu`. **Not tried yet**: it compiles, and never ran.
+//! `NSMenu`.
 
 // Actions are named to AppKit by selectors, and a class of our own is what it calls back.
 #![allow(unsafe_code)]
@@ -60,7 +60,7 @@ define_class!(
     // SAFETY: NSObject asks nothing of its subclasses, and the class has no `Drop` of its own.
     #[unsafe(super(NSObject))]
     #[thread_kind = MainThreadOnly]
-    #[name = "MyMailMenuBar"]
+    #[name = "AsyaMailMenuBar"]
     #[ivars = Parts]
     /// The bar: what its menus ask and tell.
     struct Bar;

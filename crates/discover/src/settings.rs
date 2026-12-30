@@ -3,10 +3,10 @@
 
 use std::fmt;
 
-use my_mail_imap::ImapServer;
-pub use my_mail_model::{Encryption, Origin};
-use my_mail_net::{Host, Reach, Trust};
-use my_mail_smtp as smtp;
+use asya_mail_imap::ImapServer;
+pub use asya_mail_model::{Encryption, Origin};
+use asya_mail_net::{Host, Reach, Trust};
+use asya_mail_smtp as smtp;
 
 use crate::address::{Domain, same_domain, split_host};
 use crate::provider::Provider;
@@ -106,7 +106,7 @@ pub struct Settings {
     pub(crate) turn_on: Option<&'static str>,
 }
 
-/// Settings a password may be typed for: my-mail knows the servers, the user typed them, or the user
+/// Settings a password may be typed for: Asya Mail knows the servers, the user typed them, or the user
 /// confirmed them. [`Discoverer::sign_in`](crate::Discoverer::sign_in) takes nothing else.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Ready(Settings);
@@ -208,7 +208,7 @@ impl Settings {
         self
     }
 
-    /// The provider my-mail knows more about: its kind of sign-in, its help, its oddities.
+    /// The provider Asya Mail knows more about: its kind of sign-in, its help, its oddities.
     #[must_use]
     pub fn provider(&self) -> Option<Provider> {
         self.provider
@@ -319,8 +319,8 @@ impl Settings {
 
     pub(crate) fn as_imap(&self, server: &Server) -> ImapServer {
         let security = match server.way.encryption {
-            Encryption::Tls => my_mail_imap::Security::Implicit,
-            Encryption::StartTls => my_mail_imap::Security::StartTls,
+            Encryption::Tls => asya_mail_imap::Security::Implicit,
+            Encryption::StartTls => asya_mail_imap::Security::StartTls,
         };
         let mut target = ImapServer::new(server.host.clone(), server.way.port, security);
         target.reach = self.reach();
@@ -341,7 +341,7 @@ impl Settings {
         }
     }
 
-    /// What has to be confirmed before a password is typed. `None` for what my-mail knows or the
+    /// What has to be confirmed before a password is typed. `None` for what Asya Mail knows or the
     /// user typed, and for Google, whose own card says where the password goes.
     #[must_use]
     pub fn to_confirm(&self, own: &Domain) -> Option<Confirm> {

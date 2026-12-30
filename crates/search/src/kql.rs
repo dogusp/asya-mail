@@ -18,10 +18,10 @@
 //!
 //! A `$search` gives at most 1000 messages, sorted by when they were sent.
 
+use asya_mail_model::{Timestamp, is_default_ignorable};
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
 use jiff::{Timestamp as Instant, ToSpan as _};
-use my_mail_model::{Timestamp, is_default_ignorable};
 
 use crate::dates::Calendar;
 use crate::local::{Places, Reason, Unexpressed, time_of};

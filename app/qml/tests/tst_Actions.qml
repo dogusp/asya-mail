@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The actions of M4 (DESIGN §3.12): menus, quick actions, the selection, renaming, dragging, the

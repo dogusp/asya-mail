@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One row of the results (DESIGN §3.16), with the heading that stands over it, if one does: a person
 // with "Mail from Mara", or a message as in the list with the folder it is in after its time. The

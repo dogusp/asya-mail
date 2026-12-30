@@ -9,11 +9,11 @@
 use std::collections::HashSet;
 use std::time::Duration;
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Connection, FolderRef, ImapError, MailboxName, MessageRecord, NewPlace, Query, Role,
     Term, Uid, UidSet, UidValidity,
 };
-use my_mail_model::{CategoryName, Day, ServerId};
+use asya_mail_model::{CategoryName, Day, ServerId};
 
 use super::putting::records;
 use super::{ImapMailbox, validity_of};

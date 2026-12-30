@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-import"
+name = "asya-mail-import"
 description = "Old mail in files (.pst, .mbox, .eml, and what Thunderbird, Google Takeout and Apple Mail save), as one kind of source."
 version.workspace = true
 edition.workspace = true
@@ -10,18 +10,18 @@ publish.workspace = true
 
 [dependencies]
 # The number of a message (`Message-ID`).
-my-mail-compose.workspace = true
+asya-mail-compose.workspace = true
 # Calendars and contacts.
-my-mail-ical.workspace = true
+asya-mail-ical.workspace = true
 # How the process that reads Outlook files can fail.
-my-mail-confine.workspace = true
+asya-mail-confine.workspace = true
 # mbox files, line ends and the header of a message.
-my-mail-mime.workspace = true
-my-mail-model.workspace = true
-# The words for what is in an Outlook file. It is read by the process of `my-mail-pst-helper`, not here.
-my-mail-pst.workspace = true
-my-mail-pst-helper.workspace = true
-# Two folder names that look the same are told apart as `my-mail-model` does it.
+asya-mail-mime.workspace = true
+asya-mail-model.workspace = true
+# The words for what is in an Outlook file. It is read by the process of `asya-mail-pst-helper`, not here.
+asya-mail-pst.workspace = true
+asya-mail-pst-helper.workspace = true
+# Two folder names that look the same are told apart as `asya-mail-model` does it.
 icu_normalizer = { version = "2.4.0", default-features = false, features = ["compiled_data"] }
 # The ends of lines in files of many GB: everything that is read is looked through for signs of damage.
 memchr = "2.8.4"
@@ -40,10 +40,10 @@ libc.workspace = true
 
 [features]
 # Builds the program of the tests that reads Outlook files, and shows the fuzz targets what they need. Not for the app.
-test-helpers = ["my-mail-pst-helper/fuzzing"]
+test-helpers = ["asya-mail-pst-helper/fuzzing"]
 
 [dev-dependencies]
-my-mail-import = { path = ".", features = ["test-helpers"] }
+asya-mail-import = { path = ".", features = ["test-helpers"] }
 # For the Outlook files the tests of the reader make.
 miniz_oxide = { version = "0.9.1", default-features = false, features = ["with-alloc"] }
 proptest.workspace = true
@@ -51,7 +51,7 @@ serde_json.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 
-# `my-mail-pst` for the tests: a test can only start programs of its own package.
+# `asya-mail-pst` for the tests: a test can only start programs of its own package.
 [[bin]]
 name = "import-test-pst"
 path = "tests/helpers/pst.rs"
@@ -67,7 +67,7 @@ required-features = ["test-helpers"]
 test = false
 doc = false
 
-# An mbox file of several GB (`cargo bench -p my-mail-import --bench large`), with the standard library only.
+# An mbox file of several GB (`cargo bench -p asya-mail-import --bench large`), with the standard library only.
 [[bench]]
 name = "large"
 harness = false

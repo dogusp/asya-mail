@@ -2,13 +2,13 @@
 # Tries packaging/bundle/check-signatures.sh: a package as the distribution signed it passes; the same without
 # its signature, changed, signed by someone else, under another name or not there is refused.
 #
-#   packaging/tests/signatures.sh       (after build-packages.sh, whose image my-mail-packages-bundle it uses)
+#   packaging/tests/signatures.sh       (after build-packages.sh, whose image asya-mail-packages-bundle it uses)
 set -euo pipefail
 
 if [[ ${1:-} != --inside ]]; then
   packaging=$(cd "$(dirname "$0")/.." && pwd)
   engine=${CONTAINER_ENGINE:-$(command -v podman || command -v docker)}
-  exec "$engine" run --rm --security-opt label=disable -v "$packaging:/packaging:ro" my-mail-packages-bundle \
+  exec "$engine" run --rm --security-opt label=disable -v "$packaging:/packaging:ro" asya-mail-packages-bundle \
     bash /packaging/tests/signatures.sh --inside
 fi
 

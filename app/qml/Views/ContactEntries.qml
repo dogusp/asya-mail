@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The addresses, numbers or websites of a contact being written (DESIGN §3.37): a line each with its kind and a × to take it away, and
 // the way to one more, or why there is none.

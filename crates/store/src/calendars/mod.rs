@@ -70,7 +70,7 @@ pub(crate) use working::WORKING;
 
 pub(crate) use search::{events_with, index_missing, tidy};
 
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 
 use crate::StoreError;
 use crate::db::Db;

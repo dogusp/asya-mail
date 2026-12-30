@@ -14,7 +14,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use my_mail_net::{Credential, Host, ServerText};
+use asya_mail_net::{Credential, Host, ServerText};
 use reqwest::Method;
 use reqwest::header::{AUTHORIZATION, HeaderValue, LOCATION};
 use secrecy::ExposeSecret as _;
@@ -160,7 +160,7 @@ impl Dav {
         &self.inner.service
     }
 
-    /// Another password or a renewed token. Only this makes my-mail try again after [`DavError::SignInRefused`]; one
+    /// Another password or a renewed token. Only this makes Asya Mail try again after [`DavError::SignInRefused`]; one
     /// that was refused must not be given again.
     pub fn replace_credential(&self, credential: Credential) {
         let mut sign_in = lock(&self.inner.sign_in);

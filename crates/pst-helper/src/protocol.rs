@@ -1,4 +1,4 @@
-//! What my-mail asks the program that reads the file, and what that answers.
+//! What Asya Mail asks the program that reads the file, and what that answers.
 //!
 //! Every question has its own answers, in a fixed order that `check.rs` knows. What can be long comes in several
 //! answers, so that none is larger than the channel takes.
@@ -6,8 +6,8 @@
 use std::fmt;
 use std::io;
 
-use my_mail_confine::Secret;
-use my_mail_pst::{Folder, FolderId, ItemKind, LeftOut, Loss, MessageError, MessageId, PstError};
+use asya_mail_confine::Secret;
+use asya_mail_pst::{Folder, FolderId, ItemKind, LeftOut, Loss, MessageError, MessageId, PstError};
 use serde::{Deserialize, Serialize};
 
 /// The most messages of a folder in one answer.
@@ -195,7 +195,7 @@ impl From<&PstError> for NotRead {
             PstError::TooMuchWork => Self::TooMuchWork,
             PstError::NoFolders => Self::NoFolders,
             PstError::Read(error) => Self::Read(error.into()),
-            // `Unknown`, and what is new: a file my-mail does not know its way in.
+            // `Unknown`, and what is new: a file Asya Mail does not know its way in.
             _ => Self::Unknown,
         }
     }
@@ -220,7 +220,7 @@ impl From<NotRead> for PstError {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[allow(missing_docs)] // They are those of `MessageError`.
 pub enum NotWritten {
-    Damaged(my_mail_pst::Damage),
+    Damaged(asya_mail_pst::Damage),
     NotMail(ItemKind),
     NoItem(ItemKind),
     TooLarge,
@@ -262,7 +262,7 @@ impl From<NotWritten> for MessageError {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_pst::Damage;
+    use asya_mail_pst::Damage;
 
     use super::*;
 

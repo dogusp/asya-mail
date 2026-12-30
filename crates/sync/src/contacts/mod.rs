@@ -1,7 +1,7 @@
 //! Keeps the contacts of an account current, and sends its server what the user changed in them.
 //!
 //! One [`ContactEngine`] runs per account, beside the ones for its mail and its calendars. It reads the address books through the
-//! account's client ([`my_mail_provider::contacts::Contacts`]) into the store; the views are read from there, and the engine's
+//! account's client ([`asya_mail_provider::contacts::Contacts`]) into the store; the views are read from there, and the engine's
 //! [`ContactNotice`]s say when.
 //!
 //! - what is done next, when, and how things stand is the calendars' plan (`crate::calendars::plan`): an address book is a calendar with
@@ -19,8 +19,8 @@ mod engine;
 
 pub use engine::{ContactEngine, ContactNotices, ContactParts};
 
-use my_mail_model::ItemChangeId;
-use my_mail_store::ItemEnd;
+use asya_mail_model::ItemChangeId;
+use asya_mail_store::ItemEnd;
 
 use crate::calendars::CalendarStatus;
 

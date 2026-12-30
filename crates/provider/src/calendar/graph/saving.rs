@@ -2,12 +2,14 @@
 
 use std::collections::HashSet;
 
-use my_mail_graph::{
+use asya_mail_graph::{
     AccessTokens, CalendarPlace, EventId, EventIdsPage, EventKind as Kind, EventRecord as Record,
     EventsPage, GraphError, Importance, NextLink,
 };
-use my_mail_ical::{Address, CalendarTime, Rule};
-use my_mail_model::{EmailAddress, EventField, EventKind, RemoteId, RepeatOn, RepeatRule, Repeats};
+use asya_mail_ical::{Address, CalendarTime, Rule};
+use asya_mail_model::{
+    EmailAddress, EventField, EventKind, RemoteId, RepeatOn, RepeatRule, Repeats,
+};
 
 use super::moving::{lengths, other};
 use super::{Microsoft, event, place};

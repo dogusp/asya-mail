@@ -8,7 +8,7 @@
 
 use std::fmt;
 
-use my_mail_model::{AccountId, ClaimedAddress, Day, DisplayName, Mailbox, ServerId, Timestamp};
+use asya_mail_model::{AccountId, ClaimedAddress, Day, DisplayName, Mailbox, ServerId, Timestamp};
 use rusqlite::{Row, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 
@@ -202,7 +202,7 @@ const COLUMNS: &str = "account_id, server_id, series_id, uid, title, all_day, st
 location, join_link, web_link, preview, organiser, people, answer, cancelled, busy, private, \
 repeats";
 
-/// A row with its account, or `None` when it holds what my-mail never writes.
+/// A row with its account, or `None` when it holds what Asya Mail never writes.
 fn read(row: &Row<'_>) -> rusqlite::Result<Option<(AccountId, CalendarEntry)>> {
     let (starts, ends): (i64, i64) = (row.get(6)?, row.get(7)?);
     let time = if row.get::<_, bool>(5)? {
@@ -502,7 +502,7 @@ impl Store {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{AppRegistration, IdentityKey, NewAccount};
+    use asya_mail_model::{AppRegistration, IdentityKey, NewAccount};
     use proptest::prelude::*;
 
     use super::*;
@@ -584,7 +584,7 @@ mod tests {
                 },
                 "me@example.com".parse().unwrap(),
                 DisplayName::new("Test Person"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             );
             ids.push(store.add_account(new).await.unwrap().id);
         }
@@ -672,7 +672,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_row_my_mail_never_wrote_is_an_error() {
+    async fn a_row_asya_mail_never_wrote_is_an_error() {
         let (_directory, store, ids) = store(1).await;
         for change in [
             "people = 'x'",

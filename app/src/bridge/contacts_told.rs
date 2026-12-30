@@ -3,8 +3,8 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_core::Command;
-use my_mail_core::contacts::{ContactsCommand, ContactsEvent, Did, Stopped, Why};
+use asya_mail_core::Command;
+use asya_mail_core::contacts::{ContactsCommand, ContactsEvent, Did, Stopped, Why};
 
 use super::contacts_text::{did, not_done, stopped, too_late};
 use super::mail_data::MailData;

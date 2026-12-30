@@ -1,7 +1,7 @@
 //! The month a day of the automatic replies is chosen in (DESIGN §3.22), where days before today cannot be
 //! chosen, one of the mail to be saved (§3.43), where those after today cannot, or one of an event (§3.29). Plain Rust, tested without Qt; the arithmetic is the core's (`times`).
 
-use my_mail_core::{Day, times};
+use asya_mail_core::{Day, times};
 
 use super::replies_view::End;
 use super::time_choices_view::{Cell, FAR, iso, parse_date};

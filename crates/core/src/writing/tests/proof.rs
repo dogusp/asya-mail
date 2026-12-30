@@ -4,7 +4,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_store::{BodyKind, KeptBody};
+use asya_mail_store::{BodyKind, KeptBody};
 
 use super::super::hub::is_as_read;
 use super::super::*;
@@ -307,7 +307,7 @@ async fn a_large_file_whose_id_comes_in_another_form_goes_once() {
     assert_eq!(texts(&bench), Vec::<String>::new(), "no draft is left");
 }
 
-/// The message was read before my-mail listed the files Microsoft does not count.
+/// The message was read before Asya Mail listed the files Microsoft does not count.
 #[tokio::test]
 async fn a_forward_of_a_message_that_was_read_loses_no_file() {
     let mut bench = Bench::new().await;

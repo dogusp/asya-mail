@@ -1,17 +1,17 @@
-//! From what Gmail says of a message to what my-mail keeps.
+//! From what Gmail says of a message to what Asya Mail keeps.
 //!
 //! | Missing or odd | What is kept |
 //! |---|---|
 //! | no moment of arrival | the date the sender wrote, else the Unix epoch: the message is at the end of the list, never lost |
 //! | headers nobody can read | a message without sender and subject |
-//! | an id my-mail cannot keep | no message; Gmail's never are |
+//! | an id Asya Mail cannot keep | no message; Gmail's never are |
 //!
 //! The list's form of a message names no parts, so whether there are files is told by its type (`multipart/mixed`), and that it is an
 //! invitation is known once it is opened.
 
-use my_mail_gmail::{Message, SystemLabel};
-use my_mail_mime::{MessageView, Mime};
-use my_mail_model::{
+use asya_mail_gmail::{Message, SystemLabel};
+use asya_mail_mime::{MessageView, Mime};
+use asya_mail_model::{
     Classification, FlagStatus, Importance, MessageProtection, Preview, References, RemoteMessage,
     Subject, Timestamp,
 };
@@ -35,7 +35,7 @@ fn protection(message: &MessageView<'_>) -> Option<MessageProtection> {
     )
 }
 
-/// A message with where it is; `None` when my-mail cannot keep its id.
+/// A message with where it is; `None` when Asya Mail cannot keep its id.
 pub(super) fn placed(message: &Message, labels: &Labels) -> Option<Placed> {
     let mime = Mime::read(message.headers.to_message_header()).ok();
     let view = mime.as_ref().map(Mime::message);

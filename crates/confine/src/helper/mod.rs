@@ -5,7 +5,7 @@
 //! use std::io::{self, Read, Write};
 //! use std::process::ExitCode;
 //!
-//! use my_mail_confine::helper::{self, Input, Output, Serve};
+//! use asya_mail_confine::helper::{self, Input, Output, Serve};
 //!
 //! /// Counts the bytes it is given, and gives them back.
 //! struct Counter;
@@ -72,7 +72,7 @@ const BROKEN: u8 = 5;
 /// The code of a helper that panicked, the one Rust has.
 const PANICKED: u8 = 101;
 
-/// Locks the process in and does jobs until my-mail closes the channel. The whole `main` of a helper.
+/// Locks the process in and does jobs until Asya Mail closes the channel. The whole `main` of a helper.
 ///
 /// `make` is called once, when the process is locked in, with the file that was handed over, if there was one.
 /// It is read from its beginning, and nobody else reads through it.
@@ -135,7 +135,7 @@ pub fn run<S: Serve>(make: impl FnOnce(Option<File>) -> S) -> ExitCode {
         return code(&stop).into();
     }
     let place = PLACE.lock().map(|place| place.clone()).unwrap_or_default();
-    // It may have happened in the middle of a frame. my-mail then sees nonsense, which is as good.
+    // It may have happened in the middle of a frame. Asya Mail then sees nonsense, which is as good.
     let _ = channel::say(&mut output, Kind::Panicked, &place);
     PANICKED.into()
 }

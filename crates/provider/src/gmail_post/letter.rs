@@ -3,10 +3,10 @@
 use std::collections::BTreeSet;
 use std::fmt;
 
+use asya_mail_gmail::{Headers, Message, Part, PartBody};
+use asya_mail_mime::{MessageView, Mime};
+use asya_mail_model::{EmailAddress, InternetId, Subject, Timestamp, address_key};
 use bytes::Bytes;
-use my_mail_gmail::{Headers, Message, Part, PartBody};
-use my_mail_mime::{MessageView, Mime};
-use my_mail_model::{EmailAddress, InternetId, Subject, Timestamp, address_key};
 
 use super::GmailPostError;
 
@@ -31,7 +31,7 @@ struct People {
 
 impl People {
     fn of(message: &MessageView<'_>) -> Self {
-        let set = |all: my_mail_mime::Addresses| {
+        let set = |all: asya_mail_mime::Addresses| {
             all.mailboxes.iter().map(|one| one.address.key()).collect()
         };
         Self {
@@ -67,7 +67,7 @@ impl GmailLetter {
     ///
     /// # Errors
     ///
-    /// [`GmailPostError::Damaged`] when it has no `Message-ID`, no date or nobody to go to: my-mail made it, so it is not whole.
+    /// [`GmailPostError::Damaged`] when it has no `Message-ID`, no date or nobody to go to: Asya Mail made it, so it is not whole.
     /// [`GmailPostError::WrongPeople`] when it would go to others than `recipients`, or would tell who is in Bcc.
     pub fn read<'a>(
         bytes: impl Into<Bytes>,
@@ -159,7 +159,7 @@ impl GmailLetter {
 
 /// The parts without others inside, by their type and with what is in them. Gmail takes a message inside apart in its own way, so of that
 /// one there is only the type.
-fn sealed_leaves(part: &my_mail_mime::Part<'_>, leaves: &mut Vec<(String, Option<Vec<u8>>)>) {
+fn sealed_leaves(part: &asya_mail_mime::Part<'_>, leaves: &mut Vec<(String, Option<Vec<u8>>)>) {
     let kind = part.media_type();
     let name = kind.as_str().to_ascii_lowercase();
     if kind.main_type() == "message" {

@@ -1,6 +1,6 @@
 //! Searching on the server, and finding one message by its `Message-ID`.
 
-use my_mail_model::Day;
+use asya_mail_model::Day;
 
 use crate::capability::Feature;
 use crate::command::Command;

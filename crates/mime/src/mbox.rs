@@ -18,7 +18,7 @@
 use std::fmt;
 use std::io::{self, BufRead, Read, Seek, SeekFrom, Write};
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 use crate::header::date::{civil_from_days, parse_date};
 

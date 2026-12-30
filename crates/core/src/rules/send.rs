@@ -2,9 +2,9 @@
 
 use std::collections::HashSet;
 
-use my_mail_model::{AccountId, RuleId, ServerId, Timestamp};
-use my_mail_provider::{Client, ErrorKind, ProviderError, RuleOutcome, RulesAt, ServerRules};
-use my_mail_store::{RuleProblem, RuleSent, RuleWork, Store, StoreError};
+use asya_mail_model::{AccountId, RuleId, ServerId, Timestamp};
+use asya_mail_provider::{Client, ErrorKind, ProviderError, RuleOutcome, RulesAt, ServerRules};
+use asya_mail_store::{RuleProblem, RuleSent, RuleWork, Store, StoreError};
 
 use crate::mail::Mailbox;
 

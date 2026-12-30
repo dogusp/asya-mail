@@ -1,11 +1,11 @@
 //! Any original can be quoted, and the draft with it comes apart into the same parts.
 #![no_main]
 
-use libfuzzer_sys::fuzz_target;
-use my_mail_compose::{
+use asya_mail_compose::{
     AnswerKind, Body, Fragment, Original, OriginalBody, Quote, SavedBody, link_target,
 };
-use my_mail_model::Subject;
+use asya_mail_model::Subject;
+use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|html: &str| {
     let _ = link_target(html);

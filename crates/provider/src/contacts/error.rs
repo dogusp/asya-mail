@@ -2,10 +2,10 @@
 
 use std::time::Duration;
 
-use my_mail_dav::DavError;
-use my_mail_google::GoogleError;
-use my_mail_graph::GraphError;
-use my_mail_model::ContactField;
+use asya_mail_dav::DavError;
+use asya_mail_google::GoogleError;
+use asya_mail_graph::GraphError;
+use asya_mail_model::ContactField;
 
 use crate::calendar::CalendarError;
 use crate::error::ErrorKind;

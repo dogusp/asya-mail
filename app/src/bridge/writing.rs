@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::writing::{WritingCommand, WritingEvent};
+use asya_mail_core::{Command, Event};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QByteArray, QList, QString, QStringList};
-use my_mail_core::writing::{WritingCommand, WritingEvent};
-use my_mail_core::{Command, Event};
 
 use super::desktop::parent_window;
 use super::editor::{clipboard_picture, files_on_clipboard};

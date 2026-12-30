@@ -1,6 +1,6 @@
 //! Where Windows looks for the libraries (DLLs) this program loads by name: beside the program, in Windows' own folder,
-//! and nowhere else. Otherwise the folder my-mail was started in and those in `PATH` count too, and a file of the right
-//! name there runs as my-mail.
+//! and nowhere else. Otherwise the folder Asya Mail was started in and those in `PATH` count too, and a file of the right
+//! name there runs as Asya Mail.
 #![allow(unsafe_code)] // Plain calls of Windows.
 
 use std::io;
@@ -48,7 +48,7 @@ pub fn only_ours_and_the_systems() -> io::Result<()> {
 }
 
 /// Has a program that can't start fail, in place of a box of Windows' own that waits for the user: "The code execution cannot proceed
-/// because …". What my-mail starts takes this over, so a helper that can't start is an error my-mail tells of itself. Microsoft
+/// because …". What Asya Mail starts takes this over, so a helper that can't start is an error Asya Mail tells of itself. Microsoft
 /// advises it to every program
 /// (<https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-seterrormode>).
 pub fn errors_are_told_by_us() {
@@ -87,14 +87,14 @@ mod tests {
     fn a_library_in_the_current_folder_is_not_found_and_windows_own_are() {
         let place = tempfile::tempdir().unwrap();
         let system = PathBuf::from(std::env::var_os("SystemRoot").unwrap()).join("System32");
-        let name = "my-mail-not-here.dll";
+        let name = "asya-mail-not-here.dll";
         std::fs::copy(system.join("version.dll"), place.path().join(name)).unwrap();
         std::env::set_current_dir(place.path()).unwrap();
         // SAFETY: a library of Windows itself, under another name.
         let load = |name: &str| unsafe { LoadLibraryW(&HSTRING::from(name)) };
         assert!(load(name).is_ok(), "Windows finds it there by itself");
         only_ours_and_the_systems().unwrap();
-        let other = "my-mail-nor-here.dll";
+        let other = "asya-mail-nor-here.dll";
         std::fs::copy(system.join("version.dll"), place.path().join(other)).unwrap();
         assert!(load(other).is_err());
         assert!(load("version.dll").is_ok());

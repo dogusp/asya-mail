@@ -157,7 +157,7 @@ impl Speller {
         self.ask(Request::Remove(word.to_owned()));
     }
 
-    /// Passes over a word until my-mail is closed.
+    /// Passes over a word until Asya Mail is closed.
     pub fn ignore(&self, word: &str) {
         self.words.ignore(word);
         self.ask(Request::Changed);
@@ -456,7 +456,7 @@ mod tests {
         running.changed();
         assert_eq!(running.check("teh"), []);
 
-        // One is installed while my-mail runs, and it is damaged.
+        // One is installed while Asya Mail runs, and it is damaged.
         fs::write(folder.path().join("en_US.aff"), "SET UTF-8\n").unwrap();
         fs::write(folder.path().join("en_US.dic"), "not a number\n").unwrap();
         running.speller.look_again();

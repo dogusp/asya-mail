@@ -15,9 +15,9 @@ pub(crate) mod zones;
 
 use std::time::Duration;
 
-use my_mail_model::AccountId;
-use my_mail_store::Store;
-use my_mail_sync::Connectivity;
+use asya_mail_model::{AccountId, Timestamp};
+use asya_mail_store::Store;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 
 pub use view::{
@@ -54,6 +54,8 @@ pub(crate) struct Pace {
     pub(crate) read_last: Duration,
     /// The longest a change may take on its way: it is then not known to have arrived.
     pub(crate) send_last: Duration,
+    /// The clock: replies begin and end by it. The tests have one of their own.
+    pub(crate) now: fn() -> Timestamp,
 }
 
 impl Default for Pace {
@@ -63,6 +65,7 @@ impl Default for Pace {
             again: Duration::from_mins(2),
             read_last: Duration::from_secs(30),
             send_last: Duration::from_mins(1),
+            now: Timestamp::now,
         }
     }
 }

@@ -7,13 +7,13 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail_mime::MboxReader;
-use my_mail_model::{
+use asya_mail_mime::MboxReader;
+use asya_mail_model::{
     AccountId, Day, DeltaCursor, FolderId, FolderName, FolderRole, RemoteFolder, ServerId, Subject,
     Timestamp,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_store::{
+use asya_mail_provider::ErrorKind;
+use asya_mail_store::{
     ExportId, ExportKind, ExportState, FolderChange, FolderPage, MessageChange, MessagePage,
 };
 use tokio::io::AsyncWriteExt as _;
@@ -620,9 +620,9 @@ async fn a_subject_that_is_hidden_inside_names_no_file() {
     let folders = bench.folders(&[("Inbox", None, FolderRole::Inbox)]).await;
     bench.mails(folders[0], &[("a", 0, "...")]).await;
     // The only message there is.
-    let id = my_mail_model::MessageId::from_raw(1).unwrap();
-    let note = my_mail_store::OpenedNote {
-        protection: my_mail_model::MessageProtection::Encrypted,
+    let id = asya_mail_model::MessageId::from_raw(1).unwrap();
+    let note = asya_mail_store::OpenedNote {
+        protection: asya_mail_model::MessageProtection::Encrypted,
         subject: Some(Subject::new("Board minutes")),
         hides_subject: true,
         key: None,
@@ -1013,7 +1013,7 @@ async fn told_to_go_on_while_it_is_stopping() {
     }
 }
 
-/// my-mail ends at every moment, once kindly and once not: everything is there, and nothing twice.
+/// Asya Mail ends at every moment, once kindly and once not: everything is there, and nothing twice.
 #[tokio::test]
 async fn ended_at_any_moment_nothing_is_lost_or_there_twice() {
     for (kind, is_kind) in [
@@ -1169,7 +1169,7 @@ async fn a_full_disk_loses_nothing() {
     ROOM.store(1000, Ordering::SeqCst);
     let before = bench.server.served.lock().unwrap().asked.len();
     let export = bench.store.exports().await.unwrap()[0].clone();
-    let choice = my_mail_store::ExportChoice {
+    let choice = asya_mail_store::ExportChoice {
         folders: bench
             .store
             .folders(bench.accounts[0])

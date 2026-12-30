@@ -1,6 +1,8 @@
 //! What the user does with the calendars themselves: which are shown, their colours, where new events go, and deleting one.
 
-use my_mail_model::{AccountId, CalendarCall, CalendarId, CalendarWork, RemoteId, Rgb, Timestamp};
+use asya_mail_model::{
+    AccountId, CalendarCall, CalendarId, CalendarWork, RemoteId, Rgb, Timestamp,
+};
 use rusqlite::params;
 
 use super::changes::{self, ItemCall, ItemState, ItemsAdded, NewItemChange};

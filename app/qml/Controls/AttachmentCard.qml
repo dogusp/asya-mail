@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A file that goes with the mail being written (DESIGN §3.2): its name, how large it is or what is
 // wrong with it, and a button that takes it out. While it is uploaded a line shows how far it is; an

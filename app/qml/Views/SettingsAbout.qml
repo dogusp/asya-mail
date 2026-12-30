@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → About (DESIGN §3.21): the version with what a report needs to copy, the promise, the
 // licence, the source and where to report a problem. The core (`about`, ARCHITECTURE §9.13) writes the
@@ -9,7 +9,7 @@ SettingsPage {
 
     required property var about
 
-    // `own`: my-mail's licence instead of the first of the libraries'.
+    // `own`: Asya Mail's licence instead of the first of the libraries'.
     signal licencesRequested(bool own, bool fromKeyboard)
 
     title: "About"

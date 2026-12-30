@@ -3,10 +3,10 @@
 
 #![no_main]
 
-use libfuzzer_sys::fuzz_target;
-use my_mail_model::{
+use asya_mail_model::{
     EmailAddress, MAX_ADDRESS_LEN, MAX_DOMAIN_LEN, MAX_LOCAL_PART_LEN, is_default_ignorable,
 };
+use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|text: &str| {
     if let Ok(address) = text.parse::<EmailAddress>() {

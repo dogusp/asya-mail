@@ -6,8 +6,8 @@
 //! - **Nothing is written over.** A change names only the fields that are to be different and is made against what the user saw.
 //!   When somebody else changed one of **the same** fields, nothing is written ([`ContactOutcome::ChangedElsewhere`]).
 //! - **Nothing is made twice.** After an error whose kind is [`ErrorKind::OutcomeUnknown`](crate::ErrorKind::OutcomeUnknown),
-//!   or after my-mail was closed in the middle, the same call is made again as [`Attempt::Again`] and finds out first.
-//! - **Nothing is lost silently.** What a server cannot keep is refused with its field ([`ContactRefusal`]), and what my-mail
+//!   or after Asya Mail was closed in the middle, the same call is made again as [`Attempt::Again`] and finds out first.
+//! - **Nothing is lost silently.** What a server cannot keep is refused with its field ([`ContactRefusal`]), and what Asya Mail
 //!   does not show stays as it is.
 //! - **The directory is searched and never copied**, and only when the user looks for somebody there.
 //!
@@ -23,11 +23,11 @@ mod more;
 mod saving;
 mod words;
 
-use my_mail_dav::Dav;
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_google::ContactsClient;
-use my_mail_graph::GraphClient;
-use my_mail_model::{
+use asya_mail_dav::Dav;
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_google::ContactsClient;
+use asya_mail_graph::GraphClient;
+use asya_mail_model::{
     AccountKind, ContactAbilities, ContactCall, ContactCard, ContactEmail, ContactField,
     ContactLabel, ContactMore, ContactNews, ContactOutcome, ContactPlaceRecord, ContactSaved,
     ContactWish, ContactWork, DirectoryAnswer, DirectoryPerson, EmailAddress, GroupKey, Kept,
@@ -53,7 +53,7 @@ pub mod abilities {
     /// At Google, with what was granted; `None` when that has no contacts.
     #[must_use]
     pub fn at_google(granted: &GrantedScopes, in_organisation: bool) -> Option<ContactAbilities> {
-        let can = my_mail_google::ContactAbilities::of(granted)?;
+        let can = asya_mail_google::ContactAbilities::of(granted)?;
         Some(google::abilities(can, in_organisation))
     }
 
@@ -158,7 +158,7 @@ pub struct PlaceList {
 pub enum Attempt {
     /// It never was.
     First,
-    /// It was, and may have arrived: it ended in an error, or my-mail did not live to see its end.
+    /// It was, and may have arrived: it ended in an error, or Asya Mail did not live to see its end.
     Again {
         /// When it was made last. Google shows a new contact only after some minutes, so that until then nobody can say that it
         /// was not made.
@@ -181,7 +181,7 @@ impl<M, G> Contacts<M, G> {
         granted: &GrantedScopes,
         in_organisation: bool,
     ) -> Option<Self> {
-        let can = my_mail_google::ContactAbilities::of(granted)?;
+        let can = asya_mail_google::ContactAbilities::of(granted)?;
         Some(Self::Google(google::Google::new(
             client,
             can,
@@ -208,8 +208,8 @@ impl<M, G> Contacts<M, G> {
 
 impl<M, G> Contacts<M, G>
 where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     /// Every address book. `known` are those stored: a server that leaves one out of its list is asked for it by name.
     ///
@@ -244,7 +244,7 @@ where
     }
 
     /// One contact, or one group of those that are cards, read by itself: whole, where a list gives long ones in part
-    /// ([`ContactRecord::in_part`](my_mail_model::ContactRecord::in_part)). [`ContactNews::Removed`] when it is not there.
+    /// ([`ContactRecord::in_part`](asya_mail_model::ContactRecord::in_part)). [`ContactNews::Removed`] when it is not there.
     ///
     /// # Errors
     ///

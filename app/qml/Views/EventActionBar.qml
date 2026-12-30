@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The bar over the form (DESIGN §3.29): Send with people, Save without; Attach, Private; where it is kept, and Discard.
 Item {

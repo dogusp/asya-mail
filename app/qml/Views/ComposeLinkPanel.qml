@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A new link, or the one the cursor is in (DESIGN §3.2): its words and its address. The selected words
 // and a web address on the clipboard are filled in. Enter puts it in, Esc changes nothing. A link that is

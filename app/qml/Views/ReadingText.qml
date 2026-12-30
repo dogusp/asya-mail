@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A plain-text body (DESIGN §3.1): 15 `textSoft` at line height 1.6, at most 600 wide, quoted lines
 // indented behind 2 px `borderStrong` bars in `muted`, links in `link` and underlined. It is one

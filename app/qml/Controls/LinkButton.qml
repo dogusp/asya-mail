@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A link in our own interface (DESIGN §2.1 `link`): text only, in `accent`, underlined and
 // `accentHover` under the pointer. It is as small as its words, with a pointer target at least

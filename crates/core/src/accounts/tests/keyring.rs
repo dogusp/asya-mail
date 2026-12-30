@@ -1,11 +1,11 @@
-//! A keyring that is locked, or not there, when my-mail starts (`docs/DESIGN.md` §3.48): what is told, that no window of the
+//! A keyring that is locked, or not there, when Asya Mail starts (`docs/DESIGN.md` §3.48): what is told, that no window of the
 //! system comes up unless the user pressed something, and that everything goes on once it is open.
 
 use std::time::Duration;
 
-use my_mail_auth::{Ask, CredentialStoreError, KeyEntry};
-use my_mail_graph::{AccessTokens, TokenProblem};
-use my_mail_model::AccountId;
+use asya_mail_auth::{Ask, CredentialStoreError, KeyEntry};
+use asya_mail_graph::{AccessTokens, TokenProblem};
+use asya_mail_model::AccountId;
 use secrecy::ExposeSecret as _;
 
 use super::support::{Bench, Door, FakeVault, Op, Person, Refresh, failed, unavailable};
@@ -397,7 +397,7 @@ async fn an_entry_that_only_looked_broken_once_is_not_deleted() {
     bench.stop().await;
 }
 
-/// The keyring writes over nothing it can't read. A new sign-in takes a broken entry away first; one of a newer my-mail stays.
+/// The keyring writes over nothing it can't read. A new sign-in takes a broken entry away first; one of a newer Asya Mail stays.
 #[tokio::test]
 async fn a_new_sign_in_replaces_a_broken_entry_but_not_one_of_a_newer_version() {
     for is_new in [false, true] {

@@ -3,11 +3,11 @@
 
 use std::time::Duration;
 
-use my_mail_compose::FailureReason;
-use my_mail_gmail::fake::Fault;
-use my_mail_graph::TokenProblem;
-use my_mail_store::{DraftRow, ParcelState};
-use my_mail_sync::Connectivity;
+use asya_mail_compose::FailureReason;
+use asya_mail_gmail::fake::Fault;
+use asya_mail_graph::TokenProblem;
+use asya_mail_store::{DraftRow, ParcelState};
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::google::Google;
@@ -262,7 +262,7 @@ async fn a_request_that_never_arrives_is_given_up_in_the_end() {
 }
 
 #[tokio::test]
-async fn when_its_task_dies_or_my_mail_ends_it_goes_once() {
+async fn when_its_task_dies_or_asya_mail_ends_it_goes_once() {
     for (is_after, ends) in [(false, false), (true, false), (false, true), (true, true)] {
         let mut hand = Hand::new().await;
         let mut held = None;
@@ -366,9 +366,9 @@ async fn a_draft_sent_from_another_device_is_the_mail() {
     }
 }
 
-/// my-mail ended while the draft was made, and the user sent it from the phone.
+/// Asya Mail ended while the draft was made, and the user sent it from the phone.
 #[tokio::test]
-async fn a_draft_sent_from_another_device_while_my_mail_is_closed_is_the_mail() {
+async fn a_draft_sent_from_another_device_while_asya_mail_is_closed_is_the_mail() {
     let mut hand = Hand::new().await;
     let made = hand.google.hold(Moment::Make, true);
     let draft = hand.sends(WORDS).await;

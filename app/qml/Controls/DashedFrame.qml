@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import MyMail
+import AsyaMail
 
 // The frame of a place that something can be dropped on but is not over (DESIGN §3.2): dashed, 2 px
 // `borderStrong`, with the corners of a card. `line` and `dash` draw it thinner (what is folded away in a long conversation).

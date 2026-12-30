@@ -2,8 +2,8 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use my_mail_model::AccountKind;
-use my_mail_sync::Connectivity;
+use asya_mail_model::AccountKind;
+use asya_mail_sync::Connectivity;
 use tokio::sync::watch;
 
 use crate::Event;
@@ -150,7 +150,7 @@ impl StatusCell {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use my_mail_model::AccountId;
+    use asya_mail_model::AccountId;
 
     use super::*;
 

@@ -510,7 +510,7 @@ File icons are 18 px with a 1.3 px stroke. Idle icons are `muted`. Under the poi
 `text`. On `accentFill` they are `accentOn`. The flag is `warning`, high importance is `negative`.
 
 **The app icon** (chosen by the owner, 2026-12-23) is a letter coming out of its envelope, flat, on a tile with a radius
-of 25 %. `packaging/flatpak/io.github.dogusp.my-mail.svg` is the one file with colours in it: the blue `#005db9` it was chosen with, which stayed when the accents changed.
+of 25 %. `packaging/flatpak/io.github.dogusp.asya-mail.svg` is the one file with colours in it: the blue `#005db9` it was chosen with, which stayed when the accents changed.
 Desktops find it by the application id; the running windows carry the same file as well, for a desktop that asks the
 window (X11) or where Asya Mail is not installed. Windows needs it in 16, 24, 32, 48 and 256 px at least; macOS gets the same drawing as square
 layers and cuts the corners itself, with a dark variant on `#12304f` (§3.46). Inside the app the same drawing is the **app mark** (`AppMark`), coloured
@@ -1610,7 +1610,8 @@ palette. The toast then offers "Always for this sender" (a server-side override,
 too) and Undo.
 
 Notifications (D1) are only for Focused mail when the tabs are on. Other shows a count, never a
-notification.
+notification. A message from the account it came to is not told of: whoever writes to themselves knows. One from another account
+of the user's is told of, as anybody's is (2026-12-30).
 
 ### 3.7 Density (drawn and approved on 2026-12-22)
 
@@ -4346,8 +4347,8 @@ Everything is as in §3.1 to §3.44 but for this. Nothing here ran on Windows ye
 
 ### 3.46 macOS (drawn and approved on 2026-12-23, board Mac1Window)
 
-Everything is as in §3.1 to §3.44 but for this. Nothing here ran on a Mac yet.
-- **The title area** (44): the system's own three buttons at the left, 16 px in, then the folder button; no "Asya Mail", because the menu bar says it;
+Everything is as in §3.1 to §3.44 but for this.
+- **The title area** (44): the system's own three buttons at the left, 16 px in and centred in its height, on one line with the folder button beside them; no "Asya Mail", because the menu bar says it;
   the search centred with the hint "⌥⌘F"; at the right end, 10 px in, the reading pane's button and no main menu, as the menu bar has it all. With
   another window in front the Mac's buttons are grey, as the system draws them. In full screen they leave and the folder button moves to the edge. A
   message's or a draft's window has its title centred (13). Corners and shadow are the system's; a double click on empty space does what macOS is set
@@ -4381,7 +4382,8 @@ Everything is as in §3.1 to §3.44 but for this. Nothing here ran on a Mac yet.
 - **Closing the last window** leaves Asya Mail running, and the Dock brings it back. ⌘Q ends it: a message in its undo time is sent right away, what
   can't go stays in the Outbox (§3.8).
 
-**Seen on macOS 26** (2026-12-25): the Mac's buttons stand 6 px higher than ours. Qt does not centre them in 44 px. On macOS 15 they stand 8 px higher.
+**The buttons' height** (2026-12-30): the system puts its buttons 6 to 8 px higher than ours, and does so again whenever the window changes. Asya Mail centres
+them each time (`crates/system/src/title_bar/macos.rs`).
 
 **To try on the real systems**: what macOS asks and whether it shows notifications for a program without a paid signature; whether the number on the Windows taskbar works for a program installed by a plain
 `.exe`; keys with `Ctrl+Alt` on Windows keyboards whose AltGr types signs.

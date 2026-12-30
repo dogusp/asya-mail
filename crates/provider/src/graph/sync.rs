@@ -8,15 +8,15 @@
 
 use std::collections::HashMap;
 
-use my_mail_graph::{
+use asya_mail_graph::{
     AccessTokens, DeltaLink, ErrorKind, FolderChange, FolderKind, FolderRecord, GraphClient,
     GraphError, MessageChange, MessageDelta, MessageRecord, MessageWindow, NextLink, PageNext,
     WellKnownFolder,
 };
-use my_mail_model::{
+use asya_mail_model::{
     DeltaCursor, DeltaLink as Link, Folder, FolderRole, References, RemoteFolder, ServerId,
 };
-use my_mail_store as store;
+use asya_mail_store as store;
 
 use super::{map, message_id};
 use crate::error::ProviderError;

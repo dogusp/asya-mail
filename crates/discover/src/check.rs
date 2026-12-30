@@ -11,11 +11,11 @@ use std::fmt;
 use std::io;
 use std::time::Duration;
 
+use asya_mail_imap::{Connection, Greeted, ImapError, Role, ServerReply};
+use asya_mail_net::sasl::SaslError;
+use asya_mail_net::{Credential, Host, NetError, Reach, ServerText, Trust};
+use asya_mail_smtp::{self as smtp, Broken, OpenError, SignInError};
 use futures_util::future::join_all;
-use my_mail_imap::{Connection, Greeted, ImapError, Role, ServerReply};
-use my_mail_net::sasl::SaslError;
-use my_mail_net::{Credential, Host, NetError, Reach, ServerText, Trust};
-use my_mail_smtp::{self as smtp, Broken, OpenError, SignInError};
 use secrecy::{ExposeSecret, SecretString};
 use tokio::time::timeout;
 
@@ -411,7 +411,7 @@ impl Discoverer {
         }
     }
 
-    /// [`allow`](Self::allow), and in a test nowhere but to what the test's own name server says, also for names my-mail knows
+    /// [`allow`](Self::allow), and in a test nowhere but to what the test's own name server says, also for names Asya Mail knows
     /// and those that are typed: no test ever reaches a real server.
     async fn way_to(&self, server: &Server, reach: Reach) -> Result<Reach, Stop> {
         let allowed = self.allow(server, reach).await?;
@@ -663,7 +663,7 @@ impl Discoverer {
     }
 
     /// Whether a network that wants a sign-in of its own is the likely reason: the desktop says so,
-    /// or a server my-mail knows well has another's certificate or an address in this very network.
+    /// or a server Asya Mail knows well has another's certificate or an address in this very network.
     async fn is_a_portal(
         &self,
         settings: &Settings,

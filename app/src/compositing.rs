@@ -105,7 +105,7 @@ impl CompositingWatch {
         let shared = Arc::new(Mutex::new(Shared::default()));
         let thread_shared = Arc::clone(&shared);
         let thread = thread::Builder::new()
-            .name("my-mail-x11".to_owned())
+            .name("asya-mail-x11".to_owned())
             .spawn(move || {
                 let mut on_change = on_change;
                 // `on_change` (and the receiver it holds) is dropped only after the error is kept,
@@ -178,7 +178,7 @@ fn follow(
         .reply()?
         .atom;
     let message = connection
-        .intern_atom(false, b"_MY_MAIL_WAKE")?
+        .intern_atom(false, b"_ASYA_MAIL_WAKE")?
         .reply()?
         .atom;
     let root = connection.setup().roots[screen].root;
@@ -323,7 +323,7 @@ mod tests {
             return;
         }
         let (tx, rx) = mpsc::channel();
-        let name = format!("_MY_MAIL_TEST_DROP_{}", std::process::id());
+        let name = format!("_ASYA_MAIL_TEST_DROP_{}", std::process::id());
         let watch =
             CompositingWatch::start(None, Some(name), move |now| tx.send(now).is_ok()).unwrap();
         assert!(!next_report(&rx, &watch));
@@ -346,7 +346,7 @@ mod tests {
         if !live_display() {
             return;
         }
-        let name = format!("_MY_MAIL_TEST_EARLY_{}", std::process::id());
+        let name = format!("_ASYA_MAIL_TEST_EARLY_{}", std::process::id());
         let began = Instant::now();
         drop(CompositingWatch::start(None, Some(name), |_| true).unwrap());
         assert!(
@@ -361,7 +361,7 @@ mod tests {
         if !live_display() {
             return;
         }
-        let name = format!("_MY_MAIL_TEST_GONE_{}", std::process::id());
+        let name = format!("_ASYA_MAIL_TEST_GONE_{}", std::process::id());
         let watch = CompositingWatch::start(None, Some(name), |_| false).unwrap();
         // The thread ended after its first report; dropping only joins it.
         let began = Instant::now();
@@ -375,7 +375,7 @@ mod tests {
         if !live_display() {
             return;
         }
-        let name = format!("_MY_MAIL_TEST_CM_{}", std::process::id());
+        let name = format!("_ASYA_MAIL_TEST_CM_{}", std::process::id());
         let (tx, rx) = mpsc::channel();
         let watch = CompositingWatch::start(None, Some(name.clone()), move |owned| {
             tx.send(owned).is_ok()

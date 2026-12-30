@@ -4,8 +4,8 @@
 
 mod common;
 
+use asya_mail_ical::{Address, Busy, Calendar, Organizer, free_busy, free_busy_request};
 use common::{at, file};
-use my_mail_ical::{Address, Busy, Calendar, Organizer, free_busy, free_busy_request};
 
 #[test]
 fn an_answer() {

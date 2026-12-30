@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Go to a date" (DESIGN §3.27, Ctrl+G): a field that reads "4 jan", "tomorrow" or "week 2", and the day it understood under it. The
 // core (`date`) reads it.

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The dot of a category (DESIGN §3.13, §2.13): one of Outlook's 25 colours, in the theme's own
 // shade. `colour` is the core's name for it ("red" … "dark-grey"); an empty or unknown one (a

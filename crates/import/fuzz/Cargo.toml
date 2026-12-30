@@ -1,4 +1,4 @@
-# Fuzz target for my-mail-import (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly toolchain,
+# Fuzz target for asya-mail-import (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly toolchain,
 # everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run source -- -max_total_time=120 -max_len=4000
@@ -8,7 +8,7 @@
 # (run from crates/import; see the `testing` skill). Outlook files are fuzzed in crates/pst and crates/pst-helper.
 
 [package]
-name = "my-mail-import-fuzz"
+name = "asya-mail-import-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -20,8 +20,8 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4.13"
 jiff = { version = "1.1.1", default-features = false, features = ["std"] }
-my-mail-ical = { path = "../../ical" }
-my-mail-import = { path = ".." }
+asya-mail-ical = { path = "../../ical" }
+asya-mail-import = { path = ".." }
 tempfile = "3.27.0"
 tokio = { version = "1.54.2", default-features = false, features = ["rt", "time", "io-util"] }
 

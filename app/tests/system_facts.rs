@@ -14,18 +14,18 @@ fn main() {
     unsafe {
         std::env::set_var("QT_QPA_PLATFORM", "offscreen");
     }
-    let accent = |look: my_mail_core::Appearance| look.accent.accent.to_string();
+    let accent = |look: asya_mail_core::Appearance| look.accent.accent.to_string();
     let link = "mailto:ann@example.com?subject=a%20b&cc=joe@example.com";
     // Another start, before it hands over: it has its link, and does not wait for one that never comes.
     assert_eq!(
-        my_mail::test_support::link_of_this_start(Some(link)).as_deref(),
+        asya_mail::test_support::link_of_this_start(Some(link)).as_deref(),
         Some(link)
     );
-    assert_eq!(my_mail::test_support::link_of_this_start(None), None);
+    assert_eq!(asya_mail::test_support::link_of_this_start(None), None);
     println!("test a_start_that_hands_over_has_its_link_first ... ok");
-    let run = my_mail::test_support::follow_qt(0xffc7_162b, link).expect("Qt runs");
+    let run = asya_mail::test_support::follow_qt(0xffc7_162b, link).expect("Qt runs");
     // Qt's own colour without a system that has one, and not our blue: it was told before anything is drawn.
-    let ours = accent(my_mail_core::Appearance::default());
+    let ours = accent(asya_mail_core::Appearance::default());
     assert_ne!(accent(run.first), ours, "{run:?}");
     assert_ne!(accent(run.first), accent(run.second), "{run:?}");
     assert_eq!(run.to, ["ann@example.com"]);

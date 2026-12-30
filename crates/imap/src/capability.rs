@@ -91,7 +91,7 @@ impl Capabilities {
         self.names.iter().map(String::as_str)
     }
 
-    /// Whether this is an IMAP server my-mail can talk to.
+    /// Whether this is an IMAP server Asya Mail can talk to.
     #[must_use]
     pub fn is_imap(&self) -> bool {
         self.has("IMAP4REV1") || self.has("IMAP4REV2")

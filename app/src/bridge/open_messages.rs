@@ -6,11 +6,11 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::writing::ComposeId;
+use asya_mail_core::{Command, MessageId, ReadingCommand, SettingChange, WindowSize};
 use cxx::UniquePtr;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::writing::ComposeId;
-use my_mail_core::{Command, MessageId, ReadingCommand, SettingChange, WindowSize};
 
 use super::acting::{self, OpenFile};
 use super::compose::run;

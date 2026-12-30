@@ -2,8 +2,8 @@
 
 #![allow(clippy::unwrap_used, clippy::panic, reason = "the helpers of tests")]
 
+use asya_mail_ical::{Calendar, Gathering, ZoneSource};
 use jiff::tz::TimeZone;
-use my_mail_ical::{Calendar, Gathering, ZoneSource};
 use proptest::prelude::*;
 
 /// A zone called `name` that is always so many hours off.
@@ -40,7 +40,7 @@ fn starts(calendar: &Calendar) -> Vec<(String, i64, ZoneSource)> {
         let start = series.any().unwrap().start().unwrap();
         let moment = series.zones().moment(&start, &own).unwrap();
         let found = match &start {
-            my_mail_ical::CalendarTime::Zoned(_, name) => series.zones().find(name, &own).1,
+            asya_mail_ical::CalendarTime::Zoned(_, name) => series.zones().find(name, &own).1,
             _ => panic!("it has a zone"),
         };
         (series.uid(), moment.as_second(), found)

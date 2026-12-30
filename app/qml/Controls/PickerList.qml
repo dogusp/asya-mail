@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The list of a picker or of the palette (DESIGN §3.13): only the rows on screen exist, however
 // many there are. The focus stays in the field above, which passes its keys to `press`; which row

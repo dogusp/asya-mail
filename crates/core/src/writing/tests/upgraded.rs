@@ -1,7 +1,7 @@
 //! What waited in the outbox of an earlier version goes on after the upgrade, and goes once.
 //!
 //! `databases/202bc34-outbox.db.gz` was written by the hub and the store of commit 202bc34 (schema 22): three mails were sent without a connection. One was
-//! being sent when my-mail was killed, one was queued, and of one the time to undo ran. Its people are made up.
+//! being sent when Asya Mail was killed, one was queued, and of one the time to undo ran. Its people are made up.
 //!
 //! `databases/202bc34-mailbox.db.gz` is of the same version, with two accounts and everything a mail in the outbox can be: unsure, sent or deleted by
 //! another device, cut off, queued and held, and two drafts; most of them with a file.
@@ -10,8 +10,8 @@ use std::collections::BTreeMap;
 use std::io::Read as _;
 use std::time::Duration;
 
-use my_mail_store::DraftRow;
-use my_mail_sync::Connectivity;
+use asya_mail_store::DraftRow;
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::support::{Bench, Tokens};

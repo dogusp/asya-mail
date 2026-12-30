@@ -4,13 +4,13 @@
 
 use core::pin::Pin;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QString, QStringList, QVariant};
-use my_mail_core::commands::{CommandId, find, pane};
-use my_mail_core::{
+use asya_mail_core::commands::{CommandId, find, pane};
+use asya_mail_core::{
     AccountId, ActionCommand, ActionEvent, ActionKind, CategoryName, Command, Event, ListScope,
     MailAction, MailCommand, MailEvent, ReadingEvent, Timestamp,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QString, QStringList, QVariant};
 
 use super::acting::{self, Acting, PaneRow};
 use super::actions_text::{act, done, failed, not_done, undone};

@@ -3,12 +3,12 @@
 
 use core::pin::Pin;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::QString;
-use my_mail_core::{
+use asya_mail_core::{
     AppCommand, AppEvent, AppPage, Command, Event, NewVersion, Package, TimeZone, Timestamp,
     VERSION, licences, months_since, released,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::QString;
 
 use super::about_view::{made_with, page_failed, source, version};
 use super::desktop::ffi::{copy_to_clipboard, qt_version};

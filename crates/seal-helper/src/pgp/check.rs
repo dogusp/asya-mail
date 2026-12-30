@@ -2,10 +2,10 @@
 
 use std::time::SystemTime;
 
-use my_mail_cms_envelope::Digest;
-use my_mail_seal::facts::{PgpSignature, PgpState, WhyWithdrawn, Withdrawn};
-use my_mail_seal::pgp::{Fingerprint, KeyName};
-use my_mail_seal::protocol::Why;
+use asya_mail_cms_envelope::Digest;
+use asya_mail_seal::facts::{PgpSignature, PgpState, WhyWithdrawn, Withdrawn};
+use asya_mail_seal::pgp::{Fingerprint, KeyName};
+use asya_mail_seal::protocol::Why;
 use sequoia_openpgp as openpgp;
 use sequoia_openpgp::cert::ValidCert;
 use sequoia_openpgp::cert::amalgamation::ValidAmalgamation as _;
@@ -488,7 +488,7 @@ fn issuer(signature: &Signature) -> Option<KeyName> {
     })
 }
 
-/// A fingerprint as my-mail has it, if it is of a version it knows.
+/// A fingerprint as Asya Mail has it, if it is of a version it knows.
 pub(super) fn name(fingerprint: &openpgp::Fingerprint) -> Option<Fingerprint> {
     match fingerprint {
         openpgp::Fingerprint::V4(bytes) => Some(Fingerprint::V4(*bytes)),

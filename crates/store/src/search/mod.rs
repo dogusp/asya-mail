@@ -1,4 +1,4 @@
-//! Search over what is stored: keeping the index of `my-mail-search` true to the messages
+//! Search over what is stored: keeping the index of `asya-mail-search` true to the messages
 //! ([`fill`]), searching it beside everything else ([`reader`], [`find`]), and the searches the user
 //! made before ([`recent`]).
 //!
@@ -21,7 +21,7 @@ pub use find::{
 };
 pub use recent::{MAX_RECENT, Searched};
 
-/// The tables of the index and what keeps them, for the migrations after `my_mail_search::SCHEMA`.
+/// The tables of the index and what keeps them, for the migrations after `asya_mail_search::SCHEMA`.
 ///
 /// `news` counts what happened to a message since it was noted, so that what happens while it is being
 /// indexed is not lost. `search_prints` has a hash of what was indexed: most news of a message (it was
@@ -95,10 +95,10 @@ pub(crate) const KEEPING: &str = "
     END;
 ";
 
-/// The index anew with the first three letters of words (`my_mail_search::three_letters!`): every message is indexed again, the newest first, while
-/// my-mail runs.
+/// The index anew with the first three letters of words (`asya_mail_search::three_letters!`): every message is indexed again, the newest first, while
+/// Asya Mail runs.
 pub(crate) const THREE_LETTERS: &str = concat!(
-    my_mail_search::three_letters!(),
+    asya_mail_search::three_letters!(),
     "
     DELETE FROM search_prints;
     INSERT INTO search_queue (message_id, received_at) SELECT id, received_at FROM messages WHERE true

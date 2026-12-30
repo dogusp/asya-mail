@@ -1,6 +1,6 @@
 ---
 name: cxx-qt-bridge
-description: How my-mail connects its Rust core to Qt Quick with cxx-qt: QObjects, properties, invokables, signals, list models, threading, the build. Read before touching app/src or adding anything QML calls.
+description: How Asya Mail connects its Rust core to Qt Quick with cxx-qt: QObjects, properties, invokables, signals, list models, threading, the build. Read before touching app/src or adding anything QML calls.
 ---
 
 # The cxx-qt bridge
@@ -11,7 +11,7 @@ version in `Cargo.toml` and check every pattern below against **the book of that
 
 ## Shape of the bridge
 - One `#[cxx_qt::bridge]` module per exposed object, in `app/src/bridge/`, registered as a QML
-  singleton of the `MyMail` module (`#[qml_element]` + `#[qml_singleton]`); `Main.qml` passes the
+  singleton of the `AsyaMail` module (`#[qml_element]` + `#[qml_singleton]`); `Main.qml` passes the
   singletons to the views as `required property` values (ARCHITECTURE §9.1).
 - QObjects (`#[qobject]`) hold what the view binds: properties (`#[qproperty(...)]`; fixed words
   are `CONSTANT`), invokables (`#[qinvokable]`) that turn a user action into a core **command**,

@@ -9,8 +9,8 @@ use std::collections::HashSet;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::{Arc, Weak};
 
-use my_mail_core::{MessageId, PaneId};
-use my_mail_sanitize::{ReadAloud, Sanitized};
+use asya_mail_core::{MessageId, PaneId};
+use asya_mail_sanitize::{ReadAloud, Sanitized};
 
 use super::reading_view::{ATTACHMENTS, Cell, INVITATION, Row};
 
@@ -28,7 +28,7 @@ const CUT_SHORT: &str = "This is too long to read here to its end.";
 const WAITING: &str = "Getting this message\u{2026}";
 
 /// What a message says stands between two lines of ours with a word that is nowhere in it, so nothing in a
-/// message can pass for the end of it and for what my-mail says after that. A line that speaks of the
+/// message can pass for the end of it and for what Asya Mail says after that. A line that speaks of the
 /// "message text" itself is given to the message. What counts is what is heard, not how it is written.
 const BEGINS: &str = "Message text begins, ";
 const ENDS: &str = "Message text ends, ";

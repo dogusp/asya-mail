@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-system"
-description = "What my-mail asks of the operating system, behind a safe interface: folders, private files, and on Windows and macOS links, file choosers, notifications and the one running my-mail."
+name = "asya-mail-system"
+description = "What asya-mail asks of the operating system, behind a safe interface: folders, private files, and on Windows and macOS links, file choosers, notifications and the one running asya-mail."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish.workspace = true
 
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
-# The system's own file dialogs. MIT. Without its features, which are Linux's (there the portal is asked, in my-mail-core).
+# The system's own file dialogs. MIT. Without its features, which are Linux's (there the portal is asked, in asya-mail-core).
 rfd = { version = "0.18.0", default-features = false }
 # How rfd is told which window asks. MIT, Apache-2.0 or Zlib.
 raw-window-handle = "0.6.2"
@@ -77,7 +77,7 @@ objc2-app-kit = { version = "0.3.2", default-features = false, features = [
     "NSWindow",
     "NSWorkspace",
 ] }
-objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSBundle", "NSError", "NSGeometry", "NSLocale", "NSObject", "NSRange", "NSSet", "NSString", "NSURL", "NSUserDefaults", "objc2-core-foundation"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSAppleEventDescriptor", "NSAppleEventManager", "NSArray", "NSBundle", "NSError", "NSGeometry", "NSLocale", "NSNotification", "NSObject", "NSRange", "NSRunLoop", "NSSet", "NSString", "NSURL", "NSUserDefaults", "objc2-core-foundation"] }
 objc2-user-notifications = { version = "0.3.2", default-features = false, features = [
     "std",
     "block2",

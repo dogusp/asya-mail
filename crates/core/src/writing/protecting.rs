@@ -11,10 +11,10 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use my_mail_compose::{Recipient, Sender};
-use my_mail_mime::{Attached, FileContent, Outgoing, Readers, Seed, SentTime};
-use my_mail_model::{DraftId, EmailAddress, Subject};
-use my_mail_store::{KeyKind, Protection, Store};
+use asya_mail_compose::{Recipient, Sender};
+use asya_mail_mime::{Attached, FileContent, Outgoing, Readers, Seed, SentTime};
+use asya_mail_model::{DraftId, EmailAddress, Subject};
+use asya_mail_store::{KeyKind, Protection, Store};
 
 use super::closing::{self, Closer, NotClosed};
 use super::record::Fields;
@@ -39,7 +39,7 @@ impl Takes {
         let at = mailbox.at();
         if at.is_microsoft() {
             Self::Header {
-                limit: Some(my_mail_graph::LARGEST_WHOLE),
+                limit: Some(asya_mail_graph::LARGEST_WHOLE),
             }
         } else if matches!(at, At::Gmail(..)) {
             Self::Header { limit: None }
@@ -264,7 +264,7 @@ mod tests {
 
     fn message(to: &[&str], bcc: &[&str]) -> Outgoing {
         let people = |all: &[&str]| all.iter().copied().map(person).collect();
-        let time = SentTime::new(my_mail_model::Timestamp::from_unix_millis(0), 0);
+        let time = SentTime::new(asya_mail_model::Timestamp::from_unix_millis(0), 0);
         let mut message = Outgoing::new(person("me@example.com"), time, Seed::random().unwrap());
         (message.to, message.bcc) = (people(to), people(bcc));
         message

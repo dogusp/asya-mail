@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::commands::{CommandId, command};
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::commands::{CommandId, command};
 
 use super::acting;
 use super::shortcuts_view::{Line, Section, Sheet, sheet};

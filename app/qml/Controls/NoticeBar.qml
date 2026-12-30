@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A question or a hint above what it is about (DESIGN §3.2): `selectionInactive`, radius 6, an icon,
 // 13 `textSoft` words and up to two buttons. It never covers anything and nothing waits for it.

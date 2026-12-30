@@ -1,6 +1,6 @@
 //! Contacts that come in from a file: into a group made for them, each by a waiting change like the user's own, and out again.
 
-use my_mail_model::{ContactCall, ContactWork, FolderName, GroupKey, Kept, RemoteId};
+use asya_mail_model::{ContactCall, ContactWork, FolderName, GroupKey, Kept, RemoteId};
 
 use super::world::{Fate, Kind, Somebody, World, card, id, moment};
 use crate::{

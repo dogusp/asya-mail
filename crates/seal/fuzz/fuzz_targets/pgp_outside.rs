@@ -2,9 +2,9 @@
 //! The input is the thing itself, or changes to a good message.
 #![no_main]
 
+use asya_mail_seal::facts::{Address, clean_name};
+use asya_mail_seal::pgp::{Fingerprint, Message, Pick, PublicKeys, SecretKey, Signatures, Subkey};
 use libfuzzer_sys::fuzz_target;
-use my_mail_seal::facts::{Address, clean_name};
-use my_mail_seal::pgp::{Fingerprint, Message, Pick, PublicKeys, SecretKey, Signatures, Subkey};
 
 const NAME: [u8; 20] = [7; 20];
 

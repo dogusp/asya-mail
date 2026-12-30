@@ -6,9 +6,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
-use my_mail_import::{Found, Kind, Losses, Means, OpenError, Options, Record, Source};
-use my_mail_model::{AccountId, FolderId, FolderRole};
-use my_mail_store::{ImportState, ImportWait};
+use asya_mail_import::{Found, Kind, Losses, Means, OpenError, Options, Record, Source};
+use asya_mail_model::{AccountId, FolderId, FolderRole};
+use asya_mail_store::{ImportState, ImportWait};
 use tokio::task::JoinHandle;
 
 use super::*;
@@ -52,7 +52,7 @@ struct Accounts {
     /// Holds up the answer that is given now, until it is told to go.
     late: Arc<Mutex<Option<Arc<tokio::sync::Notify>>>>,
     /// Why there is no way to an account's mail; `None`: there is one.
-    closed: Arc<Mutex<Option<my_mail_provider::ErrorKind>>>,
+    closed: Arc<Mutex<Option<asya_mail_provider::ErrorKind>>>,
     server: server::Server,
 }
 
@@ -108,14 +108,14 @@ impl Homes for NoHomes {
     fn is_empty<'a>(
         &'a self,
         _: AccountId,
-        _: &'a my_mail_model::RemoteId,
+        _: &'a asya_mail_model::RemoteId,
     ) -> homes::Answer<'a, Result<bool, way::Fault>> {
         Box::pin(std::future::ready(Ok(false)))
     }
 
-    fn changed(&self, _: AccountId, _: my_mail_store::ImportKind) {}
+    fn changed(&self, _: AccountId, _: asya_mail_store::ImportKind) {}
 
-    fn look_again(&self, _: my_mail_store::ImportKind) {}
+    fn look_again(&self, _: asya_mail_store::ImportKind) {}
 }
 
 /// The real files, but with a password if there is one, and as Outlook's.
@@ -174,9 +174,9 @@ impl look::Opened for Book {
 
     async fn read(
         &mut self,
-        key: my_mail_import::Key,
+        key: asya_mail_import::Key,
         out: &std::fs::File,
-    ) -> Result<my_mail_import::Given, my_mail_import::ReadError> {
+    ) -> Result<asya_mail_import::Given, asya_mail_import::ReadError> {
         look::Opened::read(&mut self.inner, key, out).await
     }
 
@@ -184,8 +184,8 @@ impl look::Opened for Book {
         &mut self,
         number: u32,
         at: u64,
-        now: &my_mail_import::ItemNow,
-    ) -> Result<my_mail_import::GivenItem, my_mail_import::ReadError> {
+        now: &asya_mail_import::ItemNow,
+    ) -> Result<asya_mail_import::GivenItem, asya_mail_import::ReadError> {
         look::Opened::read_item(&mut self.inner, number, at, now).await
     }
 
@@ -371,7 +371,7 @@ impl Bench {
     }
 
     /// Brings in a file as far as the queue.
-    async fn queued(&mut self, name: &str, bytes: &str) -> my_mail_store::ImportId {
+    async fn queued(&mut self, name: &str, bytes: &str) -> asya_mail_store::ImportId {
         let path = self.file(name, bytes);
         self.take(&path);
         let first = self
@@ -402,7 +402,7 @@ impl Bench {
         self.store.close().await.unwrap();
     }
 
-    /// my-mail ends and starts again.
+    /// Asya Mail ends and starts again.
     async fn restart(&mut self) {
         let (reply, stopped) = oneshot::channel();
         self.inputs.send(Input::Shutdown(reply)).unwrap();
@@ -425,7 +425,7 @@ impl Bench {
     }
 }
 
-/// A folder my-mail knows, with a name and an id that are not the same.
+/// A folder Asya Mail knows, with a name and an id that are not the same.
 async fn named_folder(
     store: &Store,
     account: AccountId,
@@ -433,18 +433,18 @@ async fn named_folder(
     name: &str,
     role: FolderRole,
 ) -> FolderId {
-    let folder = my_mail_model::RemoteFolder {
+    let folder = asya_mail_model::RemoteFolder {
         server_id: id.parse().unwrap(),
         parent: None,
-        name: my_mail_model::FolderName::new(name),
+        name: asya_mail_model::FolderName::new(name),
         role,
         unread: 0,
         total: 0,
         hidden: false,
     };
-    let page = my_mail_store::FolderPage {
-        changes: vec![my_mail_store::FolderChange::Upsert(folder)],
-        cursor: my_mail_model::DeltaCursor::Next("folders".parse().unwrap()),
+    let page = asya_mail_store::FolderPage {
+        changes: vec![asya_mail_store::FolderChange::Upsert(folder)],
+        cursor: asya_mail_model::DeltaCursor::Next("folders".parse().unwrap()),
     };
     let applied = store.apply_folder_page(account, page).await.unwrap();
     applied.added[0]
@@ -462,7 +462,7 @@ fn mails(count: usize) -> String {
     })
 }
 
-/// A Takeout with labels my-mail does not know.
+/// A Takeout with labels Asya Mail does not know.
 fn takeout(labels: &[&str]) -> String {
     labels
         .iter()
@@ -768,7 +768,7 @@ fn every_error_of_the_files_has_its_words() {
     let (_, details) = look::Failure::Files(read()).told().unwrap();
     assert_eq!(details.as_deref(), Some("permission denied"));
     assert_eq!(look::Failure::GivenUp.told(), None);
-    let store = my_mail_store::StoreError::Interrupted;
+    let store = asya_mail_store::StoreError::Interrupted;
     assert_eq!(
         look::Failure::Store(store).told().unwrap().0,
         ImportRefusal::Data
@@ -1113,7 +1113,7 @@ async fn a_look_that_is_given_up_leaves_nothing() {
         tokio::time::sleep(Duration::from_millis(10)).await;
         left = bench.store.imports().await.unwrap();
     }
-    // my-mail ends with the dialog open: the next one begins without it.
+    // Asya Mail ends with the dialog open: the next one begins without it.
     let begun = bench.queued("b.mbox", &mails(1)).await;
     bench.take(&path);
     bench.what().await;

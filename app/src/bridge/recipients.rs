@@ -3,10 +3,10 @@
 use core::pin::Pin;
 use std::fmt::Write as _;
 
+use asya_mail_core::contacts::ContactGroupId;
+use asya_mail_core::writing::{ComposeId, Field, RecipientEntry};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
-use my_mail_core::contacts::ContactGroupId;
-use my_mail_core::writing::{ComposeId, Field, RecipientEntry};
 
 use super::compose::{draft_of, run};
 use super::draft_protection_view::Mark;
@@ -344,7 +344,7 @@ impl qobject::Recipients {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::writing::{RecipientGroup, RecipientList};
+    use asya_mail_core::writing::{RecipientGroup, RecipientList};
 
     use super::*;
 
@@ -353,7 +353,7 @@ mod tests {
         let id = ContactGroupId::from_raw(4).expect("a number");
         let mut list = RecipientList::new();
         list.add_text("ann@example.com, ben@example.com, nobody");
-        let people: Vec<my_mail_core::Recipient> = list.recipients().cloned().collect();
+        let people: Vec<asya_mail_core::Recipient> = list.recipients().cloned().collect();
         let group = RecipientGroup::new(id, "Platform team", people, Vec::new());
         list.push(group);
         let entries = list.entries().iter().cloned();

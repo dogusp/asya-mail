@@ -5,10 +5,10 @@ use std::path::Path;
 use std::process::Command;
 use std::time::SystemTime;
 
-use my_mail_seal::pgp::{Fingerprint, Message, Pick, PublicKeys, SecretKey, Subkey};
-use my_mail_seal::protocol::Locked;
-use my_mail_seal::{Seals, Signers};
-use my_mail_store::KeyStore;
+use asya_mail_seal::pgp::{Fingerprint, Message, Pick, PublicKeys, SecretKey, Subkey};
+use asya_mail_seal::protocol::Locked;
+use asya_mail_seal::{Seals, Signers};
+use asya_mail_store::KeyStore;
 
 use super::desk::pointer::Eyes;
 use super::desk::{App, Desk, helper, keysym};
@@ -210,7 +210,7 @@ fn the_offer_is_taken_and_kept_for_these_people() {
     std::fs::remove_dir_all(folder).unwrap();
 }
 
-/// What was being written encrypted when my-mail crashed was readable nowhere, is open again, and goes encrypted, with all of it.
+/// What was being written encrypted when Asya Mail crashed was readable nowhere, is open again, and goes encrypted, with all of it.
 #[test]
 fn an_encrypted_mail_is_open_again_after_a_crash() {
     const TEXT: &str = "wombats-dance-at-noon";
@@ -226,7 +226,7 @@ fn an_encrypted_mail_is_open_again_after_a_crash() {
     app.expect("draft state shown state=\"local\"");
     // Noted after the draft was written: a crash in between leaves it without its window.
     desk.wait_until("the note for a crash has the draft", |desk| {
-        let note = std::fs::read(desk.folder.join("state/my-mail/state.json"));
+        let note = std::fs::read(desk.folder.join("state/asya-mail/state.json"));
         let note = note.unwrap_or_default();
         serde_json::from_slice::<serde_json::Value>(&note)
             .is_ok_and(|note| note["drafts"].as_array().is_some_and(|all| all.len() == 1))
@@ -268,7 +268,7 @@ fn hold_the_keyring(desk: &Desk, is_held: bool) {
     assert!(status.unwrap().success(), "kill -s {signal} failed");
 }
 
-/// my-mail ends after Send was pressed and before the keyring said anything, so nobody knows how the mail is to go. It goes nowhere, the
+/// Asya Mail ends after Send was pressed and before the keyring said anything, so nobody knows how the mail is to go. It goes nowhere, the
 /// next start says so once, and it is sent from there.
 #[test]
 fn a_mail_nobody_knew_how_to_send_is_told_of_at_the_next_start() {

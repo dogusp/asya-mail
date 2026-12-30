@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The contacts in the middle pane (DESIGN §3.37): the title with its number, Select and Sort, then the people under their letters, or
 // what there is to say where nobody is. The rows are the core's (`contacts`); it is told which of them are in sight and reads them.

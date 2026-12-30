@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The agenda's list (DESIGN §3.15; ARCHITECTURE §9.10). The event beside it is in tst_Calendar and tst_EventPage.

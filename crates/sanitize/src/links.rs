@@ -4,7 +4,7 @@
 use std::collections::HashSet;
 use std::fmt::{self, Write as _};
 
-use my_mail_model::is_default_ignorable;
+use asya_mail_model::is_default_ignorable;
 use percent_encoding::percent_decode_str;
 use url::{Host, Url};
 

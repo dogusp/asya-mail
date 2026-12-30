@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What a search found among the events (DESIGN §3.30), in the agenda's list: what was looked for and how many there are, the filters
 // Calendar and Date, what is coming up (the soonest first) and what was earlier (the latest first), and at the end how far was

@@ -5,13 +5,13 @@
 
 mod common;
 
-use common::berlin;
-use jiff::ToSpan as _;
-use jiff::civil::{DateTime, date};
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Answer, Attendee, Calendar, CalendarTime, CardVersion, Contact, Email, Event, Label,
     Name, Phone, PostalAddress, Rule, Series, Window,
 };
+use common::berlin;
+use jiff::ToSpan as _;
+use jiff::civil::{DateTime, date};
 use proptest::prelude::*;
 
 /// Text with what is special in these files in it more often than chance has it.

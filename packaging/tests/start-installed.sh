@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts an installed my-mail on the real desktop of Windows or macOS and closes it as the system does. The counterpart
+# Starts an installed Asya Mail on the real desktop of Windows or macOS and closes it as the system does. The counterpart
 # of start.sh, for the two systems whose folders cannot be somewhere else.
 #
 #   start-installed.sh <program> <folder for the log and the picture>
@@ -8,9 +8,9 @@
 set -euo pipefail
 
 program=$1 kept=$2
-[[ ${MY_MAIL_THROWAWAY_MACHINE:-} == yes ]] || { echo "error: only on a machine that is thrown away" >&2; exit 2; }
+[[ ${ASYA_MAIL_THROWAWAY_MACHINE:-} == yes ]] || { echo "error: only on a machine that is thrown away" >&2; exit 2; }
 log=$kept/start.log
-QT_FORCE_STDERR_LOGGING=1 MY_MAIL_DEBUG=1 "$program" 2> "$log" &
+QT_FORCE_STDERR_LOGGING=1 ASYA_MAIL_DEBUG=1 "$program" 2> "$log" &
 app=$!
 fail() { cat "$log" >&2; echo "error: $1" >&2; kill -KILL "$app" 2> /dev/null || true; exit 1; }
 seconds=0
@@ -24,7 +24,7 @@ if [[ $OSTYPE == darwin* ]]; then
   kill -TERM "$app"
 else
   # Without /f it asks the window to close. Git's bash would take the option for a path.
-  MSYS2_ARG_CONV_EXCL='*' taskkill.exe /im my-mail.exe
+  MSYS2_ARG_CONV_EXCL='*' taskkill.exe /im asya-mail.exe
 fi
 status=0
 wait "$app" || status=$?

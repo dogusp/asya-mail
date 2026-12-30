@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A toast (DESIGN §3.8): bottom centre of the window, `toastBottom` from its edge, above
 // everything including an open dialog and its scrim. `raised`, 1 px `borderStrong`, radius 8,

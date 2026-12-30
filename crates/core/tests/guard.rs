@@ -1,5 +1,5 @@
 //! No test reaches a real server unless it is a live one: that the guard
-//! (`my_mail_auth::guard`) is part of every test build, and that no test sends requests around it.
+//! (`asya_mail_auth::guard`) is part of every test build, and that no test sends requests around it.
 //! That the guard itself works is tested where the requests are sent (`crates/auth`,
 //! `crates/graph`).
 
@@ -13,18 +13,18 @@ use serde_json::Value;
 
 /// The crates that make requests; their `test-endpoints` feature builds the guard in.
 const CLIENTS: [&str; 12] = [
-    "my-mail-auth",
-    "my-mail-graph",
-    "my-mail-gmail",
-    "my-mail-google",
-    "my-mail-net",
-    "my-mail-imap",
-    "my-mail-smtp",
-    "my-mail-discover",
-    "my-mail-dav",
-    "my-mail-provider",
-    "my-mail-pictures",
-    "my-mail-trust",
+    "asya-mail-auth",
+    "asya-mail-graph",
+    "asya-mail-gmail",
+    "asya-mail-google",
+    "asya-mail-net",
+    "asya-mail-imap",
+    "asya-mail-smtp",
+    "asya-mail-discover",
+    "asya-mail-dav",
+    "asya-mail-provider",
+    "asya-mail-pictures",
+    "asya-mail-trust",
 ];
 
 fn workspace() -> PathBuf {
@@ -82,11 +82,11 @@ fn every_crate_that_can_make_requests_tests_with_the_guard() {
 
     let graph = packages
         .iter()
-        .find(|package| package["name"] == "my-mail-graph")
+        .find(|package| package["name"] == "asya-mail-graph")
         .unwrap();
     assert_eq!(
         names(&graph["features"]["test-endpoints"]),
-        ["my-mail-auth/test-endpoints"]
+        ["asya-mail-auth/test-endpoints"]
     );
 }
 
@@ -104,7 +104,7 @@ fn rust_files(directory: &Path, files: &mut Vec<PathBuf>) {
 }
 
 /// A file that makes a client of its own checks its addresses with the guard too, unless it holds
-/// live tests, which are ignored without `MY_MAIL_LIVE=1`.
+/// live tests, which are ignored without `ASYA_MAIL_LIVE=1`.
 #[test]
 fn no_file_sends_requests_around_the_guard() {
     let mut files = Vec::new();
@@ -125,7 +125,7 @@ fn no_file_sends_requests_around_the_guard() {
         }
         clients += 1;
         let live = path.file_name().is_some_and(|name| name == "live.rs")
-            && text.contains("MY_MAIL_LIVE")
+            && text.contains("ASYA_MAIL_LIVE")
             && text.contains("#[ignore");
         assert!(
             live || text.contains("guard::local_only("),
@@ -173,16 +173,16 @@ fn no_file_looks_up_or_connects_around_the_guard() {
 fn core_and_app_build_every_client_with_the_guard() {
     let metadata = metadata();
     let packages = metadata["packages"].as_array().unwrap();
-    for name in ["my-mail-core", "my-mail"] {
+    for name in ["asya-mail-core", "asya-mail"] {
         let package = packages.iter().find(|package| package["name"] == name);
         let dependencies = package.unwrap()["dependencies"].as_array().unwrap();
         for client in [
-            "my-mail-auth",
-            "my-mail-graph",
-            "my-mail-gmail",
-            "my-mail-google",
-            "my-mail-discover",
-            "my-mail-dav",
+            "asya-mail-auth",
+            "asya-mail-graph",
+            "asya-mail-gmail",
+            "asya-mail-google",
+            "asya-mail-discover",
+            "asya-mail-dav",
         ] {
             assert!(
                 dependencies.iter().any(|dependency| {

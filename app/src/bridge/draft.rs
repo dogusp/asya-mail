@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::Timestamp;
+use asya_mail_core::writing::ComposeId;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QByteArray, QString, QStringList, QVariant};
-use my_mail_core::Timestamp;
-use my_mail_core::writing::ComposeId;
 
 use super::compose::{draft_of, run};
 use super::desktop::parent_window;

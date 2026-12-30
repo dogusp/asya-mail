@@ -13,8 +13,8 @@
 //! Only "full network" counts as online: a captive portal, a limited or a local-only network
 //! cannot reach Microsoft either.
 
+use asya_mail_sync::Connectivity;
 use futures_util::StreamExt as _;
-use my_mail_sync::Connectivity;
 use tokio::sync::watch;
 
 use super::super::Bus;
@@ -367,7 +367,7 @@ pub(crate) mod tests {
         // No bus at all.
         let (sender, state) = watch::channel(Connectivity::Online);
         follow(
-            Bus::Address("unix:path=/nonexistent/my-mail-bus".into()),
+            Bus::Address("unix:path=/nonexistent/asya-mail-bus".into()),
             sender,
             watch::Sender::default(),
         )

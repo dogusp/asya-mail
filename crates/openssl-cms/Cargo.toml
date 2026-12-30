@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-openssl-cms"
+name = "asya-mail-openssl-cms"
 description = "S/MIME with OpenSSL: signing, checking, encrypting, and opening in two steps that keep the private key away from the content."
 version.workspace = true
 edition.workspace = true
@@ -8,10 +8,10 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
-# Only for the helper program without rights, never for my-mail itself: OpenSSL has had faults that a received
+# Only for the helper program without rights, never for Asya Mail itself: OpenSSL has had faults that a received
 # message could reach.
 [dependencies]
-my-mail-cms-envelope.workspace = true
+asya-mail-cms-envelope.workspace = true
 # Safe types for certificates and keys, and the linking to OpenSSL. Apache-2.0, MIT, and MIT or Apache-2.0. What
 # they lack of CMS is declared in `src/raw.rs`.
 foreign-types = "0.3.2"
@@ -21,15 +21,15 @@ libc.workspace = true
 thiserror.workspace = true
 zeroize = "1.9.0"
 # Only for the helper of the tests.
-my-mail-confine = { workspace = true, optional = true }
+asya-mail-confine = { workspace = true, optional = true }
 serde = { workspace = true, optional = true }
 
 [features]
 # Builds the helper of the tests. Not for the app.
-test-helpers = ["dep:my-mail-confine", "dep:serde"]
+test-helpers = ["dep:asya-mail-confine", "dep:serde"]
 
 [dev-dependencies]
-my-mail-openssl-cms = { path = ".", features = ["test-helpers"] }
+asya-mail-openssl-cms = { path = ".", features = ["test-helpers"] }
 tokio = { workspace = true, features = ["io-util", "rt-multi-thread", "time"] }
 
 # Unlocks and opens in a process without rights, as the app's own helper will.

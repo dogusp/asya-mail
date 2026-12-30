@@ -1,5 +1,5 @@
 [package]
-name = "my-mail"
+name = "asya-mail"
 description = "A native mail client for Linux: Rust core, Qt Quick interface."
 version.workspace = true
 edition.workspace = true
@@ -9,12 +9,12 @@ repository.workspace = true
 publish.workspace = true
 
 [lib]
-name = "my_mail"
+name = "asya_mail"
 path = "src/lib.rs"
 
-# The binary only calls `my_mail::run`; its tests and docs are the library's.
+# The binary only calls `asya_mail::run`; its tests and docs are the library's.
 [[bin]]
-name = "my-mail"
+name = "asya-mail"
 path = "src/main.rs"
 test = false
 doc = false
@@ -26,23 +26,23 @@ cxx-qt-lib = { workspace = true, features = ["qt_gui", "qt_qml", "qt_quickcontro
 # What is pasted into and copied from the editor, and link addresses.
 # The number a screen reader hears around a message, which nobody may guess.
 getrandom = { workspace = true, features = ["std"] }
-my-mail-compose.workspace = true
-my-mail-core.workspace = true
+asya-mail-compose.workspace = true
+asya-mail-core.workspace = true
 # The addresses of files, as other programs are given them.
 url.workspace = true
 # Only with `test-endpoints`: the identity platform the tests fake on this computer.
-my-mail-auth = { workspace = true, optional = true }
+asya-mail-auth = { workspace = true, optional = true }
 # The same: the network in which their servers of contacts are found.
-my-mail-dav = { workspace = true, optional = true }
+asya-mail-dav = { workspace = true, optional = true }
 # The same: that fake platform is their Microsoft Graph too.
-my-mail-graph = { workspace = true, optional = true }
+asya-mail-graph = { workspace = true, optional = true }
 # The message view: the page the sanitiser made, and the remote pictures the reader allowed.
-my-mail-pictures.workspace = true
-my-mail-sanitize.workspace = true
+asya-mail-pictures.workspace = true
+asya-mail-sanitize.workspace = true
 # What is written is checked against the dictionaries on this computer.
-my-mail-spell.workspace = true
+asya-mail-spell.workspace = true
 # The names of what is made in the user's folders; on Windows also where libraries are loaded from.
-my-mail-system.workspace = true
+asya-mail-system.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 # Passphrases that are typed are wiped after use (RustCrypto, MIT or Apache-2.0; crates/seal has it already).
@@ -56,18 +56,18 @@ x11rb = { workspace = true, features = ["xfixes"] }
 rustix = { workspace = true, features = ["process"] }
 
 [features]
-# The tests' own: the app reads `MY_MAIL_TEST_IDENTITY_PLATFORM` and accepts plain `http` on a
-# loopback address for it (the features of the same name of `my-mail-auth` and `my-mail-graph`).
+# The tests' own: the app reads `ASYA_MAIL_TEST_IDENTITY_PLATFORM` and accepts plain `http` on a
+# loopback address for it (the features of the same name of `asya-mail-auth` and `asya-mail-graph`).
 # Only the dev-dependency on this package below turns it on, so no build of the app that is shipped
 # has it.
 test-endpoints = [
-    "dep:my-mail-auth",
-    "dep:my-mail-dav",
-    "dep:my-mail-graph",
-    "my-mail-auth/test-endpoints",
-    "my-mail-core/test-endpoints",
-    "my-mail-graph/test-endpoints",
-    "my-mail-pictures/test-endpoints",
+    "dep:asya-mail-auth",
+    "dep:asya-mail-dav",
+    "dep:asya-mail-graph",
+    "asya-mail-auth/test-endpoints",
+    "asya-mail-core/test-endpoints",
+    "asya-mail-graph/test-endpoints",
+    "asya-mail-pictures/test-endpoints",
 ]
 
 # Qt needs the main thread: these tests bring their own `main`.
@@ -101,28 +101,28 @@ harness = false
 
 [dev-dependencies]
 # The integration tests run the binary against a fake identity platform.
-my-mail = { path = ".", features = ["test-endpoints"] }
+asya-mail = { path = ".", features = ["test-endpoints"] }
 # The accounts test: its fake identity platform answers with Microsoft's ID tokens (base64),
 # reads the keyring (auth) and the database (store) the app wrote, plays the browser (reqwest)
 # and the portal (zbus, tokio), and types on the app's X11 window (x11rb's XTEST).
 base64.workspace = true
-my-mail-auth = { workspace = true, features = ["test-endpoints"] }
-my-mail-model.workspace = true
+asya-mail-auth = { workspace = true, features = ["test-endpoints"] }
+asya-mail-model.workspace = true
 # The fake Microsoft Graph (crates/sync/tests/common/fake.rs) is written with its types.
-my-mail-graph = { workspace = true, features = ["test-endpoints"] }
+asya-mail-graph = { workspace = true, features = ["test-endpoints"] }
 # Every other client the core brings along: in a test build none reaches another computer.
-my-mail-discover = { workspace = true, features = ["test-endpoints"] }
-my-mail-dav = { workspace = true, features = ["test-endpoints"] }
-my-mail-gmail = { workspace = true, features = ["test-endpoints"] }
-my-mail-google = { workspace = true, features = ["test-endpoints"] }
+asya-mail-discover = { workspace = true, features = ["test-endpoints"] }
+asya-mail-dav = { workspace = true, features = ["test-endpoints"] }
+asya-mail-gmail = { workspace = true, features = ["test-endpoints"] }
+asya-mail-google = { workspace = true, features = ["test-endpoints"] }
 # The mail server of `mail_server.rs` (crates/imap/tests/common) is written with its types.
-my-mail-imap = { workspace = true, features = ["test-endpoints"] }
-my-mail-net.workspace = true
+asya-mail-imap = { workspace = true, features = ["test-endpoints"] }
+asya-mail-net.workspace = true
 # The mail that `sealed.rs` opens is encrypted by the same engine, with a key of its own.
-my-mail-seal.workspace = true
+asya-mail-seal.workspace = true
 # The passwords of the accounts that `contacts.rs` puts into the keyring.
 secrecy.workspace = true
-my-mail-store.workspace = true
+asya-mail-store.workspace = true
 # The certificate of the server the message view's test gets its pictures from.
 rcgen = "0.14.12"
 reqwest = { workspace = true, features = ["rustls"] }
@@ -130,7 +130,7 @@ tokio = { workspace = true, features = ["io-util", "net", "rt", "rt-multi-thread
 wiremock.workspace = true
 x11rb = { workspace = true, features = ["xtest"] }
 zbus = { workspace = true, features = ["tokio", "proxy", "service"] }
-# The same server's TLS, as in `my-mail-pictures`.
+# The same server's TLS, as in `asya-mail-pictures`.
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-lc-rs", "tls12"] }
 # FIFOs that tell the security tests whether a file was opened, and the end of a page's process.
 libc.workspace = true

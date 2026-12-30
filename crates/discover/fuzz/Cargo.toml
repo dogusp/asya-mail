@@ -6,7 +6,7 @@
 # (run from crates/discover; see the `testing` skill).
 
 [package]
-name = "my-mail-discover-fuzz"
+name = "asya-mail-discover-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -17,7 +17,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-discover = { path = "..", features = ["fuzzing"] }
+asya-mail-discover = { path = "..", features = ["fuzzing"] }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

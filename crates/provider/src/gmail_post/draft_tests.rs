@@ -86,7 +86,7 @@ async fn an_answer_that_is_lost_makes_no_second_draft() {
     }
 }
 
-/// my-mail did not hear that its version is there. By the next one that is known by its name, and nobody else's is.
+/// Asya Mail did not hear that its version is there. By the next one that is known by its name, and nobody else's is.
 #[tokio::test]
 async fn a_version_of_ours_nobody_heard_of_is_still_ours() {
     let bench = Bench::new().await;

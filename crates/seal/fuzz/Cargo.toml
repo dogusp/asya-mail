@@ -1,4 +1,4 @@
-# Fuzz target for my-mail-seal (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
+# Fuzz target for asya-mail-seal (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
 # toolchain, everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run pgp_outside -- -max_total_time=120 -max_len=1000
@@ -6,7 +6,7 @@
 # (run from crates/seal; see the `testing` skill)
 
 [package]
-name = "my-mail-seal-fuzz"
+name = "asya-mail-seal-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -17,7 +17,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-seal = { path = ".." }
+asya-mail-seal = { path = ".." }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

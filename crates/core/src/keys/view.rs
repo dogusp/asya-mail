@@ -5,8 +5,8 @@ use std::fmt;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use my_mail_model::{AccountId, DisplayName, DraftId, Timestamp};
-pub use my_mail_store::{
+use asya_mail_model::{AccountId, DisplayName, DraftId, Timestamp};
+pub use asya_mail_store::{
     AskPassphrase, CompanyId, DamagedFile, KeyKind, KeyRef, KeyWord, OwnKeyId,
 };
 
@@ -22,7 +22,7 @@ use crate::accounts::{ParentWindow, TypedPassword};
 pub struct KeysTask(u64);
 
 impl KeysTask {
-    /// A number nothing else has while my-mail runs.
+    /// A number nothing else has while Asya Mail runs.
     #[must_use]
     pub fn next() -> Self {
         static LAST: AtomicU64 = AtomicU64::new(0);
@@ -72,7 +72,7 @@ pub enum KeysCommand {
         key: OwnKeyId,
         /// What was typed.
         passphrase: TypedPassword,
-        /// "Keep it unlocked until my-mail closes".
+        /// "Keep it unlocked until Asya Mail closes".
         until_closed: bool,
     },
     /// "Ask for the passphrase".
@@ -349,7 +349,7 @@ pub enum KeysWork {
     UndoRemoval,
     /// [`KeysCommand::SendAlong`] and [`KeysCommand::RemindLater`].
     Choose(OwnKeyId),
-    /// What my-mail does by itself for the keys after a start. It is tried again, and told once until it works.
+    /// What Asya Mail does by itself for the keys after a start. It is tried again, and told once until it works.
     Upkeep,
 }
 
@@ -579,11 +579,11 @@ pub enum KeyTrouble {
     KeptElsewhere,
     /// It asks for far more than a key needs.
     TooLarge,
-    /// It is of these kinds, which my-mail can't use ([`key_kind_name`]). None when it can't be told.
+    /// It is of these kinds, which Asya Mail can't use ([`key_kind_name`]). None when it can't be told.
     Unusable(Vec<u8>),
     /// The file can't be read, or the backup not be written there: this is what the system said.
     File(FileTrouble),
-    /// Another my-mail changed it meanwhile.
+    /// Another Asya Mail changed it meanwhile.
     Changed,
     /// It was taken back for good, and only opens old mail.
     Withdrawn,
@@ -651,7 +651,7 @@ impl From<Fault> for KeyTrouble {
 
 impl From<NotDone> for KeyTrouble {
     fn from(why: NotDone) -> Self {
-        use my_mail_store::StoreError;
+        use asya_mail_store::StoreError;
 
         use super::backup::NotWritten;
         match why {
@@ -748,7 +748,7 @@ pub enum PersonState {
     VouchedFor(DisplayName),
     /// "Not compared".
     NotCompared,
-    /// "New key, not compared": another one was compared before, and my-mail asks before it uses this one.
+    /// "New key, not compared": another one was compared before, and Asya Mail asks before it uses this one.
     New,
     /// There is no key that can be used, and this is why the last can't.
     Over(KeyOver),

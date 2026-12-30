@@ -3,11 +3,11 @@
 //! event's organizer" (<https://developers.google.com/workspace/calendar/api/v3/reference/events/move>, read 2026-12-23), and is
 //! asked not to: nothing changes for them. As everywhere it says that "some emails might still be sent".
 
-use my_mail_gmail::AccessTokens;
-use my_mail_google::{
+use asya_mail_gmail::AccessTokens;
+use asya_mail_google::{
     ChangeOutcome, EventId, EventKind as Kind, EventRecord as Record, Settled, Special,
 };
-use my_mail_model::{
+use asya_mail_model::{
     EventCall, EventDraft, EventField, EventNews, Kept, MAX_SUBJECT_CHARS, MoveCall, MoveOutcome,
     Moved, NewItemKey, RemoteId, Telling, Told,
 };
@@ -78,7 +78,7 @@ pub(super) fn other(record: &Record) -> Vec<String> {
         .collect()
 }
 
-/// The most of a place that is read ([`my_mail_google`] cuts there): one that long can be longer.
+/// The most of a place that is read ([`asya_mail_google`] cuts there): one that long can be longer.
 const LONGEST_PLACE: usize = 1_023;
 
 pub(super) fn lengths(record: &Record) -> [(EventField, usize, usize); 2] {

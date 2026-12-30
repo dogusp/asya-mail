@@ -1,7 +1,7 @@
 //! What there was with somebody lately, and when one meets them next: out of the mail and the calendars on this computer, by their
 //! addresses. Nobody is asked for it.
 
-use my_mail_model::{MessageId, Subject, Timestamp};
+use asya_mail_model::{MessageId, Subject, Timestamp};
 use rusqlite::params;
 
 use super::rows;

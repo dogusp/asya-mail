@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "View source" (DESIGN §3.12): a message as it is on the wire, as plain text. It is made of parts that are
 // there already: the dialog of the shortcuts and the text box of the licences.

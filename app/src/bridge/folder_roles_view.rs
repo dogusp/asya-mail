@@ -1,7 +1,7 @@
 //! "Which folder is which?" (DESIGN §3.34): what the `FolderRoles` object shows, and what it asks the core for. Plain Rust,
 //! tested without Qt.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountFolders, AccountId, ActionCommand, FolderId, FolderProblem, FolderRole, NamedFolder,
 };
 
@@ -76,7 +76,7 @@ impl FolderRolesView {
         }
     }
 
-    /// The core tells an account's folders. What the user chose stays; before that my-mail's guesses are taken.
+    /// The core tells an account's folders. What the user chose stays; before that Asya Mail's guesses are taken.
     pub(crate) fn told(&mut self, tree: &AccountFolders) {
         if self.account != Some(tree.account) || tree.rows.is_empty() {
             return;
@@ -210,7 +210,7 @@ impl FolderRolesView {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountKind, Event, FolderRow, MailEvent};
+    use asya_mail_core::{AccountKind, Event, FolderRow, MailEvent};
 
     use super::*;
     use crate::bridge::mail_data::tests::{account, folder, folder_id, tree};

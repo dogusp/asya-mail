@@ -3,10 +3,10 @@
 
 use std::fmt::Write as _;
 
+use asya_mail_net::Credential;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use md5::Md5;
-use my_mail_net::Credential;
 use reqwest::header::{HeaderMap, HeaderValue, WWW_AUTHENTICATE};
 use secrecy::ExposeSecret as _;
 use sha2::{Digest as _, Sha256};
@@ -40,7 +40,7 @@ pub(crate) enum Offer {
     Digest(Box<Challenge>),
     /// It takes a token.
     Bearer,
-    /// Something my-mail doesn't know.
+    /// Something Asya Mail doesn't know.
     Other,
 }
 

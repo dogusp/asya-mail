@@ -1,8 +1,8 @@
 //! What Google's calendar can do, so that the interface offers nothing that would be refused. The fields are
 //! those of the same list for Microsoft (`crates/graph`).
 
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_ical::ShowAs;
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_ical::ShowAs;
 
 use crate::scope::Feature;
 
@@ -15,7 +15,7 @@ use crate::scope::Feature;
 pub struct CalendarAbilities {
     /// When others are free. Without it only the user's own day is known.
     pub free_busy: bool,
-    /// The provider's own suggested times. my-mail finds them itself from the free times.
+    /// The provider's own suggested times. Asya Mail finds them itself from the free times.
     pub suggested_times: bool,
     /// Colleagues' calendars can be read by their address, and put into the list with one more permission.
     pub colleagues_calendars: bool,

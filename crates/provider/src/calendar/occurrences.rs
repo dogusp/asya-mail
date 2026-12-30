@@ -1,9 +1,11 @@
 //! When events take place, counted out for the views of the calendar.
 
+use asya_mail_google::EventRecord;
+use asya_mail_ical::{InstanceTime, Series, Source, Window};
+use asya_mail_model::{
+    EventKind, EventTime, OccurrenceRow, OccurrenceTime, StoredEvent, Timestamp,
+};
 use jiff::tz::TimeZone;
-use my_mail_google::EventRecord;
-use my_mail_ical::{InstanceTime, Series, Source, Window};
-use my_mail_model::{EventKind, EventTime, OccurrenceRow, OccurrenceTime, StoredEvent, Timestamp};
 
 use super::error::Refusal;
 use super::{Calendars, Span, dav, times};
@@ -127,7 +129,7 @@ pub(super) fn count(series: &Series, span: Span, own: &TimeZone) -> Occurrences 
             Source::Changed(at) => series
                 .changed()
                 .get(at)
-                .and_then(my_mail_ical::Event::occurrence)
+                .and_then(asya_mail_ical::Event::occurrence)
                 .and_then(|occurrence| series.id_of(&occurrence.original, own))
                 .and_then(times::key),
         };

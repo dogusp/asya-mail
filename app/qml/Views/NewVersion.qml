@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The row about new versions in Settings → About (DESIGN §3.47): how old this one is, a button that has GitHub asked,
 // and what came of it. The core writes the words (`About`) and asks nobody before the button is pressed.

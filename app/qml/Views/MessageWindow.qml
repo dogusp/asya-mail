@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A message in its own window (DESIGN §3.26): the reading pane in the frame of the writing window, with the
 // subject in its title bar. It has its own `Reading` and commands, so nothing here follows the list. It
@@ -41,7 +41,7 @@ OwnWindow {
 
     readonly property ComposeInline reply: readingPane.reply as ComposeInline
 
-    // my-mail quits: the core gets the answer as it is now, and nothing keeps the window.
+    // Asya Mail quits: the core gets the answer as it is now, and nothing keeps the window.
     function closeForQuit() {
         if (reply)
             reply.view.settle()

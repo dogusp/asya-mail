@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::num::NonZeroU16;
 
-use my_mail_model::{
+use asya_mail_model::{
     Capabilities, ConfirmedFolders, DavOrigin, DavServer, DavServers, Encryption, MailServer,
     MailServers, Origin,
 };

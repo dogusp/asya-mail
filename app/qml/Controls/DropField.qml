@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A place to drop one file on (DESIGN §2.16): 1 px dashed `borderStrong`, radius 8, padding 14, its words,
 // and a button that does the same. While a file is over it, it has the `selection` fill.

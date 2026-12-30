@@ -3,9 +3,9 @@
 //! **What nobody knows is not free.** Who is outside the organisation, shares nothing or does not exist has no times at all,
 //! which is something else than having none that are busy.
 
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_model::{EmailAddress, ShowAs, Timestamp, address_key};
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_model::{EmailAddress, ShowAs, Timestamp, address_key};
 
 use super::error::{CalendarError, Refusal};
 use super::{Calendars, Span};
@@ -99,7 +99,7 @@ pub(super) fn joined(mut all: Vec<BusyTime>, span: Span, pieces: &[Span]) -> Vec
 
 impl<M: GraphTokens, G: GoogleTokens> Calendars<M, G> {
     /// When `people` are busy, one answer for each in their order. Nobody hears that they were looked at. Where the account
-    /// cannot ask ([`CalendarAbilities::free_busy`](my_mail_model::CalendarAbilities::free_busy)) nothing is known of anybody.
+    /// cannot ask ([`CalendarAbilities::free_busy`](asya_mail_model::CalendarAbilities::free_busy)) nothing is known of anybody.
     ///
     /// # Errors
     ///

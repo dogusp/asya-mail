@@ -5,14 +5,14 @@
 #   package.sh <package> [<a newer one>]
 #
 # It installs, deletes and purges as root, so it runs only in a container, or on a machine that can be thrown away
-# with MY_MAIL_THROWAWAY_MACHINE=yes.
+# with ASYA_MAIL_THROWAWAY_MACHINE=yes.
 #
 #   /packaging  the folder above this one    /src  the source tree
 #   /built      the end-to-end tests, when they were built (--test-build)
 set -euo pipefail
 
 package=$1 newer=${2:-}
-if [[ ! -e /run/.containerenv && ! -e /.dockerenv && ${MY_MAIL_THROWAWAY_MACHINE:-} != yes ]]; then
+if [[ ! -e /run/.containerenv && ! -e /.dockerenv && ${ASYA_MAIL_THROWAWAY_MACHINE:-} != yes ]]; then
   echo "error: this is not a container; see the top of $0" >&2
   exit 2
 fi
@@ -25,12 +25,12 @@ export DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
 
 case $package in
   *.deb)
-    program=/opt/my-mail/bin/my-mail
+    program=/opt/asya-mail/bin/asya-mail
     apt-get update -qq
     add() { apt-get install -y -qq "$@" > /tmp/install.log 2>&1 || { cat /tmp/install.log; exit 1; }; }
     take_away() { apt-get purge -y -qq asya-mail > /dev/null; } ;;
   *.rpm)
-    program=/usr/bin/my-mail
+    program=/usr/bin/asya-mail
     add() { dnf -y -q install "$@" > /tmp/install.log 2>&1 || { cat /tmp/install.log; exit 1; }; }
     take_away() { dnf -y -q remove asya-mail > /dev/null; }
     # For this script.
@@ -77,18 +77,18 @@ folders_open() {
 # The licence texts of what the folder carries.
 licences_there() {
   local file
-  for file in my-mail Ubuntu-Sans ICU OpenSSL SOURCES qt/texts/LGPL-3.0-only qt/texts/MIT "${@:2}"; do
+  for file in asya-mail Ubuntu-Sans ICU OpenSSL SOURCES qt/texts/LGPL-3.0-only qt/texts/MIT "${@:2}"; do
     test -s "$1/$file.txt" || { echo "error: no $file.txt in $1"; exit 1; }
   done
 }
 
 # `look <folder>...`: that of the programs, and that of everything else if there is one.
 look() {
-  "$check" "$1"/my-mail{,-pst,-seal}
+  "$check" "$1"/asya-mail{,-pst,-seal}
   as_user "$program" --version
   say "every library is there"
   local files=() missing
-  files=("$1"/my-mail{,-pst,-seal})
+  files=("$1"/asya-mail{,-pst,-seal})
   (($# == 1)) || mapfile -t -O 3 files < <(find "${@:2}" -type f \( -name '*.so*' -o -name QtWebEngineProcess \))
   missing=$(ldd "${files[@]}" | grep 'not found' || true)
   [[ -z $missing ]] || { echo "$missing"; exit 1; }
@@ -114,36 +114,34 @@ else
   fi
   add "$package"
   say "installed"
-  [[ $package != *.deb ]] || licences_there /opt/my-mail/licences
-  if [[ $program == /opt/* ]]; then look /opt/my-mail/bin /opt/my-mail; else look /usr/bin; fi
+  [[ $package != *.deb ]] || licences_there /opt/asya-mail/licences
+  if [[ $program == /opt/* ]]; then look /opt/asya-mail/bin /opt/asya-mail; else look /usr/bin; fi
   # The user's own: made by hand, for start.sh removes its folder.
-  kept=/home/tester/.local/share/my-mail/mail.db
+  kept=/home/tester/.local/share/asya-mail/mail.db
   as_user mkdir -p "$(dirname "$kept")"
   as_user sh -c "echo mail > '$kept'"
 
   say "the desktop knows it"
-  entry=/usr/share/applications/io.github.dogusp.my-mail.desktop
+  entry=/usr/share/applications/io.github.dogusp.asya-mail.desktop
   grep -q '^MimeType=x-scheme-handler/mailto;message/rfc822;$' "$entry"
-  test -s /usr/share/metainfo/io.github.dogusp.my-mail.metainfo.xml
-  test -s /usr/share/icons/hicolor/scalable/apps/io.github.dogusp.my-mail.svg
+  test -s /usr/share/metainfo/io.github.dogusp.asya-mail.metainfo.xml
+  test -s /usr/share/icons/hicolor/scalable/apps/io.github.dogusp.asya-mail.svg
   test -x "$(command -v asya-mail)"
-  # Its name before it was called Asya Mail goes on.
-  [[ $(readlink -f "$(command -v my-mail)") == "$(readlink -f "$(command -v asya-mail)")" ]]
 
   if [[ -n $newer ]]; then
-    before=$(my-mail --version; stat -c %i "$(readlink -f "$(command -v my-mail)")")
+    before=$(asya-mail --version; stat -c %i "$(readlink -f "$(command -v asya-mail)")")
     add "$newer"
-    after=$(my-mail --version; stat -c %i "$(readlink -f "$(command -v my-mail)")")
+    after=$(asya-mail --version; stat -c %i "$(readlink -f "$(command -v asya-mail)")")
     [[ $before != "$after" ]] || { echo "error: nothing was replaced"; exit 1; }
     say "upgraded"
-    as_user sh "$tests/start.sh" my-mail
+    as_user sh "$tests/start.sh" asya-mail
   fi
 fi
 
 if [[ -d /built ]]; then
-  say "the two programs without rights are found beside my-mail, are locked in and work"
+  say "the two programs without rights are found beside asya-mail, are locked in and work"
   place=$program
-  [[ $package != *.AppImage ]] || place=/tmp/squashfs-root/usr/bin/my-mail
+  [[ $package != *.AppImage ]] || place=/tmp/squashfs-root/usr/bin/asya-mail
   for one in pst seal; do
     beside=$(dirname "$place")/${one}_installed
     cp "/built/release/examples/${one}_installed" "$beside"
@@ -165,14 +163,14 @@ if [[ -d /built ]]; then
   dbus-daemon --system --fork --nopidfile
   cp "$place" /tmp/shipped
   rm "$place"
-  cp /built/release/my-mail "$place"
+  cp /built/release/asya-mail "$place"
   # The test starts it by the path it was built at; the program and its engine find their parts from where
   # the file really is.
   mkdir -p /build/tests/release /build/tests/tmp
-  ln -s "$place" /build/tests/release/my-mail
+  ln -s "$place" /build/tests/release/asya-mail
   chown tester /build/tests/tmp
   test_program=$(find /built/release -name 'reading-*' -type f -perm -100 -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2)
-  # It is linked to Qt as my-mail is, so it stands beside it.
+  # It is linked to Qt as Asya Mail is, so it stands beside it.
   beside=$(dirname "$place")/reading-test
   cp "$test_program" "$beside"
   (cd /src/app && as_user env CI=1 "$beside" --test-threads=1 text_pictures_links_and_a_conversation)
@@ -183,7 +181,7 @@ fi
 if [[ $package != *.AppImage ]]; then
   take_away
   say "removed"
-  left=$(find /opt/my-mail /usr/bin /usr/share /etc/apparmor.d \( -name '*my-mail*' -o -name '*asya-mail*' \) 2> /dev/null || true)
+  left=$(find /opt/asya-mail /usr/bin /usr/share /etc/apparmor.d -name '*asya-mail*' 2> /dev/null || true)
   [[ -z $left ]] || { echo "error: left behind: $left"; exit 1; }
   [[ $(cat "$kept") == mail ]]
   echo "the user's mail is still there"

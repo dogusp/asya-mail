@@ -15,7 +15,7 @@ use std::process::{Child, Command as Process, Stdio};
 use std::sync::{Arc, Mutex, mpsc};
 use std::time::{Duration, Instant};
 
-use my_mail_core::{
+use asya_mail_core::{
     AccentColour, AccentTokens, Appearance, AppearanceSource, Core, CoreConfig, Event, Events,
     Phase, QuitReason, ThemePreference,
 };
@@ -337,7 +337,7 @@ fn a_portal_that_went_away_leaves_the_last_appearance() {
     no_appearance_event(&mut events);
     assert!(core.appearance().current().dark);
     core.commands()
-        .send(my_mail_core::Command::QueryStatus)
+        .send(asya_mail_core::Command::QueryStatus)
         .expect("the core goes on");
     core.shutdown().unwrap();
 }

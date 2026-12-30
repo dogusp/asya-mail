@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A page of Settings that has the dialog's whole right side (DESIGN §3.9): padding 22 28, its title in
 // 20/600, the groups under it, and a scroll bar at the dialog's edge when it is higher than the

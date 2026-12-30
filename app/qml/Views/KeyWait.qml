@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What a step waits for, and what went wrong with it.
 Column {

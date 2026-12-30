@@ -3,12 +3,12 @@
 use std::io::Read;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
-use my_mail_confine::Secret;
-use my_mail_openssl_cms::one_point;
-use my_mail_seal::LAYERS;
-use my_mail_seal::facts::PgpSignature;
-use my_mail_seal::pgp::{Cipher, Entry, Fingerprint, KeyHeader, Lock, Values};
-use my_mail_seal::protocol::{Locked, PGP_TICKET, Why};
+use asya_mail_confine::Secret;
+use asya_mail_openssl_cms::one_point;
+use asya_mail_seal::LAYERS;
+use asya_mail_seal::facts::PgpSignature;
+use asya_mail_seal::pgp::{Cipher, Entry, Fingerprint, KeyHeader, Lock, Values};
+use asya_mail_seal::protocol::{Locked, PGP_TICKET, Why};
 use openssl::ec::EcGroup;
 use openssl::nid::Nid;
 use sequoia_openpgp as openpgp;
@@ -174,7 +174,7 @@ fn instead(pair: &KeyPair, header: &KeyHeader) -> Result<Secret, Why> {
     let own = Zeroizing::new(own.map_err(|_| library())?);
     let hash = HashAlgorithm::SHA256.context().map_err(|_| library())?;
     let mut hash = hash.for_digest();
-    hash.update(b"my-mail: no key fits this entry");
+    hash.update(b"asya-mail: no key fits this entry");
     // Its length keeps the two parts from running into each other.
     hash.update(&(own.len() as u64).to_be_bytes());
     hash.update(&own);

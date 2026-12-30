@@ -5,8 +5,8 @@ use std::io::{self, ErrorKind};
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use my_mail_model::ServerId;
-use my_mail_provider::{Client, DownloadError};
+use asya_mail_model::ServerId;
+use asya_mail_provider::{Client, DownloadError};
 use tokio::io::AsyncWrite;
 
 use super::view::{MessageSource, Problem};

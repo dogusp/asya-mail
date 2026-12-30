@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What a mark of a signed or encrypted message means (DESIGN §3.39): a title, a line for each thing there is to know, and the
 // kind of the encryption at the foot. The words are the core's (`protection`, ARCHITECTURE §9.5).

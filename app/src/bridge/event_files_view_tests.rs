@@ -1,6 +1,6 @@
 //! The cards of the files of an event, in every state they have.
 
-use my_mail_core::{FileProblem, SafeFileName};
+use asya_mail_core::{FileProblem, SafeFileName};
 
 use super::*;
 

@@ -206,16 +206,28 @@ fn fills_the_screen(stage: &Stage, window: HWND, how: &str, found: &mut Findings
         drawn == work,
         format!("{how}: it draws {drawn:?}, there is room for {work:?}"),
     );
-    // The corner belongs to Close. In a scaling such as 125 % the window's width is no whole number of Qt's pixels, and what is up to one of
-    // the screen's further out can't be hit.
+    // The corner belongs to Close, and Close ends there. What counts is what is drawn: the place that screen readers are told is rounded by Qt, first
+    // to pixels of its own and then to the screen's, and at 125 % it is told to end 2 pixels further right than it does.
     let close = place(stage, "Close");
+    let width = scaled(window, CLOSE_WIDTH);
+    let row = work.top + scaled(window, 6);
+    move_to(POINT {
+        x: work.right - 1,
+        y: work.top,
+    });
+    let red = |x: i32| pixel(POINT { x, y: row }) == CLOSE_RED;
+    let is_red = comes_true(|| red(work.right - 1) && red(work.right - width + 2));
+    let begins_there = !red(work.right - width - 2);
     found.check(
-        close.is_some_and(|close| {
-            close.top == work.top && (work.right..=work.right + 1).contains(&close.right)
-        }),
-        format!("{how}: Close is at {close:?}"),
+        close.is_some_and(|close| close.top == work.top) && is_red && begins_there,
+        format!("{how}: Close, {width} wide, is told to be at {close:?}; its corner is red: {is_red}, and what is left of it is not: {begins_there}"),
     );
+    move_to(middle(work));
 }
+
+/// How wide a button of the title bar is (`Theme.captionButtonWidth`), and what Close becomes under the pointer (`Theme.captionClose`).
+const CLOSE_WIDTH: i32 = 46;
+const CLOSE_RED: COLORREF = COLORREF(0x001C_2BC4);
 
 fn title_bar(stage: &Stage, window: HWND, found: &mut Findings) {
     // On a small screen the window opens as large as the room there is, and could not be told from a maximised one.

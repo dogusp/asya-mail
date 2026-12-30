@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-use my_mail_model::{AccountId, Day, Timestamp};
+use asya_mail_model::{AccountId, Day, Timestamp};
 use serde::{Deserialize, Serialize};
 
 use super::zones;
@@ -110,7 +110,7 @@ pub enum RepliesState {
     },
     /// They could not be read. There is no form: an empty one would look as if they were off.
     Unavailable(Problem),
-    /// The organisation does not let my-mail read or change them.
+    /// The organisation does not let Asya Mail read or change them.
     NotAllowed,
 }
 
@@ -122,7 +122,7 @@ pub enum RepliesOn {
     Off,
     /// They are on without an end.
     On {
-        /// Since when, where my-mail knows.
+        /// Since when, where Asya Mail knows.
         since: Option<Timestamp>,
     },
     /// They will be on.
@@ -139,7 +139,7 @@ pub enum RepliesOn {
     },
 }
 
-/// Whom the replies are narrowed to at Google. It is set there, and my-mail doesn't change it.
+/// Whom the replies are narrowed to at Google. It is set there, and Asya Mail doesn't change it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Narrowed {
     /// Those in the contacts.

@@ -4,7 +4,7 @@
 //! have that role is a folder like any other. The inbox stays the inbox. When a confirmed folder is gone, the word about it goes too,
 //! and the list of folders is read anew, so that the server's own word counts again.
 
-use my_mail_model::{AccountId, ConfirmedFolders, FolderRole, ServerId};
+use asya_mail_model::{AccountId, ConfirmedFolders, FolderRole, ServerId};
 use rusqlite::params;
 
 use crate::db::Db;
@@ -134,7 +134,7 @@ pub(crate) fn drop_gone(db: Db<'_>, account: &str) -> Result<(), StoreError> {
     Ok(())
 }
 
-/// Whether the server of `account` doesn't say which folder is which, and nobody has looked at my-mail's guesses.
+/// Whether the server of `account` doesn't say which folder is which, and nobody has looked at Asya Mail's guesses.
 pub(crate) fn are_guessed(db: Db<'_>, account: AccountId) -> Result<bool, StoreError> {
     db.exists(
         "SELECT 1 FROM account_servers WHERE account_id = ?1 AND folders_guessed = 1",
@@ -151,7 +151,7 @@ fn set_guessed(db: Db<'_>, account: AccountId, guessed: bool) -> Result<bool, St
 }
 
 impl Store {
-    /// Whether my-mail guessed which folder of `account` is which, as its server doesn't say, and nobody has looked at it yet.
+    /// Whether Asya Mail guessed which folder of `account` is which, as its server doesn't say, and nobody has looked at it yet.
     ///
     /// # Errors
     ///
@@ -212,7 +212,7 @@ impl Store {
 #[cfg(test)]
 mod tests {
     use FolderRole::{Archive, DeletedItems, Drafts, Inbox, Regular, SentItems};
-    use my_mail_model::{Origin, RemoteFolder, Timestamp};
+    use asya_mail_model::{Origin, RemoteFolder, Timestamp};
     use rusqlite::Connection;
 
     use super::*;
@@ -259,7 +259,7 @@ mod tests {
     fn page(connection: &mut Connection, account: AccountId, changes: Vec<FolderChange>) {
         let page = FolderPage {
             changes,
-            cursor: my_mail_model::DeltaCursor::Done("link".parse().unwrap()),
+            cursor: asya_mail_model::DeltaCursor::Done("link".parse().unwrap()),
         };
         folders::apply(
             connection,
@@ -400,7 +400,7 @@ mod tests {
     }
 
     #[test]
-    fn a_word_my_mail_never_wrote_is_an_error() {
+    fn a_word_asya_mail_never_wrote_is_an_error() {
         for (column, value) in [("role", "inbox"), ("role", "robot"), ("server_id", "a b")] {
             let connection = database();
             let db = Db::new(&connection, path());
@@ -437,7 +437,7 @@ mod tests {
                 .set_servers(
                     account,
                     some_servers(login, Origin::Typed),
-                    my_mail_model::DavServers::default(),
+                    asya_mail_model::DavServers::default(),
                     false,
                 )
                 .await
@@ -469,7 +469,7 @@ mod tests {
                 };
                 let (account, other) = (imap(1), imap(2));
                 let servers =
-                    crate::providers::tests::some_servers("me", my_mail_model::Origin::Dns);
+                    crate::providers::tests::some_servers("me", asya_mail_model::Origin::Dns);
                 providers::write_servers(Db::new(connection, path), account, &servers)?;
                 Ok((account, other))
             })

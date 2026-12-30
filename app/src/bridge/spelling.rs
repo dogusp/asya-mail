@@ -1,5 +1,5 @@
 //! `Spelling`: the QML singleton that has what is written checked (ARCHITECTURE §9.7). The checking is
-//! `my-mail-spell`'s, on its own thread; the marks are kept beside the text by a shim
+//! `asya-mail-spell`'s, on its own thread; the marks are kept beside the text by a shim
 //! (`app/shims/spelling.cpp`); what Settings says is worked out in `spelling_view.rs`.
 //!
 //! A question returns a ticket, and a signal says when its answer is there. Whoever asked fetches it;
@@ -8,13 +8,13 @@
 use core::pin::Pin;
 use std::collections::BTreeMap;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QList, QString, QStringList};
-use my_mail_core::SettingChange;
-use my_mail_spell::{
+use asya_mail_core::SettingChange;
+use asya_mail_spell::{
     Event, Mark, PersonalWords, Speller, Ticket, desktop_languages, mark_at, moved,
     of_this_computer, word_at, written,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QList, QString, QStringList};
 
 use super::hub;
 use super::reading_view::Notice;
@@ -26,7 +26,7 @@ use crate::made::InData;
 /// The answers that are kept for whoever asked.
 const MOST_ANSWERS: usize = 64;
 
-/// The user's own words, in my-mail's data directory.
+/// The user's own words, in Asya Mail's data directory.
 const WORDS_FILE: &str = "words.txt";
 
 /// Whether something in their folder is ours: the words, or the file they are written to before it takes the other's place
@@ -59,9 +59,9 @@ pub mod qobject {
         type QQuickTextDocument = crate::bridge::editor::qobject::QQuickTextDocument;
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/spelling.h");
+        include!("asya-mail/shims/spelling.h");
 
         /// See `app/shims/spelling.h`.
         ///
@@ -180,7 +180,7 @@ pub mod qobject {
         #[qinvokable]
         fn set_on(self: &Spelling, on: bool);
 
-        /// One of `languages` is turned on or off; the first leaves them to my-mail.
+        /// One of `languages` is turned on or off; the first leaves them to Asya Mail.
         #[qinvokable]
         fn choose(self: &Spelling, index: i32);
 
@@ -320,7 +320,7 @@ pub mod qobject {
         #[qinvokable]
         fn remove(self: &Spelling, word: &QString);
 
-        /// Passes over a word until my-mail is closed.
+        /// Passes over a word until Asya Mail is closed.
         #[qinvokable]
         fn ignore(self: &Spelling, word: &QString);
     }
@@ -360,7 +360,7 @@ impl cxx_qt::Initialize for qobject::Spelling {
         let thread = self.qt_thread();
         hub::attach_spelling(thread.clone());
         // Without a context this is a test of the interface: it leaves the user's words alone.
-        let file = context::get().and_then(|_| match my_mail_core::default_data_directory() {
+        let file = context::get().and_then(|_| match asya_mail_core::default_data_directory() {
             Ok(directory) => Some(InData::Spelling.below(&directory).join(WORDS_FILE)),
             Err(error) => {
                 tracing::warn!(%error, "added words last until Asya Mail is closed");

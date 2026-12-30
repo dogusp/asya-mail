@@ -15,12 +15,12 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use asya_mail_model::{SafeFileName, ServerId};
+use asya_mail_provider::{Client, DownloadError, DownloadProgress};
+use asya_mail_system::folders;
+use asya_mail_system::private::{self, Readers};
+use asya_mail_system::replace;
 use futures_util::{StreamExt as _, TryStreamExt as _, stream};
-use my_mail_model::{SafeFileName, ServerId};
-use my_mail_provider::{Client, DownloadError, DownloadProgress};
-use my_mail_system::folders;
-use my_mail_system::private::{self, Readers};
-use my_mail_system::replace;
 use tokio::io::AsyncWriteExt as _;
 
 use super::view::{FileProblem, FileState, Problem};
@@ -328,7 +328,7 @@ pub(crate) async fn save_from(
     let Some(folder) = to.parent().map(Path::to_path_buf) else {
         return Err(FileProblem::NoFolder);
     };
-    let beside = folder.join(format!(".my-mail-{}.part", unique()));
+    let beside = folder.join(format!(".asya-mail-{}.part", unique()));
     // The user's own file: who may read it is as with all of them.
     let partial = fetch(source, beside, Readers::AsUsual, &progress).await?;
     let target = to.clone();
@@ -378,7 +378,7 @@ pub(crate) struct Copies {
 }
 
 impl Copies {
-    /// Below `cache`, or my-mail's own folder for what can go ([`folders::cache`]).
+    /// Below `cache`, or Asya Mail's own folder for what can go ([`folders::cache`]).
     pub(crate) fn new(cache: Option<PathBuf>) -> Self {
         let cache = cache.or_else(folders::cache);
         Self {

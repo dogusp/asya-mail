@@ -2,14 +2,14 @@
 
 use std::sync::PoisonError;
 
-use my_mail_auth::{IMAP_PERMISSION, SCOPES, is_granted};
-use my_mail_gmail::sign_in::scope::{GMAIL_SETTINGS, GrantedScopes};
-use my_mail_google::Feature;
-use my_mail_graph::{CONTACTS_PERMISSION, DIRECTORY_PERMISSION, SHARED_CALENDARS_PERMISSION};
-use my_mail_model::{
+use asya_mail_auth::{IMAP_PERMISSION, SCOPES, is_granted};
+use asya_mail_gmail::sign_in::scope::{GMAIL_SETTINGS, GrantedScopes};
+use asya_mail_google::Feature;
+use asya_mail_graph::{CONTACTS_PERMISSION, DIRECTORY_PERMISSION, SHARED_CALENDARS_PERMISSION};
+use asya_mail_model::{
     Account, AccountId, AccountKind, Capabilities, Identity, MailAccess, Permissions,
 };
-use my_mail_store::StoreError;
+use asya_mail_store::StoreError;
 use tokio::sync::oneshot;
 
 use super::super::permission::{

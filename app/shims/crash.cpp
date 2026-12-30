@@ -1,4 +1,4 @@
-#include "my-mail/shims/crash.h"
+#include "asya-mail/shims/crash.h"
 
 #include <atomic>
 #include <cerrno>
@@ -68,7 +68,7 @@ void noteCrash(int signal, siginfo_t* info, void*)
 
 } // namespace
 
-bool mymail::noteCrashesIn(rust::Slice<const std::uint8_t> path)
+bool asyamail::noteCrashesIn(rust::Slice<const std::uint8_t> path)
 {
     if (path.empty() || path.size() >= sizeof crashPath
         || std::memchr(path.data(), 0, path.size()) != nullptr) {

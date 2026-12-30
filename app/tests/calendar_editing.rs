@@ -2,7 +2,7 @@
 //! made, moved, named anew, taken to another calendar and deleted, and each of it can be taken back. A meeting is called off with a few
 //! words, an invitation is answered, and what the server refuses is said.
 //!
-//! `MY_MAIL_PICTURES=<folder>` keeps a picture of each step, `MY_MAIL_THEME=dark` shows them dark.
+//! `ASYA_MAIL_PICTURES=<folder>` keeps a picture of each step, `ASYA_MAIL_THEME=dark` shows them dark.
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
 #![cfg(target_os = "linux")]

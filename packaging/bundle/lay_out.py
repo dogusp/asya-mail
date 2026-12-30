@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copies the parts of Qt that my-mail needs, and nothing else, beside its programs.
+"""Copies the parts of Qt that asya-mail needs, and nothing else, beside its programs.
 
 Which QML modules: what qmlimportscanner, Qt's own tool, finds in the interface. Which libraries: what
 the programs, the plugins and the modules are linked to. A plugin that is loaded by its name cannot be
@@ -36,10 +36,10 @@ PLUGINS = [
     "imageformats/libqjpeg.so",
     "imageformats/libqsvg.so",
 ]
-# Not here on purpose: `tls` and `networkinformation` (Qt never reaches the network in my-mail, Rust
-# does), and `platformthemes` (my-mail looks the same on every desktop, ARCHITECTURE 9).
+# Not here on purpose: `tls` and `networkinformation` (Qt never reaches the network in Asya Mail, Rust
+# does), and `platformthemes` (Asya Mail looks the same on every desktop, ARCHITECTURE 9).
 
-# Styles that import QtQuick.Controls offers and my-mail never chooses.
+# Styles that import QtQuick.Controls offers and Asya Mail never chooses.
 OTHER_STYLES = {"Fusion", "FluentWinUI3", "Imagine", "Material", "Universal", "macOS", "iOS", "Windows"}
 
 RESOURCES = [

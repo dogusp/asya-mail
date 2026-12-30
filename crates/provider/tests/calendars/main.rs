@@ -20,13 +20,13 @@ mod saving;
 mod taking;
 mod world;
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, Changeable, Clock, Description, EventField, EventKind, EventOutcome, EventTime,
     EventWish, EventWork, Invitations, Invitee, NewItemKey, Privacy, RepeatEnd, RepeatOn,
     RepeatRule, Repeats, Reply, ShowAs, Telling, TellingChoice, Told, Weekday,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{Attempt, Cursor, Refusal};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{Attempt, Cursor, Refusal};
 use world::{BEN, BERLIN, LENA, Mishap, World, Write, at, day, done, hour, key, spring, titled};
 
 /// Every Monday, from 15 March, six times.
@@ -45,7 +45,7 @@ fn ben() -> Invitee {
     Invitee {
         address: BEN.parse().unwrap(),
         name: "Ben".to_owned(),
-        kind: my_mail_model::AttendeeKind::Required,
+        kind: asya_mail_model::AttendeeKind::Required,
     }
 }
 
@@ -179,7 +179,7 @@ async fn nothing_is_made_twice_whatever_goes_wrong() {
 #[tokio::test]
 async fn the_same_call_is_the_same_call() {
     for mut world in World::all().await {
-        let draft = Box::new(my_mail_model::EventDraft {
+        let draft = Box::new(asya_mail_model::EventDraft {
             time: hour(3, 16, 13),
             says: titled("Design review"),
         });
@@ -794,7 +794,7 @@ async fn what_makes_no_sense_or_is_not_the_users_is_refused_before_anything_is_s
         );
         for from in [
             kept.as_ref(),
-            Some(&my_mail_model::Kept::new("{}".to_owned())),
+            Some(&asya_mail_model::Kept::new("{}".to_owned())),
             None,
         ] {
             let error = world.send(&call, from, Attempt::First).await.unwrap_err();
@@ -809,7 +809,7 @@ async fn what_a_server_cannot_keep_is_said() {
     for mut world in World::all().await {
         let wishes = [
             EventWish {
-                categories: Some(vec![my_mail_model::CategoryName::new("Blue").unwrap()]),
+                categories: Some(vec![asya_mail_model::CategoryName::new("Blue").unwrap()]),
                 ..titled("One")
             },
             EventWish {

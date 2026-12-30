@@ -1,7 +1,7 @@
 //! A file from outside, such as one that Outlook made. It is named by `PST_SAMPLE` and never part of the
 //! repository; only numbers are shown, nothing of what is in it.
 //!
-//! `PST_SAMPLE=/path/to/file.pst cargo test -p my-mail-pst --test sample -- --ignored --nocapture`
+//! `PST_SAMPLE=/path/to/file.pst cargo test -p asya-mail-pst --test sample -- --ignored --nocapture`
 
 mod maker;
 mod support;
@@ -10,8 +10,8 @@ use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::Write;
 
-use my_mail_mime::Mime;
-use my_mail_pst::{MessageError, Options, Pst};
+use asya_mail_mime::Mime;
+use asya_mail_pst::{MessageError, Options, Pst};
 use support::next;
 
 #[test]

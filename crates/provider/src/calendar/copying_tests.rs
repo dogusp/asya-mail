@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, AttendeeKind, CategoryName, CountedBy, Day, Invitations, Invited, Kept, LocalTime,
     Mailbox, MeetingService, PlaceName, ReminderAt, RepeatEnd, RepeatRule, Subject, Timestamp,
 };
@@ -58,8 +58,8 @@ fn time(hour: u8, clock: &Clock) -> EventTime {
 
 fn person(address: &str) -> Invited {
     let who = Mailbox {
-        name: my_mail_model::DisplayName::new("Ben"),
-        address: my_mail_model::ClaimedAddress::new(address),
+        name: asya_mail_model::DisplayName::new("Ben"),
+        address: asya_mail_model::ClaimedAddress::new(address),
     };
     Invited {
         who,

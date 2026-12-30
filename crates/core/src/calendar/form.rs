@@ -8,14 +8,14 @@
 use std::fmt;
 use std::path::PathBuf;
 
-use jiff::tz::TimeZone;
-use my_mail_compose::{Fragment, MAX_EDITOR_BYTES};
-use my_mail_model::{
+use asya_mail_compose::{Fragment, MAX_EDITOR_BYTES};
+use asya_mail_model::{
     Answer, AttendeeKind, CalendarId, CategoryName, Clock, Day, Description, EmailAddress,
     EventDraft, EventField, EventRecord, EventTime, EventWish, Invitee, LocalTime, MeetingService,
     OccurrenceKey, OccurrenceTime, Online, Privacy, RepeatOn, RepeatProblem, RepeatRule, Repeats,
     ShowAs, StoredError, Timestamp, Weekday, WhichWeek, stored,
 };
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::allowed::Edits;
@@ -288,7 +288,7 @@ pub struct Elsewhere {
     pub fields: Vec<EventField>,
     /// What the event says now.
     pub now: FormFields,
-    /// When my-mail saw it.
+    /// When Asya Mail saw it.
     pub at: Timestamp,
 }
 
@@ -469,7 +469,7 @@ pub struct WrittenEvent {
     /// Its number, for [`FormAct::Resume`].
     pub id: i64,
     /// The account it is for.
-    pub account: my_mail_model::AccountId,
+    pub account: asya_mail_model::AccountId,
     /// The calendar; `None` when that is gone.
     pub calendar: Option<CalendarId>,
     /// The event it changes; `None` for a new one, and when that is not there any more.
@@ -571,7 +571,7 @@ impl Fresh {
     pub(super) fn of(
         event: &EventRecord,
         series: Option<&EventRecord>,
-        usual: &[my_mail_model::Reminder],
+        usual: &[asya_mail_model::Reminder],
     ) -> Self {
         let organizer = event.organizer.as_ref().map(|who| who.address.key());
         let others = event
@@ -594,7 +594,7 @@ impl Fresh {
             }
         }
         let repeats = match &series.unwrap_or(event).kind {
-            my_mail_model::EventKind::Series(repeats) => Some(repeats.clone()),
+            asya_mail_model::EventKind::Series(repeats) => Some(repeats.clone()),
             _ => None,
         };
         let words = event.description.as_ref();
@@ -1181,7 +1181,7 @@ fn rule_moved(rule: RepeatRule, from: Day, to: Day) -> RepeatRule {
         }
     };
     let ends = match rule.ends {
-        my_mail_model::RepeatEnd::On(last) => my_mail_model::RepeatEnd::On(last.max(to)),
+        asya_mail_model::RepeatEnd::On(last) => asya_mail_model::RepeatEnd::On(last.max(to)),
         ends => ends,
     };
     RepeatRule { on, ends, ..rule }
@@ -1203,7 +1203,7 @@ fn which_week(day: Day, was: WhichWeek) -> WhichWeek {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{RepeatEnd, Weekdays};
+    use asya_mail_model::{RepeatEnd, Weekdays};
     use proptest::collection::vec;
     use proptest::prelude::*;
 

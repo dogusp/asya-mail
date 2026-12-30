@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The menu of an event, of free time or of a calendar (DESIGN §3.27, §3.28): the core's lines, and for a calendar the eight colours in
 // the place of the line `colour`.

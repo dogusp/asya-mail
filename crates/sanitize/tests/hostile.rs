@@ -5,15 +5,15 @@
 
 mod common;
 
+use asya_mail_sanitize::{LimitsReached, Policy, sanitize};
 use common::{check, check_with};
-use my_mail_sanitize::{LimitsReached, Policy, sanitize};
 
 fn body(html: &str) -> String {
     let result = check_with(html, &Policy::default());
     result
         .body()
-        .strip_prefix("<my-mail-body>")
-        .and_then(|body| body.strip_suffix("</my-mail-body>"))
+        .strip_prefix("<asya-mail-body>")
+        .and_then(|body| body.strip_suffix("</asya-mail-body>"))
         .unwrap_or(result.body())
         .to_owned()
 }
@@ -120,11 +120,11 @@ fn nothing_can_be_laid_over_the_message_or_take_our_names() {
     );
     assert_eq!(
         body(
-            "<p id=my-mail-body class='a MY-MAIL-x b'><a name=my-mail-y href=#my-mail-z>x</a></p>"
+            "<p id=asya-mail-body class='a ASYA-MAIL-x b'><a name=asya-mail-y href=#asya-mail-z>x</a></p>"
         ),
         "<p class=\"a b\"><a>x</a></p>"
     );
-    assert_eq!(body("x<my-mail-body class=a>y</my-mail-body>"), "xy");
+    assert_eq!(body("x<asya-mail-body class=a>y</asya-mail-body>"), "xy");
     assert_eq!(
         body("<p role=alert aria-label='Update now' aria-hidden=true tabindex=0>x</p>"),
         "<p aria-hidden=\"true\">x</p>"
@@ -144,11 +144,11 @@ fn nothing_can_be_laid_over_the_message_or_take_our_names() {
 #[test]
 fn a_message_written_like_our_result_gets_nothing_extra() {
     let html = "<style>p{position:fixed;color:red}</style>\
-        <my-mail-body onclick=x style='position:fixed;color:red'><script>1</script><p>x</my-mail-body>";
+        <asya-mail-body onclick=x style='position:fixed;color:red'><script>1</script><p>x</asya-mail-body>";
     let result = sanitize(html, &Policy::default());
     assert_eq!(
         result.body(),
-        "<my-mail-body style=\"color:red\"><p>x</p></my-mail-body>"
+        "<asya-mail-body style=\"color:red\"><p>x</p></asya-mail-body>"
     );
     assert_eq!(result.css(), "p{color:red}");
 }

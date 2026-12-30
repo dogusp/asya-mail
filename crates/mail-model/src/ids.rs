@@ -1,4 +1,4 @@
-//! The identifiers of folders, messages and conversations: the server's, and my-mail's own.
+//! The identifiers of folders, messages and conversations: the server's, and Asya Mail's own.
 //!
 //! A server names each folder and message with an opaque text id (Microsoft Graph's are about 150
 //! characters of base64), and every message of a thread with the same conversation id. Those ids
@@ -7,7 +7,7 @@
 //! a space, a control character or anything outside ASCII, so they can be put in a URL path or a
 //! log line without surprises. They are not personal: their `Debug` output shows them.
 //!
-//! my-mail's own ids for folders and messages ([`FolderId`], [`MessageId`]) are numbers the
+//! Asya Mail's own ids for folders and messages ([`FolderId`], [`MessageId`]) are numbers the
 //! database gives out: stable for as long as the folder or message is kept (a message keeps its id
 //! when it moves to another folder), never reused, and meaningful only inside this computer's
 //! database. They are never sent to a server or shown to the user.
@@ -99,7 +99,7 @@ macro_rules! opaque_id {
 }
 
 /// How the ids of [`ServerId::of_draft`] begin.
-const OF_DRAFT: &str = "my-mail:draft:";
+const OF_DRAFT: &str = "asya-mail:draft:";
 
 opaque_id! {
     /// The id a server gives a folder or a message, unique in its mailbox.
@@ -107,7 +107,7 @@ opaque_id! {
 }
 
 impl ServerId {
-    /// An id my-mail made itself, of visible ASCII.
+    /// An id Asya Mail made itself, of visible ASCII.
     pub(crate) fn from_checked(id: String) -> Self {
         debug_assert!(check_opaque(&id, MAX_SERVER_ID_LEN).is_ok());
         Self(id)
@@ -164,62 +164,62 @@ macro_rules! local_id {
 }
 
 local_id! {
-    /// my-mail's own id for a folder.
+    /// Asya Mail's own id for a folder.
     FolderId
 }
 
 local_id! {
-    /// my-mail's own id for a label, or for a category of an account's list. It stays when the label gets another name.
+    /// Asya Mail's own id for a label, or for a category of an account's list. It stays when the label gets another name.
     LabelId
 }
 
 local_id! {
-    /// my-mail's own id for a mail being written, from its first letter until it is sent.
+    /// Asya Mail's own id for a mail being written, from its first letter until it is sent.
     DraftId
 }
 
 local_id! {
-    /// my-mail's own id for a calendar.
+    /// Asya Mail's own id for a calendar.
     CalendarId
 }
 
 local_id! {
-    /// my-mail's own id for something in a calendar: an event, a series, or an occurrence that differs.
+    /// Asya Mail's own id for something in a calendar: an event, a series, or an occurrence that differs.
     EventId
 }
 
 local_id! {
-    /// my-mail's own id for an address book, or a folder of contacts.
+    /// Asya Mail's own id for an address book, or a folder of contacts.
     ContactPlaceId
 }
 
 local_id! {
-    /// my-mail's own id for a contact. One that is in two accounts is two contacts.
+    /// Asya Mail's own id for a contact. One that is in two accounts is two contacts.
     ContactId
 }
 
 local_id! {
-    /// my-mail's own id for a group of contacts.
+    /// Asya Mail's own id for a group of contacts.
     ContactGroupId
 }
 
 local_id! {
-    /// my-mail's own id for one thing that is to be written to a calendar or an address book. A later one has a higher number.
+    /// Asya Mail's own id for one thing that is to be written to a calendar or an address book. A later one has a higher number.
     ItemChangeId
 }
 
 local_id! {
-    /// my-mail's own id for a rule for new mail.
+    /// Asya Mail's own id for a rule for new mail.
     RuleId
 }
 
 local_id! {
-    /// my-mail's own id for one step the user took: an action, or an undo.
+    /// Asya Mail's own id for one step the user took: an action, or an undo.
     StepId
 }
 
 local_id! {
-    /// my-mail's own id for a message. It stays the same when the message moves to another folder
+    /// Asya Mail's own id for a message. It stays the same when the message moves to another folder
     /// (when the server keeps the message's own id across the move, as Microsoft Graph does with
     /// immutable ids).
     MessageId
@@ -295,14 +295,14 @@ mod tests {
     fn the_id_of_a_draft_here_leads_back_to_it() {
         let draft = DraftId::from_raw(42).unwrap();
         let id = ServerId::of_draft(draft);
-        assert_eq!(id.as_str(), "my-mail:draft:42");
+        assert_eq!(id.as_str(), "asya-mail:draft:42");
         assert_eq!(id.as_draft(), Some(draft));
         for other in [
             "AAMkAD=",
-            "my-mail:draft:",
-            "my-mail:draft:0",
-            "my-mail:draft:x",
-            "my-mail:new:4",
+            "asya-mail:draft:",
+            "asya-mail:draft:0",
+            "asya-mail:draft:x",
+            "asya-mail:new:4",
         ] {
             assert_eq!(
                 other.parse::<ServerId>().unwrap().as_draft(),

@@ -1,13 +1,13 @@
 //! What the quick look and an event's own window say and offer. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Allowed, AttendeeKind, Changeable, ClaimedAddress, CutSince, Deed, DisplayName, Edits,
     EventCall, EventClock, EventDraft, EventFile, EventId, EventRecord, EventReminder, EventSeen,
     EventTime, EventWish, EventWork, FileAt, Invited, ItemCall, ItemChangeId, LocalTime, Look,
     NewItemKey, NotNow, Online, PlaceName, ReminderAt, Reminders, RemoteId, RepeatDay, RepeatEnd,
     RepeatOn, RepeatRule, Repeats, Saving, Shape, ShowAs, Telling, Times, ToldGuests, WhyNot,
 };
-use my_mail_core::{FileProblem, FileState, Mailbox, SafeFileName, Subject};
+use asya_mail_core::{FileProblem, FileState, Mailbox, SafeFileName, Subject};
 
 use super::super::calendar_rows::tests::{all_day, day, timed, wall};
 use super::super::when::tests::{NOW, calendar};
@@ -618,7 +618,7 @@ fn a_cancelled_meeting_can_only_go() {
 
 #[test]
 fn a_series_that_repeats_very_often_says_how_far_it_is_shown() {
-    use my_mail_core::calendar::{MissingMeetings, OccurrenceKey};
+    use asya_mail_core::calendar::{MissingMeetings, OccurrenceKey};
     let key = |date| OccurrenceKey::Day(day(date));
     for (missing, words) in [
         (
@@ -648,7 +648,7 @@ fn a_series_that_repeats_very_often_says_how_far_it_is_shown() {
 #[test]
 fn what_overlaps_and_what_cant_be_worked_out_is_a_warning() {
     let mut details = own();
-    details.overlaps = vec![my_mail_core::calendar::Overlap {
+    details.overlaps = vec![asya_mail_core::calendar::Overlap {
         title: "Lunch".to_owned(),
         time: timed(17, 11, 2),
     }];
@@ -940,7 +940,7 @@ fn a_move_is_said_at_every_meeting_of_the_series() {
     if let Some(moved) = &mut change.moved {
         moved.events = vec![event(3), event(5)];
     }
-    let monday = my_mail_core::calendar::OccurrenceKey::Day(day(21));
+    let monday = asya_mail_core::calendar::OccurrenceKey::Day(day(21));
     for (number, is_said) in [(3, true), (5, true), (4, false)] {
         let key = Key::Stored {
             event: event(number),
@@ -1024,8 +1024,8 @@ fn doubted(mut details: Details, work: EventWork, can_mail: bool) -> Details {
             telling: Telling::People,
             at: Timestamp::from_unix_millis(NOW),
         }),
-        told: my_mail_core::calendar::Told::Unknown,
-        told_there: my_mail_core::calendar::Told::Nobody,
+        told: asya_mail_core::calendar::Told::Unknown,
+        told_there: asya_mail_core::calendar::Told::Nobody,
         is_as_wished: true,
         since: CutSince::Nothing,
         cut: None,
@@ -1689,7 +1689,7 @@ fn whether_the_others_were_told_is_asked_over_the_event() {
         shown.text,
         "Your answer is saved, but the server's answer was lost. Priya Raman may have it already, or not."
     );
-    // At a server that is no such one my-mail can't write to them.
+    // At a server that is no such one Asya Mail can't write to them.
     assert_eq!(ids(&shown.actions), ["leave-it"]);
 
     let mut logic = looking_at(doubted(mine.clone(), change, true));
@@ -1745,7 +1745,7 @@ fn whoever_a_mail_was_held_back_from_is_named_at_the_event() {
     let doubt = details.after[0].clone();
     details.after = vec![After {
         id: 5,
-        told: my_mail_core::calendar::Told::Nobody,
+        told: asya_mail_core::calendar::Told::Nobody,
         held: Some(sam()),
         ..doubt.clone()
     }];

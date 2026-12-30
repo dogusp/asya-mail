@@ -4,7 +4,7 @@
 //! that is told first.
 //!
 //! - **Nothing rests on it.** The round after the lists begins at the number from before all of them, and tells everything once more:
-//!   what is lost here, by a new start of my-mail or because it was too much, comes then.
+//!   what is lost here, by a new start of Asya Mail or because it was too much, comes then.
 //! - **A page of it has new mail and messages that were told before.** One that is changed and was not told yet is told with the lists.
 //!   So whatever is new to the store in such a page has just come in, and the user is told of it.
 //! - **The lists are older than what was told in between.** A message it was about is not told as they have it, but fetched.
@@ -13,7 +13,7 @@
 
 use std::collections::HashSet;
 
-use my_mail_gmail::{GmailError, HistoryId, ListQuery, MessageChange, MessageId, SystemLabel};
+use asya_mail_gmail::{GmailError, HistoryId, ListQuery, MessageChange, MessageId, SystemLabel};
 
 use super::GmailMailbox;
 use super::cursor::Position;
@@ -86,7 +86,7 @@ impl GmailMailbox {
             let meanwhile = &mut known.meanwhile;
             if meanwhile.since != Some(since) {
                 *meanwhile = Meanwhile::begin(since, &[]);
-                // Also when my-mail ends after every page.
+                // Also when Asya Mail ends after every page.
                 meanwhile.is_turn_of_lists = position.has_waited();
             }
             if std::mem::take(&mut meanwhile.is_turn_of_lists) {

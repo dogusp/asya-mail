@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Details on a card (DESIGN §3.3, state 8): closed at first; open, the technical lines in a box with "Copy
 // details".

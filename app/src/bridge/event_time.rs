@@ -1,8 +1,8 @@
 //! The time of an event as its form changes it (DESIGN §3.29): on the clocks it is kept on, so that an event of New York stays one. Plain
 //! Rust, tested without Qt; what the times mean is the core's (`calendar::moments`).
 
-use my_mail_core::calendar::{EventClock, EventTime, LocalTime, Wall, moments, on_the_wall};
-use my_mail_core::{Day, OccurrenceTime, TimeZone, Timestamp, times};
+use asya_mail_core::calendar::{EventClock, EventTime, LocalTime, Wall, moments, on_the_wall};
+use asya_mail_core::{Day, OccurrenceTime, TimeZone, Timestamp, times};
 
 use super::calendar_view::editing::moment;
 use super::when::Calendar;

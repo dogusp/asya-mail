@@ -17,10 +17,10 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_graph::{AgendaItem, ErrorKind, EventId, GraphError, TimeSpan, TokenProblem};
-use my_mail_model::{AccountId, EmailAddress, ServerId, Timestamp};
-use my_mail_store::{CalendarEntry, KeptAgenda, KeptSeries, Store, StoreError};
-use my_mail_sync::Connectivity;
+use asya_mail_graph::{AgendaItem, ErrorKind, EventId, GraphError, TimeSpan, TokenProblem};
+use asya_mail_model::{AccountId, EmailAddress, ServerId, Timestamp};
+use asya_mail_store::{CalendarEntry, KeptAgenda, KeptSeries, Store, StoreError};
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, watch};
 use tokio::task::{AbortHandle, JoinSet};
 use url::Url;
@@ -722,8 +722,8 @@ impl<M: Mailbox, D: Desktop, C: Clock> Hub<M, D, C> {
             .and_then(|calendar| calendar.address.as_ref());
         let details = days::details(key, entry, own, repeats, here.now());
         let span = match entry.time {
-            my_mail_store::CalendarTime::Timed { start, end } => Some(Span { start, end }),
-            my_mail_store::CalendarTime::AllDay { .. } => None,
+            asya_mail_store::CalendarTime::Timed { start, end } => Some(Span { start, end }),
+            asya_mail_store::CalendarTime::AllDay { .. } => None,
         };
         if self.told_details.as_ref() != Some(&details) {
             self.emit(AgendaEvent::Details(Box::new(details.clone())));

@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountSummary, FileText, FolderName, ImportLeftOut, ImportNotNow, ImportRefusal, ImportStays,
     ImportTarget, ImportThings, LabelMeans,
 };
@@ -202,7 +202,7 @@ fn nothing_is_shown_before_there_is_anything() {
         FilesView::begin(),
         [
             send(ImportCommand::Query),
-            Effect::Send(Command::Export(my_mail_core::ExportCommand::Query)),
+            Effect::Send(Command::Export(asya_mail_core::ExportCommand::Query)),
         ]
     );
     let face = bench.face();
@@ -917,7 +917,7 @@ fn a_permission_that_was_not_given_is_told_where_it_was_asked() {
     let account = bench.work.id;
     let place = dialog(ImportDialog::Where(Box::new(bench.place(YES))));
     let failed = |failure| Event::SignIn {
-        attempt: my_mail_core::SignInAttempt::default(),
+        attempt: asya_mail_core::SignInAttempt::default(),
         state: SignInState::Failed(failure),
     };
     bench.view.apply(&failed(SignInFailure::Offline {
@@ -2068,7 +2068,7 @@ fn some_result() -> impl Strategy<Value = ImportResult> {
 }
 
 proptest! {
-    /// In, not in and not certain are three numbers. Wherever my-mail says what became of a file, each of them is told as what it is,
+    /// In, not in and not certain are three numbers. Wherever Asya Mail says what became of a file, each of them is told as what it is,
     /// and with what still waits they are all of the file.
     #[test]
     fn what_is_told_adds_up_to_the_file(

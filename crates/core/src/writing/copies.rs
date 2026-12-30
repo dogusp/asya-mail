@@ -1,11 +1,11 @@
-//! Whether my-mail's own copies of the files of a mail are still what was attached.
+//! Whether Asya Mail's own copies of the files of a mail are still what was attached.
 //!
 //! A copy can be lost or changed on the disk after it was made. It does not go then, neither with the message that is made here nor up to
 //! the server, and the user is told which file has to be attached again.
 
 use std::io::{self, Read};
 
-use my_mail_store::{DraftFile, Store};
+use asya_mail_store::{DraftFile, Store};
 use sha2::{Digest as _, Sha256};
 
 /// Whether the copy of `file` cannot be read whole, or has not the bytes it had when it was attached. A file that has no copy

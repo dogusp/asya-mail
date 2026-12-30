@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The copy box (DESIGN §3.3 `copyBox`): `window` fill, 1 px `border`, radius 8, padding
 // 10 10 10 14, gap 10; the text in `mono` 13 `textSoft`, and a compact secondary button on the

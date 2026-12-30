@@ -6,7 +6,7 @@
 # (run from crates/sanitize; see the `testing` skill). `seed.sh` fills the corpus from the fixtures.
 
 [package]
-name = "my-mail-sanitize-fuzz"
+name = "asya-mail-sanitize-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -20,7 +20,7 @@ cargo-fuzz = true
 cssparser = "0.38.0"
 html5ever = "0.40.1"
 libfuzzer-sys = "0.4.13"
-my-mail-sanitize = { path = ".." }
+asya-mail-sanitize = { path = ".." }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

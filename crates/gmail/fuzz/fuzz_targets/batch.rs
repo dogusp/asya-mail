@@ -2,8 +2,8 @@
 
 #![no_main]
 
+use asya_mail_gmail::fuzzing;
 use libfuzzer_sys::fuzz_target;
-use my_mail_gmail::fuzzing;
 
 fuzz_target!(|data: &[u8]| {
     let end = data.iter().position(|byte| *byte == b'\n').unwrap_or(0);

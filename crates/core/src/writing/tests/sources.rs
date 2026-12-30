@@ -3,13 +3,13 @@
 use std::collections::{BTreeMap, HashMap};
 use std::time::Duration;
 
+use asya_mail_imap::MailboxName;
+use asya_mail_model::{Capabilities, ServerId};
+use asya_mail_provider::Client;
+use asya_mail_provider::imap::{AnyCredentials, ImapMailbox};
+use asya_mail_store::{DraftFile, NewDraft, NewDraftFile, Origin};
 use base64::Engine as _;
 use base64::prelude::BASE64_STANDARD;
-use my_mail_imap::MailboxName;
-use my_mail_model::{Capabilities, ServerId};
-use my_mail_provider::Client;
-use my_mail_provider::imap::{AnyCredentials, ImapMailbox};
-use my_mail_store::{DraftFile, NewDraft, NewDraftFile, Origin};
 
 use super::super::courier::{Courier, Errand};
 use super::super::fetching::Sources;
@@ -67,7 +67,7 @@ async fn draft_with(bench: &mut Bench, origin: Origin) -> (DraftId, DraftFile) {
         .await
         .unwrap();
     let file = NewDraftFile {
-        name: my_mail_model::SafeFileName::new("a.png"),
+        name: asya_mail_model::SafeFileName::new("a.png"),
         media_type: "image/png".to_owned(),
         size: PNG.len() as u64,
         content_id: None,
@@ -98,7 +98,7 @@ fn courier(
         draft,
         account: bench.account(),
         patience: Duration::from_millis(100),
-        look_holds: my_mail_graph::CHECK_HOLDS,
+        look_holds: asya_mail_graph::CHECK_HOLDS,
         save_gate: std::sync::Arc::default(),
     })
 }

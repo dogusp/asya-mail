@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{Event, MessageId, ReadingEvent};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::{Event, MessageId, ReadingEvent};
 
 use super::desktop::parent_window;
 use super::message_source_view::{Effect, Face, SourceView};

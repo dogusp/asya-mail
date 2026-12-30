@@ -1,4 +1,4 @@
-//! A database with the part of my-mail-store's schema that searching reads, and messages in it.
+//! A database with the part of asya-mail-store's schema that searching reads, and messages in it.
 
 #![allow(dead_code, reason = "each test file uses a part of it")]
 #![allow(
@@ -6,14 +6,14 @@
     reason = "helpers of tests are not recognised as tests"
 )]
 
-use jiff::civil::date;
-use my_mail_model::{
+use asya_mail_model::{
     Account, AppRegistration, ClaimedAddress, DisplayName, Folder, FolderId, FolderName,
     FolderRole, IdentityKey, Mailbox, MessageId, ObjectId, Timestamp,
 };
-use my_mail_search::{
+use asya_mail_search::{
     Body, Calendar, Document, Highlighter, LocalQuery, Places, Query, SCHEMA, Weekday,
 };
+use jiff::civil::date;
 use rusqlite::{Connection, params};
 
 /// Tuesday, 22 December 2026, 15:30 in Istanbul (UTC+3, no clock changes).
@@ -28,7 +28,7 @@ pub(crate) fn database() -> Connection {
     connection
 }
 
-/// With the settings my-mail-store gives its connection that matter to the index.
+/// With the settings asya-mail-store gives its connection that matter to the index.
 pub(crate) fn create_tables(connection: &Connection) {
     connection
         .execute_batch(
@@ -66,8 +66,8 @@ pub(crate) fn account(number: u8, name: &str, address: &str, removal_pending: bo
         .into(),
         address: address.parse().unwrap(),
         display_name: DisplayName::new(name),
-        registration: AppRegistration::MyMail,
-        access: my_mail_model::MailAccess::Graph,
+        registration: AppRegistration::AsyaMail,
+        access: asya_mail_model::MailAccess::Graph,
         added_at: Timestamp::from_unix_millis(0),
         position: u32::from(number),
         removal_pending,
@@ -181,9 +181,9 @@ pub(crate) fn fill(connection: &Connection, mails: &[Mail]) {
         .zip(mails)
         .map(|(id, mail)| document(*id, mail))
         .collect();
-    my_mail_search::index(connection, &documents).unwrap();
+    asya_mail_search::index(connection, &documents).unwrap();
     for (id, mail) in ids.iter().zip(mails) {
-        my_mail_search::set_categories(connection, *id, mail.categories).unwrap();
+        asya_mail_search::set_categories(connection, *id, mail.categories).unwrap();
     }
 }
 
@@ -194,8 +194,8 @@ pub(crate) fn local(text: &str, places: &Places<'_>) -> LocalQuery {
 /// The ids found, newest first.
 pub(crate) fn found(connection: &Connection, text: &str, places: &Places<'_>) -> Vec<i64> {
     let query = local(text, places);
-    let hits = my_mail_search::search(connection, &query, None, 1000).unwrap();
-    let count = my_mail_search::count(connection, &query, 1000).unwrap();
+    let hits = asya_mail_search::search(connection, &query, None, 1000).unwrap();
+    let count = asya_mail_search::count(connection, &query, 1000).unwrap();
     assert_eq!(usize::try_from(count).unwrap(), hits.len(), "{text}");
     hits.iter().map(|hit| hit.message.raw()).collect()
 }

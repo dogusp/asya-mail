@@ -30,7 +30,7 @@ use std::collections::{BTreeSet, HashSet};
 use std::fmt::{self, Write as _};
 use std::path::Path;
 
-use my_mail_model::{
+use asya_mail_model::{
     CONVERSATION_PARTICIPANTS, ClaimedAddress, ConversationId, ConversationKey, ConversationPlace,
     ConversationSummary, DisplayName, Folder, FolderId, FolderRole, Grouping, LabelId, ListFilter,
     ListScope, ListView, Mailbox, MessageId, MessageSummary, SortBy,
@@ -392,7 +392,7 @@ impl Sorted {
 
     /// Whether such a folder can hold anything of `view`.
     fn has(self, view: &ListView) -> bool {
-        self == Self::Yes || view.focus != Some(my_mail_model::Classification::Other)
+        self == Self::Yes || view.focus != Some(asya_mail_model::Classification::Other)
     }
 }
 
@@ -475,7 +475,7 @@ fn arms(
 /// query, and by the id alone, so that every index still covers what it covered.
 const THROWN_AWAY: &str = "SELECT x.id FROM drafts AS d \
      JOIN messages AS x ON x.account_id = d.account_id \
-       AND x.server_id = coalesce(d.server_id, 'my-mail:draft:' || d.id) \
+       AND x.server_id = coalesce(d.server_id, 'asya-mail:draft:' || d.id) \
      JOIN folders AS y ON y.id = x.folder_id AND y.role = 'drafts' WHERE d.dropped = 1";
 
 /// The messages of [`THROWN_AWAY`], which no search finds either.
@@ -1001,9 +1001,9 @@ fn conversation(
             count: 1,
             unread: u32::from(!head.read),
             participants: head.from.iter().cloned().collect(),
-            flagged: head.flag == my_mail_model::FlagStatus::Flagged,
+            flagged: head.flag == asya_mail_model::FlagStatus::Flagged,
             has_attachments: head.has_attachments,
-            high_importance: head.importance == my_mail_model::Importance::High,
+            high_importance: head.importance == asya_mail_model::Importance::High,
         });
     };
     let selection = selection(view, "n");
@@ -1124,7 +1124,7 @@ fn folder_counts(
 pub(crate) fn account_counts(
     connection: &mut Connection,
     path: &Path,
-    account: my_mail_model::AccountId,
+    account: asya_mail_model::AccountId,
 ) -> Result<AccountCounts, StoreError> {
     let sqlite = |error| StoreError::from_sqlite(path, error);
     let transaction = connection.transaction().map_err(sqlite)?;
@@ -1252,7 +1252,7 @@ pub(crate) mod plans {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::Classification;
+    use asya_mail_model::Classification;
 
     use super::*;
 

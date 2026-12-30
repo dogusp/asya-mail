@@ -1,11 +1,11 @@
 //! What a contact says between the model and `crates/ical`, whose types Google's client and that for `CardDAV` share.
 
-use jiff::civil::Date;
-use my_mail_ical::{Chat, Email, Label, Name, Page, PartialDate, Phone, PostalAddress};
-use my_mail_model::{
+use asya_mail_ical::{Chat, Email, Label, Name, Page, PartialDate, Phone, PostalAddress};
+use asya_mail_model::{
     Birthday, ContactChat, ContactDay, ContactEmail, ContactLabel, ContactPage, ContactPhone,
     ContactPostal, PersonName, is_bidi_control,
 };
+use jiff::civil::Date;
 
 /// Text as it is shown: on its lines, without what steers a screen.
 pub(super) fn clean(text: &str) -> String {

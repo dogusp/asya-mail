@@ -1,10 +1,10 @@
 //! "Find duplicates…" (DESIGN §3.38): two contacts of one account side by side, and whether they are the same person. Plain Rust, tested
 //! without Qt.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     ContactCard, ContactDay, ContactsCommand, ContactsEvent, Deed, SameBy, Twin,
 };
-use my_mail_core::initials;
+use asya_mail_core::initials;
 
 use super::contacts_doing::Does;
 use super::contacts_text::{self as words, job_line, listed, number};

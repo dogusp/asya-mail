@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The results, in the message list's place while a search is open (DESIGN §3.16): what was looked for and
 // how many there are, the filters, people above messages, and at the end what was searched and the

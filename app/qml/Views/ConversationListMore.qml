@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The end of a long conversation opened in the list (DESIGN §3.25): the first five messages show, and this
 // brings the others, so the rest of the folder is not pushed out of reach. `current` is the row the arrows are

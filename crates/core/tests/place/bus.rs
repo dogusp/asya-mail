@@ -3,7 +3,7 @@
 use std::io::{BufRead as _, BufReader};
 use std::process::{Child, Command as Process, Stdio};
 
-use my_mail_core::Bus;
+use asya_mail_core::Bus;
 
 /// Its own `dbus-daemon`, stopped when dropped.
 pub(crate) struct Place {
@@ -34,7 +34,7 @@ impl Place {
         Bus::Address(self.address.clone())
     }
 
-    /// Where no my-mail can be found.
+    /// Where no Asya Mail can be found.
     pub(crate) fn nowhere() -> Bus {
         Bus::Address("unix:path=/nonexistent/bus".to_owned())
     }

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One setting (DESIGN §3.9): its name (14/500) with a line that says what it does (13 `muted`), and its
 // control at the far edge, between 1 px lines. The control goes under the words when they would be

@@ -5,7 +5,7 @@
 //! 1. The history's number is taken, before anything is read.
 //! 2. The newest messages of the Inbox come first, whole, so that there is something to see.
 //! 3. Everything is listed: the ids of all messages, and of those with each label, until the lists agree
-//!    ([`Inventory`](my_mail_gmail::Inventory)). They are told a hundred at a time. What is not stored yet is fetched above; what is
+//!    ([`Inventory`](asya_mail_gmail::Inventory)). They are told a hundred at a time. What is not stored yet is fetched above; what is
 //!    stored and was not named, or has a mark the lists do not have, is in doubt and asked about. **No list removes anything.**
 //!
 //! What happens while this goes on is told between the pages (`meanwhile`).
@@ -14,16 +14,16 @@
 //! labels need no request.
 //!
 //! **What was read is kept in memory** until its last page was told, and a page can be asked for again. If the memory is lost, by a new
-//! start of my-mail, the lists or the history are asked again, and **the round goes on behind the last message it told**: a mailbox is
-//! read in the end however often my-mail is closed meanwhile. That those asked again are newer does no harm. Whatever happened since the
+//! start of Asya Mail, the lists or the history are asked again, and **the round goes on behind the last message it told**: a mailbox is
+//! read in the end however often Asya Mail is closed meanwhile. That those asked again are newer does no harm. Whatever happened since the
 //! round began is told once more by the next one, which sets the same labels again.
 
 use std::cmp::Ordering;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_gmail::{GmailClient, GmailError, HistoryId, LabelId, MessageChange, MessageId};
-use my_mail_model::{DeltaCursor, ServerId, Timestamp};
+use asya_mail_gmail::{GmailClient, GmailError, HistoryId, LabelId, MessageChange, MessageId};
+use asya_mail_model::{DeltaCursor, ServerId, Timestamp};
 
 use super::cursor::{Position, Step};
 use super::listing::Listing;

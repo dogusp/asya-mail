@@ -10,8 +10,8 @@
 //! **What is lost**, because the later meetings are new ones, is [`CutLosses`]: the user has to know it and agree
 //! before anything is done. What was called off stays called off, and that is no loss.
 
-use my_mail_gmail::AccessTokens;
-use my_mail_ical::CalendarTime;
+use asya_mail_gmail::AccessTokens;
+use asya_mail_ical::CalendarTime;
 
 use super::draft::EventDraft;
 use super::losses::{CutLosses, Since, called_off};
@@ -182,7 +182,7 @@ impl<T: AccessTokens> CalendarClient<T> {
     /// **When this fails**, whatever the error, call it again with the same `cut`: it finds out first what is
     /// there. A second series that is there is not made again, and a first one that ends before the cut is left as
     /// it is. After an error the first may have been ended, and the second be the only one that has the later meetings.
-    /// So it may be deleted only when the error is not [`ErrorKind::OutcomeUnknown`](my_mail_gmail::ErrorKind::OutcomeUnknown)
+    /// So it may be deleted only when the error is not [`ErrorKind::OutcomeUnknown`](asya_mail_gmail::ErrorKind::OutcomeUnknown)
     /// **and** the first was read again since and is as it was.
     ///
     /// # Errors
@@ -248,7 +248,7 @@ impl<T: AccessTokens> CalendarClient<T> {
             match created {
                 Ok(created) => cut.created = Some(created),
                 Err(error) => {
-                    cut.in_doubt = error.kind() == my_mail_gmail::ErrorKind::OutcomeUnknown;
+                    cut.in_doubt = error.kind() == asya_mail_gmail::ErrorKind::OutcomeUnknown;
                     return Err(error);
                 }
             }
@@ -360,7 +360,7 @@ impl<T: AccessTokens> CalendarClient<T> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_ical::MeetingService;
+    use asya_mail_ical::MeetingService;
     use serde_json::{Value, json};
 
     use super::super::losses::{OnlineLoss, Part};

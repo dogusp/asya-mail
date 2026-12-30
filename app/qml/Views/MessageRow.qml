@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One row of the message list (DESIGN §3.1, "Row anatomy"): the heading of its date section when
 // it starts one, then the message: avatar, sender, conversation count and time, subject with its

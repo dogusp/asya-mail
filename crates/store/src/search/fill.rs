@@ -9,9 +9,9 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use my_mail_model::{ClaimedAddress, DisplayName, Mailbox, MessageId, Timestamp};
-use my_mail_sanitize::Limits;
-use my_mail_search::{Body, Document, MAX_BODY_BYTES, SearchError};
+use asya_mail_model::{ClaimedAddress, DisplayName, Mailbox, MessageId, Timestamp};
+use asya_mail_sanitize::Limits;
+use asya_mail_search::{Body, Document, MAX_BODY_BYTES, SearchError};
 use rusqlite::{Connection, params};
 use sha2::{Digest as _, Sha256};
 
@@ -131,7 +131,7 @@ pub(crate) fn plain(html: &str) -> String {
         max_output_bytes: MAX_BODY_BYTES,
         ..Limits::default()
     };
-    my_mail_sanitize::plain_text(html, &limits)
+    asya_mail_sanitize::plain_text(html, &limits)
 }
 
 impl Store {
@@ -227,7 +227,7 @@ impl Store {
     /// The write errors of [`Store::add_account`].
     pub async fn tidy_index(&self) -> Result<bool, StoreError> {
         self.call(|connection, path| {
-            let has_mail = my_mail_search::tidy(connection, TIDY_PAGES)
+            let has_mail = asya_mail_search::tidy(connection, TIDY_PAGES)
                 .map_err(|error| problem(path, error))?;
             let db = Db::new(connection, path);
             let has_events = calendars::tidy(db, TIDY_PAGES)?;
@@ -269,7 +269,7 @@ pub(super) fn take(connection: &Connection, path: &Path) -> Result<Vec<Waiting>,
          LEFT JOIN message_bodies b ON b.message_id = q.message_id \
          LEFT JOIN contents c ON c.hash = b.content \
          LEFT JOIN search_prints p ON p.message_id = q.message_id \
-         LEFT JOIN drafts d ON m.server_id LIKE 'my-mail:draft:%' \
+         LEFT JOIN drafts d ON m.server_id LIKE 'asya-mail:draft:%' \
            AND d.id = CAST(substr(m.server_id, 15) AS INTEGER) \
          ORDER BY q.received_at DESC, q.message_id DESC LIMIT ?1",
         [PIECE],
@@ -365,7 +365,7 @@ pub(super) fn write(
 ) -> Result<(), StoreError> {
     let transaction = begin(connection, path)?;
     let db = Db::new(&transaction, path);
-    // In the order the index is written in (see `my_mail_search::index`).
+    // In the order the index is written in (see `asya_mail_search::index`).
     piece.sort_by_key(|message| (message.received_at, message.id));
     for message in piece {
         let id = message.id.raw();
@@ -378,7 +378,7 @@ pub(super) fn write(
             continue;
         }
         let categories: Vec<&str> = message.categories.iter().map(String::as_str).collect();
-        my_mail_search::set_categories(&transaction, message.id, &categories)
+        asya_mail_search::set_categories(&transaction, message.id, &categories)
             .map_err(|error| problem(path, error))?;
         if message.is_indexed() {
             continue;
@@ -397,7 +397,7 @@ pub(super) fn write(
                 .map_or(Body::Preview(&message.preview), Body::Text),
             attachments: &attachments,
         };
-        match my_mail_search::index(&transaction, &[document]) {
+        match asya_mail_search::index(&transaction, &[document]) {
             Ok(()) => {
                 db.run(
                     "INSERT OR REPLACE INTO search_prints (message_id, print) VALUES (?1, ?2)",

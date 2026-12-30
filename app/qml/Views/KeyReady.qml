@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The key is here (DESIGN §3.41): where its backup is, what a file left out, and how others come by the public key.
 KeyStep {

@@ -9,7 +9,7 @@ mod places;
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CategoryName, Classification, FolderId, FolderName, FolderRole, ListScope,
 };
 
@@ -107,7 +107,7 @@ pub struct Command {
 }
 
 impl Command {
-    /// Its keys on the system my-mail runs on, the one shown first.
+    /// Its keys on the system Asya Mail runs on, the one shown first.
     #[must_use]
     pub const fn own_keys(&self) -> &'static [&'static str] {
         self.keys_on(Keyboard::OWN)
@@ -148,7 +148,7 @@ pub enum Keyboard {
 }
 
 impl Keyboard {
-    /// The one of the system my-mail runs on.
+    /// The one of the system Asya Mail runs on.
     pub const OWN: Self = if cfg!(windows) {
         Self::Windows
     } else if cfg!(target_os = "macos") {
@@ -337,7 +337,7 @@ pub struct Situation {
     pub can_undo: bool,
     /// Whether what is read has one message to answer, though all of its conversation is selected.
     pub one_to_answer: bool,
-    /// Whether the message is open, and still shown as unread only because my-mail is about to mark it.
+    /// Whether the message is open, and still shown as unread only because Asya Mail is about to mark it.
     pub read_soon: bool,
     /// Whether every account has to sign in again.
     pub signed_out: bool,
@@ -1277,7 +1277,7 @@ pub fn find_shortcuts(
 mod tests {
     use std::collections::HashSet;
 
-    use my_mail_model::DraftId;
+    use asya_mail_model::DraftId;
 
     use super::Keyboard::{Linux, Mac, Windows};
     use super::*;

@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use my_mail_model::{EventFile, FileAt};
+use asya_mail_model::{EventFile, FileAt};
 use serde_json::Value;
 
 use super::form::{Sent, title};
@@ -69,7 +69,7 @@ impl Bench {
         self.fills(form, FormAct::Attach(Paths(files)));
     }
 
-    /// The copies my-mail has, by the names the database knows them by.
+    /// The copies Asya Mail has, by the names the database knows them by.
     async fn copies(&self) -> Vec<String> {
         let rows = self.store.event_drafts().await.unwrap();
         rows.into_iter().flat_map(|row| row.files).collect()
@@ -121,7 +121,7 @@ impl Bench {
     }
 }
 
-/// Whether a file my-mail made below `folder` has this text. What the user has is beside those, with an extension.
+/// Whether a file Asya Mail made below `folder` has this text. What the user has is beside those, with an extension.
 fn holds_text(folder: &Path, text: &[u8]) -> bool {
     let Ok(all) = std::fs::read_dir(folder) else {
         return false;
@@ -246,7 +246,7 @@ async fn a_file_that_is_too_large_is_refused_at_once() {
     bench.opens_new(1);
     bench.form(1, |shown| shown.offers.files).await;
     let path = bench.dir.path().join("film.mp4");
-    let limit = my_mail_model::MAX_EVENT_FILE_BYTES;
+    let limit = asya_mail_model::MAX_EVENT_FILE_BYTES;
     // It has a size and no content: the disk needs no room for it.
     let file = std::fs::File::create(&path).unwrap();
     file.set_len(limit + 1).unwrap();
@@ -299,7 +299,7 @@ async fn undo_brings_the_files_back_and_what_is_taken_out_goes() {
     bench.stop().await;
 }
 
-/// my-mail was closed too early. Nobody may think that the file is in the event.
+/// Asya Mail was closed too early. Nobody may think that the file is in the event.
 #[tokio::test]
 async fn a_file_that_was_cut_off_says_so_when_the_form_is_opened_again() {
     let fake = FakeGraph::start().await;

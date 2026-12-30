@@ -1,14 +1,14 @@
 //! Live tests against the real Microsoft Graph with the test accounts (the `testing` skill). They
-//! are `#[ignore]`d and run only with `MY_MAIL_LIVE=1`:
+//! are `#[ignore]`d and run only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live -- --ignored
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live -- --ignored
 //! ```
 //!
 //! They use the live-test credentials in the Secret Service, stored by
-//! `cargo run -p my-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
+//! `cargo run -p asya-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
 //! "Live tests"). Each creates what it needs in the test mailbox (folders under the Inbox, a
-//! draft), all named `my-mail live test …`, checks what the client reads, and deletes it again;
+//! draft), all named `asya-mail live test …`, checks what the client reads, and deletes it again;
 //! leftovers of a crashed run are deleted first. Nothing here prints a name, an address, a
 //! subject or a token.
 
@@ -25,14 +25,14 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use live_support::{Live, Raw, client, live, session, unique};
-use my_mail_auth::LiveTestSlot;
-use my_mail_graph::{
+use asya_mail_auth::LiveTestSlot;
+use asya_mail_graph::{
     DeltaLink, ErrorKind, FlagStatus, FolderChange, FolderId, FolderRecord, GraphClient, ItemKind,
     MessageChange, MessageDelta, MessageField, MessageId, MessageRecord, MessageWindow, PageNext,
     WellKnownFolder, WellKnownFolders,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use live_support::{Live, Raw, client, live, session, unique};
 use serde_json::json;
 
 /// Applies a round's changes to a folder map, as the sync engine will.
@@ -520,7 +520,7 @@ async fn window(
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_folders_work() {
     if live() {
         folders(LiveTestSlot::Work).await;
@@ -528,7 +528,7 @@ async fn live_folders_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_folders_personal() {
     if live() {
         folders(LiveTestSlot::Personal).await;
@@ -536,7 +536,7 @@ async fn live_folders_personal() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_messages_work() {
     if live() {
         messages(LiveTestSlot::Work).await;
@@ -544,7 +544,7 @@ async fn live_messages_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_messages_personal() {
     if live() {
         messages(LiveTestSlot::Personal).await;

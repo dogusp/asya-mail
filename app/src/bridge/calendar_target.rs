@@ -2,11 +2,11 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarEvent, Key, ListedCalendar};
+use asya_mail_core::palette::find_in_name;
+use asya_mail_core::{CalendarId, Command, Event, utf16_marks};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{CalendarEvent, Key, ListedCalendar};
-use my_mail_core::palette::find_in_name;
-use my_mail_core::{CalendarId, Command, Event, utf16_marks};
 
 use super::calendar_text::shape;
 use super::event_windows_view::{QUICK, name as name_of_window};
@@ -378,8 +378,8 @@ impl qobject::CalendarTarget {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::AccountKind;
-    use my_mail_core::calendar::{CalendarRights, EventId, Look, OccurrenceKey, Shape};
+    use asya_mail_core::AccountKind;
+    use asya_mail_core::calendar::{CalendarRights, EventId, Look, OccurrenceKey, Shape};
 
     use super::super::mail_data::tests::account;
     use super::*;
@@ -403,7 +403,7 @@ mod tests {
             shape: Shape::Square,
         };
         let mut last = 0;
-        let mut one = |account: &my_mail_core::AccountSummary, name: &str, add| ListedCalendar {
+        let mut one = |account: &asya_mail_core::AccountSummary, name: &str, add| ListedCalendar {
             id: {
                 last += 1;
                 CalendarId::from_raw(last).expect("a calendar")
@@ -418,7 +418,7 @@ mod tests {
             is_closed: false,
             waits: false,
             is_going: false,
-            offers: my_mail_core::calendar::Offers::default(),
+            offers: asya_mail_core::calendar::Offers::default(),
             rights: CalendarRights { add, ..ALL },
         };
         let here = one(&work, "Calendar", true);

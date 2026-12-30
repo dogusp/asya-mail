@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // One mark of a message that is signed or encrypted (DESIGN §3.39): "Encrypted", "Signed by Priya Raman". A text button, 28 high,
 // that opens what it means. Only its sign has a colour, and only when there is something to look at.

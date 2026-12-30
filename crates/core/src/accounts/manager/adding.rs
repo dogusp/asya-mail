@@ -5,25 +5,25 @@
 //! one task at a time, and what a task that was given up still says is told by its generation.
 //!
 //! **Nothing is written until both servers let the user in** and list their folders. **A password goes only to servers
-//! that my-mail knows, that the user typed, or that the user confirmed**: the types of `crates/discover` say so, and
+//! that Asya Mail knows, that the user typed, or that the user confirmed**: the types of `crates/discover` say so, and
 //! the one place that confirms is [`Manager::password_typed`], for a card that asked. A password stays in memory as long as
 //! "Try again" can use it, and no longer when it was wrong.
 
 use std::sync::Arc;
 
-use my_mail_auth::{AccountSecret, CredentialStoreError, SignInRegistration, SignInRequest};
-use my_mail_discover::{
+use asya_mail_auth::{AccountSecret, CredentialStoreError, SignInRegistration, SignInRequest};
+use asya_mail_discover::{
     Address, Discoverer, Failure, Network, NotFound, NotReady, Obstacle, Origin, Outcome, Problem,
     Progress, Provider, Ready, Secret, Server, Settings, Side, SignIn, Trouble, Way as Port,
     split_host,
 };
-use my_mail_gmail::sign_in::GoogleClient;
-use my_mail_model::{
+use asya_mail_gmail::sign_in::GoogleClient;
+use asya_mail_model::{
     Account, AccountId, AppRegistration, ConfirmedFolders, DavServers, DisplayName, MailServers,
     NewAccess, NewAccount, Permissions,
 };
-use my_mail_net::{Host, Trust};
-use my_mail_sync::Connectivity;
+use asya_mail_net::{Host, Trust};
+use asya_mail_sync::Connectivity;
 use secrecy::{ExposeSecret as _, SecretString};
 use tokio::task::AbortHandle;
 
@@ -1197,7 +1197,7 @@ impl<R: Records, V: Vault, B: Browser> Manager<R, V, B> {
             identity: servers.mailbox().into(),
             address: address.email().clone(),
             display_name: DisplayName::default(),
-            registration: AppRegistration::MyMail,
+            registration: AppRegistration::AsyaMail,
             access: NewAccess::Imap {
                 mail: Box::new(servers),
                 dav: Box::new(DavServers::default()),

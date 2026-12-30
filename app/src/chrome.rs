@@ -1,4 +1,4 @@
-//! The system's part of a window that draws its own title bar, and the number on my-mail's icon: another file on each system, with the same functions.
+//! The system's part of a window that draws its own title bar, and the number on Asya Mail's icon: another file on each system, with the same functions.
 
 #[cfg_attr(windows, path = "chrome/windows.rs")]
 #[cfg_attr(target_os = "macos", path = "chrome/macos.rs")]

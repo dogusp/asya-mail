@@ -8,12 +8,12 @@ mod common;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
-use common::{client, fixture, json};
-use my_mail_graph::{
+use asya_mail_graph::{
     AutomaticRepliesChange, CategoryColor, CategoryId, Destination, ErrorKind, FolderId,
     FolderRecord, GraphError, Inference, Mailbox, OutsideAudience, ReplyPeriod, SenderInferenceId,
     WellKnownFolder,
 };
+use common::{client, fixture, json};
 use serde_json::{Value, json as value};
 use wiremock::matchers::{body_json, method, path};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};

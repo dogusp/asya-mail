@@ -6,12 +6,12 @@ use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use my_mail_compose::PictureSource;
-use my_mail_core::writing::{
+use asya_mail_compose::PictureSource;
+use asya_mail_core::writing::{
     PictureFrom, SignatureChange, SignatureId, SignatureRow, Signatures, UndoWindow,
     WritingCommand, WritingEvent, picture_name,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, Chosen, Command, Event, FileChoice, ParentWindow, Problem, SettingChange, Settings,
 };
 

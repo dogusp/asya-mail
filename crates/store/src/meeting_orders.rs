@@ -10,11 +10,11 @@
 //! ([`Store::delete_draft`]). A `UID` is a stranger's word, so only its hash is stored, as in `calendars/by_mail.rs`.
 //!
 //! `notice_mails` ties the mails to the guests to the question they answer: nobody knew whether the server had told them
-//! ([`ItemNotice`](crate::ItemNotice)), and the user had my-mail do it. While one of them is in the outbox the question is not asked; it
+//! ([`ItemNotice`](crate::ItemNotice)), and the user had Asya Mail do it. While one of them is in the outbox the question is not asked; it
 //! is asked again when all of them were taken back, and is over when one was sent. The tie outlives the question: the mails of one press
 //! can be taken back until the first of them is out, and one that was thrown away can't come back beside another answer.
 
-use my_mail_model::{AccountId, DraftId, EventId, Timestamp};
+use asya_mail_model::{AccountId, DraftId, EventId, Timestamp};
 use rusqlite::params;
 
 use crate::answers::{self, InvitationAnswer};

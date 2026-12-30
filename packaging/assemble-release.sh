@@ -5,7 +5,7 @@
 #   packaging/assemble-release.sh [--trial] <folder with the parts> <new folder>
 #
 # Each folder in the first one is what one job built, with the SHA256SUMS it wrote then: a file that is not in that list, or is
-# no longer the same, stops it. The Flatpak alone has no list (`my-mail.flatpak`, from CI). What was built for the tests stands in a folder of
+# no longer the same, stops it. The Flatpak alone has no list (`asya-mail.flatpak`, from CI). What was built for the tests stands in a folder of
 # its own (tests/) and is left behind. A package that is missing, there twice or not known here stops it too.
 #
 # With --trial the packages may be of a commit between two releases, whose names have more than the version.
@@ -24,7 +24,7 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 
 for part in "$parts"/*/; do
-  [[ ! -e $part/my-mail.flatpak ]] || continue
+  [[ ! -e $part/asya-mail.flatpak ]] || continue
   [[ -s $part/SHA256SUMS ]] || { echo "error: $part has no checksums" >&2; exit 1; }
   # Windows ends its lines in another way.
   (cd "$part" && tr -d '\r' < SHA256SUMS | sha256sum --check --quiet --strict)
@@ -39,7 +39,7 @@ done
 more=''
 if ((trial)); then more='*'; fi
 wanted=(
-  "my-mail.flatpak"
+  "asya-mail.flatpak"
   "asya-mail_$version$more-1_amd64.deb"
   "asya-mail-$version$more-x86_64.AppImage"
   "asya-mail-$version$more-x86_64.AppImage.zsync"
@@ -57,6 +57,6 @@ left=$(find "$parts" -mindepth 2 -maxdepth 2 -type f ! -name SHA256SUMS)
 [[ -z $left ]] || { printf 'error: nobody knows what this is:\n%s\n' "$left" >&2; exit 1; }
 
 cd "$out"
-mv my-mail.flatpak "asya-mail-$version-x86_64.flatpak"
+mv asya-mail.flatpak "asya-mail-$version-x86_64.flatpak"
 sha256sum -- asya-mail* > SHA256SUMS
 cat SHA256SUMS

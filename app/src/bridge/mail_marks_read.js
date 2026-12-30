@@ -50,6 +50,6 @@
         }
         node = next
     }
-    globalThis.myMailPieces = pieces
+    globalThis.asyaMailPieces = pieces
     return text
 })

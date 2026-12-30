@@ -14,7 +14,7 @@
 //! It knows no network and no files, and keeps nothing.
 //!
 //! **What is not understood is kept.** Every type holds the text it was read from. A change replaces the line it is
-//! about and no other, so that what another program wrote is still there after my-mail saved.
+//! about and no other, so that what another program wrote is still there after Asya Mail saved.
 //!
 //! **Everything read is a stranger's.** Reading fails only on what is too large, too deep or no calendar at all; a
 //! broken line is left out. Size, depth and number of pieces are limited ([`MAX_BYTES`], [`MAX_DEPTH`],
@@ -48,6 +48,7 @@ mod zone;
 
 pub use agent::ScheduleAgent;
 pub use alarm::{Alarm, AlarmAction, Trigger};
+pub use asya_mail_model::{MeetingService, iana_zone, meeting_service, windows_zone};
 pub use calendar::Calendar;
 pub use card::{
     CardDate, CardVersion, Chat, Contact, Email, Label, Member, Name, Page, PartialDate, Phone,
@@ -63,7 +64,6 @@ pub use itip::{
     SentBy, Unlike, Update, Verdict,
 };
 pub use links::MeetingLink;
-pub use my_mail_model::{MeetingService, iana_zone, meeting_service, windows_zone};
 pub use person::{Address, Answer, Attendee, AttendeeKind, Organizer, Role};
 pub use recur::{Frequency, Rule, RuleError, Skip, WeekdayOf};
 pub use series::{

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A menu (DESIGN §3.10, the menu style for the whole app): `raised`, 1 px `borderStrong`,
 // radius 8, `shadowPopup`, padding 6, rows 1 px apart, at least `menuWidth` wide (longer labels

@@ -6,7 +6,7 @@
 
 use std::thread::available_parallelism;
 
-use my_mail_search::{Hit, LocalQuery, best_of, search_best, spans, weigh};
+use asya_mail_search::{Hit, LocalQuery, best_of, search_best, spans, weigh};
 
 use super::fill::problem;
 use super::reader::Beside;

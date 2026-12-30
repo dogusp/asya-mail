@@ -4,7 +4,7 @@
 //! A page of a folder's delta is applied in one transaction with the cursor it ends at (see
 //! `sync.rs`). A message is found again by its server id within its account, wherever it is: a
 //! message the server moved keeps its id there (Microsoft Graph's immutable ids), so its row moves
-//! with it and keeps its [`MessageId`]. When the server gives a moved message a new id and my-mail moved it, the row gets that
+//! with it and keeps its [`MessageId`]. When the server gives a moved message a new id and Asya Mail moved it, the row gets that
 //! id (`ids.rs`); when somebody else did, the old folder's delta removes it and the new folder's adds it.
 //!
 //! How the columns encode the model's enumerations (the migration's comment points here):
@@ -22,7 +22,7 @@
 use std::collections::BTreeSet;
 use std::path::Path;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CategoryName, ClaimedAddress, Classification, DeltaCursor, DisplayName, FlagStatus,
     FolderId, FolderRole, Importance, MAX_RECIPIENTS, Mailbox, MeetingMessage, MessageId,
     MessagePatch, MessageProtection, MessageSummary, Places, Preview, RemoteMessage,
@@ -462,13 +462,13 @@ pub(crate) struct AtServer {
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct At<'a> {
     /// The folder that shows it.
-    pub(crate) folder: &'a my_mail_model::Folder,
+    pub(crate) folder: &'a asya_mail_model::Folder,
     /// Its places, in a mailbox that has labels.
     pub(crate) places: Option<Places>,
 }
 
-impl<'a> From<&'a my_mail_model::Folder> for At<'a> {
-    fn from(folder: &'a my_mail_model::Folder) -> Self {
+impl<'a> From<&'a asya_mail_model::Folder> for At<'a> {
+    fn from(folder: &'a asya_mail_model::Folder) -> Self {
         Self {
             folder,
             places: None,
@@ -785,7 +785,7 @@ pub(crate) fn apply(
 fn update(
     db: Db<'_>,
     account: &str,
-    folder: &my_mail_model::Folder,
+    folder: &asya_mail_model::Folder,
     server_id: &ServerId,
     patch: &MessagePatch,
     pass: i64,
@@ -1012,7 +1012,7 @@ pub(crate) fn upsert<'a>(
         message
             .conversation
             .as_ref()
-            .map(my_mail_model::ConversationId::as_str),
+            .map(asya_mail_model::ConversationId::as_str),
         from_name,
         from_address,
         sender_name,
@@ -1076,7 +1076,7 @@ pub(crate) fn upsert<'a>(
 fn write_around(
     db: Db<'_>,
     account: &str,
-    folder: &my_mail_model::Folder,
+    folder: &asya_mail_model::Folder,
     message: &RemoteMessage,
     (id, new): (MessageId, bool),
     shown: &State,
@@ -1161,7 +1161,7 @@ mod tests {
     }
 
     #[test]
-    fn values_my_mail_never_writes_are_invalid_rows() {
+    fn values_asya_mail_never_writes_are_invalid_rows() {
         let cases: [(&str, &str, &dyn rusqlite::ToSql); 15] = [
             ("account_id", "account_id", &"not-a-guid"),
             ("folder_id", "folder_id", &0_i64),

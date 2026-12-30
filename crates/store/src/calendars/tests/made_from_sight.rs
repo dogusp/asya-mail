@@ -1,6 +1,6 @@
 //! What the hub asks the store before and while it stores what the user does with an event they look at.
 
-use my_mail_model::{EventOutcome, EventWork, Kept, PlaceName, Telling, Timestamp};
+use asya_mail_model::{EventOutcome, EventWork, Kept, PlaceName, Telling, Timestamp};
 
 use super::super::*;
 use super::cases::{act, ask, change, delete, end, only, shown};
@@ -8,7 +8,7 @@ use super::reviewed::{accept, page, put, read, said};
 use super::world::{Kind, World, moment};
 use crate::NewItemChange;
 
-async fn lunch() -> (World, my_mail_model::EventId) {
+async fn lunch() -> (World, asya_mail_model::EventId) {
     let world = World::new(Kind::Apart).await;
     put(&world, page(vec![said("lunch", Some("1"), |_| {})], "1")).await;
     let event = shown(&world, "lunch").await.event;
@@ -36,11 +36,11 @@ async fn an_own_change_that_ends_meanwhile_is_no_change_of_somebody_else() {
     let first = only(&world).await.id;
     ask(&world, first).await;
     let news = said("lunch", Some("2"), |event| {
-        event.title = my_mail_model::Subject::new("dinner");
+        event.title = asya_mail_model::Subject::new("dinner");
     });
-    let done = EventOutcome::Done(my_mail_model::EventSaved {
+    let done = EventOutcome::Done(asya_mail_model::EventSaved {
         news: vec![news],
-        told: my_mail_model::Told::Nobody,
+        told: asya_mail_model::Told::Nobody,
         is_as_wished: true,
     });
     end(&world, first, ItemOutcome::Event(done)).await;
@@ -164,17 +164,17 @@ async fn a_change_on_its_way_for_the_first_time_leaves_nothing_open() {
     ask(10).await;
     assert_eq!(before().await, invited, "it is asked again");
 
-    // my-mail ended meanwhile.
+    // Asya Mail ended meanwhile.
     let back = store.item_changes_after_start(world.account).await;
     assert_eq!(back.unwrap(), 1);
     assert_eq!(before().await, invited, "nobody waits for the answer");
     ask(20).await;
     let news = said("lunch", Some("2"), |event| {
-        event.title = my_mail_model::Subject::new("dinner");
+        event.title = asya_mail_model::Subject::new("dinner");
     });
-    let done = EventOutcome::Done(my_mail_model::EventSaved {
+    let done = EventOutcome::Done(asya_mail_model::EventSaved {
         news: vec![news],
-        told: my_mail_model::Told::Nobody,
+        told: asya_mail_model::Told::Nobody,
         is_as_wished: true,
     });
     end(&world, id, ItemOutcome::Event(done)).await;

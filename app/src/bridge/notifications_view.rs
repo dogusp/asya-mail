@@ -1,9 +1,9 @@
 //! What the desktop's notifications need of the interface, and what a click on one asks of it
 //! (ARCHITECTURE §9.9). Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::Key;
-use my_mail_core::writing::OutboxMessage;
-use my_mail_core::{
+use asya_mail_core::calendar::Key;
+use asya_mail_core::writing::OutboxMessage;
+use asya_mail_core::{
     AccountId, ActionCommand, Activation, Day, MailCommand, MessageId, NotificationContent,
     NotifyCommand, NotifyEvent, Selection, Weekday,
 };
@@ -128,8 +128,8 @@ pub(crate) fn asked(event: NotifyEvent) -> Vec<Effect> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::writing::{DraftId, OutboxState};
-    use my_mail_core::{MailAction, Timestamp};
+    use asya_mail_core::writing::{DraftId, OutboxState};
+    use asya_mail_core::{MailAction, Timestamp};
 
     use super::*;
 

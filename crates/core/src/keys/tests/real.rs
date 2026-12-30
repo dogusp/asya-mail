@@ -3,8 +3,8 @@
 use std::sync::Arc;
 use std::time::SystemTime;
 
-use my_mail_auth::Ask;
-use my_mail_store::{KeyKind, KeyStore};
+use asya_mail_auth::Ask;
+use asya_mail_store::{KeyKind, KeyStore};
 use tokio::sync::Mutex;
 
 use super::bench::{ME, WORDS, secret};
@@ -16,8 +16,8 @@ use crate::keys::workshop::{Fault, Found, KeyFacts, Workshop as _};
 
 fn helper() -> Helper {
     Helper::at(env!(
-        "MY_MAIL_SEAL",
-        "the program: cargo build -p my-mail-seal-helper --features program"
+        "ASYA_MAIL_SEAL",
+        "the program: cargo build -p asya-mail-seal-helper --features program"
     ))
 }
 
@@ -62,7 +62,7 @@ async fn a_real_key_lives_its_whole_life() {
 
 #[tokio::test]
 async fn a_helper_that_is_not_there_is_said_so() {
-    let missing = Helper::at("/nowhere/my-mail-seal");
+    let missing = Helper::at("/nowhere/asya-mail-seal");
     let words = secret(WORDS);
     let made = missing.make("Alex", ME, &words, SystemTime::now()).await;
     assert!(matches!(made, Err(Fault::NotHere(_))));

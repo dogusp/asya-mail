@@ -10,7 +10,7 @@
 
 #include "rust/cxx.h"
 
-namespace mymail {
+namespace asyamail {
 
 // Puts `text` on the clipboard, whole. Nothing clears it later.
 void copyToClipboard(const QString& text);
@@ -61,9 +61,12 @@ bool mainScreenListens();
 // What the keyboard writes in: 0 nothing, 1 plain text, 2 the text of a mail.
 std::int32_t keyboardWritesIn();
 
-// my-mail goes on when its last window is closed, and the main one comes back when the user turns to my-mail: what a Mac's
+// Asya Mail goes on when its last window is closed, and the main one comes back when the user turns to Asya Mail: what a Mac's
 // programs do. Whoever ends it (⌘Q, logging out) then finds what is written kept (`settleForQuit` in Main.qml). To be called once.
 void stayWithoutWindows();
+
+// Ends Asya Mail as the desktop's own "quit" does, and says whether it does.
+bool quitNow();
 
 // Shows the main window again when it was closed.
 void showMainWindow();
@@ -84,4 +87,4 @@ QString qtVersion();
 // The first day of the week there: 1 is Monday, 7 Sunday.
 int systemFirstDayOfWeek();
 
-} // namespace mymail
+} // namespace asyamail

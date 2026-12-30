@@ -5,18 +5,18 @@ use std::future::{Future, ready};
 use std::sync::{Arc, Mutex, Weak};
 use std::time::Duration;
 
-use my_mail_auth::AccessToken;
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
-use my_mail_dav::{Dav, Kind};
-use my_mail_google::fake::{ADDRESS, FakeGoogle};
-use my_mail_graph::{AccessTokens, GraphConfig, GraphEndpoint, RetryPolicy, TokenUnavailable};
-use my_mail_model::{
+use asya_mail_auth::AccessToken;
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_dav::{Dav, Kind};
+use asya_mail_google::fake::{ADDRESS, FakeGoogle};
+use asya_mail_graph::{AccessTokens, GraphConfig, GraphEndpoint, RetryPolicy, TokenUnavailable};
+use asya_mail_model::{
     AccountId, AppRegistration, Capabilities, ConfirmedFolders, DavServer, Day, DisplayName,
     Identity, NewAccess, NewAccount, Permissions,
 };
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{KeptAgenda, Store};
-use my_mail_sync::{Backoff, CalendarConfig, Connectivity};
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{KeptAgenda, Store};
+use asya_mail_sync::{Backoff, CalendarConfig, Connectivity};
 use serde_json::json;
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::task::JoinHandle;
@@ -163,7 +163,7 @@ async fn add_account(store: &Store, number: u8, permissions: Permissions) -> Acc
         identity: Identity::Google(format!("10000000000000000000{number}").parse().unwrap()),
         address: format!("me{number}@example.com").parse().unwrap(),
         display_name: DisplayName::new("Test Person"),
-        registration: AppRegistration::MyMail,
+        registration: AppRegistration::AsyaMail,
         access: NewAccess::Gmail,
         capabilities: Some(Capabilities::GMAIL),
         permissions,
@@ -204,7 +204,7 @@ struct Bench {
     hub: JoinHandle<()>,
     request: u64,
     /// Whom one could write to about what was done last.
-    whom: Vec<my_mail_model::Mailbox>,
+    whom: Vec<asya_mail_model::Mailbox>,
     dir: tempfile::TempDir,
 }
 
@@ -760,7 +760,7 @@ async fn a_password_the_calendars_refuse_stops_only_them() {
 
     // Google has one sign-in for both.
     let google = Arc::new(FakeGoogle::start().await);
-    let refused = my_mail_google::fake::Fault::status(401, "authError");
+    let refused = asya_mail_google::fake::Fault::status(401, "authError");
     google.fail("GET", 1000, refused);
     let mut bench = Bench::new(vec![Where::Google(google)]).await;
     bench.show(View::Day, Goal::Today);
@@ -834,7 +834,7 @@ async fn nobody_works_with_a_server_that_is_changed() {
 /// The organisation forbids it: that is said, and not that the server gives no answer.
 async fn may_not_be_read() {
     let google = Arc::new(FakeGoogle::start().await);
-    let policy = my_mail_google::fake::Fault::status(403, "domainPolicy");
+    let policy = asya_mail_google::fake::Fault::status(403, "domainPolicy");
     google.fail("GET", 1000, policy);
     let mut bench = Bench::new(vec![Where::Google(google)]).await;
     bench.show(View::Day, Goal::Today);
@@ -915,7 +915,7 @@ async fn another_time_zone_moves_the_view_and_midnight_brings_the_day() {
 async fn a_meeting_that_came_by_mail_is_forgotten_a_year_after_it_ended() {
     let bench = Bench::new(vec![Where::Nowhere]).await;
     let account = bench.account(0);
-    let ended = |at: &str| my_mail_store::MeetingByMail {
+    let ended = |at: &str| asya_mail_store::MeetingByMail {
         series: Some("BEGIN:VCALENDAR".to_owned()),
         delegates: String::new(),
         is_checked: true,
@@ -957,12 +957,12 @@ async fn what_was_kept_before_is_shown_until_the_calendars_are_here() {
     fake.fail("PROPFIND", "", Fault::status(503), usize::MAX);
     let mut bench = Bench::new(vec![at_dav(&fake).await]).await;
     let account = bench.account(0);
-    let kept = |name: &str, answer| my_mail_store::CalendarEntry {
+    let kept = |name: &str, answer| asya_mail_store::CalendarEntry {
         server_id: name.parse().unwrap(),
         series: None,
         uid: None,
         title: name.to_owned(),
-        time: my_mail_store::CalendarTime::Timed {
+        time: asya_mail_store::CalendarTime::Timed {
             start: local("2026-12-22T12:00"),
             end: local("2026-12-22T13:00"),
         },
@@ -973,9 +973,9 @@ async fn what_was_kept_before_is_shown_until_the_calendars_are_here() {
         organiser: None,
         people: Vec::new(),
         answer,
-        facts: my_mail_store::CalendarFacts {
+        facts: asya_mail_store::CalendarFacts {
             busy: true,
-            ..my_mail_store::CalendarFacts::default()
+            ..asya_mail_store::CalendarFacts::default()
         },
     };
     let read_at = local("2026-12-22T07:00");
@@ -985,8 +985,8 @@ async fn what_was_kept_before_is_shown_until_the_calendars_are_here() {
         until: local("2026-12-29T00:00"),
         read_at,
         entries: vec![
-            kept("lunch", my_mail_store::CalendarAnswer::Accepted),
-            kept("declined", my_mail_store::CalendarAnswer::Declined),
+            kept("lunch", asya_mail_store::CalendarAnswer::Accepted),
+            kept("declined", asya_mail_store::CalendarAnswer::Declined),
         ],
     };
     bench.store.keep_agenda(agenda).await.unwrap();
@@ -1116,7 +1116,7 @@ async fn many_changes_are_a_few_readings() {
     let calendar = bench.store.calendars().await.unwrap()[0].id;
     let begins = std::time::Instant::now();
     for number in 0..60_u32 {
-        let look = my_mail_store::CalendarLook {
+        let look = asya_mail_store::CalendarLook {
             is_hidden: number % 2 == 0,
             own_shape: Some(0),
             own_colour: None,
@@ -1241,23 +1241,26 @@ async fn a_late_refusal_is_not_charged_to_the_new_sign_in() {
         .with_endpoint(GraphEndpoint::at(base).unwrap())
         .with_retry(RetryPolicy::new(0, Duration::ZERO, Duration::ZERO));
     let mut bench = Bench::with(vec![Where::Microsoft], |_| {}, graph).await;
-    let now = my_mail_model::Timestamp::now();
-    let call = my_mail_store::ItemCall::Calendar(my_mail_model::CalendarCall {
-        work: my_mail_model::CalendarWork::Create {
-            key: my_mail_model::NewItemKey::random(now),
+    let now = asya_mail_model::Timestamp::now();
+    let call = asya_mail_store::ItemCall::Calendar(asya_mail_model::CalendarCall {
+        work: asya_mail_model::CalendarWork::Create {
+            key: asya_mail_model::NewItemKey::random(now),
             name: "Trips".to_owned(),
             colour: None,
             known: Vec::new(),
         },
         at: now,
     });
-    let change = my_mail_store::NewItemChange {
+    let change = asya_mail_store::NewItemChange {
         account: bench.account(0),
         call,
         kept: None,
     };
     let added = bench.store.add_item_changes(vec![change], None).await;
-    assert!(matches!(added.unwrap(), my_mail_store::ItemsAdded::Step(_)));
+    assert!(matches!(
+        added.unwrap(),
+        asya_mail_store::ItemsAdded::Step(_)
+    ));
     bench.show(View::Day, Goal::Today);
     let posted = async {
         loop {

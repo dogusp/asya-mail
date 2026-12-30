@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, mpsc};
 use std::time::{Duration, Instant};
 
-use my_mail_pictures::{
+use asya_mail_pictures::{
     FetchError, Fetcher, Format, MAX_PICTURE_BYTES, PictureLoader, PictureProblem,
 };
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
@@ -173,7 +173,7 @@ async fn a_picture_comes_whole_and_the_request_says_nothing_about_the_reader() {
     assert_eq!(requests.len(), 6);
     for request in requests {
         let request = request.to_lowercase();
-        for name in ["cookie", "referer", "origin", "my-mail", "authorization"] {
+        for name in ["cookie", "referer", "origin", "asya-mail", "authorization"] {
             assert!(!request.contains(name), "{name} in {request}");
         }
         assert!(request.contains("\r\naccept-language: en\r\n"), "{request}");
@@ -210,7 +210,7 @@ async fn the_users_own_network_is_never_asked() {
         ("https://router.lan/a.png", FetchError::Address),
         ("https://user:x@a.example.com/a.png", FetchError::Address),
         ("ftp://a.example.com/a.png", FetchError::Address),
-        ("my-mail-cid:a", FetchError::Address),
+        ("asya-mail-cid:a", FetchError::Address),
         ("https://router.example.com/", FetchError::PrivateServer),
         ("https://mixed.example.com/", FetchError::PrivateServer),
     ] {
@@ -282,7 +282,7 @@ async fn the_loader_answers_on_its_own_thread_until_it_is_told_not_to() {
     };
     let first = load("a.png");
     let wait = Duration::from_secs(10);
-    let name = Some("my-mail-pictures".to_owned());
+    let name = Some("asya-mail-pictures".to_owned());
     assert_eq!(
         results.recv_timeout(wait).unwrap(),
         (name.clone(), Ok((3, 2)))

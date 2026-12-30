@@ -1,9 +1,9 @@
 //! What a server gives as somebody's key: no panic, and only names for the wanted address are left.
 #![no_main]
 
+use asya_mail_seal::facts::Address;
+use asya_mail_seal::pgp::PublicKeys;
 use libfuzzer_sys::fuzz_target;
-use my_mail_seal::facts::Address;
-use my_mail_seal::pgp::PublicKeys;
 
 const GOOD: &[u8] = b"\xc6\x07\x04\0\0\0\0\x1b\x01\xcd\x10mara@example.org\xc2\x02\x04\0\
     \xcd\x0feve@example.org\xc2\x02\x04\0\xce\x07\x04\0\0\0\0\x19\x01\xc2\x02\x04\0";

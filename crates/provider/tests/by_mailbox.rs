@@ -7,12 +7,12 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Capabilities, CategoryName, Classification, DeltaCursor, DeltaLink, FlagStatus,
     Folder, FolderId, FolderName, FolderRole, Importance, Marks, Place, Preview, References,
     RemoteMessage, ServerId, Subject, SyncScope, Timestamp,
 };
-use my_mail_provider::{MessageNews, NewsPage, PageOf, Placed, Whereabouts};
+use asya_mail_provider::{MessageNews, NewsPage, PageOf, Placed, Whereabouts};
 use proptest::prelude::*;
 
 const PAGE: usize = 3;

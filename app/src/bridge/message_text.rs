@@ -1,7 +1,7 @@
 //! What a row of the message list says (DESIGN §3.1 "Row anatomy", §5): its words are written here,
 //! once, from the core's message.
 
-use my_mail_core::{
+use asya_mail_core::{
     ConversationSummary, FlagStatus, FolderRole, HIDDEN_SUBJECT, Importance, Mailbox,
     MessageProtection, MessageSummary, Subject, address_key, initials,
 };
@@ -332,8 +332,8 @@ pub(crate) fn spoken(shown: &Shown, subject: Option<&str>) -> String {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use my_mail_core::{AccountId, Classification, Day, FlagDates, MessageId, Timestamp};
-    use my_mail_model::{
+    use asya_mail_core::{AccountId, Classification, Day, FlagDates, MessageId, Timestamp};
+    use asya_mail_model::{
         CategoryName, ClaimedAddress, DisplayName, DraftId, MeetingMessage, Preview, ServerId,
         Subject,
     };
@@ -434,7 +434,7 @@ pub(crate) mod tests {
 
     #[test]
     fn a_row_has_a_lock_and_says_what_it_stands_for() {
-        use my_mail_core::MessageProtection as P;
+        use asya_mail_core::MessageProtection as P;
         let mut one = plain();
         for (protection, word) in [
             (P::Signed, "signed"),

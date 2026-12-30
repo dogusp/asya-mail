@@ -6,7 +6,7 @@
 //!
 //! - **Never twice.** A new contact carries the name the app chose ([`TransactionId`]) in a named property that
 //!   Outlook does not show. When the answer is lost, it is looked for by that.
-//! - **Only what the user changed is sent.** Fields they left alone, those my-mail does not know and the picture
+//! - **Only what the user changed is sent.** Fields they left alone, those Asya Mail does not know and the picture
 //!   stay as they are at the server. So a change made elsewhere is in the way only when it is about the same
 //!   field. Microsoft documents no `If-Match` for contacts; a contact is read right before it is written, and the
 //!   change leaves within [`CHECK_HOLDS`](crate::CHECK_HOLDS) of that or not at all.
@@ -27,9 +27,9 @@ use crate::error::GraphError;
 use crate::text;
 use crate::tokens::AccessTokens;
 
-/// The named property a new contact's name is kept in: a string in my-mail's own property set.
+/// The named property a new contact's name is kept in: a string in Asya Mail's own property set.
 const NAME_PROPERTY: &str =
-    "String {eb844b37-5fbd-4be0-bef1-afb9789eebe5} Name my-mail-contact-key";
+    "String {eb844b37-5fbd-4be0-bef1-afb9789eebe5} Name asya-mail-contact-key";
 /// How often a contact is looked at again when a change could not leave in time.
 const LOOKS: u32 = 3;
 

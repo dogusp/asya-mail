@@ -3,7 +3,7 @@
 //!
 //! <https://learn.microsoft.com/graph/api/resources/calendar>, `calendargroup`, `user-list-calendars`,
 //! `user-post-calendars`, `calendar-update`, `calendar-delete` (read 2026-12-23). All of it needs
-//! `Calendars.ReadWrite`, which my-mail has, on work and on personal accounts.
+//! `Calendars.ReadWrite`, which Asya Mail has, on work and on personal accounts.
 //!
 //! - A calendar somebody shared and the user accepted stands in the user's own list, with an owner who is
 //!   somebody else ([`Calendar::is_shared`]). Another person's main calendar that was not accepted is read where
@@ -15,7 +15,7 @@
 
 use std::fmt;
 
-use my_mail_model::EmailAddress;
+use asya_mail_model::EmailAddress;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use url::Url;
@@ -34,7 +34,7 @@ const MAX_CALENDARS: usize = 1_000;
 /// The longest name of a calendar or a group, in characters.
 const MAX_NAME_CHARS: usize = 255;
 
-/// The permission a colleague's calendar needs besides those my-mail signs in with. It is asked for when the
+/// The permission a colleague's calendar needs besides those Asya Mail signs in with. It is asked for when the
 /// user opens such a calendar, and not before. Microsoft's permissions reference says
 /// `AdminConsentRequired: No`; many organisations have an administrator agree all the same (`calendars/mod.rs`).
 /// Microsoft does not offer it for personal accounts.

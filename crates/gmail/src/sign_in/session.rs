@@ -1,4 +1,4 @@
-//! One signed-in account while my-mail runs: its access token in memory, a new one shortly before
+//! One signed-in account while Asya Mail runs: its access token in memory, a new one shortly before
 //! it ends, and a new refresh token kept when Google gives one. It behaves as crates/auth's session
 //! does.
 
@@ -7,7 +7,7 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::{AccessToken, EXPIRY_MARGIN, RefreshToken};
+use asya_mail_auth::{AccessToken, EXPIRY_MARGIN, RefreshToken};
 use tokio::sync::Mutex;
 
 use super::client_file::GoogleClient;

@@ -1,8 +1,8 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What the writing window says once over the text (DESIGN §3.24, §3.23): that this is the text from before
-// my-mail stopped, that the draft was also changed on another device, or that a link wanted to attach a file. It
+// Asya Mail stopped, that the draft was also changed on another device, or that a link wanted to attach a file. It
 // has no height when there is nothing to say. The core (`notes`, one for each draft, ARCHITECTURE §9.13) has the words.
 Column {
     id: bars

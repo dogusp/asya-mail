@@ -3,9 +3,9 @@
 
 use std::io::{Read, Seek};
 
-use my_mail_mime::{Attached, FileContent, Html, MediaType, Outgoing, OutgoingFile, PlainText};
-use my_mail_model::SafeFileName;
-use my_mail_sanitize::{Limits, plain_text};
+use asya_mail_mime::{Attached, FileContent, Html, MediaType, Outgoing, OutgoingFile, PlainText};
+use asya_mail_model::SafeFileName;
+use asya_mail_sanitize::{Limits, plain_text};
 
 use super::files::{Part, Source};
 use super::people::People;

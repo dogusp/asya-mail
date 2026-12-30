@@ -2,14 +2,14 @@
 //!
 //! - **Nothing is lost**: a message ends as there, or as failed or not certain, which is told, never otherwise.
 //! - **What may have arrived is never sent again.** After an answer that never came it stays *asked* and is looked for, after longer and
-//!   longer: a server can still be taking it in when my-mail has long gone, so not seeing it proves nothing. After the last look it is told
+//!   longer: a server can still be taking it in when Asya Mail has long gone, so not seeing it proves nothing. After the last look it is told
 //!   as not certain. Only one that went with its folder goes again.
 //! - An answer about the account, not about the message, holds the import and costs the message nothing.
 
 use std::time::Duration;
 
-use my_mail_model::Timestamp;
-use my_mail_provider::ErrorKind;
+use asya_mail_model::Timestamp;
+use asya_mail_provider::ErrorKind;
 
 use super::wait::{Hold, hold_after};
 

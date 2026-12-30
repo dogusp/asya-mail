@@ -9,12 +9,12 @@ mod maker;
 use std::fs::File as DiskFile;
 use std::io::Write as _;
 
+use asya_mail_import::items::ItemKind;
+use asya_mail_import::{Kind, OpenError, Options, ReadError, Record, Source, Step, What, Why};
+use asya_mail_model::Timestamp;
 use common::{DAY, everything, look, now, open, options, put, read, title};
 use maker::outlook::{appointment, contact, with_names};
 use maker::{Coding, File, Folder, Layout, Message, Val, props, text, ticks};
-use my_mail_import::items::ItemKind;
-use my_mail_import::{Kind, OpenError, Options, ReadError, Record, Source, Step, What, Why};
-use my_mail_model::Timestamp;
 
 fn mail(subject: &str, class: &str) -> Message {
     Message {

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The edges a window without the desktop's frame is resized by (DESIGN §3.1): `resizeBand` along each
 // edge and `resizeCorner` along both edges at each corner.

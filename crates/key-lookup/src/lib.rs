@@ -27,8 +27,8 @@ mod web;
 use crate::offer::Copies;
 use std::time::{Duration, SystemTime};
 
-use my_mail_seal::facts::Address;
-use my_mail_seal::{Error, Seals};
+use asya_mail_seal::facts::Address;
+use asya_mail_seal::{Error, Seals};
 
 pub use list::Publication;
 #[cfg(feature = "test-endpoints")]

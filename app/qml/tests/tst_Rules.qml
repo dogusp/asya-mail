@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The rule editor, its short form and the question before the first change (DESIGN §3.42), driven through the

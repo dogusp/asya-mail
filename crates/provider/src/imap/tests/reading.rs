@@ -4,8 +4,8 @@ use std::fmt::Write as _;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use my_mail_mime::{Disposition, Mime, Part};
-use my_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
+use asya_mail_mime::{Disposition, Mime, Part};
+use asya_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
 use tokio::io::AsyncWrite;
 
 use super::common::{EVERYTHING, PLAIN, Parts, Trick};
@@ -299,7 +299,7 @@ async fn an_opened_draft_says_what_it_answers() {
     let huge = format!("X-Long: {}\n", "a ".repeat(2_000_000));
     let huge = message(&(huge + "Content-Type: text/plain\n\nWords\n"));
     let (fake, mailbox, inbox) = with(&[raw.clone(), bare, huge]).await;
-    let id_of = |text: &str| my_mail_model::InternetId::new(text).unwrap();
+    let id_of = |text: &str| asya_mail_model::InternetId::new(text).unwrap();
     // By its parts, and then, where the server's words make no sense, as a whole.
     for _ in 0..2 {
         let read = body(&mailbox, &id(&inbox, 1)).await;

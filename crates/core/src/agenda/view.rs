@@ -5,8 +5,8 @@
 
 use std::fmt;
 
-use my_mail_model::{AccountId, Day, Mailbox, MeetingService, ServerId, Timestamp};
-use my_mail_store::{CalendarAnswer, CalendarTime};
+use asya_mail_model::{AccountId, Day, Mailbox, MeetingService, ServerId, Timestamp};
+use asya_mail_store::{CalendarAnswer, CalendarTime};
 use serde::{Deserialize, Serialize};
 
 use crate::ParentWindow;
@@ -171,7 +171,7 @@ pub enum Trouble {
     KeyringLocked,
     /// The account has no calendar, or may not read it. No reason to alarm anybody.
     NoCalendar,
-    /// The user's organisation does not allow what my-mail asked for. It is not tried again by itself.
+    /// The user's organisation does not allow what Asya Mail asked for. It is not tried again by itself.
     Forbidden,
     /// Microsoft asks to wait, fails, or answers something that makes no sense.
     NoAnswer,

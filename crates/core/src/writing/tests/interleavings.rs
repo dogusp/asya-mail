@@ -1,4 +1,4 @@
-//! Whatever the user, another device, the network and my-mail's end do to a mail, in whatever order and at
+//! Whatever the user, another device, the network and Asya Mail's end do to a mail, in whatever order and at
 //! whatever moment: what was typed is sent or kept, nothing goes twice, nothing of another device is lost or
 //! sent unseen, and Sent Items says what was sent. What goes out is exactly what the user last saw and agreed to:
 //! the recipients, the text, the files and the account.

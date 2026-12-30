@@ -1,16 +1,16 @@
 //! The live test against Google with a test account (the `testing` skill). `#[ignore]`d, and run
-//! only with `MY_MAIL_LIVE=1`:
+//! only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 \
-//! MY_MAIL_LIVE_GOOGLE_CLIENT=/path/to/client_secret.json \
-//! MY_MAIL_LIVE_GOOGLE_ACCOUNT=the-test-account@example.com \
-//! cargo test -p my-mail-gmail --test live -- --ignored --nocapture
+//! ASYA_MAIL_LIVE=1 \
+//! ASYA_MAIL_LIVE_GOOGLE_CLIENT=/path/to/client_secret.json \
+//! ASYA_MAIL_LIVE_GOOGLE_ACCOUNT=the-test-account@example.com \
+//! cargo test -p asya-mail-gmail --test live -- --ignored --nocapture
 //! ```
 //!
 //! It prints the address of Google's sign-in page once and waits for the browser; the refresh token
 //! stays in memory. It refuses every account but the named one, which must be made for tests: the
-//! test writes to it and sends mail **to itself**. Everything it makes is named `my-mail live test
+//! test writes to it and sends mail **to itself**. Everything it makes is named `asya-mail live test
 //! …`; messages end in the bin, labels and filters are deleted, and the automatic reply is set
 //! back.
 //!
@@ -28,17 +28,17 @@
 use std::collections::BTreeSet;
 use std::time::{Duration, Instant};
 
-use my_mail_auth::RefreshToken;
-use my_mail_gmail::sign_in::{
+use asya_mail_auth::RefreshToken;
+use asya_mail_gmail::sign_in::{
     GoogleAccount, GoogleAuthenticator, GoogleClient, GoogleSession, GoogleTokenStore,
     SignInConfig, SignInRequest, scope,
 };
-use my_mail_gmail::{
+use asya_mail_gmail::{
     ErrorKind, FilterAction, FilterCriteria, GmailClient, GmailConfig, HistoryId, Insertion,
     LabelChange, LabelColor, LabelEdit, ListQuery, Marked, MessageChange, MessageId, PartBody,
     SendAttempt, Settled, SystemLabel,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 const PREFIX: &str = "Asya Mail live test";
 
@@ -65,8 +65,8 @@ fn variable(name: &str) -> String {
 }
 
 async fn signed_in() -> Live {
-    let file = std::fs::read(variable("MY_MAIL_LIVE_GOOGLE_CLIENT")).expect("the client's file");
-    let account = variable("MY_MAIL_LIVE_GOOGLE_ACCOUNT");
+    let file = std::fs::read(variable("ASYA_MAIL_LIVE_GOOGLE_CLIENT")).expect("the client's file");
+    let account = variable("ASYA_MAIL_LIVE_GOOGLE_ACCOUNT");
     let client = GoogleClient::from_json(&file).unwrap();
     let authenticator = GoogleAuthenticator::new(SignInConfig::default()).unwrap();
     let request = SignInRequest::mail(client.clone()).with_hint(&account);
@@ -111,7 +111,7 @@ async fn signed_in() -> Live {
 fn letter(to: &str, subject: &str, id: &str) -> Vec<u8> {
     format!(
         "From: {to}\r\nTo: {to}\r\nSubject: {subject}\r\nMessage-ID: {id}\r\n\
-         X-My-Mail-Live-Test: kept\r\nDate: Mon, 01 Dec 2025 10:00:00 +0000\r\nMIME-Version: 1.0\r\n\
+         X-Asya-Mail-Live-Test: kept\r\nDate: Mon, 01 Dec 2025 10:00:00 +0000\r\nMIME-Version: 1.0\r\n\
          Content-Type: multipart/mixed; boundary=b\r\n\r\n--b\r\n\
          Content-Type: text/plain; charset=utf-8\r\n\r\nTom & Ada's <plan>\r\n\
          --b\r\nContent-Type: application/octet-stream; name=\"data.bin\"\r\n\
@@ -164,10 +164,10 @@ async fn clean_up(live: &Live) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs a Google test account and a browser (MY_MAIL_LIVE=1)"]
+#[ignore = "live: needs a Google test account and a browser (ASYA_MAIL_LIVE=1)"]
 async fn everything_against_google() {
-    if std::env::var("MY_MAIL_LIVE").as_deref() != Ok("1") {
-        eprintln!("live tests run only with MY_MAIL_LIVE=1; skipped");
+    if std::env::var("ASYA_MAIL_LIVE").as_deref() != Ok("1") {
+        eprintln!("live tests run only with ASYA_MAIL_LIVE=1; skipped");
         return;
     }
     let live = signed_in().await;
@@ -291,7 +291,7 @@ async fn everything_against_google() {
         Settled::StillDraft(_) => panic!("the draft is still there"),
     }
     let whole = live.full_message(&sent.id).await.unwrap().unwrap();
-    let own = whole.message.headers.get("X-My-Mail-Live-Test");
+    let own = whole.message.headers.get("X-Asya-Mail-Live-Test");
     eprintln!(
         "LIVE: a header of our own survives sending: {}",
         own.is_some()

@@ -371,8 +371,10 @@ impl Property {
         out.line.push(':');
         out.line.push_str(&self.value);
         // It would take the next line with it when it is read. At the end of all lines it says nothing.
-        while out.line.ends_with('=') && head_says(out.line.as_bytes(), b"QUOTED-PRINTABLE") {
-            out.line.pop();
+        // The head is looked at once: it can be as long as the value, which can be nothing but these.
+        if out.line.ends_with('=') && head_says(out.line.as_bytes(), b"QUOTED-PRINTABLE") {
+            let length = out.line.trim_end_matches('=').len();
+            out.line.truncate(length);
         }
         out.fold();
     }

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A rule in Settings → Rules (DESIGN §3.42): the grip, or a lock for one that can be changed only where it was
 // made; its name over what it does; what is wrong with it; More and its switch, or "On" and nothing to press. It

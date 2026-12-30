@@ -24,17 +24,17 @@ mod servers;
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, DeltaCursor, Folder, FolderId, FolderRole, Places, RemoteMessage, ServerId,
     Whereabouts,
 };
-use my_mail_store::FolderChange;
+use asya_mail_store::FolderChange;
 
 use super::*;
 use crate::sync::{MessageNews, NewsPage, Roles};
 use common::{Fake, PASSWORD, Passwords};
 
-/// A new start of my-mail: nothing is in memory.
+/// A new start of asya-mail: nothing is in memory.
 async fn mailbox(fake: &Fake) -> ImapMailbox {
     let passwords = Arc::new(Passwords::new(&[PASSWORD]));
     let client = fake.client_with(AnyCredentials::new(passwords)).await;
@@ -201,7 +201,7 @@ impl Holder {
                 (
                     MessageAt::read(&message.server_id).unwrap().uid.get(),
                     message.read,
-                    message.flag == my_mail_model::FlagStatus::Flagged,
+                    message.flag == asya_mail_model::FlagStatus::Flagged,
                     names,
                 )
             })

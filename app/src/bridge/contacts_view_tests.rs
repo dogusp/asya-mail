@@ -1,11 +1,11 @@
 //! The list of contacts and the left pane, told as the core tells them.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     Access, ContactAbilities, ContactGroups, ContactId, ContactRow, ContactsCommand, ContactsEvent,
     Deed, Directory, DirectoryPerson, Found, Listed, Listing, Opened, Pane, PaneAccount, Row,
     ShownGroup, Unsaved, Waits,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountKind, ContactSort, Event, Permission, SettingChange, Trouble,
 };
 
@@ -50,7 +50,7 @@ pub(crate) fn known(account: AccountId) -> PaneAccount {
 
 pub(crate) fn group(id: i64, account: AccountId, name: &str, people: u32) -> ShownGroup {
     ShownGroup {
-        id: my_mail_core::contacts::ContactGroupId::from_raw(id).expect("a group's id"),
+        id: asya_mail_core::contacts::ContactGroupId::from_raw(id).expect("a group's id"),
         account,
         name: name.to_owned(),
         people,
@@ -1164,7 +1164,7 @@ fn a_group_from_elsewhere_brings_its_account() {
     view.apply(&ContactsEvent::Pane(Box::new(pane)));
     view.set_chosen(Some(private));
     view.take_effects();
-    let board = my_mail_core::contacts::ContactGroupId::from_raw(71).unwrap();
+    let board = asya_mail_core::contacts::ContactGroupId::from_raw(71).unwrap();
     view.show_group(board);
     let change = SettingChange::AccountShown(Some(work));
     assert_eq!(view.take_effects(), [Does::Setting(change)]);

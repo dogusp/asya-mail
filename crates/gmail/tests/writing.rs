@@ -7,13 +7,13 @@ mod common;
 use std::pin::Pin;
 use std::sync::{Arc, Mutex, Weak};
 
-use common::{config, count, mailbox};
-use my_mail_gmail::fake::{FakeGmail, FakeTokens, Fault, Listener};
-use my_mail_gmail::{
+use asya_mail_gmail::fake::{FakeGmail, FakeTokens, Fault, Listener};
+use asya_mail_gmail::{
     DraftId, ErrorKind, GmailClient, GmailError, Insertion, LabelId, MAX_DRAFT_BYTES, RetryPolicy,
     SendAttempt, Settled, SystemLabel,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{config, count, mailbox};
 use std::time::Duration;
 
 fn quiet(_: u64) {}

@@ -1,10 +1,10 @@
 //! Opening a colleague's calendar, step by step.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     ContactCard, ContactEmail, ContactGroupId, ContactLabel, DirectoryPerson, Pane,
 };
-use my_mail_core::writing::{Candidate, RecipientGroup, SuggestedGroup, Whom};
-use my_mail_core::{AccountKind, Trouble};
+use asya_mail_core::writing::{Candidate, RecipientGroup, SuggestedGroup, Whom};
+use asya_mail_core::{AccountKind, Trouble};
 
 use super::super::contacts_view::tests::known;
 use super::super::mail_data::tests::account;
@@ -78,7 +78,7 @@ impl Run {
             all: 0,
             favourites: 0,
             unsaved: 0,
-            accounts: vec![my_mail_core::contacts::PaneAccount {
+            accounts: vec![asya_mail_core::contacts::PaneAccount {
                 directory: Directory::Here {
                     name: "Example Ltd".to_owned(),
                     needs_permission,

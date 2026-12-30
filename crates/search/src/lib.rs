@@ -1,4 +1,4 @@
-//! my-mail's search (ARCHITECTURE §6).
+//! Asya Mail's search (ARCHITECTURE §6).
 //!
 //! It owns three things and no state:
 //!

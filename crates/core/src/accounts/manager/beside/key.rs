@@ -2,9 +2,9 @@
 //! mail's password the mail server it belongs to. Nothing outside this file can make it fit another one, so no way through the
 //! states of [`super`] can show a password to a server it wasn't meant for.
 
-use my_mail_dav::Service;
-use my_mail_model::MailServer;
-use my_mail_net::Host;
+use asya_mail_dav::Service;
+use asya_mail_model::MailServer;
+use asya_mail_net::Host;
 use secrecy::SecretString;
 
 /// A password with the one server that may see it.
@@ -107,10 +107,10 @@ impl Key {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_dav::Kind;
+    use asya_mail_dav::Kind;
     use std::num::NonZeroU16;
 
-    use my_mail_model::Encryption;
+    use asya_mail_model::Encryption;
 
     use super::*;
 

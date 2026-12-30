@@ -1,10 +1,10 @@
 //! What a view shows, and what is chosen in it: pure, from rows as the store gives them.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Answer, CalendarId, CalendarRecord, CalendarRights, Day, EventId, OccurrenceTime,
     PlaceName, Privacy, RemoteCalendar, Rgb, ShowAs, Subject,
 };
-use my_mail_store::{
+use asya_mail_store::{
     CalendarMonth, CalendarView, EventSigns, MonthDay, ShownCalendar, ViewRow, Waits,
 };
 

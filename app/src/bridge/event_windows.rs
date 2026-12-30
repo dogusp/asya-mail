@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent, Key};
+use asya_mail_core::{Command, Event};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent, Key};
-use my_mail_core::{Command, Event};
 
 use super::event_windows_view::{self as desk, Effect, EventWindowsDesk, name, window_of};
 use super::hub;

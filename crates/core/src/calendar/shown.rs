@@ -2,11 +2,11 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Answer, CalendarId, Day, EventId, OccurrenceTime, Privacy, ShowAs, Timestamp,
 };
-use my_mail_provider::calendar::whose;
-use my_mail_store::{
+use asya_mail_provider::calendar::whose;
+use asya_mail_store::{
     CalendarAnswer, CalendarMonth, CalendarTime, CalendarView, ShownCalendar, ViewRow, Waits,
 };
 
@@ -73,7 +73,7 @@ impl Listed {
     /// Gives every calendar its look. With it come those whose look has to be stored, so that none changes because another comes.
     pub(super) fn of(
         calendars: &[ShownCalendar],
-    ) -> (Self, Vec<(CalendarId, my_mail_store::CalendarLook)>) {
+    ) -> (Self, Vec<(CalendarId, asya_mail_store::CalendarLook)>) {
         let known: Vec<_> = calendars
             .iter()
             .map(|one| {
@@ -89,7 +89,7 @@ impl Listed {
                     let shape = SHAPES.iter().position(|shape| *shape == look.shape);
                     to_store.push((
                         one.id,
-                        my_mail_store::CalendarLook {
+                        asya_mail_store::CalendarLook {
                             is_hidden: one.is_hidden,
                             // The server's stays the server's: it changes with it.
                             own_colour: colour.is_none().then(|| look.rgb()).or(one.own_colour),

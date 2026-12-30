@@ -1,10 +1,10 @@
-//! What is still going on when the user closes a window or my-mail: nothing of it is lost.
+//! What is still going on when the user closes a window or asya-mail: nothing of it is lost.
 
 use std::time::Duration;
 
-use my_mail_compose::MAX_EDITOR_BYTES;
-use my_mail_model::Timestamp;
-use my_mail_sync::Connectivity;
+use asya_mail_compose::MAX_EDITOR_BYTES;
+use asya_mail_model::Timestamp;
+use asya_mail_sync::Connectivity;
 
 use super::super::courier::Way;
 use super::super::parcels::Parcel;
@@ -270,7 +270,7 @@ async fn a_file_that_is_being_copied_is_missed_after_a_crash() {
     );
 }
 
-/// A disk that refuses the file says so while the user can choose another way, not when my-mail is closed.
+/// A disk that refuses the file says so while the user can choose another way, not when Asya Mail is closed.
 #[tokio::test]
 async fn a_file_that_cannot_be_written_down_is_said_at_once() {
     let mut bench = Bench::new().await;
@@ -303,7 +303,7 @@ async fn a_file_that_cannot_be_written_down_is_said_at_once() {
     assert!(!bench.heard.iter().any(is_cannot_keep));
 }
 
-/// The drafts cannot be read when my-mail starts; the user opens one that waits in the outbox.
+/// The drafts cannot be read when Asya Mail starts; the user opens one that waits in the outbox.
 #[tokio::test]
 async fn a_waiting_message_opened_before_the_outbox_was_read_is_taken_back() {
     let mut bench = Bench::new().await;

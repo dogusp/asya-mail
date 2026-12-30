@@ -1,4 +1,4 @@
-use my_mail_model::{Birthday, ContactGroups};
+use asya_mail_model::{Birthday, ContactGroups};
 use proptest::prelude::*;
 
 use super::*;

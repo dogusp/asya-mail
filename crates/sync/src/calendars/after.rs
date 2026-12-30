@@ -1,12 +1,12 @@
 //! What is still to be said or done once a change is made: a mail to those the server does not tell, what happened to a series
 //! while it was cut. It is stored with the outcome, so that a crash forgets none of it, and is the core's to do.
 
-use my_mail_model::{
+use asya_mail_model::{
     CalendarCall, CalendarOutcome, ClaimedAddress, CutSince, DisplayName, EventCall, EventOutcome,
     EventWork, Kept, Mailbox, MoveCall, MoveOutcome, StoredError, Telling, Told, stored,
 };
-use my_mail_provider::calendar::{looks_as_wished, moved_looks_the_same};
-use my_mail_store::{ItemCall, ItemOutcome};
+use asya_mail_provider::calendar::{looks_as_wished, moved_looks_the_same};
+use asya_mail_store::{ItemCall, ItemOutcome};
 use serde::{Deserialize, Serialize};
 
 const NAME: &str = "after a calendar change";
@@ -35,7 +35,7 @@ impl std::fmt::Debug for HeldBack {
     }
 }
 
-/// What is still to be said or done after a change ([`ItemNotice::what`](my_mail_store::ItemNotice::what)). `Debug` shows no
+/// What is still to be said or done after a change ([`ItemNotice::what`](asya_mail_store::ItemNotice::what)). `Debug` shows no
 /// words and no address.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Afterwards {
@@ -155,7 +155,7 @@ fn is_settled(told: &Told) -> bool {
     }
 }
 
-/// Whether my-mail has to write to somebody: it is certain that the server did not tell them.
+/// Whether Asya Mail has to write to somebody: it is certain that the server did not tell them.
 fn is_by_mail(told: &Told) -> bool {
     !is_settled(told) && *told != Told::Unknown
 }
@@ -368,7 +368,7 @@ impl Afterwards {
     ///
     /// # Errors
     ///
-    /// [`StoredError`] for anything else, and for what a newer my-mail wrote.
+    /// [`StoredError`] for anything else, and for what a newer Asya Mail wrote.
     pub fn from_stored(text: &str) -> Result<Self, StoredError> {
         let text: Text = stored::read(NAME, FORM, text)?;
         Ok(Self {
@@ -392,7 +392,7 @@ impl Afterwards {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{
+    use asya_mail_model::{
         Answer, CameByMail, EventSaved, EventSeen, NewItemKey, Reply, TakenBy, Timestamp,
     };
 
@@ -427,7 +427,7 @@ mod tests {
         }))
     }
 
-    /// The user's yes was to the server alone: whom it did not reach gets no mail of my-mail's either. That nobody knows it is still said.
+    /// The user's yes was to the server alone: whom it did not reach gets no mail of Asya Mail's either. That nobody knows it is still said.
     #[test]
     fn an_account_that_is_silent_for_good_writes_to_nobody() {
         let deletion = |telling| {
@@ -469,7 +469,7 @@ mod tests {
                 called_off: Some(called_off),
                 at: Timestamp::from_unix_millis(0),
             });
-            let outcome = ItemOutcome::Move(MoveOutcome::Done(Box::new(my_mail_model::Moved {
+            let outcome = ItemOutcome::Move(MoveOutcome::Done(Box::new(asya_mail_model::Moved {
                 here: Vec::new(),
                 there: Vec::new(),
                 told_here: not_reached.clone(),

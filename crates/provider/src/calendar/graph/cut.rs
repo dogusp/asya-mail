@@ -16,12 +16,12 @@
 //! Whether Exchange puts back what differs **before** the cut when a series ends is said nowhere. So that is read
 //! afterwards too: a day that was called off is called off again, and a meeting that lost what was its own is named.
 
-use my_mail_graph::{
+use asya_mail_graph::{
     AccessTokens, CalendarDate, CalendarPlace, ChangeOutcome, EventChanges, EventDeletion,
     EventDraft, EventId, EventRecord as Record, SeriesExceptions, SeriesRule, TimeSpan,
     TransactionId,
 };
-use my_mail_model::{
+use asya_mail_model::{
     CutLosses, CutPlan, CutSince, CutStart, Day, EventNews, EventOutcome, EventSaved, EventWish,
     Kept, LinkLoss, LostChange, NewItemKey, OccurrenceKey, SinceCut, Telling, Told, WholeLosses,
     WholeStart, stored,
@@ -88,7 +88,7 @@ pub(super) fn day_of(series: &Record, key: OccurrenceKey) -> Option<CalendarDate
     };
     let named = series.rule.as_ref().and_then(|rule| rule.zone.as_deref());
     let zone = named
-        .and_then(my_mail_graph::Zone::named)
+        .and_then(asya_mail_graph::Zone::named)
         .unwrap_or_else(|| series.zone());
     zone.date(at.as_utc())
 }
@@ -97,7 +97,7 @@ pub(super) fn day_of(series: &Record, key: OccurrenceKey) -> Option<CalendarDate
 fn is_over(series: &Record, day: CalendarDate) -> bool {
     let rule = series.rule.as_ref();
     rule.is_some_and(|rule| rule.dates().all(|date| date < day))
-        || series.event.kind == my_mail_graph::EventKind::Single
+        || series.event.kind == asya_mail_graph::EventKind::Single
 }
 
 fn has_day(rule: &SeriesRule, day: CalendarDate) -> bool {
@@ -230,7 +230,7 @@ impl<M: AccessTokens> Microsoft<M> {
     /// What the cut of a series at an occurrence comes to.
     pub(in crate::calendar) async fn plan_cut(
         &self,
-        calendar: &my_mail_model::RemoteId,
+        calendar: &asya_mail_model::RemoteId,
         kept: &Kept,
         key: OccurrenceKey,
         wish: Option<&EventWish>,
@@ -283,7 +283,7 @@ impl<M: AccessTokens> Microsoft<M> {
     /// What goes when the time of a whole series, or how it repeats, is changed.
     pub(in crate::calendar) async fn plan_whole(
         &self,
-        calendar: &my_mail_model::RemoteId,
+        calendar: &asya_mail_model::RemoteId,
         kept: &Kept,
     ) -> Result<WholeStart, CalendarError> {
         let place = super::place(calendar)?;
@@ -350,7 +350,7 @@ impl<M: AccessTokens> Microsoft<M> {
     /// The names occurrences on these days have.
     pub(super) fn keys(
         &self,
-        series: &my_mail_model::EventRecord,
+        series: &asya_mail_model::EventRecord,
         days: impl Iterator<Item = Day>,
     ) -> Result<Vec<OccurrenceKey>, Refusal> {
         days.map(|day| self.key_on(series, day).ok_or(Refusal::Kept))
@@ -360,7 +360,7 @@ impl<M: AccessTokens> Microsoft<M> {
     /// The name the occurrence on this day has; `None` when it can have none.
     pub(super) fn key_on(
         &self,
-        series: &my_mail_model::EventRecord,
+        series: &asya_mail_model::EventRecord,
         day: Day,
     ) -> Option<OccurrenceKey> {
         let first = times::first_day(&series.time);
@@ -371,7 +371,7 @@ impl<M: AccessTokens> Microsoft<M> {
 
     /// The day an occurrence is on in a series that can be cut, or ended, before it.
     fn can_be_cut(series: &Record, key: OccurrenceKey) -> Result<CalendarDate, Refusal> {
-        if series.event.kind != my_mail_graph::EventKind::Series {
+        if series.event.kind != asya_mail_graph::EventKind::Series {
             return Err(Refusal::Invalid("no series"));
         }
         if !series.is_own() {
@@ -434,7 +434,7 @@ impl<M: AccessTokens> Microsoft<M> {
                 event(&one, &self.own),
                 times::from_graph_date(on),
             ) else {
-                return Err(my_mail_graph::GraphError::CheckAgain.into());
+                return Err(asya_mail_graph::GraphError::CheckAgain.into());
             };
             let lost = cut::change(&series, &says, on, key);
             if is_later {
@@ -514,7 +514,7 @@ impl<M: AccessTokens> Microsoft<M> {
             }
             None if first != on => {
                 let moved = rules::moved(&split.after, on, first);
-                let field = my_mail_model::EventField::Time;
+                let field = asya_mail_model::EventField::Time;
                 draft.rule = Some(moved.ok_or(Refusal::Unsupported(field))?);
             }
             None => {}
@@ -541,7 +541,7 @@ impl<M: AccessTokens> Microsoft<M> {
         &self,
         place: &CalendarPlace,
         kept: &Kept,
-        seen: &my_mail_model::EventSeen,
+        seen: &asya_mail_model::EventSeen,
         wish: &EventWish,
         key: &NewItemKey,
         telling: Telling,
@@ -790,7 +790,9 @@ impl<M: AccessTokens> Microsoft<M> {
         days: &[CalendarDate],
     ) -> Result<Vec<CalendarDate>, CalendarError> {
         let there = self.client.series_exceptions(place, &series.event.id);
-        let there = there.await?.ok_or(my_mail_graph::GraphError::CheckAgain)?;
+        let there = there
+            .await?
+            .ok_or(asya_mail_graph::GraphError::CheckAgain)?;
         let there = days.iter().filter(|day| !there.cancelled.contains(day));
         Ok(there.copied().collect())
     }
@@ -870,7 +872,7 @@ impl<M: AccessTokens> Microsoft<M> {
                 Err(error) => return Err(error),
             }
         }
-        Err(my_mail_graph::GraphError::CheckAgain.into())
+        Err(asya_mail_graph::GraphError::CheckAgain.into())
     }
 
     /// Both series are there. `look` is what the old one was right before it ended, where that is known.
@@ -943,7 +945,7 @@ impl<M: AccessTokens> Microsoft<M> {
         &self,
         place: &CalendarPlace,
         kept: &Kept,
-        seen: &my_mail_model::EventSeen,
+        seen: &asya_mail_model::EventSeen,
         telling: Telling,
         attempt: Attempt,
     ) -> Result<EventOutcome, CalendarError> {
@@ -999,7 +1001,7 @@ impl<M: AccessTokens> Microsoft<M> {
     /// What was agreed to, the series as it was then, and the day it is to be cut on.
     fn agreed(
         kept: &Kept,
-        seen: &my_mail_model::EventSeen,
+        seen: &asya_mail_model::EventSeen,
     ) -> Result<(Agreed, Record, CalendarDate), Refusal> {
         let agreed: Agreed = stored::read(CUT, FORM, kept.as_str()).map_err(|_| Refusal::Kept)?;
         let series = Record::from_stored(&agreed.series).map_err(|_| Refusal::Kept)?;

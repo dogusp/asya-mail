@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import MyMail
+import AsyaMail
 
 // The ground of everything that floats above the window (DESIGN §2.9): a 1 px `borderStrong`
 // outline and a shadow. Menus, popups, tooltips and toasts are `raised` with `radiusFloating` and `shadowPopup`;

@@ -1,10 +1,10 @@
 //! The words of the reminders (DESIGN §3.28, ARCHITECTURE §9.10): the one on the card, how it is put off, and the lists: of those that came
-//! while my-mail was closed, and of those the desktop was only told the number of. Plain Rust, tested without Qt.
+//! while Asya Mail was closed, and of those the desktop was only told the number of. Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarCommand, MissedReminder, RemindAct, Reminder, Snooze, SnoozeBy,
 };
-use my_mail_core::{
+use asya_mail_core::{
     CalendarTime, Countdown, Day, EventPhase, OccurrenceTime, ParentWindow, Timestamp,
 };
 
@@ -176,7 +176,7 @@ pub(crate) struct MissedRow {
     pub(crate) joinable: bool,
 }
 
-/// The list on the screen. There is one at a time: what the user has just asked for comes before what came while my-mail was closed, which
+/// The list on the screen. There is one at a time: what the user has just asked for comes before what came while Asya Mail was closed, which
 /// is there again once they are done.
 #[derive(Debug, Default)]
 pub(crate) struct MissedView {
@@ -211,7 +211,7 @@ impl MissedView {
         if self.is_more() { "more" } else { "missed" }
     }
 
-    /// "3 reminders came while my-mail was closed", or "5 more reminders" as the notification says.
+    /// "3 reminders came while Asya Mail was closed", or "5 more reminders" as the notification says.
     pub(crate) fn title(&self) -> String {
         match (self.shown().len(), self.is_more()) {
             (0, _) => String::new(),

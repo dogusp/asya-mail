@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Rules (DESIGN §3.42) in the dialog, driven through the stand-in core objects.

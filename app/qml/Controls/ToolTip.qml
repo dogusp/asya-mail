@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A short hint below its parent control: the action's name and its shortcut (DESIGN.md §5).
 T.ToolTip {

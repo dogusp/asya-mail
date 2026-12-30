@@ -14,8 +14,8 @@ use crate::series::{Budget, Expansion, Series, Window};
 use crate::time::CalendarTime;
 use crate::zone::Zones;
 
-/// How my-mail calls itself in what it writes (RFC 5545 3.7.3).
-pub(crate) const PRODUCT: &str = "-//my-mail//my-mail//EN";
+/// How Asya Mail calls itself in what it writes (RFC 5545 3.7.3).
+pub(crate) const PRODUCT: &str = "-//asya-mail//asya-mail//EN";
 
 /// What is around the events of a file.
 #[derive(Debug, Clone, PartialEq, Default)]

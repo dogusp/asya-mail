@@ -5,7 +5,7 @@ use std::fmt;
 use std::future::Future;
 use std::sync::Arc;
 
-use my_mail_auth::{AccessToken, AuthError, AuthErrorKind, RefreshTokenStore, Session};
+use asya_mail_auth::{AccessToken, AuthError, AuthErrorKind, RefreshTokenStore, Session};
 
 /// Why no access token could be had, sorted by what the sync engine does about it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

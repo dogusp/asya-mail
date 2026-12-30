@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The five keys that make the most difference, in the empty reading pane of the first days (DESIGN §3.24).
 // It goes for good after "Got it", or once most of them were used: the core (`notices`) counts.

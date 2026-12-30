@@ -9,16 +9,16 @@
 
 use std::collections::{HashMap, HashSet};
 
-use my_mail_graph::{
+use asya_mail_graph::{
     self as graph, AccessTokens, ForwardKind, GraphClient, MailKind, RuleAction as GraphAction,
     RuleId, RuleLock as GraphLock, RuleRecord, RuleTest as GraphTest, RuleWish, Sensitivity, ToMe,
     WishedAction,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Importance, Rule, RuleAction, RuleLine, RuleLock, RuleMailKind, RulePerson, RulePrivacy,
     RuleTest, RuleToMe, ServerId,
 };
-use my_mail_store::ServerRule;
+use asya_mail_store::ServerRule;
 use serde_json::json;
 
 use crate::error::{ErrorKind, ProviderError};
@@ -736,7 +736,7 @@ async fn google(mailbox: &GmailMailbox, wish: &RuleWish) -> Result<FilterDraft, 
         if obstacles.iter().any(is_gone) {
             ProviderError::Gone(crate::gmail::NAME)
         } else {
-            my_mail_gmail::GmailError::InvalidInput("Google cannot run this rule").into()
+            asya_mail_gmail::GmailError::InvalidInput("Google cannot run this rule").into()
         }
     })
 }

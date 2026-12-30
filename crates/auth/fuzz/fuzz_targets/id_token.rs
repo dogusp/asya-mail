@@ -5,15 +5,18 @@
 
 #![no_main]
 
+use asya_mail_auth::fuzzing;
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use libfuzzer_sys::fuzz_target;
-use my_mail_auth::fuzzing;
 
 fuzz_target!(|data: &[u8]| {
     match data.split_first() {
         Some((selector, claims)) if selector % 2 == 1 => {
-            let token = format!("eyJhbGciOiJSUzI1NiJ9.{}.c2ln", URL_SAFE_NO_PAD.encode(claims));
+            let token = format!(
+                "eyJhbGciOiJSUzI1NiJ9.{}.c2ln",
+                URL_SAFE_NO_PAD.encode(claims)
+            );
             fuzzing::id_token(&token);
         }
         _ => fuzzing::id_token(&String::from_utf8_lossy(data)),

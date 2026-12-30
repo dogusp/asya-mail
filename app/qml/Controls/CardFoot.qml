@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The buttons at the foot of an account card (DESIGN §3.3), 8 px apart, on another line where there is no room, the
 // main one first. In a narrow window (§3.44) a card that is higher than what is seen of it scrolls under them: they

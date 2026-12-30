@@ -2,7 +2,7 @@
 //!
 //! **Nobody hears of it.** Guests stay guests only where the server tells nobody when it is asked not to; everywhere else, and in meetings
 //! that somebody else holds, their names stand in the description. The calls are made with
-//! [`Telling::Nobody`](my_mail_model::Telling::Nobody) in any case.
+//! [`Telling::Nobody`](asya_mail_model::Telling::Nobody) in any case.
 //!
 //! **An event of a file can say anything, and as much of it as a file may hold**: a million guests, or a million files. What the description
 //! ends with has a size ([`Ending`]), so many files are named and the others counted, and nothing here is gone through once for each of
@@ -10,13 +10,13 @@
 
 use std::collections::HashSet;
 
-use jiff::tz::TimeZone;
-use my_mail_ical::{Address, Event, Series};
-use my_mail_model::{
+use asya_mail_ical::{Address, Event, Series};
+use asya_mail_model::{
     CalendarAbilities, CalendarHabits, Changeable, Description, EventDraft, EventField, EventKind,
     EventRecord, EventWish, Invitations, Invitee, Kept, OccurrenceKey, Online, RemoteId, Repeats,
     ShortMonths, ShowAs,
 };
+use jiff::tz::TimeZone;
 
 use super::copying::{self, Target};
 use super::dav::Reader;
@@ -436,7 +436,7 @@ impl<'a> Bringing<'a> {
                 self.lose(loss_of(field));
             }
         }
-        let is_more_lost = |lost: &my_mail_model::LostChange| !lost.parts.is_empty();
+        let is_more_lost = |lost: &asya_mail_model::LostChange| !lost.parts.is_empty();
         if losses.event.changed.iter().any(is_more_lost) || !losses.event.other.is_empty() {
             self.lose(EventLoss::Details);
         }

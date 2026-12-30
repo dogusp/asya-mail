@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Adding an account by its address, a new password and changing servers (DESIGN §3.32 to §3.35). It draws the
 // parts of `adding` (the core's `AddAccount` object, ARCHITECTURE §9.2) and reports what was typed and pressed;

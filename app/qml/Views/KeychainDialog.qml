@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The card before macOS asks for the password (DESIGN §3.46): after an update it wants to know whether the new version may open the
 // sign-ins, in a window that says neither why nor which button helps. Any way out but Continue is "Not now". When it comes is the core's to

@@ -8,7 +8,7 @@
 //! commas between them, and one that has a comma itself stands in quotes. People may have semicolons between them, and
 //! "Green Line <green@example.com>" stands for the address.
 
-use my_mail_core::{
+use asya_mail_core::{
     Importance, RuleAction, RuleFolder, RuleMailKind, RulePerson, RulePrivacy, RuleTest, RuleToMe,
     RulesAt,
 };
@@ -819,7 +819,7 @@ impl ActionLine {
             self.folder.clone().unwrap_or_else(|| RuleFolder {
                 id: None,
                 server: None,
-                name: my_mail_core::FolderName::new(""),
+                name: asya_mail_core::FolderName::new(""),
             })
         };
         match self.deed {
@@ -952,7 +952,7 @@ mod tests {
         }
     }
 
-    /// Rules that were made before my-mail looked so closely, or elsewhere: they never fitted anything, and say so.
+    /// Rules that were made before Asya Mail looked so closely, or elsewhere: they never fitted anything, and say so.
     #[test]
     fn a_line_that_never_fitted_does_not_begin_to() {
         let person = |name: &str, address: &str| RulePerson {

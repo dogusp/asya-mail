@@ -4,9 +4,9 @@
 
 use std::io::Cursor;
 
-use my_mail_ical::{Calendar, Contact};
-use my_mail_mime::Mime;
-use my_mail_pst::{ItemKind, Options, Pst, PstError, Step};
+use asya_mail_ical::{Calendar, Contact};
+use asya_mail_mime::Mime;
+use asya_mail_pst::{ItemKind, Options, Pst, PstError, Step};
 
 use crate::maker::outlook::{
     ADDRESS, APPOINTMENT, BERLIN, Change, Repetition, contact, day, exception, item_id, list,

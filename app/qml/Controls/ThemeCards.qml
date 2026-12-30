@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Light, dark or the desktop's, each with a small picture of itself (DESIGN §3.9): 132 × 54, outlined, the
 // current one with 2 px `accent`, and a round mark with its name under it. The pictures are the two

@@ -1,17 +1,17 @@
 //! The header of a message: the one it came with where Outlook kept it, and otherwise one made from what it knows
 //! ([MS-OXCMAIL] 2.1.3.2).
 //!
-//! `my-mail-mime` writes the fields; here they are taken apart, and what it cannot write is changed: a person without
+//! `asya-mail-mime` writes the fields; here they are taken apart, and what it cannot write is changed: a person without
 //! an address, somebody who sent it for another, no date.
 
 use std::collections::HashSet;
 use std::io::{Read, Seek};
 
-use my_mail_compose::{MessageIdHeader, Recipient, ThreadHeaders};
-use my_mail_mime::{
+use asya_mail_compose::{MessageIdHeader, Recipient, ThreadHeaders};
+use asya_mail_mime::{
     MAX_HEADER_BYTES, MAX_HEADER_FIELDS, MessageView, Mime, Outgoing, Seed, SentTime, WriteOptions,
 };
-use my_mail_model::{EmailAddress, Importance, Subject, Timestamp, address_key};
+use asya_mail_model::{EmailAddress, Importance, Subject, Timestamp, address_key};
 
 use super::people::{People, Person};
 use super::{Composer, Header, Pages, id};

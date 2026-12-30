@@ -4,7 +4,7 @@
 
 #include <cstdint>
 
-namespace mymail {
+namespace asyamail {
 
 // Tells the look at once (`tellSystemLook`), the network as soon as the event loop runs
 // (`tellSystemNetwork`), and both again at every change, on Qt's thread. Call it once, when the
@@ -18,4 +18,4 @@ std::int32_t doubleClickInterval();
 // system. For the tests.
 void changeAccent(std::uint32_t accent);
 
-} // namespace mymail
+} // namespace asyamail

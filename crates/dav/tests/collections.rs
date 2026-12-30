@@ -7,10 +7,10 @@ mod common;
 
 use std::time::Duration;
 
+use asya_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD};
+use asya_mail_dav::{BadAnswer, Collections, DavError, Href, Invitations, Kind, Look, Service};
+use asya_mail_ical::Address;
 use common::{Account, account, calendars};
-use my_mail_dav::fake::{FakeDav, Fault, Manner, PASSWORD};
-use my_mail_dav::{BadAnswer, Collections, DavError, Href, Invitations, Kind, Look, Service};
-use my_mail_ical::Address;
 
 fn look(name: &str, colour: &str) -> Look {
     Look {

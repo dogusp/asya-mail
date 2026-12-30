@@ -2,18 +2,18 @@
 //!
 //! **What was decrypted is here and nowhere else.** It is in memory while a pane or a window shows the message, and goes with it: the
 //! body goes to the sanitiser from here, and a file goes to the disk only when the user saves or opens it. The one exception is a choice
-//! of the user's, off at first: its [words](Opened::words) go to the store for the search ([`my_mail_store::OpenedTexts`]).
+//! of the user's, off at first: its [words](Opened::words) go to the store for the search ([`asya_mail_store::OpenedTexts`]).
 
 use std::collections::HashMap;
 use std::fmt;
 use std::sync::Arc;
 
-use my_mail_layers::{Layers, Rules, Source};
-use my_mail_mime::PartPath;
-use my_mail_model::{Mailbox, ServerId, Subject};
-use my_mail_sanitize::{Limits, plain_text};
-use my_mail_store::{AttachmentRecord, BodyKind, CompanyId, KeptBody, OwnKey};
-use my_mail_trust::{Headers, Kept};
+use asya_mail_layers::{Layers, Rules, Source};
+use asya_mail_mime::PartPath;
+use asya_mail_model::{Mailbox, ServerId, Subject};
+use asya_mail_sanitize::{Limits, plain_text};
+use asya_mail_store::{AttachmentRecord, BodyKind, CompanyId, KeptBody, OwnKey};
+use asya_mail_trust::{Headers, Kept};
 
 use crate::reading::AttachedFile;
 
@@ -122,7 +122,7 @@ impl Opened {
     ) -> Self {
         let inside = |(record, content): (&AttachmentRecord, &str)| {
             let mail = format!("Content-Type: text/plain\r\n\r\n{content}").into_bytes();
-            let mime = my_mail_mime::Mime::read(mail).expect("a mail");
+            let mime = asya_mail_mime::Mime::read(mail).expect("a mail");
             let inside = Inside {
                 source: Source::new(mime),
                 path: "1".parse().expect("the only part"),

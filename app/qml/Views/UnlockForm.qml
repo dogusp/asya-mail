@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The passphrase of our key, where it is needed (DESIGN §3.39, §3.40): the field, whether the key stays open, and Unlock. What came of
 // it is the core's: `problem` stands under the field, and `busy` while the key is opened.

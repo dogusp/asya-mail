@@ -1,5 +1,5 @@
-//! What Windows' uninstaller has my-mail do before it goes, when the user wants nothing to stay
-//! (`packaging/windows/my-mail.iss`). Only a program can take its secrets out of the Credential Manager, and only my-mail
+//! What Windows' uninstaller has Asya Mail do before it goes, when the user wants nothing to stay
+//! (`packaging/windows/asya-mail.iss`). Only a program can take its secrets out of the Credential Manager, and only Asya Mail
 //! knows which files are its own: the uninstaller itself deletes nothing outside the program's folder.
 
 use std::ffi::OsString;
@@ -7,11 +7,11 @@ use std::fs;
 use std::io::{self, ErrorKind};
 use std::path::Path;
 
-use my_mail_system::ours::{Kind, Ours, Precious};
+use asya_mail_system::ours::{Kind, Ours, Precious};
 
 use crate::made::InData;
 
-/// What the uninstaller starts my-mail for.
+/// What the uninstaller starts Asya Mail for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Asked {
     /// Whether the user has private keys here, so that the question names them.
@@ -55,7 +55,7 @@ pub(crate) fn answer(asked: Asked) -> std::process::ExitCode {
 /// 0: no private key is here. 1: there is one. 2: it could not be found out.
 #[cfg(windows)]
 fn has_keys() -> u8 {
-    let folder = match my_mail_core::default_data_directory() {
+    let folder = match asya_mail_core::default_data_directory() {
         Ok(folder) => folder,
         Err(error) => {
             tracing::error!(%error, "it could not be found out whether there are keys");
@@ -63,7 +63,7 @@ fn has_keys() -> u8 {
         }
     };
     // One that runs may be making a key right now.
-    let alone = my_mail_core::Alone::take(&folder);
+    let alone = asya_mail_core::Alone::take(&folder);
     let precious = match alone {
         Ok(Some(_)) => precious(&folder),
         _ => Precious::Unknown,
@@ -71,7 +71,7 @@ fn has_keys() -> u8 {
     code_of(precious)
 }
 
-/// What `my-mail.iss` understands.
+/// What `asya-mail.iss` understands.
 const fn code_of(precious: Precious) -> u8 {
     match precious {
         Precious::None => 0,
@@ -80,7 +80,7 @@ const fn code_of(precious: Precious) -> u8 {
     }
 }
 
-/// What the exit code says besides what is left: nothing was touched, because my-mail runs.
+/// What the exit code says besides what is left: nothing was touched, because Asya Mail runs.
 #[cfg(windows)]
 const RUNS: u8 = 4;
 
@@ -89,14 +89,14 @@ const RUNS: u8 = 4;
 #[cfg(windows)]
 fn remove_everything(with_keys: bool) -> std::process::ExitCode {
     // On Windows everything is in this one.
-    let folder = match my_mail_core::default_data_directory() {
+    let folder = match asya_mail_core::default_data_directory() {
         Ok(folder) => folder,
         Err(error) => {
             tracing::error!(%error, "nothing was removed");
             return 3.into();
         }
     };
-    let alone = match my_mail_core::Alone::take(&folder) {
+    let alone = match asya_mail_core::Alone::take(&folder) {
         Ok(Some(alone)) => alone,
         Ok(None) => return RUNS.into(),
         Err(error) => {
@@ -107,11 +107,11 @@ fn remove_everything(with_keys: bool) -> std::process::ExitCode {
     let mut left = 0;
     let keys_stay = !with_keys && precious(&folder) != Precious::None;
     let which = if keys_stay {
-        my_mail_core::WhichSecrets::AllButKeys
+        asya_mail_core::WhichSecrets::AllButKeys
     } else {
-        my_mail_core::WhichSecrets::All
+        asya_mail_core::WhichSecrets::All
     };
-    if let Err(error) = my_mail_core::remove_all_secrets(which) {
+    if let Err(error) = asya_mail_core::remove_all_secrets(which) {
         tracing::error!(%error, "the secrets could not be removed");
         left += 1;
     }
@@ -124,9 +124,9 @@ fn remove_everything(with_keys: bool) -> std::process::ExitCode {
     left.into()
 }
 
-/// Removes my-mail's files from its folder, by the names they are made with ([`my_mail_system::ours`]), then the folder.
+/// Removes Asya Mail's files from its folder, by the names they are made with ([`asya_mail_system::ours`]), then the folder.
 /// Private keys go only `with_keys`, or if it is certain that there are none. What has another name stays, and in a folder without a database of ours everything does: it is somebody else's.
-/// The very last is the lock: whoever starts my-mail meanwhile finds it held, or an empty folder.
+/// The very last is the lock: whoever starts Asya Mail meanwhile finds it held, or an empty folder.
 ///
 /// An error whenever something stays behind, whosever it is.
 fn remove_mail(folder: &Path, with_keys: bool) -> io::Result<()> {
@@ -136,13 +136,13 @@ fn remove_mail(folder: &Path, with_keys: bool) -> io::Result<()> {
         Ok(found) if !found.is_dir() => return Err(ErrorKind::NotADirectory.into()),
         found => found.map(drop)?,
     }
-    if !my_mail_core::has_our_database(folder)? {
+    if !asya_mail_core::has_our_database(folder)? {
         return Err(io::Error::other(
             "no database of Asya Mail is in the folder",
         ));
     }
     // Its log goes before it. The removal goes on without this: it is for the next one, should this one not come to its end.
-    if let Err(error) = my_mail_core::mark_our_database(folder) {
+    if let Err(error) = asya_mail_core::mark_our_database(folder) {
         tracing::warn!(kind = %error.kind(), "the database's log could not be taken in");
     }
     for one in made() {
@@ -172,19 +172,19 @@ fn precious(folder: &Path) -> Precious {
 }
 
 /// The files in the order they go in. The database is after all else that is the user's: if something goes wrong before, the
-/// folder is still known the next time. The lock comes last: whoever starts my-mail meanwhile finds it held.
+/// folder is still known the next time. The lock comes last: whoever starts Asya Mail meanwhile finds it held.
 fn files() -> Vec<&'static str> {
-    let held = my_mail_core::HELD_WHILE_IT_RUNS;
+    let held = asya_mail_core::HELD_WHILE_IT_RUNS;
     made()
         .filter(|one| matches!(one.kind, Kind::File) && one.name != held)
         .map(|one| one.name)
-        .chain([my_mail_core::DATABASE_FILE_NAME, held])
+        .chain([asya_mail_core::DATABASE_FILE_NAME, held])
         .collect()
 }
 
-/// All that my-mail makes in its folder, but for the database.
+/// All that Asya Mail makes in its folder, but for the database.
 fn made() -> impl Iterator<Item = Ours> {
-    my_mail_core::made_in_the_folder().chain(InData::ALL.iter().copied())
+    asya_mail_core::made_in_the_folder().chain(InData::ALL.iter().copied())
 }
 
 /// Removes the files with a name of ours from `folder` and the folders of ours below it, then the folder if it is empty.
@@ -240,23 +240,23 @@ mod tests {
     fn only_the_option_alone_asks_for_it() {
         let asked = |arguments: &[&str]| super::asked(arguments.iter().map(OsString::from));
         for (option, what) in OPTIONS {
-            assert_eq!(asked(&["my-mail.exe", option]), Some(what));
+            assert_eq!(asked(&["asya-mail.exe", option]), Some(what));
             for other in [
-                &["my-mail.exe"][..],
+                &["asya-mail.exe"][..],
                 &[option],
-                &["my-mail.exe", option, "mailto:a@example.com"],
-                &["my-mail.exe", "mailto:a@example.com", option],
-                &["my-mail.exe", &format!("mailto:?subject={option}")],
+                &["asya-mail.exe", option, "mailto:a@example.com"],
+                &["asya-mail.exe", "mailto:a@example.com", option],
+                &["asya-mail.exe", &format!("mailto:?subject={option}")],
             ] {
                 assert_eq!(asked(other), None, "{other:?}");
             }
         }
     }
 
-    /// The uninstaller and my-mail are built together, but nothing else sees that they understand each other.
+    /// The uninstaller and Asya Mail are built together, but nothing else sees that they understand each other.
     #[test]
     fn the_uninstaller_asks_with_the_same_words() {
-        let script = include_str!("../../packaging/windows/my-mail.iss");
+        let script = include_str!("../../packaging/windows/asya-mail.iss");
         for (option, _) in OPTIONS {
             assert!(script.contains(&format!("'{option}'")), "{option}");
         }
@@ -310,11 +310,11 @@ mod tests {
         found
     }
 
-    const DATABASE: &str = my_mail_core::DATABASE_FILE_NAME;
+    const DATABASE: &str = asya_mail_core::DATABASE_FILE_NAME;
 
-    /// A folder with everything my-mail names as its own. A name that is new needs an example here.
+    /// A folder with everything Asya Mail names as its own. A name that is new needs an example here.
     fn filled(folder: &Path) {
-        write(folder, DATABASE, &database(my_mail_store::APPLICATION_ID));
+        write(folder, DATABASE, &database(asya_mail_store::APPLICATION_ID));
         let body = format!("0a/{}", "0a".repeat(32));
         for one in made() {
             let inside: &[&str] = match (one.name, one.kind) {
@@ -341,13 +341,13 @@ mod tests {
     #[test]
     fn nothing_of_ours_is_left() {
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         remove_mail(&folder, false).unwrap();
         filled(&folder);
-        // Held as by my-mail itself: also on Windows its name goes, and the folder with it.
+        // Held as by Asya Mail itself: also on Windows its name goes, and the folder with it.
         let lock = fs::File::options()
             .write(true)
-            .open(folder.join(my_mail_core::HELD_WHILE_IT_RUNS))
+            .open(folder.join(asya_mail_core::HELD_WHILE_IT_RUNS))
             .unwrap();
         lock.try_lock().unwrap();
         remove_mail(&folder, false).unwrap();
@@ -362,9 +362,9 @@ mod tests {
         assert_eq!(order.len(), all.count() + 1);
     }
 
-    /// A my-mail that begins to run for the first time and keeps everything in `folder`, as on Windows.
-    fn begin(folder: &Path) -> my_mail_core::Core {
-        use my_mail_core::{AppConfig, Core, CoreConfig, Density, SettingChange};
+    /// A Asya Mail that begins to run for the first time and keeps everything in `folder`, as on Windows.
+    fn begin(folder: &Path) -> asya_mail_core::Core {
+        use asya_mail_core::{AppConfig, Core, CoreConfig, Density, SettingChange};
 
         let (core, _events) = Core::start(CoreConfig {
             application: AppConfig::default().with_state_directory(folder),
@@ -373,27 +373,27 @@ mod tests {
         })
         .unwrap();
         core.commands()
-            .send(my_mail_core::Command::ChangeSetting(
+            .send(asya_mail_core::Command::ChangeSetting(
                 SettingChange::Density(Density::Compact),
             ))
             .unwrap();
         core
     }
 
-    /// What a my-mail that was closed leaves.
+    /// What an Asya Mail that was closed leaves.
     #[test]
     fn nothing_that_was_really_written_is_left() {
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         begin(&folder).shutdown().unwrap();
         let runtime = tokio::runtime::Runtime::new().unwrap();
         runtime.block_on(async {
-            let store = my_mail_store::Store::open(&folder).await.unwrap();
+            let store = asya_mail_store::Store::open(&folder).await.unwrap();
             store.withhold(Vec::new()).await.unwrap();
             store.close().await.unwrap();
         });
         let words = InData::Spelling.below(&folder).join("words.txt");
-        my_mail_spell::PersonalWords::new(Some(words))
+        asya_mail_spell::PersonalWords::new(Some(words))
             .add("Zürich")
             .unwrap();
         let there = all(&folder);
@@ -407,13 +407,13 @@ mod tests {
         ] {
             assert!(there.iter().any(|name| name == one), "{one}: {there:?}");
         }
-        assert_eq!(mark(&folder), my_mail_store::APPLICATION_ID.to_be_bytes());
+        assert_eq!(mark(&folder), asya_mail_store::APPLICATION_ID.to_be_bytes());
         remove_mail(&folder, false).unwrap();
         assert!(!folder.exists());
     }
 
     /// Where the child of the test below keeps its things.
-    const FOLDER_OF_THE_CHILD: &str = "MY_MAIL_TEST_FOLDER_OF_THE_CHILD";
+    const FOLDER_OF_THE_CHILD: &str = "ASYA_MAIL_TEST_FOLDER_OF_THE_CHILD";
     const OPEN: &str = "the database is open";
 
     /// Killed right after its first start: the database's mark is still in its log alone, and nobody closed anything.
@@ -423,7 +423,7 @@ mod tests {
         use std::process::{Command, Stdio};
 
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         let mut child = Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "uninstall::tests::the_one_that_is_killed"])
             .args(["--ignored", "--nocapture"])
@@ -454,14 +454,14 @@ mod tests {
         let runtime = tokio::runtime::Runtime::new().unwrap();
         // It opens when the core's own has made the database, or makes it.
         let _store = runtime
-            .block_on(my_mail_store::Store::open(folder))
+            .block_on(asya_mail_store::Store::open(folder))
             .unwrap();
         writeln!(io::stdout(), "{OPEN}").unwrap();
         // Not for ever, should nobody be there to kill it.
         std::thread::sleep(std::time::Duration::from_secs(60));
     }
 
-    /// Whoever makes a path in one of the folders does it by a name that a removal knows ([`my_mail_system::ours!`]).
+    /// Whoever makes a path in one of the folders does it by a name that a removal knows ([`asya_mail_system::ours!`]).
     /// A file that asks where a folder is, and isn't here, has to be looked at: does it name what it makes there?
     #[test]
     fn whoever_asks_for_a_folder_names_what_is_made_there() {
@@ -518,7 +518,7 @@ mod tests {
     #[test]
     fn what_has_another_name_stays_and_is_told_of() {
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         filled(&folder);
         let theirs = [
             "bodies/notes.txt",
@@ -544,8 +544,8 @@ mod tests {
     }
 
     /// A key in the form of a sealed one for `OpenPGP`, with nothing real in it.
-    fn own_key() -> my_mail_store::NewOwnKey {
-        use my_mail_store::{KeyForm, KeyName, KeyRef, NewOwnKey, NewPassphrase};
+    fn own_key() -> asya_mail_store::NewOwnKey {
+        use asya_mail_store::{KeyForm, KeyName, KeyRef, NewOwnKey, NewPassphrase};
 
         let packet = |tag: u8, body: &[&[u8]]| {
             let body = body.concat();
@@ -553,7 +553,7 @@ mod tests {
             [&[0xc0 | tag, 0xff][..], &length, &body].concat()
         };
         let part = |algorithm| [&[4, 0, 0, 0, 1, algorithm][..], &[7; 32]].concat();
-        // Argon2 and OCB, as my-mail seals it.
+        // Argon2 and OCB, as Asya Mail seals it.
         let sealed = [
             &[253, 9, 2, 4][..],
             &[1; 19],
@@ -577,7 +577,7 @@ mod tests {
             addresses: vec!["me@example.com".parse().unwrap()],
             passphrase: NewPassphrase::Asked,
             is_made_here: false,
-            at: my_mail_core::Timestamp::from_unix_millis(0),
+            at: asya_mail_core::Timestamp::from_unix_millis(0),
         }
     }
 
@@ -585,7 +585,7 @@ mod tests {
     fn with_a_key(folder: &Path) -> Vec<String> {
         let runtime = tokio::runtime::Runtime::new().unwrap();
         runtime.block_on(async {
-            let keys = my_mail_store::KeyStore::open(folder).await.unwrap();
+            let keys = asya_mail_store::KeyStore::open(folder).await.unwrap();
             keys.add_own_key(own_key()).await.unwrap();
             keys.close().await.unwrap();
         });
@@ -599,7 +599,7 @@ mod tests {
     #[test]
     fn keys_the_user_was_not_told_of_stay() {
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         filled(&folder);
         let keys = with_a_key(&folder);
         assert_eq!(precious(&folder), Precious::There);
@@ -608,7 +608,7 @@ mod tests {
         assert_eq!(all(&folder), keys);
         let runtime = tokio::runtime::Runtime::new().unwrap();
         runtime.block_on(async {
-            let store = my_mail_store::KeyStore::open(&folder).await.unwrap();
+            let store = asya_mail_store::KeyStore::open(&folder).await.unwrap();
             assert_eq!(store.own_keys().await.unwrap().len(), 1);
             store.close().await.unwrap();
         });
@@ -618,7 +618,7 @@ mod tests {
     #[test]
     fn keys_the_user_was_told_of_go_with_the_rest() {
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         filled(&folder);
         with_a_key(&folder);
         for kept in [
@@ -642,7 +642,7 @@ mod tests {
             "keys.db-wal",
         ] {
             let root = tempfile::tempdir().unwrap();
-            let folder = root.path().join("my-mail");
+            let folder = root.path().join("asya-mail");
             filled(&folder);
             assert_eq!(precious(&folder), Precious::None);
             write(&folder.join("keys"), name, b"what nobody can read");
@@ -659,11 +659,11 @@ mod tests {
         }
     }
 
-    /// Before anything was released my-mail kept the keys beside the mail. Such files are nobody's any more, and are never deleted.
+    /// Before anything was released Asya Mail kept the keys beside the mail. Such files are nobody's any more, and are never deleted.
     #[test]
     fn keys_beside_the_mail_stay_even_if_keys_go() {
         let root = tempfile::tempdir().unwrap();
-        let folder = root.path().join("my-mail");
+        let folder = root.path().join("asya-mail");
         filled(&folder);
         let old = ["keys.copy.db", "keys.damaged-1.db", "keys.db", "keys.lock"];
         for name in old {
@@ -678,7 +678,7 @@ mod tests {
     fn a_single_file_that_stays_is_never_a_success() {
         for name in ["withheld/new", "bodies/0a/new", "new", "new/file"] {
             let root = tempfile::tempdir().unwrap();
-            let folder = root.path().join("my-mail");
+            let folder = root.path().join("asya-mail");
             filled(&folder);
             write(&folder, name, b"x");
             remove_mail(&folder, false).unwrap_err();
@@ -696,7 +696,7 @@ mod tests {
         ];
         for content in others {
             let root = tempfile::tempdir().unwrap();
-            let folder = root.path().join("my-mail");
+            let folder = root.path().join("asya-mail");
             filled(&folder);
             match &content {
                 Some(content) => write(&folder, DATABASE, content),
@@ -713,14 +713,18 @@ mod tests {
     fn links_are_not_followed() {
         use std::os::unix::fs::symlink;
         let root = tempfile::tempdir().unwrap();
-        let (folder, elsewhere) = (root.path().join("my-mail"), root.path().join("elsewhere"));
+        let (folder, elsewhere) = (root.path().join("asya-mail"), root.path().join("elsewhere"));
         filled(&elsewhere);
         let before = all(&elsewhere);
         symlink(&elsewhere, &folder).unwrap();
         remove_mail(&folder, false).unwrap_err();
         fs::remove_file(&folder).unwrap();
         fs::create_dir(&folder).unwrap();
-        write(&folder, DATABASE, &database(my_mail_store::APPLICATION_ID));
+        write(
+            &folder,
+            DATABASE,
+            &database(asya_mail_store::APPLICATION_ID),
+        );
         for name in ["bodies", "drafts", "cache", "withheld"] {
             symlink(elsewhere.join(name), folder.join(name)).unwrap();
         }

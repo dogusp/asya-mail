@@ -1,7 +1,7 @@
 //! The words of what the interface asks and says about messages and folders, and the names of the
 //! category colours (`docs/DESIGN.md` §3.12, §3.13): written once, here, and drawn by the interface.
 
-use my_mail_model::CategoryColour;
+use asya_mail_model::CategoryColour;
 
 use crate::mail::{Question, QuestionKind, SelectionFacts};
 use crate::utf16_marks;
@@ -116,7 +116,7 @@ pub fn drop_text(folder: &str) -> (String, String) {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{FolderName, Subject};
+    use asya_mail_model::{FolderName, Subject};
 
     use super::*;
     use crate::mail::QuestionId;

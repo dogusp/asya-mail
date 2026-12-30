@@ -44,7 +44,7 @@ const COMMON: &str = "\
     computer internet google samsung apple microsoft windows linux freedom whatever cheese chocolate cookie \
     pepper ginger banana orange summertime mustang ferrari mercedes harley corvette \
     qwerty qwertz azerty asdf zxcv family friends forever jesus blessed angel \
-    mymail my mail email outlook encrypt encrypted encryption openpgp smime privatekey key backup mailbox";
+    asyamail asya my mail email outlook encrypt encrypted encryption openpgp smime privatekey key backup mailbox";
 
 /// Why a passphrase is easy to guess.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error, Serialize, Deserialize)]
@@ -376,8 +376,8 @@ mod tests {
                     "passwordmonkey",
                     "iloveyou2024!!",
                     "Passwort12345",
-                    "my-mail-2026!",
-                    "mymailmymail1",
+                    "asya-mail-2026!",
+                    "asyamailasyamail1",
                     "letmein.2026!",
                     "qwerty-2024-!",
                 ],

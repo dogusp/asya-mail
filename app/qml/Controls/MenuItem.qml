@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A menu row (DESIGN §3.10): 32 tall, padding 0 10, radius 6, 14 `text`, with the keys as a `kbd`
-// on the right. A `destructive` item ("Remove from my-mail") is `negative`, `negativeHover` under
+// on the right. A `destructive` item ("Remove from asya-mail") is `negative`, `negativeHover` under
 // the pointer. Highlighted (pointer or keyboard) it gets the `hover` overlay; keyboard focus adds
 // the ring inside the row. `markable` items (one of several, or on and off) keep a column for a
 // check mark at the leading edge, drawn when `marked`. Disabled, its name and keys are `faint` and

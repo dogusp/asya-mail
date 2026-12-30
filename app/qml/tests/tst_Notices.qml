@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The bars over the list, links to addresses, the first days' keys, recovery and long conversations
@@ -432,7 +432,7 @@ TestCase {
     }
 
     function test_toasts_say_what_they_are_about(data) {
-        const toast = createTemporaryQmlObject('import MyMail; Toast { visible: true }', testCase)
+        const toast = createTemporaryQmlObject('import AsyaMail; Toast { visible: true }', testCase)
         toast.kind = data.tag
         toast.message = "1 message is still waiting to send"
         compare(findChild(toast.contentItem, "errorIcon").glyph, data.tag)

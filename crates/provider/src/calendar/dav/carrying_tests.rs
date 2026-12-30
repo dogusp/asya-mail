@@ -1,6 +1,6 @@
-use my_mail_dav::Item;
-use my_mail_ical::Calendar;
-use my_mail_model::{
+use asya_mail_dav::Item;
+use asya_mail_ical::Calendar;
+use asya_mail_model::{
     AttendeeKind, CategoryName, Clock, Day, Description, EventSeen, EventTime, LocalTime,
     NewItemKey, Privacy, ShowAs, Timestamp,
 };
@@ -214,7 +214,7 @@ fn who_is_needed_no_more_is_so_where_they_were_needed() {
     }
     // What Ben said stays. After a cut everybody is asked again.
     let ben = &apart(&whole(&daily(&own), &wish)).attendees()[1];
-    assert_eq!(ben.answer, my_mail_ical::Answer::Accepted);
+    assert_eq!(ben.answer, asya_mail_ical::Answer::Accepted);
 }
 
 type Said = fn(&Event) -> String;

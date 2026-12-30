@@ -10,19 +10,19 @@ mod searching;
 use std::collections::BTreeMap;
 use std::time::Duration;
 
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::{GmailConfig, MessageId, QuotaBudget, RetryPolicy};
-use my_mail_model::{
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::{GmailConfig, MessageId, QuotaBudget, RetryPolicy};
+use asya_mail_model::{
     CategoryName, DeltaCursor, FlagStatus, Marks, Place, RemoteMessage, ServerId, Whereabouts,
 };
-use my_mail_store::Answer;
+use asya_mail_store::Answer;
 
 use super::*;
 use crate::changes::Told;
 use crate::error::ErrorKind;
 use crate::sync::MessageNews;
 
-/// A new start of my-mail: nothing is in memory.
+/// A new start of asya-mail: nothing is in memory.
 pub(crate) fn mailbox(gmail: &FakeGmail) -> GmailMailbox {
     let config = GmailConfig::default()
         .with_endpoint(gmail.endpoint())
@@ -90,10 +90,10 @@ async fn truth(gmail: &FakeGmail) -> BTreeMap<ServerId, Marks> {
         .messages()
         .into_iter()
         .map(|message| {
-            let on: Vec<my_mail_gmail::LabelId> = message
+            let on: Vec<asya_mail_gmail::LabelId> = message
                 .labels
                 .iter()
-                .filter_map(|label| my_mail_gmail::LabelId::new(label))
+                .filter_map(|label| asya_mail_gmail::LabelId::new(label))
                 .collect();
             (server(&message.id), sorted(labels.marks(&on)))
         })
@@ -256,7 +256,7 @@ async fn the_addresses_are_those_the_user_may_send_from() {
 /// The list has nothing of a message but its headers.
 #[tokio::test]
 async fn the_list_says_what_is_signed_and_what_is_encrypted() {
-    use my_mail_model::MessageProtection::{Encrypted, Signed};
+    use asya_mail_model::MessageProtection::{Encrypted, Signed};
 
     let gmail = FakeGmail::start().await;
     let mailbox = mailbox(&gmail);

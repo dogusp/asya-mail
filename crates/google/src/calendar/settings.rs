@@ -3,8 +3,8 @@
 //! <https://developers.google.com/workspace/calendar/api/v3/reference/settings>, and `workingHours` of
 //! `…/calendars` (read 2026-12-23).
 
+use asya_mail_gmail::AccessTokens;
 use jiff::civil::Weekday;
-use my_mail_gmail::AccessTokens;
 use reqwest::Method;
 use serde_json::Value;
 

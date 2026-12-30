@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-ical"
+name = "asya-mail-ical"
 description = "Reading and writing iCalendar and vCard: events, series, time zones, invitations and contacts."
 version.workspace = true
 edition.workspace = true
@@ -18,7 +18,7 @@ base64.workspace = true
 # Old address books say their charset in each line. In the tree already (crates/mime), Apache-2.0 or MIT, and BSD-3-Clause.
 encoding_rs = "0.8.44"
 # Windows' names of time zones, and the services meetings are held with.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 thiserror.workspace = true
 # The links of online meetings: only a real address counts. In the tree already.
 url.workspace = true

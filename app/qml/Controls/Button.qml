@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A text button. `variant` is Button.Primary (`accentFill`: the one main action of a screen),
 // Button.Secondary (a 1 px outline on whatever is behind it) or Button.Link (only `accent` words, for the lesser of several, as high as

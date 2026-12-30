@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A new category (DESIGN §3.13): its name, one of Outlook's 25 colours, whose name stands over
 // them, and "Create and add" (or "Create", from the management dialog). The core (`CategoryPicker`)

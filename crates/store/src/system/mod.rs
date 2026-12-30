@@ -2,8 +2,8 @@
 //! and the room on a disk. One file for each kind of system, all with the same functions; everything else of the store
 //! is the same everywhere. ARCHITECTURE §6 says what each keeps.
 //!
-//! Replacing a file is not here: [`my_mail_system::replace`] puts the new one in the place of the old in one step on
-//! every system. Nor is a lock against a second my-mail: two may open the database (SQLite keeps them apart), and that only
+//! Replacing a file is not here: [`asya_mail_system::replace`] puts the new one in the place of the old in one step on
+//! every system. Nor is a lock against a second asya-mail: two may open the database (SQLite keeps them apart), and that only
 //! one runs is for the app to see to.
 
 #[cfg(unix)]

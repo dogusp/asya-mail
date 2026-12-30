@@ -1,15 +1,15 @@
 //! "This one and all later ones" at each of them: what is lost is said before, what was called off stays called off, nothing
 //! is ever missing or there twice, and people hear of it once, whichever call fails.
 
-use my_mail_dav::fake::Fault as DavFault;
-use my_mail_google::fake::{ADDRESS, Fault as GoogleFault};
-use my_mail_model::{
+use asya_mail_dav::fake::Fault as DavFault;
+use asya_mail_google::fake::{ADDRESS, Fault as GoogleFault};
+use asya_mail_model::{
     CutPart, CutPlan, CutSince, CutStart, EventCall, EventField, EventOutcome, EventSeen,
     EventWish, EventWork, Kept, LinkLoss, NewItemKey, OccurrenceKey, RemoteId, RepeatEnd, RepeatOn,
     RepeatRule, Telling, Weekday, WholeLosses, WholeStart,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{Attempt, CalendarError, Refusal};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{Attempt, CalendarError, Refusal};
 
 use crate::world::{BEN, Fake, Mishap, World, at, day, done, hour, key};
 use crate::{ben, titled, weekly, with_series};
@@ -908,7 +908,7 @@ async fn an_old_series_that_cannot_end_is_the_only_one_left_until_the_cut_is_mad
             ErrorKind::AccessDenied
         };
         assert_eq!(error.kind(), kind, "{name}: {error}");
-        // Trying again would invite him once more, and call it off once more. Where my-mail writes to him itself he heard of nothing yet.
+        // Trying again would invite him once more, and call it off once more. Where Asya Mail writes to him itself he heard of nothing yet.
         let is_taken_back = matches!(error, CalendarError::TakenBack(_));
         assert_eq!(is_taken_back, name != "a plain server", "{name}: {error}");
         let heard = usize::from(is_taken_back);
@@ -943,7 +943,7 @@ async fn an_old_series_that_cannot_end_is_the_only_one_left_until_the_cut_is_mad
     }
 }
 
-/// The new series was deleted again, and nobody heard of that: the answer was lost, and my-mail stopped right after it. The next try makes the
+/// The new series was deleted again, and nobody heard of that: the answer was lost, and Asya Mail stopped right after it. The next try makes the
 /// cut, once: at Google under another key, and to a guest of a server of one's own as a later version than what was called off.
 #[tokio::test]
 async fn a_series_that_was_taken_back_unheard_is_made_once_more() {
@@ -1411,9 +1411,10 @@ async fn an_earlier_day_that_comes_back_for_good_is_named() {
 async fn only_the_days_that_are_back_in_the_end_are_named() {
     let days = [22, 29].map(|day| (3, day)).into_iter().chain([(4, 5)]);
     let days: Vec<(u8, u8)> = days.collect();
-    let back = |(month, day): (u8, u8)| my_mail_graph::CalendarDate::new(2027, month, day).unwrap();
+    let back =
+        |(month, day): (u8, u8)| asya_mail_graph::CalendarDate::new(2027, month, day).unwrap();
     let (first, second, third) = (back(days[0]), back(days[1]), back(days[2]));
-    // As the rule changes, all three are back. They are called off, and with the last of them the first comes back, and so on. How often my-mail
+    // As the rule changes, all three are back. They are called off, and with the last of them the first comes back, and so on. How often Asya Mail
     // looks is four times, so the last one here is what is left.
     let round = [None, None, Some(first), Some(second), Some(third)];
     for (last, named) in [(Some(first), vec![key(3, 22, 9)]), (None, Vec::new())] {

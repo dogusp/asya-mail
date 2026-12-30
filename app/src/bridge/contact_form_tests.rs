@@ -1,7 +1,7 @@
 //! The form of a contact and the two panels of the groups, told as the core tells them.
 
-use my_mail_core::AccountId;
-use my_mail_core::contacts::{
+use asya_mail_core::AccountId;
+use asya_mail_core::contacts::{
     ContactCard, ContactField, ContactLabel, ContactLimits, ContactsCommand, ContactsEvent, Deed,
     Did, Form, FormCard, FormPlace, FormState, FormTrouble, GroupChoice, NotDone,
 };
@@ -444,7 +444,7 @@ fn a_birthday_is_read_as_it_is_written() {
     let [Does::Send(ContactsCommand::Save { card, .. })] = &effects[..] else {
         panic!("{effects:?}")
     };
-    let my_mail_core::contacts::ContactDay::Day(day) = &card.birthday else {
+    let asya_mail_core::contacts::ContactDay::Day(day) = &card.birthday else {
         panic!("{:?}", card.birthday)
     };
     assert_eq!((day.year(), day.month(), day.day()), (Some(1990), 2, 2));
@@ -844,7 +844,7 @@ fn enter_before_the_groups_are_known_counts_once_they_are() {
         assert_eq!((face.page, &*face.marked_text), (page, marked), "{words}");
         let expected = joins.map(|id| {
             Does::Send(ContactsCommand::Do(Deed::Members {
-                group: my_mail_core::contacts::ContactGroupId::from_raw(id).expect("an id"),
+                group: asya_mail_core::contacts::ContactGroupId::from_raw(id).expect("an id"),
                 join: vec![contact(1), contact(2)],
                 leave: Vec::new(),
             }))
@@ -894,7 +894,7 @@ fn a_box_puts_people_into_a_group_and_takes_them_out() {
     view.toggle(0);
     let both = || vec![contact(1), contact(2)];
     let members = |id: i64, join, leave| {
-        let group = my_mail_core::contacts::ContactGroupId::from_raw(id).expect("an id");
+        let group = asya_mail_core::contacts::ContactGroupId::from_raw(id).expect("an id");
         Does::Send(ContactsCommand::Do(Deed::Members { group, join, leave }))
     };
     assert_eq!(

@@ -1,6 +1,6 @@
 //! Writing and sending, end to end, on a desk of its own ([`desk`]) with a mailbox on the fake
 //! Microsoft Graph and the keyboard only. What it is about: nothing that was written is lost, and
-//! nothing is sent twice, also when the sending is undone or my-mail quits meanwhile.
+//! nothing is sent twice, also when the sending is undone or Asya Mail quits meanwhile.
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
 #![cfg(target_os = "linux")]
@@ -65,7 +65,7 @@ fn start_aloud() -> Option<(Desk, desk::pointer::Eyes, App)> {
     Some((desk, eyes, app))
 }
 
-/// my-mail with an account and three messages, the newest of them read.
+/// Asya Mail with an account and three messages, the newest of them read.
 fn begin(desk: &Desk) -> App {
     {
         let mut mailbox = desk.graph.mailbox();
@@ -303,7 +303,7 @@ fn quitting_in_the_undo_time_sends_the_mail_once() {
     app.expect("writing windows shown windows=0");
     app.expect("toast shown");
     app.quit();
-    // It went while my-mail quit, or it goes when it runs again; never both.
+    // It went while Asya Mail quit, or it goes when it runs again; never both.
     let mut app = desk.app();
     app.expect("screen shown screen=\"accounts\"");
     holds(&desk, "f-sent", "plan", "hello");

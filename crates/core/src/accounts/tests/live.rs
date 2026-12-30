@@ -1,12 +1,12 @@
 //! Live tests of the core's accounts against the real Microsoft identity platform and Microsoft
-//! Graph (the `testing` skill). They are `#[ignore]`d and run only with `MY_MAIL_LIVE=1`:
+//! Graph (the `testing` skill). They are `#[ignore]`d and run only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-core --lib live -- --ignored
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-core --lib live -- --ignored
 //! ```
 //!
 //! The refresh tests use the test accounts' live-test credentials in the Secret Service, stored by
-//! `cargo run -p my-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
+//! `cargo run -p asya-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
 //! "Live tests"); the rotated refresh token is written back to the slot. The account manager runs
 //! over a temporary database with the slot's account in it, exactly as the app runs it. Nothing
 //! here prints an address or a token.
@@ -14,12 +14,14 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AccountIdentity, AccountSecret, Ask, AuthConfig, Authenticator, CredentialStore,
     CredentialStoreError, KeyEntry, LiveTestSlot, RefreshToken,
 };
-use my_mail_model::{AccountKind, AppRegistration, DisplayName, Identity, IdentityKey, NewAccount};
-use my_mail_store::Store;
+use asya_mail_model::{
+    AccountKind, AppRegistration, DisplayName, Identity, IdentityKey, NewAccount,
+};
+use asya_mail_store::Store;
 use secrecy::SecretString;
 use tokio::sync::mpsc;
 
@@ -33,9 +35,9 @@ use crate::event::{EventSink, Events};
 use crate::status::StatusCell;
 
 fn live() -> bool {
-    let on = std::env::var("MY_MAIL_LIVE").as_deref() == Ok("1");
+    let on = std::env::var("ASYA_MAIL_LIVE").as_deref() == Ok("1");
     if !on {
-        eprintln!("live tests run only with MY_MAIL_LIVE=1; skipped");
+        eprintln!("live tests run only with ASYA_MAIL_LIVE=1; skipped");
     }
     on
 }
@@ -166,7 +168,7 @@ async fn manager<V: Vault>(
             // The slot keeps no address; this one is only the sign-in page's hint.
             "live-test@example.invalid".parse().unwrap(),
             DisplayName::new("Live test"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         ))
         .await
         .unwrap();
@@ -183,7 +185,7 @@ async fn manager<V: Vault>(
         Arc::clone(&shared),
         needs_rx,
         FakeBrowser::default(),
-        tokio::sync::watch::channel(my_mail_sync::Connectivity::Unknown).1,
+        tokio::sync::watch::channel(asya_mail_sync::Connectivity::Unknown).1,
         EventSink::new(event_tx),
         StatusCell::default(),
     )
@@ -208,7 +210,7 @@ async fn stop(inputs: &mpsc::UnboundedSender<Input>, run: tokio::task::JoinHandl
     run.await.unwrap();
 }
 
-async fn graph_me(access: &my_mail_auth::AccessToken) -> String {
+async fn graph_me(access: &asya_mail_auth::AccessToken) -> String {
     let body = reqwest::Client::builder()
         .timeout(Duration::from_secs(30))
         .build()
@@ -235,7 +237,7 @@ async fn refresh(slot: LiveTestSlot, kind: AccountKind) {
         .expect("the Secret Service is available");
     let Some((identity, before)) = store.load_live_test(slot).await.unwrap() else {
         panic!(
-            "no {slot} live-test credential: run `cargo run -p my-mail-auth --example live-sign-in -- {slot}` first"
+            "no {slot} live-test credential: run `cargo run -p asya-mail-auth --example live-sign-in -- {slot}` first"
         );
     };
     assert_eq!(
@@ -281,7 +283,7 @@ async fn refresh(slot: LiveTestSlot, kind: AccountKind) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_core_refresh_work() {
     if live() {
         refresh(LiveTestSlot::Work, AccountKind::WorkOrSchool).await;
@@ -289,7 +291,7 @@ async fn live_core_refresh_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_core_refresh_personal() {
     if live() {
         refresh(LiveTestSlot::Personal, AccountKind::Personal).await;
@@ -300,13 +302,13 @@ async fn live_core_refresh_personal() {
 /// says so: Microsoft's real answer is classified the way the fake platform's is. Needs no
 /// account.
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the internet"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the internet"]
 async fn live_core_a_refused_refresh_token_needs_a_new_sign_in() {
     if !live() {
         return;
     }
     let identity = IdentityKey {
-        tenant_id: my_mail_model::TenantId::PERSONAL_ACCOUNTS,
+        tenant_id: asya_mail_model::TenantId::PERSONAL_ACCOUNTS,
         object_id: "00000000-0000-0000-0000-00000000c0de".parse().unwrap(),
     };
     let vault = FakeVault::default();

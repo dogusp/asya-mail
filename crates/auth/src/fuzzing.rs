@@ -13,8 +13,8 @@
 
 use std::time::{Duration, SystemTime};
 
-use my_mail_model::{ClientId, TenantId, is_default_ignorable};
-use my_mail_web::Answer;
+use asya_mail_model::{ClientId, TenantId, is_default_ignorable};
+use asya_mail_web::Answer;
 use reqwest::StatusCode;
 
 use crate::error::{Endpoint, RawServerError, ServerError, Stage};
@@ -170,7 +170,7 @@ pub fn tenant(text: &str) {
 
 /// A request to the loopback listener: its path and query.
 pub fn callback(path: &str, query: Option<&str>) {
-    match my_mail_web::fuzzing::answer(path, query, STATE) {
+    match asya_mail_web::fuzzing::answer(path, query, STATE) {
         Some(Answer::Code(_)) => {
             // A code is accepted only with this sign-in's state, on the root path.
             assert_eq!(path, "/");

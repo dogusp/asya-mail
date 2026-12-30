@@ -3,13 +3,13 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
-use my_mail_auth::{AccountSecret, CredentialStoreError};
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
-use my_mail_dav::{Finder, Kind, Service};
-use my_mail_discover::Provider;
-use my_mail_model::{AccountId, DavOrigin, DavServer, DavServers};
-use my_mail_store::StoreError;
-use my_mail_sync::Connectivity;
+use asya_mail_auth::{AccountSecret, CredentialStoreError};
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_dav::{Finder, Kind, Service};
+use asya_mail_discover::Provider;
+use asya_mail_model::{AccountId, DavOrigin, DavServer, DavServers};
+use asya_mail_store::StoreError;
+use asya_mail_sync::Connectivity;
 use secrecy::ExposeSecret as _;
 
 use super::adding::{FILE, HOST, World, servers, typed};
@@ -507,7 +507,7 @@ async fn what_is_kept_is_known_after_a_restart_and_can_get_a_new_password() {
     );
 }
 
-/// "dav.example.net didn't answer. my-mail tries again by itself."
+/// "dav.example.net didn't answer. Asya Mail tries again by itself."
 #[tokio::test]
 async fn a_server_that_doesnt_answer_is_asked_again_without_the_user() {
     let unanswered = BesideState::Failed(BesideProblem::Offline);
@@ -710,7 +710,7 @@ async fn an_account_that_waits_for_its_removal_gets_no_calendars() {
     assert_eq!(count(Op::Save), saves);
 }
 
-/// The address is of a provider my-mail knows, but the mail is read elsewhere: that password is not the provider's.
+/// The address is of a provider Asya Mail knows, but the mail is read elsewhere: that password is not the provider's.
 #[tokio::test]
 async fn a_password_for_ones_own_server_does_not_go_to_the_provider_of_the_address() {
     for host in ["localhost", HOST] {

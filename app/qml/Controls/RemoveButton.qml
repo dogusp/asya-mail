@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What takes a chip away (DESIGN §2.7): an × of 8 in a circle of 16, `titleButton`, in a button of 24, so that
 // it can be hit. `text` is its name.

@@ -4,12 +4,12 @@
 //! recognised by its result: the folder is where it was, or where it was to go, or nowhere. Its token, and so the ids of its
 //! messages, stay the same.
 //!
-//! **Categories are keywords on messages.** There is no list of them at the server, and no colours: the list is my-mail's own,
+//! **Categories are keywords on messages.** There is no list of them at the server, and no colours: the list is Asya Mail's own,
 //! and every change of it is done as soon as it is asked for. At Gmail they are its labels ([`super::labelled`]), and its folders are its own.
 
-use my_mail_imap::{Connection, Feature, ImapError, MailboxName, ServerFolder};
-use my_mail_model::{CategoryColour, FailureReason, FolderName, ServerId};
-use my_mail_store::{
+use asya_mail_imap::{Connection, Feature, ImapError, MailboxName, ServerFolder};
+use asya_mail_model::{CategoryColour, FailureReason, FolderName, ServerId};
+use asya_mail_store::{
     CategoryResult, CategoryTask, CategoryWork, FolderResult, FolderTask, FolderWork, NewParent,
     RemoteCategory, SenderResult, SenderWork,
 };
@@ -154,13 +154,13 @@ impl ImapMailbox {
         }
     }
 
-    /// A folder of the list as my-mail keeps it, with its counts and its path.
+    /// A folder of the list as Asya Mail keeps it, with its counts and its path.
     async fn now(
         &self,
         connection: &mut Connection,
         mut folders: Vec<ServerFolder>,
         name: &MailboxName,
-    ) -> Result<Option<(my_mail_model::RemoteFolder, String)>, ProviderError> {
+    ) -> Result<Option<(asya_mail_model::RemoteFolder, String)>, ProviderError> {
         let Some(folder) = folders.iter_mut().find(|folder| folder.name == *name) else {
             return Ok(None);
         };
@@ -355,7 +355,7 @@ impl ImapMailbox {
         }
     }
 
-    /// Does one change of the list of categories, which is my-mail's own, but for the labels of a Gmail account.
+    /// Does one change of the list of categories, which is Asya Mail's own, but for the labels of a Gmail account.
     ///
     /// # Errors
     ///
@@ -398,7 +398,7 @@ impl ImapMailbox {
 
 /// A category's id: the keyword it is on messages.
 fn category_id(work: &CategoryWork) -> Option<ServerId> {
-    my_mail_imap::Keyword::of_name(work.name.as_str())?
+    asya_mail_imap::Keyword::of_name(work.name.as_str())?
         .as_str()
         .to_ascii_lowercase()
         .parse()

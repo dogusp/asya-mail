@@ -1,6 +1,6 @@
 //! What can go wrong with a file that is read by another process.
 
-use my_mail_pst::{MessageError, PstError};
+use asya_mail_pst::{MessageError, PstError};
 
 /// Why something did not come out of the file.
 #[derive(Debug, thiserror::Error)]
@@ -21,9 +21,9 @@ pub enum Error {
     #[error("reading the file fails again and again")]
     GivenUp,
     /// No process to read the file can be started on this computer, or it cannot be locked in, or it belongs to
-    /// another version of my-mail. That has nothing to do with the file.
+    /// another version of Asya Mail. That has nothing to do with the file.
     #[error("Outlook files cannot be read here: {0}")]
-    NotHere(#[source] my_mail_confine::Error),
+    NotHere(#[source] asya_mail_confine::Error),
 }
 
 /// How the process that reads the file ended.
@@ -32,7 +32,7 @@ pub enum Error {
 pub enum Cause {
     /// It died, took too long, or broke a rule.
     #[error(transparent)]
-    Ended(#[from] my_mail_confine::Error),
+    Ended(#[from] asya_mail_confine::Error),
     /// It said what cannot be, and was ended.
     #[error("it said what cannot be: {0}")]
     Lied(#[from] Lie),

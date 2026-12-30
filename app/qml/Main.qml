@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The main window. It draws its own title bar on every desktop (`OwnWindow`,
 // docs/DESIGN.md §3.1) on the `window` surface and shows what `Session.screen` says
@@ -30,7 +30,7 @@ OwnWindow {
 
     firstSize: Qt.size(Theme.windowWidth, Theme.windowHeight)
     leastSize: Qt.size(Theme.windowMinWidth, Theme.windowMinHeight)
-    // Not when a link to an address started my-mail: only the writing window is wanted then.
+    // Not when a link to an address started asya-mail: only the writing window is wanted then.
     visible: window.notices.mainWindow
     title: Session.appName
 
@@ -109,7 +109,7 @@ OwnWindow {
     property var groupPeople: GroupPeople
     property var contactTwins: ContactTwins
     property var personCard: PersonCard
-    // What is written in it is kept, or my-mail quits: it closes without waiting.
+    // What is written in it is kept, or Asya Mail quits: it closes without waiting.
     property bool released: false
 
     readonly property string shownScreen: Session.screen
@@ -161,7 +161,7 @@ OwnWindow {
         window.theSettings().showSetting(section, setting ?? "")
     }
 
-    // my-mail quits: everything that is written is kept as it is now, and nothing is asked. Also called where the system ends
+    // Asya Mail quits: everything that is written is kept as it is now, and nothing is asked. Also called where the system ends
     // it (app/shims/desktop.cpp).
     function settleForQuit() {
         draftWindows.closeForQuit()
@@ -173,7 +173,7 @@ OwnWindow {
         window.released = true
     }
 
-    // On a Mac my-mail goes on without a window, and this one comes back.
+    // On a Mac Asya Mail goes on without a window, and this one comes back.
     onVisibleChanged: {
         if (window.visible)
             window.released = false

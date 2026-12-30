@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The command palette (DESIGN §3.4): one field over one list of commands, folders, accounts and
 // settings, at the top of the window without a scrim. The core (`CommandPalette`) finds and ranks

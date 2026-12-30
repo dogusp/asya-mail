@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The next-meeting card under the folders (DESIGN §3.15): `pane` fill, 1 px `border`, radius 8. How far the
 // next meeting is, its title, time and place, and "Join" when it can be joined; or one line when

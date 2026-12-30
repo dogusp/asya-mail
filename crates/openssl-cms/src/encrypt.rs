@@ -3,7 +3,7 @@
 use std::cmp::Ordering;
 use std::time::SystemTime;
 
-use my_mail_cms_envelope::{Cipher, Purposes};
+use asya_mail_cms_envelope::{Cipher, Purposes};
 use openssl::asn1::{Asn1Time, Asn1TimeRef};
 use openssl::nid::Nid;
 use openssl::pkey::Id;

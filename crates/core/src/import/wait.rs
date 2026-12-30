@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 use std::time::Duration;
 
-use my_mail_model::Timestamp;
-use my_mail_provider::ErrorKind;
+use asya_mail_model::Timestamp;
+use asya_mail_provider::ErrorKind;
 
 const SECOND: i64 = 1000;
 const HOUR: i64 = 60 * 60 * SECOND;

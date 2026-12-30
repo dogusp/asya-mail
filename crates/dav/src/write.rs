@@ -13,7 +13,7 @@
 //! So every call can be made again with the same arguments, after a crash too, and that is how
 //! [`DavError::OutcomeUnknown`] is settled.
 
-use my_mail_ical::{Calendar, Contact};
+use asya_mail_ical::{Calendar, Contact};
 
 use crate::answer::{Reasons, problem};
 use crate::client::Dav;
@@ -1067,8 +1067,8 @@ fn stays_unseen(error: DavError) -> Result<Split> {
 }
 
 /// What a series repeats by.
-fn rules(file: &Calendar) -> Vec<my_mail_ical::Rule> {
+fn rules(file: &Calendar) -> Vec<asya_mail_ical::Rule> {
     let mut masters = file.series.iter().filter_map(|series| series.master());
-    let repeats = masters.next().map(my_mail_ical::Event::repeats);
+    let repeats = masters.next().map(asya_mail_ical::Event::repeats);
     repeats.map(|repeats| repeats.rules).unwrap_or_default()
 }

@@ -22,8 +22,8 @@ use std::future::Future;
 use std::io::ErrorKind;
 use std::time::{Duration, Instant};
 
+use asya_mail_model::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_model::Timestamp;
 
 use self::alarm::Alarm;
 

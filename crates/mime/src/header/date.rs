@@ -1,6 +1,6 @@
 //! Dates (RFC 5322, 3.3), and what programs write in their place.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 const DAY: i64 = 24 * 60 * 60;
 const MONTHS: [&str; 12] = [

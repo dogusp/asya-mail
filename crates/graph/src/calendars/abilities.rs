@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{AccountKind, Timestamp};
+use asya_mail_model::{AccountKind, Timestamp};
 
 use super::list::{Calendar, OnlineMeetingProvider};
 use super::record::{EventRecord, Place};
@@ -40,7 +40,7 @@ pub struct CalendarAbilities {
     /// How many reminders an event has.
     pub reminders: u8,
     /// A list of the organisation's rooms. Never at Microsoft without an administrator (`Place.Read.All`), so
-    /// my-mail does not ask for it.
+    /// Asya Mail does not ask for it.
     pub room_list: bool,
     /// How an event can show its owner to others.
     pub show_as: &'static [ShowAs],

@@ -1,4 +1,4 @@
-use my_mail_model::{
+use asya_mail_model::{
     CategoryName, Classification, DeltaCursor, FailureReason, FolderId, FolderRole, InternetId,
     MailAction, RemoteMessage, Rule, Timestamp, Whereabouts,
 };
@@ -65,7 +65,7 @@ fn gmail_folders() -> Vec<RemoteFolder> {
         ("DRAFT", FolderRole::Drafts),
         ("TRASH", FolderRole::DeletedItems),
         ("SPAM", FolderRole::JunkEmail),
-        ("my-mail:all-mail", FolderRole::Archive),
+        ("asya-mail:all-mail", FolderRole::Archive),
         ("Snoozed", FolderRole::Regular),
     ]
     .map(|(id, role)| remote_folder(id, role))
@@ -83,7 +83,7 @@ impl Bench {
     fn new() -> Self {
         let mut connection = database();
         let account = mailbox(&connection, 1, "mail_server", "imap");
-        let servers = some_servers("me", my_mail_model::Origin::Typed);
+        let servers = some_servers("me", asya_mail_model::Origin::Typed);
         transaction(&mut connection, path(), |db| {
             providers::write_servers(db, account, &servers)
         })
@@ -92,7 +92,7 @@ impl Bench {
             let mut folder = remote_folder(id, role);
             folder.hidden = id == "work";
             if id == "snoozed" {
-                folder.name = my_mail_model::FolderName::new(SNOOZED);
+                folder.name = asya_mail_model::FolderName::new(SNOOZED);
             }
             folder
         });
@@ -293,7 +293,7 @@ impl Bench {
         let account = bench.account;
         let can = Capabilities {
             sync_scope: SyncScope::Mailbox,
-            tags: my_mail_model::Tags::Labels,
+            tags: asya_mail_model::Tags::Labels,
             ..Capabilities::IMAP
         };
         bench.db(|db| providers::write_capabilities(db, account, &can));
@@ -414,7 +414,7 @@ fn the_folders_are_gmails_and_the_labels_are_no_folders_any_more() {
             "SPAM",
             "Snoozed",
             "TRASH",
-            "my-mail:all-mail"
+            "asya-mail:all-mail"
         ]
     );
     assert_eq!(
@@ -720,10 +720,10 @@ fn another_mailbox_is_refused() {
 #[test]
 fn the_servers_of_calendars_are_told() {
     let mut bench = Bench::new();
-    let calendars = my_mail_model::DavServer::new(
+    let calendars = asya_mail_model::DavServer::new(
         "https://dav.example.com/",
         "me",
-        my_mail_model::DavOrigin::Typed,
+        asya_mail_model::DavOrigin::Typed,
     )
     .unwrap();
     let servers = DavServers {
@@ -757,10 +757,10 @@ fn the_servers_of_calendars_are_told() {
 #[test]
 fn what_waits_for_the_users_own_servers_comes_first() {
     let mut bench = Bench::new();
-    let contacts = my_mail_model::DavServer::new(
+    let contacts = asya_mail_model::DavServer::new(
         "https://dav.example.com/",
         "me",
-        my_mail_model::DavOrigin::Typed,
+        asya_mail_model::DavOrigin::Typed,
     )
     .unwrap();
     let servers = DavServers {
@@ -905,7 +905,7 @@ fn the_rules_here_go_on_with_gmails_folders_and_labels() {
     let folder = |name: &str| RuleFolder {
         id: Some(bench.folders[name]),
         server: None,
-        name: my_mail_model::FolderName::new("As it was"),
+        name: asya_mail_model::FolderName::new("As it was"),
     };
     let rules = [
         vec![RuleAction::MoveTo(folder("travel"))],
@@ -950,7 +950,7 @@ fn the_rules_here_go_on_with_gmails_folders_and_labels() {
         FolderId::from_raw(id).unwrap()
     };
     let (all, bin) = (
-        folder_at(&bench, "my-mail:all-mail"),
+        folder_at(&bench, "asya-mail:all-mail"),
         folder_at(&bench, "TRASH"),
     );
     let account = bench.account;
@@ -1453,7 +1453,7 @@ impl Bench {
         let applied = folders::apply(&mut self.connection, path(), account, page, NOW).unwrap();
         let can = Capabilities {
             sync_scope: SyncScope::Mailbox,
-            tags: my_mail_model::Tags::Labels,
+            tags: asya_mail_model::Tags::Labels,
             ..Capabilities::IMAP
         };
         self.db(|db| providers::write_capabilities(db, account, &can));
@@ -1656,7 +1656,7 @@ fn the_rules_here_name_the_label_a_folder_became() {
     let folder = |name: &str| RuleFolder {
         id: Some(bench.folders[name]),
         server: None,
-        name: my_mail_model::FolderName::new("As it was"),
+        name: asya_mail_model::FolderName::new("As it was"),
     };
     let rules = [
         vec![RuleAction::MoveTo(folder("travel"))],

@@ -1,12 +1,12 @@
-//! `Reminders`: the QML singleton for the list of reminders: those that came while my-mail was closed, and those the desktop was only told
+//! `Reminders`: the QML singleton for the list of reminders: those that came while Asya Mail was closed, and those the desktop was only told
 //! the number of (ARCHITECTURE §9.10, DESIGN §3.28). Its words come from `reminders_view.rs`.
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent};
+use asya_mail_core::{Command, Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent};
-use my_mail_core::{Command, Event, Timestamp};
 
 use super::desktop::parent_window;
 use super::hub;

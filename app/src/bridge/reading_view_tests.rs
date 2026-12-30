@@ -1,13 +1,13 @@
-use my_mail_core::writing::DraftId;
-use my_mail_core::{
+use asya_mail_core::writing::DraftId;
+use asya_mail_core::{
     AccountKind, AccountSummary, AnswerByMail, AttachedFile, Availability, BusyTime, CalendarOffer,
     CalendarProgress, CalendarTrouble, ConversationId, ConversationKey, Day, Event, EventThere,
     FileProblem, FlagStatus, GuestAnswer, HtmlBody, InvitationCalendar, InvitationNote,
     InvitationTime, Link, Problem, ProblemReason, Quote, RemoteContent, ServerId, TextBody,
     TextLink, Timestamp,
 };
-use my_mail_model::{ClaimedAddress, DisplayName, SafeFileName, Subject};
-use my_mail_sanitize::{Policy, sanitize};
+use asya_mail_model::{ClaimedAddress, DisplayName, SafeFileName, Subject};
+use asya_mail_sanitize::{Policy, sanitize};
 use std::sync::Arc;
 
 use super::super::mail_data::tests::{account as summary_of, folder_id};
@@ -63,7 +63,7 @@ fn read(raw: i64) -> ReadMessage {
         message: message(raw, account(), 120_000),
         to: vec![who("Alex Morgan", "Alex@example.com")],
         cc: Vec::new(),
-        folder_role: my_mail_core::FolderRole::Inbox,
+        folder_role: asya_mail_core::FolderRole::Inbox,
         open: true,
         own: vec!["alex@example.com".to_owned()],
         name_claims: None,
@@ -2198,7 +2198,7 @@ fn an_answer_by_mail_has_the_toast_of_its_mail_and_no_other() {
 /// The same with what is said of the user's calendar, which has the meeting.
 fn beside(change: InvitationCalendar) -> Invitation {
     let event = EventThere {
-        id: my_mail_core::calendar::EventId::from_raw(3).expect("an id"),
+        id: asya_mail_core::calendar::EventId::from_raw(3).expect("an id"),
         occurrence: None,
         day: Day::new(2026, 12, 17).expect("a day"),
     };
@@ -2952,7 +2952,7 @@ fn a_proposal_that_could_not_be_sent_says_why() {
             "Couldn't send your answer “Q1 planning”. The time you proposed is over by now.",
         ),
     ] {
-        // It was given before my-mail was started again, and its message is not open.
+        // It was given before Asya Mail was started again, and its message is not open.
         let mut run = Run::reading(read(2));
         let waiting = Invitation {
             progress: AnswerProgress::Waiting {
@@ -3358,8 +3358,8 @@ fn a_body_of_any_length_is_read_as_far_as_there_is_room() {
 
 // ----- What is signed or encrypted -----
 
-use my_mail_core::keys::{KeyTrouble, KeysWork, OwnKeyId};
-use my_mail_core::protection::{EncryptionMark, KeyChoice, ProtectedFrame};
+use asya_mail_core::keys::{KeyTrouble, KeysWork, OwnKeyId};
+use asya_mail_core::protection::{EncryptionMark, KeyChoice, ProtectedFrame};
 
 const KEY: OwnKeyId = OwnKeyId::from_bytes([7; 16]);
 
@@ -3585,8 +3585,8 @@ fn the_buttons_about_a_key() {
         notice: Some(ProtectionNotice::NotTheirKey),
         ..ProtectionView::default()
     };
-    view.details.signer = Some(my_mail_core::protection::Signer {
-        key: my_mail_store::KeyRef::smime(b"key", b"certificate"),
+    view.details.signer = Some(asya_mail_core::protection::Signer {
+        key: asya_mail_store::KeyRef::smime(b"key", b"certificate"),
         fingerprint: "AB".repeat(32),
         name: String::new(),
         addresses: vec![address.as_str().to_owned()],
@@ -3650,7 +3650,7 @@ fn the_buttons_of_a_notice() {
     else {
         panic!("not the move to Junk: {moved:?}");
     };
-    assert_eq!(*selection, my_mail_core::Selection::Messages(vec![id(1)]));
+    assert_eq!(*selection, asya_mail_core::Selection::Messages(vec![id(1)]));
     assert_eq!(*action, MailAction::Junk);
     run.view.act(0, "", "open-anyway");
     run.view.act(9, "", "junk");
@@ -3703,7 +3703,7 @@ fn one_key_is_tried_at_a_time_and_only_one_that_was_offered() {
     assert_eq!((part.as_str(), *key), ("", OwnKeyId::from_bytes([2; 16])));
     run.view.try_key(0, "", 2);
     run.view.try_key(0, "3", 0);
-    assert_eq!(run.commands(), [] as [my_mail_core::ReadingCommand; 0]);
+    assert_eq!(run.commands(), [] as [asya_mail_core::ReadingCommand; 0]);
 }
 
 #[test]

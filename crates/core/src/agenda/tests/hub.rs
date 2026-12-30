@@ -3,13 +3,13 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail_auth::AccessToken;
-use my_mail_graph::{
+use asya_mail_auth::AccessToken;
+use asya_mail_graph::{
     AccessTokens, GraphConfig, GraphEndpoint, RetryPolicy, TokenProblem, TokenUnavailable,
 };
-use my_mail_model::{AccountId, AppRegistration, DisplayName, IdentityKey, NewAccount};
-use my_mail_store::Store;
-use my_mail_sync::Connectivity;
+use asya_mail_model::{AccountId, AppRegistration, DisplayName, IdentityKey, NewAccount};
+use asya_mail_store::Store;
+use asya_mail_sync::Connectivity;
 use serde_json::{Value, json};
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::task::JoinHandle;
@@ -435,7 +435,7 @@ async fn add_account(store: &Store, n: u8) {
             },
             "me@example.com".parse().unwrap(),
             DisplayName::new("Test Person"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         ))
         .await
         .unwrap();

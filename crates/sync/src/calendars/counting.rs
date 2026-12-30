@@ -4,9 +4,9 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::{AccountId, EventId};
-use my_mail_provider::calendar::{Calendars, Span};
-use my_mail_store::{Counted, Store, StoreError, ToCount};
+use asya_mail_model::{AccountId, EventId};
+use asya_mail_provider::calendar::{Calendars, Span};
+use asya_mail_store::{Counted, Store, StoreError, ToCount};
 use tokio::sync::Notify;
 
 /// So many are handed out at first, each with its text.

@@ -1,4 +1,4 @@
-//! Names on the network: whether one exists, and which addresses a stranger's name may lead my-mail to.
+//! Names on the network: whether one exists, and which addresses a stranger's name may lead Asya Mail to.
 //!
 //! The first is asked with `hickory-resolver` from the name servers the system uses, as the system itself does not tell
 //! "there is no such name" from "nobody answered". Addresses are looked up by the system, so that `/etc/hosts` and VPNs
@@ -8,11 +8,11 @@ use std::io;
 use std::net::{IpAddr, SocketAddr};
 use std::time::Duration;
 
+use asya_mail_model::is_public_address;
+use asya_mail_net::Host;
 use hickory_resolver::TokioResolver;
 use hickory_resolver::config::{ResolveHosts, ResolverOpts};
 use hickory_resolver::proto::rr::{Name, RecordType};
-use my_mail_model::is_public_address;
-use my_mail_net::Host;
 use tracing::instrument::WithSubscriber as _;
 use tracing::subscriber::NoSubscriber;
 
@@ -51,7 +51,7 @@ pub(crate) struct Net {
     test: Option<std::sync::Arc<TestNetwork>>,
 }
 
-/// Why a name leads nowhere my-mail goes.
+/// Why a name leads nowhere Asya Mail goes.
 #[derive(Debug, thiserror::Error)]
 #[error("not on the public internet")]
 pub(crate) struct NotPublic;
@@ -76,7 +76,7 @@ impl Net {
             return at(test.dns);
         }
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::no_system_dns();
+        asya_mail_auth::guard::no_system_dns();
         // It reads a file, or asks the system.
         let read = tokio::task::spawn_blocking(|| {
             tracing::subscriber::with_default(NoSubscriber::default(), || {
@@ -135,7 +135,7 @@ impl Net {
             return Ok(vec![test.web]);
         }
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::local_name(name)?;
+        asya_mail_auth::guard::local_name(name)?;
         Ok(tokio::net::lookup_host((name, 0)).await?.collect())
     }
 

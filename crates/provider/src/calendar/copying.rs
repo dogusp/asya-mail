@@ -1,14 +1,14 @@
 //! What an event is to be in another calendar, and what of it does not come along: from what is shown, as the two servers
 //! have nothing else in common.
 
-use jiff::tz::TimeZone;
-use my_mail_model::{
+use asya_mail_model::{
     CalendarAbilities, CalendarHabits, CalendarRecord, Changeable, Clock, CutLosses, CutPart,
     Description, EventDraft, EventField, EventKind, EventRecord, EventTime, EventWish, Invitee,
     LinkLoss, LostChange, MoveLosses, OccurrenceKey, Online, Privacy, Reminder, Reminders,
     RepeatOn, Repeats, ShortMonths, ShowAs,
 };
-use my_mail_sanitize::{Policy, sanitize};
+use asya_mail_sanitize::{Policy, sanitize};
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::error::Refusal;
@@ -113,7 +113,7 @@ impl Words<'_> {
         &mut self,
         said: &Repeats,
         short_months: ShortMonths,
-    ) -> Result<my_mail_model::RepeatRule, Refusal> {
+    ) -> Result<asya_mail_model::RepeatRule, Refusal> {
         let Repeats::By(rule) = said else {
             return Err(Refusal::Unsupported(EventField::Repeats));
         };

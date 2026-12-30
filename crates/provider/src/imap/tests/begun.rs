@@ -1,10 +1,10 @@
-//! Moves by copying that my-mail did not live to finish: the next start knows of them, or finds out.
+//! Moves by copying that Asya Mail did not live to finish: the next start knows of them, or finds out.
 
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_model::FlagStatus;
-use my_mail_store::{Answer, MessageWork, Send, Sent};
+use asya_mail_model::FlagStatus;
+use asya_mail_store::{Answer, MessageWork, Send, Sent};
 
 use super::acting::{everything, id, there, to, who, work};
 use super::common::{BARE, Trick, mail};
@@ -71,7 +71,7 @@ impl Bench {
         }
     }
 
-    /// A new start of my-mail.
+    /// A new start of Asya Mail.
     async fn start(&self) -> ImapMailbox {
         let mailbox = mailbox(&self.fake).await;
         mailbox.paths().renew(self.holder.paths.clone());
@@ -81,7 +81,7 @@ impl Bench {
         }
     }
 
-    /// The copy is made, its answer is lost, and my-mail ends.
+    /// The copy is made, its answer is lost, and Asya Mail ends.
     async fn is_cut_off(&self) {
         let first = self.start().await;
         self.fake.trick("UID COPY", Trick::DoAndCut);
@@ -126,7 +126,7 @@ async fn marks_given_between_the_copy_and_its_end_are_not_lost() {
                 let bench = Bench::new(capabilities, has_paper).await;
                 bench.fake.inbox(|inbox| inbox.flag(1, "\\Answered", true));
                 bench.is_cut_off().await;
-                // By another program, before my-mail starts again.
+                // By another program, before Asya Mail starts again.
                 bench.fake.inbox(|inbox| {
                     inbox.flag(1, "\\Seen", true);
                     inbox.flag(1, "Travel", true);
@@ -205,7 +205,7 @@ async fn an_original_stays_until_its_marks_are_on_the_copy() {
     }
 }
 
-/// The user wants it somewhere else by the time my-mail starts again: the message is asked for first, the first move is finished, and the
+/// The user wants it somewhere else by the time Asya Mail starts again: the message is asked for first, the first move is finished, and the
 /// next begins at the copy.
 #[tokio::test(start_paused = true)]
 async fn another_wish_begins_at_the_copy() {

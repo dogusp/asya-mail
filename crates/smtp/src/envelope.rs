@@ -3,7 +3,7 @@
 
 use std::fmt;
 
-use my_mail_model::EmailAddress;
+use asya_mail_model::EmailAddress;
 
 /// Why an envelope cannot be made.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

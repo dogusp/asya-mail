@@ -1,7 +1,7 @@
 //! The words of the form, over the meeting of the board: Wednesday 16 December 2026, 11:00 to 12:00. Now is Thursday the 17th, 10:00.
 
-use my_mail_core::Timestamp;
-use my_mail_core::calendar::{
+use asya_mail_core::Timestamp;
+use asya_mail_core::calendar::{
     AttendeeKind, Edits, EventClock, EventTime, FormFields, FormOffers, Invitee, Keeping, Key,
     LocalTime,
 };

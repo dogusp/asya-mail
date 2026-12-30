@@ -3,10 +3,10 @@
 
 use std::time::Duration;
 
-use my_mail_compose::{Recipient, Sender};
-use my_mail_gmail::fake::Fault;
-use my_mail_model::MessageId;
-use my_mail_store::{Agreed, DraftCopyState, DraftRow, OutboxRow, Protection};
+use asya_mail_compose::{Recipient, Sender};
+use asya_mail_gmail::fake::Fault;
+use asya_mail_model::MessageId;
+use asya_mail_store::{Agreed, DraftCopyState, DraftRow, OutboxRow, Protection};
 
 use super::super::courier::Way;
 use super::super::*;
@@ -398,7 +398,7 @@ async fn at_a_mail_server_one_saved_beside_one_that_is_gone_goes_with_its_mail()
     }
 }
 
-/// my-mail ends while it finds out that the draft is gone. Nobody could be told, so the next start tells it, and Send does not go past that.
+/// Asya Mail ends while it finds out that the draft is gone. Nobody could be told, so the next start tells it, and Send does not go past that.
 async fn that_it_is_gone_is_said_after_the_next_start<W: World>() {
     let mut hand = Hand::<W>::with(|config| {
         config.save_there_every = LONG;
@@ -438,7 +438,7 @@ async fn that_it_is_gone_is_said_after_the_next_start<W: World>() {
     hand.bench.stop().await;
 }
 
-/// The same when Send was pressed before my-mail ended: the outbox asks after the next start.
+/// The same when Send was pressed before Asya Mail ended: the outbox asks after the next start.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn at_a_mail_server_that_it_is_gone_is_asked_after_the_next_start() {
     let mut hand = Hand::<Office<false>>::new().await;
@@ -755,7 +755,7 @@ async fn what_was_left_behind_and_is_gone_is_told_after_the_window_closed() {
 }
 
 /// The same when the mail has gone from the second account by then: it is no draft of its own any more, and that is said as it is,
-/// also when my-mail was started again in between and the mail is known no more.
+/// also when Asya Mail was started again in between and the mail is known no more.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn what_was_left_behind_and_is_gone_is_told_after_the_mail_went() {
     for is_ended in [false, true] {
@@ -961,7 +961,7 @@ async fn what_goes_out_protected_is_not_saved_readable() {
             counted: 0,
             unanswered: false,
             uploads_pending: false,
-            queued_at: my_mail_model::Timestamp::now(),
+            queued_at: asya_mail_model::Timestamp::now(),
             agreed: Agreed {
                 protection,
                 ..row.as_it_is()
@@ -1053,7 +1053,7 @@ async fn one_that_another_program_encrypted_is_not_taken_over() {
             _ => None,
         });
         assert_eq!(why.await, crate::ProblemReason::EncryptedElsewhere);
-        assert_eq!(hand.rows().await, [] as [my_mail_store::DraftRow; 0]);
+        assert_eq!(hand.rows().await, [] as [asya_mail_store::DraftRow; 0]);
         assert_eq!(hand.alone(&[]).await.id, before.id);
         hand.bench.stop().await;
     }
@@ -1114,7 +1114,7 @@ async fn without_a_place_for_drafts_it_is_on_this_computer() {
     let drafts = folders.unwrap();
     let drafts = drafts
         .iter()
-        .find(|one| one.role == my_mail_model::FolderRole::Drafts);
+        .find(|one| one.role == asya_mail_model::FolderRole::Drafts);
     let name = drafts.unwrap().server_id.as_str().to_owned();
     hand.bench
         .execute(&format!("DELETE FROM folders WHERE server_id = '{name}'"));

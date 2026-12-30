@@ -1,15 +1,15 @@
 //! A whole address book as cards (RFC 2426), for a file of the user's own.
 //!
 //! What a `CardDAV` server has are cards already and are given as they are, groups with them. Google's and Microsoft's contacts are written
-//! here in version 3, which every program reads, with what my-mail has no place for as Apple's and Google's programs write it. **What a
+//! here in version 3, which every program reads, with what Asya Mail has no place for as Apple's and Google's programs write it. **What a
 //! card has no word for is named** ([`ContactLoss`]): nothing is left out in silence.
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_google::ContactRecord as Person;
-use my_mail_graph::{ContactCard as OutlookCard, ContactRecord as Outlook};
-use my_mail_ical::{CardVersion, Contact};
-use my_mail_model::{
+use asya_mail_google::ContactRecord as Person;
+use asya_mail_graph::{ContactCard as OutlookCard, ContactRecord as Outlook};
+use asya_mail_ical::{CardVersion, Contact};
+use asya_mail_model::{
     ContactMore, ContactNews, ContactRecord, ContactWish, GroupKey, RemoteId, StoredContact,
 };
 
@@ -137,7 +137,7 @@ fn escaped(text: &str) -> String {
     out
 }
 
-/// Properties a card gets beside those my-mail shows, as lines of a file.
+/// Properties a card gets beside those Asya Mail shows, as lines of a file.
 #[derive(Default)]
 struct More {
     lines: String,
@@ -192,7 +192,7 @@ impl More {
 
     /// What is said a second time, where the card has said it once already.
     fn again(&mut self, more: &[ContactMore]) {
-        use my_mail_model::ContactField as Ours;
+        use asya_mail_model::ContactField as Ours;
         for one in more {
             match one.field {
                 Ours::Nickname => self.say("NICKNAME", &one.text),
@@ -387,8 +387,8 @@ impl<M, G> Contacts<M, G> {
 
 impl<M, G> ContactReading<M, G>
 where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     /// The next contacts, in no order; `None` when there are no more. Everybody comes once.
     ///
@@ -450,7 +450,7 @@ where
     }
 }
 
-fn of_file(item: my_mail_dav::Item<Contact>) -> SavedContact {
+fn of_file(item: asya_mail_dav::Item<Contact>) -> SavedContact {
     let mut losses = Vec::new();
     if !item.is_whole() {
         // Lines that are none, or an end that never came.

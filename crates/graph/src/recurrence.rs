@@ -4,7 +4,7 @@
 //! (<https://learn.microsoft.com/graph/api/resources/recurrencepattern> and `recurrencerange`,
 //! read 2026-12-22, which list what each type needs).
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 

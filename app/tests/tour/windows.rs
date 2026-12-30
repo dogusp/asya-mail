@@ -138,8 +138,8 @@ pub(super) fn picture(file: &Path) -> Command {
              $picture = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height; \
              $pen = [System.Drawing.Graphics]::FromImage($picture); \
              $pen.CopyFromScreen($screen.Location, [System.Drawing.Point]::Empty, $screen.Size); \
-             $picture.Save($env:MY_MAIL_PICTURE, [System.Drawing.Imaging.ImageFormat]::Png)",
+             $picture.Save($env:ASYA_MAIL_PICTURE, [System.Drawing.Imaging.ImageFormat]::Png)",
         )
-        .env("MY_MAIL_PICTURE", file);
+        .env("ASYA_MAIL_PICTURE", file);
     command
 }

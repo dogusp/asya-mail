@@ -13,10 +13,10 @@
 use core::pin::Pin;
 use std::sync::OnceLock;
 
+use asya_mail_core::commands::{KeyPlace, Keyboard, place_key};
+use asya_mail_core::{Appearance, Command, ContrastTheme, Density, Event, Rgb};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QColor, QString};
-use my_mail_core::commands::{KeyPlace, Keyboard, place_key};
-use my_mail_core::{Appearance, Command, ContrastTheme, Density, Event, Rgb};
 
 use super::engine_policy::ffi::platform_name;
 use super::hub;
@@ -128,7 +128,7 @@ pub struct SessionRust {
     reduce_motion: bool,
     compositing: bool,
     compact_density: bool,
-    /// my-mail draws its own title bars, not the desktop.
+    /// Asya Mail draws its own title bars, not the desktop.
     own_title_bar: bool,
     text_scale: f64,
     accent: QColor,
@@ -158,8 +158,8 @@ impl Default for SessionRust {
         let view = SessionView::default();
         let accent = Appearance::default().accent;
         Self {
-            app_name: QString::from(my_mail_core::APP_NAME),
-            version: QString::from(my_mail_core::VERSION),
+            app_name: QString::from(asya_mail_core::APP_NAME),
+            version: QString::from(asya_mail_core::VERSION),
             system: QString::from(system::name()),
             status_text: QString::from(view.status_text),
             ready: view.ready,
@@ -218,7 +218,7 @@ fn text_scale() -> f64 {
 impl qobject::Session {
     fn shown_keys(&self, keys: &QString) -> QString {
         if system::is_mac() {
-            QString::from(&my_mail_core::commands::signs(&keys.to_string()))
+            QString::from(&asya_mail_core::commands::signs(&keys.to_string()))
         } else {
             keys.clone()
         }

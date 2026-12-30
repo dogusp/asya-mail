@@ -12,7 +12,7 @@
 //!
 //! [`GraphClient::series_exceptions`] says beforehand which later meetings are affected.
 
-use my_mail_model::address_key;
+use asya_mail_model::address_key;
 use serde::{Deserialize, Serialize};
 
 use super::draft::{EventChanges, EventDraft, Invitee, TransactionId, own_part};

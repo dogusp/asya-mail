@@ -1,6 +1,6 @@
 //! Which key for whom.
 
-use my_mail_store::{KeyAddress, KeyKind, KeyName, KeyRef};
+use asya_mail_store::{KeyAddress, KeyKind, KeyName, KeyRef};
 
 use crate::keys::choose::{Candidate, Chosen, Ours, Person, Standing, choose};
 

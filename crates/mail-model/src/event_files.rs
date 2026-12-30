@@ -1,6 +1,6 @@
 //! The files of an event: those it has, and those the user wants with it or gone from it.
 //!
-//! A file on its way to a server is a **copy** my-mail made when the user chose it: what they chose can be moved or changed before the
+//! A file on its way to a server is a **copy** Asya Mail made when the user chose it: what they chose can be moved or changed before the
 //! event is saved. The copy is known by its name in the store, and by the sum of its bytes, which also tells whether the server has the
 //! file already: so nothing is attached twice when a call has to be made again.
 

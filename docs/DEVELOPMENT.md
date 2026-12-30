@@ -42,27 +42,27 @@ the warning comes true.
 Run from the repository root (`source ~/.cargo/env` first if `cargo` is not on the path).
 
 ```bash
-cargo run -p my-mail                        # run the app; the theme follows the system
-cargo run -p my-mail -- --theme=dark        # or --theme light, --theme system
-MY_MAIL_THEME=light cargo run -p my-mail    # the same through the environment
-cargo run -p my-mail -- --help              # every option
+cargo run -p asya-mail                        # run the app; the theme follows the system
+cargo run -p asya-mail -- --theme=dark        # or --theme light, --theme system
+ASYA_MAIL_THEME=light cargo run -p asya-mail    # the same through the environment
+cargo run -p asya-mail -- --help              # every option
 ```
 
-The command line wins over `MY_MAIL_THEME`; an unknown theme exits with status 64 and a message.
+The command line wins over `ASYA_MAIL_THEME`; an unknown theme exits with status 64 and a message.
 
 Both window systems, on any desktop:
 
 ```bash
-QT_QPA_PLATFORM=wayland cargo run -p my-mail
-QT_QPA_PLATFORM=xcb     cargo run -p my-mail    # X11, or XWayland in a Wayland session
+QT_QPA_PLATFORM=wayland cargo run -p asya-mail
+QT_QPA_PLATFORM=xcb     cargo run -p asya-mail    # X11, or XWayland in a Wayland session
 ```
 
-Logging goes to standard error. `MY_MAIL_DEBUG=1` adds debug lines (every status the window
+Logging goes to standard error. `ASYA_MAIL_DEBUG=1` adds debug lines (every status the window
 shows, the shutdown steps). When standard error is not a terminal, Qt sends its own warnings to
 the journal instead; `QT_FORCE_STDERR_LOGGING=1` keeps them on standard error:
 
 ```bash
-MY_MAIL_DEBUG=1 QT_FORCE_STDERR_LOGGING=1 cargo run -p my-mail 2> my-mail.log
+ASYA_MAIL_DEBUG=1 QT_FORCE_STDERR_LOGGING=1 cargo run -p asya-mail 2> asya-mail.log
 ```
 
 ## Platform theme and appearance
@@ -141,19 +141,19 @@ push. `cargo test --workspace` runs everything, headless (no display is needed):
 | `app` unit tests in `src/bridge/mail_page.rs`, `mail_body.rs` | the message view's rules without an engine: one address for each load, answered once; parts and pictures only for the page that may have them; when a page counts as shown, crashes, trying again, which links are reported |
 | `app/tests/mail_view.rs` | the message view in the real Qt WebEngine, in its sandbox, without a display on Linux: the hostile messages of `crates/sanitize` and `mail_view_hostile.txt`, sanitised and as they are, against a server that must see no connection and a file nobody may open; allowed pictures; links, keys, the wheel, find, copy, PDF; the page's process killed. Needs unprivileged user namespaces: in a container, one whose seccomp and AppArmor rules allow them |
 | `app/tests/small_screen.rs` | the first window on a screen of 1280 × 800 pixels at 100, 150 and 200 %: no larger than the screen, even where that is less than its smallest size. On X11; skipped on Wayland, which tells nobody how large another program's window is |
-| `app/tests/many_views.rs` | twelve message views that end and begin while others are drawn, on KWin's virtual display with the computer's graphics card: the interface must not freeze (ARCHITECTURE §7.2). `MY_MAIL_MANY_VIEWS_GPU=1` shows the freeze with NVIDIA's driver. Skipped without `kwin_wayland` |
-| `app/tests/read_aloud.rs` | what a screen reader gets of HTML messages (AT-SPI): their words in order, every view of a conversation, the links by name with the keyboard, nothing that was taken out. `MY_MAIL_DESK=wayland` for Wayland. Skipped without `at-spi2-core` or a display |
+| `app/tests/many_views.rs` | twelve message views that end and begin while others are drawn, on KWin's virtual display with the computer's graphics card: the interface must not freeze (ARCHITECTURE §7.2). `ASYA_MAIL_MANY_VIEWS_GPU=1` shows the freeze with NVIDIA's driver. Skipped without `kwin_wayland` |
+| `app/tests/read_aloud.rs` | what a screen reader gets of HTML messages (AT-SPI): their words in order, every view of a conversation, the links by name with the keyboard, nothing that was taken out. `ASYA_MAIL_DESK=wayland` for Wayland. Skipped without `at-spi2-core` or a display |
 | `crates/search` | the search box's language (any text reads, and reads the same when written again), dates, folding of letters in many scripts, highlighting; `tests/searching.rs`: the index on a real SQLite with the store's safety settings, every filter, and that what is found is what is marked; `tests/kql.rs`: the server's query, and that nothing typed becomes syntax |
 | `app` unit tests | the command line, the event dispatcher, the bridge's view of the core's status |
 | `app/tests/qml.rs` | `qmltestrunner` on `app/qml/tests/` with `QT_QPA_PLATFORM=offscreen`, and `qmllint` on the module. **Any QML warning fails it.** The main window's views run against stand-ins of objects the bridge does not have yet; `the_main_window_s_contract_is_kept` keeps those the same as ARCHITECTURE §9.3. `tst_MessageList` scrolls and jumps in 100 000 rows, with a bound on the time and on the rows alive |
 | `app/tests/accounts.rs`, `app/tests/mail.rs` | the built binary (with the `test-endpoints` feature) end to end, typed on with the keyboard only (XTEST) on an X server of its own (`Xvfb`, or a rootful `Xwayland` inside `kwin_wayland --virtual`): `gnome-keyring-daemon` and fake `OpenURI` (it plays the browser) and `NetworkMonitor` portals on a private `dbus-daemon`, a fake identity platform and Microsoft Graph with a mailbox, `XDG_DATA_HOME` and `HOME` in the test's folder. **Accounts:** a full sign-in from first start (the portal gets `x11:<window>`), adding the same account again, Cancel (the loopback listener closes), a locked keyring then Continue, Delete then Undo, Delete then the toast's time running out (the row and the keyring item are deleted), and a restart keeping the list and its order. **Mail:** the first load, a conversation opened and closed, the end of the list, a change on the server, the filter, Focused and Other, another folder; offline and back, a refused sign-in signed in again from the list, removal and Undo, a restart without a network that shows the stored mail at once; an account added from the folder pane. Both follow the app's debug log (`sign-in shown`, `accounts shown`, `list shown`, `focus moved`, …) and read the keyring and the database directly |
-| `app/tests/settings.rs` | the settings on the same desk with the keyboard only: what is changed is there after a restart, automatic replies, `mailto:` links. **Rules** against a fake Microsoft that keeps them: made, changed, switched off, deleted and brought back, one made elsewhere shown, a change that Microsoft refuses; the same page in the smallest window, and while the window changes (X11). Set `MY_MAIL_DESK=wayland` for Wayland. |
+| `app/tests/settings.rs` | the settings on the same desk with the keyboard only: what is changed is there after a restart, automatic replies, `mailto:` links. **Rules** against a fake Microsoft that keeps them: made, changed, switched off, deleted and brought back, one made elsewhere shown, a change that Microsoft refuses; the same page in the smallest window, and while the window changes (X11). Set `ASYA_MAIL_DESK=wayland` for Wayland. |
 | `app/tests/mail_server.rs` | an account at a mail server (IMAP and SMTP behind TLS on this computer) added by hand with the keyboard only, its folders named; old mail from an `.mbox` and from a folder of `.eml` brought in, paused, gone on with after a restart, and taken out again; an invitation by mail from somebody marked "Always encrypt", whose answer goes only after "Send anyway". |
-| `app/tests/labels.rs` | labels in place of categories (DESIGN §3.35, §3.36) with the keyboard only: their rows in the folder list, a label's own list, moving to one and taking it off with Undo, a new one inside another, which of them the folder list shows, and the smallest window. The mailbox is written into the store first and nobody is signed in, so no server is part of it. Set `MY_MAIL_DESK=wayland` for Wayland. |
-| `app/tests/narrow.rs` | the smallest window (500×560, DESIGN §3.44) with the keyboard only, on a screen of that size: list, folders, message, reply, menus, pickers, search and its results, agenda and every page of the settings, each with its way back; the same with the largest text, and the panes side by side again in a wider window (X11). `MY_MAIL_PICTURES=<folder>` leaves a picture of each step to look at. Set `MY_MAIL_DESK=wayland` for Wayland. |
-| `app/tests/writing.rs` | writing and sending on the same desk, with files on the fake Graph (single requests, upload sessions) and the fake `FileChooser`. **A mail:** saved, closed, opened again from Drafts, sent once, undone, Asya Mail quitting meanwhile. **Whom it goes to:** suggestions, chips that are walked, changed and taken out, a blind copy, Send without anybody and without a subject. **In the pane:** a reply taken back or thrown away comes back there, a reply to all. **After a crash** a mail and a reply are open again and are finished. **Files:** the question about a file that is spoken of, a large upload, changed and deleted on the disk after they were chosen, taken out, refused, too large, a picture in the text, a forward with its files. **The Outbox:** offline and back, refused and tried again, a lost answer, deleted and brought back. **Windows:** two at once, a reply moved to its own, half-typed recipients. **Waiting:** Send, Close, quitting and a crash while a file is being copied (a file lease holds it up). **Another device** changes the draft. **Signatures** by account and kind. **The pointer:** controls are found by their accessible names (AT-SPI, `at-spi2-core`). **Aloud:** what a screen reader hears of files, links, signatures, what is on in the formatting bar, and a draft that cannot be kept. `MY_MAIL_DESK=wayland` runs the keyboard tests on native Wayland (`KWin` takes the keys through its fake input; and the clicks; every window stands in the corner there, for a client does not know its place), `MY_MAIL_THEME=dark` in dark. One test takes minutes and is `#[ignore]`d: `-- --ignored nobody_knows` |
+| `app/tests/labels.rs` | labels in place of categories (DESIGN §3.35, §3.36) with the keyboard only: their rows in the folder list, a label's own list, moving to one and taking it off with Undo, a new one inside another, which of them the folder list shows, and the smallest window. The mailbox is written into the store first and nobody is signed in, so no server is part of it. Set `ASYA_MAIL_DESK=wayland` for Wayland. |
+| `app/tests/narrow.rs` | the smallest window (500×560, DESIGN §3.44) with the keyboard only, on a screen of that size: list, folders, message, reply, menus, pickers, search and its results, agenda and every page of the settings, each with its way back; the same with the largest text, and the panes side by side again in a wider window (X11). `ASYA_MAIL_PICTURES=<folder>` leaves a picture of each step to look at. Set `ASYA_MAIL_DESK=wayland` for Wayland. |
+| `app/tests/writing.rs` | writing and sending on the same desk, with files on the fake Graph (single requests, upload sessions) and the fake `FileChooser`. **A mail:** saved, closed, opened again from Drafts, sent once, undone, Asya Mail quitting meanwhile. **Whom it goes to:** suggestions, chips that are walked, changed and taken out, a blind copy, Send without anybody and without a subject. **In the pane:** a reply taken back or thrown away comes back there, a reply to all. **After a crash** a mail and a reply are open again and are finished. **Files:** the question about a file that is spoken of, a large upload, changed and deleted on the disk after they were chosen, taken out, refused, too large, a picture in the text, a forward with its files. **The Outbox:** offline and back, refused and tried again, a lost answer, deleted and brought back. **Windows:** two at once, a reply moved to its own, half-typed recipients. **Waiting:** Send, Close, quitting and a crash while a file is being copied (a file lease holds it up). **Another device** changes the draft. **Signatures** by account and kind. **The pointer:** controls are found by their accessible names (AT-SPI, `at-spi2-core`). **Aloud:** what a screen reader hears of files, links, signatures, what is on in the formatting bar, and a draft that cannot be kept. `ASYA_MAIL_DESK=wayland` runs the keyboard tests on native Wayland (`KWin` takes the keys through its fake input; and the clicks; every window stands in the corner there, for a client does not know its place), `ASYA_MAIL_THEME=dark` in dark. One test takes minutes and is `#[ignore]`d: `-- --ignored nobody_knows` |
 | `app/tests/showcase.rs` | nothing: it takes the pictures of `docs/pictures` with a made-up mailbox, light and dark, when asked for (`--ignored`). Take them anew when the look changes. |
-| `app/tests/sealed.rs` | signed and encrypted mail with the real helper (`my-mail-seal`) and the keyboard only: a key is made, an encrypted message opens, and nothing of either is readable on the disk or in the log. **Writing:** nobody's key and "Send without encryption", the offer, "Always encrypt to these people", a crash, and a mail that nobody knew how to send when Asya Mail ended (the keyring is stopped meanwhile). |
+| `app/tests/sealed.rs` | signed and encrypted mail with the real helper (`asya-mail-seal`) and the keyboard only: a key is made, an encrypted message opens, and nothing of either is readable on the disk or in the log. **Writing:** nobody's key and "Send without encryption", the offer, "Always encrypt to these people", a crash, and a mail that nobody knew how to send when Asya Mail ended (the keyring is stopped meanwhile). |
 | `app/tests/daily.rs` | the same way, with a calendar on the fake Graph and a fake `org.freedesktop.Notifications` on the private bus: the next-meeting card, the agenda with the keyboard, "Join" through the portal and when it fails, a notification clicked (the window is raised, the message opened), its "Archive" and "Mark as read", none for a list that is looked at, and both switches of Settings → Notifications |
 | `app/tests/app.rs` | the built binary, offscreen: it opens without a single Qt or QML warning, shows the core's status, and exits 0 on `SIGTERM` and `SIGINT` (also during start-up and twice); `--help`, `--version`, bad `--theme`, Qt's own options, output to a full device, a core that cannot start |
 
@@ -164,11 +164,11 @@ replayed first on every later run; those files are committed. The tests also use
 `prlimit` (util-linux), which every Linux system has.
 
 **No test reaches a real server.** The `test-endpoints` feature, which every crate that makes
-requests turns on for its tests, builds a guard into Asya Mail's clients (`my_mail_auth::guard`): a
+requests turns on for its tests, builds a guard into Asya Mail's clients (`asya_mail_auth::guard`): a
 request to anything but this computer (or a name under `.invalid`, which no server can have) ends the
-process with status 101 and says which host was asked, unless `MY_MAIL_LIVE=1`. The tests' own HTTP clients call it too. `crates/core/tests/guard.rs` fails
-when a crate's tests are built without it or a file sends requests around it. A `target/debug/my-mail`
-left by `cargo test` therefore refuses to sign in to Microsoft; `cargo run -p my-mail` builds the one
+process with status 101 and says which host was asked, unless `ASYA_MAIL_LIVE=1`. The tests' own HTTP clients call it too. `crates/core/tests/guard.rs` fails
+when a crate's tests are built without it or a file sends requests around it. A `target/debug/asya-mail`
+left by `cargo test` therefore refuses to sign in to Microsoft; `cargo run -p asya-mail` builds the one
 that does.
 
 The end-to-end tests of the app (`app/tests/desk/mod.rs`) make a new folder for every test
@@ -201,12 +201,12 @@ The fixtures of `crates/compose/tests/corpus` come from a real `QTextDocument`:
 `crates/compose/tests/corpus/qtextdocument.py` (needs PySide6, `python3-pyside6` on Fedora) writes them
 and says how to renew them when Qt changes. The tests only read them.
 
-The message list's benchmark is not part of `cargo test` either: `cargo bench -p my-mail-store
+The message list's benchmark is not part of `cargo test` either: `cargo bench -p asya-mail-store
 --bench list` writes 170 050 synthetic messages (an Inbox of 100 000) and prints the median, 95th
 percentile and slowest time of counts, windows, scrolling the whole Inbox, jumps, the folder
 pane's counts and removing the account (ARCHITECTURE §6 has the numbers).
 
-The QML tests run against the real `MyMail` module with a stand-in for the Rust `Session`
+The QML tests run against the real `AsyaMail` module with a stand-in for the Rust `Session`
 (`app/qml/tests/mock/Session.qml`); a test checks that the stand-in has exactly the real one's
 properties and signals. `qmltestrunner` and `qmllint` are found through
 `qmake6 -query QT_INSTALL_BINS`.
@@ -214,10 +214,10 @@ properties and signals. `qmltestrunner` and `qmllint` are found through
 To see the QML test log (including every measured text contrast ratio):
 
 ```bash
-cargo test -p my-mail --test qml -- --nocapture
+cargo test -p asya-mail --test qml -- --nocapture
 ```
 
-To run one QML test file by hand, after a `cargo test -p my-mail --test qml` has built the import
+To run one QML test file by hand, after a `cargo test -p asya-mail --test qml` has built the import
 tree:
 
 ```bash
@@ -229,7 +229,7 @@ QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 \
 ## Live tests
 
 Live tests talk to the real Microsoft identity platform and Microsoft Graph. They are
-`#[ignore]`d, run only with `MY_MAIL_LIVE=1`, and never run in public CI (the `testing` skill).
+`#[ignore]`d, run only with `ASYA_MAIL_LIVE=1`, and never run in public CI (the `testing` skill).
 They use the **test accounts only**: a Microsoft 365 work mailbox and an Outlook.com personal one,
 created for testing. A provider feature is done only after its live test passed here.
 
@@ -237,15 +237,15 @@ created for testing. A provider feature is done only after its live test passed 
 registration and keeps its refresh token in your keyring as a *live-test credential*:
 
 ```bash
-cargo run -p my-mail-auth --example live-sign-in -- work
-cargo run -p my-mail-auth --example live-sign-in -- personal
+cargo run -p asya-mail-auth --example live-sign-in -- work
+cargo run -p asya-mail-auth --example live-sign-in -- personal
 ```
 
 It opens Microsoft's sign-in page through the OpenURI portal (or prints the address to open
 yourself), waits until the browser comes back (Ctrl+C stops it), refuses a personal account for
 `work` and a work account for `personal`, and stores the token as "Asya Mail live test: work" (or
 `personal`). A slot holds one credential: signing it in again replaces what it held. Those items carry their own attributes (`xdg:schema` =
-`io.github.dogusp.my-mail.LiveTestCredential`, `purpose` = `live-test`, `slot` = `work` or
+`io.github.dogusp.asya-mail.LiveTestCredential`, `purpose` = `live-test`, `slot` = `work` or
 `personal`), which never match a real account's, so the app never picks up a test account and the
 tests never pick up a real one. The credentials stay valid as long as the tests run now and then:
 each run saves the refresh token Microsoft rotates. After about 90 days unused, or when Microsoft
@@ -255,13 +255,13 @@ asks for it, run `live-sign-in` again. To remove one, delete its item in your pa
 **2. Run them.**
 
 ```bash
-MY_MAIL_LIVE=1 cargo test --workspace -- --ignored
-MY_MAIL_LIVE=1 cargo test -p my-mail-auth --test live -- --ignored    # sign-in only
-MY_MAIL_LIVE=1 cargo test -p my-mail-core --lib live -- --ignored      # the core's accounts only
-MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live -- --ignored    # Microsoft Graph: folders and lists
-MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live_reading -- --ignored    # bodies, attachments, meetings
-MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live_search -- --ignored     # the server's search
-MY_MAIL_LIVE=1 cargo test -p my-mail-sync --test live -- --ignored     # the sync engine only
+ASYA_MAIL_LIVE=1 cargo test --workspace -- --ignored
+ASYA_MAIL_LIVE=1 cargo test -p asya-mail-auth --test live -- --ignored    # sign-in only
+ASYA_MAIL_LIVE=1 cargo test -p asya-mail-core --lib live -- --ignored      # the core's accounts only
+ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live -- --ignored    # Microsoft Graph: folders and lists
+ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live_reading -- --ignored    # bodies, attachments, meetings
+ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live_search -- --ignored     # the server's search
+ASYA_MAIL_LIVE=1 cargo test -p asya-mail-sync --test live -- --ignored     # the sync engine only
 ```
 
 | Test | Needs | Checks |
@@ -271,7 +271,7 @@ MY_MAIL_LIVE=1 cargo test -p my-mail-sync --test live -- --ignored     # the syn
 | `live_refresh_work`, `live_refresh_personal` | `live-sign-in work` / `personal` | the refresh, the access token on Graph (`/me`), the cached token reused, the rotated refresh token saved back, and the *old* refresh token still accepted after the rotation (what keeps an account signed in when a save fails) |
 | `live_core_refresh_work`, `live_core_refresh_personal` | `live-sign-in work` / `personal` | the core's account manager over a temporary database holding the slot's account: its token service refreshes once for four callers, the token works on Graph (`/me`), and the rotated refresh token is saved back to the slot |
 | `live_core_a_refused_refresh_token_needs_a_new_sign_in` | the internet | Microsoft's real refusal of an unknown refresh token marks the account "needs sign-in again" and the list says so |
-| `live_folders_work`, `live_folders_personal` | `live-sign-in work` / `personal` | every documented well-known folder asked for (the ones a mail client needs must exist; the others are reported); a whole folder round whose every folder's parent is the root or another folder of the round; a folder the test makes two levels under the Inbox (and a hidden one) reaching the next rounds with the right parents, its deletion reaching them too; a made-up delta token read as "delta expired". Leftovers of a crashed run (folders named `my-mail live test …` under the Inbox) are deleted first |
+| `live_folders_work`, `live_folders_personal` | `live-sign-in work` / `personal` | every documented well-known folder asked for (the ones a mail client needs must exist; the others are reported); a whole folder round whose every folder's parent is the root or another folder of the round; a folder the test makes two levels under the Inbox (and a hidden one) reaching the next rounds with the right parents, its deletion reaching them too; a made-up delta token read as "delta expired". Leftovers of a crashed run (folders named `asya-mail live test …` under the Inbox) are deleted first |
 | `live_messages_work`, `live_messages_personal` | `live-sign-in work` / `personal` | the Inbox's first page (every field present, newest first); a draft the test makes read through a whole round of Drafts (subject, draft, recipient, no sent time), a flag set elsewhere arriving in the next round, the draft's deletion arriving as a removal, then the draft deleted for good; a made-up delta token read as "delta expired". Leftover test drafts are deleted first |
 | `live_reading_work`, `live_reading_personal` | `live-sign-in work` / `personal` | a draft the test makes, with a file, an inline picture and an attached message: its body, Reply-To and Bcc, the list with the picture's content id, the attached message read in place, the file's exact bytes, the limit, the whole message as MIME; then the draft deleted for good and read as gone |
 | `live_search_work`, `live_search_personal` | `live-sign-in work` / `personal` | a draft the test makes is found by a word of its text, the start of it, in its folder, by its recipient, by size and by having no file, in the KQL Asya Mail writes; then it is deleted for good. Leftover test drafts are deleted first. Not run yet |
@@ -280,7 +280,7 @@ MY_MAIL_LIVE=1 cargo test -p my-mail-sync --test live -- --ignored     # the syn
 | `a_work_mailbox_is_synced`, `a_personal_mailbox_is_synced` | `live-sign-in work` / `personal` | the sync engine reads the whole test mailbox into a temporary store (every well-known role once, every shown folder complete), then a folder with a subfolder and a draft that the test makes, flags, moves and deletes for good reach the store. Leftovers of a crashed run are deleted first |
 
 A test whose credential is missing fails with "no work live-test credential: run `cargo run -p
-my-mail-auth --example live-sign-in -- work` first". Nothing the live tests or `live-sign-in` print
+asya-mail-auth --example live-sign-in -- work` first". Nothing the live tests or `live-sign-in` print
 names an account or holds a token; no account detail is ever written to a file in the repository.
 
 ## CI
@@ -294,9 +294,9 @@ A newer push cancels the run it supersedes. CI must be green; a red CI is fixed 
 | Format, licences and advisories | Ubuntu 24.04 | `cargo fmt --all --check`; `cargo deny check` (cargo-deny 0.22.3, checksum-verified); `packaging/flatpak/update-cargo-sources.sh --check`; `packaging/openssl/test-check.sh` |
 | What we carry of others | Ubuntu 24.04, weekly and by hand only | `packaging/openssl/check.sh`: red when OpenSSL published a newer version of the series we ship, or when that series nears its end; `crates/discover/table/update.sh --check`: the table of mail servers is what Thunderbird published at the commit it names; `crates/trust/roots/update.sh --check` and `--newer`: the roots trusted for mail are the ones Mozilla published, and it has no newer list |
 | Clippy | a `fedora:45` container (Qt 6.12, as on the development machine) | the packages from "Tools", then `cargo clippy --workspace --all-targets --locked -- -D warnings` |
-| Tests | the same container, beside Clippy | the packages from "Tools" plus Xvfb, a system bus, then `xvfb-run -a cargo test --workspace --locked --no-fail-fast`; then `packaging/check-release-binary.sh --test-build target/debug/my-mail`, which must find every test hook of its list there (see "Flatpak", "The release binary has no test hooks") |
-| Encryption | the same container | builds our own OpenSSL (`packaging/openssl`, checksum-verified) and runs the tests of `my-mail-cms-envelope`, `my-mail-openssl-cms` and `my-mail-seal` on it, then clippy and the tests of the helper program `my-mail-seal` (`packaging/openssl/helper.sh`): Fedora's, which Clippy and Tests build against, is not the one that ships |
-| Flatpak | Flathub's `flatpak-github-actions` image (freedesktop 26.08) | validates the desktop file and the AppStream metadata, builds the Flatpak (reusing the builder cache of earlier runs, except for a tag: a release is built from scratch), uploads the bundle (`my-mail-x86_64.flatpak`, kept 90 days), then checks the built binary and the one inside the bundle for test hooks |
+| Tests | the same container, beside Clippy | the packages from "Tools" plus Xvfb, a system bus, then `xvfb-run -a cargo test --workspace --locked --no-fail-fast`; then `packaging/check-release-binary.sh --test-build target/debug/asya-mail`, which must find every test hook of its list there (see "Flatpak", "The release binary has no test hooks") |
+| Encryption | the same container | builds our own OpenSSL (`packaging/openssl`, checksum-verified) and runs the tests of `asya-mail-cms-envelope`, `asya-mail-openssl-cms` and `asya-mail-seal` on it, then clippy and the tests of the helper program `asya-mail-seal` (`packaging/openssl/helper.sh`): Fedora's, which Clippy and Tests build against, is not the one that ships |
+| Flatpak | Flathub's `flatpak-github-actions` image (freedesktop 26.08) | validates the desktop file and the AppStream metadata, builds the Flatpak (reusing the builder cache of earlier runs, except for a tag: a release is built from scratch), uploads the bundle (`asya-mail-x86_64.flatpak`, kept 90 days), then checks the built binary and the one inside the bundle for test hooks |
 
 The tests run as an unprivileged user in the container, not as root: `prlimit --nproc` does nothing
 for root, so the "no threads left" tests would fail there. They run under Xvfb because the live X11
@@ -361,7 +361,7 @@ Building is not running, so it also starts the app on those machines' real deskt
 system's browser at the tests' stand-in for Microsoft, opening a formatted message, closing. What the app shows is read
 through UI Automation on Windows and the accessibility API on macOS, and pictures are kept with the logs. The same test then runs on the installed
 packages (see "Packages"). It uses the user's real folders and credential store there, so it runs only with
-`MY_MAIL_THROWAWAY_MACHINE=yes`; on Linux it is an ordinary test with folders of its own.
+`ASYA_MAIL_THROWAWAY_MACHINE=yes`; on Linux it is an ordinary test with folders of its own.
 
 There it also tries what only that system has (`app/tests/tour/{windows,macos}_own.rs`): on Windows the maximised and the snapped
 window against the screen's room, what the title bar answers to the system, a contrast theme switched on and off, and the icon's
@@ -379,7 +379,7 @@ A new crate has to be added to one of its groups; its first step says when one i
 
 ## Flatpak
 
-The package is `packaging/flatpak/io.github.dogusp.my-mail.yml` (ARCHITECTURE §10), with the
+The package is `packaging/flatpak/io.github.dogusp.asya-mail.yml` (ARCHITECTURE §10), with the
 desktop file, the AppStream metadata and the icon next to it. Install the tools once:
 
 ```bash
@@ -406,14 +406,14 @@ Build, install and run it:
 
 ```bash
 flatpak-builder --user --install --install-deps-from=flathub --force-clean \
-  --state-dir ~/.cache/my-mail-flatpak/state ~/.cache/my-mail-flatpak/build \
-  packaging/flatpak/io.github.dogusp.my-mail.yml
-flatpak run io.github.dogusp.my-mail
+  --state-dir ~/.cache/asya-mail-flatpak/state ~/.cache/asya-mail-flatpak/build \
+  packaging/flatpak/io.github.dogusp.asya-mail.yml
+flatpak run io.github.dogusp.asya-mail
 ```
 
 `flatpak run` does not pass signals on to the sandbox: `timeout 10 flatpak run …` ends the
 sandbox's launcher and leaves the window open. To see the clean shutdown, signal the app
-itself: `pkill -TERM -x my-mail`. On X11 inside a Wayland session the sandbox has no X11 socket
+itself: `pkill -TERM -x asya-mail`. On X11 inside a Wayland session the sandbox has no X11 socket
 (`fallback-x11`); to try X11 there, add `--socket=x11 --env=QT_QPA_PLATFORM=xcb` to `flatpak run`.
 
 The build is offline: Cargo gets every crate from `packaging/flatpak/cargo-sources.json`, generated
@@ -437,12 +437,12 @@ and connection): `Cargo.lock` already has every crate's checksum. To update thos
 **The release binary has no test hooks.** Test builds of the app are built with the
 `test-endpoints` feature, which the app's own dev-dependencies turn on, so every `cargo test` and
 `cargo build --all-targets` binary has it. Such a binary reads test-only settings from the
-environment (`MY_MAIL_TEST_IDENTITY_PLATFORM`, a fake identity platform, sign-in address and
-Microsoft Graph; `MY_MAIL_TEST_PICTURE_SERVER`, a server for remote pictures; `MY_MAIL_TEST_GOOGLE` and `MY_MAIL_TEST_DAV`, made-up Google and
-`CardDAV` servers; `MY_MAIL_TEST_SYSTEM`, the system whose windows it draws), and a
-release must never ship one. `cargo build --release -p my-mail`, which the manifest runs, does not
+environment (`ASYA_MAIL_TEST_IDENTITY_PLATFORM`, a fake identity platform, sign-in address and
+Microsoft Graph; `ASYA_MAIL_TEST_PICTURE_SERVER`, a server for remote pictures; `ASYA_MAIL_TEST_GOOGLE` and `ASYA_MAIL_TEST_DAV`, made-up Google and
+`CardDAV` servers; `ASYA_MAIL_TEST_SYSTEM`, the system whose windows it draws), and a
+release must never ship one. `cargo build --release -p asya-mail`, which the manifest runs, does not
 enable the feature, and `packaging/check-release-binary.sh` proves it on the binary itself: it exits
-0 when the binary is clean, 1 when it contains a test hook or the wrong OpenSSL (`my-mail-seal` has ours, nothing else has any) or is a
+0 when the binary is clean, 1 when it contains a test hook or the wrong OpenSSL (`asya-mail-seal` has ours, nothing else has any) or is a
 helper for Windows that needs the libraries of Microsoft's compiler, and 2 when the path is missing, empty,
 unreadable or no program of Linux, Windows or macOS, so a wrong path never passes. With `--test-build` it is asked the
 opposite, about a test build: 0 when every hook of its `FORBIDDEN` list is in the binary, 1 when one is
@@ -450,29 +450,29 @@ missing, 2 as before. It runs in these places:
 
 - in the manifest, on the three programs before they are installed: a test build fails the
   Flatpak build;
-- in CI's Flatpak job, on the build directory's `files/bin/my-mail` and on the binary inside the
+- in CI's Flatpak job, on the build directory's `files/bin/asya-mail` and on the binary inside the
   bundle (installed with `--no-deps` into a throwaway `FLATPAK_USER_DIR`), the very bundle the
   release workflow attaches; the release is drafted only after that job passed;
 - in the scripts of the other packages, on the programs built and on those inside the finished package ("Packages");
-- in CI's tests job, with `--test-build` on `target/debug/my-mail`, where it must return 0: if a hook is
+- in CI's tests job, with `--test-build` on `target/debug/asya-mail`, where it must return 0: if a hook is
   renamed without updating the `FORBIDDEN` list, this turns CI red. (The first form would not notice: it
   refuses a test build for any one hook.)
 
 A new test-only environment variable is added to `FORBIDDEN` in the same commit. To check by hand:
 
 ```bash
-cargo build -p my-mail --release
-packaging/check-release-binary.sh target/release/my-mail              # "has no test hooks", status 0
-cargo test -p my-mail --no-run
-packaging/check-release-binary.sh --test-build target/debug/my-mail   # "has every test hook of the list", status 0
-packaging/check-release-binary.sh target/debug/my-mail                # "contains the test hook", status 1
+cargo build -p asya-mail --release
+packaging/check-release-binary.sh target/release/asya-mail              # "has no test hooks", status 0
+cargo test -p asya-mail --no-run
+packaging/check-release-binary.sh --test-build target/debug/asya-mail   # "has every test hook of the list", status 0
+packaging/check-release-binary.sh target/debug/asya-mail                # "contains the test hook", status 1
 ```
 
 Validate the metadata after editing it:
 
 ```bash
-desktop-file-validate packaging/flatpak/io.github.dogusp.my-mail.desktop
-appstreamcli validate --explain packaging/flatpak/io.github.dogusp.my-mail.metainfo.xml
+desktop-file-validate packaging/flatpak/io.github.dogusp.asya-mail.desktop
+appstreamcli validate --explain packaging/flatpak/io.github.dogusp.asya-mail.metainfo.xml
 ```
 
 **Permissions** (`finish-args`), the narrowest that work, each with its reason in the manifest:
@@ -492,18 +492,18 @@ repository that `flatpak-builder --repo=…` wrote:
 ```bash
 flatpak install --user flathub org.flatpak.Builder
 flatpak run --command=flatpak-builder-lint --filesystem="$PWD" org.flatpak.Builder \
-  manifest packaging/flatpak/io.github.dogusp.my-mail.yml
+  manifest packaging/flatpak/io.github.dogusp.asya-mail.yml
 ```
 
 On 2026-12-23 it refuses one thing that is still to do: the metadata has no screenshots. The app id
-names the repository, as Flathub asks of an id under `io.github.`: `io.github.dogusp.my-mail` stands for
+names the repository, as Flathub asks of an id under `io.github.`: `io.github.dogusp.asya-mail` stands for
 `github.com/dogusp/asya-mail` (with four parts, the linter's `get_proj_url` takes the last one as it is, so
-`my_mail` would not be found). An id cannot be changed after the submission. A D-Bus object path cannot
-hold a `-`: ours is `/io/github/dogusp/my_mail`, as the Desktop Entry specification writes it.
+`asya_mail` would not be found). An id cannot be changed after the submission. A D-Bus object path cannot
+hold a `-`: ours is `/io/github/dogusp/asya_mail`, as the Desktop Entry specification writes it.
 
 The metadata's licence is `GPL-3.0-or-later AND Ubuntu-font-1.0`: the binary contains the Ubuntu
-Sans fonts. Both licence texts are installed under `/app/share/licenses/io.github.dogusp.my-mail/`:
-`UBUNTU-FONT-LICENCE.txt`, and `my-mail/LICENSE`, which flatpak-builder installs by itself.
+Sans fonts. Both licence texts are installed under `/app/share/licenses/io.github.dogusp.asya-mail/`:
+`UBUNTU-FONT-LICENCE.txt`, and `asya-mail/LICENSE`, which flatpak-builder installs by itself.
 
 ## Packages
 
@@ -512,7 +512,7 @@ tried by scripts, here and in `release.yml` (which takes those for Windows and m
 
 | Package | Its Qt | For | Folder |
 | --- | --- | --- | --- |
-| `.deb` | Qt's own build, in `/opt/my-mail` | Debian 12 and 13, Ubuntu 24.04 and 26.04 | `packaging/deb` |
+| `.deb` | Qt's own build, in `/opt/asya-mail` | Debian 12 and 13, Ubuntu 24.04 and 26.04 | `packaging/deb` |
 | AppImage | the same | other distributions with glibc 2.34 or newer | `packaging/appimage` |
 | `.rpm` | the distribution's | Fedora 45 and later | `packaging/rpm` |
 
@@ -523,11 +523,11 @@ packaging/test-packages.sh target/packages           # each on clean systems, in
 packaging/collect-sources.sh target/packages         # the source of what they carry (about 1 GB)
 packaging/tests/work-folder.sh                       # after a change to work-folder.sh: no other folder is touched
 packaging/tests/signatures.sh                        # after a change to check-signatures.sh: what it refuses
-packaging/tests/flatpak.sh my-mail.flatpak target/packages   # a Flatpak bundle, with the test programs of --test-build
+packaging/tests/flatpak.sh asya-mail.flatpak target/packages   # a Flatpak bundle, with the test programs of --test-build
 ```
 
 `--work <folder>` takes another folder than `target/packages`. It has to be new, empty or made by the script before (a
-marker file, `.my-mail-packages`, says so); any other is refused, for the script empties parts of it.
+marker file, `.asya-mail-packages`, says so); any other is refused, for the script empties parts of it.
 
 Only `podman` or `docker` is needed. One step fetches (`packaging/fetch.sh`, everything against a checksum); the others run without
 network. A commit is built, never the working tree. The images are pinned by digest,
@@ -549,26 +549,26 @@ installs, starts and removes them on clean ones of GitHub; they are artifacts of
 
 ```bash
 packaging/windows/build.sh --test-build target/package   # in Git's bash, or packaging/macos/build.sh on a Mac
-MY_MAIL_THROWAWAY_MACHINE=yes packaging/windows/test.sh target/package target/installed   # deletes my-mail's data there
+ASYA_MAIL_THROWAWAY_MACHINE=yes packaging/windows/test.sh target/package target/installed   # deletes asya-mail's data there
 packaging/icons.py                                       # after a change to the drawing of the icon
 ```
 
 Neither is signed with a certificate (CLAUDE.md, 2026-12-23). The bundle for macOS is signed "ad hoc", because Apple silicon starts
 nothing without a signature. Removing Asya Mail on Windows keeps the mail; the uninstaller asks whether it should go too
-(`/REMOVEMAIL` when silent), and then Asya Mail itself removes the sign-ins and its own files (`my-mail.exe --remove-everything`). Installer and
-uninstaller touch only what an installed Asya Mail wrote (`my-mail.files`): a folder with other files is refused, and files that others put
+(`/REMOVEMAIL` when silent), and then Asya Mail itself removes the sign-ins and its own files (`asya-mail.exe --remove-everything`). Installer and
+uninstaller touch only what an installed Asya Mail wrote (`asya-mail.files`): a folder with other files is refused, and files that others put
 beside ours stay. A damaged Asya Mail, even one without that list, is mended by installing over it, and then nothing unknown is deleted; without the list
-both Windows' entry for it and `my-mail.exe` have to say that it is there. On macOS
+both Windows' entry for it and `asya-mail.exe` have to say that it is there. On macOS
 removing is putting the app in the bin, and the mail stays.
 
 `--remove-everything` touches a folder only when the database in it has Asya Mail's mark. After a crash the mark can be in the database's log alone
 (`mail.db-wal`); SQLite then says from a copy of both what is so, and the folder stays as it was, whosever it is (`crates/store/src/mark.rs`). It
 goes by the names things are made with: whoever makes a file or folder in one of Asya Mail's folders names it with
-`my_mail_system::ours!` and takes its path from that name; a test in `app/src/uninstall.rs` fails for one that asks where a folder is and isn't
+`asya_mail_system::ours!` and takes its path from that name; a test in `app/src/uninstall.rs` fails for one that asks where a folder is and isn't
 known. It ends with 1 when sign-ins are left, with 2 when anything is left in the folder, whosever it is, with 3 for both, and with 4 when Asya Mail runs:
 then nothing was touched, and the uninstaller says so.
 
-**Private keys** (`Kind::Precious`): nobody could bring one back. Before its question the uninstaller asks `my-mail.exe --has-keys`: 0 none, 1 there are,
+**Private keys** (`Kind::Precious`): nobody could bring one back. Before its question the uninstaller asks `asya-mail.exe --has-keys`: 0 none, 1 there are,
 2 it could not be found out. Only with 1 the question names them, and only a "Yes" to that question starts `--remove-everything-and-keys`. In every other
 case, also with `/REMOVEMAIL`, `keys/` stays as it is, with the passphrases of its keys in the Credential Manager, and is told of as left behind (2),
 unless it is certain that none of the user's keys is in it.
@@ -579,8 +579,8 @@ Linux is made for, and lays out the program with the parts of Qt it needs: the Q
 is what is left for the system to have. Two tables answer for each of its lines, and the build stops when one is
 missing or too many: `deb/depends.txt` (which Debian package has it) and `appimage/carried.txt` (whether the AppImage carries it).
 
-**Three programs, one folder.** `my-mail-seal` (signed and encrypted mail, with our own OpenSSL, `packaging/openssl`) and `my-mail-pst`
-(Outlook's files) stand beside `my-mail` in every package, for `my_mail_confine::Program::beside_this_one` looks there and nowhere else. The tests put two small programs beside them
+**Three programs, one folder.** `asya-mail-seal` (signed and encrypted mail, with our own OpenSSL, `packaging/openssl`) and `asya-mail-pst`
+(Outlook's files) stand beside `asya-mail` in every package, for `asya_mail_confine::Program::beside_this_one` looks there and nowhere else. The tests put two small programs beside them
 (`crates/seal/examples/seal_installed.rs`, `crates/pst-helper/examples/pst_installed.rs`) that find them in the same way and have them work; they print how well the kernel locks
 them in. On Windows the two are linked with the compiler's runtime inside (`+crt-static`): locked in, they can't read the libraries that lie beside
 them. GitHub's machines have those in Windows' own folder too, so only a fresh Windows shows it (found there on 2026-12-26).
@@ -589,7 +589,7 @@ them. GitHub's machines have those in Windows' own folder too, so only a fresh W
 compiled ahead of time uses it), so it has to be built again when Fedora moves to the next. openSUSE Tumbleweed has the same Qt but names that
 part otherwise, and refuses the package (tried on 2026-12-23): there it is the AppImage or the Flatpak.
 
-**Which package a copy came with** is one word (`deb`, `rpm`, `AppImage`) in `../share/my-mail/package`, seen from the
+**Which package a copy came with** is one word (`deb`, `rpm`, `AppImage`) in `../share/asya-mail/package`, seen from the
 folder of the program. In the Flatpak there is `/.flatpak-info` instead, and a build of one's own has neither.
 
 **Sandbox.** It is never turned off. The `.deb` brings an AppArmor profile for Ubuntu (`packaging/apparmor`). An AppImage
@@ -606,7 +606,7 @@ sans-serif. Spelling uses the dictionaries that are installed; none is shipped.
 security release of Qt WebEngine within days. New versions go into `bundle/qt.txt` and `sources.txt` together. Asya Mail
 itself asks nobody whether there is a new one; the AppImage's update address is for tools the user starts.
 
-**Licences and source.** The licence texts of everything in the `.deb` and the AppImage are in `/opt/my-mail/licences`
+**Licences and source.** The licence texts of everything in the `.deb` and the AppImage are in `/opt/asya-mail/licences`
 (`usr/licences` in the AppImage), except those of the Rust libraries, which the program shows itself (Settings, About). Qt's
 are its own lists of its parts and their authors (SPDX), Chromium's included, and in `qt/texts` the texts those lists only
 name. Which texts each system needs is noted in `bundle/licences/needed.txt`; CI checks at every push that they are all
@@ -624,15 +624,15 @@ Ubuntu 24.04 desktop, and again on 26.04, with a copy of `packaging/` and of the
 
 1. `sysctl kernel.apparmor_restrict_unprivileged_userns` answers 1: the restriction is on.
 2. `sudo ln -s ~/p/packaging /packaging; sudo ln -s ~/p/work/src /src; sudo ln -s ~/p/work/build/tests /built`,
-   then `sudo MY_MAIL_THROWAWAY_MACHINE=yes bash /packaging/tests/package.sh ~/p/work/packages/asya-mail_*_amd64.deb`. It has to end with "the user's mail is still
+   then `sudo ASYA_MAIL_THROWAWAY_MACHINE=yes bash /packaging/tests/package.sh ~/p/work/packages/asya-mail_*_amd64.deb`. It has to end with "the user's mail is still
    there": a formatted message was shown, so the profile works. (`package.sh` needs a machine that can be thrown away.)
-3. `sudo apt install ~/p/work/packages/asya-mail_*_amd64.deb`, then `sudo aa-status | grep my-mail` names `my-mail` and
-   `my-mail-engine`. After `sudo reboot` it still does.
-4. Without the profile (`sudo apparmor_parser -R /etc/apparmor.d/my-mail`), run the test program of step 2 again: it must
+3. `sudo apt install ~/p/work/packages/asya-mail_*_amd64.deb`, then `sudo aa-status | grep asya-mail` names `asya-mail` and
+   `asya-mail-engine`. After `sudo reboot` it still does.
+4. Without the profile (`sudo apparmor_parser -R /etc/apparmor.d/asya-mail`), run the test program of step 2 again: it must
    fail, and Asya Mail must say that the system doesn't allow a sandbox.
 5. The same command as in step 2 with the `.AppImage` must fail in the same way. Then try whether a profile for the file's
    own path, with `userns,`, reaches what it starts; if so, the guide can name that way.
-6. `sudo apt purge my-mail`: `aa-status` names neither, and `/etc/apparmor.d/my-mail` is gone.
+6. `sudo apt purge asya-mail`: `aa-status` names neither, and `/etc/apparmor.d/asya-mail` is gone.
 7. By hand on Wayland and on X11: the window, its icon and title bar, a `mailto:` link from the browser.
 
 ## Releases

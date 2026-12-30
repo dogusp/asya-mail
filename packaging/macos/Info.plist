@@ -7,11 +7,11 @@
 	<key>CFBundleDisplayName</key>
 	<string>Asya Mail</string>
 	<key>CFBundleExecutable</key>
-	<string>my-mail</string>
+	<string>asya-mail</string>
 	<key>CFBundleIconFile</key>
-	<string>my-mail</string>
+	<string>asya-mail</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.dogusp.my-mail</string>
+	<string>io.github.dogusp.asya-mail</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -20,7 +20,7 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>@VERSION@</string>
-	<!-- A message that is a file can be opened with my-mail. It never makes itself the default. -->
+	<!-- A message that is a file can be opened with asya-mail. It never makes itself the default. -->
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -37,7 +37,7 @@
 			</array>
 		</dict>
 	</array>
-	<!-- my-mail can be chosen for mail links (Mail, Settings, General). It never makes itself the default. -->
+	<!-- asya-mail can be chosen for mail links (Mail, Settings, General). It never makes itself the default. -->
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

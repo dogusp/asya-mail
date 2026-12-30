@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The subject of the message that is read (DESIGN §3.1): a title that wraps, with the words that were
 // searched for marked behind it (§3.16). A TextEdit, because only that says where its letters are; it

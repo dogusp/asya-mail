@@ -1,11 +1,11 @@
-//! The files that go with events: copies my-mail made of what the user chose, beside those of mail being written
+//! The files that go with events: copies Asya Mail made of what the user chose, beside those of mail being written
 //! ([`draft_files`](crate::draft_files)).
 //!
 //! A copy belongs to the draft it was attached in and to the change it is sent with, for a while to both: what was sent can be taken
 //! back, and is a draft again then. What neither needs any more is loose, and goes with [`Store::tidy_event_files`]. That is a step of
 //! its own, as a draft that was thrown away can be brought back.
 
-use my_mail_model::{EventCall, EventWish, EventWork};
+use asya_mail_model::{EventCall, EventWish, EventWork};
 use rusqlite::params;
 
 use super::changes::ItemCall;
@@ -95,7 +95,7 @@ pub(crate) fn needed(db: Db<'_>) -> Result<Vec<String>, StoreError> {
 }
 
 impl Copied {
-    /// What a [`NewEventFile`](my_mail_model::NewEventFile) calls it by.
+    /// What a [`NewEventFile`](asya_mail_model::NewEventFile) calls it by.
     #[must_use]
     pub fn stored(&self) -> &str {
         self.name()

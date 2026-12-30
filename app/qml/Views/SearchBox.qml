@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The search box of the header (DESIGN §3.16): the field, its ×, and under it, while nothing is typed,
 // the recent searches. What is typed goes to the core (`search`, ARCHITECTURE §9.10) 150 ms after the

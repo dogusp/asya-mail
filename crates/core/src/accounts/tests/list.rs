@@ -3,9 +3,9 @@
 
 use std::sync::Arc;
 
-use my_mail_auth::CredentialStoreError;
-use my_mail_model::{AccountId, AppRegistration, DisplayName, NewAccount, OccurrenceTime};
-use my_mail_store::{Agreed, EventDraftRow, NewDraft, OutboxRow, Store, StoreError};
+use asya_mail_auth::CredentialStoreError;
+use asya_mail_model::{AccountId, AppRegistration, DisplayName, NewAccount, OccurrenceTime};
+use asya_mail_store::{Agreed, EventDraftRow, NewDraft, OutboxRow, Store, StoreError};
 
 use super::changing::until;
 use super::support::{Bench, Call, FakeVault, FaultyRecords, Op, Person, Platform, failed};
@@ -330,7 +330,7 @@ async fn removals_left_by_a_crash_are_finished_at_the_next_start() {
             person.key(),
             person.address().parse().unwrap(),
             DisplayName::new("Someone"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         );
         let row = store.add_pending_account(new).await.unwrap();
         if n != 2 {
@@ -375,7 +375,7 @@ async fn a_failing_leftover_is_reported_and_kept_for_later() {
             person.key(),
             person.address().parse().unwrap(),
             DisplayName::new(""),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         ))
         .await
         .unwrap();
@@ -421,7 +421,7 @@ async fn a_database_that_cannot_be_read_at_start_is_an_error() {
         shared,
         needs_rx,
         super::support::FakeBrowser::default(),
-        tokio::sync::watch::channel(my_mail_sync::Connectivity::Unknown).1,
+        tokio::sync::watch::channel(asya_mail_sync::Connectivity::Unknown).1,
         crate::event::EventSink::new(event_tx),
         crate::status::StatusCell::default(),
     )
@@ -439,7 +439,7 @@ async fn a_database_that_cannot_be_read_at_start_is_an_error() {
 
 #[test]
 fn moving_keeps_hidden_accounts_beside_their_neighbours() {
-    use my_mail_model::{Account, Timestamp};
+    use asya_mail_model::{Account, Timestamp};
     let make = |n: u32, pending: bool| -> Account {
         let person = Person::work(n);
         Account {
@@ -447,8 +447,8 @@ fn moving_keeps_hidden_accounts_beside_their_neighbours() {
             identity: person.key().into(),
             address: person.address().parse().unwrap(),
             display_name: DisplayName::new(""),
-            registration: AppRegistration::MyMail,
-            access: my_mail_model::MailAccess::Graph,
+            registration: AppRegistration::AsyaMail,
+            access: asya_mail_model::MailAccess::Graph,
             added_at: Timestamp::from_unix_millis(0),
             position: n,
             removal_pending: pending,
@@ -532,7 +532,7 @@ async fn what_a_removal_would_lose_is_told_before_it() {
     assert!(!snoozed.loses_nothing(), "nobody would bring it back");
     assert_eq!(bench.next().await, Event::Removal(nothing));
 
-    let colour = my_mail_model::CategoryColour::NONE;
+    let colour = asya_mail_model::CategoryColour::NONE;
     let made = store.create_category(accounts[0].id, "Red".to_owned(), colour, None);
     made.await.unwrap().unwrap();
     let draft = store.add_draft(NewDraft {
@@ -548,12 +548,12 @@ async fn what_a_removal_would_lose_is_told_before_it() {
         counted: 0,
         unanswered: false,
         uploads_pending: false,
-        queued_at: my_mail_model::Timestamp::now(),
+        queued_at: asya_mail_model::Timestamp::now(),
         agreed: Agreed {
             version: 1,
             account: accounts[0].id,
             files: Vec::new(),
-            protection: my_mail_store::Protection::None,
+            protection: asya_mail_store::Protection::None,
         },
     };
     store.write_outbox(draft.await.unwrap(), row).await.unwrap();
@@ -578,7 +578,7 @@ async fn what_a_removal_would_lose_is_told_before_it() {
     assert_eq!(bench.next().await, Event::Removal(both.clone()));
 
     // An event that is being written is nowhere else either.
-    let now = my_mail_model::Timestamp::now();
+    let now = asya_mail_model::Timestamp::now();
     let event = EventDraftRow {
         id: None,
         account: accounts[1].id,

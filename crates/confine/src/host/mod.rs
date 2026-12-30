@@ -1,4 +1,4 @@
-//! my-mail's side: starting a helper, giving it jobs, ending it.
+//! Asya Mail's side: starting a helper, giving it jobs, ending it.
 
 mod listen;
 mod process;
@@ -32,7 +32,7 @@ pub struct Program {
 }
 
 impl Program {
-    /// The program at this place, a full path. It has to be one of my-mail's own: it is locked in by what is
+    /// The program at this place, a full path. It has to be one of Asya Mail's own: it is locked in by what is
     /// written in it.
     #[must_use]
     pub fn at(path: impl Into<PathBuf>) -> Self {
@@ -43,10 +43,10 @@ impl Program {
         }
     }
 
-    /// The program of this name in the folder my-mail itself was started from, as every package has it.
+    /// The program of this name in the folder Asya Mail itself was started from, as every package has it.
     ///
     /// # Errors
-    /// When the system does not say where my-mail is.
+    /// When the system does not say where Asya Mail is.
     pub fn beside_this_one(name: &str) -> io::Result<Self> {
         let mut path = std::env::current_exe()?;
         path.set_file_name(OsString::from(format!(
@@ -379,6 +379,6 @@ async fn finish(process: Process, failure: Failure) -> Error {
     error
 }
 
-/// My-mail's reading side without a process, for the fuzz targets.
+/// Asya Mail's reading side without a process, for the fuzz targets.
 #[cfg(any(test, feature = "fuzzing"))]
 pub(crate) use listen::fuzzing;

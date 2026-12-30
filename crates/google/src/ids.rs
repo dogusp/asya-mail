@@ -1,4 +1,4 @@
-//! The ids of the two services, each a type of its own, and the names my-mail gives beforehand.
+//! The ids of the two services, each a type of its own, and the names Asya Mail gives beforehand.
 
 use std::fmt;
 

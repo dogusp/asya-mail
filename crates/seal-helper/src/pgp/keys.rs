@@ -2,9 +2,9 @@
 
 use std::time::SystemTime;
 
-use my_mail_seal::facts::PgpKey;
-use my_mail_seal::pgp::{Fingerprint, Subkey};
-use my_mail_seal::protocol::{Locked, Unfit, Why};
+use asya_mail_seal::facts::PgpKey;
+use asya_mail_seal::pgp::{Fingerprint, Subkey};
+use asya_mail_seal::protocol::{Locked, Unfit, Why};
 use sequoia_openpgp::cert::ValidCert;
 use sequoia_openpgp::cert::amalgamation::ValidAmalgamation as _;
 use sequoia_openpgp::cert::amalgamation::key::ValidErasedKeyAmalgamation;

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The search field of the header (DESIGN §3.1): 30 tall, `pane` fill, 1 px `border`, radius 6, a
 // 14 px search icon, 13 px text, a `muted` placeholder and its keys as a `kbd` that goes once

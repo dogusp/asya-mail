@@ -3,11 +3,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
 
-use my_mail_model::{AccountId, MailAction, MessageId, Rule, RuleFolder, Timestamp};
-use my_mail_model::{ServerId, address_key, rule_text};
-use my_mail_provider::{Client, ErrorKind};
-use my_mail_sanitize::Limits;
-use my_mail_store::{
+use asya_mail_model::{AccountId, MailAction, MessageId, Rule, RuleFolder, Timestamp};
+use asya_mail_model::{ServerId, address_key, rule_text};
+use asya_mail_provider::{Client, ErrorKind};
+use asya_mail_sanitize::Limits;
+use asya_mail_store::{
     Acted, BodyKind, KeptRule, RuleDoes, RuleLook, RuleMail, RuleRun, Store, StoreError, Touched,
     mail_actions,
 };
@@ -217,7 +217,7 @@ async fn words(kind: BodyKind, content: String) -> Text {
         };
         match kind {
             BodyKind::Html => {
-                let plain = my_mail_sanitize::plain_text(&content, &limits);
+                let plain = asya_mail_sanitize::plain_text(&content, &limits);
                 // It ends before the character that would be too much, which has four bytes at most.
                 let is_whole = content.len() <= limits.max_input_bytes
                     && plain.len() + 4 <= limits.max_output_bytes;

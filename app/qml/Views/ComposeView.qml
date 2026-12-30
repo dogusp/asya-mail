@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A mail being written (DESIGN §3.2), in its own window or, `inline`, in the reading pane, where
 // whom it is from and its subject go without saying. The core decides everything about the draft

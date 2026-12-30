@@ -4,12 +4,12 @@
 
 mod common;
 
+use asya_mail_ical::{
+    Calendar, CalendarTime, Event, Series, ZoneSource, Zones, iana_zone, windows_zone, zone_named,
+};
 use common::{at, berlin, series};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
-use my_mail_ical::{
-    Calendar, CalendarTime, Event, Series, ZoneSource, Zones, iana_zone, windows_zone, zone_named,
-};
 
 fn name(text: &str) -> Option<String> {
     zone_named(text).map(|zone| match zone.iana_name() {

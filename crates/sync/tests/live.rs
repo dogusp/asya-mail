@@ -1,14 +1,14 @@
 //! Live tests of the engine against the real Microsoft Graph with the test accounts (the
-//! `testing` skill). They are `#[ignore]`d and run only with `MY_MAIL_LIVE=1`:
+//! `testing` skill). They are `#[ignore]`d and run only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-sync --test live -- --ignored
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-sync --test live -- --ignored
 //! ```
 //!
 //! They use the live-test credentials in the Secret Service, stored by
-//! `cargo run -p my-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
+//! `cargo run -p asya-mail-auth --example live-sign-in -- work|personal` (docs/DEVELOPMENT.md,
 //! "Live tests"). Each syncs the whole test mailbox into a temporary store, then creates what it
-//! needs (a folder under the Inbox with a subfolder, drafts), all named `my-mail live test …`,
+//! needs (a folder under the Inbox with a subfolder, drafts), all named `asya-mail live test …`,
 //! moves and changes it, checks what the store holds, and deletes it for good; leftovers of a
 //! crashed run are deleted first. Nothing here prints a name, an address, a subject or a token.
 
@@ -23,17 +23,17 @@ use std::fmt::Write as _;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AccountIdentity, AuthConfig, Authenticator, CredentialStore, CredentialStoreError,
     LiveTestSlot, RefreshToken, RefreshTokenStore, Session, SignInRegistration,
 };
-use my_mail_graph::{AccessTokens, GraphClient, GraphConfig};
-use my_mail_model::{
+use asya_mail_graph::{AccessTokens, GraphClient, GraphConfig};
+use asya_mail_model::{
     AccountId, AppRegistration, DisplayName, Folder, FolderRole, Grouping, ListScope, ListView,
     MessageSummary, NewAccount,
 };
-use my_mail_store::{Store, WindowStart};
-use my_mail_sync::{Activity, Connectivity, Engine, Notice, Parts, SyncConfig};
+use asya_mail_store::{Store, WindowStart};
+use asya_mail_sync::{Activity, Connectivity, Engine, Notice, Parts, SyncConfig};
 use serde_json::{Value, json};
 use tokio::sync::{mpsc, watch};
 
@@ -48,9 +48,9 @@ const CHANGE: Duration = Duration::from_mins(2);
 
 /// Whether live tests were asked for.
 fn live() -> bool {
-    let on = std::env::var("MY_MAIL_LIVE").as_deref() == Ok("1");
+    let on = std::env::var("ASYA_MAIL_LIVE").as_deref() == Ok("1");
     if !on {
-        eprintln!("live tests run only with MY_MAIL_LIVE=1; skipped");
+        eprintln!("live tests run only with ASYA_MAIL_LIVE=1; skipped");
     }
     on
 }
@@ -90,7 +90,7 @@ impl Live {
             .expect("the Secret Service is available");
         let Some((identity, refresh)) = credentials.load_live_test(slot).await.unwrap() else {
             panic!(
-                "no {slot} live-test credential: run `cargo run -p my-mail-auth --example live-sign-in -- {slot}` first"
+                "no {slot} live-test credential: run `cargo run -p asya-mail-auth --example live-sign-in -- {slot}` first"
             );
         };
         let tokens = Arc::new(Session::new(
@@ -120,7 +120,7 @@ impl Live {
                 identity,
                 "live-test@example.com".parse().unwrap(),
                 DisplayName::new(""),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             ))
             .await
             .unwrap()
@@ -381,7 +381,7 @@ async fn mailbox(slot: LiveTestSlot) {
     live.until("the flag", async |store: Store| {
         message(&store, account, at, what)
             .await
-            .is_some_and(|message| message.flag == my_mail_model::FlagStatus::Flagged)
+            .is_some_and(|message| message.flag == asya_mail_model::FlagStatus::Flagged)
     })
     .await;
 
@@ -416,7 +416,7 @@ async fn mailbox(slot: LiveTestSlot) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account"]
 async fn a_work_mailbox_is_synced() {
     if live() {
         mailbox(LiveTestSlot::Work).await;
@@ -424,7 +424,7 @@ async fn a_work_mailbox_is_synced() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account"]
 async fn a_personal_mailbox_is_synced() {
     if live() {
         mailbox(LiveTestSlot::Personal).await;

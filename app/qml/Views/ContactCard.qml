@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The small card (DESIGN §3.38): who somebody is, from their name in a message, in the details or in an invitation. Everything in it is the
 // core's (`card`), and it opens when the core has it, so that it never shows half of somebody. Esc or a press elsewhere closes it and gives

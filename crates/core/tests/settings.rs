@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use my_mail_core::{Command, Core, CoreConfig, Density, Event, Events, SettingChange, Settings};
+use asya_mail_core::{Command, Core, CoreConfig, Density, Event, Events, SettingChange, Settings};
 
 fn start(directory: Option<&Path>) -> (Core, Events) {
     let config = CoreConfig {
@@ -26,7 +26,7 @@ fn next(events: &mut Events) -> Settings {
 #[test]
 fn a_change_holds_at_once_and_after_a_restart() {
     let dir = tempfile::tempdir().unwrap();
-    let directory = dir.path().join("my-mail");
+    let directory = dir.path().join("asya-mail");
     let (core, mut events) = start(Some(&directory));
     assert_eq!(core.settings(), Settings::default());
     let change = |change| {

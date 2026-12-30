@@ -1,7 +1,7 @@
 //! One job: the request and the content go out while answers and content come in.
 //!
-//! Both happen at once. A helper that answers while it reads would otherwise wait for my-mail to read, and
-//! my-mail for the helper.
+//! Both happen at once. A helper that answers while it reads would otherwise wait for Asya Mail to read, and
+//! Asya Mail for the helper.
 
 use std::marker::PhantomData;
 

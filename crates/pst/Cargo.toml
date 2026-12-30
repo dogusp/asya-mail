@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-pst"
+name = "asya-mail-pst"
 description = "Reading Outlook's data files (.pst, .ost)."
 version.workspace = true
 edition.workspace = true
@@ -9,17 +9,17 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # Recipients and message ids, as the writer of messages takes them.
-my-mail-compose.workspace = true
+asya-mail-compose.workspace = true
 # It writes appointments and contacts.
-my-mail-ical.workspace = true
+asya-mail-ical.workspace = true
 # Days and times of appointments. No zones of the system: the process that reads a file cannot open them. In the tree already.
 jiff = { version = "1.1.1", default-features = false, features = ["std"] }
 # It writes the message, and it knows the charsets.
-my-mail-mime.workspace = true
+asya-mail-mime.workspace = true
 # The text of a message that has only HTML, for programs that show no HTML.
-my-mail-sanitize.workspace = true
+asya-mail-sanitize.workspace = true
 # Files are written as base64.
 base64.workspace = true
 # Packed blocks of the layout with 4K pages (deflate, RFC 1951). Safe Rust, by the authors of `flate2`, which uses
@@ -27,7 +27,7 @@ base64.workspace = true
 miniz_oxide = { version = "0.9.1", default-features = false, features = ["with-alloc"] }
 # The number of a message that has none is made from what is in it, so it is the same every time.
 sha2.workspace = true
-# What is said about a file, between the process that reads it and my-mail (`crates/pst-helper`).
+# What is said about a file, between the process that reads it and Asya Mail (`crates/pst-helper`).
 serde = { workspace = true, optional = true }
 thiserror.workspace = true
 tracing.workspace = true
@@ -43,7 +43,7 @@ workspace = true
 proptest.workspace = true
 
 # A file of several GB, sound and broken, and messages built to take long, timed
-# (`cargo bench -p my-mail-pst --bench large`), with the standard library only.
+# (`cargo bench -p asya-mail-pst --bench large`), with the standard library only.
 [[bench]]
 name = "large"
 harness = false

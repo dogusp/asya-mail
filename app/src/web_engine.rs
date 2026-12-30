@@ -1,7 +1,7 @@
 //! The environment Qt `WebEngine` is started in (ARCHITECTURE §7.2). The engine takes its switches
 //! from environment variables, so `main` sets them before any thread exists, whatever the user's
 //! environment says, and [`LaunchEnvironment`](crate::LaunchEnvironment) gives the user's values back
-//! to every process my-mail starts.
+//! to every process Asya Mail starts.
 
 use std::ffi::OsStr;
 use std::path::Path;
@@ -11,7 +11,7 @@ use std::sync::OnceLock;
 ///
 /// - no name and no address leads anywhere, so the engine cannot open a connection. Its requests are
 ///   refused one by one as well; this also stops what is none (`<link rel="preconnect">` connects
-///   without asking anybody). Remote pictures are fetched by my-mail itself;
+///   without asking anybody). Remote pictures are fetched by Asya Mail itself;
 /// - no proxy, which would be asked for those names instead;
 /// - no pings when a link is clicked.
 const SWITCHES: &str = "--host-resolver-rules=\"MAP * ~NOTFOUND\" --no-proxy-server --no-pings";
@@ -54,7 +54,7 @@ pub(crate) fn use_any_card() {
     let _ = SWITCHES_HERE.set(SWITCHES);
 }
 
-/// What each of [`WEB_ENGINE_VARIABLES`] is for my-mail on this computer; `None` is unset.
+/// What each of [`WEB_ENGINE_VARIABLES`] is for Asya Mail on this computer; `None` is unset.
 #[must_use]
 pub fn web_engine_environment() -> [(&'static str, Option<&'static str>); 5] {
     let switches = *SWITCHES_HERE.get_or_init(|| {

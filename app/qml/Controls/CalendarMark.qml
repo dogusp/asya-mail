@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The sign of a calendar (DESIGN §3.27): one of six shapes in the calendar's colour, mixed with the colour of the words so that
 // it stands out on an event's fill. `shape` and `colour` are the core's names for them. Never the only thing that says

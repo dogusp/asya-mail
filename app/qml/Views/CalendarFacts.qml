@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What there is to know of an event, a line each with its icon (DESIGN §3.28): when, how often, where, who. The core says which
 // lines there are and in which order; `tone` is `warning`, `positive`, `muted` or empty.

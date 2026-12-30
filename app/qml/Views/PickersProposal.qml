@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Propose a new time" for somebody else's meeting (DESIGN §3.13), on its invitation or in the calendar: the month and the time as for snoozing, what the
 // user's own calendar has then, the answer it goes with and a note. The meeting keeps its length, or the one it was dragged to. The core

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Something the user should know inside a step of a dialog (DESIGN §3.41): a sign, a bold title where there is one, and the
 // words, in a 1 px `border` box with radius 8.

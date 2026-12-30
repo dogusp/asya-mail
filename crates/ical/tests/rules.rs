@@ -5,11 +5,11 @@
 
 mod common;
 
+use asya_mail_ical::{InstanceTime, Rule, RuleError, Series, Window, zone_named};
 use common::series;
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
-use my_mail_ical::{InstanceTime, Rule, RuleError, Series, Window, zone_named};
 
 fn found(series: &Series, most: usize) -> (Vec<String>, bool) {
     let zone = zone_named("America/New_York").unwrap();
@@ -595,7 +595,7 @@ fn the_first_of_many() {
     let berlin = common::berlin();
     let moved = "20261210T100300Z".parse().unwrap();
     let event = series.change(moved, &berlin).unwrap();
-    let late = my_mail_ical::CalendarTime::parse("20261210T190000Z", None).unwrap();
+    let late = asya_mail_ical::CalendarTime::parse("20261210T190000Z", None).unwrap();
     event.set_time(&late, &late);
     let window = |most| Window {
         from: "2026-12-10T12:00:00Z".parse().unwrap(),

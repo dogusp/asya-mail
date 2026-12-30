@@ -20,7 +20,7 @@
 //! contain: tokens, the authorisation code, ID tokens, and the people's names and addresses, the
 //! subjects and the folders' names.
 //!
-//! With `MY_MAIL_SCREEN=$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY` every desk is a window on the screen of whoever runs the tests, to be watched.
+//! With `ASYA_MAIL_SCREEN=$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY` every desk is a window on the screen of whoever runs the tests, to be watched.
 //!
 //! The folder is new for every desk (`mm-<process>-<number>` in Cargo's directory for tests), so
 //! runs side by side never meet; it is removed with the desk unless the test failed. Whatever a
@@ -45,8 +45,8 @@ use std::sync::atomic::{AtomicU32, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use my_mail_auth::CredentialStore;
-use my_mail_store::Store;
+use asya_mail_auth::CredentialStore;
+use asya_mail_store::Store;
 use url::Url;
 use x11rb::connection::Connection as _;
 use x11rb::protocol::xproto::{self, ConnectionExt as _};
@@ -67,7 +67,7 @@ pub(crate) use log::{Log, PATIENCE, shown};
 #[allow(unused_imports, reason = "each test file uses a different part")]
 pub(crate) use microsoft::{Answer, PEOPLE, follow, key, platform};
 
-pub(crate) const BINARY: &str = env!("CARGO_BIN_EXE_my-mail");
+pub(crate) const BINARY: &str = env!("CARGO_BIN_EXE_asya-mail");
 pub(crate) const KEYRING_PASSWORD: &str = "test-keyring-password";
 pub(crate) const LOGIN: &str = "/org/freedesktop/secrets/collection/login";
 
@@ -103,11 +103,12 @@ pub(crate) fn guarded(program: impl AsRef<std::ffi::OsStr>) -> Command {
 /// The program that works with keys, beside the app. It is built on its own (`packaging/openssl/helper.sh system build`): without it
 /// there is no encryption to try, and in CI that is a failure.
 pub(crate) fn helper() -> Option<PathBuf> {
-    let helper = Path::new(BINARY).with_file_name("my-mail-seal");
+    let helper = Path::new(BINARY).with_file_name("asya-mail-seal");
     if helper.exists() {
         return Some(helper);
     }
-    let missing = "my-mail-seal isn't beside Asya Mail (packaging/openssl/helper.sh system build)";
+    let missing =
+        "asya-mail-seal isn't beside Asya Mail (packaging/openssl/helper.sh system build)";
     assert!(std::env::var_os("CI").is_none(), "{missing}");
     eprintln!("skipped: {missing}");
     None
@@ -371,7 +372,7 @@ pub(crate) struct Display {
 }
 
 /// The compositor's socket in the desk's runtime folder.
-const WAYLAND_SOCKET: &str = "my-mail-accounts-test";
+const WAYLAND_SOCKET: &str = "asya-mail-accounts-test";
 
 /// The number of a display nobody else has. The servers would look for a free one themselves (`-displayfd` alone), but
 /// then the lowest is taken again at once: one that ends removes the socket's file last, and by then it can be that of the
@@ -388,9 +389,9 @@ pub(crate) type Size = (u32, u32);
 
 impl Display {
     /// `Xvfb`, else `KWin`'s virtual output with `Xwayland`; `None` when neither runs here.
-    /// With `MY_MAIL_DESK=wayland` there is no X server: the app is a client of `KWin` itself.
+    /// With `ASYA_MAIL_DESK=wayland` there is no X server: the app is a client of `KWin` itself.
     pub(crate) fn start(folder: &Path, bus: &str, size: Size) -> Option<Self> {
-        if std::env::var_os("MY_MAIL_DESK").is_some_and(|desk| desk == "wayland") {
+        if std::env::var_os("ASYA_MAIL_DESK").is_some_and(|desk| desk == "wayland") {
             return Some(Self::wayland(folder, bus, size));
         }
         Self::xvfb(size).or_else(|| Self::kwin(folder, bus, size))
@@ -478,10 +479,10 @@ impl Display {
     }
 }
 
-/// Where a private `KWin` shows what is on it: nowhere, or in a window on the screen of whoever runs the tests, with `MY_MAIL_SCREEN` as the
+/// Where a private `KWin` shows what is on it: nowhere, or in a window on the screen of whoever runs the tests, with `ASYA_MAIL_SCREEN` as the
 /// full path of that session's Wayland socket. Bus, keyring, folders and keys stay the desk's own either way.
 fn where_shown() -> Vec<std::ffi::OsString> {
-    std::env::var_os("MY_MAIL_SCREEN").map_or_else(
+    std::env::var_os("ASYA_MAIL_SCREEN").map_or_else(
         || vec!["--virtual".into()],
         |screen| vec!["--wayland-display".into(), screen],
     )
@@ -568,7 +569,7 @@ pub(crate) struct Desk {
     pub(crate) person: Arc<AtomicUsize>,
     pub(crate) portal: zbus::Connection,
     pub(crate) display: Option<Display>,
-    /// The server for remote pictures ([`my_mail::TEST_PICTURES_VAR`]); without one none can be had.
+    /// The server for remote pictures ([`asya_mail::TEST_PICTURES_VAR`]); without one none can be had.
     pub(crate) pictures: Option<String>,
     /// What else the app is told of the desk's servers when it starts: a variable of its environment and its value.
     pub(crate) servers: Vec<(&'static str, String)>,
@@ -799,7 +800,7 @@ impl Desk {
     pub(crate) fn try_token(
         &self,
         person: usize,
-    ) -> Result<Option<String>, my_mail_auth::CredentialStoreError> {
+    ) -> Result<Option<String>, asya_mail_auth::CredentialStoreError> {
         let connection = self.connection();
         self.runtime.block_on(async move {
             let store = CredentialStore::on_connection(connection).await?;
@@ -871,7 +872,7 @@ impl Desk {
 
     /// The accounts in the database, in the app's order: `(address, removal pending)`.
     pub(crate) fn rows(&self) -> Vec<(String, bool)> {
-        let mail = self.folder.join("data").join("my-mail");
+        let mail = self.folder.join("data").join("asya-mail");
         self.runtime.block_on(async move {
             let store = Store::open(mail).await.unwrap();
             let rows = store
@@ -888,7 +889,7 @@ impl Desk {
 
     /// The names and texts of the signatures in the database.
     pub(crate) fn signatures(&self) -> Vec<(String, String)> {
-        let mail = self.folder.join("data").join("my-mail");
+        let mail = self.folder.join("data").join("asya-mail");
         self.runtime.block_on(async move {
             let store = Store::open(mail).await.unwrap();
             let (all, _) = store.signatures().await.unwrap();
@@ -897,7 +898,7 @@ impl Desk {
         })
     }
 
-    /// Whether my-mail runs on Wayland here, and not on X11.
+    /// Whether Asya Mail runs on Wayland here, and not on X11.
     pub(crate) fn is_wayland(&self) -> bool {
         self.display.as_ref().unwrap().is_wayland
     }
@@ -964,7 +965,7 @@ impl Desk {
     /// Starts it where the clock says between 12 and 13. Meetings a few minutes from now are all today there: near midnight one of them
     /// would stand in two days.
     pub(crate) fn app_at_noon(&self) -> App {
-        let millis = my_mail_core::Timestamp::now().unix_millis();
+        let millis = asya_mail_core::Timestamp::now().unix_millis();
         let ahead = 12 - millis.div_euclid(3_600_000).rem_euclid(24);
         // The names of these zones say how far Greenwich is ahead of them.
         let zone = format!("Etc/GMT{:+}", -ahead);
@@ -1015,8 +1016,8 @@ impl Desk {
             .env("XDG_RUNTIME_DIR", self.folder.join("run"))
             .env("DBUS_SESSION_BUS_ADDRESS", &self.address)
             .env("QT_FORCE_STDERR_LOGGING", "1")
-            .env("MY_MAIL_DEBUG", "1")
-            .env(my_mail::TEST_PLATFORM_VAR, self.graph.server().uri());
+            .env("ASYA_MAIL_DEBUG", "1")
+            .env(asya_mail::TEST_PLATFORM_VAR, self.graph.server().uri());
         if display.is_wayland {
             command
                 .env("WAYLAND_DISPLAY", &display.name)
@@ -1027,7 +1028,7 @@ impl Desk {
                 .env("QT_QPA_PLATFORM", "xcb");
         }
         if let Some(server) = &self.pictures {
-            command.env(my_mail::TEST_PICTURES_VAR, server);
+            command.env(asya_mail::TEST_PICTURES_VAR, server);
         }
         command.envs(self.servers.iter().map(|(name, value)| (name, value)));
         if self.is_read_aloud {
@@ -1035,9 +1036,9 @@ impl Desk {
                 .env("AT_SPI_BUS_ADDRESS", &self.address)
                 .env("QT_LINUX_ACCESSIBILITY_ALWAYS_ON", "1");
         }
-        // For whoever watches a run: `MY_MAIL_THEME=dark cargo test …`.
-        if let Some(theme) = std::env::var_os("MY_MAIL_THEME") {
-            command.env("MY_MAIL_THEME", theme);
+        // For whoever watches a run: `ASYA_MAIL_THEME=dark cargo test …`.
+        if let Some(theme) = std::env::var_os("ASYA_MAIL_THEME") {
+            command.env("ASYA_MAIL_THEME", theme);
         }
         command.stdout(Stdio::null());
         command
@@ -1056,7 +1057,7 @@ impl Desk {
         app.keys = Some(if self.is_wayland() {
             let socket = self.folder.join("run").join(&app.display);
             let keyboard = wayland::Keyboard::connect(&socket, self.folder.join("app.log"));
-            // The compositor gives the window the keyboard in its own time. A link starts my-mail with a writing
+            // The compositor gives the window the keyboard in its own time. A link starts Asya Mail with a writing
             // window alone, a file with that of its message.
             self.wait_until("the window has the keyboard", |desk| {
                 let log = std::fs::read_to_string(desk.folder.join("app.log")).unwrap_or_default();
@@ -1505,7 +1506,7 @@ impl std::ops::DerefMut for App {
 }
 
 impl App {
-    /// [`Desk::lock_the_store`], after which whatever my-mail wants to write says that it cannot, whenever that
+    /// [`Desk::lock_the_store`], after which whatever Asya Mail wants to write says that it cannot, whenever that
     /// is. Other problems with the database are still problems.
     pub(crate) fn lock_the_store(&mut self, desk: &Desk) -> File {
         self.expected_warnings

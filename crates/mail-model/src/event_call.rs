@@ -135,7 +135,7 @@ impl EventWork {
         }
     }
 
-    /// Whether it is something from a mail that my-mail takes without having asked the user. They hear nothing of it when it
+    /// Whether it is something from a mail that Asya Mail takes without having asked the user. They hear nothing of it when it
     /// can't be done: the mail is still there, and its card offers the button.
     #[must_use]
     pub const fn is_by_itself(&self) -> bool {

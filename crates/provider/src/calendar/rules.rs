@@ -2,15 +2,15 @@
 //!
 //! What the panel has no word for is [`Repeats::OwnWay`]: it is shown and kept, and never written anew.
 
-use jiff::civil::Time;
-use jiff::tz::TimeZone;
-use my_mail_graph::{
+use asya_mail_graph::{
     CalendarDate, Recurrence, RecurrenceEnd, RecurrencePattern, SeriesRule, WeekOfMonth,
 };
-use my_mail_ical::{CalendarTime, Event, Frequency, Property, Rule, Skip, WeekdayOf, zone_named};
-use my_mail_model::{
+use asya_mail_ical::{CalendarTime, Event, Frequency, Property, Rule, Skip, WeekdayOf, zone_named};
+use asya_mail_model::{
     Day, RepeatEnd, RepeatOn, RepeatProblem, RepeatRule, Repeats, Weekday, WhichWeek,
 };
+use jiff::civil::Time;
+use jiff::tz::TimeZone;
 
 use super::error::Refusal;
 use super::times;
@@ -21,9 +21,9 @@ const MAX_LINE: usize = 4_096;
 /// The lines that say how something repeats.
 const NAMES: [&str; 4] = ["RRULE", "EXRULE", "RDATE", "EXDATE"];
 
-const WEEKDAYS: [(Weekday, jiff::civil::Weekday, my_mail_graph::Weekday); 7] = {
+const WEEKDAYS: [(Weekday, jiff::civil::Weekday, asya_mail_graph::Weekday); 7] = {
+    use asya_mail_graph::Weekday as Graph;
     use jiff::civil::Weekday as Civil;
-    use my_mail_graph::Weekday as Graph;
     [
         (Weekday::Monday, Civil::Monday, Graph::Monday),
         (Weekday::Tuesday, Civil::Tuesday, Graph::Tuesday),
@@ -52,12 +52,12 @@ pub(super) fn of_civil(day: jiff::civil::Weekday) -> Weekday {
     found.map_or(Weekday::Monday, |(model, ..)| *model)
 }
 
-fn graph(day: Weekday) -> my_mail_graph::Weekday {
+fn graph(day: Weekday) -> asya_mail_graph::Weekday {
     let found = WEEKDAYS.iter().find(|(model, ..)| *model == day);
-    found.map_or(my_mail_graph::Weekday::Monday, |(.., graph)| *graph)
+    found.map_or(asya_mail_graph::Weekday::Monday, |(.., graph)| *graph)
 }
 
-pub(super) fn of_graph(day: my_mail_graph::Weekday) -> Weekday {
+pub(super) fn of_graph(day: asya_mail_graph::Weekday) -> Weekday {
     let found = WEEKDAYS.iter().find(|(.., graph)| *graph == day);
     found.map_or(Weekday::Monday, |(model, ..)| *model)
 }
@@ -279,7 +279,7 @@ pub(super) fn to_graph(rule: &RepeatRule, first: Day) -> Result<SeriesRule, Refu
         let found = WEEKS.iter().find(|(model, ..)| *model == which);
         found.map_or(WeekOfMonth::First, |(.., graph)| *graph)
     };
-    let mut starts = my_mail_graph::Weekday::Monday;
+    let mut starts = asya_mail_graph::Weekday::Monday;
     let pattern = match rule.on {
         RepeatOn::Days => RecurrencePattern::Daily,
         RepeatOn::Weeks { days, starts: day } => {
@@ -329,7 +329,7 @@ fn simple(rule: &SeriesRule) -> Option<RepeatRule> {
         let found = WEEKS.iter().find(|(.., graph)| *graph == of)?;
         Some(found.0)
     };
-    let one = |days: &[my_mail_graph::Weekday]| match days {
+    let one = |days: &[asya_mail_graph::Weekday]| match days {
         [day] => Some(of_graph(*day)),
         _ => None,
     };
@@ -379,7 +379,7 @@ fn lines(rule: &SeriesRule) -> Repeats {
     });
     made.interval = rule.recurrence.interval;
     made.months.extend(month);
-    let every = |day: &my_mail_graph::Weekday| WeekdayOf::every(civil(of_graph(*day)));
+    let every = |day: &asya_mail_graph::Weekday| WeekdayOf::every(civil(of_graph(*day)));
     made.weekdays = days.iter().map(every).collect();
     made.weekdays.sort_unstable();
     let number = WEEKS.iter().find(|(.., graph)| *graph == week);
@@ -573,8 +573,8 @@ mod tests {
         rule.recurrence.pattern = RecurrencePattern::MonthlyOnWeekday {
             week: WeekOfMonth::Last,
             days: vec![
-                my_mail_graph::Weekday::Tuesday,
-                my_mail_graph::Weekday::Thursday,
+                asya_mail_graph::Weekday::Tuesday,
+                asya_mail_graph::Weekday::Thursday,
             ],
         };
         let Repeats::OwnWay(lines) = from_graph(Some(&rule)) else {

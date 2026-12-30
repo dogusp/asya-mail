@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A line between groups of menu items: 1 px `border`, 4 px above and below (DESIGN §3.10).
 T.MenuSeparator {

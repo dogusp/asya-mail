@@ -18,14 +18,14 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
 
-use jiff::ToSpan as _;
-use jiff::civil::Date;
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Connection, FolderRef, ImapError, MailboxName, MessageRecord, Query, Term, Uid,
     UidSet, UidValidity,
 };
-use my_mail_model::{Day, Mailbox, Place as Label, ServerId, Timestamp};
-use my_mail_search::{self as search, Filter, Headers, State, Text};
+use asya_mail_model::{Day, Mailbox, Place as Label, ServerId, Timestamp};
+use asya_mail_search::{self as search, Filter, Headers, State, Text};
+use jiff::ToSpan as _;
+use jiff::civil::Date;
 use tokio::time::Instant;
 
 use super::labelled::{Holder, Labelled, Target};
@@ -768,7 +768,7 @@ async fn in_folder(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_search::{Calendar, Places};
+    use asya_mail_search::{Calendar, Places};
 
     use super::*;
 

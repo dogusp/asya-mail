@@ -1,4 +1,4 @@
-//! What one start of my-mail says to the one that runs: a line of JSON, answered by a line. It can be of another version,
+//! What one start of Asya Mail says to the one that runs: a line of JSON, answered by a line. It can be of another version,
 //! before or after an update, so what is not known is passed over.
 
 use std::io;

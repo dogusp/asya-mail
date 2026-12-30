@@ -7,13 +7,13 @@
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Answer, CalendarId, CalendarRights, Day, EventFile, EventId, Invitations,
     ItemChangeId, Mailbox, OccurrenceKey, OccurrenceTime, RemoteId, ShowAs, TellingChoice,
     Timestamp, Weekday,
 };
-use my_mail_provider::calendar::Colleague;
-use my_mail_store::{SeriesInPart, ToldGuests, UsedPlace};
+use asya_mail_provider::calendar::Colleague;
+use asya_mail_store::{SeriesInPart, ToldGuests, UsedPlace};
 
 use super::acting::{Act, Agreed, Cannot, Question};
 use super::ahead::{Card, MissedReminder, RemindAct, Reminder, Today};
@@ -203,7 +203,7 @@ pub enum CalendarCommand {
         /// What.
         act: RemindAct,
     },
-    /// The user has seen the reminders that came while my-mail was closed.
+    /// The user has seen the reminders that came while Asya Mail was closed.
     GotIt,
     /// The user wants to see the reminders that are left when more came at once than the desktop was told of. They leave the card and come with
     /// [`CalendarEvent::MoreReminders`].
@@ -250,7 +250,7 @@ pub enum CalendarCommand {
         /// Who does.
         choice: Option<TellingChoice>,
     },
-    /// Nobody knows whether the server told people of a change, and my-mail tells them now, by mail: they may hear of it twice. It can be
+    /// Nobody knows whether the server told people of a change, and Asya Mail tells them now, by mail: they may hear of it twice. It can be
     /// taken back as long as the mails wait in the outbox. Answered with [`CalendarEvent::NotMailed`] when it can't be done, and with
     /// [`CalendarEvent::TellingAsks`] when it would go readable to somebody the user always encrypts to: nothing went then.
     TellByMail {
@@ -576,7 +576,7 @@ pub enum CalendarEvent {
     Card(Card),
     /// The reminder that takes the card's place, whenever it says something else; `None` when there is none any more.
     Reminder(Option<Box<Reminder>>),
-    /// The reminders that came while my-mail was closed, whenever they change. What is over goes by itself.
+    /// The reminders that came while Asya Mail was closed, whenever they change. What is over goes by itself.
     Missed(Vec<MissedReminder>),
     /// The reminders the user asked for with [`CalendarCommand::OpenMore`], whenever they change. What is over goes by itself.
     MoreReminders(Vec<MissedReminder>),

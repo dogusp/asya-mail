@@ -6,7 +6,7 @@
 
 use std::fmt;
 
-use my_mail_model::{AccountId, Timestamp};
+use asya_mail_model::{AccountId, Timestamp};
 use rusqlite::params;
 
 use crate::accounts::durably;

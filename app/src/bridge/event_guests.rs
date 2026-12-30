@@ -2,9 +2,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::writing::RecipientEntry;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
-use my_mail_core::writing::RecipientEntry;
 
 use super::event_desk::{self as desk, EventDesk, FormId, Row};
 use super::event_forms::{form_of, run};

@@ -4,9 +4,9 @@ use std::future::{pending, ready};
 use std::sync::Mutex;
 use std::time::Duration;
 
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::{GmailConfig, QuotaBudget, RetryPolicy, SendAttempt};
-use my_mail_model::EmailAddress;
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::{GmailConfig, QuotaBudget, RetryPolicy, SendAttempt};
+use asya_mail_model::EmailAddress;
 
 use super::*;
 use crate::error::ErrorKind;
@@ -217,7 +217,7 @@ async fn a_draft_whose_answer_was_lost_is_found() {
     for expires in [false, true] {
         let bench = Bench::new().await;
         let letter = letter("one");
-        // Laid down by a request whose answer never came; then my-mail ended.
+        // Laid down by a request whose answer never came; then Asya Mail ended.
         let at = AtGmail(State::Asked {
             since: bench.gmail.history_id(),
             at: Timestamp::now(),
@@ -657,7 +657,7 @@ async fn what_is_stored_is_read_again_or_refused() {
         let text = at.to_text();
         assert_eq!(AtGmail::from_text(&text), Some(at.clone()));
         assert!(!format!("{at:?}").contains("example"));
-        // A piece of it, or one of a newer my-mail, is nothing.
+        // A piece of it, or one of a newer Asya Mail, is nothing.
         assert_eq!(AtGmail::from_text(&text[..text.len() - 2]), None);
         assert_eq!(
             AtGmail::from_text(&text.replace("\"v\":1", "\"v\":2")),
@@ -686,7 +686,7 @@ async fn sealed_anew_after_a_lost_answer_leaves_no_draft_behind() {
         for was_made in [true, false] {
             let bench = Bench::new().await;
             bench.gmail.keep_message_ids(true);
-            // So long that my-mail gives up without having seen it.
+            // So long that Asya Mail gives up without having seen it.
             let lost = if was_made {
                 Fault::LostAnswer
             } else {

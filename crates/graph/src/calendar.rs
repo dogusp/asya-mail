@@ -9,7 +9,7 @@
 
 use std::fmt;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use reqwest::header::HeaderValue;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
@@ -438,6 +438,14 @@ pub(crate) fn parse_event(value: &Value) -> Result<CalendarEvent, &'static str> 
         flag("isAllDay", false),
     )
     .ok_or("an event has no usable time")?;
+    let organizer = object.get("organizer").and_then(messages::mailbox);
+    let show_as = show_as(object);
+    let time = match time {
+        MeetingTime::Timed(span) if organizer.is_none() && show_as == ShowAs::Free => {
+            holiday(span).unwrap_or(time)
+        }
+        _ => time,
+    };
     Ok(CalendarEvent {
         id,
         ical_uid: string(object, "iCalUId").and_then(|uid| text::identifier(uid, MAX_ID_LEN)),
@@ -446,7 +454,7 @@ pub(crate) fn parse_event(value: &Value) -> Result<CalendarEvent, &'static str> 
         subject: line("subject", MAX_SUBJECT_CHARS),
         time,
         time_zone: line("originalStartTimeZone", MAX_NAME_CHARS),
-        organizer: object.get("organizer").and_then(messages::mailbox),
+        organizer,
         location: location(object.get("location")),
         join_link: web_link(
             object
@@ -458,7 +466,7 @@ pub(crate) fn parse_event(value: &Value) -> Result<CalendarEvent, &'static str> 
         web_link: web_link(object.get("webLink")),
         recurrence: parse_recurrence(object.get("recurrence")),
         response: response(object.get("responseStatus")),
-        show_as: show_as(object),
+        show_as,
         is_organizer: flag("isOrganizer", false),
         is_cancelled: flag("isCancelled", false),
         // Microsoft's defaults.
@@ -546,6 +554,25 @@ pub(crate) fn meeting_time(
         return (first <= until).then_some(MeetingTime::AllDay { first, until });
     }
     TimeSpan::new(moment(start)?, moment(end)?).map(MeetingTime::Timed)
+}
+
+/// The days of a holiday in one of Microsoft's own calendars ("United States holidays"), which says that it does not last all day: it goes from
+/// midnight to midnight in UTC, and one that repeats begins an hour before that in winter. Taken as moments, it would lie on two days for nearly
+/// everybody. (Seen with a real mailbox, December 2026.) Such an event has no organizer, which every other one has.
+fn holiday(span: TimeSpan) -> Option<MeetingTime> {
+    const HOUR: i64 = 3_600_000;
+    const DAY: i64 = 24 * HOUR;
+    let (start, end) = (span.start().unix_millis(), span.end().unix_millis());
+    let is_midnight = |at: i64| at.rem_euclid(DAY) == 0;
+    let begins = [start, start.checked_add(HOUR)?]
+        .into_iter()
+        .find(|at| is_midnight(*at))?;
+    let date =
+        |at: i64| CalendarDate::parse(&text::format_timestamp(Timestamp::from_unix_millis(at)));
+    (is_midnight(end) && begins < end).then_some(MeetingTime::AllDay {
+        first: date(begins)?,
+        until: date(end)?,
+    })
 }
 
 /// The date of a `dateTimeTimeZone` at midnight, in whatever zone.
@@ -733,6 +760,65 @@ mod tests {
             link(with("onlineMeeting", json!({"joinUrl": "file:///x"}))),
             None
         );
+    }
+
+    #[test]
+    fn a_holiday_of_microsofts_is_on_its_own_day() {
+        let time = |start: &str, end: &str, change: Value| {
+            let mut event = json!({
+                "id": "e", "isAllDay": false, "showAs": "free",
+                "start": {"dateTime": start, "timeZone": "UTC"},
+                "end": {"dateTime": end, "timeZone": "UTC"}
+            });
+            for (name, value) in change.as_object().unwrap() {
+                event[name] = value.clone();
+            }
+            parse_event(&event).unwrap().time
+        };
+        let days = |first: &str, until: &str| MeetingTime::AllDay {
+            first: CalendarDate::parse(first).unwrap(),
+            until: CalendarDate::parse(until).unwrap(),
+        };
+        // As they come: a single one, one that repeats in winter, and one of two days.
+        for (start, end, wanted) in [
+            (
+                "2026-10-12T00:00:00.0000000",
+                "2026-10-13T00:00:00.0000000",
+                days("2026-10-12", "2026-10-13"),
+            ),
+            (
+                "2026-12-30T23:00:00.0000000",
+                "2027-01-01T00:00:00.0000000",
+                days("2026-12-31", "2027-01-01"),
+            ),
+            (
+                "2026-12-23T23:00:00",
+                "2026-12-26T00:00:00",
+                days("2026-12-24", "2026-12-26"),
+            ),
+        ] {
+            assert_eq!(time(start, end, json!({})), wanted, "{start}");
+        }
+        // Everything else is when it says it is.
+        let night = ("2026-12-30T23:00:00", "2027-01-01T00:00:00");
+        for (start, end, change) in [
+            (night.0, night.1, json!({"showAs": "busy"})),
+            (
+                night.0,
+                night.1,
+                json!({"organizer": {"emailAddress": {"name": "Mara", "address": "mara@example.com"}}}),
+            ),
+            ("2026-12-30T22:00:00", night.1, json!({})),
+            (night.0, "2027-01-01T01:00:00", json!({})),
+            // An hour before midnight, and nothing at midnight.
+            (night.0, "2026-12-31T00:00:00", json!({})),
+            ("2026-12-31T00:00:00", "2026-12-31T00:00:00", json!({})),
+        ] {
+            assert!(
+                matches!(time(start, end, change.clone()), MeetingTime::Timed(_)),
+                "{start} {end} {change}"
+            );
+        }
     }
 
     #[test]

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Dragging messages to a folder (DESIGN §3.12): the label that follows the pointer and names what a
 // drop would do. It lies over the whole window and only draws; whoever starts the drag moves it
@@ -32,7 +32,7 @@ Item {
     property var over: null
     property int rowTaken: -1
     // Says to our own windows that these are messages.
-    readonly property string messagesFormat: "application/x-my-mail-messages"
+    readonly property string messagesFormat: "application/x-asya-mail-messages"
 
     // Runs the system's drag until the files are let go, and answers whether somebody took them. The tests have their own.
     property var hand: (files) => {

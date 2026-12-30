@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One thing with its sign in a step of import and export (DESIGN §3.43): where something goes, or how it ended, with `more` in smaller words below.
 Item {

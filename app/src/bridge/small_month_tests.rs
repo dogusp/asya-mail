@@ -1,6 +1,6 @@
 //! The small month beside the views. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::calendar::{Cursor, On, RepeatDay, Room};
+use asya_mail_core::calendar::{Cursor, On, RepeatDay, Room};
 
 use super::super::calendar_rows::tests::{day, shown, week};
 use super::super::calendar_settings_view::tests::preferences;

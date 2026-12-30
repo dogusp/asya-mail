@@ -21,7 +21,7 @@
 
 use std::time::Duration;
 
-use my_mail_model::{FolderId, FolderRole, ListScope, ServerId, SyncScope, Timestamp};
+use asya_mail_model::{FolderId, FolderRole, ListScope, ServerId, SyncScope, Timestamp};
 use tokio::time::Instant;
 
 use crate::config::{SyncConfig, jitter};

@@ -4,8 +4,8 @@
 
 use std::io::Write as _;
 
+use asya_mail_import::items::{Item, Now, Shelf, Whose};
 use libfuzzer_sys::fuzz_target;
-use my_mail_import::items::{Item, Now, Shelf, Whose};
 
 fuzz_target!(|bytes: &[u8]| {
     let mut file = tempfile::tempfile().unwrap();
@@ -13,7 +13,7 @@ fuzz_target!(|bytes: &[u8]| {
     let Some(mut shelf) = Shelf::open("a", file).unwrap() else {
         return;
     };
-    let addresses = [my_mail_ical::Address::mailbox("me@example.com")];
+    let addresses = [asya_mail_ical::Address::mailbox("me@example.com")];
     let now = Now {
         addresses: &addresses,
         at: jiff::Timestamp::from_second(1_798_113_600).unwrap(),
@@ -23,7 +23,10 @@ fuzz_target!(|bytes: &[u8]| {
         let Ok(item) = shelf.read(at, &now) else {
             continue;
         };
-        let Item::Event { calendar, whose, .. } = item else {
+        let Item::Event {
+            calendar, whose, ..
+        } = item
+        else {
             continue;
         };
         for event in calendar.series[0].events() {
@@ -36,7 +39,12 @@ fuzz_target!(|bytes: &[u8]| {
         }
         // The gate changes nothing that has been through it.
         let text = calendar.to_text();
-        if let Ok(Item::Event { calendar, whose: again, .. }) = Item::event(text.as_bytes(), &now) {
+        if let Ok(Item::Event {
+            calendar,
+            whose: again,
+            ..
+        }) = Item::event(text.as_bytes(), &now)
+        {
             assert_eq!(whose, again);
             assert_eq!(calendar.series.len(), 1);
         }

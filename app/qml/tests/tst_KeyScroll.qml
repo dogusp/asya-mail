@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // What is higher than its place can be read without a mouse (DESIGN §4.3, §5): a page, a text that is a stop of its own, and a dialog in a
 // window that is lower than its words.

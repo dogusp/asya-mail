@@ -96,9 +96,9 @@ pub enum Attributes {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub struct Signature {
-    /// The hash of the content, or `None` for one my-mail does not know.
+    /// The hash of the content, or `None` for one Asya Mail does not know.
     pub digest: Option<Digest>,
-    /// Whether my-mail knows the way it was signed.
+    /// Whether Asya Mail knows the way it was signed.
     pub is_known: bool,
     /// Its attributes.
     pub attributes: Attributes,

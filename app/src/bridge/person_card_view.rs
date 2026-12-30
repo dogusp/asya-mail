@@ -1,7 +1,7 @@
 //! The small card of whoever has an address (DESIGN §3.38): somebody in the contacts, or somebody new. Plain Rust, tested without Qt.
 
-use my_mail_core::contacts::{ContactsCommand, ContactsEvent, Deed, PersonCard};
-use my_mail_core::{AccountId, Timestamp, initials};
+use asya_mail_core::contacts::{ContactsCommand, ContactsEvent, Deed, PersonCard};
+use asya_mail_core::{AccountId, Timestamp, initials};
 
 use super::contacts_doing::Does;
 use super::contacts_text::{Action, MenuLine, job_line, meeting_time};

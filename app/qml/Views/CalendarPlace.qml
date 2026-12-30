@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A row of the core's `CalendarView`: an event or a part of it, and where it stands in days, rows, columns and minutes.
 CalendarPiece {

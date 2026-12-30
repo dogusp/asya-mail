@@ -574,7 +574,7 @@ mod tests {
     fn an_unusable_bus_address_falls_back_to_the_defaults() {
         for address in [
             "not a d-bus address",
-            "unix:path=/nonexistent/my-mail-test-bus",
+            "unix:path=/nonexistent/asya-mail-test-bus",
         ] {
             let (publisher, mut first, _events, reader) = publisher(ThemePreference::System);
             tokio::runtime::Builder::new_current_thread()

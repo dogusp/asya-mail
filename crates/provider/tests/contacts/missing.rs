@@ -1,13 +1,13 @@
 //! What a contact says twice, how a group is written, and what a server leaves out: nothing is lost in silence, and nothing is
 //! said to be done that is not.
 
-use my_mail_dav::fake::{Fault, Manner};
-use my_mail_graph::{GraphClient, GraphEndpoint};
-use my_mail_model::{
+use asya_mail_dav::fake::{Fault, Manner};
+use asya_mail_graph::{GraphClient, GraphEndpoint};
+use asya_mail_model::{
     AccountKind, ContactField, ContactLabel, ContactMore, ContactNews, ContactPage, ContactWish,
     ContactWork, GroupKey, GroupMember, Member, NewItemKey, RemoteId,
 };
-use my_mail_provider::contacts::{Attempt, ContactRefusal, ContactRound, Contacts, Cursor};
+use asya_mail_provider::contacts::{Attempt, ContactRefusal, ContactRound, Contacts, Cursor};
 use serde_json::{Value, json};
 use std::sync::Arc;
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
@@ -244,7 +244,7 @@ async fn what_google_has_twice_is_said_and_stays() {
 
 fn all(world: &World) -> Vec<Member> {
     let all = world.shelf.contacts.values();
-    let member = |stored: &my_mail_model::StoredContact| Member {
+    let member = |stored: &asya_mail_model::StoredContact| Member {
         place: world.place.clone(),
         id: stored.contact.id.clone(),
         uid: stored.contact.uid.clone(),
@@ -353,7 +353,7 @@ async fn a_name_outlook_does_not_take_is_not_said_to_be_taken() {
             uid: None,
         }],
     };
-    let call = my_mail_model::ContactCall {
+    let call = asya_mail_model::ContactCall {
         place: world.place.clone(),
         work,
         at: at(0),
@@ -404,9 +404,9 @@ async fn outlook_has_one_page_and_it_is_the_companys() {
             world.card("Lena Fischer").pages[0].label,
             ContactLabel::Work
         );
-        let card = my_mail_model::ContactCard {
+        let card = asya_mail_model::ContactCard {
             nickname: "Le".to_owned(),
-            ..my_mail_model::ContactCard::default().with(&page(label.clone()))
+            ..asya_mail_model::ContactCard::default().with(&page(label.clone()))
         };
         let work = ContactWork::Create {
             key: NewItemKey::random(at(0)),
@@ -446,7 +446,7 @@ async fn answering(answer: impl Fn(&str, &str) -> Value + Send + Sync + 'static)
     server
 }
 
-fn microsoft_at(config: my_mail_graph::GraphConfig, server: &MockServer) -> Client {
+fn microsoft_at(config: asya_mail_graph::GraphConfig, server: &MockServer) -> Client {
     let at = GraphEndpoint::at(format!("{}/v1.0", server.uri()).parse().unwrap()).unwrap();
     let config = config.with_endpoint(at);
     let client = GraphClient::new(config, Arc::new(FakeTokens::default())).unwrap();
@@ -459,9 +459,9 @@ fn google_at(world: &World, server: &MockServer) -> Client {
     };
     let root: url::Url = format!("{}/", server.uri()).parse().unwrap();
     let config = fake.contacts_config().at(root);
-    let client = my_mail_google::ContactsClient::new(config, fake.tokens()).unwrap();
+    let client = asya_mail_google::ContactsClient::new(config, fake.tokens()).unwrap();
     let scope = "https://www.googleapis.com/auth/contacts";
-    let granted = my_mail_gmail::sign_in::scope::GrantedScopes::new(scope);
+    let granted = asya_mail_gmail::sign_in::scope::GrantedScopes::new(scope);
     Contacts::google(client, &granted, true).unwrap()
 }
 

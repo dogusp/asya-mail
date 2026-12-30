@@ -3,8 +3,8 @@
 
 use std::time::Duration;
 
-use my_mail_model::Timestamp;
-use my_mail_provider::ErrorKind;
+use asya_mail_model::Timestamp;
+use asya_mail_provider::ErrorKind;
 use proptest::prelude::*;
 
 use super::step::{Answer, Look, Next, Problem, Step, Tried, after_look, after_put};
@@ -41,7 +41,7 @@ enum Luck {
     Late(i64),
     Refuses,
     Busy,
-    /// my-mail is killed; with it all that was written since the last time the disk was waited for.
+    /// Asya Mail is killed; with it all that was written since the last time the disk was waited for.
     PowerCut,
     /// The account is removed, and that is undone.
     Undo,
@@ -71,7 +71,7 @@ impl World {
         }
     }
 
-    /// my-mail starts: what was on its way is looked for.
+    /// Asya Mail starts: what was on its way is looked for.
     fn start(&mut self) {
         for item in &mut self.rows {
             if item.state == State::Asked && item.look_at.is_none() {

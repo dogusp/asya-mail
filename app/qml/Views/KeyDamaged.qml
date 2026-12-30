@@ -1,7 +1,7 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
-// Before a damaged file with keys is deleted (DESIGN §3.41): nothing can bring back what is only there, so my-mail asks. Keeping it
+// Before a damaged file with keys is deleted (DESIGN §3.41): nothing can bring back what is only there, so Asya Mail asks. Keeping it
 // has the focus.
 KeyStep {
     id: step

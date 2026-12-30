@@ -8,20 +8,20 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_auth::{
+use asya_mail_auth::{
     AccountIdentity, AccountSecret, Ask, AuthConfig, Authenticator, CredentialStoreError,
     IdentityPlatform, KeyEntry, RefreshToken, RetryPolicy, SystemError,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, Capabilities, DavServers, DisplayName, Identity, IdentityKey, MailServers,
     NewAccount, Permissions, SentCopy, ServerId,
 };
-use my_mail_store::{
+use asya_mail_store::{
     DavDeclined, NotOnServer, OwnClient, OwnClientNeeds, OwnClientResult, SentCopies, Store,
     StoreError,
 };
+use base64::Engine as _;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use secrecy::SecretString;
 use serde_json::{Value, json};
 use tempfile::TempDir;
@@ -41,7 +41,7 @@ use crate::event::{EventSink, Events};
 use crate::status::StatusCell;
 use crate::test_server::own_server;
 use crate::{Command, Event};
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 
 /// An organisation's app registration in the fake directory.
 pub(super) const CLIENT: &str = "00001111-aaaa-2222-bbbb-3333cccc4444";
@@ -271,10 +271,10 @@ fn answer(script: &Mutex<Script>, request: &Request) -> ResponseTemplate {
     let asked = form.get("scope").cloned().unwrap_or_default();
     let further: Vec<&str> = asked
         .split(' ')
-        .filter(|scope| !my_mail_auth::SCOPES.contains(scope))
+        .filter(|scope| !asya_mail_auth::SCOPES.contains(scope))
         .collect();
-    let is_for_imap = asked.contains(my_mail_auth::IMAP_PERMISSION);
-    if is_for_imap && asked != format!("{} offline_access", my_mail_auth::IMAP_PERMISSION) {
+    let is_for_imap = asked.contains(asya_mail_auth::IMAP_PERMISSION);
+    if is_for_imap && asked != format!("{} offline_access", asya_mail_auth::IMAP_PERMISSION) {
         // "must all be from a single resource"
         return json_response(
             400,
@@ -488,8 +488,8 @@ impl FakeBrowser {
     }
 }
 
-/// The browser follows the sign-in page's redirect back to my-mail with `fields` and the
-/// page's `state`. Returns the HTTP status my-mail's listener answered with, or `None` when
+/// The browser follows the sign-in page's redirect back to Asya Mail with `fields` and the
+/// page's `state`. Returns the HTTP status Asya Mail's listener answered with, or `None` when
 /// nobody listens any more.
 pub(super) async fn follow(authorize_url: &str, fields: &[(&str, &str)]) -> Option<u16> {
     let url = Url::parse(authorize_url).unwrap();
@@ -509,7 +509,7 @@ pub(super) async fn follow(authorize_url: &str, fields: &[(&str, &str)]) -> Opti
         .build()
         .unwrap();
     let back = Url::parse(&format!("{}/?{answer}", query["redirect_uri"])).unwrap();
-    my_mail_auth::guard::local_only(&back);
+    asya_mail_auth::guard::local_only(&back);
     client
         .get(back)
         .send()
@@ -591,7 +591,7 @@ impl FakeVault {
         *self.door.lock().unwrap() = door;
     }
 
-    /// my-mail was updated, and the system would ask about that.
+    /// Asya Mail was updated, and the system would ask about that.
     pub(crate) fn was_updated(&self) {
         self.is_new_version.store(true, Ordering::SeqCst);
         self.set_door(Door::Locked);
@@ -655,7 +655,7 @@ impl FakeVault {
         self.secrets.lock().unwrap().clone()
     }
 
-    /// Has `everything` again, as if my-mail had been stopped then.
+    /// Has `everything` again, as if Asya Mail had been stopped then.
     pub(crate) fn has_again(&self, everything: HashMap<Identity, AccountSecret>) {
         *self.secrets.lock().unwrap() = everything;
     }
@@ -1341,7 +1341,7 @@ impl Bench {
         }
     }
 
-    /// Adds `person` with my-mail's registration, through the whole flow, and returns the
+    /// Adds `person` with Asya Mail's registration, through the whole flow, and returns the
     /// account. Expects the list to grow from `before` accounts.
     pub(super) async fn add(&mut self, person: &Person) -> AccountSummary {
         let before = self.status.get().accounts;

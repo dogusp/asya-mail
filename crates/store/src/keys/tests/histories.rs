@@ -1,5 +1,5 @@
 //! Two or three computers by chance: keys are added, changed, brought in and removed, files are carried from one to the other, cut short or
-//! with something wrong in them, my-mail ends after any step, and damaged files are let go. Nothing that came to be is lost, nothing that
+//! with something wrong in them, Asya Mail ends after any step, and damaged files are let go. Nothing that came to be is lost, nothing that
 //! was removed comes back or stays in a file, and nobody else may read any. From the review of 2026-12-24.
 
 use super::super::records::{self, All};
@@ -92,13 +92,13 @@ fn seen(texts: &std::collections::BTreeSet<String>, folder: &Path) -> Vec<String
 struct Turn {
     what: usize,
     this: Version,
-    /// After which step my-mail ends, if it does.
+    /// After which step Asya Mail ends, if it does.
     end: Option<usize>,
     /// For what goes wrong.
     when: String,
 }
 
-/// The user changes something, and my-mail starts again.
+/// The user changes something, and Asya Mail starts again.
 async fn change(world: &mut World, dice: &mut Dice, turn: &Turn) {
     let &Turn {
         what,
@@ -176,7 +176,7 @@ async fn change(world: &mut World, dice: &mut Dice, turn: &Turn) {
     world.store = KeyStore::open_in(world.folder()).await.unwrap();
 }
 
-/// A file comes from another day or another computer, perhaps damaged, and my-mail starts with it, perhaps not to the end.
+/// A file comes from another day or another computer, perhaps damaged, and Asya Mail starts with it, perhaps not to the end.
 async fn bring(world: &mut World, dice: &mut Dice, turn: &Turn, past: &[(Vec<u8>, All)]) {
     let &Turn { end, ref when, .. } = turn;
     let before = now(world).await;

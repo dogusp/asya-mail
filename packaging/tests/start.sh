@@ -8,8 +8,8 @@ set -eu
 
 HOME=$(mktemp -d)
 log=$HOME/log
-export HOME QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 MY_MAIL_DEBUG=1
-export DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent/my-mail-test-bus
+export HOME QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 ASYA_MAIL_DEBUG=1
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent/asya-mail-test-bus
 unset XDG_DATA_HOME XDG_CONFIG_HOME XDG_CACHE_HOME XDG_STATE_HOME
 "$@" 2> "$log" &
 app=$!
@@ -33,12 +33,12 @@ fi
 kill -TERM "$program"
 status=0
 wait "$app" || status=$?
-# Our own lines begin with a time and a level. Without a bus my-mail says so once, and that is all.
+# Our own lines begin with a time and a level. Without a bus Asya Mail says so once, and that is all.
 problems=$(grep -vE '^[0-9]{4}-[0-9T:.-]+Z +(INFO|DEBUG|TRACE) ' "$log" | grep -v 'no D-Bus session bus' || true)
 if [ "$status" -ne 0 ] || [ -n "$problems" ] || ! grep -q 'closed cleanly' "$log"; then
     cat "$log" >&2
     echo "error: $1 ended with $status and said: $problems" >&2
     exit 1
 fi
-test -d "$HOME/.local/share/my-mail"
+test -d "$HOME/.local/share/asya-mail"
 rm -rf "$HOME"

@@ -1,4 +1,4 @@
-//! One signed-in account's tokens while my-mail runs: the access token in memory, refreshed a
+//! One signed-in account's tokens while Asya Mail runs: the access token in memory, refreshed a
 //! little before it expires, and every new refresh token saved to the credential store in the
 //! background.
 //!
@@ -129,7 +129,7 @@ impl<S> fmt::Debug for Session<S> {
 }
 
 impl<S: RefreshTokenStore> Session<S> {
-    /// A session from a stored refresh token (my-mail starting with an account already added).
+    /// A session from a stored refresh token (Asya Mail starting with an account already added).
     /// The first [`Session::access_token`] refreshes.
     #[must_use]
     pub fn new(
@@ -402,7 +402,7 @@ impl<S: RefreshTokenStore> Shared<S> {
 mod tests {
     use std::sync::atomic::{AtomicUsize, Ordering};
 
-    use my_mail_model::{IdentityKey, ObjectId, TenantId};
+    use asya_mail_model::{IdentityKey, ObjectId, TenantId};
 
     use super::*;
     use crate::sign_in::AuthConfig;

@@ -1,4 +1,4 @@
-//! Windows' names of time zones against IANA's. Exchange, Outlook and files made with them name zones as Windows does; my-mail and
+//! Windows' names of time zones against IANA's. Exchange, Outlook and files made with them name zones as Windows does; Asya Mail and
 //! everybody else as IANA does.
 
 mod table;

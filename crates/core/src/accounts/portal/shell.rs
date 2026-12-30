@@ -3,7 +3,7 @@
 use std::fs::File;
 use std::path::Path;
 
-use my_mail_system::opener::{self, OpenError};
+use asya_mail_system::opener::{self, OpenError};
 
 use super::super::{Bus, ParentWindow};
 use super::BrowserError;

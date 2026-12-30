@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Groups…" (DESIGN §3.38), built from the category picker: the groups of the account with a box each, a field that finds one, and
 // "New group", whose second step asks for its name. A dash in a box: some of the people are in it.

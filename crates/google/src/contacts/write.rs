@@ -3,7 +3,7 @@
 //! <https://developers.google.com/people/api/rest/v1/people/createContact>, `…/updateContact`,
 //! `…/deleteContact` (read 2026-12-23).
 
-use my_mail_gmail::{AccessTokens, ErrorKind};
+use asya_mail_gmail::{AccessTokens, ErrorKind};
 use reqwest::Method;
 use serde_json::{Map, Value, json};
 

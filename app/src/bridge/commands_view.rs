@@ -1,13 +1,13 @@
 //! What each command does here, and which can run now (ARCHITECTURE §9.3, §9.6). The commands, their
-//! names and their keys are the core's one list (`my_mail_core::commands`, DESIGN §4.1); this says
+//! names and their keys are the core's one list (`asya_mail_core::commands`, DESIGN §4.1); this says
 //! where in the interface each does its work. Plain Rust, tested without Qt.
 
-use my_mail_core::commands::{
+use asya_mail_core::commands::{
     COMMANDS, Command, CommandId, KeyPlace, Keyboard, availability, flags, in_message_window,
     place_keys,
 };
-use my_mail_core::writing::{AnswerKind, DraftId};
-use my_mail_core::{
+use asya_mail_core::writing::{AnswerKind, DraftId};
+use asya_mail_core::{
     AccountId, ActionCommand, Classification, FlagChange, FolderId, FolderRole, HIDDEN_SUBJECT,
     InvitationAnswer, ListScope, MailAction, MessageId, ThemePreference,
 };
@@ -283,8 +283,8 @@ pub(crate) fn takes_out(action: &MailAction, acting: &Acting) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::commands::find;
-    use my_mail_core::{CategoryName, Event, ReadingTarget};
+    use asya_mail_core::commands::find;
+    use asya_mail_core::{CategoryName, Event, ReadingTarget};
 
     use super::super::acting::tests::{acting, choose, with_labels};
     use super::super::mail_data::tests::folder_id;
@@ -452,8 +452,8 @@ mod tests {
         let read = MessageId::from_raw(7).unwrap();
         acting.reading = Some(ReadingTarget::Message(read));
         let mut choice = acting.choice().clone();
-        choice.selection = Some(my_mail_core::Selection::Messages(vec![read]));
-        choice.known.subject = Some(my_mail_core::Subject::new("Plans"));
+        choice.selection = Some(asya_mail_core::Selection::Messages(vec![read]));
+        choice.known.subject = Some(asya_mail_core::Subject::new("Plans"));
         acting.choose(choice);
         for in_window in [false, true] {
             acting.in_window = in_window;
@@ -504,7 +504,7 @@ mod tests {
         acting.in_window = true;
         // As the hub does it when a window comes to the front.
         acting.choose(super::super::acting::Choice {
-            selection: Some(my_mail_core::Selection::Messages(vec![read])),
+            selection: Some(asya_mail_core::Selection::Messages(vec![read])),
             ..Default::default()
         });
         let does = |id| does(id, None, &acting);
@@ -706,7 +706,7 @@ mod tests {
         let other = CategoryName::new("Receipts").expect("a name");
         assert!(!takes_out(&remove(&other), &acting));
         // In a folder it is the other way round.
-        acting.list.scope = Some(my_mail_core::ListScope::Folder(folder_id(21)));
+        acting.list.scope = Some(asya_mail_core::ListScope::Folder(folder_id(21)));
         assert_eq!(does(CommandId::RemoveLabel, None, &acting), None);
         assert!(takes_out(&MailAction::MoveToLabel(travel.clone()), &acting));
         assert!(!takes_out(&remove(&travel), &acting));

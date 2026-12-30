@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Adding an account by its address (DESIGN §3.32 to §3.35), an account's own page and "Which folder is which?",

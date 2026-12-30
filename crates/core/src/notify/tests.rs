@@ -3,13 +3,13 @@
 
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, ClaimedAddress, Classification, DeltaCursor, DisplayName,
     FlagStatus, FolderId, FolderName, FolderRole, IdentityKey, Importance, ListScope, MailAction,
     Mailbox, MeetingMessage, MessageId, NewAccount, Preview, RemoteFolder, RemoteMessage, Subject,
     Timestamp,
 };
-use my_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, Store};
+use asya_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, Store};
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::task::JoinHandle;
 
@@ -19,7 +19,7 @@ use crate::{Event, Events, NotificationContent};
 
 const PATIENCE: Duration = Duration::from_secs(20);
 const QUIET: Duration = Duration::from_millis(300);
-/// When my-mail started, in these tests.
+/// When Asya Mail started, in these tests.
 const START: i64 = 1_800_000_000_000;
 const WORK: &str = "00000000-0000-4000-8000-0000000000aa";
 /// Microsoft's directory of personal accounts.
@@ -207,7 +207,7 @@ async fn account(store: &Store, n: u8, tenant: &str) -> Account {
             },
             format!("me{n}@example.com").parse().unwrap(),
             DisplayName::new("Test Person"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         ))
         .await
         .unwrap()
@@ -302,8 +302,8 @@ async fn only_new_focused_mail_of_others_is_told_of() {
         with("old", |m| {
             m.received_at = Timestamp::from_unix_millis(START - 5 * 60_000 - 1);
         }),
-        // From either of the user's accounts.
-        with("own", |m| m.from = Some(person("me2"))),
+        // Written to oneself.
+        with("own", |m| m.from = Some(person("me1"))),
     ];
     bench.comes(0, quiet).await;
     let Account { id, archive, .. } = bench.accounts[0];
@@ -324,12 +324,16 @@ async fn only_new_focused_mail_of_others_is_told_of() {
     let other = with("together", |m| m.classification = Classification::Other);
     bench.comes(0, vec![other]).await;
     bench.shown(2).await;
+    // What another account of one's own sent is news.
+    let sent = with("sent", |m| m.from = Some(person("me2")));
+    bench.comes(0, vec![sent]).await;
+    bench.shown(3).await;
     // Turned off, nothing is.
     bench
         .settings
         .send_modify(|settings| settings.notifications = false);
     bench.comes(0, vec![mail("off", "Mara")]).await;
-    bench.still(2).await;
+    bench.still(3).await;
     bench.stop().await;
 }
 
@@ -463,7 +467,7 @@ async fn it_goes_away_once_its_mail_was_read_elsewhere() {
     bench.put(archive, vec![mail("b", "Priya")]).await;
     bench.tell(Input::Changed);
     assert_eq!(bench.closed(1).await, [shown[0].id.clone()]);
-    // What is left goes with my-mail: its buttons would do nothing.
+    // What is left goes with asya-mail: its buttons would do nothing.
     let desktop = bench.stop().await;
     assert_eq!(desktop.closed()[1..], [shown[1].id.clone()]);
 }
@@ -578,7 +582,7 @@ fn ringing(can_join: bool) -> calendar::Ringing {
         place: agenda::Place::default(),
         is_online: can_join,
         can_join,
-        day: my_mail_model::Day::new(2026, 12, 22).unwrap(),
+        day: asya_mail_model::Day::new(2026, 12, 22).unwrap(),
         days_ahead: 0,
         minutes: Some((840, 855)),
         countdown: Some(agenda::Countdown::StartsIn(15)),
@@ -652,7 +656,7 @@ async fn a_reminder_can_be_joined_put_off_and_opened() {
         bench.desktop.press(&shown.id, button, Some("FAKE")).await;
         let opened = NotifyEvent::OpenEvent {
             key: Key::Draft(7),
-            day: my_mail_model::Day::new(2026, 12, 22).unwrap(),
+            day: asya_mail_model::Day::new(2026, 12, 22).unwrap(),
             activation: token("FAKE"),
         };
         assert_eq!(bench.event().await, opened);
@@ -662,7 +666,7 @@ async fn a_reminder_can_be_joined_put_off_and_opened() {
 }
 
 #[tokio::test]
-async fn a_reminder_goes_when_it_is_over_and_with_my_mail() {
+async fn a_reminder_goes_when_it_is_over_and_with_asya_mail() {
     use crate::calendar::{Key, Note};
     let bench = Bench::new().await;
     bench
@@ -753,7 +757,7 @@ async fn the_reminders_that_are_left_have_one_notification() {
         bench.closed(count).await;
         bench.reminders.send(Note::More(2)).unwrap();
     }
-    // Nothing is left of them: it goes, and so does one that is there when my-mail ends.
+    // Nothing is left of them: it goes, and so does one that is there when Asya Mail ends.
     bench.shown(4).await;
     bench.reminders.send(Note::More(0)).unwrap();
     bench.closed(4).await;

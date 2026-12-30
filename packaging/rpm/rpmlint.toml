@@ -1,5 +1,5 @@
 Filters = [
-  # `my-mail --help` says it all.
+  # `asya-mail --help` says it all.
   "no-manual-page-for-binary",
   # An SPDX name that rpmlint's list does not have yet.
   "invalid-license Ubuntu-font-1.0",

@@ -2,8 +2,8 @@
 
 use std::sync::Mutex;
 
-use my_mail_model::{DisplayName, Timestamp};
-use my_mail_store::{
+use asya_mail_model::{DisplayName, Timestamp};
+use asya_mail_store::{
     KeyAddress, KeyKind, KeySource, KeyWithdrawal, KeyWord, NewPeerKey, WhyWithdrawn,
 };
 use sha2::{Digest as _, Sha256};
@@ -160,7 +160,7 @@ async fn a_key_that_is_over_says_why() {
     came(&world, &old, PAUL, 5).await;
     let state = paul(&world, &memory).await.state;
     assert_eq!(state, PersonState::Over(KeyOver::Ended(ended)));
-    // What my-mail knows of a withdrawal goes before.
+    // What Asya Mail knows of a withdrawal goes before.
     let withdrawal = KeyWithdrawal {
         key: old.key(),
         why: WhyWithdrawn::Retired,

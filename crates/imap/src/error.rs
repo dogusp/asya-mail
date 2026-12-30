@@ -9,8 +9,8 @@ use std::fmt;
 use std::io;
 use std::sync::Arc;
 
-use my_mail_net::sasl::SaslError;
-use my_mail_net::{NetError, ServerText, UnusableCredential};
+use asya_mail_net::sasl::SaslError;
+use asya_mail_net::{NetError, ServerText, UnusableCredential};
 
 use crate::capability::Feature;
 use crate::command::InvalidValue;
@@ -269,7 +269,7 @@ pub enum ImapError {
     #[error("the sign-in was refused before and is not repeated")]
     SignInNeeded,
 
-    /// The server offers no way to sign in that my-mail uses.
+    /// The server offers no way to sign in that Asya Mail uses.
     #[error("the server offers no sign-in method that can be used")]
     NoMechanism,
 
@@ -306,7 +306,7 @@ pub enum ImapError {
     #[error(transparent)]
     Protocol(#[from] Malformed),
 
-    /// The server speaks no IMAP that my-mail knows.
+    /// The server speaks no IMAP that Asya Mail knows.
     #[error("the server is no IMAP server Asya Mail can use")]
     NotImap,
 

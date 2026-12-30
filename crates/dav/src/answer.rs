@@ -3,7 +3,7 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
-use my_mail_net::ServerText;
+use asya_mail_net::ServerText;
 use url::Url;
 
 use crate::error::{BadAnswer, DavError, Result};

@@ -8,12 +8,12 @@ mod support;
 use std::collections::BTreeMap;
 use std::io::{Cursor, Write};
 
+use asya_mail_pst::{
+    Damage, FolderId, FolderKind, LossKind, MessageError, MessageId, Options, Pst, PstError, Role,
+};
 use maker::{
     Attachment, Coding, File, Folder, LAYOUTS, Layout, Made, Message, Part, Val, What, mend, props,
     text,
-};
-use my_mail_pst::{
-    Damage, FolderId, FolderKind, LossKind, MessageError, MessageId, Options, Pst, PstError, Role,
 };
 use proptest::prelude::*;
 use support::{all, mail, next, open};
@@ -353,7 +353,7 @@ fn broken_tables_and_folders_are_made_up_for() {
             .rfind(|part| part.node == node && part.what == What::Data);
         open(wipe(&made, part.unwrap())).contents().unwrap()
     };
-    let list = |contents: &my_mail_pst::Contents| {
+    let list = |contents: &asya_mail_pst::Contents| {
         let folders = contents.folders.iter();
         folders
             .map(|own| (own.name.clone(), own.items, own.parent, own.is_damaged))
@@ -551,7 +551,7 @@ fn a_signed_body_that_is_cut_is_told() {
         .unwrap();
     assert_eq!(
         (told.body, told.losses.len()),
-        (my_mail_pst::Body::Original, 0)
+        (asya_mail_pst::Body::Original, 0)
     );
     let blocks = made
         .parts
@@ -561,7 +561,7 @@ fn a_signed_body_that_is_cut_is_told() {
     let told = open(wipe(&made, second))
         .write_message(id, &mut Vec::new())
         .unwrap();
-    assert_eq!(told.body, my_mail_pst::Body::Original);
+    assert_eq!(told.body, asya_mail_pst::Body::Original);
     assert_eq!(
         told.losses.iter().map(|loss| loss.what).collect::<Vec<_>>(),
         [LossKind::Text]

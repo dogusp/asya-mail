@@ -8,13 +8,13 @@ mod common;
 #[path = "../../openssl-cms/tests/common/mod.rs"]
 mod people;
 
+use asya_mail_cms_envelope::{Cipher, Digest, Envelope};
+use asya_mail_seal::facts::{PgpState, SmimeState};
+use asya_mail_seal::own::{new_passphrase, usual_end};
+use asya_mail_seal::pgp::{Message, Pick};
+use asya_mail_seal::protocol::{Locked, SmimeReader};
+use asya_mail_seal::{OwnPgp, OwnSmime, Signers};
 use common::{TEXT, now, seals, within};
-use my_mail_cms_envelope::{Cipher, Digest, Envelope};
-use my_mail_seal::facts::{PgpState, SmimeState};
-use my_mail_seal::own::{new_passphrase, usual_end};
-use my_mail_seal::pgp::{Message, Pick};
-use my_mail_seal::protocol::{Locked, SmimeReader};
-use my_mail_seal::{OwnPgp, OwnSmime, Signers};
 use tracing_subscriber::filter::LevelFilter;
 
 /// The log says where in the helper something failed.

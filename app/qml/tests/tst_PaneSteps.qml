@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // Two parts beside each other, or one after the other in a narrow window (DESIGN §3.44).
 TestCase {

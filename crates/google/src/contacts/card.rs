@@ -8,8 +8,8 @@
 
 use std::fmt;
 
-use my_mail_ical::{Chat, Email, Label, Name, Page, PartialDate, Phone, PostalAddress};
-use my_mail_model::address_key;
+use asya_mail_ical::{Chat, Email, Label, Name, Page, PartialDate, Phone, PostalAddress};
+use asya_mail_model::address_key;
 use serde_json::{Map, Value, json};
 
 use crate::text::{MAX_LINE, MAX_TEXT, line, many_lines, one_line};
@@ -621,7 +621,7 @@ impl Field for Option<PartialDate> {
     }
 }
 
-/// Everything my-mail reads of a contact. Empty is not known. `Debug` shows only which fields say something.
+/// Everything Asya Mail reads of a contact. Empty is not known. `Debug` shows only which fields say something.
 #[derive(Clone, PartialEq, Eq, Default)]
 pub struct ContactCard {
     /// The name.
@@ -984,7 +984,7 @@ mod tests {
             value(&card, ContactField::Emails, &person)[0]["type"],
             "other"
         );
-        // The same address in another way is the same entry, with what my-mail doesn't know of it.
+        // The same address in another way is the same entry, with what Asya Mail doesn't know of it.
         let mut there = person.clone();
         there["emailAddresses"][0]["value"] = json!("lena@m\u{fc}nchen.example");
         let mut again = read(&there);

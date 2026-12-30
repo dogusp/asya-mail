@@ -1,7 +1,7 @@
-//! macOS's notification centre. **Not tried yet**: it compiles, and never ran.
+//! macOS's notification centre.
 //!
 //! It is there for programs in a bundle only (from a terminal the first call would end the process), and asks the user
-//! once whether my-mail may show any. The first notification waits for that answer in the system, not here.
+//! once whether Asya Mail may show any. The first notification waits for that answer in the system, not here.
 #![allow(unsafe_code)] // A delegate is a class of our own, which Rust can't check against Apple's headers.
 
 use std::collections::BTreeMap;
@@ -27,7 +27,7 @@ struct Told(mpsc::UnboundedSender<Reaction>);
 define_class!(
     // SAFETY: NSObject asks nothing of its subclasses, and the class has no `Drop` of its own.
     #[unsafe(super(NSObject))]
-    #[name = "MyMailNotificationDelegate"]
+    #[name = "AsyaMailNotificationDelegate"]
     #[ivars = Told]
     struct Delegate;
 
@@ -35,7 +35,7 @@ define_class!(
 
     // SAFETY: the methods are as Apple declares them.
     unsafe impl UNUserNotificationCenterDelegate for Delegate {
-        /// While my-mail is in front macOS would show nothing. Whether to show one then was decided already.
+        /// While Asya Mail is in front macOS would show nothing. Whether to show one then was decided already.
         #[unsafe(method(userNotificationCenter:willPresentNotification:withCompletionHandler:))]
         fn will_present(
             &self,
@@ -77,7 +77,7 @@ define_class!(
                         button: (*action != *itself).then(|| action.to_string()),
                     }
                 };
-                // Nobody listens once my-mail ends.
+                // Nobody listens once Asya Mail ends.
                 let _ = self.ivars().0.send(reaction);
             }
             done.call(());
@@ -190,7 +190,7 @@ impl Center {
             .iter()
             .map(|button| button.name)
             .collect();
-        let name = format!("my-mail:{}", names.join("+"));
+        let name = format!("asya-mail:{}", names.join("+"));
         if !self.categories.contains_key(&name) {
             let buttons = notification.buttons.iter();
             let buttons = buttons.map(|button| (button.name.to_owned(), button.label.to_owned()));

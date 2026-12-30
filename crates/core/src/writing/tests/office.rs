@@ -2,7 +2,7 @@
 //! account, and [`super::wire`] in front of each, where whatever goes wrong or happens elsewhere happens at the moment a story names.
 //!
 //! - A message is known by its `Message-ID`, never by its words, and everything an outgoing server took is counted.
-//! - Every version of a draft is another message there. What my-mail took away is remembered as gone.
+//! - Every version of a draft is another message there. What Asya Mail took away is remembered as gone.
 //! - With `IS_MIXED` the second account is at Microsoft: a draft can move between servers of both kinds.
 //! - What the post office can do besides ([`Office::post`]) is for tests that name it: a trouble at any step of a sending, a connection
 //!   that ends after any byte, copies in Sent that come at once, late or never, a search that is behind, a stranger's twin.
@@ -12,20 +12,20 @@ use std::fmt::Write as _;
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
 use std::time::{Duration, Instant};
 
-use base64::Engine as _;
-use base64::prelude::BASE64_STANDARD;
-use my_mail_imap::{CredentialProblem, CredentialUnavailable, Credentials, ImapServer, Pipes};
-use my_mail_mime::{Disposition, Mime, Part};
-use my_mail_model::{
+use asya_mail_imap::{CredentialProblem, CredentialUnavailable, Credentials, ImapServer, Pipes};
+use asya_mail_mime::{Disposition, Mime, Part};
+use asya_mail_model::{
     AccountId, Capabilities, ConfirmedFolders, DavServers, DeltaCursor, DisplayName, Encryption,
     FolderRole, MailAccess, MailServer, MailServers, MessageId, NewAccess, NewAccount, Origin,
     Permissions, ServerId,
 };
-use my_mail_net::{Credential, TlsClient};
-use my_mail_provider::Roles;
-use my_mail_provider::imap::{AnyCredentials, ImapMailbox};
-use my_mail_provider::post::Post;
-use my_mail_store::{DraftFile, DraftRow, FolderChange, FolderPage, Store};
+use asya_mail_net::{Credential, TlsClient};
+use asya_mail_provider::Roles;
+use asya_mail_provider::imap::{AnyCredentials, ImapMailbox};
+use asya_mail_provider::post::Post;
+use asya_mail_store::{DraftFile, DraftRow, FolderChange, FolderPage, Store};
+use base64::Engine as _;
+use base64::prelude::BASE64_STANDARD;
 use tokio::net::{TcpListener, TcpSocket, TcpStream};
 use tokio::sync::watch;
 use tokio::task::JoinHandle;
@@ -38,11 +38,11 @@ use super::wire::{self, Asked, Fate, Listener, Spot};
 use super::world::{Moment, World, Wrong};
 use crate::accounts::tokens::Reached;
 
-/// The folders my-mail has to do with when it writes, as the post office calls them.
+/// The folders Asya Mail has to do with when it writes, as the post office calls them.
 pub(super) const DRAFTS: &str = "Drafts";
 pub(super) const SENT: &str = "Sent";
 const TRASH: &str = "Trash";
-/// A little less than the tests' `late_patience`, which my-mail counts from a moment before the request.
+/// A little less than the tests' `late_patience`, which Asya Mail counts from a moment before the request.
 const NEARLY_GIVEN_UP: Duration = Duration::from_millis(300);
 pub(super) const INBOX: &str = "INBOX";
 
@@ -76,7 +76,7 @@ enum Slow {
     Draft(usize, u32),
 }
 
-/// What another device did that my-mail has not looked at since.
+/// What another device did that Asya Mail has not looked at since.
 struct Unseen {
     side: usize,
     word: String,
@@ -96,7 +96,7 @@ struct Book {
     /// How much of what each outgoing server took is in the record, and of what the other provider has.
     taken: [usize; 2],
     others: (usize, usize),
-    /// The `Message-ID`s of what my-mail put into a mailbox.
+    /// The `Message-ID`s of what Asya Mail put into a mailbox.
     ours: BTreeSet<String>,
     /// The ones whose copy came into Sent after nobody waited for it any more.
     late_copies: BTreeSet<String>,
@@ -104,7 +104,7 @@ struct Book {
     /// (`late_patience`): they stay, as nobody knows of them.
     on_their_way: BTreeMap<String, Instant>,
     late_drafts: BTreeSet<String>,
-    /// The last copy my-mail put into Sent, at each side.
+    /// The last copy Asya Mail put into Sent, at each side.
     last_copies: BTreeMap<usize, String>,
     /// The drafts as they were at the last look, and the ones another device took away since.
     drafts: BTreeMap<String, Mail>,
@@ -126,7 +126,7 @@ struct Side {
     tokens: BTreeMap<String, ServerId>,
     folders: Vec<FolderChange>,
     tls: TlsClient,
-    /// Where my-mail sends to.
+    /// Where Asya Mail sends to.
     outlet: u16,
     accepting: JoinHandle<()>,
 }
@@ -198,7 +198,7 @@ fn bare(id: &str) -> String {
 pub(super) fn read(raw: &[u8]) -> Mail {
     let mime = Mime::read(raw.to_vec()).unwrap();
     let view = mime.message();
-    let addresses = |all: my_mail_mime::Addresses| -> Vec<String> {
+    let addresses = |all: asya_mail_mime::Addresses| -> Vec<String> {
         let all = all
             .mailboxes
             .iter()
@@ -235,7 +235,7 @@ pub(super) fn read(raw: &[u8]) -> Mail {
     mail
 }
 
-/// A message as another program writes it: nothing here is my-mail's own writer.
+/// A message as another program writes it: nothing here is Asya Mail's own writer.
 pub(super) fn written(mail: &Mail) -> Vec<u8> {
     let encoded = |bytes: &[u8]| -> String {
         let all = BASE64_STANDARD.encode(bytes);
@@ -604,7 +604,7 @@ impl Inner {
         had_begun && next.is_some_and(|line| !line.contains("EHLO"))
     }
 
-    /// Whether my-mail never heard that this message is there: its upload had no answer, and nobody can know then that somebody else sent
+    /// Whether Asya Mail never heard that this message is there: its upload had no answer, and nobody can know then that somebody else sent
     /// it. What the server took it has asked for by its number.
     fn is_unheard(book: &Book, side: usize, uid: u32) -> bool {
         let side = format!("{}: ", side + 1);
@@ -700,7 +700,7 @@ impl Inner {
             }
             let was_sent = matches!(act, Act::Sent | Act::TextAndSent);
             if is_done && was_sent && is_unheard && asked.spot == Spot::Bin {
-                // my-mail asked for this draft to be deleted and heard nothing. It is gone, and nobody can know by whom.
+                // Asya Mail asked for this draft to be deleted and heard nothing. It is gone, and nobody can know by whom.
                 let id = book.record.went.last().map(|(_, mail)| mail.id.clone());
                 book.record.excused.extend(id);
             }
@@ -872,7 +872,7 @@ impl<const IS_MIXED: bool> Office<IS_MIXED> {
         let mut parts = Vec::new();
         for _ in 0..count {
             let post = PostOffice::open(capabilities, keeps).await;
-            // Little of a long message fits on the way: my-mail is still in the middle of it when the server is.
+            // Little of a long message fits on the way: Asya Mail is still in the middle of it when the server is.
             let socket = TcpSocket::new_v4().unwrap();
             socket.set_recv_buffer_size(8 * 1024).unwrap();
             socket.bind("127.0.0.1:0".parse().unwrap()).unwrap();
@@ -957,7 +957,7 @@ impl<const IS_MIXED: bool> Office<IS_MIXED> {
             identity: mail.mailbox().into(),
             address: address.parse().unwrap(),
             display_name: DisplayName::new("Test Person"),
-            registration: my_mail_model::AppRegistration::MyMail,
+            registration: asya_mail_model::AppRegistration::AsyaMail,
             access: NewAccess::Imap {
                 mail: Box::new(mail),
                 dav: Box::<DavServers>::default(),
@@ -991,7 +991,7 @@ impl<const IS_MIXED: bool> Office<IS_MIXED> {
         }));
         let port = 993.try_into().unwrap();
         let kept = |host| MailServer::new(host, port, Encryption::Tls, "me").unwrap();
-        let outgoing = my_mail_smtp::Server {
+        let outgoing = asya_mail_smtp::Server {
             port: at.outlet,
             ..at.post.server()
         };
@@ -1012,7 +1012,7 @@ impl<const IS_MIXED: bool> Office<IS_MIXED> {
         })
     }
 
-    /// The outgoing server of `owner`, as my-mail reaches it.
+    /// The outgoing server of `owner`, as Asya Mail reaches it.
     pub(super) fn outlet(&self, owner: u8) -> Post {
         let side = &self.0.sides[usize::from(owner) - 1];
         let mut server = side.post.server();

@@ -1,7 +1,7 @@
 //! What is done with a whole series at Microsoft, where the meetings that differ lose what is theirs, and what is said to its guests.
 
-use my_mail_model::{EventWork, OccurrenceTime};
-use my_mail_store::ItemCall;
+use asya_mail_model::{EventWork, OccurrenceTime};
+use asya_mail_store::ItemCall;
 
 use super::acting::{Answer, key, later, only};
 use super::*;

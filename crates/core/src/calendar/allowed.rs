@@ -1,7 +1,7 @@
 //! What can be done with an event: one answer for its menu, its keys, its buttons and for dragging it. What a server can't do
 //! isn't offered; what only can't be done now says why.
 
-use my_mail_model::{CalendarAbilities, CalendarRights, Changeable, EventRecord};
+use asya_mail_model::{CalendarAbilities, CalendarRights, Changeable, EventRecord};
 
 /// What is known of an event. The rows of a view know as much, except whether it was read whole.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -225,7 +225,7 @@ pub fn allowed(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::Invitations;
+    use asya_mail_model::Invitations;
 
     use super::*;
 

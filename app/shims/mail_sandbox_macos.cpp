@@ -1,4 +1,4 @@
-#include "my-mail/shims/mail_sandbox.h"
+#include "asya-mail/shims/mail_sandbox.h"
 
 #include <cerrno>
 #include <crt_externs.h>
@@ -36,7 +36,7 @@ int run(const char* const* arguments)
 // Seatbelt, the system's sandbox, which the engine's page process locks itself into. Tried with the
 // system's own tool: a child of a program with threads may not call the library itself. A file everybody
 // reads must be readable with a profile that allows it and out of reach with one that does not.
-bool mymail::trySandbox()
+bool asyamail::trySandbox()
 {
     static constexpr const char* open[]
         = {"/usr/bin/sandbox-exec", "-p", "(version 1)(allow default)", "/bin/cat", "/private/etc/hosts", nullptr};

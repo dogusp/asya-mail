@@ -7,13 +7,13 @@
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Act, AttendeeKind, CalendarCommand, CalendarEvent, Cannot, Edits, EventTime, FormAct, FormEnd,
     FormFields, FormProblem, FormValue, Invitee, Key, ListedCalendar, OccurrenceKey, Privacy,
     RepeatDay, RepeatRule, Repeats, ShownForm, ShownWords, Wall, WordsStand, moments,
 };
-use my_mail_core::writing::{RecipientEntry, RecipientList, WritingEvent, split_recipients};
-use my_mail_core::{
+use asya_mail_core::writing::{RecipientEntry, RecipientList, WritingEvent, split_recipients};
+use asya_mail_core::{
     AccountId, CalendarId, CategoryName, Command, Day, EmailAddress, Event, OccurrenceTime,
     ParentWindow, Recipient, SignInAttempt, Weekday, address_key,
 };
@@ -147,7 +147,7 @@ pub(crate) struct Face {
     pub(crate) shape: &'static str,
     pub(crate) colour: &'static str,
     pub(crate) optional_shown: bool,
-    /// More are in it than my-mail can read: nobody can be added or taken out, as those would be uninvited.
+    /// More are in it than Asya Mail can read: nobody can be added or taken out, as those would be uninvited.
     pub(crate) people_fixed: bool,
     /// Why that is so.
     pub(crate) people_note: String,

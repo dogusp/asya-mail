@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Where the keyboard stands in a pane that has only words to show, over them (DESIGN §4.3): the ring says where
 // it is, and a screen reader hears the words. It does nothing itself.

@@ -1,8 +1,8 @@
 //! Any HTML, as the editor's, pasted or in a draft, gives a text that sanitising does not change.
 #![no_main]
 
+use asya_mail_compose::{Fragment, PictureSource};
 use libfuzzer_sys::fuzz_target;
-use my_mail_compose::{Fragment, PictureSource};
 
 fuzz_target!(|html: &str| {
     let picture = |src: &str| Some(PictureSource::Inline(format!("{}@x", src.len())));

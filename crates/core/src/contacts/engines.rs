@@ -5,14 +5,14 @@
 //! are never two. Its client is lent to a search in the directory meanwhile ([`Engines::client`]), so an account has one and its limits hold for
 //! both.
 //!
-//! **Nothing is asked for at a provider that my-mail may not read contacts at** ([`NoContacts::NotAllowed`]): the user allows it first.
+//! **Nothing is asked for at a provider that Asya Mail may not read contacts at** ([`NoContacts::NotAllowed`]): the user allows it first.
 
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use my_mail_model::AccountId;
-use my_mail_store::Store;
-use my_mail_sync::{
+use asya_mail_model::AccountId;
+use asya_mail_store::Store;
+use asya_mail_sync::{
     Backoff, CalendarConfig, Clock, Connectivity, ContactEngine, ContactNotice, ContactParts,
 };
 use tokio::sync::{Notify, mpsc, watch};

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // An account's labels to choose from (DESIGN §3.35, §3.36): where a new one goes, and which the folder list shows. A field that
 // filters, and the labels as a tree with their dots, with a box each where several can be on. The rows are the core's; the focus stays

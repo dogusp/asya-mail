@@ -8,7 +8,7 @@
 
 use std::path::{Path, PathBuf};
 
-use my_mail_model::{AccountId, FolderId, MessageId, Timestamp};
+use asya_mail_model::{AccountId, FolderId, MessageId, Timestamp};
 use rusqlite::{Row, params};
 
 use crate::actions::chosen_folders::ChosenFolders;
@@ -37,7 +37,7 @@ words! {
 words! {
     /// How an export stands.
     ExportState {
-        /// Its messages are being chosen. Ends with my-mail.
+        /// Its messages are being chosen. Ends with Asya Mail.
         New = "new",
         /// Another one runs.
         Queued = "queued",

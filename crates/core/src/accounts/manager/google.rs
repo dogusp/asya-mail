@@ -7,15 +7,15 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use my_mail_auth::{AccessToken, AccountSecret, CredentialStoreError, GoogleClientSecret};
-use my_mail_discover::{Address, Provider};
-use my_mail_gmail::sign_in::scope::{GMAIL, GMAIL_SETTINGS, GrantedScopes, Scope};
-use my_mail_gmail::sign_in::{
+use asya_mail_auth::{AccessToken, AccountSecret, CredentialStoreError, GoogleClientSecret};
+use asya_mail_discover::{Address, Provider};
+use asya_mail_gmail::sign_in::scope::{GMAIL, GMAIL_SETTINGS, GrantedScopes, Scope};
+use asya_mail_gmail::sign_in::{
     ClientError, GoogleClient, SignInError, SignInErrorKind, SignInRequest, SignedIn,
 };
-use my_mail_gmail::{AccessTokens, ErrorKind, GmailClient, GmailError, TokenUnavailable};
-use my_mail_google::Feature;
-use my_mail_model::{
+use asya_mail_gmail::{AccessTokens, ErrorKind, GmailClient, GmailError, TokenUnavailable};
+use asya_mail_google::Feature;
+use asya_mail_model::{
     AccountId, AppRegistration, Capabilities, ConfirmedFolders, DisplayName, EmailAddress,
     Identity, NewAccess, NewAccount, Permissions,
 };
@@ -581,7 +581,7 @@ impl<R: Records, V: Vault, B: Browser> Manager<R, V, B> {
             identity: own.identity.clone(),
             address,
             display_name: DisplayName::new(own.signed_in.account.name.as_deref().unwrap_or("")),
-            registration: AppRegistration::MyMail,
+            registration: AppRegistration::AsyaMail,
             access: NewAccess::Gmail,
             capabilities: Some(own.capabilities()),
             permissions: own.permissions(),

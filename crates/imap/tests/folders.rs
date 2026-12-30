@@ -4,8 +4,8 @@
 
 mod common;
 
+use asya_mail_imap::{ErrorKind, Role, ServerFolder};
 use common::{BARE, CONDSTORE, EVERYTHING, Fake, PLAIN, Trick, inbox, named};
-use my_mail_imap::{ErrorKind, Role, ServerFolder};
 
 fn find<'a>(folders: &'a [ServerFolder], name: &str) -> &'a ServerFolder {
     folders

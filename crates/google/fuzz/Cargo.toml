@@ -1,4 +1,4 @@
-# The fuzz target for the parsers of my-mail-google that read untrusted input: events, calendars and people
+# The fuzz target for the parsers of asya-mail-google that read untrusted input: events, calendars and people
 # (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly toolchain, everything else
 # builds on stable.
 #
@@ -7,7 +7,7 @@
 # (run from crates/google; see the `testing` skill).
 
 [package]
-name = "my-mail-google-fuzz"
+name = "asya-mail-google-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -18,7 +18,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-google = { path = "..", features = ["fuzzing"] }
+asya-mail-google = { path = "..", features = ["fuzzing"] }
 serde_json = "1.0.157"
 
 # Its own workspace, so the main workspace neither builds it nor claims it.

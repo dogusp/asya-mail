@@ -6,12 +6,12 @@
 //! **A form that could be filled in once is not taken back.** Where the contact has to be read anew, it stays as it is until that is done, and what
 //! is new comes in then.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactAbilities, ContactCall, ContactCard, ContactGroupId, ContactId,
     ContactPlaceId, ContactWish, ContactWork, GroupKey, Kept, Member, NewItemKey, RemoteId,
     Timestamp,
 };
-use my_mail_store::{ItemCall, NewItemChange, OpenContact, OpenGroup, Store, StoreError};
+use asya_mail_store::{ItemCall, NewItemChange, OpenContact, OpenGroup, Store, StoreError};
 
 use super::accounts::{Accounts, Book};
 use super::form::{Base, FormCard, Own, Trouble};

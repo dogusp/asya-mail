@@ -13,7 +13,7 @@
 //! ([`KeyStore::peer_keys_needed`]); the others he [lets go](KeyStore::let_go_peer_keys), and tries again. If all are needed there
 //! is nothing left to offer, and the new key isn't kept: it is read from its message each time.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rusqlite::params;
 
 use super::file::passed_over;

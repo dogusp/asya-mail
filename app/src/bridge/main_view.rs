@@ -3,8 +3,8 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{Density, Event, SettingChange, Settings};
 use cxx_qt::{CxxQtType, Threading};
-use my_mail_core::{Density, Event, SettingChange, Settings};
 
 use super::hub;
 use crate::context;

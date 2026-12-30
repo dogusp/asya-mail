@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One person on "People's keys" (DESIGN §3.41): the keys that are here, each with what is known of it, "Always encrypt to…", and what
 // can be done with them. Words and state are the core's (`PeopleKeys`, ARCHITECTURE §9.18); comparing opens over it (PeopleKeyDialog).

@@ -7,10 +7,10 @@
 use std::collections::HashMap;
 use std::hash::{BuildHasher as _, RandomState};
 
+use asya_mail_gmail::{Part, PartBody};
+use asya_mail_mime::Mime;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use my_mail_gmail::{Part, PartBody};
-use my_mail_mime::Mime;
 
 /// A line of base64: 76 letters (RFC 2045, 6.8).
 const LINE: usize = 57;

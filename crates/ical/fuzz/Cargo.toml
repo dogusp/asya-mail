@@ -1,4 +1,4 @@
-# Fuzz targets for my-mail-ical (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the
+# Fuzz targets for asya-mail-ical (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the
 # nightly toolchain, everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run calendar -- -max_total_time=120 -max_len=4000 -timeout=5 -dict=fuzz/ical.dict
@@ -6,7 +6,7 @@
 # (run from crates/ical; see the `testing` skill). `seed.sh` fills the corpora from the files of the tests.
 
 [package]
-name = "my-mail-ical-fuzz"
+name = "asya-mail-ical-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -18,7 +18,7 @@ cargo-fuzz = true
 [dependencies]
 jiff = "1.1"
 libfuzzer-sys = "0.4.13"
-my-mail-ical = { path = ".." }
+asya-mail-ical = { path = ".." }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

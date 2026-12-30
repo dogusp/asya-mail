@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use my_mail_model::{ContactId, ContactNews};
+use asya_mail_model::{ContactId, ContactNews};
 
 use super::super::search::{find, suggest};
 use super::super::*;
@@ -37,8 +37,8 @@ async fn world() -> World {
 
 /// Whether each word that was typed is the beginning of one of the text.
 fn has(text: &str, typed: &str) -> bool {
-    let text = my_mail_search::fold(text);
-    let typed = my_mail_search::fold(typed);
+    let text = asya_mail_search::fold(text);
+    let typed = asya_mail_search::fold(typed);
     let mut typed = typed.split_whitespace().peekable();
     typed.peek().is_some()
         && typed.all(|word| {
@@ -154,9 +154,9 @@ async fn numbers_and_groups_are_found_too() {
     let ContactNews::Contact(mut stored) = world.servers[0].read(&ann) else {
         panic!("she is there")
     };
-    stored.contact.card.phones = vec![my_mail_model::ContactPhone {
+    stored.contact.card.phones = vec![asya_mail_model::ContactPhone {
         number: "+49 (30) 12 34 56".to_owned(),
-        label: my_mail_model::ContactLabel::Other,
+        label: asya_mail_model::ContactLabel::Other,
         is_preferred: false,
     }];
     let place = world.store.contact_places().await.unwrap()[0].id;

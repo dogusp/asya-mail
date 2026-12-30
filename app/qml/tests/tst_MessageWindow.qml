@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Messages in windows of their own (DESIGN §3.26, ARCHITECTURE §9.13).
@@ -326,7 +326,7 @@ TestCase {
         tryVerify(() => first.pane.activeFocus, 1000, "the keyboard is on the message again")
     }
 
-    // my-mail ends with its last window, so none stays, and what is written is handed over first.
+    // Asya Mail ends with its last window, so none stays, and what is written is handed over first.
     function test_quitting_closes_every_window() {
         if (Qt.platform.pluginName === "offscreen")
             ignoreWarning("This plugin does not support raise()")

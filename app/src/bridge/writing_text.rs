@@ -2,13 +2,13 @@
 //! toasts and the outbox say. Names, addresses, subjects and file names are untrusted: a line composed
 //! here has no control characters and nothing that turns text around. Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::Answer;
-use my_mail_core::writing::{
+use asya_mail_core::calendar::Answer;
+use asya_mail_core::writing::{
     AboutMeeting, FailureReason, Field, FileFault, FileProgress, FileRow, HiddenFate, HiddenIn,
     MailTask, MeetingMailKind, Notice, OutboxMessage, OutboxState, OutboxTask, Question,
     RecipientEntry, SaveState, SendBlocker,
 };
-use my_mail_core::{
+use asya_mail_core::{
     EmailAddress, InvitationAnswer, Mailbox, Problem, ProblemReason, Recipient, SafeFileName,
 };
 
@@ -225,7 +225,7 @@ pub(crate) fn lost(problem: &Problem, whose: &str) -> String {
 /// "On Tuesday 15 December 2026, 09:42, Tom Becker wrote:".
 pub(crate) fn quote_intro(
     from: &str,
-    at: Option<my_mail_core::Timestamp>,
+    at: Option<asya_mail_core::Timestamp>,
     calendar: &Calendar,
 ) -> String {
     let from = clean(from);
@@ -661,7 +661,7 @@ fn why(reason: FailureReason, account: &str, place: &str) -> String {
     }
 }
 
-/// What is wrong with my-mail's copies of the files `names`; without one, of a file nobody knows.
+/// What is wrong with Asya Mail's copies of the files `names`; without one, of a file nobody knows.
 fn damaged(names: &[SafeFileName]) -> String {
     match names {
         [] => "Asya Mail's copy of a file is damaged or gone".to_owned(),
@@ -985,7 +985,7 @@ pub(crate) struct AtServer {
     pub(crate) place: String,
     /// "iCloud needs a new password", or "Work needs you to sign in again".
     pub(crate) needs: String,
-    /// It signs in with a password that my-mail keeps, not in the browser.
+    /// It signs in with a password that Asya Mail keeps, not in the browser.
     pub(crate) has_password: bool,
     /// It is known to put a copy of everything it sends into Sent, so a mail that is not there was probably not sent.
     pub(crate) keeps_copy: bool,
@@ -1103,7 +1103,7 @@ pub(crate) struct Explained {
     pub(crate) actions: Vec<(&'static str, &'static str)>,
     /// The words of "again" when it goes only to some: "Send to Paul again".
     pub(crate) again: Option<String>,
-    /// The first of them is what my-mail advises.
+    /// The first of them is what Asya Mail advises.
     pub(crate) has_primary: bool,
 }
 
@@ -1118,7 +1118,7 @@ impl Explained {
     }
 }
 
-/// Words with nothing on its way; the first button, if there is one, is what my-mail advises.
+/// Words with nothing on its way; the first button, if there is one, is what Asya Mail advises.
 fn say(title: &str, text: &str, actions: &[(&'static str, &'static str)]) -> Explained {
     Explained {
         title: title.to_owned(),

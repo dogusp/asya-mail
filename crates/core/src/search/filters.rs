@@ -1,13 +1,13 @@
 //! The filters over the results. There is one truth, the text of the search: a filter that is typed
 //! sets the pill, and a pill that is clicked changes the text.
 
-use jiff::ToSpan as _;
-use jiff::civil::Date;
-use my_mail_model::Day;
-use my_mail_search::{
+use asya_mail_model::Day;
+use asya_mail_search::{
     Calendar, DateOrder, Filter, Item, LocalQuery, Places, Query, State, Term, Text, Unit, Weekday,
     When,
 };
+use jiff::ToSpan as _;
+use jiff::civil::Date;
 
 /// A filter over the results.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

@@ -4,8 +4,8 @@
 //! What was typed is a [`FormCard`] beside the one that was seen. When the contact changes elsewhere meanwhile, the core sends the form again
 //! and [`merged`] puts what was typed on top of it.
 
-use my_mail_core::AccountId;
-use my_mail_core::contacts::{
+use asya_mail_core::AccountId;
+use asya_mail_core::contacts::{
     ContactAbilities, ContactCard, ContactChat, ContactDay, ContactEmail, ContactField,
     ContactGroupId, ContactId, ContactLabel, ContactPage, ContactPhone, ContactPlaceId,
     ContactPostal, ContactsCommand, ContactsEvent, Entry, Form, FormCard, FormPlace, FormState,

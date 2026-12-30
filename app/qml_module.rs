@@ -1,13 +1,13 @@
-// The contents of the `MyMail` QML module, in one place.
+// The contents of the `AsyaMail` QML module, in one place.
 //
 // `build.rs` compiles exactly these files into the application, and `tests/qml.rs` builds the
 // QML test import tree from the same list, so the tests see the module the application ships.
 // Paths are relative to `app/`; inside the module they keep that path
-// (`qrc:/qt/qml/MyMail/qml/Main.qml`, `qrc:/qt/qml/MyMail/resources/...`).
+// (`qrc:/qt/qml/AsyaMail/qml/Main.qml`, `qrc:/qt/qml/AsyaMail/resources/...`).
 
 /// The module's URI, as QML imports it.
 #[allow(dead_code)]
-const QML_URI: &str = "MyMail";
+const QML_URI: &str = "AsyaMail";
 
 /// Every QML file of the module and whether it is a singleton.
 #[allow(dead_code)]

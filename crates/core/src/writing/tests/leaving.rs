@@ -1,8 +1,8 @@
 //! What of an account would be lost with it, the mails that are open included.
 
-use my_mail_model::{FolderRole, MessageId};
-use my_mail_store::NotOnServer;
-use my_mail_sync::Connectivity;
+use asya_mail_model::{FolderRole, MessageId};
+use asya_mail_store::NotOnServer;
+use asya_mail_sync::Connectivity;
 use tokio::sync::oneshot;
 
 use super::super::*;
@@ -61,7 +61,7 @@ async fn a_draft_that_is_being_saved_counts_until_it_is() {
     bench.graph.struck("POST").await;
     assert_eq!(bench.lost(account).await, (1, 0));
     bench.kill().await;
-    // Nor is it forgotten when my-mail ends there.
+    // Nor is it forgotten when Asya Mail ends there.
     bench.network.send_replace(Connectivity::Offline);
     bench.start();
     assert_eq!(bench.lost(account).await, (1, 0), "{compose:?}");

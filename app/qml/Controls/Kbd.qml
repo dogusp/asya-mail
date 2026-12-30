@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A keyboard hint, as menus and the search field show them ("Alt+Up", on a Mac "⌥↑"): 11/500 `muted` text in a
 // 1 px `border` outline with radius 4. Decorative for screen readers: the control it belongs to

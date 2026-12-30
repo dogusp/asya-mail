@@ -3,10 +3,10 @@
 use std::collections::{BTreeMap, HashSet};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use my_mail_seal::facts::{Address, PgpKey, Withdrawn};
-use my_mail_seal::pgp::{Fingerprint, PublicKeys};
-use my_mail_seal::verdict::{Known, Record};
-use my_mail_seal::{Error, Seals};
+use asya_mail_seal::facts::{Address, PgpKey, Withdrawn};
+use asya_mail_seal::pgp::{Fingerprint, PublicKeys};
+use asya_mail_seal::verdict::{Known, Record};
+use asya_mail_seal::{Error, Seals};
 
 use crate::Problem;
 
@@ -78,7 +78,7 @@ pub enum Over {
     Withdrawn(Withdrawn),
     /// It ended then, in seconds since 1970.
     Ended(i64),
-    /// It is not for encrypting, or not in a way that my-mail uses.
+    /// It is not for encrypting, or not in a way that Asya Mail uses.
     NotForMail,
 }
 
@@ -321,7 +321,7 @@ pub async fn offers(
 mod tests {
     use std::time::Duration;
 
-    use my_mail_seal::facts::WhyWithdrawn;
+    use asya_mail_seal::facts::WhyWithdrawn;
 
     use super::*;
 

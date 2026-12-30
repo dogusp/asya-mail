@@ -1,7 +1,7 @@
-//! Messages my-mail wrote itself and puts into a folder: drafts, and the copy of a sent mail.
+//! Messages Asya Mail wrote itself and puts into a folder: drafts, and the copy of a sent mail.
 //!
 //! - **Never twice.** An upload whose answer was lost may be there. So a message is looked for before it is uploaded, by the
-//!   `Message-ID` my-mail made for it, which has a part nobody can guess, and by its size. Every version of a draft has its own
+//!   `Message-ID` Asya Mail made for it, which has a part nobody can guess, and by its size. Every version of a draft has its own
 //!   `Message-ID`: it names these bytes and no others.
 //! - **What cannot be told is said** ([`Kept::Unsure`]): several are there, or one of the name with another size, which can be
 //!   the server's own copy or a stranger's. Then nothing is uploaded and nothing is removed.
@@ -14,11 +14,11 @@
 //! - **An old draft goes only when it is ours.** One that somebody changed elsewhere, or that is not where it was, stays, and
 //!   there are two drafts. The new one is safe before the old one is touched.
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, Flag, FolderRef, ImapError, MailboxName, MessageRecord, NewMessage, NewPlace,
     OldMessage, Uid, UidSet, UidValidity,
 };
-use my_mail_model::{InternetId, ServerId, Timestamp};
+use asya_mail_model::{InternetId, ServerId, Timestamp};
 use tokio::io::AsyncRead;
 
 use super::act::{named, read};
@@ -30,9 +30,9 @@ use crate::error::{ErrorKind, ProviderError};
 /// How many of the newest messages are looked at one by one for an earlier upload: a server's search can be behind.
 const NEWEST: u32 = 200;
 
-/// A message my-mail wrote.
+/// A message Asya Mail wrote.
 pub struct OwnMessage<'a> {
-    /// The `Message-ID` in it, made by my-mail for exactly these bytes.
+    /// The `Message-ID` in it, made by Asya Mail for exactly these bytes.
     pub internet_id: &'a InternetId,
     /// The message as it travels, with CRLF at the end of its lines.
     pub source: &'a mut (dyn AsyncRead + Send + Unpin),
@@ -44,7 +44,7 @@ pub struct OwnMessage<'a> {
     pub was_tried: bool,
 }
 
-/// A message my-mail put into a folder.
+/// A message Asya Mail put into a folder.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OwnCopy {
     /// Where it was put.

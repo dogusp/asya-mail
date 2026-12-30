@@ -7,8 +7,8 @@
 
 use std::sync::LazyLock;
 
+use asya_mail_openssl_cms::KeyFile;
 use libfuzzer_sys::fuzz_target;
-use my_mail_openssl_cms::KeyFile;
 use openssl::pkcs12::Pkcs12;
 
 #[path = "../../tests/common/mod.rs"]

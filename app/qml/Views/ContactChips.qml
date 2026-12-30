@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What can still be added to a contact (DESIGN §3.37): a chip with a plus sign for each field.
 Flow {

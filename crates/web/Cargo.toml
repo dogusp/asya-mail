@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-web"
-description = "What my-mail's clients over HTTPS share: signing in with the browser (PKCE, the loopback listener) and when to try again."
+name = "asya-mail-web"
+description = "What asya-mail's clients over HTTPS share: signing in with the browser (PKCE, the loopback listener) and when to try again."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

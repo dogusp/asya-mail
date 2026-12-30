@@ -14,13 +14,13 @@ use std::collections::HashSet;
 use std::pin::Pin;
 use std::task::{Context, Poll};
 
-use my_mail_graph::{
+use asya_mail_graph::{
     AccessTokens, Attachment, AttachmentId, AttachmentKind, AttachmentUpload, CalendarPlace,
     ChangeOutcome, DownloadError as GraphDownloadError, DownloadProgress as GraphProgress,
     EventChanges, EventDeletion, EventDraft, EventId, EventRecord as Record, GraphError, Invitee,
     NewAttachment, TransactionId,
 };
-use my_mail_model::{
+use asya_mail_model::{
     EventFile, EventOutcome, EventSeen, FileAt, FilesWish, Kept, OccurrenceKey, RemoteId,
     SafeFileName, Told, WholeLosses,
 };
@@ -227,7 +227,7 @@ impl<M: AccessTokens> Microsoft<M> {
         };
         let known = kept.and_then(|kept| Record::from_stored(kept.as_str()).ok());
         if known.is_some_and(|known| {
-            known.event.id == id && known.event.kind != my_mail_graph::EventKind::Series
+            known.event.id == id && known.event.kind != asya_mail_graph::EventKind::Series
         }) {
             return Ok(Some(id));
         }
@@ -564,7 +564,7 @@ impl<M: AccessTokens> Microsoft<M> {
             return Ok(EventOutcome::ChangedElsewhere(self.news(&now)));
         }
         if !is_there
-            && known.event.kind == my_mail_graph::EventKind::Series
+            && known.event.kind == asya_mail_graph::EventKind::Series
             && (changes.time.is_some() || changes.rule.is_some())
             && let Some(news) = Box::pin(self.unseen_losses(place, known, agreed)).await?
         {
@@ -799,7 +799,7 @@ mod tests {
         FilesWish {
             known: remove
                 .iter()
-                .filter_map(|id| my_mail_model::SeenFile::among(&all, id))
+                .filter_map(|id| asya_mail_model::SeenFile::among(&all, id))
                 .collect(),
             remove,
             ..FilesWish::default()

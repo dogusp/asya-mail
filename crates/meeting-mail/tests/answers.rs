@@ -6,21 +6,21 @@ mod common;
 
 use std::sync::LazyLock;
 
+use asya_mail_compose::{Recipient, ThreadHeaders};
+use asya_mail_ical::{
+    Address, Answer, CalendarTime, Event, Method, Organizer, SentBy, Series, Status, Verdict,
+};
+use asya_mail_meeting_mail::{
+    AfterCalendar, Answering, MeetingMail, MeetingMailError, OtherTime, Written, after_calendar,
+    is_as_agreed, stamp,
+};
+use asya_mail_model::Told;
 use common::{
     ALEX, EARLIER, JONAS, LENA, NOW, SAM, address, answer_in, arrived, at, berlin, day, invite,
     judged, local, meeting, person, to, uninvite, weekly,
 };
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_compose::{Recipient, ThreadHeaders};
-use my_mail_ical::{
-    Address, Answer, CalendarTime, Event, Method, Organizer, SentBy, Series, Status, Verdict,
-};
-use my_mail_meeting_mail::{
-    AfterCalendar, Answering, MeetingMail, MeetingMailError, OtherTime, Written, after_calendar,
-    is_as_agreed, stamp,
-};
-use my_mail_model::Told;
 use proptest::prelude::*;
 
 static LENAS_ACCOUNT: LazyLock<Recipient> = LazyLock::new(|| person("Lena Fischer", LENA));
@@ -182,7 +182,7 @@ fn an_organiser_who_takes_no_other_time_is_not_sent_one() {
         "END:VEVENT",
         "X-MICROSOFT-DISALLOW-COUNTER:TRUE\r\nEND:VEVENT",
     );
-    let mut calendar = my_mail_ical::Calendar::read(text.as_bytes()).unwrap();
+    let mut calendar = asya_mail_ical::Calendar::read(text.as_bytes()).unwrap();
     let series = calendar.series.remove(0);
     let error = answered(&series, Answer::Declined, |it| {
         it.other_time = Some(friday());
@@ -227,7 +227,7 @@ fn an_answer_tells_no_guest_no_text_and_no_place() {
 
 #[test]
 fn it_answers_the_invitation_in_its_conversation() {
-    let ids = my_mail_compose::MessageIdHeader::parse_all("<a@example.com> <b@example.com>");
+    let ids = asya_mail_compose::MessageIdHeader::parse_all("<a@example.com> <b@example.com>");
     let thread = ThreadHeaders::answering(Some(&ids[1]), &ids[..1]);
     let mail = answered(&meeting(), Answer::Accepted, |it| it.thread = thread).unwrap();
     let (raw, _) = arrived(&mail);
@@ -357,7 +357,7 @@ fn one_occurrence_is_answered_alone() {
 fn a_repeating_meeting_says_how_it_repeats() {
     let said = |rule: &str| {
         let mut series = meeting();
-        let rule = my_mail_ical::Rule::parse(rule).unwrap();
+        let rule = asya_mail_ical::Rule::parse(rule).unwrap();
         series.master_mut().unwrap().set_rule(Some(&rule));
         let text = answered(&series, Answer::Accepted, |_| {}).unwrap().text;
         let (_, said) = text.split_once("UTC+1)").unwrap();
@@ -463,13 +463,13 @@ fn everything_agreed_to_is_in_the_digest() {
     let mail = answered(&meeting(), Answer::Accepted, |_| {}).unwrap();
     let digest = mail.digest();
     assert_eq!(digest, mail.clone().digest());
-    let ids = my_mail_compose::MessageIdHeader::parse_all("<a@example.com>");
+    let ids = asya_mail_compose::MessageIdHeader::parse_all("<a@example.com>");
     let changes: [&dyn Fn(&mut MeetingMail); 9] = [
         &|mail| mail.from = person("Lena", LENA),
         &|mail| mail.from = person("Lena Fischer", SAM),
         &|mail| mail.to.push(person("", SAM)),
         &|mail| mail.to = vec![person("Alex Morgan", SAM)],
-        &|mail| mail.subject = my_mail_model::Subject::new("Declined"),
+        &|mail| mail.subject = asya_mail_model::Subject::new("Declined"),
         &|mail| mail.text.push(' '),
         &|mail| mail.method = Method::Counter,
         &|mail| mail.calendar.push(' '),
@@ -566,7 +566,7 @@ fn an_answer_is_to_a_time() {
         assert!(is_same(&moved, None));
     }
     let mut other = weekly();
-    let rule = my_mail_ical::Rule::parse("FREQ=WEEKLY;COUNT=5").unwrap();
+    let rule = asya_mail_ical::Rule::parse("FREQ=WEEKLY;COUNT=5").unwrap();
     other.master_mut().unwrap().set_rule(Some(&rule));
     assert!(!is_same(&other, None));
     // The same first moment on another clock: from March on it is another time.

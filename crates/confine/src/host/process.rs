@@ -30,8 +30,8 @@ static STARTER: Mutex<Option<(u32, Sender<Order>)>> = Mutex::new(None);
 
 /// Does something on the one thread that starts helpers, and gives back what it gave.
 ///
-/// The kernel ends a helper when the *thread* that started it ends (`sys/linux/mod.rs`, `end_with_my_mail`), and
-/// Tokio ends its threads as it likes. This one waits for orders as long as my-mail lives.
+/// The kernel ends a helper when the *thread* that started it ends (`sys/linux/mod.rs`, `end_with_asya_mail`), and
+/// Tokio ends its threads as it likes. This one waits for orders as long as Asya Mail lives.
 async fn on_the_starter<T: Send + 'static>(
     what: impl FnOnce() -> T + Send + 'static,
 ) -> io::Result<T> {

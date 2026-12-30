@@ -10,7 +10,7 @@ mod monitor;
 #[path = "network/no_monitor.rs"]
 mod monitor;
 
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 use tokio::sync::watch;
 
 use super::Bus;

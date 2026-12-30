@@ -12,7 +12,7 @@
 
 use std::fmt;
 
-use my_mail_model::{SafeFileName, Timestamp};
+use asya_mail_model::{SafeFileName, Timestamp};
 use serde_json::{Map, Value};
 use tokio::io::{AsyncWrite, AsyncWriteExt as _};
 use url::Url;

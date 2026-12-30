@@ -1,10 +1,10 @@
 //! The words the contacts are spoken of in, on every screen of theirs (DESIGN §3.37, §3.38). Plain Rust, tested without Qt.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     Birthday, ContactCard, ContactDay, ContactField, ContactLabel, ContactPostal, Did, FoundEvent,
     NotDone, OccurrenceTime, Place, Stopped, Waits, Wanted, Why,
 };
-use my_mail_core::{AccountId, AccountKind, DateOrder, Timestamp};
+use asya_mail_core::{AccountId, AccountKind, DateOrder, Timestamp};
 
 use super::mail_data::MailData;
 use super::when::Calendar;
@@ -363,18 +363,18 @@ fn is_now(
         ContactField::JobTitle => now.job_title.clone(),
         ContactField::Birthday => birthday(&now.birthday, calendar),
         ContactField::Emails => {
-            return lines!(emails, |one: &my_mail_core::contacts::ContactEmail| one
+            return lines!(emails, |one: &asya_mail_core::contacts::ContactEmail| one
                 .address
                 .clone());
         }
         ContactField::Phones => {
-            return lines!(phones, |one: &my_mail_core::contacts::ContactPhone| one
+            return lines!(phones, |one: &asya_mail_core::contacts::ContactPhone| one
                 .number
                 .clone());
         }
         ContactField::Addresses => return lines!(addresses, postal),
         ContactField::Pages => {
-            return lines!(pages, |one: &my_mail_core::contacts::ContactPage| one
+            return lines!(pages, |one: &asya_mail_core::contacts::ContactPage| one
                 .address
                 .clone());
         }
@@ -561,9 +561,9 @@ pub(crate) fn meeting_time(event: &FoundEvent, now: Timestamp, calendar: &Calend
 
 /// Where a text has what was typed, as the lists mark it ("0+3").
 pub(crate) fn marks(text: &str, typed: &str) -> String {
-    let ranges = my_mail_core::contacts::marks(text, typed).into_iter();
+    let ranges = asya_mail_core::contacts::marks(text, typed).into_iter();
     let ranges: Vec<std::ops::Range<usize>> = ranges.map(|(from, to)| from..to).collect();
-    my_mail_core::utf16_marks(text, &ranges)
+    asya_mail_core::utf16_marks(text, &ranges)
 }
 
 #[cfg(test)]

@@ -100,7 +100,7 @@ fn closing_waits_for_the_file_and_keeps_both() {
 }
 
 #[test]
-fn a_mail_that_waited_for_its_file_when_my_mail_ended_needs_the_user() {
+fn a_mail_that_waited_for_its_file_when_asya_mail_ended_needs_the_user() {
     let Some((desk, mut app)) = start() else {
         return;
     };
@@ -121,7 +121,7 @@ fn a_mail_that_waited_for_its_file_when_my_mail_ended_needs_the_user() {
     end(app);
 }
 
-/// Ends my-mail as a crash does, once the note of what is open has the draft. The note is written after the
+/// Ends Asya Mail as a crash does, once the note of what is open has the draft. The note is written after the
 /// draft: a kill in between leaves the draft without its window.
 pub(super) fn crash(desk: &Desk, app: &mut App) {
     desk.wait_until("the note for a crash has the draft", |desk| {
@@ -131,9 +131,9 @@ pub(super) fn crash(desk: &Desk, app: &mut App) {
     app.child.wait().unwrap();
 }
 
-/// What my-mail notes of a run, for after a crash.
+/// What Asya Mail notes of a run, for after a crash.
 fn note(desk: &Desk) -> PathBuf {
-    desk.folder.join("state/my-mail/state.json")
+    desk.folder.join("state/asya-mail/state.json")
 }
 
 fn drafts_of(note: &str) -> Vec<i64> {

@@ -86,7 +86,7 @@ impl<'a> Db<'a> {
         Ok(u32::try_from(count.unwrap_or(0)).unwrap_or(u32::MAX))
     }
 
-    /// The error for a value my-mail never writes.
+    /// The error for a value Asya Mail never writes.
     pub(crate) fn invalid(self, table: &'static str, column: &'static str) -> StoreError {
         StoreError::InvalidRow {
             path: self.path.to_path_buf(),

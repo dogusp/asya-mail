@@ -6,7 +6,7 @@
 use std::cmp::Ordering;
 use std::collections::HashSet;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CategoryColour, CategoryName, ClaimedAddress, Classification, ConversationSummary,
     Day, DisplayName, EmailAddress, FlagDates, FlagStatus, FolderId, FolderRole, Grouping,
     Importance, ListFilter, ListScope, ListView, Mailbox, MessageId, RemoteMessage, SortBy,

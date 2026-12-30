@@ -9,12 +9,12 @@ use std::io;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use common::{Internet, Mail, PASSWORD, Tls};
-use my_mail_discover::{
+use asya_mail_discover::{
     Discoverer, Encryption, Failure, Limits, Network, Origin, Problem, Progress, Provider, Ready,
     Secret, Server, Settings, Side, SignedIn, TestNetwork, Way,
 };
-use my_mail_net::{Fingerprint, Host, Trust};
+use asya_mail_net::{Fingerprint, Host, Trust};
+use common::{Internet, Mail, PASSWORD, Tls};
 
 const ANN: &str = "ann@example.org";
 const IMAPS: Way = Way {
@@ -64,7 +64,7 @@ fn typed() -> Settings {
 
 /// As the user makes them ready: where something has to be confirmed, it is.
 fn ready(settings: &Settings) -> Ready {
-    let ann = my_mail_discover::Address::new(ANN).unwrap();
+    let ann = asya_mail_discover::Address::new(ANN).unwrap();
     let ready = settings.clone().ready(ann.domain());
     ready.unwrap_or_else(|asked| asked.confirmed())
 }
@@ -519,7 +519,7 @@ async fn the_wrong_kind_of_encryption_is_told_from_no_mail_server() {
             other: Some(turned)
         }
     );
-    // This one waits for a handshake while my-mail waits for a greeting.
+    // This one waits for a handshake while Asya Mail waits for a greeting.
     let hurried = discoverer_with(&internet, |limits| limits.open = Duration::from_secs(1)).await;
     let trouble = hurried
         .reach(&settings, Side::Outgoing, Network::Unknown)
@@ -618,7 +618,7 @@ async fn a_program_on_this_computer_is_trusted_by_hand() {
         .mail(1143, Mail::imap(Tls::Later(acceptor.clone())))
         .await;
     internet.mail(1025, Mail::smtp(Tls::Later(acceptor))).await;
-    let ann = my_mail_discover::Address::new(ANN).unwrap();
+    let ann = asya_mail_discover::Address::new(ANN).unwrap();
     let settings = Provider::ProtonBridge.settings(&ann).unwrap();
     let discoverer = discoverer(&internet).await;
     let try_it = async |settings: &Settings| {
@@ -770,7 +770,7 @@ async fn nothing_personal_is_logged_or_in_an_error() {
     })
     .await;
     let discoverer = discoverer(&pair.internet).await;
-    let ann = my_mail_discover::Address::new(ANN).unwrap();
+    let ann = asya_mail_discover::Address::new(ANN).unwrap();
     pair.internet
         .mail_server("example.org", 1, "mx.example.org");
     let outcome = discoverer.look_up(&ann, Network::Unknown).await;
@@ -782,7 +782,7 @@ async fn nothing_personal_is_logged_or_in_an_error() {
     // What reqwest, hyper and rustls write is kept out of the app's log by its filter.
     let ours = log
         .lines()
-        .filter(|line| line.contains("my_mail") || line.contains("hickory"));
+        .filter(|line| line.contains("asya_mail") || line.contains("hickory"));
     let texts = ours.map(str::to_owned).chain([format!(
         "{outcome:?} {ann:?} {failure:?} {failure} {:?}",
         typed()
@@ -794,7 +794,7 @@ async fn nothing_personal_is_logged_or_in_an_error() {
     }
 }
 
-/// Also names my-mail knows, and typed ones, are answered by the test's name server, or not at all.
+/// Also names Asya Mail knows, and typed ones, are answered by the test's name server, or not at all.
 #[tokio::test]
 async fn a_test_never_reaches_a_real_server() {
     let pair = Pair::new(|_, _| {}).await;

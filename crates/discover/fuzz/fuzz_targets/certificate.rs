@@ -2,7 +2,7 @@
 
 #![no_main]
 
+use asya_mail_discover::fuzzing;
 use libfuzzer_sys::fuzz_target;
-use my_mail_discover::fuzzing;
 
 fuzz_target!(|input: &[u8]| fuzzing::certificate(input));

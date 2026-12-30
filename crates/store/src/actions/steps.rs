@@ -5,7 +5,9 @@
 //! of this run ([`HISTORY`] steps); a step that is not in it any more is kept only while something of it
 //! is on its way or its failure has not been told.
 
-use my_mail_model::{AccountId, ActionKind, FailureReason, FolderName, StepId, Subject, Timestamp};
+use asya_mail_model::{
+    AccountId, ActionKind, FailureReason, FolderName, StepId, Subject, Timestamp,
+};
 use rusqlite::params;
 use std::collections::BTreeSet;
 
@@ -53,7 +55,7 @@ pub struct StepFailure {
     /// The message's subject, when it was about one.
     pub subject: Option<Subject>,
     /// The account, when what failed is of one; `None` also for a folder. What is a category at one is a label at another
-    /// ([`Capabilities::tags`](my_mail_model::Capabilities)).
+    /// ([`Capabilities::tags`](asya_mail_model::Capabilities)).
     pub account: Option<AccountId>,
     /// The folder the messages are back in, when it is one.
     pub back_in: Option<FolderName>,

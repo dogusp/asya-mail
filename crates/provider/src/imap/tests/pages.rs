@@ -61,11 +61,11 @@ async fn a_message_has_what_the_list_needs() {
     assert_eq!(message.to.len(), 1);
     assert_eq!(message.preview.as_str(), "Hello");
     assert!(message.read && !message.draft && !message.has_attachments);
-    assert_eq!(message.importance, my_mail_model::Importance::High);
+    assert_eq!(message.importance, asya_mail_model::Importance::High);
     let mut names: Vec<&str> = message
         .categories
         .iter()
-        .map(my_mail_model::CategoryName::as_str)
+        .map(asya_mail_model::CategoryName::as_str)
         .collect();
     names.sort_unstable();
     assert_eq!(names, ["Follow up", "Work"]);
@@ -94,7 +94,7 @@ pub(super) fn dice_of(seed: u64) -> impl FnMut(u32) -> u32 {
     }
 }
 
-/// Mail comes, goes, is read, flagged and marked as deleted, on servers that say more or less about it, while my-mail
+/// Mail comes, goes, is read, flagged and marked as deleted, on servers that say more or less about it, while Asya Mail
 /// is started anew, loses pages it had read, and loses its connection. In the end both have the same.
 #[tokio::test(start_paused = true)]
 async fn whatever_happens_both_have_the_same_in_the_end() {

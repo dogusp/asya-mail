@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → Appearance (DESIGN §3.18): the theme with small pictures of it, the accent, how close rows
 // are, the size of the text, motion and whose title bar the window has. Everything applies at once, to

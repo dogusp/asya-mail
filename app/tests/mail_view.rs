@@ -3,7 +3,7 @@
 //!
 //! The test binary starts itself again as a child. The parent runs two servers on
 //! 127.0.0.1: one that only counts connections, which stands in for every address in the hostile
-//! messages and must never see one, and one that serves pictures over TLS, which only my-mail's own
+//! messages and must never see one, and one that serves pictures over TLS, which only Asya Mail's own
 //! fetcher may ask. The child shows the messages of `crates/sanitize`'s hostile corpus, sanitised and
 //! as they are, then runs `mail_view.qml`'s checks.
 //!
@@ -23,10 +23,10 @@ use std::process::{Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail::test_support::{TestMessage, run_mail_views};
-use my_mail_core::{DateOrder, SearchField, SearchMarks};
-use my_mail_pictures::Fetcher;
-use my_mail_sanitize::{ChosenLink, Policy, sanitize};
+use asya_mail::test_support::{TestMessage, run_mail_views};
+use asya_mail_core::{DateOrder, SearchField, SearchMarks};
+use asya_mail_pictures::Fetcher;
+use asya_mail_sanitize::{ChosenLink, Policy, sanitize};
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
 use tokio_rustls::TlsAcceptor;
 use tokio_rustls::rustls::ServerConfig;
@@ -38,12 +38,12 @@ mod page_process;
 mod watched;
 
 /// Set in the child: the directory with the certificate; the ports and the theme beside it.
-const CHILD: &str = "MY_MAIL_MAIL_VIEW_CHILD";
-const TRAP: &str = "MY_MAIL_MAIL_VIEW_TRAP";
-const PICTURES: &str = "MY_MAIL_MAIL_VIEW_PICTURES";
-const THEME: &str = "MY_MAIL_MAIL_VIEW_THEME";
+const CHILD: &str = "ASYA_MAIL_MAIL_VIEW_CHILD";
+const TRAP: &str = "ASYA_MAIL_MAIL_VIEW_TRAP";
+const PICTURES: &str = "ASYA_MAIL_MAIL_VIEW_PICTURES";
+const THEME: &str = "ASYA_MAIL_MAIL_VIEW_THEME";
 /// Another file in place of `mail_view.qml`, to try something by hand.
-const OTHER_QML: &str = "MY_MAIL_MAIL_VIEW_QML";
+const OTHER_QML: &str = "ASYA_MAIL_MAIL_VIEW_QML";
 
 /// The file nobody may open, beside the certificate.
 const SECRET: &str = "secret.bmp";
@@ -286,6 +286,10 @@ fn harmless(trap: &str) -> Vec<TestMessage> {
                  <img src='https://pictures.example.com/page.html'><p>x"
             ))
         },
+        // table: its lowest line is the end of the message
+        message(
+            "<body style='margin:0'><table style='border-collapse:collapse' width=200><tr><td style='border:1px solid #c80000;height:40px'>x</table>",
+        ),
         // empty
         message(""),
         // letter: what mail usually has, to look at (`OTHER_QML`) and to print
@@ -371,7 +375,7 @@ fn child(directory: &Path) {
         .replace("@SEARCHED@", &searched());
     let run = run_mail_views(
         &qml,
-        "qrc:/my-mail-tests/mail_view.qml",
+        "qrc:/asya-mail-tests/mail_view.qml",
         messages,
         fetcher,
         dark,
@@ -485,7 +489,7 @@ fn parent(theme: &str) {
     if cfg!(target_os = "linux") {
         command.env("QT_QPA_PLATFORM", "offscreen");
     }
-    for (name, value) in my_mail::web_engine_environment() {
+    for (name, value) in asya_mail::web_engine_environment() {
         match value {
             Some(value) => command.env(name, value),
             None => command.env_remove(name),
@@ -533,7 +537,7 @@ fn parent(theme: &str) {
         assert!(request.starts_with("GET "), "not a picture's: {request}");
         assert!(lower.contains("accept: image/"), "not ours: {request}");
         assert!(!request.contains("blocked.bmp"), "asked for unasked");
-        for told in ["cookie", "referer", "origin", "my-mail", "qtwebengine"] {
+        for told in ["cookie", "referer", "origin", "asya-mail", "qtwebengine"] {
             assert!(!lower.contains(told), "{told} was told: {request}");
         }
     }

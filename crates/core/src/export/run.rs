@@ -10,13 +10,13 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use jiff::tz::TimeZone;
-use my_mail_model::{FolderId, MessageSummary, ServerId, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_store::{
+use asya_mail_model::{FolderId, MessageSummary, ServerId, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_store::{
     Export, ExportFile, ExportId, ExportItem, ExportKind, ExportOutcome, FileText, Store,
     StoreError,
 };
+use jiff::tz::TimeZone;
 use tokio::sync::{mpsc, watch};
 use tokio::task::JoinHandle;
 use tokio::time::Instant;
@@ -162,7 +162,7 @@ impl Drop for Coming {
 struct Fetched {
     message: Box<MessageSummary>,
     size: u64,
-    /// It is in its place already: my-mail was ended before it wrote that down.
+    /// It is in its place already: Asya Mail was ended before it wrote that down.
     is_put: bool,
 }
 
@@ -319,7 +319,7 @@ async fn fetch_into<S: Source>(
 fn stem_of(message: &MessageSummary, date: Timestamp, zone: &TimeZone, folder: &Path) -> String {
     names::message(
         date,
-        message.from.as_ref().map(my_mail_model::Mailbox::label),
+        message.from.as_ref().map(asya_mail_model::Mailbox::label),
         message.subject_outside(),
         zone,
         names::path_length(folder),

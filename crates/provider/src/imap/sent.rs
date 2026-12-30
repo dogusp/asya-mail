@@ -1,4 +1,4 @@
-//! Whether a message my-mail sent left, when the server's answer was lost, and which copy in Sent is its.
+//! Whether a message Asya Mail sent left, when the server's answer was lost, and which copy in Sent is its.
 //!
 //! These are two questions. The `Message-ID` of a sealed message has 128 bits of chance in it and was on no server before the
 //! message was handed over. Whoever can write it has read the message, so any message with it and our own date shows **that it
@@ -10,12 +10,12 @@
 
 use std::collections::HashSet;
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Connection, FolderRef, ImapError, MessageRecord, PartPath, Query, Term, Uid, UidSet,
     UidValidity,
 };
-use my_mail_mime::{Mime, TransferEncoding};
-use my_mail_model::{Day, InternetId, ServerId, Timestamp};
+use asya_mail_mime::{Mime, TransferEncoding};
+use asya_mail_model::{Day, InternetId, ServerId, Timestamp};
 
 use super::act::{named, read};
 use super::ids::{Mark, message_id};
@@ -46,7 +46,7 @@ pub struct FolderPosition {
 /// A message that was handed over, or may have been.
 #[derive(Debug, Clone, Copy)]
 pub struct SentMessage<'a> {
-    /// Its `Message-ID`, made by my-mail and on no server before the attempt.
+    /// Its `Message-ID`, made by Asya Mail and on no server before the attempt.
     pub internet_id: &'a InternetId,
     /// The date in its header.
     pub written_at: Timestamp,

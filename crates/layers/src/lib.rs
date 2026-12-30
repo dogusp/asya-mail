@@ -1,6 +1,6 @@
 //! From the bytes of a message to what is shown of it when something in it is signed or encrypted.
 //!
-//! `my-mail-mime` finds protected parts, `my-mail-seal` has them opened and checked, `my-mail-trust` knows whom to
+//! `asya-mail-mime` finds protected parts, `asya-mail-seal` has them opened and checked, `asya-mail-trust` knows whom to
 //! believe. This crate puts them together, layer by layer, by the rules of RFC 9787:
 //!
 //! - **Only what lies around the whole message says something about the message** ([`Reader::message`]). A protected part

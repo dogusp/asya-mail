@@ -6,12 +6,12 @@
 
 use std::path::PathBuf;
 
-use my_mail_core::keys::{
+use asya_mail_core::keys::{
     CompanyId, CompanyRow, KeyKind, KeyOver, KeyRef, KeyStanding, KeyTrouble, KeyWord, KeysCommand,
     KeysDone, KeysEvent, KeysTask, OfferedCompany, PeoplePage, PersonRow, PersonState,
 };
-use my_mail_core::writing::key_name;
-use my_mail_core::{
+use asya_mail_core::writing::key_name;
+use asya_mail_core::{
     Chosen, ClaimedAddress, Command, DisplayName, EmailAddress, Event, FileChoice, Mailbox,
     ParentWindow, SafeFileName, Timestamp, address_key, initials,
 };
@@ -531,7 +531,7 @@ impl PeopleKeysView {
     }
 
     /// "Compare the key…" where a mail is written: the same dialog, without the page. `key` is what the key is called
-    /// ([`my_mail_core::writing::key_name`]) that is asked about there: whoever compared another one would agree to one unseen.
+    /// ([`asya_mail_core::writing::key_name`]) that is asked about there: whoever compared another one would agree to one unseen.
     pub(crate) fn compare(&mut self, address: String, key: String) {
         self.to_compare = Some((address, key));
         if self.is_open {
@@ -828,7 +828,7 @@ impl PeopleKeysView {
         Some(self.works.remove(at).1)
     }
 
-    /// Another my-mail removed the person who is shown, or the key that is compared.
+    /// Another Asya Mail removed the person who is shown, or the key that is compared.
     fn leave_what_is_gone(&mut self) {
         let is_here = |address: &String, key: &KeyRef| {
             let person = self.person_at(address);

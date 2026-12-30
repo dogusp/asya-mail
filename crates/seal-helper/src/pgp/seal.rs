@@ -2,7 +2,7 @@
 
 use std::io::Write;
 
-use my_mail_seal::protocol::{Locked, Unfit, Why};
+use asya_mail_seal::protocol::{Locked, Unfit, Why};
 use sequoia_openpgp as openpgp;
 use sequoia_openpgp::armor::Kind;
 use sequoia_openpgp::packet::{Literal, OnePassSig, Signature};

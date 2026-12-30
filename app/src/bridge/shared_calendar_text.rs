@@ -1,8 +1,8 @@
 //! What is said about opening a colleague's calendar (DESIGN §3.27, "Open a shared calendar…"), and the mails to them. Plain Rust, tested
 //! without Qt.
 
-use my_mail_core::calendar::{Colleague, SharedCannot};
-use my_mail_core::{AccountId, DisplayName, EmailAddress, Recipient};
+use asya_mail_core::calendar::{Colleague, SharedCannot};
+use asya_mail_core::{AccountId, DisplayName, EmailAddress, Recipient};
 
 use super::actions_text::not_done;
 use super::compose;

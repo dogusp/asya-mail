@@ -3,7 +3,7 @@
 
 use std::rc::Rc;
 
-use my_mail_sanitize::{BODY_ELEMENT, Limits, Policy, Shown, shown};
+use asya_mail_sanitize::{BODY_ELEMENT, Limits, Policy, Shown, shown};
 
 use crate::markup::{Node, NodeId, Tree};
 use crate::media::Screen;

@@ -1,11 +1,11 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One's key is locked, for those who chose to be asked (DESIGN §3.39, §3.41). What waited for it goes on by itself.
 KeyStep {
     id: step
 
-    // Until my-mail closes, whatever the setting says.
+    // Until Asya Mail closes, whatever the setting says.
     property bool kept: false
 
     function go() {

@@ -3,12 +3,12 @@
 
 use std::time::Duration;
 
-use my_mail_compose::{FailureReason, OutboxItem, Recipient, ThreadHeaders, UndoWindow};
-use my_mail_ical::Method;
-use my_mail_meeting_mail::MeetingMail;
-use my_mail_model::{AccountId, Subject, Timestamp};
-use my_mail_store::{InvitationAnswer, MeetingReply, NewMeetingReply};
-use my_mail_sync::Connectivity;
+use asya_mail_compose::{FailureReason, OutboxItem, Recipient, ThreadHeaders, UndoWindow};
+use asya_mail_ical::Method;
+use asya_mail_meeting_mail::MeetingMail;
+use asya_mail_model::{AccountId, Subject, Timestamp};
+use asya_mail_store::{InvitationAnswer, MeetingReply, NewMeetingReply};
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot};
 
 use super::super::*;
@@ -204,7 +204,7 @@ async fn cut_off_before_its_end_it_goes_again_by_itself() {
 }
 
 #[tokio::test]
-async fn my_mail_dies_at_any_step_and_it_goes_once() {
+async fn asya_mail_dies_at_any_step_and_it_goes_once() {
     for spot in [Spot::Sender, Spot::Recipient, Spot::Data] {
         let mut hand = Hand::at(Keeps::Nothing, |_| ()).await;
         let gate = hand.office.hold(spot, 0, false);
@@ -219,7 +219,7 @@ async fn my_mail_dies_at_any_step_and_it_goes_once() {
     }
 }
 
-/// It was put there, and my-mail died before anything else.
+/// It was put there, and Asya Mail died before anything else.
 #[tokio::test]
 async fn an_answer_that_only_the_store_has_goes_at_the_next_start() {
     let mut hand = Hand::at(Keeps::Nothing, |_| ()).await;
@@ -588,7 +588,7 @@ async fn what_the_disk_does_not_take_is_said_and_nothing_goes() {
     assert_eq!(given(&hand.bench).await, []);
     assert_eq!(
         hand.bench.store.drafts().await.unwrap(),
-        [] as [my_mail_store::DraftRow; 0]
+        [] as [asya_mail_store::DraftRow; 0]
     );
     hand.bench.execute("DROP TRIGGER no_order");
     let draft = answers(&hand.bench, Accepted, 1000).await;
@@ -618,7 +618,7 @@ async fn an_account_that_is_not_there_answers_nothing() {
     let mut hand = Hand::at(Keeps::Nothing, |_| ()).await;
     let (done, queued) = oneshot::channel();
     let task = MeetingTask::Answer {
-        account: my_mail_model::AccountId::random(),
+        account: asya_mail_model::AccountId::random(),
         mail: Box::new(mail(Accepted)),
         title: String::new(),
         reply: reply(Accepted, 1000),
@@ -629,7 +629,7 @@ async fn an_account_that_is_not_there_answers_nothing() {
     assert_eq!(queued.await.unwrap(), Err(Problem::no_account().into()));
     assert_eq!(
         hand.bench.store.drafts().await.unwrap(),
-        [] as [my_mail_store::DraftRow; 0]
+        [] as [asya_mail_store::DraftRow; 0]
     );
     hand.bench.stop().await;
 }
@@ -744,7 +744,7 @@ async fn mails_that_came_with_a_change_go_once() {
     // It is not there any more: nothing comes of it.
     let task = MeetingTask::Stored(vec![first]);
     hand.bench.inputs.send(Input::Meeting(task)).unwrap();
-    // The second one was only stored when my-mail ended.
+    // The second one was only stored when Asya Mail ended.
     let second = store(&hand.bench, "Changed: two").await;
     hand.bench.stop().await;
     hand.bench.start();
@@ -943,12 +943,12 @@ async fn an_answer_to_somebody_marked_goes_only_after_a_second_yes() {
     let named: Vec<_> = marked
         .people
         .iter()
-        .map(my_mail_model::Mailbox::label)
+        .map(asya_mail_model::Mailbox::label)
         .collect();
     assert_eq!(named, ["Priya Raman"]);
     assert_eq!(
         hand.bench.store.drafts().await.unwrap(),
-        [] as [my_mail_store::DraftRow; 0]
+        [] as [asya_mail_store::DraftRow; 0]
     );
     assert_eq!(given(&hand.bench).await, []);
     hand.bench.kill().await;
@@ -989,7 +989,7 @@ async fn whoever_nobody_can_ask_about_counts_as_marked() {
     assert_eq!(marked.people.len(), 1);
     assert_eq!(
         hand.bench.store.drafts().await.unwrap(),
-        [] as [my_mail_store::DraftRow; 0]
+        [] as [asya_mail_store::DraftRow; 0]
     );
     // The user's yes counts, also when it is known by then.
     is_marked(&hand.bench, &[PRIYA]);
@@ -1013,7 +1013,7 @@ async fn mails_to_guests_who_are_marked_wait_for_a_yes_that_names_them() {
     assert_eq!(questions(&hand.bench).await, [notice]);
 
     let mut another = marked.clone();
-    another.people[0].address = my_mail_model::ClaimedAddress::new("sam@example.org");
+    another.people[0].address = asya_mail_model::ClaimedAddress::new("sam@example.org");
     let again = asked(mailed_agreed(&hand.bench, notice, Some(another)).await);
     assert_eq!(again, marked);
     assert_eq!(orders(&hand.bench).await, []);

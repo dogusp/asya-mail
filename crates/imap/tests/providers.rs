@@ -5,12 +5,12 @@
 
 mod common;
 
-use common::{Fake, PASSWORD, at, credential, inbox, named, numbers, uid, uids, validity};
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Connection, Feature, FolderCheck, Greeted, KnownFolder, ModSeq, Query, Role,
     SyncLevel, Term,
 };
-use my_mail_net::{Credential, SecureStream};
+use asya_mail_net::{Credential, SecureStream};
+use common::{Fake, PASSWORD, at, credential, inbox, named, numbers, uid, uids, validity};
 use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 
 /// Plays a server: each command has to contain the words, and gets the answer.
@@ -345,7 +345,7 @@ async fn exchange() {
         .parts()
         .iter()
         .filter_map(|part| part.path.as_ref())
-        .map(my_mail_imap::PartPath::as_str)
+        .map(asya_mail_imap::PartPath::as_str)
         .collect();
     assert_eq!(paths, ["1", "1.1", "1.2", "2"]);
     let moved = connection

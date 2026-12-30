@@ -1,7 +1,7 @@
 //! What counts for the user's calendar: what they set themselves, or else what their desktop and their mailbox say.
 
+use asya_mail_model::{AccountId, Timestamp, Weekday, Weekdays, WorkTimes};
 use jiff::tz::TimeZone;
-use my_mail_model::{AccountId, Timestamp, Weekday, Weekdays, WorkTimes};
 
 use super::days::{Wall, WorkHours, WorkWeek};
 use crate::replies::{Zone, zones};

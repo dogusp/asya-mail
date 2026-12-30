@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The contacts where the message list and the reading pane are (DESIGN §3.37, §3.44): the list and the person beside it, or one of the two in
 // a narrow window. What opens over them is here too: the form, "Groups…", "Add people…" and "Are these the same person?".
@@ -159,7 +159,7 @@ FocusScope {
         name: "Contact"
         onChosen: (id) => screen.contacts.runMenu(id)
     }
-    // Built when it is wanted first: most starts of my-mail end without it.
+    // Built when it is wanted first: most starts of Asya Mail end without it.
     Loader {
         id: formLoader
 

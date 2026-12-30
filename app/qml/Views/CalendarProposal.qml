@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Somebody proposes another time for one's own meeting (DESIGN §3.28, "Another time proposed"): who, when, instead of when, who is
 // free then, and Move it or Keep the time. The core writes it: `{ initials, title, facts, actions }`.

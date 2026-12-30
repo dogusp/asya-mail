@@ -1,8 +1,8 @@
 //! What `NextMeeting` shows: the card under the folders (DESIGN §3.15, ARCHITECTURE §9.10), and the reminder that takes its place
 //! (§3.28). Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{CalendarCommand, Card, CardContent, CardMeeting, Key, Reminder};
-use my_mail_core::{Day, ParentWindow, Timestamp};
+use asya_mail_core::calendar::{CalendarCommand, Card, CardContent, CardMeeting, Key, Reminder};
+use asya_mail_core::{Day, ParentWindow, Timestamp};
 
 use super::agenda_text as words;
 use super::reminders_view as reminders;
@@ -170,7 +170,7 @@ fn show(face: &mut Face, meeting: &CardMeeting, day: &str, calendar: &Calendar) 
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AsOf, Countdown, MeetingService, Place};
+    use asya_mail_core::{AsOf, Countdown, MeetingService, Place};
 
     use super::*;
     use crate::bridge::reminders_view::tests::reminder;

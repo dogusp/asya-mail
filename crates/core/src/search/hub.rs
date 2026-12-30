@@ -18,12 +18,12 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;
 
-use my_mail_model::{AccountId, MessageId, ServerId, Timestamp};
-use my_mail_search::{Calendar, Field, Highlighter, Query};
-use my_mail_store::{
+use asya_mail_model::{AccountId, MessageId, ServerId, Timestamp};
+use asya_mail_search::{Calendar, Field, Highlighter, Query};
+use asya_mail_store::{
     FoundPerson, MAX_FOUND, MailQuery, SNIPPET_CHARS, Searched, Store, StoreError,
 };
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, watch};
 use tokio::task::{AbortHandle, JoinSet};
 use tokio::time::Instant;
@@ -249,7 +249,7 @@ impl<M: Mailbox> Hub<M> {
         let mut indexer = JoinSet::new();
         indexer.spawn(indexer::run(self.store.clone(), self.pace.indexer));
         if inside::state(&self.store).await == InsideEncrypted::Leaving {
-            // My-mail was closed before everything was deleted.
+            // Asya Mail was closed before everything was deleted.
             self.find_inside(false);
         }
         loop {

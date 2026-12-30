@@ -6,8 +6,8 @@
 
 use std::ops::RangeInclusive;
 
-use my_mail_compose::UndoWindow;
-use my_mail_model::AccountId;
+use asya_mail_compose::UndoWindow;
+use asya_mail_model::AccountId;
 use serde_json::{Map, Value};
 
 use super::{CalendarChange, CalendarSettings, SpellingLanguages, ThemePreference};
@@ -263,7 +263,7 @@ pub struct Settings {
     /// Whether the message list shows the first words of each message.
     pub previews: bool,
     /// Whether the message list shows conversations
-    /// ([`ListView::grouping`](my_mail_model::ListView::grouping)).
+    /// ([`ListView::grouping`](asya_mail_model::ListView::grouping)).
     pub conversations: bool,
     /// Whether new mail, and mail that could not be sent, is told of with a notification.
     pub notifications: bool,
@@ -273,7 +273,7 @@ pub struct Settings {
     pub next_meeting: bool,
     /// Whether the user is reminded of events at the time each asks for.
     pub reminders: bool,
-    /// Whether the number of unread mail in the inboxes is on my-mail's icon (Windows, macOS).
+    /// Whether the number of unread mail in the inboxes is on Asya Mail's icon (Windows, macOS).
     pub icon_number: bool,
     /// Light or dark.
     pub theme: ThemePreference,

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // The rows of what the window is about (DESIGN §2.1, "Two selections"): messages, results, the Outbox,
 // the agenda. Chosen in the window in front, everything on them is `accentOn` on `accentFill`; with another

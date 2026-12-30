@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // The cards about the calendar and the contacts beside a mail server (DESIGN §3.35), in the size of those of §3.32: a
 // server that was named, one that leads to another, a password of its own, the servers typed, and what went wrong. It is

@@ -5,7 +5,7 @@ const DAY: i64 = 24 * 60 * 60;
 
 fn person(name: &str, address: &str) -> Recipient {
     let list = {
-        let mut list = my_mail_core::writing::RecipientList::new();
+        let mut list = asya_mail_core::writing::RecipientList::new();
         let text = if name.is_empty() {
             address.to_owned()
         } else {
@@ -301,7 +301,7 @@ fn a_mail_that_is_signed_by_itself_says_so() {
 #[test]
 fn a_wrong_passphrase_is_said_once_it_was_tried() {
     let ask = shown(ProtectionBar::OwnKey(OwnKeyTrouble::Ask(
-        my_mail_core::keys::OwnKeyId::from_bytes([1; 16]),
+        asya_mail_core::keys::OwnKeyId::from_bytes([1; 16]),
     )));
     let with = |unlocking, attempts| {
         let around = Around {

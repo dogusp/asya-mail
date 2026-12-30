@@ -66,8 +66,8 @@ pub fn answers(value: &Value) {
 /// An error answer, a `Retry-After`, the browser's answer and a client's file.
 pub fn words(text: &str) {
     let error = ServiceError::parse(StatusCode::TOO_MANY_REQUESTS, text.as_bytes());
-    let _ = error.wait_in_message(my_mail_model::Timestamp::from_unix_millis(0));
+    let _ = error.wait_in_message(asya_mail_model::Timestamp::from_unix_millis(0));
     let _ = retry::parse_retry_after(text, SystemTime::UNIX_EPOCH);
     let _ = sign_in::GoogleClient::from_json(text.as_bytes());
-    let _ = my_mail_web::fuzzing::answer("/", Some(text), "state");
+    let _ = asya_mail_web::fuzzing::answer("/", Some(text), "state");
 }

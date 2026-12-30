@@ -7,9 +7,9 @@
 use std::io::Write;
 use std::sync::LazyLock;
 
+use asya_mail_seal::facts::PgpState;
+use asya_mail_seal_helper::fuzzing::{check, look_at, open};
 use libfuzzer_sys::fuzz_target;
-use my_mail_seal::facts::PgpState;
-use my_mail_seal_helper::fuzzing::{check, look_at, open};
 use sequoia_openpgp::Cert;
 use sequoia_openpgp::cert::CertBuilder;
 use sequoia_openpgp::crypto::SessionKey;

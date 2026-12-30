@@ -1,8 +1,8 @@
 //! Which encrypted messages are drafts of ours: what stands around one can be written by anybody, so what is inside has to agree.
 
-use my_mail_compose::{Draft, DraftSignature, Fragment, Recipient, RecipientEntry, Sender};
-use my_mail_mime::{Attached, FileContent, Outgoing, Seed, SentTime};
-use my_mail_model::{AccountId, Subject, Timestamp};
+use asya_mail_compose::{Draft, DraftSignature, Fragment, Recipient, RecipientEntry, Sender};
+use asya_mail_mime::{Attached, FileContent, Outgoing, Seed, SentTime};
+use asya_mail_model::{AccountId, Subject, Timestamp};
 use sha2::{Digest as _, Sha256};
 
 use super::super::own_draft::{self, Closed};
@@ -33,7 +33,7 @@ fn message() -> Outgoing {
     Outgoing::from_draft(&draft, body, time, Seed::random().unwrap(), none).unwrap()
 }
 
-/// The mark my-mail gives a message with this name: the first half of its SHA-256, without the brackets.
+/// The mark Asya Mail gives a message with this name: the first half of its SHA-256, without the brackets.
 fn mark(message: &Outgoing) -> [u8; 16] {
     let id = message.message_id().unwrap();
     let id = id.as_str().trim_matches(['<', '>']).to_owned();
@@ -58,7 +58,7 @@ async fn closed(text: String) -> Closed {
 
 /// The same without the line in which the mark stands outside.
 fn without_mark(text: &str) -> String {
-    let marked = |line: &&str| !line.starts_with("X-My-Mail-Draft");
+    let marked = |line: &&str| !line.starts_with("X-Asya-Mail-Draft");
     let lines: Vec<_> = text.split("\r\n").filter(marked).collect();
     lines.join("\r\n")
 }
@@ -91,8 +91,8 @@ async fn a_mark_that_does_not_fit_makes_it_none_of_ours() {
     let right = made(&locks, message, own).await;
     let line = right
         .split("\r\n")
-        .find(|line| line.starts_with("X-My-Mail-Draft"));
-    let outside = right.replacen(line.unwrap(), "X-My-Mail-Draft: 0011", 1);
+        .find(|line| line.starts_with("X-Asya-Mail-Draft"));
+    let outside = right.replacen(line.unwrap(), "X-Asya-Mail-Draft: 0011", 1);
     assert_ne!(right, outside);
     for text in [without_mark(&wrong), wrong, outside] {
         let refused = closed(text).await.open(Some(&locks), true).await;

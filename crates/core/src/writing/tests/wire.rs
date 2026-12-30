@@ -1,4 +1,4 @@
-//! Between my-mail and the servers of [`super::office`]: every connection goes through here, command by command, so that
+//! Between Asya Mail and the servers of [`super::office`]: every connection goes through here, command by command, so that
 //! something can happen right before one arrives or right after it was answered, and so that a command or its answer can be
 //! lost, refused, held or late. What happens is the [`Listener`]'s to say; here is only how a conversation is cut into commands.
 //!
@@ -72,7 +72,7 @@ pub(super) trait Listener: Clone + Send + Sync + 'static {
     /// A command came. It goes on once this is over.
     fn asked(&self, asked: &Asked) -> impl Future<Output = Fate> + Send;
 
-    /// It is over; `is_told` says whether my-mail gets the answer. It does once this is over.
+    /// It is over; `is_told` says whether Asya Mail gets the answer. It does once this is over.
     fn answered(&self, asked: &Asked, is_told: bool) -> impl Future<Output = ()> + Send;
 
     /// Waits until what is late arrives.

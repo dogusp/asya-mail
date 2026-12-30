@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_model::{is_bidi_control, is_default_ignorable};
+use asya_mail_model::{is_bidi_control, is_default_ignorable};
 
 /// The most characters kept of one text.
 const MAX_CHARS: usize = 300;

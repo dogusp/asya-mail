@@ -6,17 +6,17 @@ use std::fmt;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use my_mail_compose::{
+use asya_mail_compose::{
     AnswerKind, FailureReason, Field, Recipient, RecipientEntry, RecipientGroup, RecipientList,
     SignatureId,
 };
-use my_mail_confine::Secret;
-use my_mail_model::{
+use asya_mail_confine::Secret;
+use asya_mail_model::{
     AccountId, ContactGroupId, DraftId, EmailAddress, Mailbox, MessageId, SafeFileName, Timestamp,
 };
-use my_mail_pictures::Picture;
+use asya_mail_pictures::Picture;
 
-use my_mail_store::{HiddenPeople, InvitationAnswer};
+use asya_mail_store::{HiddenPeople, InvitationAnswer};
 use secrecy::ExposeSecret as _;
 
 use crate::accounts::TypedPassword;
@@ -647,7 +647,7 @@ pub enum WritingEvent {
         question: Question,
     },
     /// It can be kept nowhere: the disk refuses it and Microsoft cannot be reached. The window stays,
-    /// unless my-mail is being closed.
+    /// unless Asya Mail is being closed.
     CannotKeep {
         /// The mail.
         compose: ComposeId,
@@ -1017,7 +1017,7 @@ pub struct TypedPassphrase {
 }
 
 impl TypedPassphrase {
-    /// `until_the_end`: whether the key stays open until my-mail closes.
+    /// `until_the_end`: whether the key stays open until Asya Mail closes.
     #[must_use]
     pub fn new(words: TypedPassword, until_the_end: bool) -> Self {
         let words = Secret::from(words.into_secret().expose_secret().as_bytes());
@@ -1327,9 +1327,9 @@ pub enum FileFault {
     Gone,
     /// Microsoft refused it.
     Refused,
-    /// my-mail was closed before it was copied: it has to be attached again.
+    /// Asya Mail was closed before it was copied: it has to be attached again.
     CutOff,
-    /// my-mail's copy of it is gone, or has other bytes than when it was attached: it has to be attached again.
+    /// Asya Mail's copy of it is gone, or has other bytes than when it was attached: it has to be attached again.
     Damaged,
 }
 
@@ -1559,7 +1559,7 @@ pub enum OutboxState {
     },
     /// It is being sent.
     Sending,
-    /// No answer came; my-mail is looking whether it was sent.
+    /// No answer came; Asya Mail is looking whether it was sent.
     Checking,
     /// Nobody knows whether it was sent. Needs the user.
     Unsure,
@@ -1693,7 +1693,7 @@ pub enum Notice {
         /// Who didn't get it, while others have it ([`OutboxState::PartlySent`]). Nobody has it when this is empty.
         missed: Vec<Recipient>,
     },
-    /// "my-mail isn't sure “…” was sent."
+    /// "Asya Mail isn't sure “…” was sent."
     Unsure {
         /// The message.
         draft: DraftId,
@@ -1730,7 +1730,7 @@ pub enum Notice {
         /// Why.
         reason: FailureReason,
     },
-    /// "my-mail isn't sure your answer to “Q1 planning” was sent." The Outbox asks what to do.
+    /// "Asya Mail isn't sure your answer to “Q1 planning” was sent." The Outbox asks what to do.
     MeetingUnsure {
         /// The mail.
         draft: DraftId,
@@ -1809,7 +1809,7 @@ pub enum Notice {
         /// Why.
         problem: Problem,
     },
-    /// "“…” wasn't sent: my-mail was closed before it knew whether to encrypt it.": said once, at the start after that.
+    /// "“…” wasn't sent: Asya Mail was closed before it knew whether to encrypt it.": said once, at the start after that.
     HeldBack {
         /// The draft it is again.
         draft: DraftId,

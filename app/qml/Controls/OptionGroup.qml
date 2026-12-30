@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A few values of which one holds, as buttons beside each other in Settings (DESIGN §3.9): 32 tall,
 // radius 6, 13 `muted` in a 1 px `border`; the current one has the `selection` fill and an `accent`

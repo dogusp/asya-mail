@@ -10,12 +10,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_model::{
+use asya_mail_model::{
     EventFile, EventSeen, FileAt, Kept, MAX_EVENT_FILE_BYTES, NewEventFile, OccurrenceKey, RemoteId,
 };
-use my_mail_provider::DownloadProgress;
-use my_mail_provider::calendar::{CalendarError, whose};
-use my_mail_store::{Copied, CopyError, ShownCalendar};
+use asya_mail_provider::DownloadProgress;
+use asya_mail_provider::calendar::{CalendarError, whose};
+use asya_mail_store::{Copied, CopyError, ShownCalendar};
 use tokio::sync::mpsc;
 
 use super::super::allowed::Edits;

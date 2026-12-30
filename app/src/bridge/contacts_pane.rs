@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::contacts::{ContactGroupId, ContactsEvent};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::contacts::{ContactGroupId, ContactsEvent};
 
 use super::acting;
 use super::contacts_doing::{carry_out, hear};

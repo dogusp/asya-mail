@@ -6,13 +6,13 @@ mod common;
 
 use std::time::Duration;
 
-use common::{count, mailbox};
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::sign_in::{GoogleAuthenticator, GoogleSession, SignInConfig, scope};
-use my_mail_gmail::{
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::sign_in::{GoogleAuthenticator, GoogleSession, SignInConfig, scope};
+use asya_mail_gmail::{
     ErrorKind, FilterAction, FilterCriteria, GmailClient, LabelChange, Marked, MessageId,
     SystemLabel, Vacation,
 };
+use common::{count, mailbox};
 
 mod session;
 

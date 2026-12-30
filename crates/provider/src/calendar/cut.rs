@@ -1,12 +1,12 @@
 //! What "this one and all later ones" is at every provider: what is lost by it, in the same words everywhere, and what the
 //! user wished when nothing is left before the cut. The cut itself is in each provider's own `cut.rs`.
 
-use jiff::tz::TimeZone;
-use my_mail_ical::{CalendarTime, CannotCut, Series};
-use my_mail_model::{
+use asya_mail_ical::{CalendarTime, CannotCut, Series};
+use asya_mail_model::{
     Answer, CutLosses, CutPart, Day, EventKind, EventRecord, EventWish, Invited, LinkLoss,
     LostAnswer, LostChange, OccurrenceKey, Online, Reminders, RepeatEnd, address_key,
 };
+use jiff::tz::TimeZone;
 
 use super::error::Refusal;
 use super::times;
@@ -145,7 +145,7 @@ pub(super) fn asked_about(losses: &CutLosses, wish: Option<&EventWish>) -> CutLo
     let mut losses = losses.clone();
     if let Some(people) = &wish.people {
         losses.answers.retain(|lost| {
-            let is_them = |who: &my_mail_model::Invitee| {
+            let is_them = |who: &asya_mail_model::Invitee| {
                 address_key(lost.who.address.as_str()) == address_key(who.address.as_str())
             };
             people.iter().any(is_them)
@@ -190,7 +190,7 @@ pub(super) fn standing(
         Ok(()) => Ok(Standing::Later),
         Err(CannotCut::NoSuchOccurrence) => Ok(Standing::NoSuch),
         Err(CannotCut::IsTheFirst) => {
-            let start = series.master().and_then(my_mail_ical::Event::start);
+            let start = series.master().and_then(asya_mail_ical::Event::start);
             let start = start.ok_or(Refusal::Kept)?;
             // By where the series has it, and not to where it was moved.
             let day = match key {
@@ -208,7 +208,7 @@ pub(super) fn standing(
             let first = times::day(start.date()).ok_or(Refusal::Kept)?;
             Ok(Standing::First(day, first))
         }
-        Err(_) => Err(Refusal::Unsupported(my_mail_model::EventField::Repeats)),
+        Err(_) => Err(Refusal::Unsupported(asya_mail_model::EventField::Repeats)),
     }
 }
 
@@ -222,7 +222,7 @@ pub(super) fn whole(wish: &EventWish, day: Day, first: Day) -> Result<Box<EventW
             matches!(&wish.repeats, Some(Some(rule)) if matches!(rule.ends, RepeatEnd::After(_)));
         if is_counted {
             // It counts from another occurrence.
-            return Err(Refusal::Unsupported(my_mail_model::EventField::Repeats));
+            return Err(Refusal::Unsupported(asya_mail_model::EventField::Repeats));
         }
         wish.time = match &wish.time {
             Some(time) => Some(times::moved(time, by).ok_or(times::NO_TIME)?),
@@ -241,7 +241,7 @@ pub(super) fn set<T: Clone>(place: &mut T, wished: Option<&T>) {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{AttendeeKind, ClaimedAddress, Invitee, Mailbox};
+    use asya_mail_model::{AttendeeKind, ClaimedAddress, Invitee, Mailbox};
 
     use super::*;
 

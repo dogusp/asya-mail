@@ -1,6 +1,6 @@
 ---
 name: release
-description: How my-mail is versioned, built in CI and released: GitHub Actions on Linux, the Flatpak, changelog, tags. Read before changing CI or cutting a release.
+description: How Asya Mail is versioned, built in CI and released: GitHub Actions on Linux, the Flatpak, changelog, tags. Read before changing CI or cutting a release.
 ---
 
 # CI and releases
@@ -21,10 +21,12 @@ be prepared in advance.
 
 ## Trying a release (the owner's permanent rule, 2026-12-26)
 Before the draft is published, with the very files of the draft, and again with what the release page gives:
-- **Windows:** the virtual machine `asya-mail-win` (`virsh -c qemu:///session`), a Windows Server 2025 of my-mail's own, never one of another
+- **Windows:** the virtual machine `asya-mail-win` (`virsh -c qemu:///session`), a Windows Server 2025 of Asya Mail's own, never one of another
   project. Go back to its snapshot `clean`, install the `.exe` as a user does, start it, add a made-up account, look at mail, calendar,
   settings, light and dark, close it, start it again, remove it. Look at it with your own eyes (`virsh screenshot`).
 - **The owner's computer:** the Fedora package or the Flatpak, beside the owner's real data, which stays as it is.
+- On all three, open a saved `.eml` with formatted mail in the installed program: it starts the web engine, which a build without its parts or its
+  manifest can't do, and no unit test notices.
 - What was seen is written into the release's notes to the owner, and what could not be tried is named in the release notes.
 - The machine lies in `~/.local/share/libvirt/images/my-mail-win/`, with its hands and eyes: `w.sh '<PowerShell>'` (over ssh), `ui.sh <program>`
   (starts it on the desktop), `vm.py click x y [double] | key KEY_… | type … | shot file.png`. Mark the package as a download first

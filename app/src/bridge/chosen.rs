@@ -7,7 +7,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::{ListId, MessageId, RowKey, Selection};
+use asya_mail_core::{ListId, MessageId, RowKey, Selection};
 
 use super::list_rows::{Row, Rows, Signal};
 use super::messages_view::{Item, RowId};

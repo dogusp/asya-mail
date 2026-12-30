@@ -14,7 +14,7 @@
 #include <QtGui/QColor>
 #include <QtQuick/QQuickTextDocument>
 
-namespace mymail {
+namespace asyamail {
 
 // How the text looks, which is no part of it: links in `linkColour`, underlined; marked words
 // underlined in `markColour`.
@@ -95,4 +95,4 @@ QByteArray clipboardPicture(bool primary);
 QStringList clipboardFiles(bool primary);
 void setClipboard(const QString& html, const QString& text, const QString& own);
 
-} // namespace mymail
+} // namespace asyamail

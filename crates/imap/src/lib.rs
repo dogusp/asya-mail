@@ -1,4 +1,4 @@
-//! An IMAP client for my-mail: any provider's mailbox, as far as its server goes.
+//! An IMAP client for asya-mail: any provider's mailbox, as far as its server goes.
 //!
 //! [`ImapClient`] keeps the connections of one mailbox and lends them out; a [`Connection`] does the
 //! work: [`Connection::folders`], [`Connection::check_folder`] for what changed,
@@ -12,7 +12,7 @@
 //! - **The server is untrusted input.** Lines, literals, nesting, numbers of answers, waits and memory
 //!   have limits ([`Malformed`] ends a connection, a mail that is too large to describe is passed
 //!   over), nothing recurses, and content is streamed in portions.
-//! - **No password without verified encryption.** Only a [`my_mail_net::SecureStream`] signs in.
+//! - **No password without verified encryption.** Only a [`asya_mail_net::SecureStream`] signs in.
 //! - **Never a plain `EXPUNGE` or `CLOSE`**: only the very messages named are ever removed.
 //! - **What is not known is said to be unknown**: a change whose result was lost is
 //!   [`ImapError::OutcomeUnknown`], or in the `unknown` set of an [`Acted`] or [`Moved`].

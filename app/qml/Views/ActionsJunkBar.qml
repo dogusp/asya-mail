@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Over a message in Junk Email (DESIGN §3.12): that its links and pictures are off, and the way out
 // of there. The core has already turned them off; this only says so.

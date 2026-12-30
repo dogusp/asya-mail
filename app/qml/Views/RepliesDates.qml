@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // From when until when automatic replies go out (DESIGN §3.22): a day and a time each, and the time zone at the
 // far edge. A day opens the month, a time the half hours of the day with a field for any other. The core

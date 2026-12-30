@@ -1,6 +1,6 @@
 //! What is told of a series after it was cut names its meetings by what the server calls them: here they are found again.
 
-use my_mail_model::{AccountId, Day, EventId, OccurrenceKey, RemoteId, Timestamp};
+use asya_mail_model::{AccountId, Day, EventId, OccurrenceKey, RemoteId, Timestamp};
 use rusqlite::params;
 
 use super::rows;

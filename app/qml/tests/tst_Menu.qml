@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // The menu style of the whole app (DESIGN §3.10): Menu, MenuItem with its keys, MenuSeparator.
 TestCase {

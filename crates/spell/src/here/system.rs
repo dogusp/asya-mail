@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_system::speller;
+use asya_mail_system::speller;
 
 use crate::dictionary::{Dictionary, DictionaryError, Lexicon};
 use crate::letters::{Letters, name_of};

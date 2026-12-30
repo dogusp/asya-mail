@@ -2,12 +2,12 @@
 
 use std::sync::Arc;
 
-use my_mail_graph::GraphClient;
-use my_mail_model::{
+use asya_mail_graph::GraphClient;
+use asya_mail_model::{
     AccountKind, Changeable, Description, EventNews, EventRecord, RemoteId, ShowAs, StoredEvent,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{
     CalendarRound, Calendars, Colleague, Opened, Refusal, colleague, whose,
 };
 use serde_json::json;

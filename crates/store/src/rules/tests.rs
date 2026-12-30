@@ -1,4 +1,4 @@
-use my_mail_model::{DeltaCursor, InternetId, Place, RemoteMessage, RuleTest, Whereabouts};
+use asya_mail_model::{DeltaCursor, InternetId, Place, RemoteMessage, RuleTest, Whereabouts};
 use proptest::prelude::*;
 use rusqlite::Connection;
 
@@ -274,7 +274,7 @@ fn a_new_rule_is_made_once() {
     };
     assert_eq!(asked, id);
     assert_eq!(rule.actions[0].folder().unwrap().as_str(), "travel");
-    // The ids of now are noted, my-mail is closed, and it asks again with the same ones.
+    // The ids of now are noted, Asya Mail is closed, and it asks again with the same ones.
     bench
         .connection
         .execute("UPDATE rules SET before = '[\"old\"]'", [])
@@ -457,7 +457,7 @@ fn a_rule_waits_for_its_folder_and_says_when_it_is_gone() {
             )
             .unwrap();
     };
-    name(&bench, "my-mail:new:1");
+    name(&bench, "asya-mail:new:1");
     assert_eq!(bench.next(), None);
     assert_eq!(bench.list()[0].problem, None);
     // The server made it, under an id of its own: the rule follows the folder.
@@ -942,7 +942,7 @@ fn nothing_is_done_to_a_message_on_old_knowledge() {
             acts(bench, MailAction::Categories { add, remove });
         }),
         ("a flag", |bench| {
-            acts(bench, MailAction::Flag(my_mail_model::FlagChange::Set));
+            acts(bench, MailAction::Flag(asya_mail_model::FlagChange::Set));
         }),
         ("unread", |bench| acts(bench, MailAction::Read(false))),
         ("a category elsewhere", |bench| {
@@ -1288,7 +1288,7 @@ fn what_fails_of_a_rule_is_said_at_the_rule() {
     else {
         panic!()
     };
-    let refused = queue::Sent::Refused(my_mail_model::FailureReason::Refused, None);
+    let refused = queue::Sent::Refused(asya_mail_model::FailureReason::Refused, None);
     let report: Vec<_> = work
         .into_iter()
         .map(|work| {
@@ -1312,13 +1312,16 @@ fn the_user_can_take_back_a_run_they_asked_for() {
     let mut actions = mail_actions(&bench.list()[0].rule).unwrap();
     actions.extend([
         MailAction::Read(true),
-        MailAction::Flag(my_mail_model::FlagChange::Set),
+        MailAction::Flag(asya_mail_model::FlagChange::Set),
     ]);
     let acted = bench.db(|db| actions::rule_step(db, &messages, &actions, None, at(NOW)));
     let done = acted.done.unwrap();
     // Two messages, though each was moved and flagged.
     assert!(done.undo && done.messages == 2);
-    assert!(matches!(done.kind, my_mail_model::ActionKind::Move { .. }));
+    assert!(matches!(
+        done.kind,
+        asya_mail_model::ActionKind::Move { .. }
+    ));
     let undone = bench.db(|db| actions::undo(db, None)).unwrap();
     assert_eq!(undone.messages, 2);
     let _ = rule;
@@ -1721,7 +1724,7 @@ async fn a_message_can_be_looked_at_later() {
     assert_eq!(store.mails_for_rules(inbox.clone()).await.unwrap().len(), 1);
     let does = vec![RuleDoes {
         rule: rule_id,
-        actions: vec![MailAction::Flag(my_mail_model::FlagChange::Set)],
+        actions: vec![MailAction::Flag(asya_mail_model::FlagChange::Set)],
         messages: inbox.clone(),
     }];
     let stamp = store.rule(rule_id).await.unwrap().unwrap().stamp();
@@ -1786,7 +1789,7 @@ fn review_no_action_follows_an_old_look() {
                 let action = match which {
                     0 => MailAction::Delete,
                     1 => MailAction::MoveTo(travel),
-                    2 => MailAction::Flag(my_mail_model::FlagChange::Set),
+                    2 => MailAction::Flag(asya_mail_model::FlagChange::Set),
                     3 => MailAction::Read(true),
                     _ => MailAction::Categories {
                         add: vec![CategoryName::new("Rule").unwrap()],

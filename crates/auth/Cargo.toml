@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-auth"
-description = "Sign-in for my-mail: OAuth 2.0 authorisation code with PKCE against the Microsoft identity platform, token refresh, and the accounts' secrets in the system's credential store."
+name = "asya-mail-auth"
+description = "Sign-in for asya-mail: OAuth 2.0 authorisation code with PKCE against the Microsoft identity platform, token refresh, and the accounts' secrets in the system's credential store."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -14,9 +14,9 @@ base64.workspace = true
 getrandom = { workspace = true, features = ["std"] }
 # The identifiers every crate shares (client, tenant and object ids, the account's identity key)
 # and the test for characters that must not reach the interface.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # Signing in with the browser and when to try again, as every client over HTTPS does it.
-my-mail-web.workspace = true
+asya-mail-web.workspace = true
 # rustls with its default provider; no OpenSSL. System proxies are honoured.
 reqwest = { workspace = true, features = ["rustls", "http2", "form", "system-proxy"] }
 secrecy.workspace = true
@@ -49,11 +49,11 @@ security-framework = { version = "3.7.0", default-features = false, features = [
 # platform is only ever reached over HTTPS.
 test-endpoints = []
 # Exposes the parsers of untrusted input to the fuzz targets (`fuzz/`). Not for the app.
-fuzzing = ["my-mail-web/fuzzing"]
+fuzzing = ["asya-mail-web/fuzzing"]
 
 [dev-dependencies]
 # The crate itself with the fake identity platform allowed, for the integration tests.
-my-mail-auth = { path = ".", features = ["test-endpoints"] }
+asya-mail-auth = { path = ".", features = ["test-endpoints"] }
 # Reads what goes over the private bus, for the test that nobody is asked.
 futures-util.workspace = true
 proptest.workspace = true
@@ -65,7 +65,7 @@ wiremock.workspace = true
 
 [target.'cfg(any(windows, target_os = "macos"))'.dev-dependencies]
 # The example that signs a test account in opens the browser.
-my-mail-system.workspace = true
+asya-mail-system.workspace = true
 
 # The workspace's lints, but `unsafe` is refused and not forbidden: `src/keyring/system/windows_raw.rs` needs it, as Windows has
 # no other way to its Credential Manager, and `src/keyring/system/macos_raw.rs` for one call. Nothing of either is in a build for another

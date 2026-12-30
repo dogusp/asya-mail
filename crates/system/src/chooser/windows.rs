@@ -1,4 +1,4 @@
-//! Which window a dialog belongs to on Windows. Without one it could end up behind my-mail, and the window would go on
+//! Which window a dialog belongs to on Windows. Without one it could end up behind Asya Mail, and the window would go on
 //! taking clicks.
 #![allow(unsafe_code)] // A window is a bare number to Windows.
 

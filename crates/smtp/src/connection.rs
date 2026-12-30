@@ -5,12 +5,12 @@ use std::fmt;
 use std::future::Future;
 use std::time::Duration;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD as BASE64;
-use my_mail_net::sasl::{Exchange, Mechanism};
-use my_mail_net::{
+use asya_mail_net::sasl::{Exchange, Mechanism};
+use asya_mail_net::{
     Credential, Host, NetError, Pace, PlainStream, Reach, SecureStream, TlsClient, Trust,
 };
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite};
 use tokio::time::{Instant, timeout};
 

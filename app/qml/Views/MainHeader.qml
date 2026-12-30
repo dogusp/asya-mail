@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The main window's header (DESIGN §3.1): the folder list's button, "Asya Mail", the search field centred in
 // what is left, the reading pane's button, the main menu's and the window buttons, over a 1 px line. Its

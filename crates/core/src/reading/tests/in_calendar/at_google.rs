@@ -1,9 +1,9 @@
-//! The same beside Google's calendar, which has the meeting from the mail before my-mail does, and judges the mail itself.
+//! The same beside Google's calendar, which has the meeting from the mail before Asya Mail does, and judges the mail itself.
 
-use my_mail_compose::FailureReason;
-use my_mail_google::fake::{ADDRESS, FakeGoogle, Fault};
-use my_mail_model::{DraftId, Permissions};
-use my_mail_store::NewMeetingOrder;
+use asya_mail_compose::FailureReason;
+use asya_mail_google::fake::{ADDRESS, FakeGoogle, Fault};
+use asya_mail_model::{DraftId, Permissions};
+use asya_mail_store::NewMeetingOrder;
 
 use super::*;
 use crate::writing::{OrderNews, OrderState};
@@ -412,7 +412,7 @@ async fn an_answer_to_google_that_is_taken_back_was_never_there() {
     assert_eq!(beside.orders().await, 0);
 }
 
-/// What Google left out of the calendar is not put there by my-mail either.
+/// What Google left out of the calendar is not put there by Asya Mail either.
 #[tokio::test]
 async fn a_meeting_google_does_not_have_is_answered_by_mail_alone() {
     let raw = |_| sent(&meeting(), "REQUEST", 0);
@@ -428,7 +428,7 @@ async fn a_meeting_google_does_not_have_is_answered_by_mail_alone() {
     assert_eq!(beside.google.event_ids(ADDRESS), [] as [String; 0]);
 }
 
-/// Google puts it there a moment after the mail came, and my-mail has not read that yet.
+/// Google puts it there a moment after the mail came, and Asya Mail has not read that yet.
 #[tokio::test]
 async fn a_meeting_google_just_put_there_is_read_before_it_is_answered() {
     let raw = |_| sent(&meeting(), "REQUEST", 101);
@@ -458,7 +458,7 @@ async fn a_change_that_is_on_its_way_is_waited_for() {
     assert_eq!(beside.changes(), Vec::<String>::new());
 }
 
-/// Google may not believe a mail. my-mail says what differs, and writes nothing over it.
+/// Google may not believe a mail. Asya Mail says what differs, and writes nothing over it.
 #[tokio::test]
 async fn a_change_google_does_not_take_is_shown_and_answered_by_mail() {
     let held = at_google(&meeting(), "accepted");

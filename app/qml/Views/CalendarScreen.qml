@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The calendar where the message list and the reading pane are (DESIGN §3.27, §3.30, §3.44): the view bar and one of the five
 // views under it, or a page where there is nothing to show yet.

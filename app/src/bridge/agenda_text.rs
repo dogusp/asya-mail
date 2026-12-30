@@ -1,7 +1,7 @@
 //! The words of the agenda, a meeting's details and the next-meeting card (DESIGN §3.15, §6). Titles,
 //! places and names are what others wrote; the core has cleaned them for one line.
 
-use my_mail_core::{
+use asya_mail_core::{
     AsOf, CalendarTime, Countdown, Day, MonthDay, Place, RepeatPattern, Repeats, Timestamp,
 };
 
@@ -319,7 +319,7 @@ pub(crate) fn spoken<'a>(parts: impl IntoIterator<Item = &'a str>) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::MeetingService;
+    use asya_mail_core::MeetingService;
 
     use super::*;
     use crate::bridge::when::tests::{NOW, american, calendar};

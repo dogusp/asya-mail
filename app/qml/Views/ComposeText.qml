@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The text of a mail being written (DESIGN §3.2): what the user writes, the signature, and the quoted
 // mail behind its fold, each with an editor of its own, so that changing the signature or folding the

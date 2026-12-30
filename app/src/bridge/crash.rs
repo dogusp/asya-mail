@@ -2,9 +2,9 @@
 
 #[cxx_qt::bridge]
 pub mod ffi {
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/crash.h");
+        include!("asya-mail/shims/crash.h");
 
         /// From now on a crash writes its signal and the time to the file `path`. Call it once;
         /// false when that is not possible. The path is what `OsStr::as_encoded_bytes` gives: the

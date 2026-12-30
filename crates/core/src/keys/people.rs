@@ -6,8 +6,8 @@
 use std::sync::{Mutex, PoisonError};
 use std::time::SystemTime;
 
-use my_mail_model::Timestamp;
-use my_mail_store::{
+use asya_mail_model::Timestamp;
+use asya_mail_store::{
     Kept, KeyAddress, KeyKind, KeyRef, KeySource, KeyStore, KeyWithdrawal, KeyWord, NewPeerKey,
     OwnKeyId, StoreError, StrangersKey, WhyWithdrawn,
 };
@@ -18,7 +18,7 @@ use super::view::{Looked, OfferedKey};
 use super::workshop::{Fault, Found, FoundKey, KeyOver, KeyPlace, Workshop};
 use crate::accounts::ports::Vault;
 
-/// Another my-mail may write the same key at the same moment, but not for ever.
+/// Another Asya Mail may write the same key at the same moment, but not for ever.
 pub(super) const TRIES: usize = 5;
 
 /// How many times it is asked at one start which keys weren't seen for a year: some hundreds come each time.
@@ -139,7 +139,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
         Ok(())
     }
 
-    /// Takes away what the user found not to be theirs and what was taken back, as my-mail knows. True if another key than
+    /// Takes away what the user found not to be theirs and what was taken back, as Asya Mail knows. True if another key than
     /// the first that is left was compared before.
     async fn leave_what_is_known(
         &self,
@@ -149,7 +149,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
         let records = self.store.peer_records(Some(who.clone())).await?;
         let mut left = Vec::new();
         for one in std::mem::take(&mut found.offers) {
-            let is_it = |record: &&my_mail_store::PeerRecord| {
+            let is_it = |record: &&asya_mail_store::PeerRecord| {
                 record.kind == one.key.kind() && record.name == *one.key.name()
             };
             let word = records.iter().find(is_it).map(|record| record.found);
@@ -172,7 +172,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
         let Some(first) = found.offers.first() else {
             return Ok(false);
         };
-        let is_compared = |record: &my_mail_store::PeerRecord| {
+        let is_compared = |record: &asya_mail_store::PeerRecord| {
             record.found == KeyWord::Same
                 && record.kind == first.key.kind()
                 && record.name != *first.key.name()
@@ -383,7 +383,7 @@ impl<V: Vault, W: Workshop> Keys<V, W> {
         drop(bench);
         let is_asked = told.map_err(NotDone::List)?;
         let store: &KeyStore = &self.store;
-        let note = |choices: &mut my_mail_store::KeyChoices| choices.is_published = true;
+        let note = |choices: &mut asya_mail_store::KeyChoices| choices.is_published = true;
         store.choose_for_own_key(key, note).await?;
         Ok(is_asked)
     }

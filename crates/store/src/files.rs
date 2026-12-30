@@ -2,7 +2,7 @@
 //!
 //! The mail cache is private. Directories the store creates are `0700` and the files it creates
 //! `0600`. The store tightens only what is its own: the directories it created, the directory
-//! named `my-mail` (its own data directory, which may predate this run), the database file and
+//! named `asya-mail` (its own data directory, which may predate this run), the database file and
 //! SQLite's side files (`-wal`, `-shm`, `-journal`). A directory the caller merely pointed it at
 //! (a test's temporary directory, a folder the user chose) keeps its mode: the store does not
 //! change permissions it did not set. Tightening removes the group's and others' access only;
@@ -10,7 +10,7 @@
 //! reported as such.
 //!
 //! Two more rules keep the user's mail where the user put it:
-//! - the directory and the database file must belong to the user running my-mail (the effective
+//! - the directory and the database file must belong to the user running Asya Mail (the effective
 //!   user id); otherwise [`StoreError::NotOwned`], and nothing is changed;
 //! - the database file and its side files are never symbolic links: the database is opened with
 //!   `O_NOFOLLOW` here and `SQLITE_OPEN_NOFOLLOW` by SQLite, and the side files are opened with
@@ -24,7 +24,7 @@
 //! The directory itself, and any on the way to it, may be a link (users move their home or data folders to
 //! another disk that way). It is resolved once, when it is there ([`DataDirectory`]), and everything is
 //! opened below the resolved one: SQLite's `SQLITE_OPEN_NOFOLLOW` refuses a link anywhere in a path, and a
-//! link that is changed while my-mail runs does not part the database from its files. Errors keep
+//! link that is changed while Asya Mail runs does not part the database from its files. Errors keep
 //! naming the path the store was given: the other one says where the user's disks are.
 
 use std::fs;
@@ -230,10 +230,10 @@ mod tests {
 
     #[test]
     fn side_files_sit_beside_the_database() {
-        let database = Path::new("/data/my-mail/mail.db");
+        let database = Path::new("/data/asya-mail/mail.db");
         assert_eq!(
             side_file(database, "-wal"),
-            PathBuf::from("/data/my-mail/mail.db-wal")
+            PathBuf::from("/data/asya-mail/mail.db-wal")
         );
         // By the names a removal goes by.
         for suffix in SIDE_FILE_SUFFIXES {
@@ -248,7 +248,7 @@ mod tests {
     #[test]
     fn a_file_where_the_directory_should_be_is_an_error() {
         let root = tempfile::tempdir().unwrap();
-        let directory = root.path().join("my-mail");
+        let directory = root.path().join("asya-mail");
         fs::write(&directory, b"not a directory").unwrap();
         let error = prepare(&directory).unwrap_err();
         assert!(
@@ -280,7 +280,7 @@ mod tests {
         // Not ours: left alone.
         assert_open(root.path());
 
-        // An existing directory that is not named my-mail is the caller's: left as it is.
+        // An existing directory that is not named Asya Mail is the caller's: left as it is.
         let given = root.path().join("chosen");
         fs::create_dir(&given).unwrap();
         open_up(&given);
@@ -290,7 +290,7 @@ mod tests {
     }
 
     #[test]
-    fn an_existing_my_mail_directory_is_made_private() {
+    fn an_existing_asya_mail_directory_is_made_private() {
         let root = tempfile::tempdir().unwrap();
         let own = root.path().join(DATA_DIRECTORY_NAME);
         fs::create_dir(&own).unwrap();
@@ -305,7 +305,7 @@ mod tests {
         let elsewhere = root.path().join("elsewhere.db");
         fs::write(&elsewhere, b"").unwrap();
         open_up(&elsewhere);
-        let directory = root.path().join("my-mail");
+        let directory = root.path().join("asya-mail");
         fs::create_dir(&directory).unwrap();
         let database = directory.join(DATABASE_FILE_NAME);
         link_file(&elsewhere, &database).unwrap();
@@ -331,7 +331,7 @@ mod tests {
     #[test]
     fn a_side_file_that_is_not_a_plain_file_is_refused() {
         let root = tempfile::tempdir().unwrap();
-        let directory = root.path().join("my-mail");
+        let directory = root.path().join("asya-mail");
         fs::create_dir(&directory).unwrap();
         let side = side_file(&directory.join(DATABASE_FILE_NAME), "-wal");
         #[cfg(unix)]
@@ -354,7 +354,7 @@ mod tests {
     fn a_symbolic_link_in_place_of_a_side_file_is_refused() {
         for suffix in SIDE_FILE_SUFFIXES {
             let root = tempfile::tempdir().unwrap();
-            let directory = root.path().join("my-mail");
+            let directory = root.path().join("asya-mail");
             fs::create_dir(&directory).unwrap();
             let target = root.path().join("target");
             fs::write(&target, b"").unwrap();
@@ -375,7 +375,7 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         let real = root.path().join("real");
         fs::create_dir(&real).unwrap();
-        let link = root.path().join("my-mail");
+        let link = root.path().join("asya-mail");
         link_folder(&real, &link).unwrap();
         open_up(&real);
         let data = prepare(&link).unwrap();
@@ -383,7 +383,7 @@ mod tests {
         let real = fs::canonicalize(&real).unwrap();
         assert_eq!(data.database(), real.join(DATABASE_FILE_NAME));
         assert!(data.database().is_file());
-        // Named my-mail, so it is the store's own.
+        // Named Asya Mail, so it is the store's own.
         assert_private(&real);
     }
 
@@ -425,7 +425,7 @@ mod tests {
     #[test]
     fn side_files_are_made_private() {
         let root = tempfile::tempdir().unwrap();
-        let directory = root.path().join("my-mail");
+        let directory = root.path().join("asya-mail");
         fs::create_dir(&directory).unwrap();
         let wal = side_file(&directory.join(DATABASE_FILE_NAME), "-wal");
         fs::write(&wal, b"").unwrap();

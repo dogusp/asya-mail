@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A day as a small calendar leaf (DESIGN §3.1, the invitation card): 46 wide, the month on
 // `selection`, the day and the weekday under it. The words come from the core. Decorative for

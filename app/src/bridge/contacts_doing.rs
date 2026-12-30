@@ -1,16 +1,16 @@
 //! What the contacts' screens set going outside of themselves: a command for the core, a mail, another page, a panel. The views say it as a
 //! value ([`Does`]), and this carries it out, so that each of them is tested without Qt.
 
-use cxx_qt_lib::QString;
-use my_mail_core::commands::CommandId;
-use my_mail_core::contacts::{
+use asya_mail_core::commands::CommandId;
+use asya_mail_core::contacts::{
     ContactCard, ContactGroupId, ContactId, ContactsCommand, ContactsEvent, DirectoryPerson, Opened,
 };
-use my_mail_core::writing::Recipient;
-use my_mail_core::{
+use asya_mail_core::writing::Recipient;
+use asya_mail_core::{
     AccountId, Command, Event, MessageId, Permission, PermissionCommand, SettingChange,
     SignInAttempt, Subject,
 };
+use cxx_qt_lib::QString;
 
 use super::acting;
 use super::contact_form_view::ClosedForm;

@@ -1,16 +1,16 @@
 //! An event with everything the calendar shows or changes. It keeps what Google sent beside it: that is what
-//! a change is made on and what two versions are compared by, so that nothing my-mail does not read is
+//! a change is made on and what two versions are compared by, so that nothing Asya Mail does not read is
 //! taken for unchanged or lost.
 //!
 //! <https://developers.google.com/workspace/calendar/api/v3/reference/events> (read 2026-12-23).
 
 use std::fmt;
 
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Answer, Attendee, AttendeeKind, CalendarTime, Class, MeetingService, Role, ShowAs,
     meeting_service,
 };
-use my_mail_model::{Timestamp, address_key};
+use asya_mail_model::{Timestamp, address_key};
 use serde_json::{Map, Value, json};
 
 use super::repeats::Repeats;
@@ -80,7 +80,7 @@ impl fmt::Debug for Organizer {
 /// How somebody is reminded.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ReminderMethod {
-    /// By the calendar programs: my-mail too.
+    /// By the calendar programs: Asya Mail too.
     Popup,
     /// By a mail from Google.
     Email,

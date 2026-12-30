@@ -1,8 +1,8 @@
 #![no_main]
 //! A card somebody sent: read, changed and written, in both versions.
 
+use asya_mail_ical::{CardVersion, Contact, Label};
 use libfuzzer_sys::fuzz_target;
-use my_mail_ical::{CardVersion, Contact, Label};
 
 fuzz_target!(|bytes: &[u8]| {
     let Ok(cards) = Contact::read_all(bytes) else {
@@ -10,11 +10,22 @@ fuzz_target!(|bytes: &[u8]| {
     };
     for mut card in cards.into_iter().take(4) {
         let text = card.to_text();
-        assert!(text.split("\r\n").all(|line| line.len() <= 75 && !line.contains('\n')));
+        assert!(
+            text.split("\r\n")
+                .all(|line| line.len() <= 75 && !line.contains('\n'))
+        );
         let read = Contact::read_all(text.as_bytes()).expect("what we write is readable");
         assert_eq!(read[0].to_text(), text);
-        let _ = (card.birthday(), card.anniversary(), card.modified(), card.display_name(), card.categories());
-        let _ = card.picture().map(|picture| (picture.bytes(), picture.link()));
+        let _ = (
+            card.birthday(),
+            card.anniversary(),
+            card.modified(),
+            card.display_name(),
+            card.categories(),
+        );
+        let _ = card
+            .picture()
+            .map(|picture| (picture.bytes(), picture.link()));
         for version in [CardVersion::V3, CardVersion::V4] {
             let other = card.to_version(version);
             assert_eq!(other.version(), version);

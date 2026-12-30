@@ -1,10 +1,10 @@
 //! Who is trusted for mail.
 //!
-//! Mozilla's list for e-mail, which comes with my-mail and is the same on every system; whom the administrator of this
-//! computer added to the system; and whom the person added to my-mail. Whom the administrator forbade is out, wherever
+//! Mozilla's list for e-mail, which comes with Asya Mail and is the same on every system; whom the administrator of this
+//! computer added to the system; and whom the person added to Asya Mail. Whom the administrator forbade is out, wherever
 //! he stands.
 
-use my_mail_cms_envelope::Identity;
+use asya_mail_cms_envelope::Identity;
 
 use crate::{pem, system};
 

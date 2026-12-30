@@ -4,7 +4,7 @@
 //! above all, is an error and never a guess: whoever stored it reads the item from the server again. What has rules of its
 //! own (ids, dates, spans) is checked when it is read, as it was when it was made.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde::de::{DeserializeOwned, Error as _};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use url::Url;
@@ -23,7 +23,7 @@ const MOST_DAYS: i64 = 4_000_000;
 /// Why a stored record cannot be read.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum StoredError {
-    /// A newer version of my-mail wrote it.
+    /// A newer version of Asya Mail wrote it.
     #[error("the stored record has a form newer than this version")]
     NewerForm,
     /// It is damaged, or something else.
@@ -163,7 +163,7 @@ impl<'de> Deserialize<'de> for TimeSpan {
     }
 }
 
-/// Moments, which are my-mail-model's.
+/// Moments, which are asya-mail-model's.
 pub(crate) mod moment {
     use super::{Deserialize, Deserializer, Serialize, Serializer, Timestamp};
 

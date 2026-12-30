@@ -1,10 +1,10 @@
 //! What is said of a series after it was cut (DESIGN §3.29, "Afterwards"): what somebody else, or Microsoft, did to it in the same moment.
-//! my-mail changes none of it by itself. Plain Rust, tested without Qt.
+//! Asya Mail changes none of it by itself. Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     After, CutMeeting, CutPart, CutSince, Key, LostChange, OccurrenceKey, SinceCut,
 };
-use my_mail_core::{AccountKind, Day};
+use asya_mail_core::{AccountKind, Day};
 
 use super::calendar_change::Face;
 use super::calendar_change_text::{self as words, Line};
@@ -254,7 +254,7 @@ const MORE_AND_NOTHING_BY_ITSELF: &str = "There may be more: look over the later
      Asya Mail changes none of this by itself, because people would be told.";
 const MORE: &str = "There may be more: look over the later meetings.";
 
-/// What stands under the lines. Of a meeting that is back Microsoft lets nobody call it off, so there is nothing my-mail could do.
+/// What stands under the lines. Of a meeting that is back Microsoft lets nobody call it off, so there is nothing Asya Mail could do.
 fn remark(since: &SinceCut, kinds: &[Kind]) -> &'static str {
     let could = kinds.iter().any(|kind| *kind != Kind::CameBack);
     match (since.may_be_more, could) {
@@ -440,7 +440,7 @@ fn series(after: &After, since: &SinceCut) -> Line {
         said.push("something Asya Mail doesn't know".to_owned());
     }
     let cut = after.cut.as_deref();
-    let of = |part, text: fn(&my_mail_core::calendar::AfterCut) -> &str| {
+    let of = |part, text: fn(&asya_mail_core::calendar::AfterCut) -> &str| {
         let text = cut.map(text).map(str::trim).unwrap_or_default();
         (since.series.contains(&part) && !text.is_empty()).then(|| text.to_owned())
     };

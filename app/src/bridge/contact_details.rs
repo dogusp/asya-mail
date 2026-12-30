@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::contacts::{ContactsEvent, DirectoryPerson, Opened};
+use asya_mail_core::{AccountId, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::contacts::{ContactsEvent, DirectoryPerson, Opened};
-use my_mail_core::{AccountId, Timestamp};
 
 use super::acting;
 use super::contact_details_view::{DetailsView, Face};

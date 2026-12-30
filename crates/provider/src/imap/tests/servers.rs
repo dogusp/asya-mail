@@ -1,7 +1,7 @@
 //! The same against a real server on this computer. Not run by default; `tests/servers.sh` starts one after another.
 
-use my_mail_imap::{Flag, NewMessage};
-use my_mail_store::{
+use asya_mail_imap::{Flag, NewMessage};
+use asya_mail_store::{
     Answer, DeletionResult, DeletionWork, FolderTask, FolderWork, MessageWork, SeenIn, Send, Sent,
 };
 
@@ -9,10 +9,10 @@ use super::real::{self, Fixed};
 use super::*;
 use crate::imap::ids::Mark;
 
-/// A new start of my-mail at the server the script started.
+/// A new start of Asya Mail at the server the script started.
 pub(super) async fn mailbox() -> ImapMailbox {
     let (server, tls) = real::server().await;
-    let credentials = AnyCredentials::new(Fixed::of(&real::var("MY_MAIL_IMAP_USER")));
+    let credentials = AnyCredentials::new(Fixed::of(&real::var("ASYA_MAIL_IMAP_USER")));
     let client = ImapClient::new(server, tls, credentials, None);
     ImapMailbox::new(client, Capabilities::IMAP)
 }
@@ -39,7 +39,7 @@ async fn add(connection: &mut Connection, folder: &MailboxName, number: u32, fla
 
 fn uids(range: std::ops::RangeInclusive<u32>) -> UidSet {
     range
-        .map(|uid| my_mail_imap::Uid::new(uid).unwrap())
+        .map(|uid| asya_mail_imap::Uid::new(uid).unwrap())
         .collect()
 }
 
@@ -74,7 +74,7 @@ async fn a_folder_is_read_and_followed() {
         name: &name,
         validity,
     };
-    let word = my_mail_imap::Keyword::of_name("Follow up").unwrap();
+    let word = asya_mail_imap::Keyword::of_name("Follow up").unwrap();
     for (range, flag) in [
         (1..=3, Flag::Seen),
         (2..=2, Flag::Flagged),
@@ -144,9 +144,9 @@ async fn what_the_user_does_is_done() {
         .map(|message| message.server_id.clone())
         .collect();
     let old = holder.messages[ids[1].as_str()].clone();
-    let category = my_mail_model::CategoryName::new("Follow up").unwrap();
+    let category = asya_mail_model::CategoryName::new("Follow up").unwrap();
     let work = MessageWork {
-        message: my_mail_model::MessageId::from_raw(1).unwrap(),
+        message: asya_mail_model::MessageId::from_raw(1).unwrap(),
         server_id: ids[1].clone(),
         sends: vec![
             Send::Read(true),
@@ -171,7 +171,7 @@ async fn what_the_user_does_is_done() {
     let again = mailbox().await;
     again.paths().renew(holder.paths.clone());
     let who = Identity {
-        internet_id: my_mail_model::InternetId::new("<2@example.org>").unwrap(),
+        internet_id: asya_mail_model::InternetId::new("<2@example.org>").unwrap(),
         received_at: old.received_at,
         size: old.size.unwrap(),
     };
@@ -204,7 +204,7 @@ async fn what_the_user_does_is_done() {
         folder: FolderId::from_raw(1).unwrap(),
         task: FolderTask::Change {
             server_id: from.clone(),
-            name: Some(my_mail_model::FolderName::new("Acted")),
+            name: Some(asya_mail_model::FolderName::new("Acted")),
             parent: None,
             to_deleted_items: false,
         },
@@ -282,7 +282,7 @@ async fn what_is_written_is_read_and_found() {
             .await
             .unwrap();
         assert_eq!(&whole, raw);
-        let whole = my_mail_mime::Mime::read(raw.clone()).unwrap();
+        let whole = asya_mail_mime::Mime::read(raw.clone()).unwrap();
         for file in mine.attachments(id).await.unwrap() {
             let mut out = Vec::new();
             mine.download(id, Some(&file.server_id), &mut out, 1_000_000, |_| ())
@@ -405,7 +405,7 @@ async fn a_draft_in_a_folder_numbered_anew_is_one_message() {
     assert_eq!(left, StillThere::There(newer));
 }
 
-/// Another program takes a message away while my-mail has the folder open: what the user did is not said to be done.
+/// Another program takes a message away while Asya Mail has the folder open: what the user did is not said to be done.
 #[tokio::test]
 #[ignore = "needs a server on this computer: tests/servers.sh"]
 async fn a_change_of_a_message_that_just_went_is_not_said_to_be_done() {
@@ -432,7 +432,7 @@ async fn a_change_of_a_message_that_just_went_is_not_said_to_be_done() {
     };
     let act = async |message: &RemoteMessage, send: Send| {
         let work = MessageWork {
-            message: my_mail_model::MessageId::from_raw(1).unwrap(),
+            message: asya_mail_model::MessageId::from_raw(1).unwrap(),
             server_id: message.server_id.clone(),
             sends: vec![send],
         };
@@ -463,7 +463,7 @@ async fn a_change_of_a_message_that_just_went_is_not_said_to_be_done() {
         assert_eq!(act(message, send).await, Sent::Unknown);
         let number = message.subject.as_str().rsplit(' ').next().unwrap();
         let who = Identity {
-            internet_id: my_mail_model::InternetId::new(&format!("<{number}@example.org>"))
+            internet_id: asya_mail_model::InternetId::new(&format!("<{number}@example.org>"))
                 .unwrap(),
             received_at: message.received_at,
             size: message.size.unwrap(),
@@ -478,7 +478,7 @@ async fn a_change_of_a_message_that_just_went_is_not_said_to_be_done() {
     }
 }
 
-/// At a server without `MOVE`: the copy is made, my-mail ends, and the message is marked before the next start. With what was written down the
+/// At a server without `MOVE`: the copy is made, Asya Mail ends, and the message is marked before the next start. With what was written down the
 /// question ends the move, and without it the move itself does.
 #[tokio::test]
 #[ignore = "needs a server on this computer: tests/servers.sh"]
@@ -507,7 +507,7 @@ async fn marks_go_with_a_message_whose_move_was_cut_off() {
     };
     let status = other.folder_status(&names[1]).await.unwrap();
     let mark = Mark::new(status.uid_validity.unwrap(), status.uid_next.unwrap());
-    let flags = my_mail_imap::Flags {
+    let flags = asya_mail_imap::Flags {
         flagged: true,
         ..Default::default()
     };
@@ -530,7 +530,7 @@ async fn marks_go_with_a_message_whose_move_was_cut_off() {
     again.paths().renew(holder.paths.clone());
     for (number, message) in [(31, &old[0]), (32, &old[1])] {
         let who = Identity {
-            internet_id: my_mail_model::InternetId::new(&format!("<{number}@example.org>"))
+            internet_id: asya_mail_model::InternetId::new(&format!("<{number}@example.org>"))
                 .unwrap(),
             received_at: message.received_at,
             size: message.size.unwrap(),
@@ -556,7 +556,7 @@ async fn marks_go_with_a_message_whose_move_was_cut_off() {
         .messages
         .values()
         .map(|message| (message.read, message.flag));
-    let is = (true, my_mail_model::FlagStatus::NotFlagged);
+    let is = (true, asya_mail_model::FlagStatus::NotFlagged);
     assert_eq!(marks.collect::<Vec<_>>(), [is, is]);
     holder.cursor = None;
     holder.messages.clear();

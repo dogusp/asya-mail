@@ -1,5 +1,5 @@
 //! Handing over a sealed mail to Gmail, once: it is laid into a draft there, and that draft is sent by its number
-//! ([`my_mail_provider::gmail_post`]).
+//! ([`asya_mail_provider::gmail_post`]).
 //!
 //! What came of it is one of the same three things as at an outgoing server ([`Handed`]).
 //!
@@ -12,12 +12,12 @@
 use std::future::Future;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_model::ServerId;
-use my_mail_provider::gmail_post::{
+use asya_mail_model::ServerId;
+use asya_mail_provider::gmail_post::{
     AtGmail, GmailDelivery, GmailLetter, GmailLook, GmailPost, GmailPostError,
 };
-use my_mail_provider::post::MarkError;
-use my_mail_store::{ParcelBytes, ParcelRow, Store, StoreError};
+use asya_mail_provider::post::MarkError;
+use asya_mail_store::{ParcelBytes, ParcelRow, Store, StoreError};
 use sha2::{Digest, Sha256};
 
 use super::carrier::{Handed, NotHanded};

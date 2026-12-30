@@ -1,4 +1,4 @@
-//! The label of snoozed messages, the one label my-mail makes for itself.
+//! The label of snoozed messages, the one label Asya Mail makes for itself.
 //!
 //! Gmail's API has no label for what is snoozed in Gmail itself. So snoozing here puts a label of ours on the message and takes it out of the
 //! Inbox, both in one request, and waking does the reverse; the message is in All Mail all the time.
@@ -6,22 +6,22 @@
 //! - **It is made with the first snooze**, and called [`SNOOZED`].
 //! - **It is ours only by its id**, which the store notes with the folder. A label of that name that is there already may be the user's own, with their
 //!   mail in it: nothing is put on it or taken off it, it stays a category, and ours gets the next free name.
-//! - **When the answer is lost**, the label of that name that was not there before is ours. That is known while my-mail runs; when it is killed in that moment,
-//!   an empty label stays behind that my-mail takes for the user's.
+//! - **When the answer is lost**, the label of that name that was not there before is ours. That is known while Asya Mail runs; when it is killed in that moment,
+//!   an empty label stays behind that Asya Mail takes for the user's.
 
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use my_mail_gmail::{GmailError, Label, LabelEdit, LabelId};
-use my_mail_model::{FailureReason, Folder, FolderName, RemoteFolder, SNOOZED};
-use my_mail_store::{FolderResult, FolderTask, FolderWork, RemoteCategory};
+use asya_mail_gmail::{GmailError, Label, LabelEdit, LabelId};
+use asya_mail_model::{FailureReason, Folder, FolderName, RemoteFolder, SNOOZED};
+use asya_mail_store::{FolderResult, FolderTask, FolderWork, RemoteCategory};
 
 use super::labels::{Labels, snoozed_folder, target};
 use super::{GmailMailbox, NAME};
 use crate::changes::FolderSent;
 use crate::error::ProviderError;
 
-/// How many names are tried. Another my-mail at the same mailbox, on another computer, takes one each.
+/// How many names are tried. Another Asya Mail at the same mailbox, on another computer, takes one each.
 const NAMES: u32 = 20;
 
 /// The names for the label, the best first. The second kind says whose it is, as it stands beside another of the first.
@@ -53,7 +53,7 @@ impl GmailMailbox {
     }
 
     /// What the store needs of the mailbox before an account that had an app password is reached this way. `snoozed` is the whole name of the label
-    /// that snoozed messages wait in by the old way in ([`AtGmail::snoozed`](crate::imap::AtGmail::snoozed)): my-mail made it there, so it is ours
+    /// that snoozed messages wait in by the old way in ([`AtGmail::snoozed`](crate::imap::AtGmail::snoozed)): Asya Mail made it there, so it is ours
     /// here too, and from here on it is a folder and no category.
     ///
     /// # Errors

@@ -31,7 +31,7 @@ const SMALL_MESSAGE: u64 = 64 * 1024 * 1024;
 
 /// The most bytes of an appointment or a contact, whatever a message may have: no more of it is read by `crates/ical`, and whoever reads it
 /// has all of it in memory.
-pub const MAX_ITEM_BYTES: u64 = my_mail_ical::MAX_BYTES as u64;
+pub const MAX_ITEM_BYTES: u64 = asya_mail_ical::MAX_BYTES as u64;
 const SMALL_TOTAL: u64 = 1024 * 1024 * 1024;
 
 /// How much may come out of a file.

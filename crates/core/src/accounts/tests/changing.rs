@@ -1,18 +1,18 @@
 //! One account has one change at a time, and a password goes only to the server it was given for: when two changes meet, when
-//! my-mail is stopped between the keyring and the database, and when the keyring is locked.
+//! Asya Mail is stopped between the keyring and the database, and when the keyring is locked.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use my_mail_auth::AccountSecret;
-use my_mail_model::{
+use asya_mail_auth::AccountSecret;
+use asya_mail_model::{
     AccountId, AppRegistration, DavOrigin, DavServer, DavServers, DisplayName, Identity,
     MailServer, MailServers, MailboxLogin, NewAccount,
 };
-use my_mail_provider::post::Next;
-use my_mail_store::{Store, StoreError};
-use my_mail_sync::Activity;
+use asya_mail_provider::post::Next;
+use asya_mail_store::{Store, StoreError};
+use asya_mail_sync::Activity;
 use secrecy::{ExposeSecret as _, SecretString};
 
 use super::adding::{ANN, World, by_hand, typed};
@@ -40,7 +40,7 @@ fn to_new(port: u16) -> TypedServers {
     }
 }
 
-/// The next event about a card is "already in my-mail".
+/// The next event about a card is "already in asya-mail".
 async fn already_added(world: &mut World, account: AccountId) {
     let AddingState::AlreadyAdded { existing } = end(world).await else {
         panic!("expected the account that is here");
@@ -226,7 +226,7 @@ async fn to_go(world: &World) -> Vec<Identity> {
     store.entries_to_remove().await.unwrap()
 }
 
-/// As if my-mail had been stopped when the keyring held this: what no account has then is noted ([`halfway`] is past that by now).
+/// As if Asya Mail had been stopped when the keyring held this: what no account has then is noted ([`halfway`] is past that by now).
 async fn as_it_was(world: &World, everything: HashMap<Identity, AccountSecret>) {
     let rows = world.bench.rows().await;
     let store = &world.bench.records.store;
@@ -745,7 +745,7 @@ async fn with_another() -> (World, AccountId, u16, u16) {
     (world, account, port, new_port)
 }
 
-/// The keyring's two entries of a change, and the database's note, at each moment my-mail can be stopped at.
+/// The keyring's two entries of a change, and the database's note, at each moment Asya Mail can be stopped at.
 #[tokio::test]
 async fn stopped_at_every_step_only_the_entry_of_no_use_goes() {
     for is_changed in [false, true] {
@@ -894,7 +894,7 @@ async fn an_account_added_between_two_deletions_keeps_its_entry() {
         person.key(),
         person.address().parse().unwrap(),
         DisplayName::new("Someone"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap();
     deleting.send(()).unwrap();

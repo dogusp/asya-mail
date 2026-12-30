@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings (DESIGN §3.9) and Settings → Accounts (§3.10) with the toast of a removal (§3.8),

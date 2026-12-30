@@ -1,8 +1,8 @@
-use my_mail_model::{
+use asya_mail_model::{
     AttendeeKind, EmailAddress, EventCall, EventDraft, EventId, EventSeen, EventTime, EventWish,
     EventWork, Invitee, MoveCall, NewItemKey, OccurrenceTime, Telling, TellingChoice, Timestamp,
 };
-use my_mail_store::{ItemCall, ItemsAdded, LateTold, NewItemChange};
+use asya_mail_store::{ItemCall, ItemsAdded, LateTold, NewItemChange};
 
 use super::acting::{Answer, between, key, later, moved};
 use super::*;
@@ -221,7 +221,7 @@ async fn a_change_is_told_until_the_server_has_it() {
     bench.stop().await;
 }
 
-/// my-mail starts again, and a change that stopped before is told before there is a window: whoever comes later asks for it, and it can
+/// Asya Mail starts again, and a change that stopped before is told before there is a window: whoever comes later asks for it, and it can
 /// be decided about.
 #[tokio::test]
 async fn a_change_that_stopped_is_told_again_to_whoever_comes_later() {
@@ -829,7 +829,7 @@ async fn a_yes_to_one_server_is_none_to_an_account_that_is_always_silent() {
             bench.send(CalendarCommand::Refresh);
         }
         assert_eq!(bench.store.waiting_items().await.unwrap(), []);
-        // This server knows the user by another address, so my-mail writes in its place; the silent account writes to nobody.
+        // This server knows the user by another address, so Asya Mail writes in its place; the silent account writes to nobody.
         let other = bench.account(1 - silent);
         let sent = bench.sent().await;
         assert!(sent.iter().all(|(from, ..)| *from == other), "{sent:?}");

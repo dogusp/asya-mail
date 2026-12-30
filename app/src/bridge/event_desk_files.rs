@@ -1,9 +1,9 @@
 //! The files in the forms of events (DESIGN §3.29): choosing and taking them out, and Send and Close that wait until they are attached, as in the
 //! writing window (§3.2). The form can be written in meanwhile.
 
-use my_mail_core::calendar::{FormAct, FormProblem, Keeping, Paths, ShownForm};
-use my_mail_core::writing::FileProgress;
-use my_mail_core::{Chosen, ParentWindow, SafeFileName};
+use asya_mail_core::calendar::{FormAct, FormProblem, Keeping, Paths, ShownForm};
+use asya_mail_core::writing::FileProgress;
+use asya_mail_core::{Chosen, ParentWindow, SafeFileName};
 
 use super::{Effect, EventDesk, FormId, Sheet};
 use crate::bridge::event_files_view::{NO_CHOOSER, chosen_files, form_card, next_request};

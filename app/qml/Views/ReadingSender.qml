@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Who a message is from (DESIGN §3.1, the reading header): the avatar, the name with the address
 // beside it, and "to you · Today 08:05" below. The address is never cut: too long for the line, it

@@ -1,5 +1,7 @@
-use my_mail_model::{CalendarCall, CalendarId, CalendarRecord, CalendarWork, RemoteCalendar, Rgb};
-use my_mail_store::{ItemCall, ItemsAdded, NewItemChange};
+use asya_mail_model::{
+    CalendarCall, CalendarId, CalendarRecord, CalendarWork, RemoteCalendar, Rgb,
+};
+use asya_mail_store::{ItemCall, ItemsAdded, NewItemChange};
 
 use super::*;
 use crate::calendar::{
@@ -155,7 +157,7 @@ async fn new_events_go_to_the_calendar_that_was_chosen_for_them() {
         form: 1,
         act: FormAct::New {
             calendar: None,
-            time: my_mail_model::OccurrenceTime::Timed(
+            time: asya_mail_model::OccurrenceTime::Timed(
                 local("2026-12-22T14:00"),
                 local("2026-12-22T15:00"),
             ),

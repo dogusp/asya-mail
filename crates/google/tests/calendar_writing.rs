@@ -4,14 +4,14 @@
 
 mod common;
 
-use common::*;
-use my_mail_google::fake::{ADDRESS, FakeGoogle, Fault};
-use my_mail_google::{
+use asya_mail_google::fake::{ADDRESS, FakeGoogle, Fault};
+use asya_mail_google::{
     CalendarId, ChangeOutcome, CutOutcome, ErrorKind, EventChanges, EventDraft, EventId,
     EventRecord, GoogleError, Online, Part, Reminder, ReminderMethod, Reminders, SeriesCut,
     SeriesExceptions, Settled, Since, SinceAgreed, Tell,
 };
-use my_mail_ical::{Answer, Frequency, Rule};
+use asya_mail_ical::{Answer, Frequency, Rule};
+use common::*;
 use serde_json::{Value, json};
 
 fn draft() -> EventDraft {
@@ -506,7 +506,7 @@ async fn an_event_moves_to_another_calendar() {
     limited(async {
         let (google, client) = calendar().await;
         google.add_calendar("team@example.com", "Team", &json!({}));
-        let team = my_mail_google::CalendarId::new("team@example.com").unwrap();
+        let team = asya_mail_google::CalendarId::new("team@example.com").unwrap();
         google.put_event(ADDRESS, "single", &review(&json!({})));
         let event = seen(&client, "single").await;
         google.fail("/move", 1, Fault::LostAnswer);
@@ -577,7 +577,7 @@ async fn an_event_moves_to_another_calendar() {
 
 async fn cut(
     google: &FakeGoogle,
-    client: &my_mail_google::CalendarClient<my_mail_google::fake::FakeTokens>,
+    client: &asya_mail_google::CalendarClient<asya_mail_google::fake::FakeTokens>,
 ) -> SeriesCut {
     google.put_event(ADDRESS, "weekly", &review(&json!({
         "recurrence": ["RRULE:FREQ=WEEKLY;COUNT=6"], "attendees": [{"email": "jonas@example.com"}],
@@ -596,7 +596,7 @@ async fn cut(
 }
 
 async fn starts(
-    client: &my_mail_google::CalendarClient<my_mail_google::fake::FakeTokens>,
+    client: &asya_mail_google::CalendarClient<asya_mail_google::fake::FakeTokens>,
 ) -> Vec<String> {
     let found = client
         .events_in(
@@ -1411,7 +1411,7 @@ async fn an_answer_to_a_changed_meeting_is_noticed() {
 /// The second series is there, and the first one not ended.
 async fn half_cut(
     google: &FakeGoogle,
-    client: &my_mail_google::CalendarClient<my_mail_google::fake::FakeTokens>,
+    client: &asya_mail_google::CalendarClient<asya_mail_google::fake::FakeTokens>,
 ) -> SeriesCut {
     let mut half = cut(google, client).await;
     let agreed = half.losses();

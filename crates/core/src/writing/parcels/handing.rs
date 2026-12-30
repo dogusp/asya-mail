@@ -13,14 +13,14 @@ use std::convert::Infallible;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use my_mail_compose::{
+use asya_mail_compose::{
     AttemptId, FailureReason, OutboxItem, Outcome, Recipient, RecipientEntry, State, Wait,
 };
-use my_mail_model::{AccountId, DraftId, EmailAddress, Timestamp, address_key};
-use my_mail_provider::Client;
-use my_mail_provider::gmail_post::GmailPost;
-use my_mail_provider::post::{MarkError, MessageFacts, Post};
-use my_mail_store::{CopyState, OutboxRow, ParcelEnd, ParcelRow, ParcelState, Store};
+use asya_mail_model::{AccountId, DraftId, EmailAddress, Timestamp, address_key};
+use asya_mail_provider::Client;
+use asya_mail_provider::gmail_post::GmailPost;
+use asya_mail_provider::post::{MarkError, MessageFacts, Post};
+use asya_mail_store::{CopyState, OutboxRow, ParcelEnd, ParcelRow, ParcelState, Store};
 use tokio::sync::oneshot;
 use tokio::time::Instant;
 
@@ -252,7 +252,7 @@ async fn attempt_at_provider(
 async fn unwanted(stopped: oneshot::Receiver<()>, is_marked: &AtomicBool) {
     let _ = stopped.await;
     if is_marked.load(Ordering::Relaxed) {
-        // Its answer is wanted for as long as my-mail runs.
+        // Its answer is wanted for as long as Asya Mail runs.
         std::future::pending::<()>().await;
     }
 }
@@ -402,7 +402,7 @@ impl<M: Mailbox> Hub<M> {
         own.map_or(CopyState::Looking, |own| copy_at(&own.mailbox))
     }
 
-    /// From when on, while my-mail ends, no mail is handed over any more. The rest of the time is for the answers to those that are
+    /// From when on, while Asya Mail ends, no mail is handed over any more. The rest of the time is for the answers to those that are
     /// marked: without one nobody would know what became of them.
     pub(in crate::writing) fn sends_until(&self) -> Option<Instant> {
         self.stop_at?.checked_sub(self.config.quit_patience / 4)

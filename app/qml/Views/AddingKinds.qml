@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The kinds of accounts under the address (DESIGN §3.3): outlined buttons `kindHeight` high, three in a row,
 // two where there is less room, 8 px apart; words, no logos.

@@ -29,7 +29,7 @@ done
 # The source packages are signed by Rocky Linux; dnf checks nothing when it only downloads.
 cp "$work/bundle/carried/packages.txt" "$sources/rocky-linux/"
 "$engine" run --rm --security-opt label=disable -v "$sources/rocky-linux:/sources" -v "$here/bundle:/scripts:ro" \
-  my-mail-packages-bundle bash -euo pipefail -c '
+  asya-mail-packages-bundle bash -euo pipefail -c '
   cd /sources
   sed "s/\.src\.rpm$//" packages.txt | xargs dnf -q download --source --enablerepo="*-source"
   xargs /scripts/check-signatures.sh /etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9 < packages.txt'

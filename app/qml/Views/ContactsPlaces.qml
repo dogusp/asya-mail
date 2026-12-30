@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The contacts' left pane (DESIGN §3.37), in the folder pane's place: New contact, everybody, the favourites, those one wrote to, and what
 // each account has; at its end the next meeting and the switch between the places. What there is is the core's.

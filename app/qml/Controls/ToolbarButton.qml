@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A flat button of a toolbar or a bar (DESIGN §3.1, the boards' `tb`): 32 tall, padding 0 10, a
 // 16 px icon (when it has one) and 13/500 `textSoft` words, `text` under the pointer. A click acts

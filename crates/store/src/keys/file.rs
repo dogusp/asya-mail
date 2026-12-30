@@ -16,12 +16,12 @@
 //! aside in which something can't be read. It can be stopped after any step and goes on at the next start, as the new file's own
 //! name says what is under way.
 //!
-//! **my-mail never deletes a file that it couldn't read in full**, whatever is seen in it: it may have the only copy of another key.
+//! **Asya Mail never deletes a file that it couldn't read in full**, whatever is seen in it: it may have the only copy of another key.
 //! So one with a key that the user removed stays too, and he is told that the key may still be in it ([`damaged`]).
 //!
 //! SQLite notices when its pages don't fit together, not when a byte in one is another. So what must not be lost has a check sum.
 //!
-//! A file is mended by one my-mail alone. Each holds `keys.lock` shared as long as it has the database open, and mending
+//! A file is mended by one Asya Mail alone. Each holds `keys.lock` shared as long as it has the database open, and mending
 //! needs it alone. `keys.copy.lock` is held by whoever changes something, until the copy is in its place.
 
 use std::collections::BTreeSet;
@@ -31,7 +31,7 @@ use std::path::{Path, PathBuf};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use my_mail_system::ours::Precious;
+use asya_mail_system::ours::Precious;
 use rusqlite::{Connection, OpenFlags, Row};
 use sha2::{Digest as _, Sha256};
 use tracing::{info, warn};
@@ -65,12 +65,12 @@ const COPY_LOCK: &str = "keys.copy.lock";
 
 /// Whether a file with this name in the folder of the keys is ours.
 pub(crate) fn is_name(name: &str) -> bool {
-    name.starts_with(OURS) && my_mail_system::ours::is_name(name)
+    name.starts_with(OURS) && asya_mail_system::ours::is_name(name)
 }
 
-/// Whether there is a private key of the user's in this folder of the keys, for a removal of my-mail: nobody could bring it back.
+/// Whether there is a private key of the user's in this folder of the keys, for a removal of Asya Mail: nobody could bring it back.
 ///
-/// **None only if every file here says so.** Of one that is damaged, or was being made, nobody knows. No my-mail may run.
+/// **None only if every file here says so.** Of one that is damaged, or was being made, nobody knows. No Asya Mail may run.
 pub(crate) fn has_own_keys(folder: &Path) -> Precious {
     // SQLite refuses a link anywhere in the path, and there may be one above our folders: `/home` is one on some systems.
     let above = folder.parent().zip(folder.file_name());
@@ -118,7 +118,7 @@ fn has_own(path: &Path) -> Precious {
         return Precious::Unknown;
     };
     let count = |sql: &str| connection.query_row(sql, [], |row| row.get::<_, i64>(0));
-    // my-mail ended before it had made any table.
+    // Asya Mail ended before it had made any table.
     if matches!(count("SELECT count(*) FROM sqlite_schema"), Ok(0)) {
         return Precious::None;
     }
@@ -199,7 +199,7 @@ pub(super) fn open(directory: &Path) -> Result<Opened, StoreError> {
             .map_err(|error| StoreError::from_io(&data.given_database(), error))?;
         until_free(&data, || lock.try_lock())?;
         swap(&data)?;
-        // Another my-mail may have mended it meanwhile.
+        // Another Asya Mail may have mended it meanwhile.
         if whole(&data)?.is_none() {
             mend(&data)?;
             swap(&data)?;
@@ -318,7 +318,7 @@ fn whole(data: &DataDirectory) -> Result<Option<Connection>, StoreError> {
     }
     let connection = match database::open_beside(data, MIGRATIONS) {
         Ok(connection) => connection,
-        Err(StoreError::Corrupt { .. } | StoreError::NotMyMail { .. }) => return Ok(None),
+        Err(StoreError::Corrupt { .. } | StoreError::NotAsyaMail { .. }) => return Ok(None),
         Err(error) if is_of_the_tables(&error) => return Ok(None),
         Err(StoreError::TooNew { .. }) if !is_newer(&data.database()) => return Ok(None),
         Err(error) => return Err(error),
@@ -358,7 +358,7 @@ pub(super) fn unreadable<T>(read: Result<T, StoreError>) -> Result<Option<T>, St
     }
 }
 
-/// Whether a file that says so in its first bytes was really written by a newer my-mail. It says it a second time, in a row: if that has
+/// Whether a file that says so in its first bytes was really written by a newer Asya Mail. It says it a second time, in a row: if that has
 /// a version we know, a byte is wrong. **If nobody can tell, it is newer**, and is not touched.
 fn is_newer(path: &Path) -> bool {
     let read = connect(path, OpenFlags::SQLITE_OPEN_READ_ONLY).map(|connection| {
@@ -554,7 +554,7 @@ fn swap(data: &DataDirectory) -> Result<(), StoreError> {
             remove(data, &format!("{FILE}{suffix}"))?;
         }
     }
-    // Under this number may be one that was put aside before my-mail was ended here, and then somebody brought another.
+    // Under this number may be one that was put aside before Asya Mail was ended here, and then somebody brought another.
     let kept = |number, suffix| format!("{}{suffix}", numbered(DAMAGED, number, ENDING));
     let is_taken = |name: &str| fs::symlink_metadata(data.join(name)).is_ok();
     let number = if there
@@ -679,7 +679,7 @@ fn is_described_rightly(db: Db<'_>) -> Result<bool, StoreError> {
     Ok(right(words(db).map(|found| found == ours))? && right(steps.map(|row| row.is_some()))?)
 }
 
-/// What can be read of the copy. One of an earlier my-mail is read in a further copy, which is brought to the newest form of the tables.
+/// What can be read of the copy. One of an earlier Asya Mail is read in a further copy, which is brought to the newest form of the tables.
 fn read_copy(data: &DataDirectory) -> Result<Found, StoreError> {
     if !has_copy(data) {
         return Ok(Found::nothing());
@@ -689,11 +689,11 @@ fn read_copy(data: &DataDirectory) -> Result<Found, StoreError> {
     let read = |copy: &Connection| read_all(Db::new(copy, &path));
     if let Some(copy) = connect(&data.join(COPY), OpenFlags::SQLITE_OPEN_READ_ONLY) {
         match schema::recognise(&copy, &path, latest) {
-            // A newer my-mail wrote it, and knows what is in it.
+            // A newer Asya Mail wrote it, and knows what is in it.
             Err(error @ StoreError::TooNew { .. }) if is_newer(&data.join(COPY)) => {
                 return Err(error);
             }
-            Ok(Recognised::MyMail(version)) if version == latest => {
+            Ok(Recognised::AsyaMail(version)) if version == latest => {
                 let mut found = read(&copy)?;
                 found.is_whole = found.is_whole && is_described_rightly(Db::new(&copy, &path))?;
                 return Ok(found);
@@ -953,7 +953,7 @@ pub(super) fn scan<T>(
     false
 }
 
-/// A place where a test can end my-mail.
+/// A place where a test can end Asya Mail.
 #[cfg(not(test))]
 fn step() {}
 

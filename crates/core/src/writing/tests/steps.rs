@@ -1,4 +1,4 @@
-//! The two promises, at every step: my-mail is killed, or a request fails, at each request in turn,
+//! The two promises, at every step: Asya Mail is killed, or a request fails, at each request in turn,
 //! whether the server did it or not; and whatever it was, **no text is lost** and **no message is sent
 //! twice by itself**.
 
@@ -134,7 +134,7 @@ async fn requests(is_large: bool) -> usize {
     bench.graph.asked().len()
 }
 
-/// Kills my-mail while the request number `step`, or without one the sending itself, has no answer.
+/// Kills Asya Mail while the request number `step`, or without one the sending itself, has no answer.
 async fn killed_at(step: Option<usize>, fault: Fault, is_large: bool) {
     let files = 1 + usize::from(is_large);
     let mut bench = Bench::new().await;

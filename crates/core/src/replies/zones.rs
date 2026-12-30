@@ -1,8 +1,8 @@
 //! Time zones: finding one by its city, and the times of the form on their clocks.
 
+use asya_mail_graph::WallTime;
+use asya_mail_model::{Timestamp, iana_zone};
 use jiff::tz::{TimeZone, TimeZoneDatabase};
-use my_mail_graph::WallTime;
-use my_mail_model::{Timestamp, iana_zone};
 
 use super::view::{LocalMinute, Zone};
 

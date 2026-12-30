@@ -1,11 +1,11 @@
 //! Random histories: what somebody else does at the server, what the user does here, pages that break off, answers and
-//! requests that are lost, refusals, and my-mail being ended at any time.
+//! requests that are lost, refusals, and Asya Mail being ended at any time.
 //!
 //! After every step, what is shown is what comes out when it is worked out again. In the end, when everything has its outcome,
 //! the screen has what the server has. That no call is ever made in another form than the first time, and that no change of ours
 //! runs into one of our own, is checked by the server ([`super::world`]).
 
-use my_mail_model::{EventSeen, EventWish, EventWork, MoveCall, Telling, Timestamp};
+use asya_mail_model::{EventSeen, EventWish, EventWork, MoveCall, Telling, Timestamp};
 use proptest::prelude::*;
 
 use super::super::*;
@@ -144,7 +144,7 @@ impl History {
         what: u8,
         how: u8,
         open: &OpenEvent,
-        key: Option<my_mail_model::OccurrenceKey>,
+        key: Option<asya_mail_model::OccurrenceKey>,
         title: String,
     ) -> Option<ItemCall> {
         let calendar = self
@@ -155,7 +155,7 @@ impl History {
             .unwrap();
         let occurrence = key.filter(|_| what != 1 && what != 2);
         let series = match &open.event.kind {
-            my_mail_model::EventKind::Occurrence { series, .. } => series.clone(),
+            asya_mail_model::EventKind::Occurrence { series, .. } => series.clone(),
             _ => open.event.id.clone(),
         };
         let seen = EventSeen {
@@ -229,7 +229,7 @@ impl History {
         Some(self.world.event_call(calendar, work))
     }
 
-    async fn add(&mut self, call: ItemCall, event: my_mail_model::EventId) {
+    async fn add(&mut self, call: ItemCall, event: asya_mail_model::EventId) {
         let is_held = self.names.is_multiple_of(4);
         // Long enough that only the end of the history comes after it.
         let due = is_held.then(|| Timestamp::from_unix_millis(1_000_000));
@@ -240,7 +240,7 @@ impl History {
     }
 
     /// The hour a series begins by now.
-    async fn first(&self, open: &OpenEvent, series: &my_mail_model::RemoteId) -> Option<i64> {
+    async fn first(&self, open: &OpenEvent, series: &asya_mail_model::RemoteId) -> Option<i64> {
         let calendar = open.calendar.raw();
         let series = series.as_str().to_owned();
         let time = self
@@ -260,10 +260,10 @@ impl History {
     }
 
     /// Whether nothing of the series is before this one: then it is no cut.
-    async fn is_first(&self, open: &OpenEvent, key: my_mail_model::OccurrenceKey) -> bool {
+    async fn is_first(&self, open: &OpenEvent, key: asya_mail_model::OccurrenceKey) -> bool {
         let calendar = open.calendar.raw();
         let series = match &open.event.kind {
-            my_mail_model::EventKind::Occurrence { series, .. } => series.as_str().to_owned(),
+            asya_mail_model::EventKind::Occurrence { series, .. } => series.as_str().to_owned(),
             _ => open.event.id.as_str().to_owned(),
         };
         let first: Option<String> = self

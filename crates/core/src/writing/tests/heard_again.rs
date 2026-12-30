@@ -4,8 +4,8 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_compose::{PictureSource, UndoWindow};
-use my_mail_sync::Connectivity;
+use asya_mail_compose::{PictureSource, UndoWindow};
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::support::{Bench, PNG, Tokens};
@@ -222,7 +222,7 @@ async fn another_account_chosen_while_it_is_put_in_the_outbox_sends_it() {
 }
 
 /// The mail changes accounts at the very moment at which a save of it learns what the first account has. What the
-/// save still writes down is about the message that stays behind, which my-mail deletes itself.
+/// save still writes down is about the message that stays behind, which Asya Mail deletes itself.
 async fn a_save_that_ends_late(is_sending: bool) {
     let mut bench = Bench::new().await;
     let second = bench.second_account().await;
@@ -451,7 +451,7 @@ async fn a_picture_that_cannot_be_deleted_does_not_go_along() {
     bench.stop().await;
 }
 
-/// my-mail was killed after the mail was put in the outbox and before the picture was deleted: the next start does
+/// Asya Mail was killed after the mail was put in the outbox and before the picture was deleted: the next start does
 /// that, and the mail goes without a question.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_picture_that_was_not_deleted_before_a_crash_is_so_at_the_next_start() {
@@ -499,7 +499,7 @@ async fn the_last_words_go_though_it_cannot_be_taken_out_again() {
     bench.stop().await;
 }
 
-/// The same, and my-mail is killed before it is put in again: what the store says does not go out without the words.
+/// The same, and Asya Mail is killed before it is put in again: what the store says does not go out without the words.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_mail_that_could_not_be_taken_out_again_waits_for_the_user_after_a_restart() {
     let mut bench = Bench::new().await;

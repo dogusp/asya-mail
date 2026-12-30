@@ -1,4 +1,4 @@
-#include "my-mail/shims/links.h"
+#include "asya-mail/shims/links.h"
 
 #include <QtCore/QCoreApplication>
 #include <QtCore/QEvent>
@@ -10,7 +10,7 @@
 #include <functional>
 #include <utility>
 
-#include "my-mail/src/bridge/links.cxxqt.h"
+#include "asya-mail/src/bridge/links.cxxqt.h"
 
 namespace {
 
@@ -38,12 +38,12 @@ private:
 
 } // namespace
 
-void mymail::hearLinks()
+void asyamail::hearLinks()
 {
     new Listener(QCoreApplication::instance(), [](const QString& link) { linkArrived(link); });
 }
 
-QString mymail::waitForLink(int longest)
+QString asyamail::waitForLink(int longest)
 {
     QString arrived;
     const Listener listener(QCoreApplication::instance(), [&arrived](const QString& link) {
@@ -58,13 +58,13 @@ QString mymail::waitForLink(int longest)
     return arrived;
 }
 
-void mymail::sendLink(const QString& link)
+void asyamail::sendLink(const QString& link)
 {
     QFileOpenEvent event{QUrl(link)};
     QCoreApplication::sendEvent(QCoreApplication::instance(), &event);
 }
 
-void mymail::postLink(const QString& link)
+void asyamail::postLink(const QString& link)
 {
     QCoreApplication::postEvent(QCoreApplication::instance(), new QFileOpenEvent{QUrl(link)});
 }

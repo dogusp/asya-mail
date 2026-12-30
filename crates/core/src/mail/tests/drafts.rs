@@ -1,8 +1,8 @@
 //! Drafts that only this computer has, in the lists: the mail hub and the writing hub over one store, as in
 //! the app.
 
-use my_mail_model::{DraftId, MessageId, MessageSummary};
-use my_mail_store::ServerCopy;
+use asya_mail_model::{DraftId, MessageId, MessageSummary};
+use asya_mail_store::ServerCopy;
 
 use super::*;
 use crate::settings::Settings;
@@ -207,7 +207,7 @@ async fn an_answer_is_in_the_conversation_of_what_it_answers() {
     let inbox = bench.folder(account, "f-inbox").await;
     let list = bench.open_list(folder_view(inbox));
     let asked = bench.rows(list).await.remove(0);
-    let new = my_mail_store::NewDraft {
+    let new = asya_mail_store::NewDraft {
         account,
         key: "k".to_owned(),
         fields: fields(asked.id),
@@ -229,7 +229,7 @@ async fn the_open_list_hears_of_it_and_of_the_server_taking_it_over() {
     bench.synced(account).await;
     let list = bench.open_list(ListView::new(ListScope::Drafts));
     assert_eq!(bench.rows(list).await, []);
-    let new = my_mail_store::NewDraft {
+    let new = asya_mail_store::NewDraft {
         account,
         key: "k".to_owned(),
         fields: r#"{"subject":"Offsite"}"#.to_owned(),
@@ -270,14 +270,14 @@ async fn the_open_list_hears_of_it_and_of_the_server_taking_it_over() {
 }
 
 #[tokio::test]
-async fn what_was_not_listed_when_my_mail_ended_is_there_at_the_next_start() {
+async fn what_was_not_listed_when_asya_mail_ended_is_there_at_the_next_start() {
     let mut bench = Bench::new(1, |_| {}).await;
     let account = bench.account(0);
     bench.synced(account).await;
     let (reply, done) = oneshot::channel();
     bench.inputs.send(Input::Shutdown(reply)).unwrap();
     done.await.unwrap();
-    let new = my_mail_store::NewDraft {
+    let new = asya_mail_store::NewDraft {
         account,
         key: "k".to_owned(),
         fields: "{}".to_owned(),

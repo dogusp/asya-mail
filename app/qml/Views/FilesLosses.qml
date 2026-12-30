@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What is missing after mail was brought in (DESIGN §3.43), a line for each. There can be a hundred thousand: the core is asked for more
 // when the end comes in sight. The keyboard scrolls it.

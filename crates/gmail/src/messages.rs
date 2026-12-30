@@ -8,10 +8,10 @@
 use std::fmt;
 use std::time::Duration;
 
+use asya_mail_model::Timestamp;
 use base64::Engine as _;
 use base64::alphabet::URL_SAFE;
 use base64::engine::{DecodePaddingMode, GeneralPurpose, GeneralPurposeConfig};
-use my_mail_model::Timestamp;
 use serde_json::Value;
 use tokio::io::AsyncWrite;
 
@@ -713,7 +713,7 @@ mod tests {
              To: Jos\u{e9} <jose@example.com>\r\n\r\n"
         );
         // crates/mime reads it as it reads the header of any message.
-        let mime = my_mail_mime::Mime::read(bytes).unwrap();
+        let mime = asya_mail_mime::Mime::read(bytes).unwrap();
         let mime = mime.message();
         assert_eq!(mime.from().unwrap().address.as_str(), "ada@example.com");
         assert_eq!(mime.header("Bcc"), None);

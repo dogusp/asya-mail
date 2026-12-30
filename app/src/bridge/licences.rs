@@ -1,11 +1,11 @@
-//! `Licences`: the QML singleton list model of my-mail's own licence and those of everything it is made
+//! `Licences`: the QML singleton list model of Asya Mail's own licence and those of everything it is made
 //! with (ARCHITECTURE §9.13). The core has their texts.
 
 use core::pin::Pin;
 
+use asya_mail_core::{Licence, licences};
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::{Licence, licences};
 
 use super::about_view::licence_name;
 use super::values::{FIRST_ROLE, role_names, text};
@@ -44,7 +44,7 @@ pub mod qobject {
         #[qproperty(QString, text, READ, NOTIFY)]
         type Licences = super::LicencesRust;
 
-        /// Before the page opens: my-mail's own licence, or the first of the others.
+        /// Before the page opens: Asya Mail's own licence, or the first of the others.
         #[qinvokable]
         fn show(self: Pin<&mut Licences>, own: bool);
 

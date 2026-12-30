@@ -18,7 +18,7 @@ pub enum Place {
     Spam,
     /// Deleted messages, until they are gone for good.
     Bin,
-    /// Messages that come back later. No mailbox has it by itself: it is a label of my-mail's, called [`SNOOZED`], which is put on when
+    /// Messages that come back later. No mailbox has it by itself: it is a label of Asya Mail's, called [`SNOOZED`], which is put on when
     /// the Inbox is taken off.
     Snoozed,
 }
@@ -208,7 +208,7 @@ pub struct Marks {
     pub unread: bool,
     /// It is flagged.
     pub flagged: bool,
-    /// The user's own labels, which my-mail shows as categories; each once.
+    /// The user's own labels, which Asya Mail shows as categories; each once.
     pub categories: Vec<CategoryName>,
 }
 

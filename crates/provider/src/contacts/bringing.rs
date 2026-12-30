@@ -1,8 +1,8 @@
 //! A contact out of a file, as the address book that gets it can keep it. **What it has no place for goes into the notes**, as the words it
 //! is: a fourth address, a number of a kind it does not know, a second company.
 
-use my_mail_ical::Contact;
-use my_mail_model::{
+use asya_mail_ical::Contact;
+use asya_mail_model::{
     ContactAbilities, ContactCard, ContactChat, ContactDay, ContactEmail, ContactLabel,
     ContactLimits, ContactPage, ContactPhone, ContactPostal, EmailAddress,
 };
@@ -200,7 +200,7 @@ fn postal(one: &ContactPostal) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::AccountKind;
+    use asya_mail_model::AccountKind;
 
     use super::*;
     use crate::contacts::abilities;

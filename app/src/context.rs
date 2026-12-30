@@ -7,7 +7,7 @@
 
 use std::sync::{Arc, OnceLock};
 
-use my_mail_core::{AppearanceReader, CommandSender, Settings};
+use asya_mail_core::{AppearanceReader, CommandSender, Settings};
 
 use crate::dispatch::Dispatcher;
 
@@ -21,7 +21,7 @@ pub(crate) struct AppContext {
     pub(crate) appearance: AppearanceReader,
     /// The user's settings when the core started.
     pub(crate) settings: Settings,
-    /// A mail link started my-mail.
+    /// A mail link started Asya Mail.
     pub(crate) by_link: bool,
 }
 
@@ -39,7 +39,7 @@ pub(crate) fn get() -> Option<&'static AppContext> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{Core, CoreConfig, ThemePreference};
+    use asya_mail_core::{Core, CoreConfig, ThemePreference};
 
     use super::*;
 

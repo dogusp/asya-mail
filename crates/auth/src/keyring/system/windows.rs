@@ -1,7 +1,6 @@
 //! Windows: the Credential Manager.
 //!
-//! **Not tried on Windows yet.** It compiles for it, and the part that needs no Windows (`pieces.rs`) is tested
-//! everywhere. Until it ran there, my-mail does not count as supported there.
+//! Its own tests need Windows; the part that needs none (`pieces.rs`) is tested everywhere.
 //!
 //! Each secret is a generic credential named after its place. It is never locked and asks nothing: it opens with the
 //! user's session. It stays on this computer and does not travel with a roaming profile. A secret longer than the 2,560
@@ -22,7 +21,7 @@ use crate::keyring::{Ask, CredentialStoreError, SystemError, WhichSecrets};
 #[path = "windows_raw.rs"]
 mod raw;
 
-/// `ERROR_NO_SUCH_LOGON_SESSION`: my-mail runs without a user's session, where there is no store.
+/// `ERROR_NO_SUCH_LOGON_SESSION`: Asya Mail runs without a user's session, where there is no store.
 const NO_SESSION: i32 = 1312;
 
 /// One reader or writer at a time.
@@ -54,7 +53,7 @@ async fn off_the_way<T: Send + 'static>(
         .unwrap_or_else(|error| Err(CredentialStoreError::Failed(SystemError::new(error))))
 }
 
-/// Removes everything my-mail ever kept here, or all but what belongs to private keys. It blocks: whoever calls it is about to end.
+/// Removes everything Asya Mail ever kept here, or all but what belongs to private keys. It blocks: whoever calls it is about to end.
 pub(in crate::keyring) fn remove_all(which: WhichSecrets) -> Result<(), CredentialStoreError> {
     let _one = ONE_AT_A_TIME.lock().unwrap_or_else(PoisonError::into_inner);
     let start = format!("{}/", crate::keyring::APP_ID);

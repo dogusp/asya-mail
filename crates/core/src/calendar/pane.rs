@@ -2,8 +2,8 @@
 //!
 //! The rules are pure functions of what the store has; the hub does what the user asks for ([`super::hub`]).
 
-use my_mail_model::{AccountId, CalendarId};
-use my_mail_store::{CalendarContents, ShownCalendar};
+use asya_mail_model::{AccountId, CalendarId};
+use asya_mail_store::{CalendarContents, ShownCalendar};
 
 /// No calendar has a longer name; the servers cut it, or refuse it.
 const LONGEST_NAME: usize = 250;
@@ -98,7 +98,7 @@ pub enum ListAnswer {
     Done,
     /// The user has to be told first what goes with the calendar; nothing was done. The same with [`ListAct::Delete::knows`] deletes it.
     AsksToDelete(Box<Goes>),
-    /// It is out of the list. [`ListAct::BringBack`] is the way back, until my-mail ends.
+    /// It is out of the list. [`ListAct::BringBack`] is the way back, until Asya Mail ends.
     TakenOut,
     /// It can't be done, and nothing was.
     Cannot(ListCannot),

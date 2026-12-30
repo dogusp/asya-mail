@@ -1,4 +1,4 @@
-//! my-mail's side: one file, and as many processes to read it as it takes.
+//! Asya Mail's side: one file, and as many processes to read it as it takes.
 
 use std::fmt;
 use std::fs::File;
@@ -6,9 +6,9 @@ use std::io::{self, SeekFrom};
 use std::path::PathBuf;
 use std::time::Duration;
 
-use my_mail_confine::{Event, Helper, Limits, Program, Secret};
-use my_mail_model::Timestamp;
-use my_mail_pst::{Contents, FolderId, ItemKind, Loss, MessageError, MessageId, PstError};
+use asya_mail_confine::{Event, Helper, Limits, Program, Secret};
+use asya_mail_model::Timestamp;
+use asya_mail_pst::{Contents, FolderId, ItemKind, Loss, MessageError, MessageId, PstError};
 use tokio::io::{AsyncSeek, AsyncSeekExt as _, AsyncWrite, AsyncWriteExt as _};
 use tokio::time::Instant;
 
@@ -17,8 +17,8 @@ use crate::error::{Cause, Error, Lie};
 use crate::pace::Pace;
 use crate::protocol::{Answer, MOST_ENTRIES, NotRead, NotWritten, Request};
 
-/// The name of the program, which stands beside my-mail in every package.
-const PROGRAM: &str = "my-mail-pst";
+/// The name of the program, which stands beside Asya Mail in every package.
+const PROGRAM: &str = "asya-mail-pst";
 /// How many places one after the other may end a process, before the file is given up.
 const MOST_ENDS: u32 = 50;
 /// How often a process is started anew because it ended before it was asked for anything.
@@ -39,13 +39,13 @@ const MAX_PASSWORD: usize = 1000;
 pub struct Options {
     /// The code page of old texts, and how much may come out. The total holds for the file, however many processes
     /// it takes.
-    pub reading: my_mail_pst::Options,
+    pub reading: asya_mail_pst::Options,
     /// The memory of a process, in bytes.
     pub memory: u64,
     /// The time for one question, such as one message; for large ones, and for going through a large damaged file,
     /// there is more.
     pub question: Duration,
-    /// The program, if it is not the one beside my-mail.
+    /// The program, if it is not the one beside Asya Mail.
     pub program: Option<PathBuf>,
 }
 
@@ -53,7 +53,7 @@ impl Default for Options {
     /// 1 GiB of memory and a minute.
     fn default() -> Self {
         Self {
-            reading: my_mail_pst::Options::default(),
+            reading: asya_mail_pst::Options::default(),
             memory: 1024 * 1024 * 1024,
             question: Duration::from_mins(1),
             program: None,
@@ -121,7 +121,7 @@ pub struct PstFile {
     /// How large it was when it was opened.
     size: u64,
     options: Options,
-    about: my_mail_pst::About,
+    about: asya_mail_pst::About,
     helper: Option<Running>,
     /// The right one, for the next process.
     password: Option<Secret>,
@@ -165,7 +165,7 @@ enum Failure {
     Ended(Cause),
     /// What came could not be written where it goes. The process is gone too.
     Output(io::Error),
-    /// More came out of the file than may in all ([`my_mail_pst::Limits::total`]). The process should have said so itself, and is gone.
+    /// More came out of the file than may in all ([`asya_mail_pst::Limits::total`]). The process should have said so itself, and is gone.
     Total,
 }
 
@@ -190,7 +190,7 @@ impl PstFile {
             file,
             size,
             options,
-            about: my_mail_pst::About::default(),
+            about: asya_mail_pst::About::default(),
             helper: None,
             password: None,
             is_surveyed: false,
@@ -206,7 +206,7 @@ impl PstFile {
 
     /// What is known of the file.
     #[must_use]
-    pub const fn about(&self) -> my_mail_pst::About {
+    pub const fn about(&self) -> asya_mail_pst::About {
         self.about
     }
 
@@ -355,7 +355,7 @@ impl PstFile {
             let is_slow = matches!(
                 &result,
                 Err(Failure::Ended(Cause::Ended(
-                    my_mail_confine::Error::TimedOut(_)
+                    asya_mail_confine::Error::TimedOut(_)
                 )))
             );
             if is_used && !is_slow && matches!(result, Err(Failure::Ended(_))) {
@@ -425,7 +425,7 @@ impl PstFile {
         let program = match &self.options.program {
             Some(path) => Program::at(path),
             None => Program::beside_this_one(PROGRAM)
-                .map_err(|error| Error::NotHere(my_mail_confine::Error::Start(error)))?,
+                .map_err(|error| Error::NotHere(asya_mail_confine::Error::Start(error)))?,
         };
         let program = program.with_file(&self.file).map_err(Error::NotHere)?;
         let reading = self.options.reading;
@@ -452,7 +452,7 @@ impl PstFile {
                 has_password,
                 is_cut_off,
             } => {
-                let mut about = my_mail_pst::About::default();
+                let mut about = asya_mail_pst::About::default();
                 about.is_working_copy = is_working_copy;
                 about.has_password = has_password;
                 about.is_cut_off = is_cut_off;
@@ -511,7 +511,7 @@ impl PstFile {
         task: T,
         into: &mut Place<'_, O>,
     ) -> Result<T::Done, Failure> {
-        let mut running = self.helper.take().ok_or(my_mail_confine::Error::Gone)?;
+        let mut running = self.helper.take().ok_or(asya_mail_confine::Error::Gone)?;
         let mut bytes = 0;
         // Taken out: a call that is dropped here takes the process with it.
         let result = running
@@ -557,7 +557,7 @@ impl Running {
             let since = Instant::now();
             let event = tokio::time::timeout(allowed.saturating_sub(took), job.next()).await;
             took += since.elapsed();
-            let event = event.map_err(|_| my_mail_confine::Error::TimedOut(allowed))??;
+            let event = event.map_err(|_| asya_mail_confine::Error::TimedOut(allowed))??;
             match event {
                 Some(Event::Content(piece)) => {
                     task.content(piece.len())?;

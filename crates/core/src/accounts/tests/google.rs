@@ -4,17 +4,17 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use my_mail_auth::AccountSecret;
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::sign_in::scope::{GMAIL, GMAIL_SETTINGS};
-use my_mail_gmail::sign_in::{GoogleAuthenticator, SignInConfig};
-use my_mail_gmail::{GmailConfig, RetryPolicy};
-use my_mail_model::{
+use asya_mail_auth::AccountSecret;
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::sign_in::scope::{GMAIL, GMAIL_SETTINGS};
+use asya_mail_gmail::sign_in::{GoogleAuthenticator, SignInConfig};
+use asya_mail_gmail::{GmailConfig, RetryPolicy};
+use asya_mail_model::{
     AccountId, AppRegistration, Capabilities, ConfirmedFolders, DisplayName, Encryption, Identity,
     MailAccess, NewAccess, NewAccount, Permissions,
 };
-use my_mail_store::StoreError;
-use my_mail_sync::{Activity, Connectivity};
+use asya_mail_store::StoreError;
+use asya_mail_sync::{Activity, Connectivity};
 use secrecy::ExposeSecret as _;
 use url::Url;
 
@@ -44,8 +44,8 @@ pub(super) async fn with_google() -> (World, FakeGmail) {
         gmail: GmailConfig::default()
             .with_endpoint(gmail.endpoint())
             .with_retry(retry),
-        calendar: my_mail_google::ServiceConfig::calendar(),
-        contacts: my_mail_google::ServiceConfig::contacts(),
+        calendar: asya_mail_google::ServiceConfig::calendar(),
+        contacts: asya_mail_google::ServiceConfig::contacts(),
     };
     let mut world = World::new().await;
     assert!(world.bench.shared.google.set(google.clone()).is_ok());
@@ -190,7 +190,7 @@ pub(super) async fn put_in_store(
         identity: identity(subject),
         address: SIGNED_IN.parse().unwrap(),
         display_name: DisplayName::new("Ada"),
-        registration: AppRegistration::MyMail,
+        registration: AppRegistration::AsyaMail,
         access: NewAccess::Gmail,
         capabilities: Some(Capabilities::GMAIL),
         permissions: Permissions::default(),
@@ -519,7 +519,7 @@ async fn somebody_else_signing_in_changes_nothing() {
     let (mut world, gmail) = with_google().await;
     let mut kept = AccountSecret::of_refresh_token(gmail.signed_in_before(&[GMAIL]));
     let client = gmail.client();
-    kept.google_client = Some(my_mail_auth::GoogleClientSecret {
+    kept.google_client = Some(asya_mail_auth::GoogleClientSecret {
         id: client.id().to_owned(),
         secret: client.expose_secret().map(Into::into),
     });

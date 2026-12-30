@@ -1,9 +1,9 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
-// The reminders that came while my-mail was closed (DESIGN §3.28), in one list.
+// The reminders that came while Asya Mail was closed (DESIGN §3.28), in one list.
 TestCase {
     id: testCase
 

@@ -4,9 +4,9 @@
 //! Thunderbird and Google Takeout put fields of their own before those of the message. **Only there are they
 //! believed**: anybody can write `X-Mozilla-Status: 0008` into a mail he sends, and it would vanish on the way.
 
-use my_mail_compose::MessageIdHeader;
-use my_mail_mime::{Mime, decode_header_text};
-use my_mail_model::Timestamp;
+use asya_mail_compose::MessageIdHeader;
+use asya_mail_mime::{Mime, decode_header_text};
+use asya_mail_model::Timestamp;
 
 use crate::damage::known_field;
 use crate::found::{Labels, State};

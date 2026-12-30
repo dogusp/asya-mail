@@ -2,8 +2,8 @@
 
 use std::fmt::Write as _;
 
-use my_mail_ical::Calendar;
-use my_mail_model::{CountedBy, EventTime, RepeatOn};
+use asya_mail_ical::Calendar;
+use asya_mail_model::{CountedBy, EventTime, RepeatOn};
 
 use super::*;
 
@@ -253,7 +253,7 @@ fn a_time_on_nobodys_clock_is_the_users() {
     let EventTime::Timed { start, .. } = &events[0].draft.time else {
         panic!("a day")
     };
-    assert_eq!(start.1, my_mail_model::Clock::Zone(ZONE.to_owned()));
+    assert_eq!(start.1, asya_mail_model::Clock::Zone(ZONE.to_owned()));
     let unknown = event("").replace(ZONE, "Atlantis");
     assert_eq!(brought(&unknown).1, [EventLoss::Zone]);
 }

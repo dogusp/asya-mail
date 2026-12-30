@@ -1,7 +1,7 @@
 //! The calendars themselves: what the server says of them, what the user made of them on this computer, and what would go with
 //! one that is deleted.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarCall, CalendarId, CalendarRecord, CalendarRights, CalendarWork, EventId,
     ItemVersion, NewItemKey, RemoteCalendar, RemoteId, Rgb, Subject, Timestamp,
 };
@@ -91,7 +91,7 @@ pub struct NextEvent {
     /// Its title.
     pub title: Subject,
     /// When it is.
-    pub time: my_mail_model::OccurrenceTime,
+    pub time: asya_mail_model::OccurrenceTime,
 }
 
 /// So many titles are handed out for the question.

@@ -32,7 +32,7 @@ const MAX_CLAIMS: usize = 16;
 
 /// In an event of the calendar: it is not from whom it speaks for. Beside somebody's answer: the same, and the value is when
 /// they last answered themselves; [`NONE`] when they never did.
-pub(super) const UNPROVED: &str = "X-MY-MAIL-UNPROVED";
+pub(super) const UNPROVED: &str = "X-ASYA-MAIL-UNPROVED";
 
 /// There was nothing before.
 pub(super) const NONE: &str = "-";
@@ -40,7 +40,7 @@ pub(super) const NONE: &str = "-";
 /// In the first event of a series: a version the organiser proved of what no event shows any more, one line for each
 /// ([`Proved`]). `20261217T100000Z/5/20261205T000000Z` is an occurrence, its `SEQUENCE` and its `DTSTAMP`; with `RANGE`
 /// it is about all later ones too, and `-` in place of the occurrence is the series.
-pub(super) const PROVED: &str = "X-MY-MAIL-PROVED";
+pub(super) const PROVED: &str = "X-ASYA-MAIL-PROVED";
 
 /// Which of two is newer: `SEQUENCE`, then `DTSTAMP`.
 pub(super) type Version = (u32, Option<Timestamp>);
@@ -335,7 +335,7 @@ pub struct Delegate {
     pub them: Address,
 }
 
-/// An event of the user's calendar with what my-mail knows about it and the event can't say: anybody can write into an
+/// An event of the user's calendar with what Asya Mail knows about it and the event can't say: anybody can write into an
 /// event.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Known {

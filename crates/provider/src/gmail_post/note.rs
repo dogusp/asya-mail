@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use my_mail_gmail::{Draft, DraftId, HistoryId, MessageId, SendAttempt, ThreadId};
-use my_mail_model::{InternetId, ServerId, Timestamp};
+use asya_mail_gmail::{Draft, DraftId, HistoryId, MessageId, SendAttempt, ThreadId};
+use asya_mail_model::{InternetId, ServerId, Timestamp};
 use serde::{Deserialize, Serialize};
 
 const VERSION: u32 = 1;
@@ -157,7 +157,7 @@ impl AtGmail {
         serde_json::to_string(&written).unwrap_or_default()
     }
 
-    /// From the store. `None` when it is damaged or a newer my-mail wrote it: then nobody knows what lies at Gmail.
+    /// From the store. `None` when it is damaged or a newer Asya Mail wrote it: then nobody knows what lies at Gmail.
     #[must_use]
     pub fn from_text(text: &str) -> Option<Self> {
         let written: Written = serde_json::from_str(text).ok()?;

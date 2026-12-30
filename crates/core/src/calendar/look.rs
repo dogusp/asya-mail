@@ -1,7 +1,7 @@
 //! How calendars are told apart: a colour and a shape for each. Both are given once and stored with the calendar, so none
 //! changes its look because another one came.
 
-use my_mail_model::Rgb;
+use asya_mail_model::Rgb;
 
 use crate::words::CATEGORY_COLOURS;
 

@@ -2,8 +2,8 @@
 
 use std::io::{Read, Seek};
 
-use my_mail_mime::MediaType;
-use my_mail_model::SafeFileName;
+use asya_mail_mime::MediaType;
+use asya_mail_model::SafeFileName;
 
 use super::{Composer, MAX_DEPTH, MAX_PARTS, add, id};
 use crate::error::{Damage, Fault, whole};

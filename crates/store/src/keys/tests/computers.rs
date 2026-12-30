@@ -1,5 +1,5 @@
 //! Histories by chance of two and three computers. Each has files and a credential store of its own, and a clock that may be wrong; files
-//! are carried from one to another, and old ones brought back; my-mail ends anywhere.
+//! are carried from one to another, and old ones brought back; Asya Mail ends anywhere.
 //!
 //! What must be so, whatever happened, and **in whatever order all the files are joined at the end**, some of them damaged:
 //! - the result is the same;
@@ -43,7 +43,7 @@ struct Turn {
     computer: usize,
     what: What,
     mood: Mood,
-    /// After how many steps my-mail ends, if it doesn't get to the end.
+    /// After how many steps Asya Mail ends, if it doesn't get to the end.
     stop: Option<usize>,
 }
 

@@ -2,7 +2,7 @@
 //! contacts that are made up from beginning to end, everybody in it at example.com. Nothing is compared, so it runs only when asked for:
 //!
 //! ```bash
-//! MY_MAIL_PICTURES=<folder> MY_MAIL_THEME=dark cargo test -p my-mail --test showcase -- --ignored
+//! ASYA_MAIL_PICTURES=<folder> ASYA_MAIL_THEME=dark cargo test -p Asya Mail --test showcase -- --ignored
 //! ```
 
 // The desk is a Linux desktop of its own: D-Bus, X11 or Wayland, and a Secret Service.
@@ -11,9 +11,9 @@
 
 mod desk;
 
+use asya_mail_model::{Day, Timestamp};
 use desk::fake::MAIN_FOLDER;
 use desk::{Answer, App, Desk, choose_microsoft, first_sign_in, keysym, open_accounts};
-use my_mail_model::{Day, Timestamp};
 use serde_json::{Value, json};
 
 const HOUR: i64 = 3_600_000;
@@ -400,7 +400,7 @@ fn choose(app: &mut App, view: u8) {
 #[test]
 #[ignore = "takes pictures for the README and the release page; compares nothing"]
 fn the_pictures_of_a_release() {
-    let theme = std::env::var("MY_MAIL_THEME").unwrap_or_else(|_| "light".to_owned());
+    let theme = std::env::var("ASYA_MAIL_THEME").unwrap_or_else(|_| "light".to_owned());
     let Some(desk) = Desk::new() else {
         return;
     };
@@ -473,7 +473,7 @@ fn the_pictures_of_a_release() {
 #[test]
 #[ignore = "takes a picture for the guide and the release page; compares nothing"]
 fn the_picture_of_two_accounts() {
-    let theme = std::env::var("MY_MAIL_THEME").unwrap_or_else(|_| "light".to_owned());
+    let theme = std::env::var("ASYA_MAIL_THEME").unwrap_or_else(|_| "light".to_owned());
     let Some(desk) = Desk::new() else {
         return;
     };

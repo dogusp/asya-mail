@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One place of the strip of accounts (DESIGN §3.49): the word "All", an account's letter with what is unread in its Inbox, or the plus. It
 // only draws and says what was pressed; the strip has the keyboard.

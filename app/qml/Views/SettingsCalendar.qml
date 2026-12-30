@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → Calendar (DESIGN §3.31): the week, the hours, a second time zone and what a new event begins with. Everything applies
 // at once; the core (`CalendarSettings`, ARCHITECTURE §9.14) keeps it and knows what the desktop and the mailbox say.

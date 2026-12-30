@@ -8,8 +8,7 @@ mod common;
 use std::io::Cursor;
 use std::sync::Arc;
 
-use common::fake::{FakeGraph, FakeTokens, Trouble};
-use my_mail_graph::{
+use asya_mail_graph::{
     AttachmentUpload, AttendeeKind, BodyContent, CalendarColor, CalendarDate, CalendarPlace,
     ChangeOutcome, ErrorKind, EventChange, EventChanges, EventDeletion, EventDelta, EventDraft,
     EventId, EventKind, EventProblem, EventRecord, EventTime, GraphClient, GraphError, Invitee,
@@ -17,7 +16,8 @@ use my_mail_graph::{
     RecurrencePattern, ResponseState, SeriesCut, SeriesRule, ShowAs, TimeSpan, TransactionId,
     Weekday, Zone,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::fake::{FakeGraph, FakeTokens, Trouble};
 use serde_json::{Value, json};
 
 const MAIN: CalendarPlace = CalendarPlace::Main;

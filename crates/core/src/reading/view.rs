@@ -7,15 +7,15 @@ use std::fmt;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use my_mail_graph::TimeSpan;
-use my_mail_model::{
+use asya_mail_graph::TimeSpan;
+use asya_mail_model::{
     AccountId, ClaimedAddress, ConversationKey, Day, DraftId, EmailAddress, EventId, FolderId,
     FolderRole, Mailbox, MessageId, MessageSummary, OccurrenceKey, SUMMARY_RECIPIENTS,
     SafeFileName, ServerId, Subject, Timestamp,
 };
-use my_mail_pictures::Picture;
-use my_mail_sanitize::{Link, RemoteContent, Sanitized};
-use my_mail_store::{InvitationAnswer, OwnKeyId, PictureSender as AllowedSender};
+use asya_mail_pictures::Picture;
+use asya_mail_sanitize::{Link, RemoteContent, Sanitized};
+use asya_mail_store::{InvitationAnswer, OwnKeyId, PictureSender as AllowedSender};
 
 use super::sender;
 use crate::ParentWindow;
@@ -204,7 +204,7 @@ pub enum ReadingCommand {
         /// The file to write.
         to: PathBuf,
     },
-    /// Fetch messages as files that can be dragged out of my-mail. Answered with [`ReadingEvent::DragOut`], unless other ones
+    /// Fetch messages as files that can be dragged out of Asya Mail. Answered with [`ReadingEvent::DragOut`], unless other ones
     /// are asked for before, or [`EndDragOut`](Self::EndDragOut) comes.
     DragOut {
         /// The interface's number for the request, repeated in the answer.
@@ -670,7 +670,7 @@ pub struct ReadMessage {
 
 impl ReadMessage {
     /// A message that only the server has, as its search told it: what is shown while it is fetched, and when that
-    /// fails. my-mail has no id for it yet, so it stands under the highest number there is, which no message
+    /// fails. Asya Mail has no id for it yet, so it stands under the highest number there is, which no message
     /// gets: nothing can be done with it by that. `own_address` is its account's.
     #[must_use]
     pub fn on_server(found: &ServerMessage, own_address: &str) -> Option<Self> {
@@ -934,7 +934,7 @@ pub enum FileProblem {
     Write(String),
     /// It is much larger than the message said.
     TooLarge,
-    /// It is a program: my-mail does not open programs.
+    /// It is a program: Asya Mail does not open programs.
     Program,
     /// It is a link: there is nothing to save.
     NothingToSave,
@@ -971,7 +971,7 @@ pub enum ProblemReason {
     NotAllowed,
     /// The sign-in did not include the permission for it.
     PermissionMissing,
-    /// The interface my-mail uses is switched off in the user's own project at the provider.
+    /// The interface Asya Mail uses is switched off in the user's own project at the provider.
     ApiDisabled,
     /// The server's name leads into the network the computer is in. It is tried again as when offline.
     PrivateServer,
@@ -1020,15 +1020,15 @@ pub struct Invitation {
     pub progress: AnswerProgress,
     /// What the calendar has at that time.
     pub availability: Availability,
-    /// What the card says besides, in this order; only of an invitation that my-mail judged itself.
+    /// What the card says besides, in this order; only of an invitation that Asya Mail judged itself.
     pub notes: Vec<InvitationNote>,
     /// The answer goes to the organiser as a mail; `None` where the server tells them.
     pub by_mail: Option<AnswerByMail>,
-    /// What is said of the user's calendar and can be done there; only of an invitation that my-mail judged itself.
+    /// What is said of the user's calendar and can be done there; only of an invitation that Asya Mail judged itself.
     pub calendar: Option<InvitationCalendar>,
 }
 
-/// What the card of an invitation that my-mail judged itself says of the user's calendar.
+/// What the card of an invitation that Asya Mail judged itself says of the user's calendar.
 #[allow(clippy::struct_excessive_bools, reason = "each is a fact of its own")]
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct InvitationCalendar {
@@ -1127,7 +1127,7 @@ impl fmt::Debug for GuestAnswer {
     }
 }
 
-/// How an answer goes that my-mail sends by mail. The notices about it are [`Notice`](crate::writing::Notice)s. `Debug` shows no address.
+/// How an answer goes that Asya Mail sends by mail. The notices about it are [`Notice`](crate::writing::Notice)s. `Debug` shows no address.
 #[derive(Clone, PartialEq, Eq)]
 pub struct AnswerByMail {
     /// Whom it goes to.
@@ -1146,7 +1146,7 @@ impl fmt::Debug for AnswerByMail {
     }
 }
 
-/// Something the card of an invitation that came by mail says besides (DESIGN §3.1, "Invitations my-mail judges by itself").
+/// Something the card of an invitation that came by mail says besides (DESIGN §3.1, "Invitations Asya Mail judges by itself").
 /// `Debug` shows no address and no word of it.
 ///
 /// `is_there`: the meeting is in the user's calendar. Without it nothing may be said about the calendar.
@@ -1283,7 +1283,7 @@ pub enum AnswerProgress {
         /// It would be out by now, and waits for the connection or for Microsoft.
         delayed: bool,
     },
-    /// It is being sent, or my-mail is finding out whether it was: too late for Undo.
+    /// It is being sent, or Asya Mail is finding out whether it was: too late for Undo.
     Sending,
     /// It is not known whether it arrived, and asking the calendar did not tell. The user can
     /// answer again.

@@ -5,7 +5,7 @@
 //! invitation under the name of a meeting that was called off can be an old one. So the next try goes out under another key, and nothing else
 //! ever does: what may be there is only found by its key.
 
-use my_mail_model::{NewItemKey, Timestamp};
+use asya_mail_model::{NewItemKey, Timestamp};
 use rusqlite::params;
 
 use super::changes::ItemCall;

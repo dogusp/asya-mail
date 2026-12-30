@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A value that goes up and down in steps (DESIGN §3.9, "Text size"): minus, the value, plus, one Tab
 // stop. Right and Up step up, Left and Down step down. It decides nothing: `stepped` says which way,

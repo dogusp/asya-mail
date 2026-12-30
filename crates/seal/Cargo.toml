@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-seal"
-description = "Signed and encrypted mail: what my-mail itself does with it, which is everything but computing."
+name = "asya-mail-seal"
+description = "Signed and encrypted mail: what asya-mail itself does with it, which is everything but computing."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,14 +8,14 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
-# No cryptography but hashes for names, and no C library in here: my-mail itself links this crate. What computes is the program
-# `my-mail-seal` (`crates/seal-helper`), and it runs without rights.
+# No cryptography but hashes for names, and no C library in here: Asya Mail itself links this crate. What computes is the program
+# `asya-mail-seal` (`crates/seal-helper`), and it runs without rights.
 [dependencies]
 base64.workspace = true
-my-mail-cms-envelope.workspace = true
-my-mail-confine.workspace = true
+asya-mail-cms-envelope.workspace = true
+asya-mail-confine.workspace = true
 # What an address is compared by, here as everywhere.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # The passphrase of a key whose owner chose none, from the kernel. No cryptography of its own.
 getrandom.workspace = true
 serde.workspace = true
@@ -35,7 +35,7 @@ zeroize = "1.9.0"
 test-helpers = []
 
 [dev-dependencies]
-my-mail-seal = { path = ".", features = ["test-helpers"] }
+asya-mail-seal = { path = ".", features = ["test-helpers"] }
 proptest.workspace = true
 tracing-subscriber = { workspace = true, features = ["fmt"] }
 tokio = { workspace = true, features = ["io-util", "macros", "rt-multi-thread", "time"] }

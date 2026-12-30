@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The card for an account (DESIGN §3.3, §3.32) in the dialog frame of §3.9, for adding one or signing one in
 // again once the first is there. It closes when the core says that it is over (`finished`: signed in, "Go to

@@ -7,7 +7,7 @@ use std::os::unix::ffi::{OsStrExt as _, OsStringExt as _};
 use std::os::unix::fs::OpenOptionsExt as _;
 use std::path::Path;
 
-use my_mail_mime::decode_text;
+use asya_mail_mime::decode_text;
 
 /// Opens for reading, without waiting for the other end of a pipe.
 pub(super) fn open(path: &Path, may_be_link: bool) -> io::Result<File> {

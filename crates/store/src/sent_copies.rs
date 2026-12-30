@@ -3,9 +3,9 @@
 //!
 //! A mail server announces nothing about it. It is found out from the first mail that goes out there, by a look for its `Message-ID`
 //! before a copy of ours is put there, and kept; the user's own choice comes before what was found out.
-//! [`Capabilities::sent_copy`](my_mail_model::Capabilities) is what counts in the end, and says so once either is known.
+//! [`Capabilities::sent_copy`](asya_mail_model::Capabilities) is what counts in the end, and says so once either is known.
 
-use my_mail_model::{AccountId, SentCopy, Timestamp};
+use asya_mail_model::{AccountId, SentCopy, Timestamp};
 
 use crate::db::Db;
 use crate::{Store, StoreError};
@@ -250,7 +250,7 @@ impl Store {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::Capabilities;
+    use asya_mail_model::Capabilities;
 
     use super::*;
     use crate::providers::tests::mailbox;

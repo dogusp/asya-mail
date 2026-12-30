@@ -5,13 +5,13 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::commands::CommandId;
+use asya_mail_core::{
+    ActionCommand, Command, Event, ListScope, MailCommand, MessageId, SettingChange, Timestamp,
+};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant, QVector,
-};
-use my_mail_core::commands::CommandId;
-use my_mail_core::{
-    ActionCommand, Command, Event, ListScope, MailCommand, MessageId, SettingChange, Timestamp,
 };
 
 use super::acting::{self, Choice, OpenList, RowMarks};
@@ -350,7 +350,7 @@ fn category_colour(row: &Item) -> &'static str {
         let known = acting.categories(row.message().account);
         let key = category.key();
         let one = known.iter().find(|one| one.name.key() == key);
-        one.map_or("", |one| my_mail_core::category_colour_id(one.colour))
+        one.map_or("", |one| asya_mail_core::category_colour_id(one.colour))
     })
 }
 

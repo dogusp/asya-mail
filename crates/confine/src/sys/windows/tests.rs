@@ -47,7 +47,7 @@ async fn by(plan: Plan) -> String {
     }
 }
 
-/// Only the last one is what my-mail does. The others say, if it fails, which part of it is why.
+/// Only the last one is what Asya Mail does. The others say, if it fails, which part of it is why.
 #[tokio::test]
 async fn it_starts_with_every_part_of_the_lock() {
     let mut all = Vec::new();
@@ -137,7 +137,7 @@ fn a_report_of_a_crash_leaves_the_heap_out() {
 fn windows_is_told_to_write_no_reports_about_a_program() {
     const LIST: &str =
         r"HKCU\Software\Microsoft\Windows\Windows Error Reporting\ExcludedApplications";
-    let name = format!("my-mail-test-{}.exe", std::process::id());
+    let name = format!("asya-mail-test-{}.exe", std::process::id());
     let reg = |what: &str, more: &[&str]| {
         let arguments = [what, LIST, "/v", &name];
         std::process::Command::new("reg")

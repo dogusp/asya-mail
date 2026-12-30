@@ -4,10 +4,10 @@
 use core::pin::Pin;
 use std::time::Instant;
 
+use asya_mail_core::calendar::CalendarCommand;
+use asya_mail_core::{AppCommand, AppEvent, Command, Event, LongWait, MailCommand, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::calendar::CalendarCommand;
-use my_mail_core::{AppCommand, AppEvent, Command, Event, LongWait, MailCommand, Timestamp};
 
 use super::mail_status_view::{Face, News, StatusView};
 use super::sign_in::send;
@@ -41,7 +41,7 @@ pub mod qobject {
         #[qproperty(QString, age_text, READ, NOTIFY)]
         type MailStatus = super::MailStatusRust;
 
-        /// The user looks at how old my-mail is.
+        /// The user looks at how old Asya Mail is.
         #[qinvokable]
         fn age_seen(self: Pin<&mut MailStatus>);
 

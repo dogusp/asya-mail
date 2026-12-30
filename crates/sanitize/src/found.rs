@@ -79,9 +79,9 @@ mod tests {
         let policy = Policy::default();
         let mut found = Found::default();
         for (raw, kept) in [
-            ("cid:a", Some("my-mail-cid:a")),
-            ("cid:b", Some("my-mail-cid:b")),
-            ("cid:a", Some("my-mail-cid:a")),
+            ("cid:a", Some("asya-mail-cid:a")),
+            ("cid:b", Some("asya-mail-cid:b")),
+            ("cid:a", Some("asya-mail-cid:a")),
             ("javascript:1", None),
         ] {
             assert_eq!(found.picture(image_source(raw, &policy)).as_deref(), kept);

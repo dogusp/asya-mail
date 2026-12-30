@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The files of an event under its text (DESIGN §3.29), the same cards as the writing window's (§3.2).
 Item {

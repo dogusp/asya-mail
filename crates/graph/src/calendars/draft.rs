@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use my_mail_model::address_key;
+use asya_mail_model::address_key;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 

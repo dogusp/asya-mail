@@ -1,10 +1,10 @@
-//! Invitations in mail at a mail server, where nobody but my-mail judges them.
+//! Invitations in mail at a mail server, where nobody but Asya Mail judges them.
 
 use std::fmt::Write as _;
 
-use my_mail_meeting_mail::MeetingMail;
-use my_mail_model::DraftId;
-use my_mail_store::NewMeetingOrder;
+use asya_mail_meeting_mail::MeetingMail;
+use asya_mail_model::DraftId;
+use asya_mail_store::NewMeetingOrder;
 use tokio::sync::oneshot;
 
 use super::*;
@@ -336,7 +336,7 @@ async fn an_answer_is_handed_to_the_writing_hub_and_the_card_follows_it() {
     let until = Timestamp::now();
     let held = OrderState::Held { until };
     let delayed = OrderState::Waits { delayed: true };
-    let refused = OrderState::Failed(my_mail_compose::FailureReason::Refused);
+    let refused = OrderState::Failed(asya_mail_compose::FailureReason::Refused);
     let is_failed = |progress: &AnswerProgress| matches!(progress, AnswerProgress::Failed(_));
     tells(&bench, draft, held);
     let waiting = AnswerProgress::Waiting {
@@ -511,7 +511,7 @@ async fn another_time_goes_with_the_answer_or_nothing_does() {
     assert_eq!(card.proposed, Some((at(1), at(2))));
 }
 
-/// The press is the user's: my-mail ends only once the outbox has it.
+/// The press is the user's: Asya Mail ends only once the outbox has it.
 #[tokio::test]
 async fn an_answer_that_is_being_made_is_waited_for() {
     let mut bench = Bench::new().await;
@@ -582,7 +582,10 @@ async fn an_answer_to_somebody_marked_comes_back_as_a_question() {
     assert_eq!(card.progress, AnswerProgress::None);
     assert!(card.can_answer && card.answer.is_none() && draft_of(&card).is_none());
     let known = bench.store.meeting_replies(bench.account(), "a".to_owned());
-    assert_eq!(known.await.unwrap(), [] as [my_mail_store::MeetingReply; 0]);
+    assert_eq!(
+        known.await.unwrap(),
+        [] as [asya_mail_store::MeetingReply; 0]
+    );
 
     bench.send(ReadingCommand::AnswerReadably {
         message: id,
@@ -601,7 +604,7 @@ async fn an_answer_to_somebody_marked_comes_back_as_a_question() {
     assert_eq!((card.answer, draft_of(&card)), (Some(given), Some(draft)));
 }
 
-/// my-mail is closed while the answer is made, and it turns out that it asks something: nothing is stored that could go later.
+/// Asya Mail is closed while the answer is made, and it turns out that it asks something: nothing is stored that could go later.
 #[tokio::test]
 async fn a_question_nobody_can_see_any_more_sends_nothing() {
     let mut bench = Bench::new().await;
@@ -617,9 +620,9 @@ async fn a_question_nobody_can_see_any_more_sends_nothing() {
     };
     tokio::join!(bench.stop(), asks);
     let known = store.meeting_replies(bench.account(), "a".to_owned()).await;
-    assert_eq!(known.unwrap(), [] as [my_mail_store::MeetingReply; 0]);
+    assert_eq!(known.unwrap(), [] as [asya_mail_store::MeetingReply; 0]);
     assert_eq!(
         store.drafts().await.unwrap(),
-        [] as [my_mail_store::DraftRow; 0]
+        [] as [asya_mail_store::DraftRow; 0]
     );
 }

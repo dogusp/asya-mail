@@ -186,7 +186,7 @@ pub(crate) fn and(one: Option<bool>, other: Option<bool>) -> Option<bool> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_sanitize::{Policy, sanitize};
+    use asya_mail_sanitize::{Policy, sanitize};
 
     use super::*;
 

@@ -6,10 +6,10 @@ mod common;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use common::{BARE, CONDSTORE, EVERYTHING, Fake, PLAIN, Trick, inbox, uid, uids, validity};
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, FolderChanges, FolderCheck, KnownFolder, ModSeq, SyncLevel, Uid, UidSet,
 };
+use common::{BARE, CONDSTORE, EVERYTHING, Fake, PLAIN, Trick, inbox, uid, uids, validity};
 use proptest::prelude::*;
 
 /// What a program that uses the client keeps of a folder.
@@ -22,7 +22,7 @@ struct Copy {
 
 const FLAGS: [&str; 2] = ["\\Seen", "\\Flagged"];
 
-fn seen(flags: &my_mail_imap::Flags) -> BTreeSet<&'static str> {
+fn seen(flags: &asya_mail_imap::Flags) -> BTreeSet<&'static str> {
     [(flags.seen, FLAGS[0]), (flags.flagged, FLAGS[1])]
         .into_iter()
         .filter_map(|(set, name)| set.then_some(name))

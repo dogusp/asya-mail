@@ -12,14 +12,14 @@ const MOST: usize = 100;
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct Capabilities {
-    /// The ciphers my-mail knows too, the one he likes best first.
+    /// The ciphers Asya Mail knows too, the one he likes best first.
     pub ciphers: Vec<Cipher>,
     /// Whether he can read a key encrypted with OAEP.
     pub oaep: bool,
 }
 
 impl Capabilities {
-    /// Reads the attribute's value. What my-mail does not know is left out, and what cannot be read says nothing.
+    /// Reads the attribute's value. What Asya Mail does not know is left out, and what cannot be read says nothing.
     #[must_use]
     pub fn read(list: &[u8]) -> Self {
         let mut found = Self::default();

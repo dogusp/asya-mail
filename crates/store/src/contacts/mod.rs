@@ -43,7 +43,7 @@ pub use search::SuggestedContact;
 pub(crate) use search::tidy;
 pub use twins::{SameBy, Twins};
 
-use my_mail_model::{AccountId, Timestamp};
+use asya_mail_model::{AccountId, Timestamp};
 
 use crate::StoreError;
 use crate::db::Db;

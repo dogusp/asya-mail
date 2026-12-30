@@ -17,7 +17,7 @@
 #include <QtGui/QScreen>
 #include <QtGui/QWindow>
 
-namespace mymail {
+namespace asyamail {
 
 namespace {
 
@@ -178,6 +178,14 @@ void showMainWindow()
         window->show();
 }
 
+bool quitNow()
+{
+    // What Qt does when AppKit asks it (`QGuiApplicationPrivate::processApplicationTermination`).
+    QEvent quit(QEvent::Quit);
+    QCoreApplication::sendEvent(qGuiApp, &quit);
+    return quit.isAccepted();
+}
+
 void stayWithoutWindows()
 {
     class Keeper final : public QObject {
@@ -198,7 +206,7 @@ void stayWithoutWindows()
     auto* keeper = new Keeper(qGuiApp);
     qGuiApp->installEventFilter(keeper);
     // At the start the windows are only being made: this counts from when there was one. Qt also says it when the icon in the
-    // Dock is pressed while my-mail is the active program (`applicationShouldHandleReopen` in qcocoaapplicationdelegate.mm).
+    // Dock is pressed while Asya Mail is the active program (`applicationShouldHandleReopen` in qcocoaapplicationdelegate.mm).
     auto* seen = new bool(false);
     QObject::connect(keeper, &QObject::destroyed, [seen] { delete seen; });
     QObject::connect(qGuiApp, &QGuiApplication::focusWindowChanged, keeper, [seen](const QWindow* window) {
@@ -240,7 +248,7 @@ bool useNoIconTheme()
 {
     // Every icon of ours is in the program. Qt Quick's `IconImage` asks the theme all the same each time it is laid out, and one without a
     // picture at that moment is looked for in every folder of every theme on the disk. An empty list means the system's folders to Qt.
-    const QStringList nowhere{QStringLiteral(":/my-mail/no-icon-theme")};
+    const QStringList nowhere{QStringLiteral(":/asya-mail/no-icon-theme")};
     QIcon::setThemeSearchPaths(nowhere);
     QIcon::setFallbackSearchPaths(nowhere);
     const bool isSet = QIcon::themeSearchPaths() == nowhere && QIcon::fallbackSearchPaths() == nowhere;
@@ -262,4 +270,4 @@ int systemFirstDayOfWeek()
     return static_cast<int>(QLocale::system().firstDayOfWeek());
 }
 
-} // namespace mymail
+} // namespace asyamail

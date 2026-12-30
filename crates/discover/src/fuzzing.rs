@@ -1,6 +1,6 @@
 //! The readers of a stranger's bytes, for the fuzz targets (`fuzz/`).
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 
 use crate::address::Address;
 use crate::net::is_acceptable;

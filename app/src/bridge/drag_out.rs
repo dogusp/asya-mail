@@ -1,9 +1,9 @@
-//! Messages dragged out of my-mail (DESIGN §3.43): from the moment they are dragged their files are fetched, and only when all of them are
+//! Messages dragged out of Asya Mail (DESIGN §3.43): from the moment they are dragged their files are fetched, and only when all of them are
 //! there can another program be given them, so nobody gets a part without being told. Until then the drag stays inside the window.
 
 use std::path::PathBuf;
 
-use my_mail_core::{
+use asya_mail_core::{
     ActionCommand, ActionEvent, Command, Event, FileProblem, MOST_DRAGGED, MailCommand, MailEvent,
     ReadingCommand, ReadingEvent, Selection,
 };
@@ -137,7 +137,7 @@ fn urls(files: &[PathBuf]) -> Option<Vec<String>> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{MessageId, Problem, ProblemReason};
+    use asya_mail_core::{MessageId, Problem, ProblemReason};
 
     use super::*;
 

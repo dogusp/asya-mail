@@ -10,8 +10,8 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::os::unix::net::UnixListener;
 use std::time::{Duration, Instant};
 
+use asya_mail_confine::{Died, Error, Files, Helper, Limits, Program};
 use common::{Do, PRISONER, Say, ask, file, gone, limits, number, prisoner, prisoner_with, within};
-use my_mail_confine::{Died, Error, Files, Helper, Limits, Program};
 
 /// The sandbox refuses.
 const FORBIDDEN: Say = Say::Denied(libc::EPERM);
@@ -67,7 +67,7 @@ fn it_opens_no_file() {
             Do::Create(shown(&new)),
             Do::List(shown(folder.path())),
             Do::List("/".to_owned()),
-            Do::Create("/tmp/my-mail-test".to_owned()),
+            Do::Create("/tmp/asya-mail-test".to_owned()),
         ];
         for path in ["/etc/passwd", "/dev/null", "/dev/fd/3", PRISONER] {
             attempts.push(Do::Open(path.to_owned()));
@@ -127,7 +127,7 @@ fn it_reaches_no_network() {
     });
 }
 
-/// It could end any program of the user otherwise, my-mail too.
+/// It could end any program of the user otherwise, Asya Mail too.
 #[test]
 fn it_signals_nobody_but_itself() {
     within(20, || async {
@@ -173,7 +173,7 @@ fn it_takes_no_more_memory_than_it_may() {
             );
         }
         // Small ones come from what the allocator had in reserve first, so either may be there first: the system's limit, or
-        // my-mail. Copies are ended by my-mail, unless the system counts them one day: then there is no room for them.
+        // Asya Mail. Copies are ended by Asya Mail, unless the system counts them one day: then there is no room for them.
         for greedy in [Do::TakeForever(4096), Do::TakeUncounted] {
             let mut helper = prisoner_with(small).await;
             let process = number(&mut helper).await;
@@ -196,7 +196,7 @@ fn it_takes_no_more_memory_than_it_may() {
     });
 }
 
-/// What neither the system nor my-mail counts, as the lock's own text says. The day this fails, the text can promise more.
+/// What neither the system nor Asya Mail counts, as the lock's own text says. The day this fails, the text can promise more.
 #[test]
 fn memory_it_keeps_out_of_sight_goes_with_it() {
     within(60, || async {

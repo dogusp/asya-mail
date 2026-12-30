@@ -3,11 +3,11 @@
 #
 #   packaging/windows/installer.sh get <folder>                    fetches Inno Setup (inno.txt) into <folder>/inno
 #   packaging/windows/installer.sh make <folder> <bundle> <out>    makes the installer of what is in <bundle> into <out>
-#   packaging/windows/installer.sh try <folder>                    both, with a small stand-in for my-mail; on a machine that is
-#                                                                  thrown away (MY_MAIL_THROWAWAY_MACHINE=yes) it also
+#   packaging/windows/installer.sh try <folder>                    both, with a small stand-in for Asya Mail; on a machine that is
+#                                                                  thrown away (ASYA_MAIL_THROWAWAY_MACHINE=yes) it also
 #                                                                  installs and removes it
 #
-# GitHub's machines have an Inno Setup, but an older one, which my-mail.iss is not written for.
+# GitHub's machines have an Inno Setup, but an older one, which asya-mail.iss is not written for.
 set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -46,12 +46,12 @@ get() {
 
 make() {
   local folder=$1 bundle=$2 out=$3
-  # What is ours, for the installer that comes after this one (my-mail.iss).
-  (cd "$bundle" && { echo io.github.dogusp.my-mail; { find . -type f -printf '%P\n'; echo my-mail.files; } | LC_ALL=C sort | tr / '\134'; }) \
-    > "$folder/my-mail.files"
-  mv "$folder/my-mail.files" "$bundle/"
+  # What is ours, for the installer that comes after this one (asya-mail.iss).
+  (cd "$bundle" && { echo io.github.dogusp.asya-mail; { find . -type f -printf '%P\n'; echo asya-mail.files; } | LC_ALL=C sort | tr / '\134'; }) \
+    > "$folder/asya-mail.files"
+  mv "$folder/asya-mail.files" "$bundle/"
   "$folder/inno/ISCC.exe" /Qp "/DVersion=$LABEL" "/DNumbers=$VERSION.0" "/DBundle=$(windows "$bundle")" \
-    "/O$(windows "$out")" "$(windows "$here/my-mail.iss")"
+    "/O$(windows "$out")" "$(windows "$here/asya-mail.iss")"
   (cd "$out" && sha256sum -- *-setup.exe > SHA256SUMS && cat SHA256SUMS)
 }
 
@@ -59,19 +59,19 @@ try() {
   local folder=$1 bundle=$1/bundle place setup
   mkdir -p "$bundle/plugins/platforms" "$folder/out"
   # Any program does: it is never started.
-  cp "$(cygpath -u "${SYSTEMROOT:?}")/System32/where.exe" "$bundle/my-mail.exe"
-  cp "$here/my-mail.png" "$here/qt.conf" "$bundle/"
+  cp "$(cygpath -u "${SYSTEMROOT:?}")/System32/where.exe" "$bundle/asya-mail.exe"
+  cp "$here/asya-mail.png" "$here/qt.conf" "$bundle/"
   echo "in a folder" > "$bundle/plugins/platforms/one.txt"
   echo "== Inno Setup"
   get "$folder"
   echo "== the installer"
   make "$folder" "$bundle" "$folder/out"
-  [[ ${MY_MAIL_THROWAWAY_MACHINE:-} == yes ]] || return 0
+  [[ ${ASYA_MAIL_THROWAWAY_MACHINE:-} == yes ]] || return 0
 
   echo "== installs and removes the stand-in"
   setup=$(echo "$folder"/out/*-setup.exe)
-  place=$(cygpath -u "${LOCALAPPDATA:?}")/Programs/my-mail
-  [[ ! -e $place ]] || { echo "error: my-mail is here already" >&2; return 1; }
+  place=$(cygpath -u "${LOCALAPPDATA:?}")/Programs/asya-mail
+  [[ ! -e $place ]] || { echo "error: asya-mail is here already" >&2; return 1; }
   quietly "$folder/install.log" "$setup"
   diff -r -x 'unins000.*' "$bundle" "$place"
   quietly "$folder/again.log" "$setup"

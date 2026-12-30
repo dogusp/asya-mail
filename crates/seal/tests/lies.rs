@@ -1,16 +1,16 @@
-//! A helper that a message has taken over can say anything. my-mail believes none of it that cannot be.
+//! A helper that a message has taken over can say anything. Asya Mail believes none of it that cannot be.
 #![cfg(target_os = "linux")]
 #![allow(clippy::unwrap_used)]
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use my_mail_cms_envelope::{Cipher, Digest};
-use my_mail_confine::Secret;
-use my_mail_seal::facts::{Validity, Withdrawal};
-use my_mail_seal::own::{OwnKey, Stored};
-use my_mail_seal::pgp::{Fingerprint, Message, Pick, PublicKeys, SecretKey, Signatures, Subkey};
-use my_mail_seal::protocol::{Certificates, Locked, SmimeReader, Unfit, Why, Withdraw};
-use my_mail_seal::{Error, OwnPgp, OwnSmime, Seals, Signers};
+use asya_mail_cms_envelope::{Cipher, Digest};
+use asya_mail_confine::Secret;
+use asya_mail_seal::facts::{Validity, Withdrawal};
+use asya_mail_seal::own::{OwnKey, Stored};
+use asya_mail_seal::pgp::{Fingerprint, Message, Pick, PublicKeys, SecretKey, Signatures, Subkey};
+use asya_mail_seal::protocol::{Certificates, Locked, SmimeReader, Unfit, Why, Withdraw};
+use asya_mail_seal::{Error, OwnPgp, OwnSmime, Seals, Signers};
 
 #[path = "../../cms-envelope/tests/common/mod.rs"]
 mod envelopes;
@@ -307,7 +307,7 @@ fn a_key_is_looked_at_with_care() {
 #[test]
 fn what_is_too_large_is_not_even_asked() {
     within(60, async {
-        let content = vec![0; my_mail_seal::MESSAGE + 5000];
+        let content = vec![0; asya_mail_seal::MESSAGE + 5000];
         let made = seals()
             .seal_pgp(&content, None, &reader(), back('r'), SystemTime::now())
             .await;

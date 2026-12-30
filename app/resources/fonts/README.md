@@ -1,6 +1,6 @@
 # Bundled fonts
 
-my-mail bundles its typefaces so that text looks and measures the same on every distribution and
+Asya Mail bundles its typefaces so that text looks and measures the same on every distribution and
 desktop. They are compiled into the binary as Qt resources and loaded at start by `Theme.qml`
 (`FontLoader`); the system's fonts are never relied on.
 

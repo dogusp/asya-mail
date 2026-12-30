@@ -1,10 +1,10 @@
 //! Every word others read in a mail about a meeting (`docs/DESIGN.md`, "The mails others get"). They stand here and nowhere else.
 //!
-//! Plain text and always English, clear without my-mail and without its name: first who did what, then what they wrote in quotes,
+//! Plain text and always English, clear without Asya Mail and without its name: first who did what, then what they wrote in quotes,
 //! then the meeting.
 
-use my_mail_ical::Answer;
-use my_mail_model::Subject;
+use asya_mail_ical::Answer;
+use asya_mail_model::Subject;
 
 use crate::times::When;
 

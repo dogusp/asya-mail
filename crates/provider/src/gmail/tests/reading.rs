@@ -1,8 +1,8 @@
 //! Opening messages: what Gmail says of one in parts has to give what the whole message gives.
 
-use my_mail_mime::Mime;
-use my_mail_model::MeetingMessage;
-use my_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
+use asya_mail_mime::Mime;
+use asya_mail_model::MeetingMessage;
+use asya_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
 
 use super::super::reading::body_and_meeting;
 use super::*;

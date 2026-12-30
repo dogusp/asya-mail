@@ -2,7 +2,7 @@
 //!
 //! It lives in the same database as the messages, so a message and its place in the index change in
 //! one transaction. This crate owns the tables of [`SCHEMA`] and only reads the `messages` table
-//! (the one of my-mail-store); every function takes the caller's connection and works inside the
+//! (the one of asya-mail-store); every function takes the caller's connection and works inside the
 //! caller's transaction when there is one.
 //!
 //! - `search_index` is an FTS5 table that keeps no copy of the text (`content=''`), only which token is
@@ -20,8 +20,8 @@
 
 use std::ops::Range;
 
-use my_mail_model::{Mailbox, MessageId, Timestamp};
-use my_mail_sanitize::Limits;
+use asya_mail_model::{Mailbox, MessageId, Timestamp};
+use asya_mail_sanitize::Limits;
 use rusqlite::types::Value;
 use rusqlite::{Connection, OptionalExtension as _, params, params_from_iter};
 
@@ -226,7 +226,7 @@ fn index_one(connection: &Connection, document: &Document<'_>) -> Result<(), Sea
                 max_output_bytes: MAX_BODY_BYTES,
                 ..Limits::default()
             };
-            fold(&my_mail_sanitize::plain_text(html, &limits))
+            fold(&asya_mail_sanitize::plain_text(html, &limits))
         }
     };
     let mut attachments = String::new();
@@ -659,8 +659,8 @@ pub fn count(connection: &Connection, query: &LocalQuery, most: u32) -> Result<u
 mod tests {
     use proptest::prelude::*;
 
+    use asya_mail_model::{Folder, FolderId, FolderName, FolderRole};
     use jiff::civil::date;
-    use my_mail_model::{Folder, FolderId, FolderName, FolderRole};
 
     use super::*;
     use crate::{Calendar, Places, Query, Weekday};

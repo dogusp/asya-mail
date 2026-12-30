@@ -8,11 +8,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, SystemTime};
 
+use asya_mail_auth::Ask;
+use asya_mail_confine::Secret;
+use asya_mail_model::{DraftId, Timestamp};
+use asya_mail_store::{KeyKind, OwnKeyId, StoreError};
 use futures_util::FutureExt as _;
-use my_mail_auth::Ask;
-use my_mail_confine::Secret;
-use my_mail_model::{DraftId, Timestamp};
-use my_mail_store::{KeyKind, OwnKeyId, StoreError};
 use secrecy::ExposeSecret as _;
 use tokio::sync::{Notify, mpsc, oneshot};
 use tokio::task::JoinSet;
@@ -510,7 +510,7 @@ impl<V: Vault, W: Workshop, H: Holders> Hub<V, W, H> {
     fn choose(
         &mut self,
         (task, key): (KeysTask, super::OwnKeyId),
-        change: impl FnOnce(&mut my_mail_store::KeyChoices) + Send + 'static,
+        change: impl FnOnce(&mut asya_mail_store::KeyChoices) + Send + 'static,
     ) {
         let (keys, events) = (self.keys.clone(), self.events.clone());
         let news = Arc::clone(&self.news);
@@ -753,7 +753,7 @@ async fn page<V: Vault, W: Workshop>(keys: &Keys<V, W>, holders: &[Holder]) -> P
     Page { page, listed }
 }
 
-fn accounts_of(one: &Listed, holders: &[Holder]) -> Vec<my_mail_model::AccountId> {
+fn accounts_of(one: &Listed, holders: &[Holder]) -> Vec<asya_mail_model::AccountId> {
     let writes_for = |holder: &&Holder| {
         let own = addresses([holder.address.as_str()]);
         let used = one.own.addresses.iter().filter(|(_, is_used)| *is_used);

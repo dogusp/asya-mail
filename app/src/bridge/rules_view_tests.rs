@@ -1,4 +1,4 @@
-use my_mail_core::{AccountKind, AccountSummary, Problem, ProblemReason, RuleAction, RuleLock};
+use asya_mail_core::{AccountKind, AccountSummary, Problem, ProblemReason, RuleAction, RuleLock};
 
 use super::super::mail_data::tests::account;
 use super::super::rules_text::tests::{folder, row, rule};

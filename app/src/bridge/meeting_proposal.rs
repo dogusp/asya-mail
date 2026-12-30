@@ -5,10 +5,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{Act, Answer, Key};
+use asya_mail_core::{Command, Event, TimeZone, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{Act, Answer, Key};
-use my_mail_core::{Command, Event, TimeZone, Timestamp};
 
 use super::hub;
 use super::meeting_proposal_view::{About, Face, OfCalendar, ProposalView, Taken};

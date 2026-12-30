@@ -26,14 +26,14 @@
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use futures_util::{StreamExt as _, TryStreamExt as _};
-use my_mail_graph::AccessTokens;
-use my_mail_model::{DeltaCursor, FolderId, ServerId, Timestamp};
-use my_mail_provider::{
+use asya_mail_graph::AccessTokens;
+use asya_mail_model::{DeltaCursor, FolderId, ServerId, Timestamp};
+use asya_mail_provider::{
     Client, ErrorKind, MessageNews, NewsError, PageOf, Placed, ProviderError, is_elsewhere,
 };
-use my_mail_store as store;
-use my_mail_store::{MessagePage, MessagesApplied, Store};
+use asya_mail_store as store;
+use asya_mail_store::{MessagePage, MessagesApplied, Store};
+use futures_util::{StreamExt as _, TryStreamExt as _};
 
 use crate::config::{Backoff, jitter};
 

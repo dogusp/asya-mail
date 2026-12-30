@@ -11,13 +11,13 @@
 //! 3. [`KeyStore::own_key_proved`] makes it the key, in one transaction. What was the key before is kept. If step 2 failed,
 //!    [`KeyStore::own_key_failed`] takes the new form back.
 //! 4. A credential store may say "saved" before it is. So the form from before goes only when the new one was opened after
-//!    **another start** of my-mail ([`KeyStore::own_key_lasted`]). If its passphrase is lost by then, the caller tries the others, the
+//!    **another start** of Asya Mail ([`KeyStore::own_key_lasted`]). If its passphrase is lost by then, the caller tries the others, the
 //!    newest first, and [`KeyStore::own_key_went_back`] makes the one that opens the key again. If none does, all of them stay.
 //!
 //! **No private key goes but by the user's own removal** ([`records`](super::records)). A form is let go only for another that has every
 //! part of it and has just been opened, and only here: another file that still has it brings it back, and it is looked at again.
 //!
-//! **If a form is gone at step 2 or 3** ([`StoreError::KeyNotFound`]), another my-mail took it for unfinished. Whoever made the
+//! **If a form is gone at step 2 or 3** ([`StoreError::KeyNotFound`]), another Asya Mail took it for unfinished. Whoever made the
 //! entry deletes it then, as nobody else knows of it any more.
 //!
 //! [`KeyStore::own_key_work`] says at every start what is left to do. Entries of the credential store that nothing needs any
@@ -33,7 +33,7 @@
 use std::collections::BTreeSet;
 use std::fmt;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rusqlite::params;
 use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 
@@ -45,7 +45,7 @@ use super::{KeyAddress, KeyKind, KeyName, KeyRef, KeyStore, MAX_KEY, Old, check_
 use crate::StoreError;
 use crate::db::Db;
 
-/// The most parts a key may have, as `my-mail-seal` takes no more of one.
+/// The most parts a key may have, as `asya-mail-seal` takes no more of one.
 const PARTS: usize = 1000;
 
 /// A number of 128 bits.
@@ -255,7 +255,7 @@ pub struct StoredForm {
     pub entry: Option<KeyEntryId>,
 }
 
-/// A form that was still coming when my-mail ended.
+/// A form that was still coming when Asya Mail ended.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UnfinishedKey {
     /// Its key.
@@ -1136,7 +1136,7 @@ impl KeyStore {
     ///
     /// # Errors
     ///
-    /// [`StoreError::KeyNotFound`] when the form is gone, as another my-mail may have taken it for unfinished. **Whoever made
+    /// [`StoreError::KeyNotFound`] when the form is gone, as another Asya Mail may have taken it for unfinished. **Whoever made
     /// the entry deletes it then**, and nothing was saved.
     pub async fn own_key_proved(&self, form: FormId) -> Result<(), StoreError> {
         self.key_step(Old::MayWait, move |db| {
@@ -1311,7 +1311,7 @@ impl KeyStore {
 
     /// Removes a key with everything it was. **Nothing brings it back**: the user was asked. Its passphrases are then in
     /// [`OwnKeyWork::unneeded`]. That it was taken back, if it was, is still known. When this succeeds, it is in none of
-    /// my-mail's files any more.
+    /// Asya Mail's files any more.
     ///
     /// # Errors
     ///

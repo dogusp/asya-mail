@@ -1,4 +1,4 @@
-//! The built application, run headless: it starts the core, loads the real `MyMail` module
+//! The built application, run headless: it starts the core, loads the real `AsyaMail` module
 //! (with the Rust `Session`), creates its window without a single Qt or QML warning, shows the
 //! theme the core decided, and closes cleanly when the session asks it to (SIGTERM or SIGINT).
 //!
@@ -20,7 +20,7 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError};
 use std::thread;
 use std::time::{Duration, Instant};
 
-const BINARY: &str = env!("CARGO_BIN_EXE_my-mail");
+const BINARY: &str = env!("CARGO_BIN_EXE_asya-mail");
 
 /// Generous: a cold start of a debug build on a busy CI machine.
 const START_TIMEOUT: Duration = Duration::from_secs(30);
@@ -32,9 +32,9 @@ fn app() -> Command {
         .env("QT_QPA_PLATFORM", "offscreen")
         .env("QT_FORCE_STDERR_LOGGING", "1")
         .env_remove("QT_LOGGING_RULES")
-        .env_remove("MY_MAIL_THEME")
+        .env_remove("ASYA_MAIL_THEME")
         .env("DBUS_SESSION_BUS_ADDRESS", NO_BUS)
-        .env("MY_MAIL_DEBUG", "1");
+        .env("ASYA_MAIL_DEBUG", "1");
     in_test_folder(&mut command);
     command
 }
@@ -63,7 +63,7 @@ fn in_test_folder(command: &mut Command) {
 }
 
 /// A session bus address with nothing behind it.
-const NO_BUS: &str = "unix:path=/nonexistent/my-mail-test-bus";
+const NO_BUS: &str = "unix:path=/nonexistent/asya-mail-test-bus";
 
 /// A running application whose standard error is read line by line on a thread.
 struct Running {
@@ -280,7 +280,7 @@ fn a_crash_is_noted_and_the_next_start_reads_it() {
         .get_envs()
         .find_map(|(name, value)| (name == "XDG_STATE_HOME").then_some(value?))
         .expect("the test's own state folder");
-    let crash = std::path::Path::new(state).join("my-mail").join("crash");
+    let crash = std::path::Path::new(state).join("asya-mail").join("crash");
     let _ = std::fs::remove_file(&crash);
     // No core dump of a crash that is meant.
     let mut limited = Command::new("prlimit");
@@ -384,7 +384,7 @@ fn help_prints_the_usage() {
     let output = app().arg("--help").output().expect("runs");
     assert!(output.status.success());
     let text = String::from_utf8_lossy(&output.stdout);
-    assert!(text.starts_with("Usage: my-mail [OPTIONS]"), "{text}");
+    assert!(text.starts_with("Usage: asya-mail [OPTIONS]"), "{text}");
     assert!(text.contains("--theme <system|light|dark>"));
 }
 
@@ -394,14 +394,17 @@ fn an_unknown_theme_is_a_usage_error() {
     assert_eq!(output.status.code(), Some(64));
     let text = String::from_utf8_lossy(&output.stderr);
     assert!(text.contains("--theme: unknown theme \"sepia\""), "{text}");
-    assert!(text.contains("my-mail --help"), "{text}");
+    assert!(text.contains("asya-mail --help"), "{text}");
 }
 
 #[test]
 fn an_unknown_theme_in_the_environment_is_a_usage_error() {
-    let output = app().env("MY_MAIL_THEME", "sepia").output().expect("runs");
+    let output = app()
+        .env("ASYA_MAIL_THEME", "sepia")
+        .output()
+        .expect("runs");
     assert_eq!(output.status.code(), Some(64));
-    assert!(String::from_utf8_lossy(&output.stderr).contains("MY_MAIL_THEME: unknown theme"));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("ASYA_MAIL_THEME: unknown theme"));
 }
 
 #[test]
@@ -410,7 +413,7 @@ fn the_log_line_filter_tells_ours_from_qt() {
         "2026-12-15T08:07:34.575995Z  INFO window created version=\"1.0.0\""
     ));
     assert!(!is_our_log_line(
-        "qrc:/qt/qml/MyMail/qml/Main.qml:12: TypeError: x is undefined"
+        "qrc:/qt/qml/AsyaMail/qml/Main.qml:12: TypeError: x is undefined"
     ));
     assert!(!is_our_log_line(
         "QQmlApplicationEngine failed to load component"
@@ -428,14 +431,14 @@ fn short_options_work_like_long_ones() {
     );
     let help = app().arg("-h").output().expect("runs");
     assert!(help.status.success());
-    assert!(String::from_utf8_lossy(&help.stdout).starts_with("Usage: my-mail [OPTIONS]"));
+    assert!(String::from_utf8_lossy(&help.stdout).starts_with("Usage: asya-mail [OPTIONS]"));
 }
 
 #[test]
 fn help_wins_over_a_malformed_theme() {
     let output = app().args(["--theme", "--help"]).output().expect("runs");
     assert!(output.status.success(), "{output:?}");
-    assert!(String::from_utf8_lossy(&output.stdout).starts_with("Usage: my-mail"));
+    assert!(String::from_utf8_lossy(&output.stdout).starts_with("Usage: asya-mail"));
 }
 
 #[test]
@@ -473,8 +476,8 @@ fn a_core_that_cannot_start_is_reported_and_the_exit_status_says_so() {
         .arg("--")
         .arg(BINARY)
         .env("QT_QPA_PLATFORM", "offscreen")
-        .env_remove("MY_MAIL_THEME")
-        .env_remove("MY_MAIL_DEBUG")
+        .env_remove("ASYA_MAIL_THEME")
+        .env_remove("ASYA_MAIL_DEBUG")
         .output()
         .expect("prlimit runs the application");
     let text = String::from_utf8_lossy(&output.stderr);
@@ -506,13 +509,13 @@ fn an_unusable_picture_server_stops_the_app() {
         format!("example.com@127.0.0.1:1@{here}"),
     ] {
         let output = app()
-            .env(my_mail::TEST_PICTURES_VAR, &bad)
+            .env(asya_mail::TEST_PICTURES_VAR, &bad)
             .output()
             .expect("the application runs");
         let text = String::from_utf8_lossy(&output.stderr);
         assert_eq!(output.status.code(), Some(1), "{bad:?}: {text}");
         assert!(
-            text.contains("MY_MAIL_TEST_PICTURE_SERVER names no usable server"),
+            text.contains("ASYA_MAIL_TEST_PICTURE_SERVER names no usable server"),
             "{bad:?}: {text}"
         );
         assert!(!text.contains("core started"), "nothing starts: {text}");
@@ -537,8 +540,8 @@ fn unusable_test_servers_stop_the_app() {
         format!("nowhere 443:2 {here}"),
         format!("192.0.2.1:53 443:2 {here}"),
     ];
-    let google = google.map(|bad| (my_mail::TEST_GOOGLE_VAR, bad));
-    let dav = dav.map(|bad| (my_mail::TEST_DAV_VAR, bad));
+    let google = google.map(|bad| (asya_mail::TEST_GOOGLE_VAR, bad));
+    let dav = dav.map(|bad| (asya_mail::TEST_DAV_VAR, bad));
     for (name, bad) in google.into_iter().chain(dav) {
         let output = app()
             .env(name, &bad)
@@ -546,7 +549,7 @@ fn unusable_test_servers_stop_the_app() {
             .expect("the application runs");
         let text = String::from_utf8_lossy(&output.stderr);
         assert_eq!(output.status.code(), Some(1), "{bad:?}: {text}");
-        assert!(text.contains("MY_MAIL_TEST_GOOGLE"), "{bad:?}: {text}");
+        assert!(text.contains("ASYA_MAIL_TEST_GOOGLE"), "{bad:?}: {text}");
         assert!(!text.contains("core started"), "nothing starts: {text}");
     }
 }
@@ -557,13 +560,13 @@ fn unusable_test_servers_stop_the_app() {
 fn an_unusable_test_platform_stops_the_app() {
     for bad in ["", "not an address", "http://example.com/"] {
         let output = app()
-            .env(my_mail::TEST_PLATFORM_VAR, bad)
+            .env(asya_mail::TEST_PLATFORM_VAR, bad)
             .output()
             .expect("the application runs");
         let text = String::from_utf8_lossy(&output.stderr);
         assert_eq!(output.status.code(), Some(1), "{bad:?}: {text}");
         assert!(
-            text.contains("MY_MAIL_TEST_IDENTITY_PLATFORM is not a usable address"),
+            text.contains("ASYA_MAIL_TEST_IDENTITY_PLATFORM is not a usable address"),
             "{bad:?}: {text}"
         );
         assert!(!text.contains("window created"), "{bad:?}: {text}");
@@ -576,8 +579,8 @@ fn without_debug_only_information_is_logged() {
     for debug in [None, Some("0"), Some("yes")] {
         let mut command = app();
         match debug {
-            Some(value) => command.env("MY_MAIL_DEBUG", value),
-            None => command.env_remove("MY_MAIL_DEBUG"),
+            Some(value) => command.env("ASYA_MAIL_DEBUG", value),
+            None => command.env_remove("ASYA_MAIL_DEBUG"),
         };
         let mut app = Running::spawn(command, &[]);
         app.wait_for("window created", START_TIMEOUT);
@@ -585,11 +588,14 @@ fn without_debug_only_information_is_logged() {
         app.signal("TERM");
         let (status, lines) = app.finish();
         let log = lines.join("\n");
-        assert!(status.success(), "MY_MAIL_DEBUG={debug:?}: {status}\n{log}");
+        assert!(
+            status.success(),
+            "ASYA_MAIL_DEBUG={debug:?}: {status}\n{log}"
+        );
         assert!(log.contains("closed cleanly"), "{log}");
         assert!(
             !lines.iter().any(|line| line.contains(" DEBUG ")),
-            "MY_MAIL_DEBUG={debug:?} logged debug lines:\n{log}"
+            "ASYA_MAIL_DEBUG={debug:?} logged debug lines:\n{log}"
         );
     }
 }

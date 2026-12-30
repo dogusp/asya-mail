@@ -7,8 +7,8 @@
 //! shows another address, or somebody else as the actual sender. The worst a spoofed message can win
 //! is that its pictures load: it learns that and when it was read.
 
-use my_mail_model::{EmailAddress, FolderRole, Mailbox, address_key};
-use my_mail_store::MessageToRead;
+use asya_mail_model::{EmailAddress, FolderRole, Mailbox, address_key};
+use asya_mail_store::MessageToRead;
 
 use super::from_file::is_from_file;
 
@@ -48,7 +48,7 @@ pub(super) fn can_be_trusted(read: &MessageToRead) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{ClaimedAddress, DisplayName};
+    use asya_mail_model::{ClaimedAddress, DisplayName};
 
     use super::*;
 

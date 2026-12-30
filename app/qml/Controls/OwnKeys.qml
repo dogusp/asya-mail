@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The keys a Mac has beside those every system has (DESIGN §4.7), for the places that handle keys themselves: its keyboards
 // have no Menu key, and the key named "delete" there is what Qt calls Backspace. Elsewhere all of it is false.

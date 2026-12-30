@@ -19,11 +19,11 @@ use std::fmt::Write as _;
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Duration;
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, CredentialUnavailable, Credentials, FolderRef, Greeted, ImapClient, ImapError,
     ImapServer, MailboxName, Pipes, Security, Uid, UidSet, UidValidity,
 };
-use my_mail_net::{Credential, Host, SecureStream, TlsClient};
+use asya_mail_net::{Credential, Host, SecureStream, TlsClient};
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::sync::Notify;
 

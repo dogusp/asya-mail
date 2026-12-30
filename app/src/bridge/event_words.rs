@@ -59,7 +59,7 @@ pub mod qobject {
         #[qsignal]
         fn mention_found(self: Pin<&mut EventWords>, words: QString);
 
-        /// Never: my-mail puts no pictures into an event.
+        /// Never: Asya Mail puts no pictures into an event.
         #[qsignal]
         fn picture_ready(self: Pin<&mut EventWords>, name: QString, bytes: QByteArray, place: bool);
 

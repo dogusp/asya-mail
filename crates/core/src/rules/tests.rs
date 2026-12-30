@@ -3,19 +3,19 @@
 use std::sync::{Arc, Mutex};
 use std::time::SystemTime;
 
-use my_mail_auth::AccessToken;
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::{GmailConfig, QuotaBudget};
-use my_mail_graph::{AccessTokens, GraphConfig, TokenUnavailable};
-use my_mail_model::{
+use asya_mail_auth::AccessToken;
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::{GmailConfig, QuotaBudget};
+use asya_mail_graph::{AccessTokens, GraphConfig, TokenUnavailable};
+use asya_mail_model::{
     AccountId, AppRegistration, Capabilities, ConfirmedFolders, DavServers, DeltaCursor,
     DisplayName, Encryption, FolderId, FolderName, FolderRole, Identity, MailAccess, MailAction,
     MailServer, MailServers, MessageId, NewAccess, NewAccount, Origin, Permissions, RemoteMessage,
     Rule, RuleAction, RuleFolder, RuleId, RuleLock, RuleTest, Subject, Timestamp,
 };
-use my_mail_provider::RulesAt;
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{BodyKind, KeptBody, RuleProblem};
+use asya_mail_provider::RulesAt;
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{BodyKind, KeptBody, RuleProblem};
 use serde_json::{Value, json};
 use tokio::task::JoinHandle;
 use wiremock::{Mock, MockServer, Request, Respond, ResponseTemplate, matchers};
@@ -481,7 +481,7 @@ impl Bench {
         rules.iter().map(|rule| rule.problem).collect()
     }
 
-    /// Does this to the database, beside my-mail.
+    /// Does this to the database, beside Asya Mail.
     fn execute(&self, sql: &str) {
         let file = self.dir.path().join("data").join("mail.db");
         let database = rusqlite::Connection::open(file).unwrap();
@@ -661,7 +661,7 @@ async fn an_answer_that_is_lost_makes_no_second_rule() {
         .put("Twin", "booking", &json!({"moveToFolder": "travel"}));
     bench.open();
     bench.settled().await;
-    // It is made, and nobody hears of it; then my-mail is closed.
+    // It is made, and nobody hears of it; then Asya Mail is closed.
     bench
         .microsoft
         .fail("POST", 503, "ErrorServerBusy", 9, true);
@@ -885,7 +885,7 @@ async fn what_was_changed_in_outlook_meanwhile_is_not_deleted() {
     }
 }
 
-/// Something else is sent before Undo is over, and my-mail is closed and opened again: the deletion is sent all the same.
+/// Something else is sent before Undo is over, and Asya Mail is closed and opened again: the deletion is sent all the same.
 #[tokio::test]
 async fn a_deletion_is_not_forgotten() {
     let mut bench = Bench::at_microsoft().await;
@@ -1078,7 +1078,7 @@ async fn a_rule_made_elsewhere_that_forwards_is_only_shown() {
     assert!(there["isEnabled"] == false && there["actions"] == forward);
 }
 
-/// Whatever a rule of my-mail does, Microsoft is never asked to send mail on or to delete it for good.
+/// Whatever a rule of Asya Mail does, Microsoft is never asked to send mail on or to delete it for good.
 #[tokio::test]
 async fn no_rule_made_here_forwards() {
     let mut bench = Bench::at_microsoft().await;
@@ -1086,7 +1086,7 @@ async fn no_rule_made_here_forwards() {
     rule.actions.extend([
         RuleAction::CopyTo(bench.folder()),
         RuleAction::MarkRead,
-        RuleAction::SetImportance(my_mail_model::Importance::High),
+        RuleAction::SetImportance(asya_mail_model::Importance::High),
         RuleAction::Categorise(vec!["Trips".to_owned()]),
     ]);
     for action in &rule.actions {
@@ -1250,7 +1250,7 @@ async fn new_mail_is_sorted_here_once() {
     bench.all_sorted().await;
     assert_eq!(bench.folder_of(other).await, bench.inbox);
     assert_eq!(bench.folder_of(old).await, bench.inbox);
-    // What came while my-mail was closed is sorted at the next start.
+    // What came while Asya Mail was closed is sorted at the next start.
     bench.stop().await;
     let late = bench.arrives("late", "Booking again").await;
     bench.start();
@@ -1266,7 +1266,7 @@ async fn new_mail_is_sorted_here_once() {
     assert_eq!(bench.folder_of(off).await, bench.inbox);
 }
 
-/// Two rules delete mail: one looks for somebody in a way that fits nobody, the other for a size no message has. Both came from another my-mail or
+/// Two rules delete mail: one looks for somebody in a way that fits nobody, the other for a size no message has. Both came from another Asya Mail or
 /// were made elsewhere, so the editor would not have taken them.
 #[tokio::test]
 async fn a_rule_that_never_acted_is_saved_and_does_not_begin_to() {
@@ -1304,7 +1304,7 @@ async fn a_rule_that_never_acted_is_saved_and_does_not_begin_to() {
         // With a change it has to be right.
         rule.one_is_enough = true;
         bench.save(bench.seen(id).await, rule.clone(), false);
-        let mistakes = vec![RuleMistake::CannotMatch(my_mail_model::RuleLine::Test(0))];
+        let mistakes = vec![RuleMistake::CannotMatch(asya_mail_model::RuleLine::Test(0))];
         assert_eq!(
             bench.answer().await,
             RulesEvent::NotSaved { account, mistakes }
@@ -1427,7 +1427,7 @@ async fn mail_nobody_can_read_is_not_left_to_the_next_rule() {
     );
 }
 
-/// The disk doesn't take the note, or my-mail ends right before it: then the message isn't sorted either, and both come later.
+/// The disk doesn't take the note, or Asya Mail ends right before it: then the message isn't sorted either, and both come later.
 #[tokio::test]
 async fn a_message_is_not_sorted_without_the_note_that_belongs_to_it() {
     let mut bench = Bench::at_microsoft().await;
@@ -1539,7 +1539,7 @@ async fn what_is_excepted_while_its_text_loads_is_not_deleted() {
         FolderRole::DeletedItems,
     )
     .await;
-    let keep = my_mail_model::CategoryName::new("Keep").unwrap();
+    let keep = asya_mail_model::CategoryName::new("Keep").unwrap();
     let mut gates = bench.rule("Gates", RuleTest::TextHas(vec!["gate".to_owned()]));
     gates.exceptions = vec![RuleTest::InCategory(vec!["Keep".to_owned()])];
     // Microsoft can't flag, so it runs here.
@@ -1566,7 +1566,7 @@ async fn what_is_excepted_while_its_text_loads_is_not_deleted() {
         let add = vec![keep.clone()];
         let remove = Vec::new();
         let action = MailAction::Categories { add, remove };
-        let chosen = my_mail_store::Chosen::Messages(vec![id]);
+        let chosen = asya_mail_store::Chosen::Messages(vec![id]);
         bench.store.act(chosen, action).await.unwrap();
     };
     let one = bench.arrives("one", "a").await;
@@ -1594,9 +1594,9 @@ async fn what_is_excepted_while_its_text_loads_is_not_deleted() {
 async fn a_rule_like_a_message_takes_no_word_of_a_hidden_subject() {
     let mut bench = Bench::new(Server::Other).await;
     let message = bench.arrives("one", "...").await;
-    let note = my_mail_store::OpenedNote {
-        protection: my_mail_model::MessageProtection::Encrypted,
-        subject: Some(my_mail_model::Subject::new("Booking")),
+    let note = asya_mail_store::OpenedNote {
+        protection: asya_mail_model::MessageProtection::Encrypted,
+        subject: Some(asya_mail_model::Subject::new("Booking")),
         hides_subject: true,
         key: None,
     };
@@ -1744,7 +1744,7 @@ async fn a_rule_that_cannot_be_kept_says_why() {
     };
     assert_eq!(checked.runs, None);
     bench.save(None, rule.clone(), false);
-    let mistakes = vec![RuleMistake::Empty(my_mail_model::RuleLine::Test(0))];
+    let mistakes = vec![RuleMistake::Empty(asya_mail_model::RuleLine::Test(0))];
     assert_eq!(
         bench.answer().await,
         RulesEvent::NotSaved { account, mistakes }
@@ -1780,8 +1780,8 @@ async fn a_rule_that_cannot_be_kept_says_why() {
 async fn a_folder_that_is_gone_is_said_and_mail_stays() {
     let mut bench = Bench::new(Server::Other).await;
     bench.saved(bench.rule("Travel", has("booking"))).await;
-    let page = my_mail_store::FolderPage {
-        changes: vec![my_mail_store::FolderChange::Remove(
+    let page = asya_mail_store::FolderPage {
+        changes: vec![asya_mail_store::FolderChange::Remove(
             "travel".parse().unwrap(),
         )],
         cursor: DeltaCursor::Done("folders".parse().unwrap()),
@@ -1874,7 +1874,7 @@ async fn add_other(store: &Store, access: NewAccess) -> AccountId {
         identity,
         address: "ada@example.org".parse().unwrap(),
         display_name: DisplayName::new("Ada Example"),
-        registration: AppRegistration::MyMail,
+        registration: AppRegistration::AsyaMail,
         access,
         capabilities: Some(Capabilities::of(can)),
         permissions: Permissions::default(),
@@ -1964,7 +1964,7 @@ async fn review_a_message_that_changes_while_its_text_loads() {
             FolderRole::DeletedItems,
         )
         .await;
-        let keep = my_mail_model::CategoryName::new("Keep").unwrap();
+        let keep = asya_mail_model::CategoryName::new("Keep").unwrap();
         let mut gates = bench.rule("Gates", RuleTest::TextHas(vec!["gate".to_owned()]));
         gates.exceptions = vec![RuleTest::InCategory(vec!["Keep".to_owned()])];
         gates.actions = vec![RuleAction::Delete, RuleAction::Flag];
@@ -1980,7 +1980,7 @@ async fn review_a_message_that_changes_while_its_text_loads() {
         while bench.microsoft.asked("text one") == 0 {
             tokio::time::sleep(Duration::from_millis(5)).await;
         }
-        let chosen = my_mail_store::Chosen::Messages(vec![one]);
+        let chosen = asya_mail_store::Chosen::Messages(vec![one]);
         let to_travel = MailAction::MoveTo(bench.travel);
         match which {
             0 => {

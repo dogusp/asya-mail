@@ -2,7 +2,7 @@
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use my_mail_model::{FolderId, FolderRole, MessageId, Timestamp};
+use asya_mail_model::{FolderId, FolderRole, MessageId, Timestamp};
 use serde_json::{Value, json};
 use tokio::task::JoinHandle;
 use wiremock::{Mock, MockServer, matchers};
@@ -314,7 +314,7 @@ async fn an_account_that_has_to_sign_in_is_left_alone_until_it_did() {
     .await;
     let id = bench.message("m", 1).await;
     let tokens = bench.mailboxes.borrow()[0].1.clone();
-    tokens.problem(Some(my_mail_graph::TokenProblem::SignInAgain));
+    tokens.problem(Some(asya_mail_graph::TokenProblem::SignInAgain));
     bench.network.send_replace(Connectivity::Online);
     a_while().await;
     // The disk is looked at before each try.

@@ -15,19 +15,19 @@
 //! **Neither of the two is deleted unless the other was just seen at its server**, whatever is stored for the call says: an older
 //! database can have been put back, and then the move ended long ago. An event that is not there any more was deleted by us or by
 //! somebody else, and no server says by whom: what was made is the last there is then, and stays, though nobody is invited to it
-//! any more. And neither is deleted when what was made is not what my-mail made: somebody works with it, and both stay.
+//! any more. And neither is deleted when what was made is not what Asya Mail made: somebody works with it, and both stay.
 
 use std::collections::BTreeSet;
 
-use jiff::tz::TimeZone;
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_model::{
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_model::{
     Answer, AttendeeKind, Description, EventCall, EventField, EventKind, EventNews, EventOutcome,
     EventRecord, EventSeen, EventWish, EventWork, Invitations, Kept, LostAnswer, MoveCall,
     MoveMails, MoveOutcome, MovePlan, MoveStart, Moved, OccurrenceKey, RemoteId, Repeats, Telling,
     TellingChoice, Told, stored,
 };
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::copying::{self, Copy, Target};
@@ -70,9 +70,9 @@ pub(super) struct Look {
     pub(super) off: Vec<OccurrenceKey>,
     /// The names of its files.
     pub(super) files: Vec<String>,
-    /// What my-mail has no word for, by the server's names: of the event and of every occurrence that differs.
+    /// What Asya Mail has no word for, by the server's names: of the event and of every occurrence that differs.
     pub(super) other: Vec<String>,
-    /// What is longer than my-mail reads it: only the beginning comes along.
+    /// What is longer than Asya Mail reads it: only the beginning comes along.
     pub(super) cut: Vec<EventField>,
     /// All of it, as a round would say it.
     pub(super) news: Vec<EventNews>,
@@ -108,7 +108,7 @@ struct Made {
 #[derive(Clone, Serialize, Deserialize)]
 enum ToldThere {
     Nobody,
-    ByServer(Vec<my_mail_model::EmailAddress>),
+    ByServer(Vec<asya_mail_model::EmailAddress>),
     ByMail,
     Unknown,
 }
@@ -387,7 +387,7 @@ impl<M: GraphTokens, G: GoogleTokens> Calendars<M, G> {
         from: &RemoteId,
         to: &RemoteId,
         look: &Look,
-        copied: Option<(Copy, my_mail_model::MoveLosses)>,
+        copied: Option<(Copy, asya_mail_model::MoveLosses)>,
         apart: Vec<(OccurrenceKey, EventWish)>,
     ) -> Result<MoveStart, CalendarError> {
         let (copy, losses) = copied.unzip();
@@ -519,7 +519,7 @@ impl<M: GraphTokens, G: GoogleTokens> Calendars<M, G> {
     }
 
     /// What a call says to this account. The user's yes to a server that can't keep quiet is none to any other server, nor to mails
-    /// of my-mail's own.
+    /// of Asya Mail's own.
     pub(super) async fn settled(&self, telling: Telling) -> Result<Telling, CalendarError> {
         if telling != Telling::ByServerOnly {
             return Ok(telling);

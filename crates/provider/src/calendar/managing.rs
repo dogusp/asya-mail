@@ -1,15 +1,15 @@
 //! The user's own calendars: made, given another name or colour, and deleted.
 //!
-//! What may be done is said beside each calendar: [`CalendarRights::rename`](my_mail_model::CalendarRights::rename),
-//! [`CalendarRights::remove`](my_mail_model::CalendarRights::remove) and
+//! What may be done is said beside each calendar: [`CalendarRights::rename`](asya_mail_model::CalendarRights::rename),
+//! [`CalendarRights::remove`](asya_mail_model::CalendarRights::remove) and
 //! [`CalendarRecord::keeps_colour`]; whether one can be made, by
-//! [`CalendarAbilities::new_calendars`](my_mail_model::CalendarAbilities::new_calendars). It is asked again here, as somebody
+//! [`CalendarAbilities::new_calendars`](asya_mail_model::CalendarAbilities::new_calendars). It is asked again here, as somebody
 //! else's calendar and the account's main one are never touched. **Hiding a calendar is no call**: that is said on this
 //! computer alone, for any calendar.
 
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_model::{
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_model::{
     CalendarCall, CalendarOutcome, CalendarRecord, CalendarWork, NewItemKey, RemoteId, Rgb,
 };
 

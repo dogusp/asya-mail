@@ -3,10 +3,10 @@
 use std::collections::VecDeque;
 use std::time::Duration;
 
+use asya_mail_compose::MailLink;
+use asya_mail_model::{Day, Timestamp};
+use asya_mail_sync::Connectivity;
 use jiff::tz::TimeZone;
-use my_mail_compose::MailLink;
-use my_mail_model::{Day, Timestamp};
-use my_mail_sync::Connectivity;
 use tokio::sync::{mpsc, watch};
 use tokio::task::JoinSet;
 use tokio::time::Instant;
@@ -25,7 +25,7 @@ use crate::reading::is_from_file;
 use crate::status::AccountKinds;
 use crate::{Event, Settings};
 
-/// How long my-mail is used before it asks about mail links.
+/// How long Asya Mail is used before it asks about mail links.
 const FIRST_DAY: Duration = Duration::from_hours(24);
 
 /// The longest one timer runs: the clock can be set meanwhile, and the computer sleeps.
@@ -50,7 +50,7 @@ pub(super) struct Hub {
     ready: bool,
     /// Somebody shows how old this version is.
     tells_age: bool,
-    /// The link my-mail was started with, until the interface is ready.
+    /// The link Asya Mail was started with, until the interface is ready.
     started_with: Option<String>,
     /// What came before the interface was ready.
     early: VecDeque<Arrived>,
@@ -357,9 +357,9 @@ impl Hub {
     /// Opens a link of a mail being written. It may have come with a quote, so only what a link in
     /// a mail may be is opened.
     fn open_link(&self, url: &str, window: ParentWindow) {
-        match my_mail_compose::link_target(url) {
+        match asya_mail_compose::link_target(url) {
             Some(address) if address.starts_with("mailto:") => {
-                match my_mail_compose::MailLink::parse(&address) {
+                match asya_mail_compose::MailLink::parse(&address) {
                     Ok(link) => self.write(link, None),
                     Err(_) => self.emit(AppEvent::LinkFailed),
                 }

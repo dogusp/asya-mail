@@ -79,7 +79,7 @@ pub fn refusal(status: u16, body: &[u8]) {
 /// # Panics
 /// When something is not as it has to be.
 pub fn busy(body: &[u8]) {
-    let people = ["ann@example.org", "ben@example.com"].map(my_mail_ical::Address::mailbox);
+    let people = ["ann@example.org", "ben@example.com"].map(asya_mail_ical::Address::mailbox);
     if let Ok(found) = free_busy::read(body, people.to_vec()) {
         assert!(found.iter().map(|one| &one.who).eq(&people));
     }

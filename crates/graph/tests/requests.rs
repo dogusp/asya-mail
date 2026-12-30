@@ -9,11 +9,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use common::{FakeTokens, client, client_with, fixture, json};
-use my_mail_graph::{
+use asya_mail_graph::{
     DeltaLink, ErrorKind, GraphClient, GraphConfig, GraphEndpoint, GraphError, MessageDelta,
     RetryPolicy, TokenProblem, WellKnownFolder,
 };
+use common::{FakeTokens, client, client_with, fixture, json};
 use url::Url;
 use wiremock::matchers::{header, method, path, query_param};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
@@ -620,7 +620,7 @@ async fn the_mailboxs_addresses_come_from_the_users_profile() {
 /// which asks a real address (one kept for documentation, which nothing answers) and must not live to tell.
 #[tokio::test]
 async fn a_test_that_asks_a_real_server_ends_with_an_error() {
-    const PROBE: &str = "MY_MAIL_GUARD_PROBE";
+    const PROBE: &str = "ASYA_MAIL_GUARD_PROBE";
     if std::env::var_os(PROBE).is_some() {
         let graph = graph_at("https://192.0.2.1/v1.0", Duration::from_secs(5));
         let _ = inbox(&graph).await;
@@ -632,7 +632,7 @@ async fn a_test_that_asks_a_real_server_ends_with_an_error() {
             "a_test_that_asks_a_real_server_ends_with_an_error",
         ])
         .env(PROBE, "1")
-        .env_remove("MY_MAIL_LIVE")
+        .env_remove("ASYA_MAIL_LIVE")
         .output()
         .unwrap();
     let (out, err) = (

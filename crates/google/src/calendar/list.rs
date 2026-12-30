@@ -5,8 +5,8 @@
 
 use std::fmt;
 
-use my_mail_gmail::AccessTokens;
-use my_mail_model::address_key;
+use asya_mail_gmail::AccessTokens;
+use asya_mail_model::address_key;
 use reqwest::Method;
 use serde_json::{Map, Value, json};
 
@@ -191,7 +191,7 @@ impl<T: AccessTokens> CalendarClient<T> {
         &self,
         method: Method,
         more: impl IntoIterator<Item = &'a str>,
-    ) -> my_mail_gmail::service::ServiceRequest {
+    ) -> asya_mail_gmail::service::ServiceRequest {
         let segments = ["users", "me", "calendarList"];
         self.service
             .request(method, segments.into_iter().chain(more))
@@ -258,7 +258,7 @@ impl<T: AccessTokens> CalendarClient<T> {
         match if_there(self.json(request).await) {
             Ok(Some(answer)) => Calendar::read(&answer).map(Some).ok_or(UNREADABLE),
             Ok(None) => Ok(None),
-            Err(error) if error.kind() == my_mail_gmail::ErrorKind::AlreadyExists => {
+            Err(error) if error.kind() == asya_mail_gmail::ErrorKind::AlreadyExists => {
                 self.calendar(id).await
             }
             Err(error) => Err(error),
@@ -338,7 +338,7 @@ impl<T: AccessTokens> CalendarClient<T> {
     /// # Errors
     ///
     /// Any [`GoogleError`]. Google takes no id of ours here: after
-    /// [`ErrorKind::OutcomeUnknown`](my_mail_gmail::ErrorKind::OutcomeUnknown) read the list and look for a
+    /// [`ErrorKind::OutcomeUnknown`](asya_mail_gmail::ErrorKind::OutcomeUnknown) read the list and look for a
     /// calendar of that name that was not there before.
     pub async fn create_calendar(&self, name: &str, zone: &str) -> Result<CalendarId, GoogleError> {
         let zone = text::iana_name(zone).ok_or(GoogleError::InvalidInput("a zone nobody knows"))?;

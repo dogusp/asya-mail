@@ -2,7 +2,7 @@
 //! above it.
 //!
 //! Built only with the `test-endpoints` feature. It keeps calendars, events, people and groups and answers the
-//! calls my-mail makes as Google's documentation describes them, so that a test goes through the real clients and
+//! calls Asya Mail makes as Google's documentation describes them, so that a test goes through the real clients and
 //! real connections. A call it does not know is refused with `501`, and [`FakeGoogle::fail`] makes any call go
 //! wrong. It enforces what Google enforces: tokens, permissions, versions, ids used once, parameters that must
 //! not stand together, fields that must be asked for.
@@ -25,16 +25,16 @@ use std::net::{Ipv4Addr, SocketAddr};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, SystemTime};
 
+use asya_mail_auth::AccessToken;
+pub use asya_mail_gmail::fake::Fault;
+use asya_mail_gmail::{AccessTokens, TokenUnavailable};
+use asya_mail_ical::Window;
 use bytes::Bytes;
 use http_body_util::{BodyExt as _, Full};
 use hyper::server::conn::http1;
 use hyper::service::service_fn;
 use hyper::{HeaderMap, Method, Request, Response, StatusCode};
 use hyper_util::rt::TokioIo;
-use my_mail_auth::AccessToken;
-pub use my_mail_gmail::fake::Fault;
-use my_mail_gmail::{AccessTokens, TokenUnavailable};
-use my_mail_ical::Window;
 use serde_json::{Map, Value, json};
 use tokio::net::TcpListener;
 use tokio::task::JoinHandle;

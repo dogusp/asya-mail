@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent};
+use asya_mail_core::{Command, Event, Zone};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent};
-use my_mail_core::{Command, Event, Zone};
 
 use super::calendar_settings::change;
 use super::calendar_settings_view::CalendarSettingsView;

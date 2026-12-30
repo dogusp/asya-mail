@@ -2,12 +2,12 @@
 
 use std::sync::Arc;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, CategoryName, ClaimedAddress, DeltaCursor, DisplayName, FolderId,
     FolderRole, IdentityKey, Mailbox, MessageId, NewAccount, ObjectId, Preview, RemoteMessage,
     SafeFileName, Subject, Timestamp,
 };
-use my_mail_search::{Calendar, Highlighter, Query, Weekday};
+use asya_mail_search::{Calendar, Highlighter, Query, Weekday};
 
 use super::*;
 use crate::testing::{in_conversation, person, remote_folder, remote_message};
@@ -36,7 +36,7 @@ async fn add_account(store: &Store, number: u8) -> AccountId {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new("User"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap().id
 }
@@ -682,7 +682,7 @@ async fn the_last_searches_are_kept_and_forgotten() {
     assert_eq!(left, [] as [String; 0]);
 }
 
-/// Mail an earlier my-mail stored is indexed after the update.
+/// Mail an earlier Asya Mail stored is indexed after the update.
 #[test]
 fn the_migration_queues_the_mail_that_is_there() {
     use crate::{schema, testing};
@@ -988,7 +988,7 @@ async fn what_was_cut_off_while_words_were_deleted_goes_on() {
     bench.store.keep_opened_texts().await.unwrap();
     bench.open(a, Some(&KEY)).await;
     bench.index().await;
-    // As my-mail was closed after the first step.
+    // As Asya Mail was closed after the first step.
     bench
         .sql("UPDATE opened_text_rule SET state = 'leaving'; DELETE FROM opened_texts;")
         .await;

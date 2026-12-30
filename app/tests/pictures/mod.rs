@@ -1,5 +1,5 @@
 //! A server for remote pictures, on this computer: TLS with a certificate of its own, for one name.
-//! The application asks it, and nothing else, when [`my_mail::TEST_PICTURES_VAR`] names it.
+//! The application asks it, and nothing else, when [`asya_mail::TEST_PICTURES_VAR`] names it.
 
 use std::net::Ipv4Addr;
 use std::path::Path;

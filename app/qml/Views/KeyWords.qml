@@ -1,7 +1,7 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
-// A new passphrase, twice (DESIGN §3.41): for a backup, or for one's own key when my-mail asks for it. What is easy to guess
+// A new passphrase, twice (DESIGN §3.41): for a backup, or for one's own key when Asya Mail asks for it. What is easy to guess
 // is said when the field is left or the button is pressed, never while one types. The button waits until both are the same.
 KeyStep {
     id: step

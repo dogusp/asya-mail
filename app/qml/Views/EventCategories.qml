@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The categories of an event (DESIGN §3.28): a dot and a name each, on a pill.
 Flow {

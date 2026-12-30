@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs cargo for my-mail-seal, the program that signs and encrypts, with everything its build needs:
+# Runs cargo for asya-mail-seal, the program that signs and encrypts, with everything its build needs:
 #
 #   packaging/openssl/helper.sh <folder> build --release    with our own OpenSSL, built there by build.sh
 #   packaging/openssl/helper.sh system test                 with the system's, while developing
@@ -31,4 +31,4 @@ if ! command -v clang >/dev/null; then
 fi
 
 cd "$(dirname "$0")/../.."
-exec cargo "$command" -p my-mail-seal-helper --features program "$@"
+exec cargo "$command" -p asya-mail-seal-helper --features program "$@"

@@ -1,10 +1,10 @@
 //! What every event and every contact goes through before it is brought in, wherever it comes from. See the module above.
 
-use jiff::Timestamp;
-use jiff::tz::TimeZone;
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Budget, Calendar, Contact, Event, Organizer, ScheduleAgent, Series, Trigger,
 };
+use jiff::Timestamp;
+use jiff::tz::TimeZone;
 
 use super::{Item, ItemError, ItemLoss, ItemLossKind};
 
@@ -123,7 +123,7 @@ impl Item {
         }
         let contact = Box::new(all.remove(0));
         let mut losses = Vec::new();
-        let left_out = my_mail_ical::Document::read(text)?.left_out;
+        let left_out = asya_mail_ical::Document::read(text)?.left_out;
         if left_out > 0 {
             losses.push(ItemLoss::new(ItemLossKind::Lines(left_out)));
         }
@@ -136,10 +136,10 @@ impl Item {
 
 /// How many events are written in `text`.
 fn count_events(text: &[u8]) -> Result<usize, ItemError> {
-    let document = my_mail_ical::Document::read(text)?;
+    let document = asya_mail_ical::Document::read(text)?;
     let calendars = document.components.iter();
     let calendars = calendars.filter(|component| component.is("VCALENDAR"));
-    let events = calendars.flat_map(my_mail_ical::Component::components);
+    let events = calendars.flat_map(asya_mail_ical::Component::components);
     Ok(events.filter(|component| component.is("VEVENT")).count())
 }
 
@@ -203,7 +203,7 @@ fn hold(event: &mut Event, now: &Now<'_>, losses: &mut Vec<ItemLoss>) -> Whose {
 fn mails(event: &Event) -> usize {
     let alarms = event.component().components().iter();
     let alarms = alarms.filter(|component| component.is("VALARM"));
-    let is_mail = |alarm: &&my_mail_ical::Component| {
+    let is_mail = |alarm: &&asya_mail_ical::Component| {
         let action = alarm.property("ACTION");
         action.is_some_and(|action| action.value().trim().eq_ignore_ascii_case("EMAIL"))
     };
@@ -224,7 +224,7 @@ fn reminders(series: &Series, now: &Now<'_>) -> Vec<Vec<Trigger>> {
         let shown = event
             .alarms()
             .into_iter()
-            .filter(my_mail_ical::Alarm::is_shown);
+            .filter(asya_mail_ical::Alarm::is_shown);
         let mut triggers: Vec<_> = shown.map(|alarm| alarm.trigger).collect();
         if triggers.is_empty() {
             return triggers;

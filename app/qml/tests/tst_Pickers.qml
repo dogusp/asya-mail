@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The pickers of M4 (DESIGN §3.13): folders, categories and their management, dates and times.

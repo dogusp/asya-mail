@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // "When everybody can" (DESIGN §3.29): the suggested times, and a day with a column for each person, the event's own time as a frame
 // over all of them. A press or a drag there, or the keys, choose another; free time is never coloured. The core (`times`) knows who

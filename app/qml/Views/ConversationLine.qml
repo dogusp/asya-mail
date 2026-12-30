@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What a conversation is, under its subject (DESIGN §3.25): how many messages, how many of them unread and
 // between whom; at the far edge the other order. `text` and `orderText` are the core's.

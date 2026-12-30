@@ -1,9 +1,9 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
-// Settings → Keyboard (DESIGN §3.20): every key my-mail has, from the core's own command list (`shortcuts`,
+// Settings → Keyboard (DESIGN §3.20): every key Asya Mail has, from the core's own command list (`shortcuts`,
 // ARCHITECTURE §9.13), in two columns. Typing finds one by its name, its other words or its keys, in one
 // list. Keys can be read here, not changed.
 SettingsPage {

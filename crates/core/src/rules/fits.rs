@@ -3,11 +3,11 @@
 //! What cannot be told is neither a yes nor a no: when nobody can say whether a rule fits, nothing is done from there on, as that rule might have
 //! kept the message from those after it.
 
-use my_mail_model::{
+use asya_mail_model::{
     MeetingMessage, Rule, RuleAction, RuleFolder, RuleMailKind, RulePerson, RuleTest, RuleToMe,
     rule_address, rule_address_read, rule_text,
 };
-use my_mail_store::RuleMail;
+use asya_mail_store::RuleMail;
 
 /// The text of a message, as far as it is known.
 #[derive(Clone, PartialEq, Eq)]
@@ -43,7 +43,7 @@ struct Named {
 }
 
 impl Named {
-    fn new(one: &my_mail_model::Mailbox) -> Self {
+    fn new(one: &asya_mail_model::Mailbox) -> Self {
         Self {
             name: rule_text(one.name.as_str()),
             address: rule_address(one.address.as_str()),
@@ -132,7 +132,7 @@ impl<'a> Seen<'a> {
         }
     }
 
-    /// `mine`: the user's addresses, by what they are compared by ([`address_key`](my_mail_model::address_key)).
+    /// `mine`: the user's addresses, by what they are compared by ([`address_key`](asya_mail_model::address_key)).
     fn holds(&self, test: &RuleTest, mine: &[String]) -> Holds {
         let or_unknown = |people: &[RulePerson], is_there: bool| {
             if !is_there && people.iter().any(RulePerson::has_exchange_address) {
@@ -183,7 +183,7 @@ impl<'a> Seen<'a> {
     }
 
     fn to_me(&self, how: RuleToMe, mine: &[String]) -> bool {
-        let is_me = |one: &my_mail_model::Mailbox| mine.contains(&one.address.key());
+        let is_me = |one: &asya_mail_model::Mailbox| mine.contains(&one.address.key());
         let to = self.mail.to.iter().any(is_me);
         let cc = self.mail.cc.iter().any(is_me);
         match how {
@@ -274,7 +274,7 @@ pub(super) enum Course {
 pub(super) struct Turn<'a> {
     pub(super) rule: &'a Rule<RuleFolder>,
     /// Mail from before this is not its business.
-    pub(super) since: my_mail_model::Timestamp,
+    pub(super) since: asya_mail_model::Timestamp,
     /// It can do nothing, as its folder is gone: mail that fits it stays in the Inbox.
     pub(super) is_broken: bool,
 }
@@ -326,7 +326,7 @@ pub(super) fn course(rules: &[Turn<'_>], seen: &Seen<'_>, mine: &[String]) -> Co
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{
+    use asya_mail_model::{
         CategoryName, ClaimedAddress, DisplayName, FlagStatus, FolderId, FolderName, Importance,
         Mailbox, MessageId, RulePrivacy, Subject, Timestamp,
     };

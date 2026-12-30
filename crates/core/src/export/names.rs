@@ -4,8 +4,8 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
+use asya_mail_model::{Folder, FolderId, SafeFileName, Timestamp, folder_tree};
 use jiff::tz::TimeZone;
-use my_mail_model::{Folder, FolderId, SafeFileName, Timestamp, folder_tree};
 
 /// A whole path of more than about 260 letters cannot be opened by many programs on Windows; so much is taken at most.
 const PATH: usize = 240;
@@ -153,7 +153,7 @@ pub(super) fn path_length(path: &Path) -> usize {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{AccountId, FolderName, FolderRole};
+    use asya_mail_model::{AccountId, FolderName, FolderRole};
     use proptest::prelude::*;
 
     use super::*;

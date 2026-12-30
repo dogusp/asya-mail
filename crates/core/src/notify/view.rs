@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_model::{AccountId, Day, MailAction, MessageId};
+use asya_mail_model::{AccountId, Day, MailAction, MessageId};
 
 use crate::calendar::Key;
 
@@ -10,7 +10,7 @@ use crate::calendar::Key;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum NotifyCommand {
-    /// my-mail's window came to the front, or no longer is there. Mail that comes into the list
+    /// Asya Mail's window came to the front, or no longer is there. Mail that comes into the list
     /// somebody looks at is not told of.
     WindowActive {
         /// Whether it is the active window.

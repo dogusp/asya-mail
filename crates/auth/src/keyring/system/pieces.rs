@@ -7,7 +7,7 @@
 //! - `1`: it is in pieces of their own, `<name>#<id>.<number>`; how many, the id and the SHA-256 of the whole follow.
 //!
 //! The pieces are written first, under a new id, then the entry that names them, and the old pieces go last. So the entry
-//! always names a whole secret, wherever my-mail ends on the way.
+//! always names a whole secret, wherever Asya Mail ends on the way.
 
 use secrecy::zeroize::Zeroizing;
 use sha2::{Digest as _, Sha256};
@@ -172,7 +172,7 @@ mod tests {
 
     use super::*;
 
-    /// A credential manager that fails, or that my-mail does not live to see, after so many changes.
+    /// A credential manager that fails, or that Asya Mail does not live to see, after so many changes.
     #[derive(Default)]
     struct Manager {
         entries: RefCell<BTreeMap<String, Vec<u8>>>,

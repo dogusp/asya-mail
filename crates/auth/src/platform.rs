@@ -15,7 +15,7 @@ const MICROSOFT: &str = "https://login.microsoftonline.com/";
 /// What Microsoft puts before the name of a permission of Graph when it lists those it granted.
 const GRAPH: &str = "https://graph.microsoft.com/";
 
-/// The scopes my-mail asks every account for; what only some use is added when it is first used
+/// The scopes Asya Mail asks every account for; what only some use is added when it is first used
 /// ([`SignInRequest::with_further`](crate::SignInRequest::with_further)) (`docs/ARCHITECTURE.md` §5). `openid` and `profile` bring the ID
 /// token with `oid`, `tid`, `preferred_username` and `name` (Microsoft: "the profile scope is
 /// required to receive" `oid` and `name`); `offline_access` brings the refresh token. Graph
@@ -256,7 +256,7 @@ mod tests {
     use std::collections::HashMap;
 
     use super::*;
-    use my_mail_model::ClientId;
+    use asya_mail_model::ClientId;
 
     const CLIENT: ClientId =
         ClientId::from_hyphenated("00001111-aaaa-2222-bbbb-3333cccc4444").unwrap();

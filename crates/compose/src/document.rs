@@ -6,7 +6,7 @@
 use std::cell;
 use std::rc::Rc;
 
-use my_mail_sanitize::{BODY_ELEMENT, Shown};
+use asya_mail_sanitize::{BODY_ELEMENT, Shown};
 
 use crate::link::link_target;
 use crate::markup::{Element, Node, NodeId, ROOT, Tree};

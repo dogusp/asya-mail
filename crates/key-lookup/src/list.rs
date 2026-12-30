@@ -3,8 +3,8 @@
 
 use std::collections::HashMap;
 
-use my_mail_seal::facts::{Address, PgpKey};
-use my_mail_seal::pgp::{Fingerprint, PublicKeys};
+use asya_mail_seal::facts::{Address, PgpKey};
+use asya_mail_seal::pgp::{Fingerprint, PublicKeys};
 use serde::{Deserialize, Serialize};
 use url::Url;
 
@@ -79,7 +79,7 @@ impl KeyLookup {
     /// after he chose so:** the key can be seen by everybody then, and never be taken down, only taken back. Names for other
     /// addresses are not sent.
     ///
-    /// `own` is what [`Seals::look_at_own`](my_mail_seal::Seals::look_at_own) says of the key. One that mail cannot be read
+    /// `own` is what [`Seals::look_at_own`](asya_mail_seal::Seals::look_at_own) says of the key. One that mail cannot be read
     /// with here is not sent, unless it was taken back.
     ///
     /// # Errors

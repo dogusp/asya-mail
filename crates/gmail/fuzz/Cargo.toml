@@ -1,4 +1,4 @@
-# Fuzz targets for the parsers of my-mail-gmail that read untrusted input: the answers to a batch, files
+# Fuzz targets for the parsers of asya-mail-gmail that read untrusted input: the answers to a batch, files
 # inside JSON, messages, the history, errors, and what a sign-in gets (cargo-fuzz, libFuzzer). Not a
 # workspace member: fuzzing needs the nightly toolchain, everything else builds on stable.
 #
@@ -7,7 +7,7 @@
 # (run from crates/gmail; see the `testing` skill).
 
 [package]
-name = "my-mail-gmail-fuzz"
+name = "asya-mail-gmail-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -18,7 +18,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-gmail = { path = "..", features = ["fuzzing"] }
+asya-mail-gmail = { path = "..", features = ["fuzzing"] }
 serde_json = "1.0.157"
 
 # Its own workspace, so the main workspace neither builds it nor claims it.

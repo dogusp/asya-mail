@@ -1,5 +1,5 @@
-//! Windows' toasts. The installer writes my-mail's name and icon to the registry under its id; without that Windows shows
-//! none. A click reaches the program that showed the toast as long as it runs; my-mail takes all of them away at its end.
+//! Windows' toasts. The installer writes Asya Mail's name and icon to the registry under its id; without that Windows shows
+//! none. A click reaches the program that showed the toast as long as it runs; Asya Mail takes all of them away at its end.
 
 use std::collections::HashMap;
 
@@ -15,10 +15,10 @@ use windows::core::{HSTRING, IInspectable, Interface as _, Result, h};
 use super::{NotShown, Notification, Reaction};
 
 /// The application's id: the installer registers its name and icon under it.
-const APP_ID: &str = "io.github.dogusp.my-mail";
+const APP_ID: &str = "io.github.dogusp.asya-mail";
 
 /// All of ours are in one group, so that a tag is a key alone.
-const GROUP: &str = "my-mail";
+const GROUP: &str = "asya-mail";
 
 pub(super) struct Center {
     notifier: ToastNotifier,
@@ -76,7 +76,7 @@ impl Center {
             move |_, about| {
                 let name = about.ok()?.cast::<ToastActivatedEventArgs>()?.Arguments()?;
                 let button = (!name.is_empty()).then(|| name.to_string_lossy());
-                // Nobody listens once my-mail ends.
+                // Nobody listens once Asya Mail ends.
                 let _ = told.send(Reaction::Pressed { key, button });
                 Ok(())
             },

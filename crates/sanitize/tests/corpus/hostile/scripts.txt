@@ -96,7 +96,7 @@
 <o:p onclick=alert(1)>x</o:p><v:shape><v:imagedata src="https://example.com/a.png"/></v:shape>
 <slot name=x onslotchange=alert(1)>x</slot><portal src=https://example.com></portal>
 <div><template shadowrootmode=open><script>alert(1)</script><slot></slot></template>x</div>
-<p is=my-mail-x part=my-mail-y slot=z nonce=1 itemprop=x>x</p>
+<p is=asya-mail-x part=asya-mail-y slot=z nonce=1 itemprop=x>x</p>
 <img usemap=#m src=cid:a><map name=m><area shape=rect coords=0,0,9,9 href=javascript:alert(1)></map>
 <plaintext><script>alert(1)</script>
 <xmp><script>alert(1)</script></xmp>

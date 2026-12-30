@@ -1,6 +1,6 @@
-use my_mail_core::keys::{FileTrouble, KeysWork, PersonKey};
+use asya_mail_core::keys::{FileTrouble, KeysWork, PersonKey};
 
-use my_mail_core::protection::Signer;
+use asya_mail_core::protection::Signer;
 
 use super::super::when::tests::{NOW, calendar};
 use super::*;
@@ -637,7 +637,7 @@ fn the_switch_moves_at_once_and_back_when_it_fails() {
     now.people[1].is_always = true;
     hear(&mut view, KeysEvent::People(now));
     assert!(face(&view).always);
-    // Another my-mail switches it off: that counts then.
+    // Another Asya Mail switches it off: that counts then.
     hear(&mut view, KeysEvent::People(page()));
     assert!(!face(&view).always);
 }

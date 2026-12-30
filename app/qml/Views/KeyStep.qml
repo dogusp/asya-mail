@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One step of the dialog for keys (DESIGN §3.41): the title in 18/600, the step's own content, and its buttons at the bottom.
 // What is higher than the dialog scrolls; the buttons stay.

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The cards about the calendar and the contacts beside a mail server (DESIGN §3.35).

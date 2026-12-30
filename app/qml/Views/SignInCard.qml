@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Microsoft's sign-in (DESIGN §3.3): the sign-in states and the card for an organisation that must approve
 // the app first. Before and after it `AddingCard` is shown (see AccountCard). It draws `signIn.state` and reports the user's

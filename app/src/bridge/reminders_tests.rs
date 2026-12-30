@@ -1,7 +1,7 @@
 //! The reminders. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::Place;
-use my_mail_core::calendar::{Key, Look, Shape};
+use asya_mail_core::Place;
+use asya_mail_core::calendar::{Key, Look, Shape};
 
 use super::super::calendar_rows::tests::{all_day, day, timed};
 use super::super::when::tests::{NOW, american, calendar};

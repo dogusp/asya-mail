@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-dav"
+name = "asya-mail-dav"
 description = "Calendars and contacts at servers that speak CalDAV and CardDAV: finding them, what is in them, what changed, and changing them without writing over anybody."
 version.workspace = true
 edition.workspace = true
@@ -21,13 +21,13 @@ jiff = { version = "1.1.1", default-features = false, features = ["std"] }
 # already, MIT or Apache-2.0. Nothing else is made with it.
 md-5 = { version = "0.11.0", default-features = false }
 # Only with `test-endpoints`: the guard that ends a test which would reach a real server.
-my-mail-auth = { workspace = true, optional = true }
+asya-mail-auth = { workspace = true, optional = true }
 # What calendars and contacts say.
-my-mail-ical.workspace = true
+asya-mail-ical.workspace = true
 # Which addresses are on the public internet.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # Host names, passwords and servers' texts as every other crate holds them.
-my-mail-net.workspace = true
+asya-mail-net.workspace = true
 # The registrable domain of a host, as crates/discover.
 psl = "2.1.282"
 # WebDAV's answers, a stranger's XML. As crates/discover: no DTD, no expansion of entities.
@@ -51,18 +51,18 @@ tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws-
 # Tests answer names themselves, trust a certificate of their own and use other ports; brings the
 # fake server (`fake`) for the crates above. Off in every build of the app.
 test-endpoints = [
-    "dep:my-mail-auth",
+    "dep:asya-mail-auth",
     "dep:rcgen",
     "dep:tokio-rustls",
-    "my-mail-auth/test-endpoints",
-    "my-mail-net/test-endpoints",
+    "asya-mail-auth/test-endpoints",
+    "asya-mail-net/test-endpoints",
     "tokio/io-util",
 ]
 # Exposes the readers of untrusted input to the fuzz targets (`fuzz/`). Not for the app.
 fuzzing = []
 
 [dev-dependencies]
-my-mail-dav = { path = ".", features = ["test-endpoints", "fuzzing"] }
+asya-mail-dav = { path = ".", features = ["test-endpoints", "fuzzing"] }
 proptest.workspace = true
 tokio = { workspace = true, features = ["io-util", "macros", "rt-multi-thread", "test-util", "net", "sync"] }
 # To read what is logged.

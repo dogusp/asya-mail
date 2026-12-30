@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // People to choose from (DESIGN §3.38), built from the category picker: "Add people…" of a group, and while writing the people of a
 // group's chip, to see them or to leave somebody out. The core (`picker`) holds the rows, the mark and the words; the focus stays in the

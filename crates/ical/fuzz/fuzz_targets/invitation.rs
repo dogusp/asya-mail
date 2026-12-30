@@ -1,9 +1,9 @@
 #![no_main]
 //! An invitation somebody sent (after a byte 1) to a meeting the calendar has (before it).
 
+use asya_mail_ical::{Address, Answer, Calendar, InMail, Message, Parties, Verdict, zone_named};
 use jiff::Timestamp;
 use libfuzzer_sys::fuzz_target;
-use my_mail_ical::{Address, Answer, Calendar, InMail, Message, Parties, Verdict, zone_named};
 
 fuzz_target!(|bytes: &[u8]| {
     let mut parts = bytes.splitn(2, |byte| *byte == 1);
@@ -22,10 +22,22 @@ fuzz_target!(|bytes: &[u8]| {
     }
     let zone = zone_named("Europe/Berlin").unwrap();
     let from = Address::mailbox("a@example.com");
-    for me in [Address::mailbox("a@example.com"), Address::mailbox("b@example.com")] {
+    for me in [
+        Address::mailbox("a@example.com"),
+        Address::mailbox("b@example.com"),
+    ] {
         let me = [me];
-        let parties = Parties { me: &me, from: &from, zone: &zone };
-        let find = |uid: &str| held.series.iter().find(|series| series.uid() == uid).cloned();
+        let parties = Parties {
+            me: &me,
+            from: &from,
+            zone: &zone,
+        };
+        let find = |uid: &str| {
+            held.series
+                .iter()
+                .find(|series| series.uid() == uid)
+                .cloned()
+        };
         for there in held.series.iter().take(8) {
             let _ = message.unlike(there, &zone).is_any();
             let _ = message.sent_by(&there.clone().into(), &parties);
@@ -48,7 +60,7 @@ fuzz_target!(|bytes: &[u8]| {
             let now = Timestamp::UNIX_EPOCH;
             let sent = series.to_request(now).to_text();
             // What is kept here beside an event, by this program or another one, does not leave.
-            for own in ["X-MY-MAIL", "BEGIN:VALARM", "X-CALENDARSERVER"] {
+            for own in ["X-ASYA-MAIL", "BEGIN:VALARM", "X-CALENDARSERVER"] {
                 assert!(!sent.lines().any(|line| line.starts_with(own)), "{own}");
             }
             for who in &me {
@@ -60,7 +72,11 @@ fuzz_target!(|bytes: &[u8]| {
             let _ = series.to_answer(None, &me[0], Answer::Accepted, "x", now, &zone);
             let mut let_in = series.clone();
             if let_in.let_in(&me, &me[0], "x") {
-                assert!(let_in.to_answer(None, &me[0], Answer::Accepted, "x", now, &zone).is_some());
+                assert!(
+                    let_in
+                        .to_answer(None, &me[0], Answer::Accepted, "x", now, &zone)
+                        .is_some()
+                );
             }
             let _ = series.to_cancellation(None, &[], "x", now, &zone);
         }

@@ -1,5 +1,5 @@
 //! Names on the network: which records a domain has, and which addresses a stranger's name may lead
-//! my-mail to.
+//! Asya Mail to.
 //!
 //! MX and SRV records are asked with `hickory-resolver`, from the name servers the system uses:
 //! `/etc/resolv.conf` on Linux, which Flatpak hands into its sandbox and keeps up to date (with
@@ -20,11 +20,11 @@ use std::net::Ipv4Addr;
 use std::net::SocketAddr;
 use std::time::Duration;
 
+use asya_mail_model::is_public_address;
+use asya_mail_net::Host;
 use hickory_resolver::TokioResolver;
 use hickory_resolver::config::{ResolveHosts, ResolverOpts};
 use hickory_resolver::proto::rr::{Name, RData, RecordType};
-use my_mail_model::is_public_address;
-use my_mail_net::Host;
 use tracing::instrument::WithSubscriber as _;
 use tracing::subscriber::NoSubscriber;
 
@@ -47,7 +47,7 @@ pub(crate) enum Answer<T> {
     Silent,
 }
 
-/// Why a name leads nowhere my-mail goes.
+/// Why a name leads nowhere Asya Mail goes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Unreachable {
     NoAddress,
@@ -107,7 +107,7 @@ impl Net {
             return Dns(Dns::at(test.dns));
         }
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::no_system_dns();
+        asya_mail_auth::guard::no_system_dns();
         // It reads a file, or asks the system.
         let resolver = tokio::task::spawn_blocking(|| {
             tracing::subscriber::with_default(NoSubscriber::default(), || {
@@ -140,7 +140,7 @@ impl Net {
             });
         }
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::local_name(name)?;
+        asya_mail_auth::guard::local_name(name)?;
         let found = tokio::net::lookup_host((name, 0)).await?;
         Ok(found.map(|address| address.ip()).collect())
     }
@@ -196,7 +196,7 @@ impl Net {
     /// The addresses of a host a stranger named, if every one of them is on the public internet. One
     /// private address among public ones is refused with them: which one is used is not decided here.
     /// Whoever connects goes to these addresses and does not ask for the name again. The rule is that
-    /// of [`Reach::Internet`](my_mail_net::Reach::Internet); names without an address are told apart,
+    /// of [`Reach::Internet`](asya_mail_net::Reach::Internet); names without an address are told apart,
     /// and tests answer them.
     pub(crate) async fn public_addresses(&self, host: &Host) -> Result<Vec<IpAddr>, Unreachable> {
         if host.address().is_some() || host.is_local_name() {

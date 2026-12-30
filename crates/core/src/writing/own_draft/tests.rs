@@ -68,7 +68,7 @@ fn what_is_no_note_is_none_and_then_it_counts_as_secret() {
     assert!(kept.is_secret && kept.is_decided);
 }
 
-/// A later my-mail may note more.
+/// A later Asya Mail may note more.
 #[test]
 fn a_note_of_another_version_is_read_as_far_as_it_is_known() {
     use base64::Engine as _;
@@ -89,7 +89,7 @@ fn a_mark_belongs_to_one_message() {
 
 fn pgp(armor: &str) -> Vec<u8> {
     format!(
-        "Message-ID: {ID}\r\nX-My-Mail-Draft:  abc \r\nMIME-Version: 1.0\r\n\
+        "Message-ID: {ID}\r\nX-Asya-Mail-Draft:  abc \r\nMIME-Version: 1.0\r\n\
          Content-Type: multipart/encrypted; protocol=\"application/pgp-encrypted\"; boundary=b\r\n\r\n\
          --b\r\nContent-Type: application/pgp-encrypted\r\n\r\nVersion: 1\r\n\
          --b\r\nContent-Type: application/octet-stream\r\n\r\n{armor}\r\n--b--\r\n"

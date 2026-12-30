@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Move to a calendar…" (DESIGN §3.29, Ctrl+Shift+V): the calendars that can take the chosen event, by account, with a field that
 // finds one, as "Move to…" has for folders. Which there are and what is marked is the core's (`picker`); the focus stays in the field.

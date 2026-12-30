@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::CalendarEvent;
+use asya_mail_core::{Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QStringList, QVariant};
-use my_mail_core::calendar::CalendarEvent;
-use my_mail_core::{Event, Timestamp};
 
 use super::hub;
 use super::small_month_view::{Cell, Face, MonthLogic};

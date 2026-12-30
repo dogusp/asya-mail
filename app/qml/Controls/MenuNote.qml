@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Words at the foot of a menu that say what its lines do (DESIGN §3.13): 12 `muted`, wrapped, under
 // a line of its own. The keys pass over it.

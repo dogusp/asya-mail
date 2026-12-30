@@ -1,13 +1,13 @@
 //! The files of events: at Microsoft they are there before anybody hears of the event, and nothing is attached twice whichever request
 //! fails. The others say that they take none.
 
-use my_mail_model::{
+use asya_mail_model::{
     AttendeeKind, CutStart, EventCall, EventDraft, EventField, EventFile, EventOutcome, EventSaved,
     EventSeen, EventWish, EventWork, FileAt, FilesWish, Invitee, Kept, MAX_EVENT_FILE_BYTES,
     NewEventFile, NewItemKey, OccurrenceKey, RemoteId, SeenFile, Telling, Told,
 };
-use my_mail_provider::calendar::{Attempt, CalendarError, Refusal};
-use my_mail_provider::{DownloadError, ErrorKind};
+use asya_mail_provider::calendar::{Attempt, CalendarError, Refusal};
+use asya_mail_provider::{DownloadError, ErrorKind};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use tempfile::TempDir;
@@ -25,7 +25,7 @@ fn graph(world: &World) -> &FakeGraph {
     fake
 }
 
-/// A copy my-mail made of a file the user chose.
+/// A copy Asya Mail made of a file the user chose.
 fn copy(world: &mut World, dir: &TempDir, name: &str, content: &[u8]) -> NewEventFile {
     let copy = format!("copy-{}", world.copies.len());
     let path = dir.path().join(&copy);
@@ -132,7 +132,7 @@ async fn a_colleagues_calendar_takes_none() {
     let dir = tempfile::tempdir().unwrap();
     let mut world = World::microsoft().await;
     let lena = LENA.parse().unwrap();
-    world.calendar = my_mail_provider::calendar::colleague(&lena).unwrap();
+    world.calendar = asya_mail_provider::calendar::colleague(&lena).unwrap();
     let file = copy(&mut world, &dir, "Plan.pdf", b"plan");
     let made = world
         .create(hour(3, 16, 13), review(vec![file]), Telling::Nobody)

@@ -4,13 +4,13 @@
 
 mod common;
 
-use common::{count, mailbox, with_files};
-use my_mail_gmail::fake::Fault;
-use my_mail_gmail::{
+use asya_mail_gmail::fake::Fault;
+use asya_mail_gmail::{
     ErrorKind, GmailError, LabelColor, LabelEdit, LabelVisibility, ListQuery, MessageId, PartBody,
     SystemLabel, ThreadId,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{count, mailbox, with_files};
 
 fn nobody() -> MessageId {
     MessageId::new("ffffffffffffffff").unwrap()

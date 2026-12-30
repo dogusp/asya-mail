@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use my_mail_net::ServerText;
+use asya_mail_net::ServerText;
 
 use crate::error::BadAnswer;
 

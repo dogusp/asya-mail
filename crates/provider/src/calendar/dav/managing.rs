@@ -1,7 +1,7 @@
 //! The user's own calendars at a `CalDAV` server. A new one has an address of our choosing, so that it is never made twice.
 
-use my_mail_dav::{Collection, DavError, Look};
-use my_mail_model::{CalendarOutcome, RemoteId, Rgb};
+use asya_mail_dav::{Collection, DavError, Look};
+use asya_mail_model::{CalendarOutcome, RemoteId, Rgb};
 
 use super::{CalDav, Listed, Main, calendar};
 use crate::calendar::error::{CalendarError, Refusal};

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Notifications (DESIGN §3.17): the switches and the three levels, applied at once (ARCHITECTURE §9.10).

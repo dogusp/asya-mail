@@ -1,4 +1,4 @@
-//! The settings file, `settings.json` in my-mail's folder for settings, and the task that writes it.
+//! The settings file, `settings.json` in Asya Mail's folder for settings, and the task that writes it.
 //!
 //! It is read once, before the core starts. A change is written a moment later, so dragging a
 //! pane's edge writes once, and at the latest when the core stops. The file is replaced whole (a
@@ -14,16 +14,16 @@ use std::io::{self, Read as _, Write as _};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use my_mail_system::folders;
-use my_mail_system::ours::Kind;
-use my_mail_system::private::{self, Readers};
-use my_mail_system::replace;
+use asya_mail_system::folders;
+use asya_mail_system::ours::Kind;
+use asya_mail_system::private::{self, Readers};
+use asya_mail_system::replace;
 use serde_json::{Map, Value};
 use tokio::sync::{mpsc, oneshot};
 
 use super::values::Settings;
 
-my_mail_system::ours! {
+asya_mail_system::ours! {
     /// What is in it.
     pub(crate) enum InSettings {
         /// The settings.
@@ -41,8 +41,8 @@ const MAX_BYTES: u64 = 1024 * 1024;
 /// How long after a change the file is written; changes meanwhile are written with it.
 const SOON: Duration = Duration::from_millis(500);
 
-/// my-mail's folder for settings, where the system keeps such things ([`folders::settings`]; on Linux
-/// `$XDG_CONFIG_HOME/my-mail`). `None` when the system names no place; the settings then last until the core stops.
+/// Asya Mail's folder for settings, where the system keeps such things ([`folders::settings`]; on Linux
+/// `$XDG_CONFIG_HOME/asya-mail`). `None` when the system names no place; the settings then last until the core stops.
 #[must_use]
 pub fn default_settings_directory() -> Option<PathBuf> {
     folders::settings()
@@ -116,7 +116,7 @@ impl SettingsFile {
             }
             self.spoiled = false;
         }
-        // One my-mail writes at a time, so a fixed name does, and a crash leaves one at most.
+        // One Asya Mail writes at a time, so a fixed name does, and a crash leaves one at most.
         let new = target.with_extension("json.new");
         let mut options = OpenOptions::new();
         options.write(true).create(true).truncate(true);
@@ -238,7 +238,7 @@ mod tests {
     #[test]
     fn no_file_is_the_defaults_and_the_first_change_makes_one() {
         let dir = tempfile::tempdir().unwrap();
-        let config = dir.path().join("config/my-mail");
+        let config = dir.path().join("config/asya-mail");
         let mut file = SettingsFile::open(&config);
         assert_eq!(file.settings(), Settings::default());
         assert!(!config.exists(), "reading makes nothing");

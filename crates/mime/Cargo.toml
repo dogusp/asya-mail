@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-mime"
+name = "asya-mail-mime"
 description = "Reading and writing RFC 5322 and MIME messages, transfer encodings, charsets and mbox files."
 version.workspace = true
 edition.workspace = true
@@ -9,9 +9,9 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # What is written: recipients, message ids, the headers of an answer, drafts.
-my-mail-compose.workspace = true
+asya-mail-compose.workspace = true
 # Files are written as base64.
 base64.workspace = true
 # The random part of message ids and boundaries, from the kernel.
@@ -38,7 +38,7 @@ proptest.workspace = true
 tempfile.workspace = true
 
 # A message of 50 MB read and written, and the hostile shapes, timed
-# (`cargo bench -p my-mail-mime --bench large`), with the standard library only.
+# (`cargo bench -p asya-mail-mime --bench large`), with the standard library only.
 [[bench]]
 name = "large"
 harness = false

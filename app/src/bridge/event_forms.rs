@@ -3,12 +3,12 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent, Wall};
+use asya_mail_core::contacts::ContactsEvent;
+use asya_mail_core::writing::{WritingCommand, WritingEvent};
+use asya_mail_core::{Command, Event, FileChoice, Timestamp, category_colour_id};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent, Wall};
-use my_mail_core::contacts::ContactsEvent;
-use my_mail_core::writing::{WritingCommand, WritingEvent};
-use my_mail_core::{Command, Event, FileChoice, Timestamp, category_colour_id};
 
 use super::acting;
 use super::compose::ask_directory;

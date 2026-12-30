@@ -1,5 +1,5 @@
-use my_mail_model::{AccountKind, CalendarCall, CalendarWork, EmailAddress, IdentityKey, Rgb};
-use my_mail_store::{ItemCall, ItemsAdded, NewItemChange};
+use asya_mail_model::{AccountKind, CalendarCall, CalendarWork, EmailAddress, IdentityKey, Rgb};
+use asya_mail_store::{ItemCall, ItemsAdded, NewItemChange};
 use wiremock::ResponseTemplate;
 
 use super::*;
@@ -95,7 +95,7 @@ impl Bench {
                 key,
                 address(&format!("me{number}@example.com")),
                 DisplayName::new("Test Person"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             )
         };
         let id = self.store.add_account(new).await.unwrap().id;

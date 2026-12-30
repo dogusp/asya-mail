@@ -72,7 +72,7 @@ impl Beside<'_> {
         let work = &work;
         // They show the name of the thread they help.
         let helped = thread::current();
-        let name = helped.name().unwrap_or("my-mail-reading");
+        let name = helped.name().unwrap_or("asya-mail-reading");
         thread::scope(|scope| {
             let mut running = Vec::with_capacity(parts.len());
             for (part, connection) in parts.iter().zip(connections) {

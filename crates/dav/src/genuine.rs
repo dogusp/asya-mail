@@ -1,6 +1,6 @@
 //! Whether an answer is the calendar server's word at all.
 //!
-//! Between my-mail and the server stand proxies, sign-in pages and hotel networks, and they answer too: often with `200`,
+//! Between Asya Mail and the server stand proxies, sign-in pages and hotel networks, and they answer too: often with `200`,
 //! often after a redirect at the very same host. **Here alone it is decided what counts as the server's answer.** What
 //! does not is [`BadAnswer::SomethingElse`](crate::BadAnswer::SomethingElse): nobody knows then what became of a request,
 //! and nothing is taken for saved, deleted, gone or unreadable because of it.
@@ -33,7 +33,7 @@ const CONTENT: [&str; 4] = [
 
 /// Whether `answer` to a request with `method` is the server's. `was_moved`: a redirect led there.
 ///
-/// Every refusal is taken for its word: none of them makes my-mail save, delete or mark anything.
+/// Every refusal is taken for its word: none of them makes Asya Mail save, delete or mark anything.
 pub(crate) fn is_genuine(method: &Method, answer: &Answer, was_moved: bool) -> bool {
     match answer.status {
         404 | 410 => !was_moved,

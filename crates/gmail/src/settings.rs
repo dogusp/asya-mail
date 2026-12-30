@@ -7,7 +7,7 @@
 
 use std::fmt;
 
-use my_mail_model::{EmailAddress, Timestamp};
+use asya_mail_model::{EmailAddress, Timestamp};
 use serde_json::{Value, json};
 
 use crate::client::{Call, GmailClient, Repeat};
@@ -256,7 +256,7 @@ pub struct FilterAction {
     pub add: Vec<LabelId>,
     /// Labels it takes off: Inbox archives, Unread marks as read, Spam keeps it out of there.
     pub remove: Vec<LabelId>,
-    /// Where it forwards to. Only read: forwarding a mailbox elsewhere is not something my-mail
+    /// Where it forwards to. Only read: forwarding a mailbox elsewhere is not something Asya Mail
     /// sets up, and a filter with it is refused.
     pub forward: Option<String>,
 }

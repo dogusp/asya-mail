@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, Chosen, Command, Day, ExportAs, ExportCommand, ExportDialog, ExportEvent, ExportId,
     ExportKind, ExportLoss, ExportLossRow, ExportReason, ExportRow, ExportShelfRow,
     ExportShelfTick, ExportState, ExportThingLossRow, ExportTrouble, ExportWhat, FileChoice,
@@ -432,7 +432,7 @@ impl SavingView {
         &'a self,
         data: &'a MailData,
         calendar: &'a Calendar,
-    ) -> impl Iterator<Item = (Option<my_mail_core::Timestamp>, Row)> + 'a {
+    ) -> impl Iterator<Item = (Option<asya_mail_core::Timestamp>, Row)> + 'a {
         (self.rows.iter()).map(move |row| (row.ended, self.page_row(row, data, calendar)))
     }
 
@@ -861,7 +861,7 @@ fn as_face(step: &ExportAs, ticks: &[ExportShelfTick]) -> Face {
             ExportKind::Eml => 1,
         },
         place: (step.place.as_deref())
-            .map(my_mail_system::folders::spoken)
+            .map(asya_mail_system::folders::spoken)
             .unwrap_or_default(),
         notes: vec![note],
         buttons: vec![

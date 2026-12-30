@@ -7,10 +7,10 @@
 
 use std::sync::Arc;
 
-use my_mail_compose::Recipient;
-use my_mail_meeting_mail::{MeetingMailError, stamp};
-use my_mail_model::{AccountId, DraftId, EmailAddress, MessageId, Timestamp};
-use my_mail_store::{InvitationAnswer, KeptBody, MeetingReply, NewMeetingReply, Store};
+use asya_mail_compose::Recipient;
+use asya_mail_meeting_mail::{MeetingMailError, stamp};
+use asya_mail_model::{AccountId, DraftId, EmailAddress, MessageId, Timestamp};
+use asya_mail_store::{InvitationAnswer, KeptBody, MeetingReply, NewMeetingReply, Store};
 use tokio::sync::{mpsc, oneshot};
 
 use super::calendars::Given;
@@ -454,7 +454,7 @@ async fn queue(
         agreed: given.agreed,
         done,
     };
-    // Both fail only when my-mail ends: then nothing was put there.
+    // Both fail only when Asya Mail ends: then nothing was put there.
     writer
         .send(writing::Input::Meeting(task))
         .map_err(|_| Problem::not_mailed())?;
@@ -492,7 +492,7 @@ mod tests {
             delayed,
         };
         let failed = AnswerProgress::Failed(Problem::not_mailed());
-        let refused = OrderState::Failed(my_mail_compose::FailureReason::Refused);
+        let refused = OrderState::Failed(asya_mail_compose::FailureReason::Refused);
         for (state, expected) in [
             (None, waits(1, true)),
             (Some(OrderState::Held { until: at(9) }), waits(9, false)),

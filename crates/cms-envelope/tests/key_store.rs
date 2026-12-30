@@ -3,11 +3,13 @@
 
 mod common;
 
+use asya_mail_cms_envelope::{
+    Bag, KeyStore, Part, Refused, bags, check_key_file, private_key_kind,
+};
 use common::{
     MARA, bag, certificate_bag, der, file_seal, key_file, key_store, locked_part, old_way, open,
     plain_part, way,
 };
-use my_mail_cms_envelope::{Bag, KeyStore, Part, Refused, bags, check_key_file, private_key_kind};
 use proptest::prelude::*;
 
 /// More rounds than anybody waits for.

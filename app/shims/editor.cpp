@@ -1,4 +1,4 @@
-#include "my-mail/shims/editor.h"
+#include "asya-mail/shims/editor.h"
 
 #include <QtCore/QBuffer>
 #include <QtCore/QHash>
@@ -20,15 +20,17 @@
 #include <memory>
 #include <optional>
 
-namespace mymail {
+namespace asyamail {
 
 namespace {
 
 // The margins `QTextDocument` gives a `<blockquote>`, on both sides; what `Fragment::from_editor`
 // (crates/compose) takes for a quote.
 constexpr int QuoteMargin = 40;
+// How high a picture is in the mail (`Editor::holdInside`).
+constexpr int KeptHeight = QTextFormat::UserProperty + 41;
 
-const QString OwnFormat = QStringLiteral("application/x-my-mail-text");
+const QString OwnFormat = QStringLiteral("application/x-asya-mail-text");
 
 int lastPosition(const QTextDocument* text)
 {
@@ -188,6 +190,13 @@ public:
             setDirection(format, block);
             QTextCursor(block).setBlockFormat(format);
         }
+        for (const auto& [from, to] : runs(cursor, [](const QTextCharFormat& f) { return f.isImageFormat(); })) {
+            for (int at = from; at < to; ++at) {
+                QTextImageFormat picture = formatOf(text, at).toImageFormat();
+                holdInside(picture);
+                range(text, at, at + 1).setCharFormat(picture);
+            }
+        }
         // A link looks as the theme says, not as Qt's HTML reader does.
         for (const auto& [from, to] : runs(cursor, [](const QTextCharFormat& f) { return f.isAnchor(); })) {
             QTextCursor link = range(text, from, to);
@@ -200,6 +209,26 @@ public:
                 part.setCharFormat(format);
             }
         }
+    }
+
+    // A picture is shown no wider than there is room, however wide it is in the mail (a signature written in a wide window, answered with in
+    // a narrow one). With a height of its own Qt would only press it together, so the height is kept aside, for `giveBack`.
+    static void holdInside(QTextImageFormat& picture)
+    {
+        if (picture.hasProperty(QTextFormat::ImageHeight) && picture.width() > 0) {
+            picture.setProperty(KeptHeight, picture.height());
+            picture.clearProperty(QTextFormat::ImageHeight);
+        }
+        picture.setMaximumWidth(QTextLength(QTextLength::PercentageLength, 100));
+    }
+
+    // The picture as the mail has it.
+    static void giveBack(QTextImageFormat& picture)
+    {
+        if (picture.hasProperty(KeptHeight) && !picture.hasProperty(QTextFormat::ImageHeight))
+            picture.setHeight(picture.doubleProperty(KeptHeight));
+        picture.clearProperty(KeptHeight);
+        picture.clearProperty(QTextFormat::ImageMaxWidth);
     }
 
     void setQuoteLevel(QTextBlockFormat& format, int level) const
@@ -417,7 +446,9 @@ void changePicture(QQuickTextDocument* document, int at, const Apply& apply)
     QTextImageFormat format = pictureFormat(editor, at);
     if (!format.isValid())
         return;
+    Editor::giveBack(format);
     apply(*editor, format);
+    Editor::holdInside(format);
     editor->change([&] { range(editor->text, at, at + 1).setCharFormat(format); });
 }
 
@@ -491,6 +522,13 @@ QString textHtml(QQuickTextDocument* document, int start, int end)
             format.setRightMargin(level * QuoteMargin);
             QTextCursor(block).setBlockFormat(format);
         }
+    }
+    for (int at = 0; at < lastPosition(copy.get()); ++at) {
+        QTextImageFormat picture = formatOf(copy.get(), at).toImageFormat();
+        if (!picture.isValid())
+            continue;
+        Editor::giveBack(picture);
+        range(copy.get(), at, at + 1).setCharFormat(picture);
     }
     return copy->toHtml();
 }
@@ -838,6 +876,7 @@ void insertPicture(QQuickTextDocument* document, int position, const QString& na
     const int shown = std::clamp(width, 1, picture.width());
     format.setWidth(shown);
     format.setHeight(std::max(1, picture.height() * shown / picture.width()));
+    Editor::holdInside(format);
     editor->change([&] { range(editor->text, position, position).insertImage(format); });
 }
 
@@ -863,10 +902,12 @@ QList<int> pictureSize(QQuickTextDocument* document, int at)
     if (!format.isValid())
         return {};
     const QImage picture = editor->pictures.value(QUrl(format.name()).toString());
-    const int width = format.width() > 0 ? int(format.width()) : picture.width();
-    const int height = format.height() > 0 ? int(format.height())
-        : picture.width() > 0              ? picture.height() * width / picture.width()
-                                           : 0;
+    // As `Editor::holdInside` shows it.
+    const double room = editor->text->pageSize().width() - 2 * editor->text->documentMargin();
+    const int wished = format.width() > 0 ? int(format.width()) : picture.width();
+    const int width = room > 0 ? std::min(wished, int(room)) : wished;
+    const int height = picture.width() > 0 ? qRound(double(picture.height()) * width / picture.width())
+                                           : int(format.doubleProperty(KeptHeight));
     return { width, height, picture.width(), picture.height() };
 }
 
@@ -992,4 +1033,4 @@ void setClipboard(const QString& html, const QString& text, const QString& own)
     QGuiApplication::clipboard()->setMimeData(data);
 }
 
-} // namespace mymail
+} // namespace asyamail

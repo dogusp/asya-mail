@@ -1,11 +1,11 @@
-//! What reaches a helper through its channel. It comes from my-mail, but a stranger's bytes are in it.
+//! What reaches a helper through its channel. It comes from Asya Mail, but a stranger's bytes are in it.
 #![no_main]
 
 use std::io::{self, Read, Write};
 
+use asya_mail_confine::fuzzing::serve;
+use asya_mail_confine::helper::{Input, Output, Serve};
 use libfuzzer_sys::fuzz_target;
-use my_mail_confine::fuzzing::serve;
-use my_mail_confine::helper::{Input, Output, Serve};
 
 struct Copier {
     copied: usize,
@@ -39,7 +39,7 @@ fuzz_target!(|told: &[u8]| {
     let mut work = Copier { copied: 0 };
     let mut said = Vec::new();
     // Half of them with a hello in front, so that the rest is reached soon.
-    let hello = b"\x01\x1b\0\0\0my-mail\x01\x011\0\0\0\x40\0\0\0\0\0\x10\0\x2c\x01\0\0\0";
+    let hello = b"\x01\x1d\0\0\0asya-mail\x01\x011\0\0\0\x40\0\0\0\0\0\x10\0\0\x2c\x01\0\0\0";
     let told = match told.split_first() {
         Some((1, rest)) => [&hello[..], rest].concat(),
         _ => told.to_vec(),

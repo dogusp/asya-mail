@@ -4,14 +4,14 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::CalendarCommand;
+use asya_mail_core::commands::{CommandId, find};
+use asya_mail_core::{ActionCommand, Command, FolderId, MailAction, MailCommand, SettingChange};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QStringList, QVariant,
     QVector,
 };
-use my_mail_core::calendar::CalendarCommand;
-use my_mail_core::commands::{CommandId, find};
-use my_mail_core::{ActionCommand, Command, FolderId, MailAction, MailCommand, SettingChange};
 
 use super::acting::{self, Choice};
 use super::actions_text::act;

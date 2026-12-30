@@ -3,7 +3,7 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_model::{ContactCard, ContactField, ContactWish, ContactWork};
+use asya_mail_model::{ContactCard, ContactField, ContactWish, ContactWork};
 use proptest::prelude::*;
 
 use super::super::*;

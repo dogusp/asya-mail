@@ -9,12 +9,12 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use common::{FakeTokens, client, fixture, header_values, json, preferences, query};
-use my_mail_graph::{
+use asya_mail_graph::{
     AttachedItem, AttachmentId, AttachmentKind, BodyContent, DownloadError, DownloadProgress,
     ErrorKind, GraphClient, GraphConfig, GraphEndpoint, GraphError, MessageId,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{FakeTokens, client, fixture, header_values, json, preferences, query};
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
 use url::Url;
 use wiremock::matchers::{header, method, path, query_param};

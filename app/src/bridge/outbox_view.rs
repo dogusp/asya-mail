@@ -3,8 +3,8 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::Event;
-use my_mail_core::writing::{
+use asya_mail_core::Event;
+use asya_mail_core::writing::{
     DraftId, FailureReason, OutboxMessage, OutboxState, TypedPassphrase, WritingCommand,
     WritingEvent,
 };
@@ -71,7 +71,7 @@ pub(crate) enum Effect {
     /// It becomes a draft again and opens.
     Edit(DraftId),
     /// The account signs in again.
-    SignIn(my_mail_core::AccountId),
+    SignIn(asya_mail_core::AccountId),
     /// It was deleted; the toast can bring it back.
     Deleted(DraftId),
     /// Our key is to be brought in, or looked at in the settings.
@@ -165,7 +165,7 @@ impl OutboxView {
             message,
             self.data.at_server(message.account).as_ref(),
             account,
-            &Calendar::system(my_mail_core::Timestamp::now()),
+            &Calendar::system(asya_mail_core::Timestamp::now()),
         )
         .title;
         let said = (message.draft, title);
@@ -238,7 +238,7 @@ impl OutboxView {
             message,
             None,
             "",
-            &Calendar::system(my_mail_core::Timestamp::now()),
+            &Calendar::system(asya_mail_core::Timestamp::now()),
         )
         .actions;
         let is_offered = match action {
@@ -371,7 +371,7 @@ impl OutboxView {
     }
 }
 
-/// Whether it can become a draft again. my-mail wrote a mail about a meeting by itself: what it says is what was done in the
+/// Whether it can become a draft again. Asya Mail wrote a mail about a meeting by itself: what it says is what was done in the
 /// calendar, and an answer that says something else is given at the invitation. One that some people have can't be taken back.
 const fn can_edit(message: &OutboxMessage) -> bool {
     !message.is_about_meeting && !matches!(message.state, OutboxState::PartlySent { .. })

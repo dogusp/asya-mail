@@ -7,7 +7,7 @@
 //! - **It needs all of that**: `MOVE`, `UIDPLUS`, and the six folders. The user can hide any of them from IMAP. Then nobody could say where a
 //!   message is, and the account is followed folder by folder, as at any other server. Each round of the folder list decides anew
 //!   ([`SyncScope`]).
-//! - **Our label for snoozed messages is ours only by its token**, which the store has noted since my-mail made it: one of that name that was there
+//! - **Our label for snoozed messages is ours only by its token**, which the store has noted since Asya Mail made it: one of that name that was there
 //!   already is the user's own, and stays a category, whatever it is called.
 //! - **A name that begins with `\` is no label of the user's**: to Gmail it is one of its own (`\Inbox`), whatever was meant.
 //! - **Nothing is said where Gmail does not say the labels**: a message without them is asked for again, never taken for one that has none.
@@ -16,20 +16,20 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Connection, Feature, FolderRef, GmailData, GmailLabel, ImapError, MailboxName,
     Query, Role, ServerFolder, Term, Uid, UidSet,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Capabilities, CategoryColour, CategoryName, FailureReason, FolderName, FolderRole, Place,
     Places, RemoteFolder, SNOOZED, ServerId, SyncScope, Tags,
 };
-use my_mail_store::{
+use asya_mail_store::{
     CategoryResult, CategoryTask, CategoryWork, FolderAtGmail, FolderResult, FolderTask,
     FolderWork, RemoteCategory,
 };
+use base64::Engine as _;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 
 use super::act::{Verdict, verdict};
 use super::gmail_ids::{own_level, what_is};
@@ -39,7 +39,7 @@ use crate::changes::{CategorySent, FolderSent};
 use crate::error::ProviderError;
 use crate::gmail::snoozed_names;
 
-/// The folders my-mail shows, and which place each is; All Mail is none.
+/// The folders Asya Mail shows, and which place each is; All Mail is none.
 const PLACES: [(Role, Option<Place>); 6] = [
     (Role::All, None),
     (Role::Junk, Some(Place::Spam)),
@@ -84,7 +84,7 @@ pub(super) struct Marking {
 pub(super) struct Labelled {
     /// All Mail, Spam and the bin, in this order.
     holders: Vec<Holder>,
-    /// What each folder shows that my-mail keeps.
+    /// What each folder shows that Asya Mail keeps.
     places: HashMap<ServerId, Option<Place>>,
     /// The label of snoozed messages, when there is one.
     snoozed: Option<MailboxName>,
@@ -239,7 +239,7 @@ impl Labelled {
         CategoryName::new(&name.to_text()).filter(|name| !is_gmails && !is_a_system_name(name))
     }
 
-    /// The labels that are this category: one, unless two names differ only in what my-mail does not tell apart.
+    /// The labels that are this category: one, unless two names differ only in what Asya Mail does not tell apart.
     pub(super) fn labels_named(&self, name: &CategoryName) -> Vec<GmailLabel> {
         let is_it = |own: &&MailboxName| {
             let category = self.category(own);
@@ -260,7 +260,7 @@ impl Labelled {
         self.labels_named(name).into_iter().next()
     }
 
-    /// The labels as my-mail's list of categories. Gmail tells their colours to its own pages and its API alone.
+    /// The labels as Asya Mail's list of categories. Gmail tells their colours to its own pages and its API alone.
     fn categories(&self) -> Vec<RemoteCategory> {
         let mut list: Vec<RemoteCategory> = Vec::with_capacity(self.own.len());
         for own in &self.own {
@@ -515,7 +515,7 @@ impl ImapMailbox {
             return Ok(CategorySent::Result(CategoryResult::Gone));
         };
         if let CategoryTask::Recolour(_, colour) = &work.task {
-            // A colour is my-mail's own here.
+            // A colour is Asya Mail's own here.
             return Ok(CategorySent::Result(CategoryResult::Now(RemoteCategory {
                 server_id: id.clone(),
                 name: work.name.clone(),

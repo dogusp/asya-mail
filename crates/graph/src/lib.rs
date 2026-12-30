@@ -1,8 +1,8 @@
-//! Microsoft Graph for my-mail: a mailbox's folders and message lists, kept current by delta
+//! Microsoft Graph for asya-mail: a mailbox's folders and message lists, kept current by delta
 //! queries.
 //!
 //! One [`GraphClient`] per account, cloned where it is needed. It takes its access tokens from an
-//! [`AccessTokens`] source (auth's [`Session`](my_mail_auth::Session), or the core's token
+//! [`AccessTokens`] source (auth's [`Session`](asya_mail_auth::Session), or the core's token
 //! service) and follows auth's contract when Graph refuses one: reject it, take a new one, send
 //! once more, report a second refusal.
 //!
@@ -50,14 +50,14 @@
 //!
 //! The records ([`FolderRecord`], [`MessageRecord`]) are this crate's own: what Graph said,
 //! cleaned. Nothing in them has been checked against the store; the sync engine maps them onto
-//! my-mail-model's types. Text from a message is untrusted: it is cut to length and stripped of
+//! asya-mail-model's types. Text from a message is untrusted: it is cut to length and stripped of
 //! control and bidirectional characters here, an address holding a control or invisible
 //! character is dropped, and `Debug` never prints a subject, a name or an address.
 //!
 //! ```no_run
-//! use my_mail_graph::{AccessTokens, GraphClient, GraphConfig, MessageDelta, MessageWindow, PageNext, WellKnownFolder};
+//! use asya_mail_graph::{AccessTokens, GraphClient, GraphConfig, MessageDelta, MessageWindow, PageNext, WellKnownFolder};
 //!
-//! # async fn example(tokens: impl AccessTokens) -> Result<(), my_mail_graph::GraphError> {
+//! # async fn example(tokens: impl AccessTokens) -> Result<(), asya_mail_graph::GraphError> {
 //! let graph = GraphClient::new(GraphConfig::default(), tokens)?;
 //! let folders = graph.folder_round(None).await?;
 //! let known = graph.well_known_folders(&WellKnownFolder::FOLDER_PANE).await?;
@@ -123,6 +123,8 @@ pub use actions::{
     ActionOutcome, ActionReport, Destination, FlagChange, MarkedRead, MessageAction,
 };
 pub use agenda::{AgendaItem, Invited, MAX_INVITED};
+pub use asya_mail_model::{iana_zone, windows_zone};
+pub use asya_mail_web::RetryPolicy;
 pub use attachments::{
     AttachedItem, AttachedMessage, Attachment, AttachmentId, AttachmentKind, DownloadError,
     DownloadProgress,
@@ -170,8 +172,6 @@ pub use messages::{
     ConversationId, FlagStatus, Importance, Inference, ItemKind, Mailbox, MessageChange,
     MessageField, MessageFields, MessageId, MessageRecord,
 };
-pub use my_mail_model::{iana_zone, windows_zone};
-pub use my_mail_web::RetryPolicy;
 pub use organise::{Category, CategoryColor, CategoryId, SenderInference, SenderInferenceId};
 pub use recurrence::{
     CalendarDate, Recurrence, RecurrenceEnd, RecurrencePattern, WeekOfMonth, Weekday,

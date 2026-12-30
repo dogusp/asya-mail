@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Under a conversation, once, when some of it is not on this computer and there is no connection
 // (DESIGN §3.25): "12 of them aren't on this computer yet. They load when you're back online."

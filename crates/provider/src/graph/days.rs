@@ -6,11 +6,11 @@
 //! for the UTC midnights some of Microsoft's own clients write, in every zone within twelve hours
 //! of UTC.
 
+use asya_mail_graph::WallTime;
+use asya_mail_model::{Day, FlagDates, Timestamp};
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp as Instant};
-use my_mail_graph::WallTime;
-use my_mail_model::{Day, FlagDates, Timestamp};
 
 /// The start of `day` in `zone`, for the server.
 pub(super) fn to_server(day: Day, zone: &TimeZone) -> Option<WallTime> {

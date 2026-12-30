@@ -71,7 +71,7 @@ fn a_day_that_google_took_out_is_not_in_the_calendar() {
 
     let mut there = known(&series);
     let id = "20261218T130000Z"
-        .parse::<my_mail_model::OccurrenceKey>()
+        .parse::<asya_mail_model::OccurrenceKey>()
         .unwrap();
     let id = id.to_string().parse().unwrap();
     assert!(there.series.leave_out(id, &TimeZone::UTC));

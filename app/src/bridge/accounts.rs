@@ -11,9 +11,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{AccountAction, AccountId, AccountSummary, Command, Event};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant};
-use my_mail_core::{AccountAction, AccountId, AccountSummary, Command, Event};
 
 use super::accounts_view::{Answered, Moves, Removal, Row, Step, apply, move_row, moved, plan};
 use super::hub;

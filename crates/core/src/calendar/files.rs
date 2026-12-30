@@ -2,7 +2,7 @@
 //! sent.
 //!
 //! What the user attaches is **copied at once**, beside the database: what they chose can be moved or changed before the event goes out. Until
-//! the copy is there the event is not sent. A copy that was cut off, by the end of my-mail for one, is not begun again by itself: only the name
+//! the copy is there the event is not sent. A copy that was cut off, by the end of Asya Mail for one, is not begun again by itself: only the name
 //! of the file is kept, and the user is told.
 
 use std::fmt;
@@ -10,7 +10,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 
-use my_mail_model::{EventFile, FileAt, FilesWish, NewEventFile, RemoteId, SafeFileName, SeenFile};
+use asya_mail_model::{
+    EventFile, FileAt, FilesWish, NewEventFile, RemoteId, SafeFileName, SeenFile,
+};
 use serde::{Deserialize, Serialize};
 
 use crate::ParentWindow;
@@ -19,7 +21,7 @@ use crate::writing::{FileFault, FileProgress};
 /// A file in the form of an event. `Debug` does not show its name.
 #[derive(Clone, PartialEq, Eq)]
 pub struct FormFile {
-    /// Its number, for [`FormAct::Detach`](super::FormAct::Detach). No other file has it as long as my-mail runs.
+    /// Its number, for [`FormAct::Detach`](super::FormAct::Detach). No other file has it as long as Asya Mail runs.
     pub id: i64,
     /// Its name.
     pub name: SafeFileName,
@@ -167,7 +169,7 @@ pub(super) struct ToCopy {
     pub(super) goes_on: Arc<AtomicBool>,
 }
 
-/// A number no other file had since my-mail was started: an answer about one that is gone meets no other.
+/// A number no other file had since Asya Mail was started: an answer about one that is gone meets no other.
 fn number() -> i64 {
     static NEXT: AtomicI64 = AtomicI64::new(1);
     NEXT.fetch_add(1, Ordering::Relaxed)
@@ -400,7 +402,7 @@ impl Tray {
         })
     }
 
-    /// my-mail has copies for it.
+    /// Asya Mail has copies for it.
     pub(super) fn has_copies(&self) -> bool {
         self.rows.iter().any(|row| matches!(row.is, Is::Copied(_)))
     }
@@ -445,7 +447,7 @@ mod tests {
         assert!(tray.work().is_empty() && tray.work().wish().is_none());
         let plan = tray.chooses("/home/lena/plan.pdf".into());
         assert!(tray.is_coming() && !tray.lacks_one() && !tray.has_copies());
-        // Something was done already: were my-mail to end now, it is told.
+        // Something was done already: were Asya Mail to end now, it is told.
         assert_eq!(tray.work().unfinished, ["plan.pdf"]);
         assert!(tray.stands(plan.id, Some(10), FileProgress::Uploading { sent: 4 }));
         let shown = &tray.shown()[0];

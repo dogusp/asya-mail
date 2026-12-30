@@ -6,12 +6,12 @@
 //! - The main folder has no id as long as nobody is in it, so it has a name of ours.
 //! - Graph deletes whatever is there; what somebody else changed is looked for before.
 
-use my_mail_graph::{
+use asya_mail_graph::{
     AccessTokens, CalendarDate, ContactCard as Card, ContactChange, ContactField as Field,
     ContactFolderId, ContactId, ContactLimits, ContactOutcome as Outcome, ContactPlace,
     ContactRecord as Record, DeltaLink, GraphClient, Mailbox, PostalAddress, TransactionId,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountKind, Birthday, ContactAbilities, ContactCall, ContactCard, ContactChat, ContactDay,
     ContactEmail, ContactField, ContactGroups, ContactLabel, ContactNews, ContactOutcome,
     ContactPage, ContactPhone, ContactPlaceRecord, ContactPostal, ContactRecord, ContactRights,
@@ -41,7 +41,7 @@ pub(super) const fn abilities(account: AccountKind) -> ContactAbilities {
         directory: matches!(account, AccountKind::WorkOrSchool),
         kinds_of_email: false,
         birthday_without_year: false,
-        limits: Some(my_mail_model::ContactLimits {
+        limits: Some(asya_mail_model::ContactLimits {
             emails: LIMITS.emails,
             chats: LIMITS.chat_addresses,
             work_phones: LIMITS.business_phones,
@@ -612,7 +612,7 @@ impl<M: AccessTokens> Microsoft<M> {
         };
         let mut is_full = link.is_none();
         let round = match self.client.contact_round(&folder, link.as_ref()).await {
-            Err(error) if !is_full && error.kind() == my_mail_graph::ErrorKind::DeltaExpired => {
+            Err(error) if !is_full && error.kind() == asya_mail_graph::ErrorKind::DeltaExpired => {
                 is_full = true;
                 self.client.contact_round(&folder, None).await?
             }
@@ -835,7 +835,7 @@ impl<M: AccessTokens> Microsoft<M> {
                     }
                     // It is asked for again: whoever was there already is found so, and nothing is said to be done that is not.
                     Outcome::ChangedElsewhere { .. } => {
-                        return Err(my_mail_graph::GraphError::CheckAgain.into());
+                        return Err(asya_mail_graph::GraphError::CheckAgain.into());
                     }
                     Outcome::Gone => saved.missing.push(member.id.clone()),
                 }

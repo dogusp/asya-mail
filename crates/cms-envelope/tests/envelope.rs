@@ -3,11 +3,11 @@
 
 mod common;
 
+use asya_mail_cms_envelope::{Cipher, Envelope, KeyHeader, Owner, Refused, Way, wrapped_key};
 use common::{
     AUTHENTICATED, CONTENT, DATA, ENVELOPED, Form, MARA, OSKAR, Person, SIGNED, cbc, curve, der,
     enveloped, gcm, message, open, point, rsa,
 };
-use my_mail_cms_envelope::{Cipher, Envelope, KeyHeader, Owner, Refused, Way, wrapped_key};
 use proptest::prelude::*;
 
 const FORMS: [Form; 2] = [Form::Whole, Form::Streamed];
@@ -416,7 +416,7 @@ fn something_encrypted_that_is_no_mail_is_refused() {
 
 #[test]
 fn the_purposes_of_a_certificate_are_read_or_refused() {
-    use my_mail_cms_envelope::Purposes;
+    use asya_mail_cms_envelope::Purposes;
     assert!(Purposes::of_certificate(b"rubbish").is_err());
     let read = |bits: &[u8]| {
         let certificate = MARA.with_usage(bits);
@@ -440,7 +440,7 @@ fn the_purposes_of_a_certificate_are_read_or_refused() {
 
 #[test]
 fn only_who_says_so_vouches_for_others() {
-    use my_mail_cms_envelope::Purposes;
+    use asya_mail_cms_envelope::Purposes;
     let read = |usage: &[u8], constraints: &[u8]| {
         let certificate = MARA.with_usage_and(usage, constraints);
         Purposes::of_certificate(&certificate).map(Purposes::vouches_for_others)
@@ -491,10 +491,10 @@ proptest! {
         holds(&bytes);
         let _ = Owner::of_certificate(&bytes);
         let _ = wrapped_key(&bytes);
-        let _ = my_mail_cms_envelope::Capabilities::read(&bytes);
-        let _ = my_mail_cms_envelope::Purposes::of_certificate(&bytes);
-        let _ = my_mail_cms_envelope::Signed::read(&bytes);
-        let _ = my_mail_cms_envelope::check_key_file(&bytes);
-        let _ = my_mail_cms_envelope::is_attributes(&bytes);
+        let _ = asya_mail_cms_envelope::Capabilities::read(&bytes);
+        let _ = asya_mail_cms_envelope::Purposes::of_certificate(&bytes);
+        let _ = asya_mail_cms_envelope::Signed::read(&bytes);
+        let _ = asya_mail_cms_envelope::check_key_file(&bytes);
+        let _ = asya_mail_cms_envelope::is_attributes(&bytes);
     }
 }

@@ -6,14 +6,14 @@ use std::net::{IpAddr, SocketAddr};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
-use my_mail_model::is_public_address;
-use my_mail_sanitize::remote_picture_url;
+use asya_mail_model::is_public_address;
+use asya_mail_sanitize::remote_picture_url;
 use reqwest::dns::{Addrs, Name, Resolve, Resolving};
 use reqwest::header::{ACCEPT, ACCEPT_LANGUAGE, LOCATION};
 use tokio::sync::Semaphore;
 use url::Url;
 
-use my_mail_sanitize::{Picture, PictureProblem};
+use asya_mail_sanitize::{Picture, PictureProblem};
 
 /// The largest file that is read: a photograph from a phone, and far beyond any newsletter.
 pub const MAX_PICTURE_BYTES: usize = 20 * 1024 * 1024;
@@ -30,7 +30,7 @@ const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 const TIMEOUT: Duration = Duration::from_secs(30);
 
 /// What a common browser sends on Linux. Servers that refuse unknown programs answer it, and it does
-/// not say that my-mail asks.
+/// not say that Asya Mail asks.
 const USER_AGENT: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) \
                           Chrome/140.0.0.0 Safari/537.36";
 
@@ -171,7 +171,7 @@ impl Fetcher {
     async fn ask(&self, url: &Url) -> Result<reqwest::Response, FetchError> {
         #[cfg(feature = "test-endpoints")]
         if matches!(self.asked.names, Names::System) {
-            my_mail_auth::guard::local_only(url);
+            asya_mail_auth::guard::local_only(url);
         }
         let host = url.host_str().ok_or(FetchError::Address)?;
         let _asked = self.asked.for_picture(host);
@@ -292,7 +292,7 @@ impl Asked {
             // Port 0: the client puts the address's own in its place.
             Names::System => {
                 #[cfg(feature = "test-endpoints")]
-                my_mail_auth::guard::local_name(name)?;
+                asya_mail_auth::guard::local_name(name)?;
                 Ok(tokio::net::lookup_host((name, 0)).await?.collect())
             }
         }

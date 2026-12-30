@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-trust"
+name = "asya-mail-trust"
 description = "Whom to believe: who is trusted for signed mail, whose key it is, and what a message says about itself inside and outside."
 version.workspace = true
 edition.workspace = true
@@ -10,10 +10,10 @@ publish.workspace = true
 
 [dependencies]
 base64.workspace = true
-my-mail-auth = { workspace = true, optional = true }
-my-mail-cms-envelope.workspace = true
-my-mail-mime.workspace = true
-my-mail-seal.workspace = true
+asya-mail-auth = { workspace = true, optional = true }
+asya-mail-cms-envelope.workspace = true
+asya-mail-mime.workspace = true
+asya-mail-seal.workspace = true
 # As every other crate: rustls with the platform's certificates; system proxies are honoured.
 reqwest = { workspace = true, features = ["rustls", "http2", "system-proxy"] }
 thiserror.workspace = true
@@ -22,17 +22,17 @@ tracing.workspace = true
 url.workspace = true
 
 [features]
-# Every request is held to this computer (`my_mail_auth::guard`). Not for the program.
-test-endpoints = ["dep:my-mail-auth", "my-mail-auth/test-endpoints"]
+# Every request is held to this computer (`asya_mail_auth::guard`). Not for the program.
+test-endpoints = ["dep:asya-mail-auth", "asya-mail-auth/test-endpoints"]
 # Roots of a test's own. Not for the app.
 test-roots = []
 
 [dev-dependencies]
 # To write a whole message, and read it again.
-my-mail-compose.workspace = true
-my-mail-model.workspace = true
+asya-mail-compose.workspace = true
+asya-mail-model.workspace = true
 # Its own tests, held to this computer.
-my-mail-trust = { path = ".", features = ["test-endpoints"] }
+asya-mail-trust = { path = ".", features = ["test-endpoints"] }
 proptest.workspace = true
 tempfile.workspace = true
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }

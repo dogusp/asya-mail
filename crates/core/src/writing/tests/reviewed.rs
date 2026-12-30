@@ -2,8 +2,8 @@
 
 use std::time::Duration;
 
-use my_mail_model::{FolderRole, SafeFileName};
-use my_mail_sync::Connectivity;
+use asya_mail_model::{FolderRole, SafeFileName};
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::support::{Act, Attached, Bench, Fault};
@@ -109,7 +109,7 @@ async fn it_goes_without_a_refused_file_after_a_restart() {
     bench.stop().await;
 }
 
-/// my-mail's copy of a file is changed, cut short or gone before it goes up: nothing of it goes, the user hears which one it was, after a
+/// Asya Mail's copy of a file is changed, cut short or gone before it goes up: nothing of it goes, the user hears which one it was, after a
 /// restart too, and with the file attached again the mail goes.
 #[tokio::test]
 async fn a_damaged_copy_does_not_go_up_and_is_named() {
@@ -584,7 +584,7 @@ async fn a_copy_that_was_changed_stays_when_the_store_has_the_mail_again() {
     }
 }
 
-/// The disk has room again, my-mail quits without a connection or crashes, and only the next start can throw the copy
+/// The disk has room again, Asya Mail quits without a connection or crashes, and only the next start can throw the copy
 /// away: one mail is left, and what another device made of the copy stays and is said.
 #[tokio::test]
 async fn a_copy_past_the_store_is_known_after_a_restart() {
@@ -679,9 +679,9 @@ async fn a_copy_past_the_store_is_known_by_its_words() {
     assert!(!bench.heard.iter().any(is_told), "nobody changed it");
 }
 
-/// The disk takes the mail and then no more, and my-mail ends: the copy that is one too many is no draft that opens empty.
+/// The disk takes the mail and then no more, and Asya Mail ends: the copy that is one too many is no draft that opens empty.
 #[tokio::test]
-async fn a_copy_past_the_store_is_no_draft_of_its_own_when_my_mail_ends() {
+async fn a_copy_past_the_store_is_no_draft_of_its_own_when_asya_mail_ends() {
     let (mut bench, compose, _) = past_the_store().await;
     bench.network.send_replace(Connectivity::Offline);
     bench.rename("drafts", "elsewhere", "fields");
@@ -784,7 +784,7 @@ async fn send_is_refused_and_not_forgotten_when_the_store_goes_on_refusing() {
 
 // ----- What is left behind on the server -----
 
-/// The first saving is under way when From is changed; the server makes the draft later, once with my-mail
+/// The first saving is under way when From is changed; the server makes the draft later, once with Asya Mail
 /// running and once after a restart.
 #[tokio::test]
 async fn a_draft_that_is_made_late_does_not_stay_in_the_old_account() {
@@ -954,7 +954,7 @@ async fn an_answer_is_made_once_however_often_its_files_cannot_be_listed() {
     }
 }
 
-/// my-mail ends between the making of an answer and the end of the look at its files. Another device adds a
+/// Asya Mail ends between the making of an answer and the end of the look at its files. Another device adds a
 /// file to it meanwhile, which stays.
 #[tokio::test]
 async fn a_half_made_answer_goes_on_after_a_crash() {
@@ -1284,7 +1284,7 @@ async fn a_file_by_the_name_of_ours_is_not_thrown_away_for_it() {
     }
 }
 
-/// It waited to be sent again later when it was deleted, and my-mail ended: that wait is not for deleting it.
+/// It waited to be sent again later when it was deleted, and Asya Mail ended: that wait is not for deleting it.
 #[tokio::test]
 async fn what_was_deleted_does_not_wait_as_if_it_were_sent() {
     let mut bench = Bench::new().await;
@@ -1565,7 +1565,7 @@ async fn an_order_that_counts_no_more_is_not_carried_out_after_a_restart() {
     }
 }
 
-/// There is room again while my-mail runs: it is written down without anybody doing anything.
+/// There is room again while Asya Mail runs: it is written down without anybody doing anything.
 #[tokio::test]
 async fn an_order_that_counts_no_more_is_written_down_as_soon_as_there_is_room() {
     let mut bench = Bench::new().await;
@@ -1639,7 +1639,7 @@ async fn a_file_that_was_refused_does_not_go_by_another_button() {
 }
 
 /// It failed for one file, the user wants to send it without that one, and that cannot be written down, not even
-/// before my-mail ends: that very file does not go, and the other one does.
+/// before Asya Mail ends: that very file does not go, and the other one does.
 #[tokio::test]
 async fn the_one_file_that_was_refused_is_remembered() {
     let mut bench = Bench::new().await;
@@ -1876,7 +1876,7 @@ async fn a_mail_waits_until_it_is_known_what_became_of_the_copy_it_left() {
     bench.stop().await;
 }
 
-/// my-mail ends before anybody could look.
+/// Asya Mail ends before anybody could look.
 #[tokio::test]
 async fn which_copy_a_mail_left_is_known_after_a_restart() {
     for is_killed in [false, true] {
@@ -1934,7 +1934,7 @@ async fn a_mail_does_not_wait_for_a_sign_in_to_the_account_it_left() {
     bench.saved(compose).await;
     bench
         .tokens()
-        .problem(Some(my_mail_graph::TokenProblem::SignInAgain));
+        .problem(Some(asya_mail_graph::TokenProblem::SignInAgain));
     bench.send(WritingCommand::SetAccount {
         compose,
         account: second,

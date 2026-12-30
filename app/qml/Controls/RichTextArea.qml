@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The text of a mail being written (DESIGN §3.2, ARCHITECTURE §9.7): formatted text, with a quote's
 // bar and the frame of a chosen picture. It is the one place where text is not plain: what it shows

@@ -4,12 +4,12 @@
 
 use std::time::Duration;
 
-use my_mail_model::{AccountId, MessageId, ServerId};
-use my_mail_store::{DraftFile, DraftRow};
+use asya_mail_model::{AccountId, MessageId, ServerId};
+use asya_mail_store::{DraftFile, DraftRow};
 
 use super::support::{Act, Bench, Mail, Record, Tokens};
 
-/// What my-mail asks a server to do, as far as a story tells one from another. A server that has no request of its own for
+/// What Asya Mail asks a server to do, as far as a story tells one from another. A server that has no request of its own for
 /// one does nothing at it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Moment {
@@ -81,10 +81,10 @@ pub(super) trait World: Sized {
     /// From now on its servers put copies into Sent by themselves, some time later, or not, where that is not the same for all.
     fn keeps(&self, _how: u8) {}
 
-    /// my-mail ended, or was killed. A request that was on its way then is still done, and nobody hears of it.
+    /// Asya Mail ended, or was killed. A request that was on its way then is still done, and nobody hears of it.
     fn ended(&self, _is_killed: bool) {}
 
-    /// The first account leaves my-mail. What was on its way for it is given up, at once or a little later, and nobody hears of it either.
+    /// The first account leaves Asya Mail. What was on its way for it is given up, at once or a little later, and nobody hears of it either.
     fn account_left(&self) {}
 
     /// Whether nothing of ours lies at these servers that is not wanted any more. `rows` is what is here.

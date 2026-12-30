@@ -4,12 +4,12 @@
 
 use core::pin::Pin;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::{
+use asya_mail_core::{
     AccountSummary, Command, Encryption, Event, Leaving, ServerFields, Timestamp, TypedPassword,
     TypedServers,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QString, QVariant};
 
 use super::acting;
 use super::adding_card::{Boxed, Button, Choice, Fields, Form, Line, Step, Word};

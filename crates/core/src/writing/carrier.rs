@@ -4,21 +4,21 @@
 //! writes that down; nothing here does, and nothing here tries again.
 //!
 //! - **What goes is what was sealed**: the bytes are read whole and compared before the server hears of them.
-//! - **The mark comes before the end of the message** ([`my_mail_provider::post::PostConnection::send`]): a mail without one was not sent.
-//! - A reason on this side (my-mail ends, the disk refuses the mark) is no try, however often it happens.
+//! - **The mark comes before the end of the message** ([`asya_mail_provider::post::PostConnection::send`]): a mail without one was not sent.
+//! - A reason on this side (Asya Mail ends, the disk refuses the mark) is no try, however often it happens.
 
 use std::future::Future;
 use std::time::Duration;
 
-use my_mail_compose::{FailureReason, Outcome, Wait};
-use my_mail_graph::GraphError;
-use my_mail_model::{AccountId, EmailAddress, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::gmail_post::GmailPostError;
-use my_mail_provider::post::{
+use asya_mail_compose::{FailureReason, Outcome, Wait};
+use asya_mail_graph::GraphError;
+use asya_mail_model::{AccountId, EmailAddress, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::gmail_post::GmailPostError;
+use asya_mail_provider::post::{
     Delivery, Envelope, MarkError, Next, Post, PostError, PostLimits, Refusal, Sealed as Handing,
 };
-use my_mail_store::{PostTakes, Store, StoreError};
+use asya_mail_store::{PostTakes, Store, StoreError};
 
 use super::seal::{Look, NotSealed, look};
 use super::server_draft::{Remedy, later, remedy};
@@ -76,7 +76,7 @@ pub(super) enum NotHanded {
     /// It could not be written down that it goes now.
     #[error("the mark was not written")]
     NotMarked,
-    /// my-mail ends, or nobody wants it any more.
+    /// Asya Mail ends, or nobody wants it any more.
     #[error("the sending was stopped")]
     Stopped,
 }

@@ -1,6 +1,6 @@
 //! What is new: the first round, those after it, and the way back when the history ends.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use proptest::prelude::*;
 
 use super::*;
@@ -55,7 +55,7 @@ async fn changed_labels_ask_for_no_message() {
     gmail.relabel(&ids[0], &["STARRED"], &["UNREAD"]);
     gmail.relabel(&ids[1], &[], &["INBOX"]);
     gmail.relabel(&ids[2], &["TRASH", trip.as_str()], &["INBOX"]);
-    // Nothing my-mail shows: Gmail's own guesses.
+    // Nothing Asya Mail shows: Gmail's own guesses.
     gmail.relabel(&ids[3], &["IMPORTANT"], &[]);
     // On and off again.
     gmail.relabel(&ids[4], &["STARRED"], &[]);
@@ -103,7 +103,7 @@ async fn a_long_history_is_told_in_pages_and_survives_a_new_start() {
     holder.cursor = before;
     assert!(!holder.read(&mailbox).await.unwrap());
     assert_eq!(count(&gmail, "history"), 1);
-    // A new start of my-mail knows only the cursor.
+    // A new start of Asya Mail knows only the cursor.
     let mailbox = super::mailbox(&gmail);
     assert_eq!(holder.round(&mailbox).await, 1);
     holder.assert_same(&gmail).await;
@@ -130,13 +130,13 @@ async fn an_expired_history_takes_nothing_away() {
     holder.assert_same(&gmail).await;
 }
 
-/// Reads one page, and my-mail ends.
+/// Reads one page, and Asya Mail ends.
 async fn read_and_end(holder: &mut Holder, gmail: &FakeGmail) -> bool {
     holder.read(&mailbox(gmail)).await.unwrap()
 }
 
 #[tokio::test]
-async fn the_first_round_ends_however_often_my_mail_does() {
+async fn the_first_round_ends_however_often_asya_mail_does() {
     let gmail = FakeGmail::start().await;
     let trip = gmail.add_label("Trip");
     let ids: Vec<MessageId> = (0..600)
@@ -166,7 +166,7 @@ async fn the_first_round_ends_however_often_my_mail_does() {
 }
 
 #[tokio::test]
-async fn a_huge_history_ends_however_often_my_mail_does() {
+async fn a_huge_history_ends_however_often_asya_mail_does() {
     let gmail = FakeGmail::start().await;
     let ids: Vec<MessageId> = (0..700)
         .map(|number| gmail.deliver_text("bob@example.com", &format!("{number}"), "Hello"))
@@ -241,7 +241,7 @@ async fn a_history_without_an_end_leads_to_the_lists() {
     holder.assert_same(&gmail).await;
 }
 
-/// It ends while my-mail is closed: in the middle of the lists, and in the middle of what happened.
+/// It ends while Asya Mail is closed: in the middle of the lists, and in the middle of what happened.
 #[tokio::test]
 async fn a_history_that_ends_within_a_round_takes_nothing_away() {
     let gmail = FakeGmail::start().await;
@@ -316,7 +316,7 @@ async fn a_label_the_list_does_not_have_yet_is_not_lost() {
     assert_eq!(holder.held[&server(&id)].categories, [category("New")]);
 }
 
-/// While mail leaves the lists all the time, one may have slipped through: they are read again, though not at once, and my-mail's own
+/// While mail leaves the lists all the time, one may have slipped through: they are read again, though not at once, and Asya Mail's own
 /// new start does not forget it.
 #[tokio::test]
 async fn lists_that_never_agree_are_due_again() {
@@ -609,7 +609,7 @@ proptest! {
 }
 
 /// The lists of a very large mailbox, which take longer than anybody waits, while mail comes, is read and is deleted, the connection
-/// breaks and my-mail ends: what is new is there with the next page, and everything in the end.
+/// breaks and Asya Mail ends: what is new is there with the next page, and everything in the end.
 #[tokio::test]
 async fn what_happens_during_a_long_first_load_shows_at_once() {
     let gmail = FakeGmail::start().await;
@@ -710,7 +710,7 @@ async fn old_mail_is_not_told_as_new_when_the_history_ends_in_the_first_load() {
     assert!(!first.is_live);
     // The lists take longer than the pages asked for here, and between two pages with news there may be one without.
     gmail.fail("GET messages?", 1, Fault::Slow(Duration::from_secs(60)));
-    let next = async |cursor: &my_mail_model::DeltaCursor| {
+    let next = async |cursor: &asya_mail_model::DeltaCursor| {
         let mut cursor = cursor.clone();
         for _ in 0..3 {
             let page = mailbox.message_page(Some(&cursor)).await.unwrap();

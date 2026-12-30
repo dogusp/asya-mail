@@ -1,6 +1,6 @@
 //! Searching: every message that matches is found, in every folder, and more only where the server cannot tell.
 
-use my_mail_search::{Calendar, Places, Query};
+use asya_mail_search::{Calendar, Places, Query};
 
 use std::time::Duration;
 

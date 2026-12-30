@@ -1,7 +1,7 @@
 //! Who hears of what is done with an event. One place decides it, so that nobody is told who wasn't meant to be, and nobody is
 //! forgotten without the user having said so.
 
-use my_mail_model::{EventRecord, EventWork, Invitations, Telling, TellingChoice};
+use asya_mail_model::{EventRecord, EventWork, Invitations, Telling, TellingChoice};
 
 /// What to write into a call, or what has to come before it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -55,7 +55,7 @@ pub const fn telling(
         // Chosen is whether people are told. It holds too when the server says by now who does it: then the provider's side
         // makes it `People` or `Nobody`, or asks before a server tells somebody it shouldn't.
         (_, Some(choice)) => Tell::As(Telling::Chosen(choice)),
-        // Where the server certainly tells nobody, my-mail writes to them itself (`super::mails`): there is nothing to ask.
+        // Where the server certainly tells nobody, Asya Mail writes to them itself (`super::mails`): there is nothing to ask.
         (Invitations::ByServer | Invitations::ByMail, None) => Tell::As(Telling::People),
         (Invitations::Undecided, None) => Tell::Ask,
     }
@@ -63,7 +63,7 @@ pub const fn telling(
 
 #[cfg(test)]
 pub(super) mod tests {
-    use my_mail_model::{
+    use asya_mail_model::{
         Answer, AttendeeKind, Changeable, ClaimedAddress, Day, DisplayName, EventDraft, EventKind,
         EventSeen, EventTime, EventWish, Invited, Invitee, Mailbox, NewItemKey, Online, PlaceName,
         Privacy, Reminders, Reply, ShowAs, Subject, Timestamp,
@@ -191,13 +191,13 @@ pub(super) mod tests {
         let taken = |answer| EventWork::Take {
             seen: None,
             key,
-            came: Box::new(my_mail_model::CameByMail {
+            came: Box::new(asya_mail_model::CameByMail {
                 text: String::new(),
                 delegates: Vec::new(),
             }),
             from: "ann@example.com".parse().unwrap(),
             is_checked: false,
-            by: my_mail_model::TakenBy::User,
+            by: asya_mail_model::TakenBy::User,
             answer,
             shown: None,
         };

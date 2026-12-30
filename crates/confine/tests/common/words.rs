@@ -84,7 +84,7 @@ pub enum Do {
     Exit(i32),
     /// End the job with an error.
     Fail,
-    /// Close the channel to my-mail and go on.
+    /// Close the channel to Asya Mail and go on.
     Hush,
     /// Take the watch thread out of the way, as code that has taken the helper over can. Says how many it found.
     Blind,

@@ -1,8 +1,8 @@
-//! A whole calendar of a server: its files as they are, with all that my-mail has no place for.
+//! A whole calendar of a server: its files as they are, with all that Asya Mail has no place for.
 
-use my_mail_dav::Href;
-use my_mail_ical::Calendar;
-use my_mail_model::RemoteId;
+use asya_mail_dav::Href;
+use asya_mail_ical::Calendar;
+use asya_mail_model::RemoteId;
 
 use super::CalDav;
 use crate::calendar::error::{CalendarError, Refusal};
@@ -19,7 +19,9 @@ pub struct Reading {
 
 fn saved(file: Calendar, is_whole: bool) -> SavedEvent {
     let first = file.series.first().and_then(|series| series.any());
-    let title = first.map(my_mail_ical::Event::summary).unwrap_or_default();
+    let title = first
+        .map(asya_mail_ical::Event::summary)
+        .unwrap_or_default();
     let mut losses = Vec::new();
     if !is_whole {
         // Lines that are none, or an end that never came.

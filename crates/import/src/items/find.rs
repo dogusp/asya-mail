@@ -309,7 +309,7 @@ impl Shelf {
         let mut sums = Vec::with_capacity(self.len());
         for item in 0..self.len() {
             let span = self.index.groups[item].spans[0];
-            if span.length > my_mail_ical::MAX_BYTES as u64 {
+            if span.length > asya_mail_ical::MAX_BYTES as u64 {
                 continue;
             }
             let mut text = Vec::new();

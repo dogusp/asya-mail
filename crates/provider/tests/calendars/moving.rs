@@ -1,14 +1,14 @@
 //! An event goes to another calendar, from each of them to each: nothing is ever missing, nothing stays twice, people hear of
 //! it once, and what does not come along is said before.
 
-use my_mail_dav::Kind;
-use my_mail_model::{
+use asya_mail_dav::Kind;
+use asya_mail_model::{
     AccountId, CategoryName, CutPart, EventField, EventWish, Invitations, Kept, MoveCall,
     MoveMails, MoveOutcome, MovePlan, MoveStart, Moved, NewItemKey, OccurrenceKey, Privacy,
     RemoteId, ShowAs, Telling, Told,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{Attempt, CalendarError, Refusal};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{Attempt, CalendarError, Refusal};
 use serde_json::json;
 
 mod losses;
@@ -226,7 +226,7 @@ impl Pair {
     }
 
     /// The event as it is in the other calendar.
-    async fn there(&mut self, title: &str) -> my_mail_model::EventRecord {
+    async fn there(&mut self, title: &str) -> asya_mail_model::EventRecord {
         let to = self.to.clone();
         let target = self.there.as_mut().unwrap_or(&mut self.here);
         let own = std::mem::replace(&mut target.calendar, to);
@@ -809,7 +809,7 @@ async fn a_calendar_that_may_not_be_written_to_gets_nothing() {
     let plan = pair.plan("Design review").await;
     if let Fake::Dav(fake) = &pair.target().fake {
         fake.set_privileges("club", &["read"]);
-        fake.fail("PUT", "club", my_mail_dav::fake::Fault::status(403), 9);
+        fake.fail("PUT", "club", asya_mail_dav::fake::Fault::status(403), 9);
     }
     let start = pair.start("Design review").await;
     assert_eq!(start.unwrap_err().refusal(), Some(Refusal::NotYours));
@@ -867,7 +867,7 @@ async fn a_series_of_whole_days_goes_as_one() {
     for (from, into) in Pair::ways() {
         let mut pair = Pair::of(from, into).await;
         let name = pair.name();
-        let time = my_mail_model::EventTime::AllDay {
+        let time = asya_mail_model::EventTime::AllDay {
             first: day(3, 15),
             until: day(3, 16),
         };

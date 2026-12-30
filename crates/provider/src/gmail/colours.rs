@@ -1,10 +1,10 @@
-//! The colours of labels as my-mail's 25, and back.
+//! The colours of labels as Asya Mail's 25, and back.
 //!
 //! Gmail takes 113 colours. Each of ours has one of them, which is what is sent and what comes back as the same; any other is shown as
 //! the nearest, and a label without one is grey, as Gmail shows it.
 
-use my_mail_gmail::LabelColor;
-use my_mail_model::CategoryColour;
+use asya_mail_gmail::LabelColor;
+use asya_mail_model::CategoryColour;
 
 /// What each preset is at Gmail, by its number (Microsoft's order).
 const PRESETS: [u32; CategoryColour::COUNT as usize] = [
@@ -62,7 +62,7 @@ fn is_grey(colour: u32) -> bool {
 /// The number of grey.
 const GREY: u8 = 12;
 
-/// A label's colour as one of my-mail's.
+/// A label's colour as one of Asya Mail's.
 pub(super) fn from_gmail(colour: Option<LabelColor>) -> CategoryColour {
     let number = match colour.map(LabelColor::background) {
         None => Some(GREY),
@@ -78,7 +78,7 @@ pub(super) fn from_gmail(colour: Option<LabelColor>) -> CategoryColour {
         .unwrap_or(CategoryColour::NONE)
 }
 
-/// One of my-mail's colours at Gmail, with the text that can be read on it.
+/// One of Asya Mail's colours at Gmail, with the text that can be read on it.
 pub(super) fn to_gmail(colour: CategoryColour) -> Option<LabelColor> {
     let background = colour
         .number()
@@ -92,7 +92,7 @@ pub(super) fn to_gmail(colour: CategoryColour) -> Option<LabelColor> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_gmail::LABEL_COLORS;
+    use asya_mail_gmail::LABEL_COLORS;
 
     use super::*;
 

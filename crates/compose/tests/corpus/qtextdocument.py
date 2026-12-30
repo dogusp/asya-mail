@@ -6,7 +6,7 @@
                                         taken out of it again
 
 It needs PySide6 (Fedora: python3-pyside6) and no display. The tests do not run it; run it when the
-Qt version of the application changes, then `UPDATE_EXPECTED=1 cargo test -p my-mail-compose --test
+Qt version of the application changes, then `UPDATE_EXPECTED=1 cargo test -p asya-mail-compose --test
 editor` between the two and read the differences. The files are from Qt 6.12.1.
 """
 
@@ -148,8 +148,8 @@ DOCUMENTS = {
         "<td>c</td></tr></table></td></tr></table>"
     ),
     "pictures": lambda: from_html(
-        "<div>x<img src='image://compose/one@my-mail' width=20 height=10 alt='A chart'>y "
-        "<a href='https://example.com'><img src='image://compose/two@my-mail'></a></div>"
+        "<div>x<img src='image://compose/one@asya-mail' width=20 height=10 alt='A chart'>y "
+        "<a href='https://example.com'><img src='image://compose/two@asya-mail'></a></div>"
         "<div><img src='file:///home/someone/private.png'></div>"
     ),
     "unicode": lambda: from_html(

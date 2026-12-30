@@ -3,7 +3,7 @@
 
 use std::cell::RefCell;
 
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent, Key, WaitingChange};
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent, Key, WaitingChange};
 
 /// The number of the quick look among the core's looks; the windows have those after it.
 pub(crate) const QUICK: u64 = 1;
@@ -99,8 +99,8 @@ pub(crate) fn with<R>(call: impl FnOnce(&mut EventWindowsDesk) -> R) -> R {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::AccountId;
-    use my_mail_core::calendar::{Deed, EventId, ItemChangeId, Stands, ToldGuests, WhyNot};
+    use asya_mail_core::AccountId;
+    use asya_mail_core::calendar::{Deed, EventId, ItemChangeId, Stands, ToldGuests, WhyNot};
 
     use super::*;
 

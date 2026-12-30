@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Choice cards (DESIGN §2.16): radius 8, 1 px `border`, padding 12 14, 12 px apart; a round mark, the name
 // 14/500 and a line 12 `muted`. The chosen one has the `selection` fill, a 1 px `accent` line and its words

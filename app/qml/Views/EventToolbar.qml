@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What can be done with an event, in one line (DESIGN §3.28): the quick look's foot, and the bar over the event in its own window and
 // beside the agenda. The core says what is offered: `kind` is `words` at the left or `icon` at the far edge. One Tab stop, as every

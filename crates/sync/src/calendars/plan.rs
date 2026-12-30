@@ -14,8 +14,8 @@
 
 use std::time::Duration;
 
-use my_mail_model::{CalendarId, Timestamp};
-use my_mail_store::WindowId;
+use asya_mail_model::{CalendarId, Timestamp};
+use asya_mail_store::WindowId;
 use tokio::time::Instant;
 
 use super::CalendarConfig;

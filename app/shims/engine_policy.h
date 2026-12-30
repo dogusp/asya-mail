@@ -10,7 +10,7 @@
 #include <QtGui/QGuiApplication>
 #include <QtQml/QQmlApplicationEngine>
 
-namespace mymail {
+namespace asyamail {
 
 // Locks the engine down before anything is loaded:
 // - every URL QML resolves is checked first: only the application's own `qrc:` resources,
@@ -34,4 +34,4 @@ QStringList allowedImportPaths();
 // The name of the window system Qt uses: "wayland", "xcb", "offscreen"...
 QString platformName();
 
-} // namespace mymail
+} // namespace asyamail

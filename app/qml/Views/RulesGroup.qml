@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The conditions, the exceptions or the actions of a rule in its editor (DESIGN §3.42), under one another, and the
 // button that adds one.

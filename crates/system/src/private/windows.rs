@@ -1,4 +1,4 @@
-//! Windows, which has no modes: a folder of my-mail's gets rights for the user and for the system itself, as `0700` leaves
+//! Windows, which has no modes: a folder of Asya Mail's gets rights for the user and for the system itself, as `0700` leaves
 //! a folder to the user and root, and hands them down to all that is made in it. What its parent gives to others is not
 //! taken over. A file is as private as its folder.
 #![allow(unsafe_code)] // Rights are bare pointers to Windows.
@@ -163,7 +163,7 @@ fn allowed(list: &str) -> Option<BTreeSet<&str>> {
 }
 
 /// `ask` again while the rights change under it: Windows asks how long a list is and then for the list, and when another
-/// my-mail closes the same file in between, the room is too small.
+/// Asya Mail closes the same file in between, the room is too small.
 fn settled<T>(ask: impl Fn() -> io::Result<T>) -> io::Result<T> {
     let mut left = 20;
     loop {

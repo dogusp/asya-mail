@@ -1,11 +1,11 @@
 //! Random histories: what somebody else does at two servers, what the user does here, pages that break off, lists that lag
-//! behind, contacts that are listed in part, answers and requests that are lost, refusals, and my-mail being ended at any time.
+//! behind, contacts that are listed in part, answers and requests that are lost, refusals, and Asya Mail being ended at any time.
 //!
 //! After every step, what is shown is what comes out when it is worked out again from nothing. In the end, when everything has its
 //! outcome, the screen has what the servers have. That no call is ever made in another form than the first time, that nothing
 //! is made twice, and that no change of ours runs into one of our own, is checked by the servers ([`super::world`]).
 
-use my_mail_model::{ContactWish, ContactWork, GroupKey};
+use asya_mail_model::{ContactWish, ContactWork, GroupKey};
 use proptest::prelude::*;
 
 use super::super::news::MISSED;
@@ -237,7 +237,7 @@ impl History {
         account: usize,
         place: &str,
         work: ContactWork,
-        kept: Option<my_mail_model::Kept>,
+        kept: Option<asya_mail_model::Kept>,
         how: u8,
     ) {
         let is_held = how.is_multiple_of(5);
@@ -261,7 +261,7 @@ impl History {
         let open = self.someone(account, how).await;
         let mut members = Vec::new();
         if let Some(open) = &open {
-            members.push(my_mail_model::Member {
+            members.push(asya_mail_model::Member {
                 place: id(&self.place_of(open).await),
                 id: open.record.id.clone(),
                 uid: open.record.uid.clone(),

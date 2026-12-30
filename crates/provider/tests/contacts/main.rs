@@ -11,12 +11,12 @@ mod own_ways;
 mod saving;
 mod world;
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactCard, ContactDay, ContactField, ContactGroups, ContactLabel, ContactNews,
     ContactOutcome, ContactPhone, ContactWish, ContactWork, GroupKey, Kept, NewItemKey, PersonName,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::contacts::{Attempt, ContactRefusal};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::contacts::{Attempt, ContactRefusal};
 use world::{Elsewhere, Fake, Mishap, NEW_JOB, NEW_MOBILE, World, at, done};
 
 fn mobile(number: &str) -> ContactWish {
@@ -92,7 +92,7 @@ async fn a_round_brings_what_changed_and_an_old_cursor_everything() {
         world.read().await;
         assert_eq!(world.shelf.contacts.len(), 1, "{}", world.name);
         // A cursor of nobody's.
-        world.cursor = Some(my_mail_provider::contacts::Cursor::from_stored(
+        world.cursor = Some(asya_mail_provider::contacts::Cursor::from_stored(
             "x".to_owned(),
         ));
         assert!(world.read().await[0].is_full, "{}", world.name);

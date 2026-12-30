@@ -1,6 +1,6 @@
 //! Texts of the file: UTF-16, or bytes in a code page that is told by a number.
 
-use my_mail_mime::decode_text;
+use asya_mail_mime::decode_text;
 
 use crate::ltp::Value;
 

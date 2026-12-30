@@ -1,9 +1,9 @@
-//! The one my-mail that runs, on Windows: it has a named pipe, and another start finds it there and says what it was
+//! The one Asya Mail that runs, on Windows: it has a named pipe, and another start finds it there and says what it was
 //! started with.
 //!
 //! Pipes have one namespace for the whole computer. So the name has the user's id and the session's in it, only this user
 //! may open the pipe, and **whoever knocks makes sure that the pipe belongs to this user** before a word is said: another
-//! user could have made one of that name first, to hear whom somebody writes to. (Such a one keeps this user's my-mail from
+//! user could have made one of that name first, to hear whom somebody writes to. (Such a one keeps this user's Asya Mail from
 //! being found, and nothing else: each start is then its own.)
 #![allow(unsafe_code)] // Rights, owners and processes are bare pointers and numbers to Windows.
 
@@ -23,7 +23,7 @@ use windows::Win32::UI::WindowsAndMessaging::AllowSetForegroundWindow;
 
 use crate::rights::{Freed, Rights, text_of, this_user};
 
-/// Where the running my-mail of this user, in this session, is found.
+/// Where the running Asya Mail of this user, in this session, is found.
 #[derive(Debug, Clone)]
 pub struct Door {
     name: String,
@@ -42,7 +42,7 @@ impl Door {
         let mut session = 0;
         // SAFETY: the number outlives the call.
         unsafe { ProcessIdToSessionId(std::process::id(), &raw mut session) }?;
-        let name = format!(r"\\.\pipe\io.github.dogusp.my-mail-{user}-{session}{apart}");
+        let name = format!(r"\\.\pipe\io.github.dogusp.asya-mail-{user}-{session}{apart}");
         Ok(Self { name, user })
     }
 
@@ -67,7 +67,7 @@ impl Door {
         }
     }
 
-    /// Goes to the pipe of the running my-mail.
+    /// Goes to the pipe of the running Asya Mail.
     ///
     /// # Errors
     ///
@@ -90,7 +90,7 @@ impl Door {
     }
 }
 
-/// Lets the my-mail behind `pipe` bring its window to the front, which Windows allows only by whom the user has just
+/// Lets the Asya Mail behind `pipe` bring its window to the front, which Windows allows only by whom the user has just
 /// started.
 pub fn let_come_forward(pipe: &NamedPipeClient) {
     let mut process = 0;

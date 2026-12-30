@@ -3,9 +3,9 @@
 use std::marker::Send;
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::AccessToken;
-use my_mail_graph::{GraphConfig, GraphEndpoint, TokenUnavailable};
-use my_mail_model::{ClaimedAddress, Mailbox};
+use asya_mail_auth::AccessToken;
+use asya_mail_graph::{GraphConfig, GraphEndpoint, TokenUnavailable};
+use asya_mail_model::{ClaimedAddress, Mailbox};
 use serde_json::json;
 use wiremock::{Mock, MockServer, ResponseTemplate, matchers};
 

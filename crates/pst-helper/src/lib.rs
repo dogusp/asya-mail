@@ -2,10 +2,10 @@
 //! rights").
 //!
 //! A file somebody got from somewhere is a stranger's, and the reader (`crates/pst`) has to follow it into every
-//! corner. So it runs in the program `my-mail-pst`, which can do nothing but read the one file it was handed,
+//! corner. So it runs in the program `asya-mail-pst`, which can do nothing but read the one file it was handed,
 //! compute, and answer.
 //!
-//! **In my-mail** ([`PstFile`]): the file is opened here, for reading only, and handed over. [`PstFile`] asks for
+//! **In asya-mail** ([`PstFile`]): the file is opened here, for reading only, and handed over. [`PstFile`] asks for
 //! the folders, for the messages of a folder, and for one message after the other, which it writes where the caller
 //! wants it. **Nothing the program says is believed**: lengths, numbers, order and names are checked (`check.rs`),
 //! and what makes no sense ends it. What it says that can be true and is not (a wrong date, another text) cannot be

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What can be done with a group's chip while writing (DESIGN §3.38): "Show the 11 people", "Leave somebody out…", "Open the group" and
 // Remove, as the core gives them, and the people of the group under the same chip.

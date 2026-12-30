@@ -3,12 +3,12 @@
 
 use core::pin::Pin;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QList, QString, QStringList};
-use my_mail_core::{
+use asya_mail_core::{
     Command, Event, MailCommand, MailEvent, ReadingCommand, ReadingEvent, SettingChange,
     StorageCommand,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QList, QString, QStringList};
 
 use super::hub;
 use super::preferences_view::{self as choices, Face, PreferencesView};

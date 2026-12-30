@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The bar under the tools of a mail that is written (DESIGN §3.40): who can read it, or what has to be decided before it goes, with up
 // to two buttons, or the passphrase of our key. Send moves the focus here when it stops. The core has the words

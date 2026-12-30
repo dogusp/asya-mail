@@ -14,7 +14,7 @@
 
 use std::fmt;
 
-use my_mail_model::{Timestamp, address_key};
+use asya_mail_model::{Timestamp, address_key};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
@@ -223,7 +223,7 @@ pub struct EventRecord {
     pub hides_people: bool,
     /// The organiser changed it in Outlook and has not told the others yet.
     pub has_unsent_changes: bool,
-    /// Who holds it online, when somebody my-mail knows does.
+    /// Who holds it online, when somebody Asya Mail knows does.
     pub online: Option<OnlineMeetingProvider>,
     /// It is held online, by whomever. That can never be taken back.
     pub is_online: bool,

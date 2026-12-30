@@ -11,7 +11,7 @@ use std::collections::HashSet;
 use std::path::Path;
 use std::str::FromStr;
 
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, AccountKind, AppRegistration, ClaimedAddress, ConfirmedFolders,
     DisplayName, EmailAddress, Identity, IdentityKey, IdentityProvider, MailAccess, NewAccess,
     NewAccount, ParseIdentityError, Timestamp,
@@ -117,7 +117,7 @@ impl RawRow {
         };
         let access = MailAccess::from_name(&self.access).ok_or_else(|| invalid("access"))?;
         let registration = match (self.registration_client_id, self.registration_tenant_id) {
-            (None, None) => AppRegistration::MyMail,
+            (None, None) => AppRegistration::AsyaMail,
             (Some(client_id), Some(tenant_id)) => AppRegistration::Organisation {
                 client_id: client_id
                     .parse()
@@ -159,7 +159,7 @@ fn kind_column(kind: AccountKind) -> Option<&'static str> {
 
 fn registration_columns(registration: AppRegistration) -> (Option<String>, Option<String>) {
     match registration {
-        AppRegistration::MyMail => (None, None),
+        AppRegistration::AsyaMail => (None, None),
         AppRegistration::Organisation {
             client_id,
             tenant_id,
@@ -737,7 +737,7 @@ fn set_positions(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{
+    use asya_mail_model::{
         Capabilities, ClientId, DavOrigin, DavServer, DavServers, EmailAddress, FolderRole,
         MailboxLogin, ObjectId, Origin, Permissions, ServerId, TenantId,
     };
@@ -746,7 +746,7 @@ mod tests {
     use crate::providers::tests::some_servers;
     use crate::schema;
 
-    const PATH: &str = "/data/my-mail/mail.db";
+    const PATH: &str = "/data/asya-mail/mail.db";
 
     fn database() -> Connection {
         let mut connection = Connection::open_in_memory().unwrap();
@@ -764,7 +764,7 @@ mod tests {
             },
             format!("user{object}@example.com").parse().unwrap(),
             DisplayName::new(&format!("User {object}")),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         )
     }
 
@@ -1028,7 +1028,7 @@ mod tests {
     }
 
     #[test]
-    fn values_my_mail_never_writes_are_invalid_rows() {
+    fn values_asya_mail_never_writes_are_invalid_rows() {
         let guid_like = "zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz";
         let cases: [(&str, &dyn rusqlite::ToSql); 13] = [
             ("id", &guid_like),
@@ -1511,7 +1511,7 @@ mod tests {
         let folder = add_folders(
             &mut connection,
             account.id,
-            vec![remote_folder("inbox", my_mail_model::FolderRole::Inbox)],
+            vec![remote_folder("inbox", asya_mail_model::FolderRole::Inbox)],
         )[0];
         add_messages(
             &mut connection,

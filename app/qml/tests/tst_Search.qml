@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The search: the box with its recent searches, the results, the filters and the dates, and the marks

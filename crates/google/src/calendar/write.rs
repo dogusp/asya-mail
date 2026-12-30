@@ -8,9 +8,9 @@
 //! **A lost answer is looked into**, by reading the event: a new one is found by the id it was given
 //! beforehand (<https://developers.google.com/workspace/calendar/api/v3/reference/events/insert>).
 
-use my_mail_gmail::service::ServiceRequest;
-use my_mail_gmail::{AccessTokens, ErrorKind};
-use my_mail_ical::Answer;
+use asya_mail_gmail::service::ServiceRequest;
+use asya_mail_gmail::{AccessTokens, ErrorKind};
+use asya_mail_ical::Answer;
 use reqwest::Method;
 use serde_json::{Map, Value, json};
 
@@ -369,7 +369,7 @@ impl<T: AccessTokens> CalendarClient<T> {
         &self,
         calendar: &CalendarId,
         seen: &EventRecord,
-        at: &my_mail_ical::CalendarTime,
+        at: &asya_mail_ical::CalendarTime,
         tell: Tell,
     ) -> Result<ChangeOutcome, GoogleError> {
         let repeats = seen.repeats.as_ref();
@@ -402,7 +402,7 @@ impl<T: AccessTokens> CalendarClient<T> {
         &self,
         calendar: &CalendarId,
         now: &EventRecord,
-        at: &my_mail_ical::CalendarTime,
+        at: &asya_mail_ical::CalendarTime,
         tell: Tell,
     ) -> Result<(ServiceRequest, bool), GoogleError> {
         if !now.can_be_changed() {
@@ -428,7 +428,7 @@ impl<T: AccessTokens> CalendarClient<T> {
         &self,
         calendar: &CalendarId,
         now: &EventRecord,
-        at: &my_mail_ical::CalendarTime,
+        at: &asya_mail_ical::CalendarTime,
         tell: Tell,
     ) -> Result<Attempt, GoogleError> {
         let request = self.ending(calendar, now, at, tell)?;

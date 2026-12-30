@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The field for a passphrase or a password of a key (DESIGN §3.39 to §3.41). **Nothing typed stays in it for longer than what it was
 // typed for**: `purpose` is another value when it was used, and for another file, key or dialog, and then the field is empty and

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The round mark of a choice (DESIGN §3.17): a 1.4 px `muted` ring, or `controlOn` with an `accentOn` dot.
 Rectangle {

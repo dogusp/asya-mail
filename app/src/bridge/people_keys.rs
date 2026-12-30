@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QStringList, QVariant};
-use my_mail_core::{Event, Timestamp};
 
 use super::desktop::parent_window;
 use super::hub;

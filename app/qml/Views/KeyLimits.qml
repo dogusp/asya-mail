@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "What it can't do" (DESIGN §3.41), in plain words before the first key.
 KeyStep {

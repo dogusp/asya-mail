@@ -31,8 +31,8 @@ mod workshop;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use my_mail_model::{AccountId, DraftId};
-use my_mail_store::{KeyStore, StoreError};
+use asya_mail_model::{AccountId, DraftId};
+use asya_mail_store::{KeyStore, StoreError};
 use tokio::sync::{Mutex, mpsc, oneshot};
 
 pub use view::{
@@ -60,7 +60,7 @@ use locksmith::Locksmith;
 
 /// A made-up key and its form, for the tests of others.
 #[cfg(test)]
-pub(crate) fn made_up_key(no: u8) -> (my_mail_store::KeyRef, my_mail_store::KeyForm) {
+pub(crate) fn made_up_key(no: u8) -> (asya_mail_store::KeyRef, asya_mail_store::KeyForm) {
     tests::made_up(no)
 }
 
@@ -94,7 +94,7 @@ pub(crate) trait Holders: Send + Sync + 'static {
     ) -> impl Future<Output = Result<u32, StoreError>> + Send;
 }
 
-impl Holders for my_mail_store::Store {
+impl Holders for asya_mail_store::Store {
     async fn all(&self) -> Vec<Holder> {
         let accounts = match self.accounts().await {
             Ok(accounts) => accounts,
@@ -103,8 +103,8 @@ impl Holders for my_mail_store::Store {
                 return Vec::new();
             }
         };
-        let is_here = |account: &my_mail_model::Account| !account.removal_pending;
-        let holder = |account: my_mail_model::Account| Holder {
+        let is_here = |account: &asya_mail_model::Account| !account.removal_pending;
+        let holder = |account: asya_mail_model::Account| Holder {
             account: account.id,
             name: account.display_name.as_str().to_owned(),
             address: account.address.as_str().to_owned(),

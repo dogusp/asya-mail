@@ -1,7 +1,7 @@
 //! The user's changes, and what became of them.
 
-use my_mail_model::{Classification, FailureReason, FolderId, MessageId as Ours};
-use my_mail_store::{DeletionResult, DeletionWork, MessageWork, Send, Sent};
+use asya_mail_model::{Classification, FailureReason, FolderId, MessageId as Ours};
+use asya_mail_store::{DeletionResult, DeletionWork, MessageWork, Send, Sent};
 
 use super::*;
 
@@ -72,7 +72,7 @@ async fn what_was_done_to_a_message_goes_in_one_request() {
     ];
     let sent = act(&mailbox, vec![work(&id, sends)]).await;
     assert_eq!(sent, [vec![Sent::Done; 4]]);
-    // What my-mail does not show stays as it is.
+    // What Asya Mail does not show stays as it is.
     assert_eq!(labels(&gmail, &id), ["IMPORTANT", trip.as_str(), "STARRED"]);
     assert_eq!(count(&gmail, "/modify"), 1);
     // As it is already: nothing is asked for but the labels it has.

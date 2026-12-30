@@ -1,8 +1,8 @@
 //! A message that lies in no mailbox: an `.eml` file, read here as a server's messages are.
 
-use my_mail_mime::Mime;
-use my_mail_model::ServerId;
-use my_mail_store::AttachmentRecord;
+use asya_mail_mime::Mime;
+use asya_mail_model::ServerId;
+use asya_mail_store::AttachmentRecord;
 
 use crate::imap::reading::{Shown, body_of, is_for_the_user};
 use crate::reading::Body;
@@ -33,7 +33,7 @@ pub fn loose_file(mime: &Mime, file: &ServerId) -> Option<Vec<u8>> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_store::BodyKind;
+    use asya_mail_store::BodyKind;
 
     use super::*;
 

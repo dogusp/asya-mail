@@ -1,4 +1,4 @@
-//! A helper's process on macOS, whose processor time and memory my-mail counts from outside as well: the system itself gives
+//! A helper's process on macOS, whose processor time and memory Asya Mail counts from outside as well: the system itself gives
 //! only one signal when the time is used up, and a helper that was taken over can catch that; and its limit on memory
 //! leaves out some ways to have more (`mod.rs`).
 
@@ -19,7 +19,7 @@ use crate::wire::Hello;
 
 pub(crate) use plain::{FromHelper, ToHelper, joined};
 
-/// How often my-mail looks at what a helper has used: while it works, for memory is filled with gigabytes in a second, and
+/// How often Asya Mail looks at what a helper has used: while it works, for memory is filled with gigabytes in a second, and
 /// while it waits.
 const LOOK: Duration = Duration::from_millis(10);
 const LOOK_AT_REST: Duration = Duration::from_millis(50);

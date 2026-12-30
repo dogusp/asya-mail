@@ -8,13 +8,13 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_import::{Options, Record};
-use my_mail_model::{AccountId, CategoryName, FolderName, ServerId, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::putting::{
+use asya_mail_import::{Options, Record};
+use asya_mail_model::{AccountId, CategoryName, FolderName, ServerId, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::putting::{
     FolderMade, Found, Look as SeenAs, OldMessage, PutEnd, PutFacts, PutFolder, PutRefusal,
 };
-use my_mail_store::{
+use asya_mail_store::{
     AskedImport, FileText, FolderState, Import, ImportFolder, ImportId, ImportOutcome, ImportPut,
     ImportResult, ImportState, ImportSums, ImportToAsk, ImportWait, ItemToLookFor, Store,
     StoreError,
@@ -682,7 +682,7 @@ impl<W: Way, F: Files> Run<W, F> {
         };
         let mut name = wanted.unwrap_or_else(|| "Folder".to_owned());
         let mut base = name.clone();
-        // It was asked for by an earlier run: if it is there, everything goes into it. Whether my-mail made it nobody said, so it stays when
+        // It was asked for by an earlier run: if it is there, everything goes into it. Whether Asya Mail made it nobody said, so it stays when
         // the import is taken out.
         let mut was_asked = folder.state == FolderState::Asked;
         let mut number = 1;

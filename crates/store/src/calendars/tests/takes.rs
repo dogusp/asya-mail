@@ -1,7 +1,7 @@
 //! What comes in by mail about a meeting, and the answer that is sent once the calendar has it: both or neither, once, and never for a
 //! meeting the user did not answer.
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, CameByMail, EventCall, EventDraft, EventNews, EventOutcome, EventSaved, EventSeen,
     EventWish, EventWork, ItemChangeId, Reply, TakenBy, Telling, Timestamp, Told,
 };
@@ -27,10 +27,10 @@ fn given(answer: Answer) -> InvitationAnswer {
     }
 }
 
-/// What the user pressed, or `None` for what my-mail takes by itself.
+/// What the user pressed, or `None` for what Asya Mail takes by itself.
 fn take(name: &str, stamped_at: i64, answer: Option<Answer>) -> NewMeetingTake {
     let order = answer.map(|answer| NewMeetingOrder {
-        account: my_mail_model::AccountId::random(),
+        account: asya_mail_model::AccountId::random(),
         key: name.to_owned(),
         fields: "{}".to_owned(),
         order: format!("the mail {name}"),
@@ -375,7 +375,7 @@ impl Bench {
                 ..Reply::new(Answer::Tentative)
             },
         };
-        change.kept = Some(my_mail_model::Kept::new("as it was".to_owned()));
+        change.kept = Some(asya_mail_model::Kept::new("as it was".to_owned()));
         let taken = self.store().take_meeting(change, take, None).await;
         let MeetingTaken::Added(ItemsAdded::Step(step)) = taken.unwrap() else {
             panic!("it is not stored");
@@ -588,7 +588,7 @@ async fn after_an_unknown_end_a_refusal_sends_no_mail() {
     }
 }
 
-/// my-mail ended while the server was asked: it may have told the organiser, too.
+/// Asya Mail ended while the server was asked: it may have told the organiser, too.
 #[tokio::test]
 async fn a_try_that_was_cut_off_counts_as_unknown() {
     let mut bench = Bench::new().await;
@@ -604,7 +604,7 @@ async fn a_try_that_was_cut_off_counts_as_unknown() {
     assert_eq!(bench.mails().await, [] as [String; 0]);
 }
 
-/// Where my-mail alone tells the organiser, nobody else can have.
+/// Where Asya Mail alone tells the organiser, nobody else can have.
 #[tokio::test]
 async fn an_answer_that_only_the_mail_tells_goes_after_an_unknown_end() {
     let mut bench = Bench::new().await;

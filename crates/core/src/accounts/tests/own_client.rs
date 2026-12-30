@@ -3,16 +3,16 @@
 
 use std::time::Duration;
 
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_imap::{ImapServer, Security};
-use my_mail_model::{
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_imap::{ImapServer, Security};
+use asya_mail_model::{
     AccountId, ContactCard, ContactId, ContactNews, ContactPlaceRecord, ContactRecord,
     ContactRights, DavOrigin, DavServer, DavServers, FolderRole, Identity, Kept, ListScope,
     ListView, MailAccess, MailAction, MessageId, StoredContact, Timestamp,
 };
-use my_mail_net::Host;
-use my_mail_store::{Chosen, StoreError, WindowStart};
-use my_mail_sync::Connectivity;
+use asya_mail_net::Host;
+use asya_mail_store::{Chosen, StoreError, WindowStart};
+use asya_mail_sync::Connectivity;
 
 use super::adding::World;
 use super::changing::until;
@@ -160,7 +160,7 @@ impl Both {
                 kept: Kept::new(format!("{number}")),
             }))
         });
-        let page = my_mail_store::ContactPage {
+        let page = asya_mail_store::ContactPage {
             news: news.collect(),
             cursor: "next".to_owned(),
             is_full: false,
@@ -370,7 +370,7 @@ async fn stopped_in_the_middle_one_way_in_is_left() {
         let state = end(&mut both.world).await;
         if is_refused {
             assert!(matches!(state, AddingState::Local { .. }), "{state:?}");
-            // As if my-mail had been stopped there: what no account has is noted then.
+            // As if Asya Mail had been stopped there: what no account has is noted then.
             let store = &both.world.bench.records.store;
             store.note_entry_to_remove(identity(SUBJECT)).await.unwrap();
         } else {
@@ -443,7 +443,7 @@ async fn a_locked_keyring_and_a_lost_network_hold_the_sign_in() {
 #[tokio::test]
 async fn an_account_that_is_here_with_that_client_stays_the_only_one_with_it() {
     let mut both = Both::with_mails(1).await;
-    let kept = my_mail_auth::AccountSecret::of_refresh_token(both.google.signed_in_before(&[]));
+    let kept = asya_mail_auth::AccountSecret::of_refresh_token(both.google.signed_in_before(&[]));
     let other = put_in_store(&mut both.world, SUBJECT, kept).await;
     both.five_steps().await;
     let AddingState::AlreadyAdded { existing } = end(&mut both.world).await else {
@@ -608,7 +608,7 @@ async fn servers_that_cannot_be_read_stop_it() {
 #[tokio::test]
 async fn an_account_without_an_app_password_at_gmail_has_no_steps() {
     let (mut world, google) = with_google().await;
-    let kept = my_mail_auth::AccountSecret::of_refresh_token(google.signed_in_before(&[]));
+    let kept = asya_mail_auth::AccountSecret::of_refresh_token(google.signed_in_before(&[]));
     let account = put_in_store(&mut world, SUBJECT, kept).await;
     world.press(AddingCommand::SetUpOwnClient {
         account,

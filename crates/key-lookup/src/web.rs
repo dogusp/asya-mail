@@ -5,7 +5,7 @@ use std::collections::HashSet;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 use reqwest::dns::{Addrs, Name, Resolve, Resolving};
 use reqwest::header::{CONTENT_TYPE, LOCATION};
 use reqwest::redirect::Policy;
@@ -16,7 +16,7 @@ use crate::Problem;
 use crate::net::{Net, public_name};
 
 /// It says what asks and nothing else.
-const USER_AGENT: &str = "my-mail";
+const USER_AGENT: &str = "asya-mail";
 
 /// The HTTP client could not be made.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -139,7 +139,7 @@ impl Web {
         let (host, url) = allowed(url).ok_or(Problem::Unexpected)?;
         #[cfg(feature = "test-endpoints")]
         if !self.is_test {
-            my_mail_auth::guard::local_only(&url);
+            asya_mail_auth::guard::local_only(&url);
         }
         let mut asked = self.asked.lock().unwrap_or_else(PoisonError::into_inner);
         asked.insert(host.as_str().to_owned());

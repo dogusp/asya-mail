@@ -4,7 +4,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AccountSummary, CountShown, Event, FolderId, FolderRole, LabelId, ListScope,
     MailCommand, MailEvent, PaneRow, category_colour_id, nest,
 };
@@ -680,7 +680,7 @@ impl FoldersView {
         }
     }
 
-    fn add_folders(&self, tree: &my_mail_core::AccountFolders, rows: &mut Vec<Row>) {
+    fn add_folders(&self, tree: &asya_mail_core::AccountFolders, rows: &mut Vec<Row>) {
         // Everything deeper than this is under a collapsed folder.
         let mut hidden_below: Option<usize> = None;
         let naming = self.naming.filter(|(account, _)| *account == tree.account);
@@ -847,7 +847,7 @@ pub(crate) fn next(rows: &[Row], row: i32, step: i32) -> Option<usize> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountKind, Activity, FavouriteFolder, FolderRole, FolderRow};
+    use asya_mail_core::{AccountKind, Activity, FavouriteFolder, FolderRole, FolderRow};
 
     use super::super::mail_data::tests::{
         account, activity, favourites, folder, folder_id, label, labels_of, sync, tree,
@@ -1141,7 +1141,7 @@ mod tests {
         pane.view.apply(&favourites(vec![FavouriteFolder {
             id: folder_id(7),
             account: pane.work.id,
-            name: my_mail_core::FolderName::new("Receipts"),
+            name: asya_mail_core::FolderName::new("Receipts"),
             role: FolderRole::Regular,
             unread: 1,
             total: 3,
@@ -1496,7 +1496,7 @@ mod tests {
         let mut pane = pane();
         let mut norway = label(33, "Travel/Norway", true);
         norway.unread = 4;
-        norway.colour = my_mail_core::CategoryColour::preset(0).expect("a preset");
+        norway.colour = asya_mail_core::CategoryColour::preset(0).expect("a preset");
         let labels = vec![
             label(31, "Travel", true),
             label(32, "Receipts", false),

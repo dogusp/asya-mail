@@ -1,7 +1,7 @@
 //! What the small panel reads and saves. Today is Thursday 17 December 2026.
 
-use my_mail_core::AccountKind;
-use my_mail_core::calendar::{CalendarRights, Look, Offers, Shape};
+use asya_mail_core::AccountKind;
+use asya_mail_core::calendar::{CalendarRights, Look, Offers, Shape};
 
 use super::super::calendar_rows::tests::{all_day, day, timed, wall};
 use super::super::mail_data::tests::account;

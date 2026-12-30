@@ -4,8 +4,8 @@
 
 mod common;
 
+use asya_mail_graph::{ErrorKind, FolderId, GraphError, MAX_SEARCH_RESULTS};
 use common::{base, client, fixture, json as answer, preferences};
-use my_mail_graph::{ErrorKind, FolderId, GraphError, MAX_SEARCH_RESULTS};
 use serde_json::{Value, json};
 use wiremock::matchers::{method, path, query_param, query_param_is_missing};
 use wiremock::{Mock, MockServer, ResponseTemplate};

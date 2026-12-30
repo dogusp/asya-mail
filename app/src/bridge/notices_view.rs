@@ -1,11 +1,11 @@
 //! What the main window reminds of (ARCHITECTURE §9.13; DESIGN §3.23, §3.24): automatic replies that go
-//! out, a keyring that is not open (§3.48), mail links, the keys of the first days, and what was open when my-mail stopped. Plain Rust, tested
+//! out, a keyring that is not open (§3.48), mail links, the keys of the first days, and what was open when Asya Mail stopped. Plain Rust, tested
 //! without Qt.
 
-use my_mail_core::commands::{CommandId, command};
-use my_mail_core::keys::{KeyReminder, KeysCommand, KeysEvent, KeysTask};
-use my_mail_core::writing::{DraftId, WritingCommand, WritingEvent};
-use my_mail_core::{
+use asya_mail_core::commands::{CommandId, command};
+use asya_mail_core::keys::{KeyReminder, KeysCommand, KeysEvent, KeysTask};
+use asya_mail_core::writing::{DraftId, WritingCommand, WritingEvent};
+use asya_mail_core::{
     AccountId, AppCommand, AppEvent, Command, Event, ImportCommand, KeyringState, MailLink,
     MessageId, ReadingCommand, ReadingEvent, Recipient, ReminderOf, RepliesCommand, RepliesEvent,
     Started, Stopped, Task, TaughtKey, Timestamp,
@@ -18,9 +18,9 @@ use super::reading_view::{Notice, Offer};
 use super::replies_text::reminder;
 use super::when::Calendar;
 
-/// Has the desktop open mail links in my-mail; for a terminal.
+/// Has the desktop open mail links in Asya Mail; for a terminal.
 pub(crate) const LINK_COMMAND: &str =
-    "xdg-settings set default-url-scheme-handler mailto io.github.dogusp.my-mail.desktop";
+    "xdg-settings set default-url-scheme-handler mailto io.github.dogusp.asya-mail.desktop";
 
 /// What the object does after a call.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -39,7 +39,7 @@ pub(crate) enum Effect {
     New(String),
     /// The main window does this command.
     Run(CommandId),
-    /// These were open when my-mail stopped, then.
+    /// These were open when Asya Mail stopped, then.
     Drafts(Vec<DraftId>, Timestamp),
     Messages(Vec<MessageId>),
     /// A message that is a file gets a window, with the desktop's permission to put it in front.
@@ -77,13 +77,13 @@ pub(crate) struct NoticesView {
     on: Vec<ReminderOf>,
     /// What is to be said of a key.
     key: Option<KeyReminder>,
-    /// The main window is wanted: not when a mail link started my-mail.
+    /// The main window is wanted: not when a mail link started Asya Mail.
     main_window: bool,
     ask_mail_links: bool,
     /// Whom the link that waits for an account is to.
     waiting: Option<Vec<Recipient>>,
     teach_keys: bool,
-    /// my-mail stopped unexpectedly, and it is not known yet whether mail waits to be sent.
+    /// Asya Mail stopped unexpectedly, and it is not known yet whether mail waits to be sent.
     look_for_unsent: bool,
 }
 
@@ -170,7 +170,7 @@ fn waiting(to: &[Recipient]) -> String {
 }
 
 impl NoticesView {
-    /// `by_link`: a mail link started my-mail, and it is not known yet whether only that is wanted.
+    /// `by_link`: a mail link started Asya Mail, and it is not known yet whether only that is wanted.
     pub(crate) fn new(by_link: bool) -> Self {
         Self {
             main_window: !by_link,
@@ -487,7 +487,7 @@ impl NoticesView {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountKind, Problem, ProblemReason};
+    use asya_mail_core::{AccountKind, Problem, ProblemReason};
 
     use super::super::acting::tests::message;
     use super::super::mail_data::tests::account;
@@ -527,7 +527,7 @@ mod tests {
         let read = Event::Reading(ReadingEvent::FromFile {
             message,
             path: path.clone(),
-            name: my_mail_core::SafeFileName::new("offer.eml"),
+            name: asya_mail_core::SafeFileName::new("offer.eml"),
             activation: activation.clone(),
         });
         let file = OpenFile {
@@ -673,7 +673,7 @@ mod tests {
         assert_eq!(face.replies_action, "Show");
         assert_eq!(view.act(), [Effect::ShowReplies]);
         // One of them is removed.
-        let left = my_mail_core::AccountSummary {
+        let left = asya_mail_core::AccountSummary {
             id: own,
             ..account(AccountKind::Personal, "alex@example.org")
         };
@@ -903,13 +903,13 @@ mod tests {
         count: usize,
     ) -> Option<Vec<Effect>> {
         told(view, stopped);
-        let waiting = |number| my_mail_core::writing::OutboxMessage {
+        let waiting = |number| asya_mail_core::writing::OutboxMessage {
             draft: draft(number).unwrap(),
             account: AccountId::random(),
             people: Vec::new(),
             subject: String::new(),
             queued_at: at(-1),
-            state: my_mail_core::writing::OutboxState::Waiting,
+            state: asya_mail_core::writing::OutboxState::Waiting,
             is_about_meeting: false,
         };
         view.apply(&Event::Writing(WritingEvent::Outbox(

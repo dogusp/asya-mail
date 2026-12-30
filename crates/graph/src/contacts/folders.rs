@@ -1,7 +1,7 @@
 //! Where contacts are: the main folder ("Contacts") and the folders the user made.
 //!
 //! <https://learn.microsoft.com/graph/api/user-list-contactfolders>, `contactfolder-list-childfolders` (read
-//! 2026-12-23). my-mail reads them and makes none: its screens have groups, not folders.
+//! 2026-12-23). Asya Mail reads them and makes none: its screens have groups, not folders.
 
 use std::collections::{HashSet, VecDeque};
 use std::fmt;

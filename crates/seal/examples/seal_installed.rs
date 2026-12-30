@@ -1,19 +1,19 @@
-//! Whether the `my-mail-seal` of a package works where the package was installed: found beside this program as my-mail finds
+//! Whether the `asya-mail-seal` of a package works where the package was installed: found beside this program as Asya Mail finds
 //! it, locked in, and able to do its work.
 //!
-//! `packaging/tests` puts it beside my-mail. With an argument it takes the programs of that folder instead.
+//! `packaging/tests` puts it beside Asya Mail. With an argument it takes the programs of that folder instead.
 #![allow(clippy::unwrap_used)] // The first thing that goes wrong ends it, and says what.
 
 use std::io::Write as _;
 use std::path::PathBuf;
 use std::time::SystemTime;
 
-use my_mail_confine::{Helper, Limits, Program};
-use my_mail_seal::own::{new_passphrase, usual_end};
-use my_mail_seal::protocol::Locked;
-use my_mail_seal::{OwnPgp, Seals};
+use asya_mail_confine::{Helper, Limits, Program};
+use asya_mail_seal::own::{new_passphrase, usual_end};
+use asya_mail_seal::protocol::Locked;
+use asya_mail_seal::{OwnPgp, Seals};
 
-const PROGRAM: &str = "my-mail-seal";
+const PROGRAM: &str = "asya-mail-seal";
 const TEXT: &[u8] = b"Content-Type: text/plain\r\n\r\nSee you at nine.\r\n";
 
 #[tokio::main]

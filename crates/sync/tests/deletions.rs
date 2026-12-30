@@ -8,13 +8,13 @@ mod common;
 use std::sync::Arc;
 use std::time::Duration;
 
+use asya_mail_auth as _;
+use asya_mail_graph::{GraphClient, RetryPolicy};
+use asya_mail_model::{FailureReason, MailAction, Timestamp};
+use asya_mail_store::{Deletion, can_try_again};
+use asya_mail_sync::{Engine, Parts};
 use common::fake::{Addresses, Look, State, Trouble, error};
 use common::{Bench, PATIENCE};
-use my_mail_auth as _;
-use my_mail_graph::{GraphClient, RetryPolicy};
-use my_mail_model::{FailureReason, MailAction, Timestamp};
-use my_mail_store::{Deletion, can_try_again};
-use my_mail_sync::{Engine, Parts};
 use serde_json as _;
 
 const A: &str = "f-inbox-0000";

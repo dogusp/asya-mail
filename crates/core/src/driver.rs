@@ -5,7 +5,7 @@
 use std::future::Future;
 use std::pin::Pin;
 
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::task::{JoinError, JoinSet};
 
@@ -616,7 +616,7 @@ pub(crate) async fn run_started<H: Handler>(
 mod tests {
     use std::sync::{Arc, Mutex};
 
-    use my_mail_store::NotOnServer;
+    use asya_mail_store::NotOnServer;
 
     use super::*;
     use crate::command::CommandSender;

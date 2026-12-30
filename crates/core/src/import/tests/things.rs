@@ -3,20 +3,20 @@
 
 use std::num::NonZeroU16;
 
-use my_mail_auth::AccessToken;
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
-use my_mail_dav::{Dav, Kind as DavKind};
-use my_mail_google::fake::FakeGoogle;
-use my_mail_graph::{AccessTokens, GraphConfig, TokenUnavailable};
-use my_mail_model::{
+use asya_mail_auth::AccessToken;
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_dav::{Dav, Kind as DavKind};
+use asya_mail_google::fake::FakeGoogle;
+use asya_mail_graph::{AccessTokens, GraphConfig, TokenUnavailable};
+use asya_mail_model::{
     AppRegistration, Capabilities, ConfirmedFolders, DavOrigin, DavServer, DavServers, DisplayName,
     Encryption, Identity, IdentityKey, MailAccess, MailServer, MailServers, NewAccess, NewAccount,
     Origin, Permissions, RemoteId,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{FileText, ImportId, ImportKind, ImportTarget as Target};
-use my_mail_sync::{Backoff, CalendarConfig};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{FileText, ImportId, ImportKind, ImportTarget as Target};
+use asya_mail_sync::{Backoff, CalendarConfig};
 use tokio::sync::Notify;
 
 use super::super::homes::{Answer, CalendarHome, ContactHome, RealHomes, Takes};
@@ -121,7 +121,7 @@ impl Mailbox for Sign {
     }
 }
 
-/// The real accounts, which my-mail ends at one of its questions.
+/// The real accounts, which Asya Mail ends at one of its questions.
 struct Ending {
     inner: RealHomes<Sign>,
     /// How many questions are still answered; `None`: all of them.
@@ -222,7 +222,7 @@ struct World {
 fn new_account(place: &Where) -> NewAccount {
     let address = "me1@example.com".parse().unwrap();
     let name = DisplayName::new("Test Person");
-    let registration = AppRegistration::MyMail;
+    let registration = AppRegistration::AsyaMail;
     match place {
         Where::Microsoft => {
             let identity = IdentityKey {
@@ -349,7 +349,7 @@ impl World {
         tokio::time::timeout(PATIENCE, known).await.unwrap();
     }
 
-    /// my-mail is ended from outside and starts again.
+    /// Asya Mail is ended from outside and starts again.
     async fn kill(&mut self) {
         for task in &mut self.hubs.tasks {
             task.abort();
@@ -456,14 +456,14 @@ impl World {
         self.begin().await
     }
 
-    async fn own(&self, import: ImportId) -> my_mail_store::Import {
+    async fn own(&self, import: ImportId) -> asya_mail_store::Import {
         let imports = self.store.imports().await.unwrap();
         imports.into_iter().find(|own| own.id == import).unwrap()
     }
 
     /// Waits for as long as the import goes on: only when nothing of it changes any more, or it changes on and on, it does not come to
     /// that.
-    async fn until(&self, import: ImportId, is: impl Fn(&my_mail_store::Import) -> bool) {
+    async fn until(&self, import: ImportId, is: impl Fn(&asya_mail_store::Import) -> bool) {
         let mut before = None;
         let mut since = tokio::time::Instant::now();
         let begun = since;
@@ -732,7 +732,7 @@ async fn state(
     )
 }
 
-/// Lets my-mail end at each step and go on; `cut` says how it ends at one, and is done when it did not come to it.
+/// Lets Asya Mail end at each step and go on; `cut` says how it ends at one, and is done when it did not come to it.
 async fn cut_everywhere(end: ImportState, by_server: bool) -> usize {
     let mut whole = None;
     let mut step = 0;
@@ -848,7 +848,7 @@ async fn what_somebody_changed_or_added_stays() {
     assert_eq!((result.there, result.removed, result.changed), (3, 2, 1));
     assert_eq!(people.sums.removed, 2);
     // Nobody is in the group any more: it is gone, and nothing is said of it.
-    assert_eq!(people.state, my_mail_store::TargetState::Removed);
+    assert_eq!(people.state, asya_mail_store::TargetState::Removed);
     assert_eq!(stays(&people), None);
     assert_eq!(said(&fake, "people"), Vec::<String>::new());
     world.stop().await;
@@ -871,7 +871,7 @@ async fn a_calendar_that_is_gone_already_is_not_said_to_stay() {
     world.send(ImportCommand::Remove(import));
     world.ends(import, ImportState::Removed).await;
     let [events, _] = world.targets(import).await;
-    assert_eq!(events.state, my_mail_store::TargetState::Removed);
+    assert_eq!(events.state, asya_mail_store::TargetState::Removed);
     assert_eq!((events.is_in_use, stays(&events)), (false, None));
     world.stop().await;
 }
@@ -882,13 +882,13 @@ fn what_stays_is_said_when_the_import_is_out() {
     let target = |is_in_use, is_only_named| Target {
         kind: ImportKind::Contacts,
         name: FileText::new("Imported".to_owned()),
-        state: my_mail_store::TargetState::There,
+        state: asya_mail_store::TargetState::There,
         place: None,
         remote_id: Some("group".to_owned()),
         is_only_named,
         is_in_use,
         chosen: 2,
-        sums: my_mail_store::ImportSums::default(),
+        sums: asya_mail_store::ImportSums::default(),
     };
     let own = target(false, false);
     for state in [ImportState::Done, ImportState::Removing] {
@@ -907,47 +907,50 @@ async fn a_calendar_stays_when_the_user_just_made_an_event_in_it() {
     let import = world.queued(&BOTH).await;
     world.ends(import, ImportState::Done).await;
     let [events, _] = world.targets(import).await;
-    let now = my_mail_model::Timestamp::now();
-    let day = |days| my_mail_model::Day::from_epoch_days(days).unwrap();
-    let draft = my_mail_model::EventDraft {
-        time: my_mail_model::EventTime::AllDay {
+    let now = asya_mail_model::Timestamp::now();
+    let day = |days| asya_mail_model::Day::from_epoch_days(days).unwrap();
+    let draft = asya_mail_model::EventDraft {
+        time: asya_mail_model::EventTime::AllDay {
             first: day(20_200),
             until: day(20_201),
         },
-        says: my_mail_model::EventWish {
+        says: asya_mail_model::EventWish {
             title: Some("Mine".to_owned()),
-            ..my_mail_model::EventWish::default()
+            ..asya_mail_model::EventWish::default()
         },
     };
-    let call = my_mail_model::EventCall {
+    let call = asya_mail_model::EventCall {
         calendar: events.remote_id.unwrap().parse().unwrap(),
-        work: my_mail_model::EventWork::Create {
-            key: my_mail_model::NewItemKey::random(now),
+        work: asya_mail_model::EventWork::Create {
+            key: asya_mail_model::NewItemKey::random(now),
             draft: Box::new(draft),
         },
-        telling: my_mail_model::Telling::Nobody,
+        telling: asya_mail_model::Telling::Nobody,
         at: now,
     };
-    let own = my_mail_store::NewItemChange {
+    let own = asya_mail_store::NewItemChange {
         account: world.account,
-        call: my_mail_store::ItemCall::Event(call),
+        call: asya_mail_store::ItemCall::Event(call),
         kept: None,
     };
-    let later = my_mail_model::Timestamp::from_unix_millis(now.unix_millis() + 600_000);
+    let later = asya_mail_model::Timestamp::from_unix_millis(now.unix_millis() + 600_000);
     let added = world.store.add_item_changes(vec![own], Some(later)).await;
-    assert!(matches!(added.unwrap(), my_mail_store::ItemsAdded::Step(_)));
+    assert!(matches!(
+        added.unwrap(),
+        asya_mail_store::ItemsAdded::Step(_)
+    ));
     world.send(ImportCommand::Remove(import));
     world.ends(import, ImportState::Removed).await;
     // What came in is gone, and the calendar is still there for the event that is to come.
     let calendar = world.new_calendar().await.unwrap();
     assert_eq!(said(&fake, &calendar), Vec::<String>::new());
     let [events, _] = world.targets(import).await;
-    assert_eq!(events.state, my_mail_store::TargetState::There);
+    assert_eq!(events.state, asya_mail_store::TargetState::There);
     assert_eq!(events.sums.removed, 3);
     assert_eq!(stays(&events), Some(ImportStays::InUse));
     let waiting = world.store.waiting_items().await.unwrap();
     assert_eq!(waiting.len(), 1, "{waiting:?}");
-    assert_eq!(waiting[0].state, my_mail_store::ItemState::Held);
+    assert_eq!(waiting[0].state, asya_mail_store::ItemState::Held);
     world.stop().await;
 }
 
@@ -1421,8 +1424,8 @@ impl Homes for NoGroups {
     }
 
     fn contacts(&self, _: AccountId) -> Answer<'_, Takes<ContactHome>> {
-        let can = my_mail_model::ContactAbilities {
-            groups: my_mail_model::ContactGroups::None,
+        let can = asya_mail_model::ContactAbilities {
+            groups: asya_mail_model::ContactGroups::None,
             favourites: false,
             directory: false,
             kinds_of_email: false,

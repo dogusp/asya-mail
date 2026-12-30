@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The scroll bar: a thin round handle, 3 px, at the outer edge of a 10 px strip over the content's edge. Under the pointer it grows
 // to 6 px, away from the edge, so that it is easy to take.

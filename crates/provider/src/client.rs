@@ -1,8 +1,8 @@
 //! The client of an account, whichever it is.
 
-use my_mail_graph::{AccessTokens, GraphClient};
-use my_mail_model::{Capabilities, DeltaCursor, DeltaLink, EmailAddress, Folder, ServerId};
-use my_mail_store::{
+use asya_mail_graph::{AccessTokens, GraphClient};
+use asya_mail_model::{Capabilities, DeltaCursor, DeltaLink, EmailAddress, Folder, ServerId};
+use asya_mail_store::{
     Answer, AttachmentRecord, CategoryWork, DeletionWork, FolderWork, MailFacts, MessageWork,
     RemoteCategory, SenderResult, SenderWork,
 };
@@ -96,9 +96,9 @@ impl<T> Client<T> {
         }
     }
 
-    /// Takes over what the store has noted of the folders, where some of them are my-mail's own making: Gmail's label for snoozed messages is known
+    /// Takes over what the store has noted of the folders, where some of them are Asya Mail's own making: Gmail's label for snoozed messages is known
     /// by this alone. `snoozed` is the folder for them that is ours by the store's note
-    /// ([`Store::own_snoozed_folder`](my_mail_store::Store::own_snoozed_folder)). To be done whenever [`Self::paths`] are renewed.
+    /// ([`Store::own_snoozed_folder`](asya_mail_store::Store::own_snoozed_folder)). To be done whenever [`Self::paths`] are renewed.
     pub fn learn_folders(&self, stored: &[Folder], snoozed: Option<&ServerId>) {
         match self {
             Self::Graph(_) => {}
@@ -135,7 +135,7 @@ impl<T> Client<T> {
         }
     }
 
-    /// Where drafts and copies of sent mail are whole messages that my-mail puts there itself ([`ImapMailbox::save_draft`],
+    /// Where drafts and copies of sent mail are whole messages that Asya Mail puts there itself ([`ImapMailbox::save_draft`],
     /// [`ImapMailbox::find_own`], [`ImapMailbox::is_there`], [`ImapMailbox::remove_draft`], [`ImapMailbox::file_sent`]). `None` where the server keeps the draft and files what was
     /// sent.
     #[must_use]

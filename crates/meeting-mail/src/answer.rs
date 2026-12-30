@@ -1,9 +1,9 @@
 //! The answer to an invitation (RFC 5546 3.2.3 and 3.2.7), from whoever is invited to whoever holds the meeting.
 
+use asya_mail_compose::{Recipient, ThreadHeaders};
+use asya_mail_ical::{Address, Answer, CalendarTime, InstanceId, Method, Series};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_compose::{Recipient, ThreadHeaders};
-use my_mail_ical::{Address, Answer, CalendarTime, InstanceId, Method, Series};
 
 use crate::times::When;
 use crate::words::{self, Meeting};

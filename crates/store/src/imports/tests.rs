@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use my_mail_model::{Account, FolderRole, InternetId, ServerId};
+use asya_mail_model::{Account, FolderRole, InternetId, ServerId};
 use proptest::prelude::*;
 
 use super::*;
@@ -729,7 +729,7 @@ async fn a_removal_that_was_not_undone_takes_all_of_it() {
     running(&store, account.id, 5_001).await;
     let stays = running(&store, other.id, 2).await;
     store.set_removal_pending(account.id, true).await.unwrap();
-    // It was begun, and my-mail ended: half of an import is nobody's, whatever becomes of the account.
+    // It was begun, and Asya Mail ended: half of an import is nobody's, whatever becomes of the account.
     let gone = account.id;
     store
         .step(move |db| {
@@ -837,7 +837,7 @@ async fn another_mailbox_ends_what_went_into_the_old_one() {
 async fn new_export(
     store: &Store,
     account: AccountId,
-    folders: Vec<my_mail_model::FolderId>,
+    folders: Vec<asya_mail_model::FolderId>,
 ) -> ExportId {
     let choice = ExportChoice {
         folders,
@@ -850,7 +850,7 @@ async fn new_export(
 }
 
 /// Mail in an inbox, in Drafts with one that is only here, and in the archive.
-async fn some_mail(store: &Store, account: &Account) -> Vec<my_mail_model::FolderId> {
+async fn some_mail(store: &Store, account: &Account) -> Vec<asya_mail_model::FolderId> {
     let account = account.id;
     store
         .call(move |connection, _| {
@@ -860,7 +860,7 @@ async fn some_mail(store: &Store, account: &Account) -> Vec<my_mail_model::Folde
             let dates = [30, 9, 10, 49, 50];
             let messages = dates.map(|date| remote_message(&format!("m{date}"), date));
             add_messages(connection, ids[0], messages.to_vec());
-            let draft = my_mail_model::DraftId::from_raw(1).unwrap();
+            let draft = asya_mail_model::DraftId::from_raw(1).unwrap();
             let here = remote_message(ServerId::of_draft(draft).as_str(), 20);
             add_messages(connection, ids[1], vec![here, remote_message("draft", 20)]);
             add_messages(connection, ids[2], vec![remote_message("other", 20)]);
@@ -870,7 +870,7 @@ async fn some_mail(store: &Store, account: &Account) -> Vec<my_mail_model::Folde
         .unwrap()
 }
 
-/// The account is removed, my-mail ends, and it is undone.
+/// The account is removed, Asya Mail ends, and it is undone.
 async fn removed_and_undone(root: &Path, store: Store, account: AccountId) -> Store {
     store.set_removal_pending(account, true).await.unwrap();
     let export = store.exports().await.unwrap().remove(0).id;
@@ -1004,7 +1004,7 @@ async fn an_export_goes_message_by_message() {
 async fn an_export_is_counted_before_it_begins() {
     let (_root, store, account) = bench().await;
     let folders = some_mail(&store, &account).await;
-    let choice = |folders: &[my_mail_model::FolderId], from, until| ExportChoice {
+    let choice = |folders: &[asya_mail_model::FolderId], from, until| ExportChoice {
         folders: folders.to_vec(),
         from: Some(Timestamp::from_unix_millis(from)),
         until: Some(Timestamp::from_unix_millis(until)),
@@ -1079,7 +1079,7 @@ async fn a_file_that_is_gone_is_written_again() {
 /// In a mailbox that has labels the lists show a message in one folder, and it is saved with every other one it lies in, once.
 #[tokio::test]
 async fn an_export_takes_what_is_shown_elsewhere_too() {
-    use my_mail_model::{Place, Places};
+    use asya_mail_model::{Place, Places};
     let (_root, store, account) = bench().await;
     let folders = some_mail(&store, &account).await;
     store
@@ -1097,7 +1097,7 @@ async fn an_export_takes_what_is_shown_elsewhere_too() {
         })
         .await
         .unwrap();
-    let chosen = async |folders: &[my_mail_model::FolderId]| {
+    let chosen = async |folders: &[asya_mail_model::FolderId]| {
         let id = new_export(&store, account.id, folders.to_vec()).await;
         let items = store.waiting_export_items(id, None, 10).await.unwrap();
         items
@@ -1304,7 +1304,7 @@ async fn a_start_ends_the_deleting_of_what_was_not_chosen() {
     let items = vec![item(1, 0), item(2, 1)];
     store.add_import_items(id, items).await.unwrap();
     let plan = plan(account.id, vec![folder(1, 1, true), folder(2, 1, false)]);
-    // my-mail ends right after it began.
+    // Asya Mail ends right after it began.
     store.step(move |db| begin(db, id, &plan)).await.unwrap();
     store.close().await.unwrap();
     let store = open(root.path()).await;
@@ -1384,7 +1384,7 @@ async fn each_message_is_looked_at_once() {
         loss(Some(5), "flag"),
     ];
     for _ in 0..2 {
-        // Twice, as when my-mail was cut off before it knew: it counts once.
+        // Twice, as when Asya Mail was cut off before it knew: it counts once.
         store
             .looked_at_import_items(id, looks.clone(), lost.clone())
             .await

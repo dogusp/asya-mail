@@ -9,10 +9,10 @@
 
 use std::time::Duration;
 
-use my_mail_model::Kept;
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{Attempt, CalendarError, Refusal};
-use my_mail_store::{
+use asya_mail_model::Kept;
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{Attempt, CalendarError, Refusal};
+use asya_mail_store::{
     BOTH_STAY, CALENDAR_GONE, CHANGED_ELSEWHERE, GONE, ItemCall, ItemOutcome, KEPT_LOST,
 };
 
@@ -25,7 +25,7 @@ pub const WOULD_TELL: &str = "would_tell";
 pub const INVITATIONS_UNDECIDED: &str = "invitations_undecided";
 /// As [`INVITATIONS_UNDECIDED`], and whatever is chosen the server may write to people as well.
 pub const SERVER_MAY_TELL: &str = "invitations_undecided_server_may_tell";
-pub use my_mail_store::LOSES_SOMETHING;
+pub use asya_mail_store::LOSES_SOMETHING;
 /// Nothing is before this occurrence any more: it would be a change of the whole series.
 pub const WHOLE_SERIES: &str = "whole_series";
 
@@ -190,7 +190,7 @@ pub enum WhyNot {
     NoRoom,
     /// It is too large, or a file that goes with it is.
     TooLarge,
-    /// my-mail's copy of a file that was to go with it is damaged or gone.
+    /// Asya Mail's copy of a file that was to go with it is damaged or gone.
     FileGone,
     /// It is somebody else's meeting.
     NotYours,
@@ -310,10 +310,10 @@ pub(super) fn has_to_be_read(error: &CalendarError) -> bool {
 mod tests {
     use std::sync::Arc;
 
-    use my_mail_dav::{DavError, Network};
-    use my_mail_google::GoogleError;
-    use my_mail_graph::{GraphError, TokenProblem, TokenUnavailable};
-    use my_mail_model::{
+    use asya_mail_dav::{DavError, Network};
+    use asya_mail_google::GoogleError;
+    use asya_mail_graph::{GraphError, TokenProblem, TokenUnavailable};
+    use asya_mail_model::{
         CalendarCall, CalendarOutcome, CalendarWork, ClaimedAddress, CutSince, DisplayName,
         EventCall, EventField, EventNews, EventOutcome, EventSaved, EventSeen, EventWork, Mailbox,
         SinceCut, Telling, Timestamp, Told,

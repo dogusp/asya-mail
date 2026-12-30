@@ -147,7 +147,7 @@ That says the download is whole. That it was built from Asya Mail's public sourc
 program `gh` can tell for every file, on every system:
 
 ```bash
-gh attestation verify asya-mail-1.2.2-x86_64.AppImage --repo dogusp/asya-mail
+gh attestation verify asya-mail-1.3.0-x86_64.AppImage --repo dogusp/asya-mail
 ```
 
 ### New versions
@@ -994,7 +994,8 @@ treated like any mail from the internet, and its sender hears nothing of it.
 ## Notifications
 
 Asya Mail tells you about new mail in the Inbox, about mail that could not be sent, and about events. With Focused and Other on, only Focused mail is
-told of. You see nothing for the list you are looking at.
+told of. You see nothing for the list you are looking at, and nothing for a message that you send to yourself. A message from one of your accounts to
+another is told of like any other.
 
 Where your system shows buttons, you can archive a message or mark it as read from the notification.
 
@@ -1284,20 +1285,20 @@ Each of them sees your internet address, as every server does. A link you click 
 
 On Linux:
 
-| What | Where | In the Flatpak, under `~/.var/app/io.github.dogusp.my-mail/` |
+| What | Where | In the Flatpak, under `~/.var/app/io.github.dogusp.asya-mail/` |
 | --- | --- | --- |
-| Mail, calendar, contacts, drafts, signatures, recent searches, words you added | `~/.local/share/my-mail/` | `data/my-mail/` |
-| Settings | `~/.config/my-mail/` | `config/my-mail/` |
-| Attachments you opened, for at most a day or until the next start | `~/.cache/my-mail/` | `cache/my-mail/` |
-| Whether Asya Mail ended well, and which drafts were open | `~/.local/state/my-mail/` | `.local/state/my-mail/` |
+| Mail, calendar, contacts, drafts, signatures, recent searches, words you added | `~/.local/share/asya-mail/` | `data/asya-mail/` |
+| Settings | `~/.config/asya-mail/` | `config/asya-mail/` |
+| Attachments you opened, for at most a day or until the next start | `~/.cache/asya-mail/` | `cache/asya-mail/` |
+| Whether Asya Mail ended well, and which drafts were open | `~/.local/state/asya-mail/` | `.local/state/asya-mail/` |
 | Your sign-ins and passwords | your keyring | your keyring |
 
 On Windows and macOS:
 
 | What | Windows | macOS |
 | --- | --- | --- |
-| All of the above but the next two | `%LOCALAPPDATA%\my-mail` | `~/Library/Application Support/my-mail` |
-| Attachments you opened | `%LOCALAPPDATA%\my-mail\cache` | `~/Library/Caches/my-mail` |
+| All of the above but the next two | `%LOCALAPPDATA%\asya-mail` | `~/Library/Application Support/asya-mail` |
+| Attachments you opened | `%LOCALAPPDATA%\asya-mail\cache` | `~/Library/Caches/asya-mail` |
 | Your sign-ins and passwords | Credential Manager | your login keychain |
 
 The mail on this computer is **not encrypted** by Asya Mail. Other users of the computer cannot read it, but an administrator can, and so can somebody who
@@ -1308,6 +1309,8 @@ takes the disk. If that matters to you, encrypt your disk. The text of encrypted
 itself.
 
 ## Removing Asya Mail
+
+**You have version 1.2.2 or older?** It was called `my-mail` on your computer, and nothing of it is taken over: see [below](#coming-from-122-or-older).
 
 What is on the server stays there in any case. **First save the backup of your keys** if you have encrypted mail, and send what waits in the Outbox.
 
@@ -1322,7 +1325,7 @@ If nothing is to stay:
    | --- | --- |
    | `.deb` | `sudo apt remove asya-mail` |
    | `.rpm` | `sudo dnf remove asya-mail` |
-   | Flatpak | `flatpak uninstall --delete-data io.github.dogusp.my-mail` |
+   | Flatpak | `flatpak uninstall --delete-data io.github.dogusp.asya-mail` |
    | AppImage | It is one file: delete it. |
 
 3. Delete the folders in the table [above](#privacy). The Flatpak's last command did that already.
@@ -1335,6 +1338,20 @@ If nothing is to stay:
 
 **macOS.** Drag Asya Mail from Applications to the Trash. Your mail, settings and sign-ins stay. If nothing is to stay, remove your accounts in Asya Mail
 first, and afterwards delete the two folders in the table [above](#privacy).
+
+### Coming from 1.2.2 or older
+
+Up to 1.2.2 the program, its folders and its sign-ins were called `my-mail` on your computer. Newer versions are called `asya-mail` there too and don't look
+at the old ones. So remove the old version first, then install the new one and add your accounts again. Your mail comes back from the server.
+
+1. In the old version, wait until the Outbox is empty and no draft says "On this computer". Save the backup of your keys if you have encrypted mail.
+2. Remove your accounts (Settings → Accounts) and close it.
+3. Remove the package: `sudo apt remove asya-mail` or `sudo dnf remove asya-mail`, or
+   `flatpak uninstall --delete-data io.github.dogusp.my-mail`. On Windows uninstall it under Installed apps and answer "Yes". On a Mac drag it to the Trash.
+4. What is left are its folders, which you can delete: `my-mail` in `~/.local/share`, `~/.config`, `~/.local/state` and `~/.cache` on Linux, in
+   `~/Library/Application Support` and `~/Library/Caches` on a Mac, in `%LOCALAPPDATA%` on Windows.
+
+Signatures, settings and words you added to the dictionary are gone with it. Copy the signatures out before.
 
 ## When something fails
 

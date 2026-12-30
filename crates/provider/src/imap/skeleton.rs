@@ -8,7 +8,7 @@
 use std::collections::HashMap;
 use std::hash::{BuildHasher as _, RandomState};
 
-use my_mail_imap::{Parameter, Part, PartKind, Structure};
+use asya_mail_imap::{Parameter, Part, PartKind, Structure};
 
 use super::map;
 

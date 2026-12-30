@@ -2,7 +2,7 @@
 
 #![allow(clippy::expect_used, clippy::unwrap_used, clippy::panic)]
 
-use my_mail_ical::{CardDate, Contact, Name, PartialDate};
+use asya_mail_ical::{CardDate, Contact, Name, PartialDate};
 
 const LINES: [&str; 13] = [
     "N;SORT-AS=\"Fischer\":Fischer;Lena,Marie;;;;x",

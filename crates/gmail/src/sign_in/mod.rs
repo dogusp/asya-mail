@@ -13,7 +13,7 @@
 //! 3. The code is redeemed, the granted permissions are checked (the user can untick single ones),
 //!    and the ID token names the account.
 //!
-//! my-mail ships no client: the user makes one ([`GoogleClient`]). What Google calls its secret is
+//! Asya Mail ships no client: the user makes one ([`GoogleClient`]). What Google calls its secret is
 //! none for a desktop app, but it is the user's, so it is treated as one: in memory only, never in
 //! a log, an error or a `Debug` output.
 
@@ -27,8 +27,8 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::{AccessToken, RefreshToken};
-use my_mail_web::{Answer, Jitter, Loopback, LoopbackHost, Pkce, RetryPolicy, State};
+use asya_mail_auth::{AccessToken, RefreshToken};
+use asya_mail_web::{Answer, Jitter, Loopback, LoopbackHost, Pkce, RetryPolicy, State};
 use reqwest::StatusCode;
 use reqwest::header::ACCEPT;
 use secrecy::ExposeSecret as _;
@@ -325,7 +325,7 @@ impl GoogleAuthenticator {
     /// [`SignInError::HttpClient`].
     pub fn new(config: SignInConfig) -> Result<Self, SignInError> {
         let mut builder = reqwest::Client::builder()
-            .user_agent(concat!("my-mail/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("asya-mail/", env!("CARGO_PKG_VERSION")))
             .connect_timeout(config.connect_timeout)
             .timeout(config.request_timeout)
             .redirect(reqwest::redirect::Policy::none());
@@ -473,7 +473,7 @@ impl GoogleAuthenticator {
         let mut retry = 0;
         loop {
             #[cfg(feature = "test-endpoints")]
-            my_mail_auth::guard::local_only(url);
+            asya_mail_auth::guard::local_only(url);
             let response = self
                 .http
                 .post(url.clone())

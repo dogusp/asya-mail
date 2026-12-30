@@ -1,6 +1,6 @@
 //! A fake Gmail on this computer, for the tests of this crate and of every crate above it.
 //!
-//! Built only with the `test-endpoints` feature. It keeps a mailbox and answers the calls my-mail
+//! Built only with the `test-endpoints` feature. It keeps a mailbox and answers the calls Asya Mail
 //! makes as Google's documentation describes them, Google's sign-in included, so that a test goes
 //! through the real client and real connections. A call it does not know is refused with `501`, and
 //! [`FakeGmail::fail`] makes any call go wrong. It enforces what Google enforces: tokens,
@@ -27,6 +27,8 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, SystemTime};
 
+use asya_mail_auth::{AccessToken, RefreshToken};
+use asya_mail_mime::{Mime, Part};
 use base64::Engine as _;
 use base64::engine::general_purpose::{URL_SAFE, URL_SAFE_NO_PAD};
 use bytes::Bytes;
@@ -35,8 +37,6 @@ use hyper::server::conn::http1;
 use hyper::service::service_fn;
 use hyper::{HeaderMap, Method, Request, Response, StatusCode};
 use hyper_util::rt::TokioIo;
-use my_mail_auth::{AccessToken, RefreshToken};
-use my_mail_mime::{Mime, Part};
 use serde_json::{Value, json};
 use sha2::{Digest as _, Sha256};
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
@@ -424,7 +424,7 @@ impl FakeGmail {
     }
 
     /// The date Gmail has of a message.
-    pub fn date(&self, id: &MessageId, date: my_mail_model::Timestamp) {
+    pub fn date(&self, id: &MessageId, date: asya_mail_model::Timestamp) {
         if let Some(message) = self.state().messages.get_mut(id.as_str()) {
             message.date = date.unix_millis();
         }
@@ -1282,7 +1282,7 @@ impl State {
             .any(|(name, value)| name == "internalDateSource" && value == "dateHeader")
             .then(|| Mime::read(raw.clone()).ok()?.message().date())
             .flatten()
-            .map(my_mail_model::Timestamp::unix_millis);
+            .map(asya_mail_model::Timestamp::unix_millis);
         let twin = self.messages.values().find(|one| one.raw == raw);
         let twin = twin.map(|one| one.id.as_str().to_owned());
         let id = if let Some(twin) = twin.filter(|_| self.puts_together) {

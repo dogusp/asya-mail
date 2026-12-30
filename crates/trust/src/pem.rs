@@ -54,7 +54,7 @@ pub fn certificates(file: &[u8]) -> Vec<Vec<u8>> {
             blocks(&text).into_iter().map(|one| one.der).collect()
         }
     };
-    let is_one = |der: &Vec<u8>| my_mail_cms_envelope::Identity::of_certificate(der).is_ok();
+    let is_one = |der: &Vec<u8>| asya_mail_cms_envelope::Identity::of_certificate(der).is_ok();
     all.into_iter().filter(is_one).collect()
 }
 

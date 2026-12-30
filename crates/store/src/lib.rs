@@ -1,6 +1,6 @@
-//! my-mail's local database: SQLite, its schema and migrations, behind an async API.
+//! Asya Mail's local database: SQLite, its schema and migrations, behind an async API.
 //!
-//! This crate owns everything my-mail keeps on disk in its database (`$XDG_DATA_HOME/my-mail/
+//! This crate owns everything Asya Mail keeps on disk in its database (`$XDG_DATA_HOME/asya-mail/
 //! mail.db`): where the file lives, its permissions, the connection's settings, the numbered
 //! migrations of its schema, and the queries. Today that is the accounts (milestone M1), and the
 //! folders, the message list, where each sync stands and the folder pane's favourites and collapsed
@@ -11,8 +11,8 @@
 //! [`Store`] is the whole interface to the mail: open it, then call its async methods from any task.
 //!
 //! ```no_run
-//! # async fn example(new_account: my_mail_model::NewAccount) -> Result<(), my_mail_store::StoreError> {
-//! use my_mail_store::{Store, StoreError};
+//! # async fn example(new_account: asya_mail_model::NewAccount) -> Result<(), asya_mail_store::StoreError> {
+//! use asya_mail_store::{Store, StoreError};
 //!
 //! let store = Store::open_default().await?;
 //! match store.add_account(new_account).await {

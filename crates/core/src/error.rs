@@ -23,18 +23,18 @@ pub enum CoreError {
     Signals(#[source] io::Error),
 
     /// The accounts could not be opened: the mail database (see
-    /// [`StoreError::path`](my_mail_store::StoreError::path) and
-    /// [`StoreError::suggests_moving_aside`](my_mail_store::StoreError::suggests_moving_aside)),
+    /// [`StoreError::path`](asya_mail_store::StoreError::path) and
+    /// [`StoreError::suggests_moving_aside`](asya_mail_store::StoreError::suggests_moving_aside)),
     /// or the HTTP client for signing in.
     #[error("could not open the accounts")]
     Accounts(#[source] AccountsError),
 
-    /// my-mail runs already; it took over what this start was asked to open. This is not a failure:
+    /// Asya Mail runs already; it took over what this start was asked to open. This is not a failure:
     /// the process ends with success.
     #[error("Asya Mail is running already and took over")]
     HandedOver,
 
-    /// my-mail runs already, and does not answer.
+    /// Asya Mail runs already, and does not answer.
     #[error("Asya Mail is running already, and does not answer")]
     NotAnswering,
 
@@ -130,7 +130,8 @@ mod tests {
             Some("refused".to_owned())
         );
 
-        let accounts = CoreError::Accounts(AccountsError::Store(my_mail_store::StoreError::Closed));
+        let accounts =
+            CoreError::Accounts(AccountsError::Store(asya_mail_store::StoreError::Closed));
         assert_eq!(accounts.to_string(), "could not open the accounts");
         let source = accounts
             .source()

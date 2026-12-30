@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One of the seven days as a toggle (DESIGN §3.29, §3.31): its first letter in an outlined square of 32, in `selection` while it is on.
 // A screen reader hears a check box with the day's whole name.

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A month to pick a day in (DESIGN §3.13): its name with the two month buttons, the weekdays, and
 // the days in 32 px cells. Today is `accent`, the chosen day is filled with `accentFill`, days of the next

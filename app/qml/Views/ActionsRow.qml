@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The quick actions of the message row under the pointer (DESIGN §3.12): three 28 px buttons over
 // its time and marks. They act on this row alone, whatever is selected, and are for the pointer

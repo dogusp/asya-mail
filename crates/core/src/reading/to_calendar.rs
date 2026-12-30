@@ -1,14 +1,14 @@
-//! What the cards of invitations that my-mail judges itself say of the user's calendar, and what their buttons do there.
+//! What the cards of invitations that Asya Mail judges itself say of the user's calendar, and what their buttons do there.
 //!
-//! What is stored says how it goes on ([`Store::meeting_takes`](my_mail_store::Store::meeting_takes)), so a card says the same after a
+//! What is stored says how it goes on ([`Store::meeting_takes`](asya_mail_store::Store::meeting_takes)), so a card says the same after a
 //! restart. When a calendar changed, the mails that are open are judged once more against it: a change that came by itself, or by the
 //! user's press, shows as done.
 
 use std::sync::Arc;
 
-use my_mail_model::{AccountId, MessageId, Timestamp};
-use my_mail_store::{InvitationAnswer, MeetingReply, MeetingTake};
-use my_mail_sync::Connectivity;
+use asya_mail_model::{AccountId, MessageId, Timestamp};
+use asya_mail_store::{InvitationAnswer, MeetingReply, MeetingTake};
+use asya_mail_sync::Connectivity;
 use tokio::time::Instant;
 
 use super::calendars::{
@@ -311,7 +311,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
         self.tell_card(message);
     }
 
-    /// Takes a cancelled meeting out of the calendar that my-mail judged itself; `false` when the card is no such one.
+    /// Takes a cancelled meeting out of the calendar that Asya Mail judged itself; `false` when the card is no such one.
     pub(super) fn remove_from_own_calendar(&mut self, message: MessageId) -> bool {
         let Some((account, key)) = self.meeting_of(message) else {
             return false;
@@ -333,7 +333,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
     pub(super) fn calendars_for(
         &self,
         message: MessageId,
-    ) -> Option<(Calendars<M>, Vec<my_mail_model::EventId>)> {
+    ) -> Option<(Calendars<M>, Vec<asya_mail_model::EventId>)> {
         self.meeting_of(message)?;
         let calendar = self.cards.get(&message)?.calendar.as_ref()?;
         Some((self.calendars.clone()?, calendar.side.itself()))
@@ -342,8 +342,8 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::ItemChangeId;
-    use my_mail_store::{CHANGED_ELSEWHERE, FATE_UNKNOWN, GONE, ItemState};
+    use asya_mail_model::ItemChangeId;
+    use asya_mail_store::{CHANGED_ELSEWHERE, FATE_UNKNOWN, GONE, ItemState};
 
     use super::*;
     use crate::reading::view::CalendarProgress;
@@ -500,7 +500,7 @@ mod tests {
         assert_eq!(given(failed, None, Some(Accepted)), Some((Accepted, None)));
         // Then what is in the outbox, then what the calendar has, with the time that was proposed with just that.
         let mut waiting = reply(Tentative);
-        waiting.on_its_way = my_mail_model::DraftId::from_raw(5);
+        waiting.on_its_way = asya_mail_model::DraftId::from_raw(5);
         assert_eq!(
             given(Vec::new(), Some(&waiting), Some(Accepted)),
             Some((Tentative, proposed))

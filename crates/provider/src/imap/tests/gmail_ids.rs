@@ -1,7 +1,7 @@
 //! What Gmail's folders and messages are called by its API.
 
-use my_mail_model::Place as GmailPlace;
-use my_mail_store::{FolderAtGmail, IdsAtGmail, OwnClientNeeds};
+use asya_mail_model::Place as GmailPlace;
+use asya_mail_store::{FolderAtGmail, IdsAtGmail, OwnClientNeeds};
 
 use super::common::{Folder as Box_, PLAIN, mail};
 use super::*;
@@ -62,7 +62,7 @@ fn token_at(holder: &Holder, path: &str) -> ServerId {
 }
 
 fn label(name: &str) -> FolderAtGmail {
-    FolderAtGmail::Label(my_mail_model::CategoryName::new(name).unwrap())
+    FolderAtGmail::Label(asya_mail_model::CategoryName::new(name).unwrap())
 }
 
 fn id(folder: &ServerId, validity: u32, uid: u32) -> ServerId {

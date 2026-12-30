@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The line between two panes (DESIGN §2.7): 1 px `border`, inside an invisible 6 px zone that is
 // dragged to resize the pane on its left. It shows the size it is given and reports the size

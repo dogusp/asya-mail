@@ -22,7 +22,7 @@ const FORM: u32 = 1;
 /// Why a stored text cannot be read.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum StoredError {
-    /// A newer version of my-mail wrote it.
+    /// A newer version of Asya Mail wrote it.
     #[error("what is stored has a form newer than this version")]
     NewerForm,
     /// It is damaged, or something else.

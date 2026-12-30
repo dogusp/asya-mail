@@ -25,24 +25,24 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use my_mail_compose::{
+use asya_mail_compose::{
     AttachmentWords, Blocker, Draft, DraftSignature, EmbeddedPicture, Field, Fragment,
     PictureSource, Quote, Recipient, RecipientGroup, RecipientList, SavedBody, Sender, SignatureId,
     Warning, check, large_audience, new_content_id,
 };
-use my_mail_graph::{GraphClient, GraphError, MAX_ATTACHMENT_BYTES};
-use my_mail_model::{
+use asya_mail_graph::{GraphClient, GraphError, MAX_ATTACHMENT_BYTES};
+use asya_mail_model::{
     AccountId, ClaimedAddress, ContactGroupId, DraftId, EmailAddress, FolderRole, MessageId,
     SafeFileName, ServerId, Subject, Timestamp,
 };
-use my_mail_pictures::{MAX_PICTURE_BYTES, Picture};
-use my_mail_provider::{Client, ProviderError};
-use my_mail_store::{
+use asya_mail_pictures::{MAX_PICTURE_BYTES, Picture};
+use asya_mail_provider::{Client, ProviderError};
+use asya_mail_store::{
     Copied, CopyError, DraftFile, DraftRow, DraftText, DraftWriting, HiddenPeople, NewDraft,
     NewDraftFile, NotOnServer, OwnKeyId, Protection, SealedFrom, Store, StoreError, Touched,
     Withheld,
 };
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::task::{AbortHandle, Id, JoinSet};
 use tokio::time::Instant;
@@ -110,7 +110,7 @@ pub(super) struct Own<M> {
 /// A file on its way into a mail, or one that did not make it.
 struct Loose {
     id: i64,
-    /// The place it has in the stored draft from the start, so that it is missed there whenever my-mail
+    /// The place it has in the stored draft from the start, so that it is missed there whenever Asya Mail
     /// ends. `None` when that could not be written down.
     row: Option<i64>,
     name: SafeFileName,
@@ -458,7 +458,7 @@ pub(super) struct Hub<M> {
     /// The calendar's hub, once it said where it hears.
     pub(super) calendar: Option<mpsc::UnboundedSender<crate::calendar::Input>>,
     from_files: FromFiles,
-    /// What was dragged out of my-mail or opened.
+    /// What was dragged out of Asya Mail or opened.
     copies: Copies,
     /// The accounts' own hub.
     manager: Option<mpsc::WeakUnboundedSender<manager::Input>>,
@@ -482,7 +482,7 @@ pub(super) struct Hub<M> {
     told_unsent: u32,
     /// What was told of the mails about meetings.
     pub(super) told_orders: BTreeMap<DraftId, OrderState>,
-    /// What was stored when my-mail started is read.
+    /// What was stored when Asya Mail started is read.
     pub(super) is_restored: bool,
     /// Whether anybody hears what is said.
     pub(super) listening: Listening,
@@ -707,7 +707,7 @@ impl<M: Mailbox> Hub<M> {
         *self.network.borrow() == Connectivity::Offline
     }
 
-    pub(super) fn undo_window(&self) -> my_mail_compose::UndoWindow {
+    pub(super) fn undo_window(&self) -> asya_mail_compose::UndoWindow {
         self.settings.borrow().undo_send
     }
 
@@ -872,7 +872,7 @@ impl<M: Mailbox> Hub<M> {
         }
     }
 
-    /// Ends whatever still runs. What came of a sending and was not heard yet is written down before my-mail is gone: otherwise it would
+    /// Ends whatever still runs. What came of a sending and was not heard yet is written down before Asya Mail is gone: otherwise it would
     /// have to ask the user about a mail of which it knew.
     async fn end_tasks(&mut self) {
         self.tasks.abort_all();
@@ -955,7 +955,7 @@ impl<M: Mailbox> Hub<M> {
         }
     }
 
-    /// What was not finished when my-mail ended. Again after a while, when it cannot be read.
+    /// What was not finished when Asya Mail ended. Again after a while, when it cannot be read.
     async fn restore(&mut self) {
         // Without knowing which orders count no more, none is taken up.
         let found = match self.store.withheld().await {
@@ -987,7 +987,7 @@ impl<M: Mailbox> Hub<M> {
         }
     }
 
-    /// my-mail ends while Send still waits for a file: the message is put in the outbox as one that was not
+    /// Asya Mail ends while Send still waits for a file: the message is put in the outbox as one that was not
     /// sent, where the user finds it at the next start, with the file to attach again.
     async fn hold_unfinished(&mut self) {
         for compose in self.window_ids() {
@@ -999,7 +999,7 @@ impl<M: Mailbox> Hub<M> {
         }
     }
 
-    /// Puts a mail for which Send still waits in the outbox and closes its window, for my-mail ends. Says which
+    /// Puts a mail for which Send still waits in the outbox and closes its window, for Asya Mail ends. Says which
     /// files are not whole. `None` when there is none, or it could not be sent as it is.
     async fn hold_send(&mut self, compose: ComposeId) -> Option<(DraftId, Vec<i64>)> {
         let window = self.windows.get(&compose)?;
@@ -1618,7 +1618,7 @@ impl<M: Mailbox> Hub<M> {
         &mut self,
         compose: ComposeId,
         message: MessageId,
-        kind: my_mail_compose::AnswerKind,
+        kind: asya_mail_compose::AnswerKind,
     ) {
         if is_from_file(message) {
             return self.open_answer_to_file(compose, message, kind).await;
@@ -1675,7 +1675,7 @@ impl<M: Mailbox> Hub<M> {
         &mut self,
         compose: ComposeId,
         message: MessageId,
-        kind: my_mail_compose::AnswerKind,
+        kind: asya_mail_compose::AnswerKind,
     ) {
         let Some(mail) = self.from_files.get(message) else {
             return self.not_opened(compose, Problem::not_found());
@@ -2444,7 +2444,7 @@ impl<M: Mailbox> Hub<M> {
 
     /// The new drafts of `account` that the server was asked for and whose messages are not known yet, by their
     /// keys: the list may bring one of them before.
-    fn unmade(&self, account: AccountId) -> Vec<(DraftId, my_mail_graph::DraftKey)> {
+    fn unmade(&self, account: AccountId) -> Vec<(DraftId, asya_mail_graph::DraftKey)> {
         self.parcels
             .values()
             .filter(|parcel| {
@@ -2455,7 +2455,7 @@ impl<M: Mailbox> Hub<M> {
                     && (row.asked || parcel.is_saving())
             })
             .filter_map(|parcel| {
-                let key = my_mail_graph::DraftKey::from_stored(&parcel.row.key)?;
+                let key = asya_mail_graph::DraftKey::from_stored(&parcel.row.key)?;
                 Some((parcel.row.id, key))
             })
             .collect()
@@ -2539,10 +2539,10 @@ impl<M: Mailbox> Hub<M> {
         window.draft.to = sender_only;
         window.draft.cc = RecipientList::new();
         if let Some(answering) = &mut window.draft.answering {
-            answering.kind = my_mail_compose::AnswerKind::Reply;
+            answering.kind = asya_mail_compose::AnswerKind::Reply;
         }
         if let Some(answers) = &mut window.extra.answers {
-            answers.kind = my_mail_compose::AnswerKind::Reply.into();
+            answers.kind = asya_mail_compose::AnswerKind::Reply.into();
         }
         self.touch(compose);
     }
@@ -2550,7 +2550,7 @@ impl<M: Mailbox> Hub<M> {
     // ----- Files -----
 
     /// Copies a file or picture into the mail. It has its place in the stored draft before that begins: a
-    /// disk that refuses it says so now, and not when my-mail is being closed.
+    /// disk that refuses it says so now, and not when Asya Mail is being closed.
     async fn take_in(&mut self, compose: ComposeId, from: PictureFrom, in_text: bool) {
         let Some(window) = self.windows.get_mut(&compose) else {
             return;
@@ -3635,7 +3635,7 @@ impl<M: Mailbox> Hub<M> {
             self.send_no_more(compose).await;
         }
         if let Some(draft) = draft.filter(|draft| self.is_waiting(*draft)) {
-            self.failed(draft, my_mail_compose::FailureReason::SentElsewhere)
+            self.failed(draft, asya_mail_compose::FailureReason::SentElsewhere)
                 .await;
         }
     }
@@ -3666,13 +3666,13 @@ impl<M: Mailbox> Hub<M> {
     }
 
     /// The draft was sent from another device, which the user did not know when Send was pressed: the window
-    /// stays, and they press it again. When my-mail is ending there is no window to stay, and the outbox says it at
+    /// stays, and they press it again. When Asya Mail is ending there is no window to stay, and the outbox says it at
     /// the next start.
     async fn send_no_more(&mut self, compose: ComposeId) {
         if self.stop_at.is_some()
             && let Some((draft, _)) = self.hold_send(compose).await
         {
-            self.failed(draft, my_mail_compose::FailureReason::SentElsewhere)
+            self.failed(draft, asya_mail_compose::FailureReason::SentElsewhere)
                 .await;
         } else {
             self.stop_send(compose, SendBlocker::SentElsewhere);
@@ -4140,7 +4140,7 @@ impl<M: Mailbox> Hub<M> {
         blocking(move || {
             let saved = SavedBody::read_own(&body);
             let signature = saved.signature.as_ref();
-            my_mail_compose::Body::new(&saved.written.fragment, signature, saved.quote.as_ref())
+            asya_mail_compose::Body::new(&saved.written.fragment, signature, saved.quote.as_ref())
                 .text
         })
         .await
@@ -4568,7 +4568,7 @@ fn read_in(
 }
 
 /// The largest file of an encrypted mail: what is encrypted is held in memory whole.
-const LARGEST_CLOSED: u64 = my_mail_seal::MESSAGE as u64;
+const LARGEST_CLOSED: u64 = asya_mail_seal::MESSAGE as u64;
 
 /// A file that was read, encrypted.
 async fn closed_file(closer: &Closer, read: InMemory) -> Result<Taken, FileProgress> {

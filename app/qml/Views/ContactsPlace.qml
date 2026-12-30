@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A row of the contacts' left pane (DESIGN §3.37): everybody, the favourites, those one wrote to, an account with its chevron, and under it
 // its contacts, its groups and the company's directory.

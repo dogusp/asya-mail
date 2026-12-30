@@ -1,7 +1,7 @@
 //! The categories of the selected messages, new ones, and managing them (DESIGN §3.13). Plain Rust,
 //! tested without Qt.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, ActionCommand, CATEGORY_COLOURS, CategoryColour, CategoryName, CategoryProblem,
     LabelId, MailAction, category_colour, category_colour_id, message_count,
 };
@@ -375,7 +375,7 @@ impl CategoryPickerView {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{
+    use asya_mail_core::{
         AccountCategories, ActionEvent, Category, Event, LabelId, MailEvent, SelectionFacts,
     };
 
@@ -400,7 +400,7 @@ mod tests {
         };
         let list = AccountCategories {
             account: work.id,
-            tags: my_mail_core::Tags::Categories,
+            tags: asya_mail_core::Tags::Categories,
             categories: vec![
                 one("Clients", 0, 1),
                 one("Finance", 1, 64),
@@ -521,9 +521,9 @@ mod tests {
             view.open(true, &acting);
             view.lines().iter().map(|line| line.note).collect()
         };
-        assert_eq!(notes(my_mail_core::Tags::Categories), ["", "", ""]);
+        assert_eq!(notes(asya_mail_core::Tags::Categories), ["", "", ""]);
         assert_eq!(
-            notes(my_mail_core::Tags::Labels),
+            notes(asya_mail_core::Tags::Labels),
             ["", "Hidden in the folder list", ""]
         );
     }

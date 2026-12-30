@@ -1,6 +1,6 @@
-//! Gmail for my-mail: Google's sign-in and the Gmail API, for one mailbox at a time.
+//! Gmail for asya-mail: Google's sign-in and the Gmail API, for one mailbox at a time.
 //!
-//! The user brings an OAuth client of their own ([`sign_in::GoogleClient`]): my-mail ships none.
+//! The user brings an OAuth client of their own ([`sign_in::GoogleClient`]): Asya Mail ships none.
 //! [`sign_in::GoogleAuthenticator`] signs in with it, [`sign_in::GoogleSession`] keeps the access
 //! token fresh, and [`GmailClient`] talks to `https://gmail.googleapis.com/`
 //! (<https://developers.google.com/workspace/gmail/api/reference/rest>):
@@ -14,7 +14,7 @@
 //!   what is new, and [`GmailClient::look_at`] asks about every message that seems gone: a list
 //!   alone never removes one.
 //! - **Changing.** Labels, the bin and back ([`LabelChange`], [`GmailClient::trash`]). Nothing here
-//!   deletes for good: that needs a permission my-mail does not ask for.
+//!   deletes for good: that needs a permission Asya Mail does not ask for.
 //! - **Writing.** Drafts, and sending them by their id alone, so that a lost answer can be settled
 //!   ([`GmailClient::send_draft`], [`GmailClient::settle_send`]); old mail put in
 //!   ([`GmailClient::insert_message`], [`GmailClient::insert_file`]).
@@ -28,12 +28,12 @@
 //! for the interface is cleaned. No log, error or `Debug` output holds a token, an address, a
 //! subject or Google's message.
 //!
-//! The crate knows nothing of the rest of my-mail: headers and whole messages are given as bytes
+//! The crate knows nothing of the rest of asya-mail: headers and whole messages are given as bytes
 //! for crates/mime, and the calendar and contacts have a crate of their own (`crates/google`), which
 //! takes the same [`sign_in::GoogleSession`] and the same transport ([`service`]).
 //!
 //! ```no_run
-//! use my_mail_gmail::sign_in::{GoogleAuthenticator, GoogleClient, SignInConfig, SignInRequest};
+//! use asya_mail_gmail::sign_in::{GoogleAuthenticator, GoogleClient, SignInConfig, SignInRequest};
 //!
 //! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
 //! let client = GoogleClient::from_json(&std::fs::read("client_secret.json")?)?;
@@ -74,6 +74,7 @@ mod text;
 mod tokens;
 mod uploads;
 
+pub use asya_mail_web::RetryPolicy;
 pub use budget::{Priority, QuotaBudget};
 pub use client::{CHECK_HOLDS, GmailClient, GmailConfig};
 pub use drafts::{Draft, Insertion, SendAttempt, Sent, Settled};
@@ -92,7 +93,6 @@ pub use marks::{LabelChange, Marked};
 pub use messages::{
     FullMessage, Headers, LIST_HEADERS, Message, Part, PartBody, RawMessage, Thread,
 };
-pub use my_mail_web::RetryPolicy;
 pub use settings::{Filter, FilterAction, FilterCriteria, FilterSize, SendAs, Vacation};
 pub use tokens::{AccessTokens, TokenProblem, TokenUnavailable};
 pub use uploads::{MAX_DRAFT_BYTES, MAX_INSERT_BYTES, MessageFile};

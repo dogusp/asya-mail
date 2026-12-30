@@ -9,11 +9,11 @@
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, CalendarId, CalendarRecord, DisplayName, EmailAddress, address_key,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::CalendarError;
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::CalendarError;
 
 use crate::agenda::Trouble;
 
@@ -195,8 +195,8 @@ pub(super) fn named(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{AppRegistration, Identity, IdentityKey, NewAccount, Timestamp};
-    use my_mail_provider::calendar::Refusal;
+    use asya_mail_model::{AppRegistration, Identity, IdentityKey, NewAccount, Timestamp};
+    use asya_mail_provider::calendar::Refusal;
 
     use super::super::tests::shown::calendar;
     use super::*;
@@ -243,7 +243,7 @@ mod tests {
                 key,
                 address("me@example.com"),
                 DisplayName::new("Test Person"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             );
             Account {
                 id: AccountId::random(),

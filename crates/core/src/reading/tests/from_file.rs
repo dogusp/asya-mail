@@ -123,8 +123,8 @@ async fn messages_that_are_dragged_out_are_files_all_or_none() {
 async fn a_message_that_hides_its_subject_is_dragged_out_without_it() {
     let mut bench = Bench::new().await;
     let id = bench.message("m1", |_| {}).await;
-    let note = my_mail_store::OpenedNote {
-        protection: my_mail_model::MessageProtection::Encrypted,
+    let note = asya_mail_store::OpenedNote {
+        protection: asya_mail_model::MessageProtection::Encrypted,
         subject: Some(Subject::new("Board minutes")),
         hides_subject: true,
         key: None,

@@ -39,9 +39,9 @@ pub mod ffi {
         fn no_system_network();
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/system_facts.h");
+        include!("asya-mail/shims/system_facts.h");
 
         /// Tells the look now, the network once the event loop runs, and both at every change. Call it
         /// once, when the application object exists.

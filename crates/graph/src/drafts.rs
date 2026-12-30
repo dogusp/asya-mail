@@ -65,7 +65,7 @@ const KEY_LOOKUPS: u32 = 3;
 pub const LARGEST_WHOLE: usize = 3 * 1024 * 1024 - 4096;
 
 /// The named property a draft's key is kept in: a string in a property set of our own.
-const KEY_PROPERTY: &str = "String {eb844b37-5fbd-4be0-bef1-afb9789eebe5} Name my-mail-draft-key";
+const KEY_PROPERTY: &str = "String {eb844b37-5fbd-4be0-bef1-afb9789eebe5} Name asya-mail-draft-key";
 /// The longest `internetMessageId` kept (RFC 5322 lines have at most 998 characters).
 const MAX_INTERNET_ID_LEN: usize = 998;
 /// `Prefer: outlook.body-content-type="html"`: the quoted original comes as HTML.

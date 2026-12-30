@@ -1,8 +1,8 @@
 //! Whom the user always encrypts to, among the people a mail would go readable to: mails about meetings can't be encrypted, so whoever is
 //! marked "Always encrypt" gets one only after the user said so (`docs/ARCHITECTURE.md` §9.2, "Mails about meetings").
 
-use my_mail_compose::Recipient;
-use my_mail_model::{ClaimedAddress, DisplayName, Mailbox, address_key};
+use asya_mail_compose::Recipient;
+use asya_mail_model::{ClaimedAddress, DisplayName, Mailbox, address_key};
 
 use super::sealing::Protects;
 
@@ -116,9 +116,9 @@ impl OnlyMarks {
 
 #[cfg(test)]
 mod only_marks {
-    use my_mail_confine::Secret;
-    use my_mail_mime::{Outgoing, Readers};
-    use my_mail_store::{OwnKeyId, Protection};
+    use asya_mail_confine::Secret;
+    use asya_mail_mime::{Outgoing, Readers};
+    use asya_mail_store::{OwnKeyId, Protection};
 
     use super::super::open::Coming;
     use super::super::sealing::{

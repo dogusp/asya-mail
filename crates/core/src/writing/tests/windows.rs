@@ -2,8 +2,8 @@
 
 use std::time::Duration;
 
-use my_mail_graph::TokenProblem;
-use my_mail_sync::Connectivity;
+use asya_mail_graph::TokenProblem;
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::support::{Bench, Fault, PNG, Tokens};
@@ -660,7 +660,7 @@ async fn what_is_thrown_away_comes_back_until_the_time_is_over() {
         compose: Some(compose),
     });
     assert!(bench.content(compose).await.body.contains("no"));
-    // It is a draft like any other again: ending my-mail does not throw it away.
+    // It is a draft like any other again: ending Asya Mail does not throw it away.
     bench.stop().await;
     assert_eq!(bench.graph.drafts().len(), 1);
     bench.config.undo_discard = Duration::from_millis(50);
@@ -933,7 +933,7 @@ async fn pictures_go_into_the_text_and_only_those_that_stay_are_sent() {
                 .await,
         );
     }
-    let shown = picture_name(&my_mail_compose::PictureSource::Inline(names[0].clone()));
+    let shown = picture_name(&asya_mail_compose::PictureSource::Inline(names[0].clone()));
     bench.send(WritingCommand::Edited { compose });
     bench.send(WritingCommand::Content {
         compose,

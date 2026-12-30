@@ -1,5 +1,5 @@
 //! The application itself, beside the mail (`docs/ARCHITECTURE.md` §9.11): how a run starts and how the
-//! last one ended, one my-mail at a time, links to mail addresses from other applications, the first
+//! last one ended, one Asya Mail at a time, links to mail addresses from other applications, the first
 //! days, and the text of "Copy details".
 //!
 //! - **the hub** ([`hub`]), one task that all of it goes through;
@@ -22,7 +22,7 @@ mod view;
 use std::path::PathBuf;
 use std::sync::{Arc, OnceLock};
 
-use my_mail_model::{Day, Timestamp};
+use asya_mail_model::{Day, Timestamp};
 use tokio::sync::{mpsc, oneshot, watch};
 
 pub use file_link::file_link;
@@ -46,11 +46,11 @@ use crate::{CoreError, Settings};
 #[derive(Clone, PartialEq, Eq, Default)]
 #[non_exhaustive]
 pub struct AppConfig {
-    /// The bus on which there is one my-mail; `None` does not look for another.
+    /// The bus on which there is one Asya Mail; `None` does not look for another.
     pub instance: Option<Bus>,
     /// The directory of what is remembered; `None` remembers nothing.
     pub state_directory: Option<PathBuf>,
-    /// The mail link my-mail was started with.
+    /// The mail link Asya Mail was started with.
     pub link: Option<String>,
     /// The XDG activation token it was started with (`$XDG_ACTIVATION_TOKEN`), for the running one
     /// when there is one.
@@ -86,8 +86,8 @@ impl AppConfig {
         self
     }
 
-    /// Whether this start will hand over to a my-mail that runs, and may have a link it does not know yet: macOS tells a
-    /// link only when the event loop runs. Who starts my-mail fills in [`link`](Self::link) first, or it is lost: a start
+    /// Whether this start will hand over to an Asya Mail that runs, and may have a link it does not know yet: macOS tells a
+    /// link only when the event loop runs. Who starts Asya Mail fills in [`link`](Self::link) first, or it is lost: a start
     /// that has handed over ends. Never on Linux and Windows, where the link is an argument.
     #[must_use]
     pub fn awaits_link(&self) -> bool {
@@ -109,7 +109,7 @@ impl AppConfig {
     }
 }
 
-/// Takes the lock a my-mail that runs holds in `directory`, which is there; `None` when one keeps it. One that is just ending
+/// Takes the lock an Asya Mail that runs holds in `directory`, which is there; `None` when one keeps it. One that is just ending
 /// is waited for.
 #[cfg(windows)]
 pub(crate) fn hold_the_lock(directory: &std::path::Path) -> std::io::Result<Option<std::fs::File>> {
@@ -120,9 +120,9 @@ pub(crate) fn hold_the_lock(directory: &std::path::Path) -> std::io::Result<Opti
 pub(crate) enum Input {
     /// A command from the interface.
     Command(AppCommand),
-    /// my-mail was started again.
+    /// Asya Mail was started again.
     Arrived(Arrived),
-    /// The run is ending: whoever starts my-mail from now on gets a new one.
+    /// The run is ending: whoever starts Asya Mail from now on gets a new one.
     Closing,
     /// The mail has stopped: note that the run ended, then answer.
     Shutdown(oneshot::Sender<()>),
@@ -159,7 +159,7 @@ struct Parts {
 }
 
 impl Application {
-    /// Becomes the running my-mail.
+    /// Becomes the running Asya Mail.
     ///
     /// # Errors
     ///

@@ -7,9 +7,9 @@
 use std::fmt::Write as _;
 use std::net::IpAddr;
 
+use asya_mail_model::is_public_address;
 use base64::Engine as _;
 use base64::engine::general_purpose::{STANDARD, STANDARD_NO_PAD};
-use my_mail_model::is_public_address;
 use percent_encoding::percent_decode_str;
 use url::{Host, Url};
 
@@ -20,7 +20,7 @@ use crate::text::clean_attribute;
 
 /// The scheme of the URLs that stand for a message's inline parts. The viewer registers a handler
 /// for it that answers from the message being shown, and nothing else.
-pub const CID_SCHEME: &str = "my-mail-cid";
+pub const CID_SCHEME: &str = "asya-mail-cid";
 
 /// The longest URL that is kept, `data:` URLs aside.
 const MAX_URL_BYTES: usize = 16 * 1024;
@@ -238,7 +238,7 @@ fn content_id(url: &Url) -> Option<String> {
         .then(|| id.to_owned())
 }
 
-/// The Content-ID (without angle brackets) that a `my-mail-cid:` URL names, for the viewer's
+/// The Content-ID (without angle brackets) that a `asya-mail-cid:` URL names, for the viewer's
 /// handler of that scheme; `None` for every other URL.
 #[must_use]
 pub fn content_id_of(url: &str) -> Option<String> {
@@ -376,14 +376,14 @@ mod tests {
             "ftp://example.com/",
             "tel:+15555550100",
             "cid:part@example.com",
-            "my-mail-cid:part@example.com",
+            "asya-mail-cid:part@example.com",
             "/relative",
             "relative",
             "https://",
             "",
             "#",
-            "#my-mail-body",
-            "#MY-MAIL-x",
+            "#asya-mail-body",
+            "#ASYA-MAIL-x",
         ] {
             assert_eq!(link(refused), None, "{refused:?}");
         }
@@ -559,17 +559,17 @@ mod tests {
             (
                 "cid:logo@example.com",
                 "logo@example.com",
-                "my-mail-cid:logo@example.com",
+                "asya-mail-cid:logo@example.com",
             ),
             (
                 "CID:%3Clogo@example.com%3E",
                 "logo@example.com",
-                "my-mail-cid:logo@example.com",
+                "asya-mail-cid:logo@example.com",
             ),
-            ("cid:a b/c", "a b/c", "my-mail-cid:a%20b%2Fc"),
-            ("cid:a?b#c", "a?b#c", "my-mail-cid:a%3Fb%23c"),
-            ("cid:é\"", "é\"", "my-mail-cid:%C3%A9%22"),
-            ("cid:<<a>>", "a", "my-mail-cid:a"),
+            ("cid:a b/c", "a b/c", "asya-mail-cid:a%20b%2Fc"),
+            ("cid:a?b#c", "a?b#c", "asya-mail-cid:a%3Fb%23c"),
+            ("cid:é\"", "é\"", "asya-mail-cid:%C3%A9%22"),
+            ("cid:<<a>>", "a", "asya-mail-cid:a"),
         ] {
             let expected = ImageSource::Inline {
                 url: url.to_owned(),
@@ -581,7 +581,7 @@ mod tests {
         }
         assert_eq!(content_id_of("cid:a"), None);
         assert_eq!(content_id_of("https://example.com/"), None);
-        assert_eq!(content_id_of("my-mail-cid:"), None);
+        assert_eq!(content_id_of("asya-mail-cid:"), None);
         assert_eq!(content_id_of("nothing"), None);
     }
 

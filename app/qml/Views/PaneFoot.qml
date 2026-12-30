@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // The end of the left pane, the same in mail, in the calendar and in the contacts (DESIGN §3.1, §3.37): the next meeting over the switch
 // between the places. With three of them the one where one is has its word, the others only their sign.

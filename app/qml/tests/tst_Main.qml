@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 TestCase {
     id: testCase
@@ -1500,7 +1500,7 @@ TestCase {
         compare(page.contentHeight, page.height)
     }
 
-    // A mail link started my-mail: only its writing window shows, until the main one is wanted.
+    // A mail link started asya-mail: only its writing window shows, until the main one is wanted.
     function test_the_main_window_waits_until_it_is_wanted() {
         Notices.mainWindow = false
         const waiting = createTemporaryObject(mainComponent, null)

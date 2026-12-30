@@ -1,8 +1,8 @@
-use my_mail_core::{
+use asya_mail_core::{
     AccountKind, AccountSummary, Classification, FolderName, FolderOfResults, FoundMessage,
     MessageSummary, Problem, Subject, Timestamp,
 };
-use my_mail_model::{Folder, Preview, RemoteMessage};
+use asya_mail_model::{Folder, Preview, RemoteMessage};
 
 use super::super::mail_data::tests::{
     account, activity as activity_of, folder, folder_id, sync as sync_of, tree,
@@ -937,7 +937,7 @@ fn a_draft_of_this_computer_is_written_on_and_not_read() {
     let mut row = run.found(1);
     if let ResultRow::Stored(found) = &mut row {
         found.message.draft = true;
-        found.message.server_id = my_mail_model::ServerId::of_draft(draft);
+        found.message.server_id = asya_mail_model::ServerId::of_draft(draft);
     }
     let rows = vec![run.found(0), row, run.found(2)];
     run.search(SearchEvent::Rows {
@@ -985,7 +985,7 @@ fn with_a_draft(run: &mut Run, revision: u64, is_here: bool) {
     if let ResultRow::Stored(found) = &mut row {
         found.message.draft = true;
         if is_here {
-            found.message.server_id = my_mail_model::ServerId::of_draft(draft);
+            found.message.server_id = asya_mail_model::ServerId::of_draft(draft);
         }
     }
     let mut results = run.results(3);

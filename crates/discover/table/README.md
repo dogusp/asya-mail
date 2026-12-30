@@ -2,7 +2,7 @@
 
 `thunderbird.rs` holds the mail servers of the providers in
 [Thunderbird's autoconfiguration database](https://github.com/thunderbird/autoconfig) ("ISPDB",
-created by Ben Bucksch), at the commit in `COMMIT`. my-mail looks an address's domain up here first,
+created by Ben Bucksch), at the commit in `COMMIT`. Asya Mail looks an address's domain up here first,
 so for most people nobody is asked about their mail settings.
 
 **Licence.** The database is under the Mozilla Public License 2.0, and so is `thunderbird.rs`, which is

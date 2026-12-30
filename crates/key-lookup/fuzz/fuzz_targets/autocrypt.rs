@@ -1,9 +1,9 @@
 //! A header with a key from any mail: no panic, only the sender's address, and what is taken can be written and read again.
 #![no_main]
 
+use asya_mail_key_lookup::autocrypt::{gossip, sender, write};
+use asya_mail_seal::facts::{Address, PgpKey};
 use libfuzzer_sys::fuzz_target;
-use my_mail_key_lookup::autocrypt::{gossip, sender, write};
-use my_mail_seal::facts::{Address, PgpKey};
 
 fuzz_target!(|field: &str| {
     // Half of the inputs stand behind a good beginning.
@@ -46,6 +46,6 @@ fuzz_target!(|field: &str| {
 });
 
 /// A key that fills the longest header.
-fn again_is_long(own: &my_mail_seal::pgp::PublicKeys) -> bool {
+fn again_is_long(own: &asya_mail_seal::pgp::PublicKeys) -> bool {
     own.all().concat().len() > 7000
 }

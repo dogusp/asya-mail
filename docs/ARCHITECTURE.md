@@ -67,7 +67,7 @@ app/
   shims/                   the few C++ files (see §2)
   resources/               icons, bundled fonts
 packaging/
-  flatpak/                 io.github.dogusp.my-mail manifest, desktop file, AppStream metadata
+  flatpak/                 io.github.dogusp.asya-mail manifest, desktop file, AppStream metadata
 docs/
 ```
 
@@ -142,7 +142,7 @@ stays off: the authorisation code flow with PKCE does not need it (only device c
   passed off as a cancel. Microsoft's description can name the account, so it is shown and copied
   on request but never logged or printed in `Debug`; it and every other field are cut to length and
   stripped of control characters and of Unicode's default-ignorable ones (bidirectional overrides,
-  zero-width characters), the same set `my-mail-model` refuses in addresses.
+  zero-width characters), the same set `asya-mail-model` refuses in addresses.
 - *Consent: unverified until the live run.* Microsoft documents `AADSTS65001` and `AADSTS90094`
   for "an administrator must approve this app", and `AADSTS65004` for "the user declined consent".
   When an organisation requires admin approval, the browser shows Microsoft's page and the user can
@@ -155,12 +155,12 @@ stays off: the authorisation code flow with PKCE does not need it (only device c
   waits for the run.
 - *The ID token's signature is not checked*: it comes straight from the token endpoint over TLS in
   exchange for a PKCE-bound code, which OpenID Connect Core §3.1.3.7 (6) allows, as MSAL does. Its
-  audience and tenant are checked, and accounts are told apart by `my-mail-model`'s `IdentityKey`
+  audience and tenant are checked, and accounts are told apart by `asya-mail-model`'s `IdentityKey`
   (`tid`, `oid`); the refresh token is filed in the keyring under `<oid>.<tid>`. The names it
   carries (`preferred_username`, `name`) are for display only, cleaned the same way as error text,
   and never shown by `Debug` (neither is a login hint).
 - *One set of identifiers.* Client, tenant and object ids, the account's `IdentityKey` and the
-  `AppRegistration` an account keeps are `my-mail-model`'s. `crates/auth` adds only what a sign-in
+  `AppRegistration` an account keeps are `asya-mail-model`'s. `crates/auth` adds only what a sign-in
   needs: `Tenant` (`common`, `organizations`, `consumers`, an id, or a domain the user typed) and
   `SignInRegistration`. After a sign-in an organisation's registration is pinned to the directory
   id from the token, so a domain is never stored.
@@ -186,7 +186,7 @@ stays off: the authorisation code flow with PKCE does not need it (only device c
   there is no file fallback. `oo7` 0.7 needs Rust 1.95, the workspace's minimum.
 - *Fuzzing*: the parsers of untrusted input (the ID token, the token endpoint's answers and error
   fields, `Retry-After`, the tenant the user types, the browser's request to the listener) have
-  cargo-fuzz targets in `crates/auth/fuzz`, outside the workspace like `my-mail-model`'s.
+  cargo-fuzz targets in `crates/auth/fuzz`, outside the workspace like `asya-mail-model`'s.
 
 **Accounts in the core** (`crates/core/src/accounts`, 2026-12-15):
 - *One account manager.* A single task owns the account list (a cache of the database, which is
@@ -278,7 +278,7 @@ stays off: the authorisation code flow with PKCE does not need it (only device c
   fields; bodies fetched on demand (and prefetched for recent mail), the raw MIME from
   `/messages/{id}/$value` when needed (saving as `.eml`, signatures later).
 
-**How the Graph client is built** (`crates/graph`, `my-mail-graph`, 2026-12-15). Every endpoint and
+**How the Graph client is built** (`crates/graph`, `asya-mail-graph`, 2026-12-15). Every endpoint and
 field below was checked against Microsoft's documentation pages that day (mailFolder and message
 resources, `mailFolder: delta`, `message: delta`, "Get incremental changes to messages in a
 folder", the delta query overview, throttling and Outlook's service limits, error responses,
@@ -370,7 +370,7 @@ mailboxes.
   over the `DeltaLink` for the next round. Links are typed by what they read
   (`DeltaLink<FolderChange>`, `DeltaLink<MessageChange>`), stored as text and read back with
   `from_stored`; `Debug` does not print them. A stored link that cannot be used counts as expired.
-- *Records* are the crate's own (`FolderRecord`, `MessageRecord`), not my-mail-model's; the sync
+- *Records* are the crate's own (`FolderRecord`, `MessageRecord`), not asya-mail-model's; the sync
   engine maps them. Microsoft says an updated item comes "with at least the updated properties", so
   every record says which fields the answer carried (`FolderFields`, `MessageFields`), a field left
   out keeps the stored value, and a JSON `null` is a value (no sender, no subject). An update that
@@ -382,7 +382,7 @@ mailboxes.
   previews, names, categories and folder names are cut to length (1024, 1024, 256, 255 and 512
   characters; at most 256 categories, addresses at most 512 bytes), lose
   control characters (one line) and Unicode's bidirectional controls, and keep other invisible
-  characters (emoji and Persian need the joiners). Addresses are kept as sent, for my-mail-model's
+  characters (emoji and Persian need the joiners). Addresses are kept as sent, for asya-mail-model's
   `EmailAddress` to check; one with control, bidirectional or other invisible characters is dropped.
   A message keeps at most 1 000 To and 1 000 Cc recipients, and a page with over ten times the items
   asked for (at least 1 000) is refused. Ids are visible ASCII of at most 1024
@@ -574,14 +574,14 @@ actions, undo, pages, failures and restarts that must end with both sides equal.
   failure (`NotEmpty`, `NotMadeHere`), and `Undone` is told only when messages came back.
 - *Many at once.* Archiving 100 000 messages is one step and one transaction; `bulk.rs` changes the
   messages nobody is changing yet with a few statements (about 5 s of processor time for 100 000, 0.05 s for
-  1000, `cargo bench -p my-mail-store --bench actions`), and the server gets them 100 at a time.
+  1000, `cargo bench -p asya-mail-store --bench actions`), and the server gets them 100 at a time.
 - *Flag days.* Graph keeps moments, the user means days: the local midnight is sent as UTC, and a moment is
   read back as the local day it falls on 12 hours later, which is right for our midnight and for the
   UTC midnights other clients write.
 - *The engine* sends after the folder list and the open folder are current, one piece at a time between
   pages, and at once when the user did something. The categories' list is read every hour.
 
-**The sync engine** (`crates/sync`, `my-mail-sync`, 2026-12-22; M2: folders and message lists, read
+**The sync engine** (`crates/sync`, `asya-mail-sync`, 2026-12-22; M2: folders and message lists, read
 only). One `Engine` per account keeps the store current; the interface reads the store and never
 waits for an engine. The engine has two halves: the *agenda* decides what to do next, when, and what
 the status is (no I/O, tested with a clock moved by hand), and the *worker* does it.
@@ -649,7 +649,7 @@ listed again. The writing hub tells the mail hub of each (`Input::Touched`).
 
 *A draft that is only on this computer* (the owner's decision, 2026-12-23) is in Drafts too: not saved yet, written offline, or refused by
 the server. It has a row in `messages` like any other, so lists, counts, conversations, sorting, filters, windows and the search index need
-no second way. Its `server_id` is one Asya Mail makes, `my-mail:draft:<DraftId>` (`ServerId::of_draft`), which no server gives out.
+no second way. Its `server_id` is one Asya Mail makes, `asya-mail:draft:<DraftId>` (`ServerId::of_draft`), which no server gives out.
 - *Written:* triggers note in `drafts_to_list` every draft that changed, in the transaction of the change; the mail hub works that off
   whenever the store was written to, and at its start. So a crash forgets nothing, drafts from before get their rows, and the writing
   hub has nothing to call. The core reads subject, people and text from the draft; the row stands at the time of its last change. One that
@@ -743,7 +743,7 @@ and v1.0's `$metadata`; the live tests (`tests/live_reading.rs`) are written and
   of a request applies to the start and to each wait, not to the whole. At most half of the
   mailbox's four requests are downloads, so "Save all" never holds up the message opened next.
 - *Names.* An attachment has the name its sender wrote (`name`, cleaned, only to show) and
-  `file_name()`, a `SafeFileName`, the only one to save under. It is in `my-mail-model`, because saving a
+  `file_name()`, a `SafeFileName`, the only one to save under. It is in `asya-mail-model`, because saving a
   message and every later provider need the same: one component, never hidden or an option, no invisible
   characters, no character or device name FAT and NTFS refuse (a USB stick is read elsewhere), at most
   200 bytes with the extension kept. An attached item gets `.eml`, `.ics` or `.vcf`.
@@ -828,7 +828,7 @@ version is the whole message with all its files. At a mail server it is another 
   mail, `erase` stays.
 - Bcc is in the draft, or it would be lost. `versions::make` is the only place that makes what goes up, and it can say "not readable there", as of a mail that goes out signed or encrypted: then nothing readable is asked of the server.
 - **An encrypted draft is a version too, encrypted for its writer alone** (`writing/own_draft.rs`), at every provider. To and Cc, the date and the `Message-ID` can be read outside; the subject,
-  the text, the files and Bcc are inside. It is known by a mark (`X-My-Mail-Draft`) that stands outside and inside and belongs to its `Message-ID`; an encrypted draft without it is another program's and is
+  the text, the files and Bcc are inside. It is known by a mark (`X-Asya-Mail-Draft`) that stands outside and inside and belongs to its `Message-ID`; an encrypted draft without it is another program's and is
   not opened. What the message can't say (that it quotes an encrypted one, how many files it has) goes along inside, without anything of this computer. Opened on another
   computer it is written down there encrypted as well. One of which a file is missing isn't opened, as the next version would take its place.
   The mark proves nothing: whoever can write into the mailbox can lay a draft there that is encrypted for its owner. It is opened by the owner, read, and sent by nobody else.
@@ -1244,14 +1244,14 @@ of calendars and windows (2026-12-24).
 
 ## 6. Storage
 
-- Per-user folders by the XDG Base Directory spec (`$XDG_DATA_HOME/my-mail`, cache in
-  `$XDG_CACHE_HOME/my-mail`, settings in `$XDG_CONFIG_HOME/my-mail`), which the Flatpak sandbox
+- Per-user folders by the XDG Base Directory spec (`$XDG_DATA_HOME/asya-mail`, cache in
+  `$XDG_CACHE_HOME/asya-mail`, settings in `$XDG_CONFIG_HOME/asya-mail`), which the Flatpak sandbox
   maps into the app's own folders.
 - **SQLite** (`rusqlite`, bundled SQLite): accounts (without secrets), folders, message headers,
   flags, the sync state (delta links), the outbox. Schema changes are numbered migrations.
-- **The database** (`crates/store`) is `$XDG_DATA_HOME/my-mail/mail.db` (an unset, empty or
+- **The database** (`crates/store`) is `$XDG_DATA_HOME/asya-mail/mail.db` (an unset, empty or
   relative `XDG_DATA_HOME` means `$HOME/.local/share`, as the spec says). Directories the store
-  creates are `0700`, the database and its `-wal`/`-shm` files `0600`; an existing `my-mail`
+  creates are `0700`, the database and its `-wal`/`-shm` files `0600`; an existing `asya-mail`
   directory and existing files lose any access for others, while a directory the caller only
   pointed the store at keeps its mode (the store changes no permission it did not set). The
   directory and the database must belong to the user running Asya Mail (the effective uid), and the
@@ -1289,7 +1289,7 @@ of calendars and windows (2026-12-24).
   sent mail from its own address carries (`is_named`, `Store::name_account_from_sent`), each time its mail is up to date until then. Mail
   in other folders is not asked: anybody can write from this address. What the user typed stays, an empty name too.
 - **One connection on a thread of its own.** The store owns a single SQLite connection on a
-  dedicated thread (`my-mail-store`) that takes requests from a bounded channel one at a time and
+  dedicated thread (`asya-mail-store`) that takes requests from a bounded channel one at a time and
   answers each through a one-shot channel; the async API only awaits channels. Chosen over
   `spawn_blocking` per call: no runtime thread ever blocks on the disk, requests are serialised
   without a lock around the connection, prepared statements stay cached, and the store works from
@@ -1298,7 +1298,7 @@ of calendars and windows (2026-12-24).
   The connection caches up to 256 prepared statements: the list's queries differ by view, and each
   is prepared once.
 - **Settings** (2026-12-22, `crates/core/src/settings`) are one JSON file a person can read,
-  `$XDG_CONFIG_HOME/my-mail/settings.json`: `folder_pane_width` and `list_pane_width` (left out: the
+  `$XDG_CONFIG_HOME/asya-mail/settings.json`: `folder_pane_width` and `list_pane_width` (left out: the
   design's), `folder_pane_shown`, `reading_pane_shown`, `density` (`comfortable`, `compact`), `previews`, `conversations`,
   and more like them; those of the calendar are an object of their own under `calendar`, in words too (`"work_from": "08:00"`).
   It is read before the first frame, forgivingly: a value that is missing or makes no sense is the
@@ -1312,12 +1312,12 @@ of calendars and windows (2026-12-24).
   account has goes with it (`ON DELETE CASCADE`).
   - `folders`: our id (`INTEGER PRIMARY KEY AUTOINCREMENT`, so an id is never reused and a list or
     an interface row holding an old one never lands on another folder), the account, Graph's id
-    (unique per account), the parent's Graph id (the tree is built in my-mail-model's
+    (unique per account), the parent's Graph id (the tree is built in asya-mail-model's
     `folder_tree`, which places cycles and unknown parents too), the name, the role (`inbox`,
     `drafts`, `sent_items`, `deleted_items`, `junk_email`, `archive`, `regular`; at most one folder
     per role and account: a folder that takes a role takes it from the one that had it) and the
     server's unread and total counts.
-  - `messages`: what the list shows (my-mail-model's `MessageSummary`): conversation, from and
+  - `messages`: what the list shows (asya-mail-model's `MessageSummary`): conversation, from and
     sender (name and address, both or neither), subject, preview, received and sent times, read,
     draft, flag (not flagged, flagged, complete), importance, attachments, meeting message kind,
     Focused or Other, size (`-1` when unknown: Graph's message has no size, so every message sorts
@@ -1481,7 +1481,7 @@ of calendars and windows (2026-12-24).
     keys, and an offset only where the user jumped.
   - All inboxes and Flagged are one `UNION ALL` per folder under one `ORDER BY`: each part reads
     its folder's index in order and SQLite merges them (`MERGE (UNION ALL)`), with no sort.
-  - Measured on the owner's Fedora machine (release build, `cargo bench -p my-mail-store --bench
+  - Measured on the owner's Fedora machine (release build, `cargo bench -p asya-mail-store --bench
     list`: an Inbox of 100 000 messages, 170 050 in all, 106 MB; medians of two runs): a window of
     100 rows 0.7–1.0 ms (messages) and 1.7–2.1 ms (conversations), 4.3–4.6 ms with "To me";
     scrolling the whole Inbox window by window 1.7–1.9 ms a window (p95 under 3 ms); a count
@@ -1539,7 +1539,7 @@ of calendars and windows (2026-12-24).
   told of the keys, or if it is certain that there are none (`has_own_keys`).
   A backup (`crates/core/src/keys/backup.rs`) is written beside its place, read again and opened, and only then renamed, so an older one
   goes only for a good one. Where nothing may be made beside it, it is written directly into an empty file, never over an older backup.
-  What a killed Asya Mail left there (`.my-mail-key-….part`) goes at the next backup into that folder, unless it is locked.
+  What a killed Asya Mail left there (`.asya-mail-key-….part`) goes at the next backup into that folder, unless it is locked.
   Where files can't be locked (a folder of the document portal), it stays: it is under the passphrase, and another Asya Mail could be
   writing it.
 - **Others' keys that come by themselves** (with a mail, unasked) are used without a word only when they are the first of their address.
@@ -1589,7 +1589,7 @@ of calendars and windows (2026-12-24).
 
 ### 6.1 Search
 
-`crates/search` (`my-mail-search`, 2026-12-22) owns the language of the search box, the local index and
+`crates/search` (`asya-mail-search`, 2026-12-22) owns the language of the search box, the local index and
 the server's query. It has no network, no thread and no state: the store calls it on its own thread and
 inside its own transactions; `crates/store/src/search/` is that side (below), and `crates/core/src/search/` what the
 interface talks to (§9.10).
@@ -1636,10 +1636,10 @@ its flags changes nothing here, because those are conditions on `messages`.
 | Newest first; `search_best` ranks by `bm25` with the subject and the sender weighing most | Mail is looked for by when. Ranking has to read every match. |
 | "Best match first" is weighed side by side from many matches on (`spans`, `weigh`, `best_of`) | Reading every match can't be saved, but it can be divided: each connection weighs a span of the index, and the best of all are the same ones in the same order (a property test compares them with SQLite's own `ORDER BY … LIMIT`). |
 | Snippets and matches are positions, computed from the text shown | The index holds no text, and the interface draws its own emphasis. |
-| Bodies as `my_mail_sanitize::plain_text` gives them, at most 1 MiB | The text people read: no styles, scripts or addresses of links. |
+| Bodies as `asya_mail_sanitize::plain_text` gives them, at most 1 MiB | The text people read: no styles, scripts or addresses of links. |
 
 Measured on the owner's Fedora machine while it was busy with other builds (load 60 on 24 threads, so an idle one
-is faster), `cargo bench -p my-mail-search --bench index`: 100 000 made-up messages, 289 MB of text, medians in
+is faster), `cargo bench -p asya-mail-search --bench index`: 100 000 made-up messages, 289 MB of text, medians in
 milliseconds. The words are denser than a real language (a start of three letters is in 73 % of the
 messages), so typing is measured at its worst.
 
@@ -1697,7 +1697,7 @@ FTS5 is fast enough, so Tantivy is not needed.
 | At most 10 000 results (`MAX_FOUND`) | Nobody reads further, and "more than 10,000" says as much. |
 
 Measured once on the owner's Fedora machine on 2026-12-22, **far from quiet** (load 110 on 24 threads, ten builds beside it; a quiet run is still to be
-made), `cargo bench -p my-mail-store --bench search`: 100 000 made-up messages with HTML texts, medians in milliseconds, each with
+made), `cargo bench -p asya-mail-store --bench search`: 100 000 made-up messages with HTML texts, medians in milliseconds, each with
 all ids (up to 10 000) and the first 20 rows with their snippets.
 
 | Typed | ms |
@@ -1868,7 +1868,7 @@ for them.
 
 #### Outlook files
 
-`crates/pst` reads Outlook's data files (`.pst`) after Microsoft's open descriptions. It runs in the helper `my-mail-pst` (`crates/pst-helper`), a program
+`crates/pst` reads Outlook's data files (`.pst`) after Microsoft's open descriptions. It runs in the helper `asya-mail-pst` (`crates/pst-helper`), a program
 without rights that is handed the one open file and can only read it, compute and answer; Asya Mail checks every answer. Nothing is ever written into the file.
 How much may come out in all is counted on both sides, and Asya Mail ends the program that goes beyond it. An appointment or a contact, which goes into Asya Mail's
 memory, has at most 64 MB on both sides (`MAX_ITEM_BYTES`).
@@ -1958,7 +1958,7 @@ contacts, a shelf gives its items one by one. A file is gone through once in pie
 
 ### 7.1 The sanitiser
 
-`my_mail_sanitize::sanitize(html, policy)` returns the message's HTML, its style sheet and a typed
+`asya_mail_sanitize::sanitize(html, policy)` returns the message's HTML, its style sheet and a typed
 report. It never fails and does no I/O; it is CPU work, so the caller runs it in `spawn_blocking`.
 
 **How it works.** html5ever builds the tree a browser would build. Our writer walks it and writes
@@ -1971,7 +1971,7 @@ itself and not the message. Should the markup not settle in eight rounds, or tak
 the text is shown.
 
 **The viewer's part** (M3): load `Sanitized::page` (it carries its own Content-Security-Policy),
-answer `my-mail-cid:` URLs (`content_id_of`) from the parts of the message shown and nothing else, let
+answer `asya-mail-cid:` URLs (`content_id_of`) from the parts of the message shown and nothing else, let
 the request interceptor refuse everything but that scheme, `data:` pictures and, when allowed,
 `https:` (which Asya Mail fetches itself, §7.2), and treat every navigation as a request to open the link in the browser. The page's policy
 alone is not enough for the last two (checked in Chrome): under it a `<meta http-equiv="refresh">` still
@@ -1985,7 +1985,7 @@ neither depends on the other.
 | SVG and MathML are removed whole, wherever they are | They have scripts, links and animation of their own, and nearly every published sanitiser bypass needs them. Mail shows pictures with `img`. |
 | `position` and its offsets, `z-index`, `transform` and negative margins are removed; `text-indent` may go 200 px and letter spacing 5 px below zero | A message cannot place one part over another at will (a false button over a real one). Outlook's lists need hanging indents. The interface itself is not in the page, so it cannot be covered. |
 | A box lower than 10 px cuts off what does not fit (`overflow: hidden` is added, `visible` removed); `opacity` below 0.1 becomes `visibility: hidden` and any other is removed; text colours that cover less than a tenth are removed | An unseen link must not lie over what follows it. Not covered: taller boxes with too much in them, zero widths and line heights still let content spill over its neighbours, as in every browser. So the interface must show a link's real target before it opens. |
-| `body` becomes the element `my-mail-body`; in the page every selector of the message ends in `:where(my-mail-body, my-mail-body *)`; ids and classes that start with `my-mail-` are removed | A message cannot style or name anything of ours. `:where` adds nothing to a selector's weight, so the message's rules win over each other and over the page's own (`:where(:any-link)`) as they should. `@scope` was tried first: in `@scope (my-mail-body)` a rule for `body` matches nothing, and in `@scope (body)` the message reaches our `<body>`. `:where` also needs no recent Chromium (88; Qt 6.12 has 140). |
+| `body` becomes the element `asya-mail-body`; in the page every selector of the message ends in `:where(asya-mail-body, asya-mail-body *)`; ids and classes that start with `asya-mail-` are removed | A message cannot style or name anything of ours. `:where` adds nothing to a selector's weight, so the message's rules win over each other and over the page's own (`:where(:any-link)`) as they should. `@scope` was tried first: in `@scope (asya-mail-body)` a rule for `body` matches nothing, and in `@scope (body)` the message reaches our `<body>`. `:where` also needs no recent Chromium (88; Qt 6.12 has 140). |
 | Rules for `prefers-color-scheme` are removed | A message with colours of its own is always laid out as for a light theme; the dark theme darkens what is drawn (`forceDarkMode`), not the page (DESIGN §3.1). |
 | Allowed pictures load over HTTPS only; `http:` addresses are asked for over HTTPS | Everyone on the way could see what is read and change it. Browsers do the same with pictures in secure pages. A server without HTTPS shows nothing. |
 | Pictures on the user's own machine or network (`localhost`, private addresses, `.local`…) never load | A message must not send requests to the user's router. Behind a proxy of the system the proxy finds the address of a name, so there only the address as it is written can be checked; what is left is that the proxy tries to reach it, over HTTPS and with a certificate for that name. The same goes for the servers a domain names. |
@@ -1993,7 +1993,7 @@ neither depends on the other.
 | No picture and no `display` in `:hover`, `:visited`, `:active` and `:focus` rules, no rules for print (`screen` becomes `all`), no `<details>` | They would load a picture when the reader does something, and tell the sender. A message is printed as it is shown. Remaining: a rule for another width can show a picture when the window is resized or the paper is narrower; messages that adapt to their width need these. |
 | No rules that ask for the height or orientation of the window | The view is as high as the message, so such a rule could change what it asks about, back and forth. |
 | `srcset` and `<picture>` are reduced to one address | Fewer requests; the same picture. |
-| `cid:` becomes `my-mail-cid:` | A scheme that only our handler answers; `cid:` is left to nobody. |
+| `cid:` becomes `asya-mail-cid:` | A scheme that only our handler answers; `cid:` is left to nobody. |
 | `data:` only for PNG, JPEG, GIF and WebP whose bytes are of that format, up to 2 MiB and with the pixels every picture may have (next row) | An SVG is a document. Larger pictures belong in an attached part. |
 | A picture has at most 64 million pixels (`Picture::read`), one that moves a third of them, and all pictures of a message together 128 million (`PictureRoom`): first those inside the HTML, then its parts, then remote ones. What has no room is left out; a part is then listed as a file. The messages of a conversation share twice that among the views there are at one time (§9.5) | A few kilobytes can claim gigabytes: one `data:` PNG of 120 KB took 2.5 GB in the page's process. Measured in Qt WebEngine: four pictures of 62 million pixels took 1.2 GB, and an animated one about twice a still one of its size. Ten photographs of 12 million pixels fit. |
 | Links keep `http`, `https`, `mailto` and `#place`; not `tel:`, `cid:` or relative ones | Nothing here answers the others, and mail has no base address. |
@@ -2017,7 +2017,7 @@ of 1500 replies takes about a twentieth of them in each of its two or three roun
 taken from its tokens without building a tree. ammonia puts text together in quadratic time when it
 comes in many pieces (a message full of `&` or of short lines), so it is shown the text in one piece.
 Ordinary mail takes milliseconds and the slowest messages made to be slow one to two seconds, with
-about 110 MB at most: one more reason for `spawn_blocking`. `cargo bench -p my-mail-sanitize` has the
+about 110 MB at most: one more reason for `spawn_blocking`. `cargo bench -p asya-mail-sanitize` has the
 numbers.
 
 **Plain-text bodies** do not come here: they are shown as text by the interface, without the web view. Except those that are too much for
@@ -2039,8 +2039,8 @@ carries the engine's questions there and the answers back.
 | `crates/pictures` | Fetches remote pictures: HTTPS only, public addresses only (checked after the name is resolved and at each redirect), no cookies, no referrer, a neutral `User-Agent`, 20 MiB, 30 s, 8 at once; the bytes must be a PNG, JPEG, GIF, WebP or BMP of at most 64 megapixels. |
 
 **One load, one address.** Each time a page is shown it gets an address of its own
-(`my-mail-message://l7/`) that is answered once. The engine names the page that asks with every request,
-so an inline part (`my-mail-cid:`) is only ever looked up in the message on that page, and a page that has been
+(`asya-mail-message://l7/`) that is answered once. The engine names the page that asks with every request,
+so an inline part (`asya-mail-cid:`) is only ever looked up in the message on that page, and a page that has been
 left gets nothing. Nothing is cached, so the same Content-ID in the next message is asked for again.
 
 | Decision | Why |
@@ -2252,7 +2252,7 @@ What whoever keeps the draft has to do:
 | A picture without a chosen size gets its own width, at most 640 px | Outlook ignores `max-width` and would show a photo as large as it is. |
 | HTML of other programs is read with its style sheet, as on the screen of a computer (`Screen::COMPUTER`: a window 1100 to 1920 pixels wide): every selector the sanitiser lets through, and `@media` | Outlook writes margins and colours as classes (`p.MsoNormal`); without them an opened draft gets blank lines between its lines and shows what was hidden. The sheet is the sanitiser's, so its rules are allow-listed. |
 | What is hidden (`display`, `visibility`, the attribute `hidden`) is not read. Where it can't be told, because it depends on the screen or takes more than 5 million steps (`sheet.rs`), it is left out and `is_cut` says so (2026-12-24) | A stranger's hidden text would go out under the user's name. Newsletters keep their text: their questions about width ask for telephones and tablets, up to 1024 pixels, and have a plain answer. |
-| What is there and not seen (no size, cut off, in the colour of what is behind it) is not read either: `sight.rs` asks `my_mail_sanitize::shown`, the check behind `read_aloud`, for each element. In a quote such text and the words of its pictures are left out of the plain text and of what the editor gets, the HTML stays as it was sent; in a draft, text in the colour behind it stays and gets a colour that is seen. A paste is not looked at. It counts as unseen only when that is certain: selectors that are not understood and rules for some screens can only show text (2026-12-24) | It would go out as readable words under the user's name. A draft may be the user's own, written on a dark ground. Of a paste the ground does not come along, nor colours and sizes. Where it takes too long to tell, the text is left out and `is_cut` says so. |
+| What is there and not seen (no size, cut off, in the colour of what is behind it) is not read either: `sight.rs` asks `asya_mail_sanitize::shown`, the check behind `read_aloud`, for each element. In a quote such text and the words of its pictures are left out of the plain text and of what the editor gets, the HTML stays as it was sent; in a draft, text in the colour behind it stays and gets a colour that is seen. A paste is not looked at. It counts as unseen only when that is certain: selectors that are not understood and rules for some screens can only show text (2026-12-24) | It would go out as readable words under the user's name. A draft may be the user's own, written on a dark ground. Of a paste the ground does not come along, nor colours and sizes. Where it takes too long to tell, the text is left out and `is_cut` says so. |
 | Text is left out only when it is certain that nobody sees it; in every doubt it stays, in the plain text, the quote in the editor, drafts, new mails and copied events. The ground behind a text is certain only while the boxes around it hold the text: a column's colour, a shadow inside a box, a picture, `background-clip`, a text that may stand outside its box (floats, low boxes and lines, `text-indent`, `nowrap`; it may lie on any ground of the message then) or something that may lie over what follows it (`Rules::look_over`) make it unknown, unless every ground it can stand on has the same colour. `<font size>`, `<h1>` and `<big>` have sizes of their own; the words of a picture stay when the picture is seen. White is also known as `hsl()`, `rgb()` with percentages and from 98 % opacity. A declaration counts only when all of its value is what the property may have (`css/grammar.rs`): what every browser refuses says nothing and the one before it goes on, what is not certain makes the property unknown. A word that may be longer than its box stands on an unknown ground, and what is `visibility: hidden` paints none (2026-12-25) | Words the reader saw and the answer loses are the worse fault. Compared with what Chrome draws for random messages. Known limits, all on the side of keeping: `:first-child`, `[class]`, `calc()`, gradients and `text-shadow` can hide text that is read all the same. |
 | An event copied to a calendar without formatting takes `Sanitized::text_that_is_seen` (2026-12-24) | Guests would read it. The index of the search and the previews in lists and notifications keep `plain_text`: they stay on this computer, and many senders write a hidden first line for just that place. So does the import of a `.pst`, which loses nothing of the user's own mail. |
 | 11 pt is not written on text | It is the message's own size, which Outlook repeats on every paragraph. |
@@ -2349,7 +2349,7 @@ and suggestions while typing an address.
 The views never decide; they draw a core object's properties and call its invokables. Each view
 takes the objects it needs as `required property` values, so it can be tested with stand-ins
 (`app/qml/tests/mock/`) and the real application hands it the bridge's singletons. The bridge
-registers each object below as a QML singleton of the `MyMail` module (`cxx-qt`
+registers each object below as a QML singleton of the `AsyaMail` module (`cxx-qt`
 `#[qml_singleton]`, the way `Session` is); `Main.qml` passes them in. The QML tests register the
 stand-ins under the same singleton names (`mock/singletons/`), and `tests/qml.rs`
 (`the_stand_ins_match_the_real_objects`) fails when a stand-in's properties, signals or invokables
@@ -2705,18 +2705,18 @@ and all of that with it; nothing is sent.
 
 **The tests' identity platform.** Builds with the app's `test-endpoints` feature (turned on only
 by the app's own dev-dependency on itself, so only for `cargo test`) read
-`MY_MAIL_TEST_IDENTITY_PLATFORM` and accept plain `http` on a loopback address for it (auth's and
+`ASYA_MAIL_TEST_IDENTITY_PLATFORM` and accept plain `http` on a loopback address for it (auth's and
 graph's features of the same name); it is their Microsoft Graph too, under `/v1.0`. No shipped
 build has the code. A value that is set but not usable
 stops the app with an error before anything starts: a test never falls back to Microsoft.
-`MY_MAIL_TEST_PICTURE_SERVER` (`name@127.0.0.1:port@certificate file`) does the same for remote pictures: the
+`ASYA_MAIL_TEST_PICTURE_SERVER` (`name@127.0.0.1:port@certificate file`) does the same for remote pictures: the
 fetcher then knows that one name, trusts that one certificate and may connect to that one loopback address; every other
 rule for pictures stays, and any other private address is refused as always.
-`MY_MAIL_TEST_GOOGLE` (the addresses of tokens, mail, calendar and contacts) and `MY_MAIL_TEST_DAV` (`name server of:stands,… certificate file`) send what is
+`ASYA_MAIL_TEST_GOOGLE` (the addresses of tokens, mail, calendar and contacts) and `ASYA_MAIL_TEST_DAV` (`name server of:stands,… certificate file`) send what is
 meant for Google and for `CardDAV` and `CalDAV` servers to made-up ones on this computer; an address that is not a loopback one is refused, and the app does not start.
-`MY_MAIL_TEST_SYSTEM` (`windows` or `macos`) has a test build draw its windows and write its keys as there (§9.17); it does nothing else.
+`ASYA_MAIL_TEST_SYSTEM` (`windows` or `macos`) has a test build draw its windows and write its keys as there (§9.17); it does nothing else.
 
-**Logging.** `MY_MAIL_DEBUG=1` turns on debug lines for Asya Mail's own code only (every `my_mail*`
+**Logging.** `ASYA_MAIL_DEBUG=1` turns on debug lines for Asya Mail's own code only (every `asya_mail*`
 target) and keeps every other library at warnings, so their debug output (request headers and
 bodies) never reaches the log. Nothing secret is logged at any level: the end-to-end test checks
 every app's log for tokens, the authorisation code, ID tokens (`eyJ`) and the people's names and
@@ -3490,7 +3490,7 @@ opening a draft are commands (§9.3).
 | `attachUrls(urls, inText)` | invokable | Files that were dropped; with `inText`, pictures for the text. |
 | `takeClipboard(primary)` | invokable | Files or a picture on the clipboard: attached, or put in the text. |
 | `textMissing`, `quoteMissing`, `pastedInPart(part)` | `QString` properties, invokable | What stands above the text or the quote when a part of it is missing, beside a folded quote when it goes out like that; only the words of what was pasted came. |
-| `pictureReady(name, bytes, place)` | signal | A picture for the text, checked by `my-mail-pictures`, under the name the text calls it by (`image://compose/part/<content id>`, §9.12); `place` puts it at the cursor. Sent for the pictures of `bodyHtml` too. |
+| `pictureReady(name, bytes, place)` | signal | A picture for the text, checked by `asya-mail-pictures`, under the name the text calls it by (`image://compose/part/<content id>`, §9.12); `place` puts it at the cursor. Sent for the pictures of `bodyHtml` too. |
 | `attachPicture(name)` | invokable | A picture taken out of the text goes as a file. |
 | `openLink(target)` | invokable | As in §9.5. |
 | `send()`, `save()`, `discard()`, `popOut()` | invokables | `popOut` moves the reply to a window. |
@@ -3756,7 +3756,7 @@ selected" come from §9.4.
 - **A conversation** is read whole, whatever the list's filter: with the answers from Sent Items, without drafts,
   junk and deleted messages unless it was opened there. From ten messages on, windows of it are told (§9.11).
 - **Attachments.** A file is written beside its place and renamed when it is whole; "Save all" replaces nothing
-  ("plan (2).pdf"). To be opened it is copied to `$XDG_CACHE_HOME/my-mail/opened/<random>/` (directories 0700, the
+  ("plan (2).pdf"). To be opened it is copied to `$XDG_CACHE_HOME/asya-mail/opened/<random>/` (directories 0700, the
   file 0400) and given to the portal as a file handle. The copies go at the next start, after 24 h, and with the
   account. Programs are never opened: by extension, and by their first bytes (ELF, `MZ`, `#!`, desktop entries,
   Flatpak references) whatever their name says. A download may be 3 times the size named and 16 MiB more, then it ends.
@@ -3768,7 +3768,7 @@ selected" come from §9.4.
   two mails. When the calendar does not tell either, `AnswerProgress::Unknown` says so and the user can answer again.
 - **Another time** goes with `tentativelyAccept` or `decline` as `proposedNewTime`, in UTC, always with `sendResponse: true`; Microsoft
   answers 400 without it, or when the event's `allowNewTimeProposals` is false. One rule says where it is offered, for the message and for the
-  calendar: `CalendarEvent::takes_proposals` of `my_mail_graph` (a single meeting with times, of somebody else who wants an answer and allows it)
+  calendar: `CalendarEvent::takes_proposals` of `asya_mail_graph` (a single meeting with times, of somebody else who wants an answer and allows it)
   that is not over yet, and `CalendarAbilities::propose_time` (an account of work or school: Outlook has no proposals for the others). Before it is sent the event is read
   again: when the organiser takes none any more (`NoProposals`) or the time went by (`ProposalPassed`) nothing is sent, also not the answer
   alone. The server does not say what was proposed, so it is kept with the invitation for as long as the answer is the
@@ -3968,7 +3968,7 @@ stand-ins in `app/qml/tests/mock/` have exactly this, `tests/qml.rs` (`the_daily
 compares these tables with them and with the views that draw the rows, and `tst_Agenda`, `tst_NextMeeting`,
 `tst_Search` and `tst_SettingsNotifications` define the behaviour the bridge keeps. `Agenda`
 and `NextMeeting` stand on the calendar's commands and events (`calendar::view`), `Notifications` on those of §9.9,
-`Search` and `SearchDates` on `my-mail-search`.
+`Search` and `SearchDates` on `asya-mail-search`.
 
 Every sentence, date, time and countdown is written in Rust, in the user's clock, and is changed by the core
 when the time makes it another one ("in 12 min"): one `dataChanged` or one property, once a minute at most and
@@ -4190,7 +4190,7 @@ with a `SettingChange` of the same name:
 
 | `Settings::` | Values (the first is the default) |
 | --- | --- |
-| `theme` | `ThemePreference::{System, Light, Dark}`. `--theme` and `MY_MAIL_THEME` win for that run. |
+| `theme` | `ThemePreference::{System, Light, Dark}`. `--theme` and `ASYA_MAIL_THEME` win for that run. |
 | `accent` | `AccentPreference::{System, Colour(AccentColour)}`; `AccentColour::ALL` has the ten, each with `name()` and `base()`. |
 | `text_size` | Percent, 90 to 150 in steps of 10; 100. |
 | `motion` | `MotionPreference::{System, Reduced, Full}` |
@@ -4282,7 +4282,7 @@ another account, or after `Discard` (`revision` is another number then).
 `RuleRow`: `id`, `name` (empty at Google without one: the sentence takes its place), `sentence`, `runs`, `is_on`, `can_switch`, `can_delete`, `can_run_now`, `lock` (made elsewhere, with parts
 that cannot be changed here), `problem` (`Refused`, `FolderGone`, `ChangedElsewhere`, `TakenDifferently`, `ChangeRefused`, `TextUnread`, `FolderInBin`), `is_waiting` (the server has not heard of the last change), `version` (another number whenever it says something else), `rule` for the editor.
 
-- **One form** (`my-mail-model::Rule`) for every server and for this computer. It has no action that sends mail on or deletes it for good, so none can be made. What a
+- **One form** (`asya-mail-model::Rule`) for every server and for this computer. It has no action that sends mail on or deletes it for good, so none can be made. What a
   server's rule says beyond it is kept as text (`said`) and compared, never written: such a rule is locked.
 - **What is to be sent is worked out, not queued** (`store/src/rules.rs`): from what the user wants and what the server said last. So Undo is one more wish, nothing
   is sent twice, and a restart changes nothing. Before a rule is made at Microsoft the ids there are noted, so a lost answer makes no second one.
@@ -4335,7 +4335,7 @@ that cannot be changed here), `problem` (`Refused`, `FolderGone`, `ChangedElsewh
 | `Raise { activation }` | Asya Mail was started a second time. |
 | `AskAboutMailLinks`, `KeysLearned` | The bar appears; the lesson goes. |
 
-`my_mail_core::licences()` gives `&'static [Licence]`: `name`, `version` (empty where the build does not know it), `licence` (an SPDX expression, or "Public domain"), `text`.
+`asya_mail_core::licences()` gives `&'static [Licence]`: `name`, `version` (empty where the build does not know it), `licence` (an SPDX expression, or "Public domain"), `text`.
 Asya Mail itself is the first, then what is not a Rust package, then the packages by name.
 
 **Reading** (§9.8), new: `OpenWindow { pane, target }` shows a message beside the pane, as many as wanted, each with its own
@@ -4385,11 +4385,11 @@ unfolds up to 100 of one, the newest. `total`, `unread`, `people` (up to three, 
   to or else the first; `CommandId::Move` is "Copy to a folder…" there (`ImportCommand::Take`). Signed or encrypted, it opens as any other (§9.8): the
   key of its signature is kept as that of any mail, so that it can be compared, and nothing else; it arrived when it was opened, whatever it says; there is no "Move to Junk". A file that is no message is `NoMessage`, and the dialog of §9.16 says so.
   After a crash its window does not come back.
-- **One Asya Mail.** The running one owns `io.github.dogusp.my-mail` on the session bus and serves `org.freedesktop.Application`
+- **One Asya Mail.** The running one owns `io.github.dogusp.asya-mail` on the session bus and serves `org.freedesktop.Application`
   (Desktop Entry Specification, D-Bus activation). A second start hands over its link and its activation token and ends with success, before the database is opened.
-  `DBusActivatable` is not set: a start by the desktop then has its link as an argument (`Exec=my-mail %u`) before the first window, which is how `only_writing` is known. Without a bus
+  `DBusActivatable` is not set: a start by the desktop then has its link as an argument (`Exec=asya-mail %u`) before the first window, which is how `only_writing` is known. Without a bus
   every start is its own, as before.
-- **After a crash.** While it runs, Asya Mail holds a lock and a note (`$XDG_STATE_HOME/my-mail/`, readable by the user alone) with the ids of what is open and
+- **After a crash.** While it runs, Asya Mail holds a lock and a note (`$XDG_STATE_HOME/asya-mail/`, readable by the user alone) with the ids of what is open and
   nothing else. A note without an end is a crash or a power cut. A signal handler writes the number and the time, and lets the signal go on, so the
   system's own report is made as before. Nothing is sent anywhere. On Windows it is the filter for unhandled exceptions, and the number is the
   exception's code. A process that breaks down may not open a file there, so the note is open from the start and marked to be deleted at the end,
@@ -4411,7 +4411,7 @@ unfolds up to 100 of one, the newest. `total`, `unread`, `people` (up to three, 
 
 ### 9.12 Writing and sending: commands and events (M5)
 
-`Command::Writing(WritingCommand)` and `Event::Writing(WritingEvent)`, all in `my_mail_core::writing`. The bridge of §9.7
+`Command::Writing(WritingCommand)` and `Event::Writing(WritingEvent)`, all in `asya_mail_core::writing`. The bridge of §9.7
 stands on them; every field is documented there in Rust. A mail that is open has a `ComposeId`, a number the interface takes anew for each
 opening, so that what is said late of an earlier one is ignored. What is kept of it has a `DraftId`, which stays: toasts, the
 outbox and the note for a crash (§9.11) use that one.
@@ -4958,7 +4958,7 @@ It is a search as the box and the filters know one (§9.10, `Search`), and a lis
 | `revealRequested(row)` | signal | Another search: from the top. |
 | `announcement(text)` | signal | "4 results for “planning”". The status bar says the same, with "Esc goes back to the week". |
 
-**Behind it**: `CalendarCommand::Search`, `EndSearch` and `Recents`, `CalendarEvent::Found` and `Recents` (`my_mail_core::calendar`).
+**Behind it**: `CalendarCommand::Search`, `EndSearch` and `Recents`, `CalendarEvent::Found` and `Recents` (`asya_mail_core::calendar`).
 
 **`CalendarDate`** (`QObject`): going to a date.
 
@@ -5298,7 +5298,7 @@ company's rooms. One that was booked before is invited with the choice, and leav
 
 ### 9.15 The interface of the contacts
 
-The core's part is `my_mail_core::contacts` (`Command::Contacts`, `Event::Contacts`). Eight objects show it, each a singleton with its logic in a
+The core's part is `asya_mail_core::contacts` (`Command::Contacts`, `Event::Contacts`). Eight objects show it, each a singleton with its logic in a
 plain `*_view.rs` beside it: the view takes the core's events and the user's calls, gives back what is shown (rows and a `Face`), and collects what
 follows as `Does` (`contacts_doing.rs`), which is carried out after the properties are written. A signal therefore always finds the new state. All words
 are in `contacts_text.rs`; the toasts are made by `contacts_told.rs`.
@@ -5458,7 +5458,7 @@ How the core saves (`crates/core/src/export`):
 - **Calendars and contacts** (`shelves.rs`) come after the mail: each calendar is one `.ics` file, all address books of the account are one `.vcf` file.
   They are offered and saved only when the dialog was opened with `ExportCommand::OpenAll`: with `Open`, for mail alone, nobody saves what no screen showed.
   - They are read from the account's servers (`things.rs`, `Calendars::read_whole`, `Contacts::read_whole`), as the store has some years of a calendar only.
-  - A file is written as `.my-mail-shelf-1.part`, read again and counted, and noted as whole in `export_shelves` before it gets its name. One that is cut
+  - A file is written as `.asya-mail-shelf-1.part`, read again and counted, and noted as whole in `export_shelves` before it gets its name. One that is cut
     off is removed and begun again: it never looks like a whole one, and one that has its name already is recognised after a crash.
   - What a file can't hold is counted and named in `export_losses` (at most 10,000 names for one file; the number is always whole), and so are events that could not be read,
     changes that the server does not have yet (an event on its way in from another account too, which waits there), and which address book a contact was in. A calendar that is gone, refused or not at its server yet has no
@@ -5476,17 +5476,17 @@ Neither Windows nor macOS counts as supported yet: Asya Mail has not run there.
 
 | What | Interface | Linux | Windows | macOS |
 | --- | --- | --- | --- | --- |
-| Folders | `my_mail_system::folders` (also the user's Documents) | XDG | `%LOCALAPPDATA%\my-mail`: a database must not roam | `~/Library` |
-| Private folders and files | `my_mail_system::private` | modes 0700 and 0600 | rights for the user and the system, handed down, nothing taken from above | modes |
-| What is made in the folders | `my_mail_system::ours` | by one list of names, from which the paths are made | the same, and removing everything goes by it (`app/src/uninstall.rs`) | the same |
-| Replacing a file, or naming one only when the name is free | `my_mail_system::replace` | one step (`renameat2`; where a disk doesn't know it, it is looked first) | `MoveFileExW`; for a second again while a virus scanner has the file open | as Linux (`renameatx_np`) |
+| Folders | `asya_mail_system::folders` (also the user's Documents) | XDG | `%LOCALAPPDATA%\asya-mail`: a database must not roam | `~/Library` |
+| Private folders and files | `asya_mail_system::private` | modes 0700 and 0600 | rights for the user and the system, handed down, nothing taken from above | modes |
+| What is made in the folders | `asya_mail_system::ours` | by one list of names, from which the paths are made | the same, and removing everything goes by it (`app/src/uninstall.rs`) | the same |
+| Replacing a file, or naming one only when the name is free | `asya_mail_system::replace` | one step (`renameat2`; where a disk doesn't know it, it is looked first) | `MoveFileExW`; for a second again while a virus scanner has the file open | as Linux (`renameatx_np`) |
 | A file from the internet | `private::mark_from_the_internet` | no such note | `Zone.Identifier` | `com.apple.quarantine` |
 | Links and files | `core/src/accounts/portal/` | the `OpenURI` portal | `ShellExecuteExW` | `NSWorkspace` |
 | File dialogs | `core/src/chooser/` | the `FileChooser` portal | the system's, by `rfd` | the same |
 | Notifications | `core/src/notify/` (`server`, `center`) | portal or D-Bus | WinRT toasts; the installer registers name and icon | `UNUserNotificationCenter`, in a bundle only |
 | One Asya Mail | `core/src/app/instance/` | the name on the bus | a named pipe | a lock and a socket |
 | Links from outside | `core/src/app/`, `app/shims/links.h` | a start with the link, handed over | the same | Qt's `QFileOpenEvent`, `AppCommand::LinkArrived` |
-| Spelling | `crates/spell/src/here/`, `my_mail_system::speller` | Hunspell's files | `ISpellChecker` | `NSSpellChecker` |
+| Spelling | `crates/spell/src/here/`, `asya_mail_system::speller` | Hunspell's files | `ISpellChecker` | `NSSpellChecker` |
 | Asked to end | `core/src/signals/` | SIGTERM, SIGINT | the console's events | as Linux |
 | The clock was set | `core/src/agenda/clock/` | `timerfd` | a look every 20 seconds | the same |
 | Light or dark, contrast, motion, accent | `core/src/appearance/`, `core/src/facts.rs` | the Settings portal | Qt | Qt |
@@ -5495,11 +5495,11 @@ Neither Windows nor macOS counts as supported yet: Asya Mail has not run there.
 | The database's files | `crates/store/src/system/` | modes, owner, `O_NOFOLLOW`, `statvfs` | the rights above, owner, links opened as themselves, `GetDiskFreeSpaceExW` | as Linux |
 | The window's title bar | `app/src/decorations.rs` | Wayland's compositor is asked | the system draws one | the same |
 | The engine's sandbox | `app/shims/mail_sandbox.h` | a user namespace | a restricted token in a job | Seatbelt |
-| A window with our title bar | `app/src/chrome/`, `my_mail_system::title_bar` | nothing: all of it is drawn (`OwnWindow.qml`) | a frame for the shadow, corners and snap layouts, and the window's menu | the system's buttons, over our title area |
-| Contrast themes | `app/src/system_facts.rs`, `my_mail_system::contrast` | higher contrast alone | the theme's own colours | higher contrast alone |
+| A window with our title bar | `app/src/chrome/`, `asya_mail_system::title_bar` | nothing: all of it is drawn (`OwnWindow.qml`) | a frame for the shadow, corners and snap layouts, and the window's menu | the system's buttons, over our title area |
+| Contrast themes | `app/src/system_facts.rs`, `asya_mail_system::contrast` | higher contrast alone | the theme's own colours | higher contrast alone |
 | The number of unread mail | `app/src/chrome/` | none: no way that every desktop has | Qt, on the taskbar | `NSDockTile` |
-| Tasks at the icon | `app/src/chrome/`, `my_mail_system::{taskbar, menu_bar}` | none | a jump list, by options of the command line | the Dock's menu |
-| The menu bar | `my_mail_system::menu_bar`, `app/src/bridge/menu_bar_view.rs` | none | none | `NSMenu` |
+| Tasks at the icon | `app/src/chrome/`, `asya_mail_system::{taskbar, menu_bar}` | none | a jump list, by options of the command line | the Dock's menu |
+| The menu bar | `asya_mail_system::menu_bar`, `app/src/bridge/menu_bar_view.rs` | none | none | `NSMenu` |
 | The last window is closed | `app/shims/desktop.h` (`stayWithoutWindows`) | Asya Mail ends | Asya Mail ends | it goes on, and the Dock brings the window back |
 | Keys | `core/src/commands/mac.rs`, `OwnKeys.qml` | the list of §9.1 | the same, and Windows' own for its windows | the Mac's |
 
@@ -5530,7 +5530,7 @@ Neither Windows nor macOS counts as supported yet: Asya Mail has not run there.
   is written, which is what tells a foreign word from a mistake: that comes from Unicode's lists (`icu_locale`, Unicode-3.0). `NSSpellChecker` is
   asked on the main thread, a word at a time, as `AppKit` promises nothing for others; Asya Mail's thread waits for it, and the main thread never waits for that one.
 - **Which system it is** is one word, `Session.system` (`linux`, `windows`, `macos`), for what QML draws in another way. A test build takes it from
-  `MY_MAIL_TEST_SYSTEM`, so that the two other looks can be seen and tested on Linux.
+  `ASYA_MAIL_TEST_SYSTEM`, so that the two other looks can be seen and tested on Linux.
 - **Windows' title area.** The window has no frame for Qt. `title_bar` gives its style the frame back, for which Windows draws shadow and corners and runs
   its animations, while Qt still answers that nothing of it takes room. Whatever answers `HTMAXBUTTON` gets the snap layouts, and then Windows tells of the
   pointer there as of its own title bar: so the button's hover, press and click come from `WindowChrome` and not from Qt. Windows also said that the pointer
@@ -5545,7 +5545,7 @@ Neither Windows nor macOS counts as supported yet: Asya Mail has not run there.
   change, their words and whether they can be done do, when a menu opens. **Keys stay the windows'**: each key has one owner, and what it does depends on where the
   keyboard is, which the bar can't know. So the bar shows the keys and answers them only while no window has the keyboard. "Copy", "Bold" and their like press
   their own key. A command of the main window that is chosen while another one is in front waits until the main one has come to the front, five seconds at most.
-- **The tasks in Windows' taskbar** start `my-mail --new-mail` and `my-mail --search`. The option goes the way of a link: to the Asya Mail that runs, or into the start.
+- **The tasks in Windows' taskbar** start `asya-mail --new-mail` and `asya-mail --search`. The option goes the way of a link: to the Asya Mail that runs, or into the start.
 - **What is not real yet, and in no package before it is**, is listed in the plan of the ports.
 
 ### 9.18 The interface of keys (Settings → Encryption, and looking for a key)
@@ -5647,20 +5647,20 @@ message has it, and can't be compared.
 
 Packages are downloaded from the project's GitHub release page (ROADMAP, phase 4). For Linux there are four: a
 `.deb` and an AppImage with a Qt of their own, an `.rpm` with Fedora's (DEVELOPMENT.md, "Packages"), and the
-**Flatpak** (`io.github.dogusp.my-mail`), the sandboxed way. The Flatpak is not on Flathub, whose rules accept no manifest written with AI help
+**Flatpak** (`io.github.dogusp.asya-mail`), the sandboxed way. The Flatpak is not on Flathub, whose rules accept no manifest written with AI help
 (2026-12-23). The KDE runtime
 only supplies Qt, WebEngine included (6.12, DEVELOPMENT.md, "Flatpak"); nothing of KDE's look is used. Distribution packages (Fedora, Arch…) are welcome
-from their packagers; `my-mail` itself needs nothing beyond `cargo` and Qt.
+from their packagers; `asya-mail` itself needs nothing beyond `cargo` and Qt.
 
-Every package has **three programs in one folder**: `my-mail`, and the two it starts without rights, `my-mail-seal` for signed and encrypted mail
-and `my-mail-pst` for Outlook's files. They are found by standing beside Asya Mail and in no other way: a path from a setting or the
-environment could name a stranger's program. In the `.rpm` that folder is `/usr/bin`; started by hand they do nothing. `my-mail-seal` alone has our own OpenSSL in it
+Every package has **three programs in one folder**: `asya-mail`, and the two it starts without rights, `asya-mail-seal` for signed and encrypted mail
+and `asya-mail-pst` for Outlook's files. They are found by standing beside Asya Mail and in no other way: a path from a setting or the
+environment could name a stranger's program. In the `.rpm` that folder is `/usr/bin`; started by hand they do nothing. `asya-mail-seal` alone has our own OpenSSL in it
 (`packaging/openssl`), built with the package from a source with a checksum. Their lock (Landlock and seccomp) needs no privilege and no permission, and holds
 **inside Flatpak's sandbox** as it does outside.
 
 **Random numbers before the lock** (2026-12-25). Sequoia seeds a generator of its own from the system for each random number, so a locked helper has to
 reach the system's. OpenSSL built for Windows without `_WIN32_WINNT` asks the old CryptoAPI (`CryptAcquireContextW`), which loads a
-library for each seed. Ours is built for Windows 10 and asks BCrypt, and `my-mail-seal` draws one number of each kind before it is locked
+library for each seed. Ours is built for Windows 10 and asks BCrypt, and `asya-mail-seal` draws one number of each kind before it is locked
 in. A failure of a library is logged with its place in the helper, and a lack of random numbers has a reason of its own (`Why::Random`).
 
 ## 11. Quality

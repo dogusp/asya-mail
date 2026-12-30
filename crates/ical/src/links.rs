@@ -11,7 +11,7 @@
 
 use std::fmt;
 
-use my_mail_model::{MeetingService, meeting_service};
+use asya_mail_model::{MeetingService, meeting_service};
 use url::Url;
 
 use crate::content::Property;

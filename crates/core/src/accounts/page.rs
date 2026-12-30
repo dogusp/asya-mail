@@ -1,7 +1,7 @@
 //! An account's own page in the settings (`docs/DESIGN.md` §3.35): what works with it, and where it is signed in to.
 
-use my_mail_model::{Capabilities, SentCopy};
-use my_mail_store::SentCopies;
+use asya_mail_model::{Capabilities, SentCopy};
+use asya_mail_store::SentCopies;
 
 use super::adding::Leaving;
 
@@ -16,7 +16,7 @@ pub struct AccountPage {
     /// "A copy of what you send": what was found out about its server, and what the user chose. Who puts it there in the end
     /// is in `can`.
     pub sent_copies: SentCopies,
-    /// The server doesn't say which folder is which, and nobody has looked at my-mail's guesses.
+    /// The server doesn't say which folder is which, and nobody has looked at Asya Mail's guesses.
     pub folders_guessed: bool,
     /// "Set it up…": an account at Gmail with an app password can have the user's own Google client in its place
     /// ([`AddingCommand::SetUpOwnClient`](crate::AddingCommand::SetUpOwnClient)).

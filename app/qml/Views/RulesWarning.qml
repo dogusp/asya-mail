@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Rules in Outlook may be lost" (DESIGN §3.42): asked once for each account before the first change to its rules
 // at Microsoft, and shown to be read again from "Read more" (`asks` off).

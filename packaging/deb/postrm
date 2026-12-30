@@ -1,8 +1,8 @@
 #!/bin/sh
-# Mail, settings and sign-ins are the user's and stay: ~/.local/share/my-mail, ~/.config/my-mail,
-# ~/.cache/my-mail, ~/.local/state/my-mail and the keyring are not touched, not by a purge either.
+# Mail, settings and sign-ins are the user's and stay: ~/.local/share/asya-mail, ~/.config/asya-mail,
+# ~/.cache/asya-mail, ~/.local/state/asya-mail and the keyring are not touched, not by a purge either.
 set -e
 
 if [ "$1" = purge ]; then
-    rm -f /etc/apparmor.d/local/my-mail /etc/apparmor.d/local/my-mail-engine
+    rm -f /etc/apparmor.d/local/asya-mail /etc/apparmor.d/local/asya-mail-engine
 fi

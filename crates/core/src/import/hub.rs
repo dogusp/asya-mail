@@ -13,15 +13,17 @@ use std::pin::pin;
 use std::sync::Arc;
 use std::time::Duration;
 
-use jiff::tz::TimeZone;
-use my_mail_import::{AskedLabel, FolderId as SourceFolder, Kind, Labels, Means, OpenError, What};
-use my_mail_model::{AccountId, ContactGroups, Folder, FolderId, Timestamp};
-use my_mail_provider::calendar::can_be_quiet;
-use my_mail_store::{
+use asya_mail_import::{
+    AskedLabel, FolderId as SourceFolder, Kind, Labels, Means, OpenError, What,
+};
+use asya_mail_model::{AccountId, ContactGroups, Folder, FolderId, Timestamp};
+use asya_mail_provider::calendar::can_be_quiet;
+use asya_mail_store::{
     FileText, FolderState, Import, ImportId, ImportKind, ImportPlan, ImportResult, ImportState,
     ImportWait, Store, StoreError, TargetState,
 };
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
+use jiff::tz::TimeZone;
 use tokio::sync::{mpsc, watch};
 use tokio::task::{self, AbortHandle, JoinSet};
 use tokio::time::Instant;
@@ -49,7 +51,7 @@ use crate::storage::{FreeSpace, NEARLY_FULL};
 /// So many losses are told at once.
 const PAGE: u32 = 100;
 
-/// The room my-mail's own list takes for one message, about.
+/// The room Asya Mail's own list takes for one message, about.
 const ROW: u64 = 2500;
 
 /// From so many days on it is said that it takes days.
@@ -221,7 +223,7 @@ impl New {
         })
     }
 
-    /// The room this computer needs: two messages on their way, my-mail's list, and what must stay free.
+    /// The room this computer needs: two messages on their way, Asya Mail's list, and what must stay free.
     fn needed(&self) -> u64 {
         let largest = self.seen.as_ref().map_or(0, |seen| {
             let wanted = |folder: &u32| self.choice.is_wanted(SourceFolder(*folder));
@@ -399,7 +401,7 @@ fn takes(facts: &Facts, asks_first: bool) -> TakesImports {
 
 fn label_row((asked, means): &(AskedLabel, Means)) -> ImportLabelRow {
     ImportLabelRow {
-        label: my_mail_model::FolderName::new(&asked.label),
+        label: asya_mail_model::FolderName::new(&asked.label),
         count: asked.count,
         guess: asked.guess,
         means: *means,
@@ -437,7 +439,7 @@ enum Talk {
 
 /// What a task has to say. The number is that of its dialog.
 enum Report {
-    /// What an earlier my-mail left was put away; a look may begin.
+    /// What an earlier Asya Mail left was put away; a look may begin.
     Ready,
     News(u64, News),
     Seen(u64, Box<Result<Seen, Failure>>),
@@ -554,7 +556,7 @@ impl<M: Mailbox, T: Takers, F: Files> Hub<M, T, F> {
             progress: None,
             may_run: false,
             run_at: None,
-            // What waited for that when my-mail ended is tried once.
+            // What waited for that when Asya Mail ended is tried once.
             is_connected_anew: true,
             is_signed_in_anew: true,
             freed: HashSet::new(),
@@ -1486,7 +1488,7 @@ impl<M: Mailbox, T: Takers, F: Files> Hub<M, T, F> {
         }
     }
 
-    /// The mail may come in, or there is none: begins, once the user let my-mail use the account's contacts too, if any come in.
+    /// The mail may come in, or there is none: begins, once the user let Asya Mail use the account's contacts too, if any come in.
     fn begin_with_contacts(&mut self, account: AccountId) {
         let Some(Talk::New(new)) = &mut self.talk else {
             return;
@@ -2042,7 +2044,7 @@ fn written(hold: Hold) -> ImportWait {
     }
 }
 
-/// The files of an import that has not ended, its account, and the folder it goes into, if my-mail has that one by now.
+/// The files of an import that has not ended, its account, and the folder it goes into, if Asya Mail has that one by now.
 async fn again(
     store: &Store,
     import: ImportId,
@@ -2085,7 +2087,7 @@ async fn save_losses(store: &Store, import: ImportId, to: &Path) -> Result<(), F
 }
 
 /// What goes on with the files of an import.
-async fn record(store: &Store, import: ImportId) -> Result<my_mail_import::Record, Failure> {
+async fn record(store: &Store, import: ImportId) -> Result<asya_mail_import::Record, Failure> {
     let text = store.import_record(import).await?.ok_or(Failure::GivenUp)?;
     let record = serde_json::from_str(text.as_str());
     record.map_err(|error| OpenError::Read(std::io::Error::other(error)).into())
@@ -2098,7 +2100,7 @@ async fn try_password<F: Files>(
     password: &TypedPassword,
 ) -> Result<bool, Failure> {
     let record = record(store, import).await?;
-    let mut open = pin!(files.resume(record, my_mail_import::Options::default())).await?;
+    let mut open = pin!(files.resume(record, asya_mail_import::Options::default())).await?;
     Ok(!open.has_password() || open.unlock(password).await?)
 }
 
@@ -2115,7 +2117,7 @@ async fn moved<F: Files>(
     let text = serde_json::to_string(&record);
     let text = text.map_err(|error| OpenError::Read(std::io::Error::other(error)))?;
     let open = files
-        .resume(record, my_mail_import::Options::default())
+        .resume(record, asya_mail_import::Options::default())
         .await?;
     if !store.set_import_record(import, FileText::new(text)).await? {
         return Err(Failure::GivenUp);
@@ -2148,7 +2150,10 @@ pub(super) async fn takes_of(homes: &dyn Homes, account: AccountId) -> [TakesThi
 }
 
 /// What the page says of the events or the contacts of an import that is this far.
-pub(super) fn things_of(target: &my_mail_store::ImportTarget, state: ImportState) -> ImportThings {
+pub(super) fn things_of(
+    target: &asya_mail_store::ImportTarget,
+    state: ImportState,
+) -> ImportThings {
     let sums = target.sums;
     // A group that is only a name is there as long as somebody has it.
     let is_left = state == ImportState::Removed
@@ -2194,7 +2199,7 @@ async fn unsure_of(store: &Store, import: ImportId) -> Result<ImportUnsure, Stor
     })
 }
 
-/// The folder an import goes into, as my-mail knows it.
+/// The folder an import goes into, as Asya Mail knows it.
 async fn folder_of(
     store: &Store,
     own: &Import,

@@ -1,4 +1,4 @@
-//! The algorithms my-mail reads, and their names in ASN.1. What is not here is refused.
+//! The algorithms Asya Mail reads, and their names in ASN.1. What is not here is refused.
 
 use serde::{Deserialize, Serialize};
 

@@ -1,8 +1,8 @@
 //! Any text in a recipient field is read, and what was understood reads back as itself.
 #![no_main]
 
+use asya_mail_compose::{RecipientEntry, is_complete, parse_address_list};
 use libfuzzer_sys::fuzz_target;
-use my_mail_compose::{RecipientEntry, is_complete, parse_address_list};
 
 fuzz_target!(|text: &str| {
     let _ = is_complete(text);

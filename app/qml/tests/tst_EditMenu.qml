@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The menu of a text (DESIGN §3.2): Cut, Copy, Paste and Select all by mouse and keyboard, in every kind

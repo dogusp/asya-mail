@@ -18,11 +18,11 @@ mod note;
 
 use std::fmt;
 
-use my_mail_gmail::{
+use asya_mail_gmail::{
     Draft, GmailClient, GmailError, HistoryId, ListQuery, Message, MessageId, Settled, SystemLabel,
     ThreadId,
 };
-use my_mail_model::{InternetId, ServerId, Subject, Timestamp};
+use asya_mail_model::{InternetId, ServerId, Subject, Timestamp};
 
 pub use drafts::{GmailSaved, GmailStands, GmailText};
 pub use error::GmailPostError;
@@ -215,7 +215,7 @@ impl GmailPost {
         {
             Ok(draft) => self.look_at(letter, draft, since).await,
             Err(GmailError::DraftChanged) => {
-                // Perhaps by us: an answer was lost, or my-mail ended before it was written down.
+                // Perhaps by us: an answer was lost, or Asya Mail ended before it was written down.
                 let Some(now) = self.client.draft(&draft.id).await? else {
                     return Ok(left(letter, draft.clone(), None, since));
                 };
@@ -241,7 +241,7 @@ impl GmailPost {
         }
         match self.client.draft(&laid.draft.id).await? {
             None => Err(GmailPostError::Gone),
-            // my-mail ended before it saw how Gmail calls it.
+            // Asya Mail ended before it saw how Gmail calls it.
             Some(now) if now.message_id == laid.draft.message_id && laid.header.is_none() => {
                 self.look_at(letter, now, laid.since).await
             }

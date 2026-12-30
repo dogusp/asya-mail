@@ -4,7 +4,7 @@
     python3 crates/ical/tests/oracle/charsets.py > crates/ical/tests/oracle/charsets.txt
 
 A byte a page has no letter for is "-", and so are the control characters (80 to 9F of ISO-8859): what stands there
-in a real file is a letter of the Windows page. KOI8-U is left out: the web's standard, which my-mail follows, reads two of
+in a real file is a letter of the Windows page. KOI8-U is left out: the web's standard, which asya-mail follows, reads two of
 its box signs as the Belarusian letter.
 """
 

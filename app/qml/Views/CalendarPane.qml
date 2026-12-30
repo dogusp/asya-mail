@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The calendar's left pane (DESIGN §3.27), in the folder pane's place: New event, the small month, the calendars of each account with
 // what is shown of them, and the pane's end as in mail. What there is and what may be done with it is the core's.

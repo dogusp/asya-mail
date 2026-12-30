@@ -2,9 +2,9 @@
 
 use std::path::PathBuf;
 
-use my_mail_core::Event;
-use my_mail_core::calendar::{Cannot, Edits, FormFile};
-use my_mail_core::writing::FileFault;
+use asya_mail_core::Event;
+use asya_mail_core::calendar::{Cannot, Edits, FormFile};
+use asya_mail_core::writing::FileFault;
 
 use super::super::tests::Run;
 use super::*;

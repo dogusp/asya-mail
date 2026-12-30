@@ -4,12 +4,12 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 
+use asya_mail_auth::AccessToken;
+use asya_mail_model::Timestamp;
+use asya_mail_web::{Jitter, RetryPolicy};
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use bytes::Bytes;
-use my_mail_auth::AccessToken;
-use my_mail_model::Timestamp;
-use my_mail_web::{Jitter, RetryPolicy};
 use reqwest::header::{ACCEPT, CONTENT_LENGTH, CONTENT_TYPE, HeaderMap, HeaderValue};
 use reqwest::{Method, StatusCode};
 use serde_json::Value;
@@ -319,7 +319,7 @@ impl<T: AccessTokens> GmailClient<T> {
         let mut builder = reqwest::Client::builder()
             // Google compresses answers only when the agent says "gzip" too
             // (<https://developers.google.com/workspace/gmail/api/guides/performance>).
-            .user_agent(concat!("my-mail/", env!("CARGO_PKG_VERSION"), " (gzip)"))
+            .user_agent(concat!("asya-mail/", env!("CARGO_PKG_VERSION"), " (gzip)"))
             .connect_timeout(config.connect_timeout)
             // The API does not redirect (a `308` of an upload is no redirect); the token never
             // follows one.
@@ -459,7 +459,7 @@ impl<T: AccessTokens> GmailClient<T> {
                 return Err(GmailError::CheckAgain);
             }
             #[cfg(feature = "test-endpoints")]
-            my_mail_auth::guard::local_only(&call.url);
+            asya_mail_auth::guard::local_only(&call.url);
             let limit = self.inner.config.request_timeout;
             let response = match tokio::time::timeout(limit, self.request(call, token).send()).await
             {

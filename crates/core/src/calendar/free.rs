@@ -6,9 +6,9 @@
 
 use std::fmt;
 
-use my_mail_model::{Answer, AttendeeKind, Day, EmailAddress, OccurrenceTime, ShowAs, Timestamp};
-use my_mail_provider::calendar::BusyTime;
-use my_mail_store::{UsedPlace, ViewRow};
+use asya_mail_model::{Answer, AttendeeKind, Day, EmailAddress, OccurrenceTime, ShowAs, Timestamp};
+use asya_mail_provider::calendar::BusyTime;
+use asya_mail_store::{UsedPlace, ViewRow};
 
 use super::days::{DAY_MINUTES, WallTime, WorkHours};
 use super::shown::Here;

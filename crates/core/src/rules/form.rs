@@ -2,10 +2,12 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{Importance, Rule, RuleAction, RuleFolder, RuleLine, RuleMailKind, RulePerson};
-use my_mail_model::{RulePrivacy, RuleTest, RuleToMe, ServerId, rule_text};
-use my_mail_provider::{RuleObstacle, RulesAt, rule_obstacles};
-use my_mail_store::mail_actions;
+use asya_mail_model::{
+    Importance, Rule, RuleAction, RuleFolder, RuleLine, RuleMailKind, RulePerson,
+};
+use asya_mail_model::{RulePrivacy, RuleTest, RuleToMe, ServerId, rule_text};
+use asya_mail_provider::{RuleObstacle, RulesAt, rule_obstacles};
+use asya_mail_store::mail_actions;
 
 use super::fits;
 
@@ -16,7 +18,7 @@ pub enum RuleHome {
     Microsoft,
     /// At Google.
     Google,
-    /// On this computer, while my-mail is running.
+    /// On this computer, while Asya Mail is running.
     Here,
 }
 
@@ -69,7 +71,7 @@ impl std::fmt::Debug for RuleChecked {
 }
 
 /// What the folders of an account are called at its server.
-pub(super) type FolderIds = HashMap<my_mail_model::FolderId, ServerId>;
+pub(super) type FolderIds = HashMap<asya_mail_model::FolderId, ServerId>;
 
 /// Looks at `rule`, for an account whose server runs rules when `server` names it. `folders` are those of the account: which one it is
 /// can decide whether the server can run the rule, as at Google, where one is all mail and not a label.
@@ -127,7 +129,7 @@ pub(super) fn check(
                 return Ok(id.clone());
             }
             // Of one that isn't known it counts only that it is the same one or another.
-            let own = one.id.map_or(0, my_mail_model::FolderId::raw);
+            let own = one.id.map_or(0, asya_mail_model::FolderId::raw);
             let id = one.server.unwrap_or_else(|| format!("folder-{own}"));
             id.parse::<ServerId>()
         });
@@ -334,7 +336,7 @@ fn action_words(action: &RuleAction<RuleFolder>) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{FolderId, FolderName};
+    use asya_mail_model::{FolderId, FolderName};
 
     use super::*;
 
@@ -367,7 +369,7 @@ mod tests {
         let all_mail = folder(4);
         let label = RuleAction::Categorise(vec!["Travel".to_owned()]);
         let both = rule(vec![has("x")], vec![RuleAction::MoveTo(all_mail), label]);
-        let id = my_mail_model::FolderId::from_raw(4).unwrap();
+        let id = asya_mail_model::FolderId::from_raw(4).unwrap();
         for (name, runs) in [("all-mail", RuleHome::Google), ("Label_4", RuleHome::Here)] {
             let folders = FolderIds::from([(id, name.parse().unwrap())]);
             let checked = check(&both, Some(RulesAt::Google), &folders);
@@ -480,7 +482,7 @@ mod tests {
         assert_eq!(checked.runs, None);
         assert_eq!(checked.mistakes, [RuleMistake::RunsNowhere]);
         assert_eq!(checked.not_here, [RuleLine::Test(0), RuleLine::Action(0)]);
-        // Of a folder my-mail does not know, the server knows.
+        // Of a folder Asya Mail does not know, the server knows.
         let elsewhere = RuleFolder {
             id: None,
             server: Some("there".to_owned()),

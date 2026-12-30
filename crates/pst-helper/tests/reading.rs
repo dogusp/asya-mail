@@ -8,10 +8,10 @@ mod maker;
 
 use std::io::Cursor;
 
+use asya_mail_pst::{FolderId, ItemKind, MessageError, MessageId, Pst, Step};
+use asya_mail_pst_helper::{Error, PstFile};
 use common::{READER, file, options, within};
 use maker::{CODINGS, Coding, File, Folder, LAYOUTS, Layout, Message, Val, props, text, ticks};
-use my_mail_pst::{FolderId, ItemKind, MessageError, MessageId, Pst, Step};
-use my_mail_pst_helper::{Error, PstFile};
 
 fn mail(subject: &str) -> Message {
     Message {
@@ -45,7 +45,7 @@ fn with_file(subject: &str) -> Message {
 
 /// Everything in a file, read here without a process.
 fn alone(bytes: &[u8]) -> Vec<(MessageId, Option<Vec<u8>>)> {
-    let mut pst = Pst::open(Cursor::new(bytes), my_mail_pst::Options::default()).unwrap();
+    let mut pst = Pst::open(Cursor::new(bytes), asya_mail_pst::Options::default()).unwrap();
     let mut all = Vec::new();
     for folder in pst.contents().unwrap().folders {
         let mut after = None;
@@ -123,13 +123,13 @@ fn a_file_with_a_password() {
         assert!(pst.about().has_password);
         assert!(matches!(
             pst.contents().await,
-            Err(Error::File(my_mail_pst::PstError::PasswordNeeded))
+            Err(Error::File(asya_mail_pst::PstError::PasswordNeeded))
         ));
         // Not the end of a folder.
         let list = pst.list(FolderId::from_number(0x500 << 5 | 2), None).await;
         assert!(matches!(
             list,
-            Err(Error::File(my_mail_pst::PstError::PasswordNeeded))
+            Err(Error::File(asya_mail_pst::PstError::PasswordNeeded))
         ));
         let mut out = Cursor::new(Vec::new());
         let id = MessageId::from_number(4);
@@ -162,7 +162,7 @@ fn many_folders_and_long_names_come_in_pieces() {
         let bytes = made.make().bytes;
         let mut pst = PstFile::open(file(&bytes), options(READER)).await.unwrap();
         let contents = pst.contents().await.unwrap();
-        let alone = Pst::open(Cursor::new(&bytes), my_mail_pst::Options::default())
+        let alone = Pst::open(Cursor::new(&bytes), asya_mail_pst::Options::default())
             .unwrap()
             .contents()
             .unwrap();
@@ -246,7 +246,7 @@ fn appointments_and_contacts_come_out_too() {
                 .messages([mara, mail("Offer")]),
         ]);
         let bytes = with_names(made).make().bytes;
-        let mut alone = Pst::open(Cursor::new(&bytes), my_mail_pst::Options::default()).unwrap();
+        let mut alone = Pst::open(Cursor::new(&bytes), asya_mail_pst::Options::default()).unwrap();
         let mut pst = PstFile::open(file(&bytes), options(READER)).await.unwrap();
         let (mut kinds, mut lost) = (Vec::new(), 0);
         for folder in pst.contents().await.unwrap().folders {

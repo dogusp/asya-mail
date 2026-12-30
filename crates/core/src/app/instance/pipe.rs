@@ -1,10 +1,10 @@
-//! Windows: the running my-mail has a named pipe ([`Door`]). Another start says there what it was started with, and lets
+//! Windows: the running Asya Mail has a named pipe ([`Door`]). Another start says there what it was started with, and lets
 //! the running one come to the front.
 
 use std::io::ErrorKind;
 use std::time::Duration;
 
-use my_mail_system::door::{Door, let_come_forward};
+use asya_mail_system::door::{Door, let_come_forward};
 use tokio::net::windows::named_pipe::NamedPipeServer;
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
@@ -13,7 +13,7 @@ use super::super::Input;
 use super::{Arrived, Claimed, words};
 use crate::accounts::Bus;
 
-/// How long the running my-mail has to answer, and a caller to speak.
+/// How long the running Asya Mail has to answer, and a caller to speak.
 const PATIENCE: Duration = Duration::from_secs(5);
 
 /// How long one that is just starting or ending is waited for.
@@ -36,7 +36,7 @@ impl Instance {
     }
 }
 
-/// Becomes the running my-mail, or gives `started_with` to the one that is. `bus` only keeps one apart from another.
+/// Becomes the running Asya Mail, or gives `started_with` to the one that is. `bus` only keeps one apart from another.
 pub(crate) async fn claim(
     bus: &Bus,
     inputs: &mpsc::UnboundedSender<Input>,

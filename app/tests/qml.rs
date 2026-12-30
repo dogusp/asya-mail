@@ -79,7 +79,7 @@ fn headless(command: &mut Command) -> &mut Command {
         .env("QT_FORCE_STDERR_LOGGING", "1")
         .env("QT_QUICK_CONTROLS_STYLE", "Basic")
         // As in the application.
-        .env(my_mail::GC_STEP_VAR, my_mail::GC_STEP)
+        .env(asya_mail::GC_STEP_VAR, asya_mail::GC_STEP)
         .env_remove("QT_LOGGING_RULES")
         .env_remove("QML_IMPORT_PATH")
         .env_remove("QML2_IMPORT_PATH")
@@ -93,7 +93,7 @@ fn test_import_tree() -> PathBuf {
         .clone()
 }
 
-/// The core's objects besides `Session` that Main.qml takes as `MyMail` singletons; the tests
+/// The core's objects besides `Session` that Main.qml takes as `AsyaMail` singletons; the tests
 /// register their stand-ins (`qml/tests/mock/singletons/`) under the same names.
 const STAND_IN_SINGLETONS: [&str; 72] = [
     "SharedCalendar",
@@ -190,7 +190,7 @@ fn link_folder(target: &Path, link: &Path) -> io::Result<()> {
     std::os::windows::fs::symlink_dir(target, link)
 }
 
-/// Builds the import tree the QML tests load `MyMail` from: the module's own files (linked,
+/// Builds the import tree the QML tests load `AsyaMail` from: the module's own files (linked,
 /// at the same relative paths as in the application's resources) and a qmldir generated from
 /// `qml_module.rs`, with the stand-in `Session` in place of the Rust one.
 fn build_test_import_tree() -> io::Result<PathBuf> {
@@ -2198,9 +2198,9 @@ fn check_contract(number: &str, parts: &[(&str, &[&str], &str, &str)]) {
 #[test]
 fn the_warning_filter_catches_qt_warnings() {
     let log = "\
-QWARN  : Main::test_x() qrc:/qt/qml/MyMail/qml/Main.qml:3: ReferenceError: x is not defined
+QWARN  : Main::test_x() qrc:/qt/qml/AsyaMail/qml/Main.qml:3: ReferenceError: x is not defined
 QINFO  : Theme::test_contrast(dark) contrast dark: text on window = 14.84
-file:///tmp/MyMail/qml/Main.qml:12:5: QML Rectangle: Binding loop detected
+file:///tmp/AsyaMail/qml/Main.qml:12:5: QML Rectangle: Binding loop detected
 PASS   : Theme::initTestCase()
 Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 5ms";
     let found = warnings(log);
@@ -2519,7 +2519,7 @@ fn the_icon_list_matches_the_shipped_icons() {
 #[test]
 fn the_app_mark_is_the_package_s_icon() {
     let icon =
-        fs::read_to_string(app_dir().join("../packaging/flatpak/io.github.dogusp.my-mail.svg"))
+        fs::read_to_string(app_dir().join("../packaging/flatpak/io.github.dogusp.asya-mail.svg"))
             .expect("the package's icon");
     for (part, shape) in [("letter", "rect"), ("lines", "path"), ("envelope", "path")] {
         let file = app_dir().join(format!("resources/icons/app-mark-{part}.svg"));

@@ -11,7 +11,7 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use reqwest::StatusCode;
 use serde_json::Value;
 
@@ -192,7 +192,7 @@ pub enum ErrorKind {
     NotFound,
     /// The sign-in did not include the permission for this: ask for it in a new sign-in.
     PermissionMissing,
-    /// The organisation does not let my-mail use Gmail; its administrator can.
+    /// The organisation does not let Asya Mail use Gmail; its administrator can.
     BlockedByAdmin,
     /// The Gmail API is not switched on in the user's Google Cloud project.
     ApiDisabled,

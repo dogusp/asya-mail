@@ -1,8 +1,8 @@
 //! The text of "Copy details", for whoever reports a problem: versions and the surroundings, never an
 //! address, a name, a folder or a path.
 
+use asya_mail_model::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_model::Timestamp;
 
 use super::note::LastProblem;
 use super::package::Package;

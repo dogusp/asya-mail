@@ -5,7 +5,7 @@
 #   /packages  receives the .deb    VERSION, SOURCE_DATE_EPOCH  from packaging/build-packages.sh
 set -euo pipefail
 
-APP_ID=io.github.dogusp.my-mail
+APP_ID=io.github.dogusp.asya-mail
 MAINTAINER="dogusp <dogusp@users.noreply.github.com>"
 HERE=/packaging/deb
 root=$(mktemp -d)
@@ -14,24 +14,22 @@ trap 'rm -rf "$root"' EXIT
 chmod 755 "$root"
 
 # What the package depends on, from what the files are really linked to; and the certificates that servers are
-# checked against, without which my-mail does not start, and the time zones.
+# checked against, without which Asya Mail does not start, and the time zones.
 depends=$(python3 "$HERE/depends.py" "$HERE/depends.txt" /out/outside.txt)
 
 mkdir -p "$root"/{DEBIAN,opt,usr/bin,usr/share/doc/asya-mail}
-cp -a /out/bundle "$root/opt/my-mail"
-# Two names for it: the package's own, and the one it had before it was called Asya Mail.
-ln -s /opt/my-mail/bin/my-mail "$root/usr/bin/asya-mail"
-ln -s asya-mail "$root/usr/bin/my-mail"
-install -Dm644 /packaging/apparmor/my-mail "$root/opt/my-mail/share/apparmor/my-mail"
+cp -a /out/bundle "$root/opt/asya-mail"
+ln -s /opt/asya-mail/bin/asya-mail "$root/usr/bin/asya-mail"
+install -Dm644 /packaging/apparmor/asya-mail "$root/opt/asya-mail/share/apparmor/asya-mail"
 # Which package this copy came with, for whoever asks: one word, at the same place in every package.
-mkdir -p "$root/opt/my-mail/share/my-mail"
-echo deb > "$root/opt/my-mail/share/my-mail/package"
+mkdir -p "$root/opt/asya-mail/share/asya-mail"
+echo deb > "$root/opt/asya-mail/share/asya-mail/package"
 install -Dm644 "/src/packaging/flatpak/$APP_ID.desktop" -t "$root/usr/share/applications"
 install -Dm644 "/src/packaging/flatpak/$APP_ID.metainfo.xml" -t "$root/usr/share/metainfo"
 install -Dm644 "/src/packaging/flatpak/$APP_ID.svg" -t "$root/usr/share/icons/hicolor/scalable/apps"
 # Inside the program for the interface; here for the engine's page process, which finds fonts through
 # fontconfig only.
-install -Dm644 /src/app/resources/fonts/*.ttf -t "$root/usr/share/fonts/truetype/my-mail"
+install -Dm644 /src/app/resources/fonts/*.ttf -t "$root/usr/share/fonts/truetype/asya-mail"
 install -m644 "$HERE/copyright" "$root/usr/share/doc/asya-mail/copyright"
 gzip -9n < /src/CHANGELOG.md > "$root/usr/share/doc/asya-mail/changelog.gz"
 gzip -9n > "$root/usr/share/doc/asya-mail/changelog.Debian.gz" <<CHANGES
@@ -44,7 +42,7 @@ CHANGES
 
 desktop-file-validate "$root/usr/share/applications/$APP_ID.desktop"
 appstreamcli validate --no-net "$root/usr/share/metainfo/$APP_ID.metainfo.xml"
-/packaging/check-release-binary.sh "$root"/opt/my-mail/bin/*
+/packaging/check-release-binary.sh "$root"/opt/asya-mail/bin/*
 
 find "$root/usr" "$root/opt" -type d -exec chmod 755 {} +
 size=$(du --apparent-size -sk "$root/usr" "$root/opt" | awk '{ sum += $1 } END { print sum }')
@@ -56,9 +54,6 @@ Maintainer: $MAINTAINER
 Installed-Size: $size
 Depends: ca-certificates, tzdata, $depends
 Recommends: hunspell-en-us | hunspell-dictionary, gnome-keyring | org.freedesktop.secrets, xdg-desktop-portal
-Provides: my-mail
-Conflicts: my-mail
-Replaces: my-mail
 Section: mail
 Priority: optional
 Homepage: https://github.com/dogusp/asya-mail
@@ -72,7 +67,7 @@ Description: mail, calendar and contacts
  telemetry, no ads. Your sign-in stays in your system's keyring. Formatted mail
  is cleaned before it is shown, and shown inside a sandbox.
  .
- This package brings its own Qt in /opt/my-mail, because Debian and Ubuntu
+ This package brings its own Qt in /opt/asya-mail, because Debian and Ubuntu
  have older ones. It does not update itself: look for a new version from time
  to time.
 CONTROL
@@ -87,7 +82,7 @@ dpkg-deb --root-owner-group -Zxz --build "$root" "$package"
 # What is inside is what was checked.
 unpacked=$(mktemp -d)
 dpkg-deb --extract "$package" "$unpacked"
-/packaging/check-release-binary.sh "$unpacked"/opt/my-mail/bin/*
+/packaging/check-release-binary.sh "$unpacked"/opt/asya-mail/bin/*
 rm -rf "$unpacked"
 
 # Not ours to change: what lintian says of a package that keeps its libraries in /opt.

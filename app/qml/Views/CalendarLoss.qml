@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Something that goes by a change (DESIGN §3.29, "This one and all later ones"): an icon, what it is, and a row for each day or
 // person. Three of them show, "Show all 14" the rest. A screen reader hears the line as one. After a series was cut the days lead to

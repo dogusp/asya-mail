@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Settings → Writing, "Spelling" (DESIGN §3.9): whether what is written is checked, and in which
 // languages. `Spelling` (ARCHITECTURE §9.7) says what there is; without a dictionary the row says so and

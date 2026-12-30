@@ -5,7 +5,7 @@ embedded-library
 # ICU, as Qt ships it: its libraries are not ours to change, and one of them is all data.
 unstripped-binary-or-object
 shared-library-lacks-prerequisites
-# `my-mail --help` says it all.
+# `asya-mail --help` says it all.
 no-manual-page
 # There is no bug to close: the package is not in Debian.
 initial-upload-closes-no-bugs

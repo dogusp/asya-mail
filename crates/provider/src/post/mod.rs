@@ -16,14 +16,14 @@ mod header;
 use std::fmt;
 use std::future::Future;
 
-use my_mail_imap::Credentials as _;
-use my_mail_net::TlsClient;
-use my_mail_smtp::{Connection, NotSent, SendError, Sender, Server, SignInError};
+use asya_mail_imap::Credentials as _;
+use asya_mail_net::TlsClient;
+use asya_mail_smtp::{Connection, NotSent, SendError, Sender, Server, SignInError};
 use tokio::io::{AsyncRead, AsyncReadExt as _};
 
-pub use error::{Next, PostError, Refusal};
 /// What a message needs to travel: who gets it, and what its bytes are.
-pub use my_mail_smtp::{BadMessage, Envelope, EnvelopeError, MessageFacts, RefusedRecipient};
+pub use asya_mail_smtp::{BadMessage, Envelope, EnvelopeError, MessageFacts, RefusedRecipient};
+pub use error::{Next, PostError, Refusal};
 
 use crate::imap::AnyCredentials;
 

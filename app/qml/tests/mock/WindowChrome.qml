@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A stand-in for the Rust `WindowChrome` object (app/src/bridge/window_chrome.rs) in the QML tests.
 QtObject {

@@ -1,7 +1,7 @@
 //! The searches the user made before. They are kept in the database on this computer and nowhere
 //! else, and what was searched for never reaches a log.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rusqlite::params;
 
 use crate::bodies::begin;

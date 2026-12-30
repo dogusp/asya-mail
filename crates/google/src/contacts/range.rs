@@ -5,8 +5,8 @@
 
 use std::collections::HashMap;
 
-use my_mail_gmail::service::ServiceRequest;
-use my_mail_gmail::{AccessTokens, ErrorKind};
+use asya_mail_gmail::service::ServiceRequest;
+use asya_mail_gmail::{AccessTokens, ErrorKind};
 use reqwest::Method;
 use serde_json::Value;
 
@@ -79,7 +79,7 @@ pub(super) fn reading(request: ServiceRequest) -> ServiceRequest {
 impl<T: AccessTokens> ContactsClient<T> {
     /// What changed since `cursor`; everybody when there is none.
     ///
-    /// "Writes may have a propagation delay of several minutes for sync requests": what my-mail changed itself
+    /// "Writes may have a propagation delay of several minutes for sync requests": what Asya Mail changed itself
     /// may still come as it was before. Compare [`ContactRecord::modified_at`], and keep the newer one.
     ///
     /// # Errors

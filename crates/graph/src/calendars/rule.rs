@@ -143,7 +143,7 @@ impl SeriesRule {
 
     /// Whether it can be sent: it has days that exist, an interval Exchange keeps, and **begins on one of its
     /// own days**. Microsoft takes others too and then begins later; what an interval counts from is said
-    /// nowhere for them, so my-mail never writes one (the form moves the start, as Outlook does:
+    /// nowhere for them, so Asya Mail never writes one (the form moves the start, as Outlook does:
     /// [`SeriesRule::first`]).
     ///
     /// # Errors

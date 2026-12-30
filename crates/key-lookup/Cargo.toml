@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-key-lookup"
+name = "asya-mail-key-lookup"
 description = "Looks for somebody's OpenPGP key when the person asks for it: at the mail domain (Web Key Directory), at keys.openpgp.org, and in the headers of mail (Autocrypt)."
 version.workspace = true
 edition.workspace = true
@@ -14,12 +14,12 @@ base64.workspace = true
 # Whether a name exists, which the system's own resolver does not tell apart from "nobody answered". As crates/discover.
 hickory-resolver = { version = "0.26.4", default-features = false, features = ["system-config", "tokio"] }
 # Only with `test-endpoints`: the guard that ends a test which would reach a real server.
-my-mail-auth = { workspace = true, optional = true }
+asya-mail-auth = { workspace = true, optional = true }
 # Which addresses are on the public internet.
-my-mail-model.workspace = true
-my-mail-net.workspace = true
+asya-mail-model.workspace = true
+asya-mail-net.workspace = true
 # Keys are read in safe Rust and judged in the helper.
-my-mail-seal.workspace = true
+asya-mail-seal.workspace = true
 # As crates/discover: rustls with the platform's certificates; system proxies are honoured.
 reqwest = { workspace = true, features = ["rustls", "http2", "system-proxy"] }
 serde = { workspace = true, features = ["derive"] }
@@ -33,10 +33,10 @@ url.workspace = true
 
 [features]
 # Tests answer names themselves, trust a certificate of their own and use another port. Off in every build of the app.
-test-endpoints = ["dep:my-mail-auth", "my-mail-auth/test-endpoints"]
+test-endpoints = ["dep:asya-mail-auth", "asya-mail-auth/test-endpoints"]
 
 [dev-dependencies]
-my-mail-key-lookup = { path = ".", features = ["test-endpoints"] }
+asya-mail-key-lookup = { path = ".", features = ["test-endpoints"] }
 proptest.workspace = true
 rcgen = "0.14.12"
 tokio = { workspace = true, features = ["io-util", "macros", "rt-multi-thread", "net", "sync"] }

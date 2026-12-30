@@ -1,9 +1,9 @@
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, DeltaCursor, DisplayName, FolderId, Grouping, IdentityKey,
     ListFilter, ListScope, ListView, MailAction, MessageSummary, NewAccount, ObjectId,
     RemoteFolder, SafeFileName, SortBy, Timestamp,
 };
-use my_mail_search::{Calendar, Query, Weekday};
+use asya_mail_search::{Calendar, Query, Weekday};
 use tempfile::TempDir;
 
 use super::*;
@@ -28,7 +28,7 @@ async fn add_account(store: &Store, number: u8) -> AccountId {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new("User"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap().id
 }
@@ -322,7 +322,7 @@ async fn it_is_in_the_conversation_it_answers_but_not_in_the_reading_pane() {
         .unwrap();
     assert_eq!(window.rows[0].conversation.as_ref().unwrap().count, 2);
     let row = &window.rows[0].message;
-    let key = my_mail_model::ConversationKey {
+    let key = asya_mail_model::ConversationKey {
         place: bench.drafts.into(),
         conversation: row.conversation.clone().unwrap(),
     };
@@ -393,7 +393,7 @@ async fn a_message_that_came_first_becomes_one_with_the_draft() {
     let draft = bench.draft("Offsite").await;
     let row = bench.rows().await[0].id;
     let mut message = in_conversation(remote_message("s", 5000), "c");
-    message.categories = vec![my_mail_model::CategoryName::new("Trips").unwrap()];
+    message.categories = vec![asya_mail_model::CategoryName::new("Trips").unwrap()];
     bench.sync(vec![MessageChange::Upsert(message)]).await;
     bench
         .store

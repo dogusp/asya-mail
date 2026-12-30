@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::path::PathBuf;
 
-use my_mail_model::{DeltaCursor, FolderId, RemoteMessage, Subject};
+use asya_mail_model::{DeltaCursor, FolderId, RemoteMessage, Subject};
 use proptest::prelude::*;
 
 use super::*;
@@ -112,7 +112,7 @@ impl Bench {
 }
 
 async fn add_account(store: &Store, number: u8) -> AccountId {
-    use my_mail_model::{AppRegistration, IdentityKey, NewAccount, ObjectId};
+    use asya_mail_model::{AppRegistration, IdentityKey, NewAccount, ObjectId};
     let mut bytes = [0x44; 16];
     bytes[15] = number;
     let new = NewAccount::microsoft(
@@ -122,7 +122,7 @@ async fn add_account(store: &Store, number: u8) -> AccountId {
         },
         format!("User{number}@example.com").parse().unwrap(),
         DisplayName::new("User"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap().id
 }
@@ -974,7 +974,7 @@ proptest! {
 }
 
 mod protected {
-    use my_mail_model::{MessageProtection, Preview};
+    use asya_mail_model::{MessageProtection, Preview};
 
     use super::*;
     use crate::OpenedNote;

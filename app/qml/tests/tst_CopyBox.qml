@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // The copy box and the text field (DESIGN §3.3).
 TestCase {

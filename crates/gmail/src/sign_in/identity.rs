@@ -1,6 +1,6 @@
 //! Who signed in, from the claims of the ID token.
 //!
-//! Its signature is not checked and need not be: my-mail is "communicating directly with Google
+//! Its signature is not checked and need not be: Asya Mail is "communicating directly with Google
 //! over an intermediary-free HTTPS channel"
 //! (<https://developers.google.com/identity/openid-connect/openid-connect#validatinganidtoken>;
 //! crates/auth has the reasoning at length). What is checked is that Google issued it to this
@@ -8,9 +8,9 @@
 
 use std::fmt;
 
+use asya_mail_model::EmailAddress;
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_model::EmailAddress;
 use serde_json::Value;
 
 use super::SignInError;

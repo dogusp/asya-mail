@@ -8,8 +8,10 @@ mod common;
 use std::sync::Arc;
 use std::time::Duration;
 
+use asya_mail_graph::{
+    Erased, ErrorKind, FolderId, GraphClient, GraphError, MessageId, RetryPolicy,
+};
 use common::{FakeTokens, client, client_with, config, json};
-use my_mail_graph::{Erased, ErrorKind, FolderId, GraphClient, GraphError, MessageId, RetryPolicy};
 use serde_json::{Value, json as value};
 use tokio::time::Instant;
 use wiremock::matchers::{method, path};

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The sender row opened (DESIGN §3.1): From, To, Cc and Date in a box, each address whole and with
 // its own Copy, which says "Copied" for a moment.

@@ -16,7 +16,7 @@ parts() {
   local folder file
   rm -rf "${work:?}/parts" "${work:?}/out"
   mkdir -p "$work"/parts/{flatpak,own-qt,fedora,Windows/tests,macOS/tests}
-  echo flatpak > "$work/parts/flatpak/my-mail.flatpak"
+  echo flatpak > "$work/parts/flatpak/asya-mail.flatpak"
   for file in own-qt/asya-mail_1.2.3"$1"-1_amd64.deb own-qt/asya-mail-1.2.3"$1"-x86_64.AppImage own-qt/asya-mail-1.2.3"$1"-x86_64.AppImage.zsync \
     own-qt/asya-mail-1.2.3"$1"-sources.tar fedora/asya-mail-1.2.3"$1"-1.fc45.x86_64.rpm Windows/asya-mail-1.2.3"$1"-x86_64-setup.exe \
     macOS/asya-mail-1.2.3"$1"-universal.dmg; do
@@ -26,7 +26,7 @@ parts() {
     (cd "$work/parts/$folder" && sha256sum -- asya-mail* > SHA256SUMS)
   done
   sed -i 's/$/\r/' "$work/parts/Windows/SHA256SUMS"
-  echo test > "$work/parts/Windows/tests/my-mail.exe"
+  echo test > "$work/parts/Windows/tests/asya-mail.exe"
 }
 assemble() { "$work/packaging/assemble-release.sh" "$@" "$work/parts" "$work/out" 2>&1; }
 # It has to stop, and to say this: `stops <words> [--trial]`.
@@ -70,12 +70,12 @@ for name in own-qt/asya-mail_1.2.3-1_amd64.deb Windows/asya-mail-1.2.3-x86_64-se
   stops "there are 0 of ${name##*/}"
 done
 parts ''
-rm "$work/parts/flatpak/my-mail.flatpak"
+rm "$work/parts/flatpak/asya-mail.flatpak"
 stops "has no checksums"
 rmdir "$work/parts/flatpak"
 stops "exists already"
 rm -r "${work:?}/out"
-stops "there are 0 of my-mail.flatpak"
+stops "there are 0 of asya-mail.flatpak"
 parts ''
 rm "$work/parts/macOS/SHA256SUMS"
 stops "has no checksums"

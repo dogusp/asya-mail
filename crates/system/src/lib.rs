@@ -1,19 +1,20 @@
-//! What my-mail asks of the operating system, one small safe interface for each thing, and behind it one file for each
-//! system (`docs/ARCHITECTURE.md` §9.17). The rest of my-mail does not name systems.
+//! What Asya Mail asks of the operating system, one small safe interface for each thing, and behind it one file for each
+//! system (`docs/ARCHITECTURE.md` §9.17). The rest of Asya Mail does not name systems.
 //!
 //! | Module | Linux | Windows | macOS |
 //! | --- | --- | --- | --- |
 //! | [`folders`] | the XDG directories | `%LOCALAPPDATA%` | `~/Library` |
 //! | [`private`] | modes | rights for the user alone, `Zone.Identifier` | modes, `com.apple.quarantine` |
 //! | [`replace`] | once | again while a virus scanner holds the file | once |
-//! | `opener` | in my-mail-core, by the portal | `ShellExecuteExW` | `NSWorkspace` |
-//! | `chooser` | in my-mail-core, by the portal | the system's dialogs | the system's panels |
-//! | `notifications` | in my-mail-core, by D-Bus | toasts | `UNUserNotificationCenter` |
+//! | `opener` | in asya-mail-core, by the portal | `ShellExecuteExW` | `NSWorkspace` |
+//! | `chooser` | in asya-mail-core, by the portal | the system's dialogs | the system's panels |
+//! | `notifications` | in asya-mail-core, by D-Bus | toasts | `UNUserNotificationCenter` |
 //! | [`notice_rights`] | nobody is asked | nobody is asked | whether the user refused them |
-//! | `door` | in my-mail-core, by D-Bus | a named pipe | in my-mail-core, a socket |
-//! | `speller` | in my-mail-spell, Hunspell's files | `ISpellChecker` | `NSSpellChecker` |
-//! | `disk` | in my-mail-store, `statvfs` | `GetDiskFreeSpaceExW` | in my-mail-store, `statvfs` |
-//! | `title_bar` | nothing to do | the frame, the snap layouts, the window's menu | where the system's buttons end |
+//! | `door` | in asya-mail-core, by D-Bus | a named pipe | in asya-mail-core, a socket |
+//! | `speller` | in asya-mail-spell, Hunspell's files | `ISpellChecker` | `NSSpellChecker` |
+//! | `disk` | in asya-mail-store, `statvfs` | `GetDiskFreeSpaceExW` | in asya-mail-store, `statvfs` |
+//! | `title_bar` | nothing to do | the frame, the snap layouts, the window's menu | the system's buttons: on our line, where they end |
+//! | `quitting` | nothing to do | nothing to do | the answer to who asks Asya Mail to end |
 //! | `contrast` | nothing to do | the colours of a contrast theme | nothing to do |
 //! | [`menu_bar`] | none | none | `NSMenu` |
 //! | `dock` | none | Qt's, on the taskbar | the number on the icon |
@@ -47,6 +48,8 @@ pub mod libraries;
 pub mod notifications;
 #[cfg(any(windows, target_os = "macos"))]
 pub mod opener;
+#[cfg(target_os = "macos")]
+pub mod quitting;
 #[cfg(windows)]
 mod rights;
 #[cfg(any(windows, target_os = "macos"))]

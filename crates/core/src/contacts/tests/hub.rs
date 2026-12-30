@@ -6,23 +6,23 @@ use std::num::NonZeroU16;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail_auth::AccessToken;
-use my_mail_dav::fake::{FakeDav, Fault as DavFault, Manner};
-use my_mail_dav::{Dav, Kind};
-use my_mail_google::fake::{FakeGoogle, Fault as GoogleFault};
-use my_mail_graph::{
+use asya_mail_auth::AccessToken;
+use asya_mail_dav::fake::{FakeDav, Fault as DavFault, Manner};
+use asya_mail_dav::{Dav, Kind};
+use asya_mail_google::fake::{FakeGoogle, Fault as GoogleFault};
+use asya_mail_graph::{
     AccessTokens, CONTACTS_PERMISSION, DIRECTORY_PERMISSION, GraphConfig, TokenUnavailable,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, ConfirmedFolders, ContactCard, ContactEmail, ContactField,
     ContactId, ContactLabel, ContactNews, ContactPhone, ContactPlaceRecord, ContactRecord,
     ContactRights, DavOrigin, DavServer, DavServers, DisplayName, Encryption, Identity,
     IdentityKey, Kept, MailServer, MailServers, NewAccess, NewAccount, Origin, Permissions,
     PersonName, StoredContact, Timestamp,
 };
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{ContactRow, Store, Waits};
-use my_mail_sync::{Backoff, CalendarConfig, Connectivity};
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{ContactRow, Store, Waits};
+use asya_mail_sync::{Backoff, CalendarConfig, Connectivity};
 use serde_json::json;
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::task::JoinHandle;
@@ -235,7 +235,7 @@ fn servers(login: &str) -> (MailServers, DavServers) {
 async fn add_account(store: &Store, number: u8, place: &Where) -> AccountId {
     let address = format!("me{number}@example.com").parse().unwrap();
     let name = DisplayName::new("Test Person");
-    let registration = AppRegistration::MyMail;
+    let registration = AppRegistration::AsyaMail;
     let new = match place {
         Where::Microsoft(_) => {
             let identity = IdentityKey {
@@ -940,7 +940,7 @@ async fn the_accounts_are_in_the_users_order() {
     bench.mailboxes.send_modify(|all| all.reverse());
     bench.show(Listing::Everybody);
     bench.pane(|pane| stands(pane, &order)).await;
-    // Moved meanwhile: seen when the user next looks at my-mail.
+    // Moved meanwhile: seen when the user next looks at Asya Mail.
     order.rotate_left(1);
     bench.store.reorder_accounts(order.clone()).await.unwrap();
     bench.inputs.send(Input::Looked).unwrap();
@@ -1407,7 +1407,7 @@ async fn a_form_that_is_open_is_not_taken_back() {
             kept: Kept::new(format!("{company}, {notes}")),
         }))
     };
-    let page = |news| my_mail_store::ContactPage {
+    let page = |news| asya_mail_store::ContactPage {
         news: vec![news],
         cursor: "next".to_owned(),
         is_full: false,
@@ -1982,7 +1982,7 @@ async fn a_late_refusal_counts_for_the_sign_in_it_was_asked_with() {
 #[tokio::test]
 async fn mail_goes_on_while_the_contacts_hang() {
     use crate::mail::{MailCommand, MailConfig, MailEvent, News};
-    use my_mail_sync::Activity;
+    use asya_mail_sync::Activity;
 
     let place = microsoft().await;
     place.put("lena", "Lena", "Fischer", "lena@example.com");

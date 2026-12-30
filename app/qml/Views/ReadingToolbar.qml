@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The reading pane's toolbar (DESIGN §3.1): Reply, Reply all, Forward, then what is done with the
 // message, and More. A button works when the core offers its command (ARCHITECTURE §9.3) and there

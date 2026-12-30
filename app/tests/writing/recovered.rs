@@ -1,4 +1,4 @@
-//! What was being written when my-mail crashed is open again at the next start (DESIGN §3.24).
+//! What was being written when Asya Mail crashed is open again at the next start (DESIGN §3.24).
 
 use super::desk::{App, Desk, keysym};
 use super::waiting::crash;

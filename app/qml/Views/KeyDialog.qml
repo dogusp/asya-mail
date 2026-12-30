@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The steps for one's own key (DESIGN §3.41), one at a time in the same frame: 404 × 440, padding 24, no header. Which one is
 // open is the core's (`KeyPage`, ARCHITECTURE §9.18): the dialog opens with a step and closes when there is none. Esc and Cancel

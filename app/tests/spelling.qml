@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtTest
-import MyMail
+import AsyaMail
 
 // Run by spelling.rs in the application's engine: real dictionaries, real texts. Every check that fails is
 // printed, and any makes the exit code 2.

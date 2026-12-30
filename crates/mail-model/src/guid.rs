@@ -162,10 +162,10 @@ guid_type! {
 }
 
 guid_type! {
-    /// my-mail's own identifier for an account, chosen at random when the account is added.
+    /// Asya Mail's own identifier for an account, chosen at random when the account is added.
     ///
     /// It never changes while the account exists and is never reused, and it keys everything
-    /// my-mail keeps about the account in its database. It does not name the account's keyring
+    /// Asya Mail keeps about the account in its database. It does not name the account's keyring
     /// entry: that is filed under the account's identity at Microsoft
     /// ([`IdentityKey::keyring_key`](crate::IdentityKey::keyring_key)), which survives removing
     /// and adding the account again and replacing the database.

@@ -2,11 +2,11 @@
 
 use std::io;
 
-use my_mail_graph as graph;
-use my_mail_graph::{AccessTokens, BodyContent, GraphClient, GraphError};
-use my_mail_model::{Mailbox, ServerId};
-use my_mail_search::Kql;
-use my_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
+use asya_mail_graph as graph;
+use asya_mail_graph::{AccessTokens, BodyContent, GraphClient, GraphError};
+use asya_mail_model::{Mailbox, ServerId};
+use asya_mail_search::Kql;
+use asya_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
 use tokio::io::AsyncWrite;
 
 use super::{attachment_id, folder_id, map, message_id, sync};

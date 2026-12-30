@@ -8,7 +8,7 @@
 //! - **sending** ([`send`]) what the user changed, and reading what the server has;
 //! - **the values** the interface sends and receives ([`view`]).
 //!
-//! What must not happen twice is decided in the store (`my-mail-store`'s `rules`), so nothing here has to remember it.
+//! What must not happen twice is decided in the store (`asya-mail-store`'s `rules`), so nothing here has to remember it.
 
 mod fits;
 mod form;
@@ -19,8 +19,8 @@ mod view;
 
 use std::time::Duration;
 
-use my_mail_store::Store;
-use my_mail_sync::Connectivity;
+use asya_mail_store::Store;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 
 pub use view::{
@@ -100,7 +100,7 @@ pub(crate) fn open<M: Mailbox>(parts: Parts<M>) -> Opened {
 
 impl RulesPage {
     /// Nothing can be asked for `account` now: it is not signed in, or not here.
-    fn no_account(account: my_mail_model::AccountId) -> Self {
+    fn no_account(account: asya_mail_model::AccountId) -> Self {
         Self {
             account,
             server: None,

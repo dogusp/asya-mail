@@ -1,8 +1,8 @@
-//! When the user works, as Microsoft and Google say it: my-mail has one time a day begins and one it ends, the same on all days.
+//! When the user works, as Microsoft and Google say it: Asya Mail has one time a day begins and one it ends, the same on all days.
 
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_model::{Weekdays, WorkTimes};
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_model::{Weekdays, WorkTimes};
 
 use super::error::CalendarError;
 use super::google::Google;

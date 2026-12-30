@@ -16,9 +16,9 @@ mod splice;
 use std::fmt;
 use std::io::{self, Read, Seek, Write};
 
-use my_mail_compose::MessageIdHeader;
-use my_mail_mime::WriteError;
-use my_mail_model::Timestamp;
+use asya_mail_compose::MessageIdHeader;
+use asya_mail_mime::WriteError;
+use asya_mail_model::Timestamp;
 use sha2::{Digest as _, Sha256};
 
 use self::files::{Part, Source};
@@ -316,7 +316,7 @@ struct Message {
 enum Content {
     /// What it is made of. The files in it are lines that stand for `parts`.
     Made {
-        entity: Box<my_mail_mime::Outgoing>,
+        entity: Box<asya_mail_mime::Outgoing>,
         parts: Vec<Part>,
         /// What those lines begin with.
         mark: splice::Mark,

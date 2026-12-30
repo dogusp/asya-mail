@@ -3,9 +3,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::Timestamp;
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::Timestamp;
 
 use super::hub;
 use super::replies::end_of;

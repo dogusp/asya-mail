@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Back on a card (DESIGN §3.3): a muted text button pulled 8 px left and 12 px up (4 px less below), so its
 // chevron lines up with the content edge (as drawn).

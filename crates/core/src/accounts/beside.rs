@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 
 use super::adding::{ServerName, TypedPassword};
 use super::view::LocalProblem;
@@ -143,7 +143,7 @@ pub enum BesideState {
     Nothing,
     /// The user wants none here ([`BesideCommand::Leave`]). Nothing is looked for until [`BesideCommand::Enter`].
     Declined,
-    /// Somebody else than the user and my-mail named the server, which could be forged: [`BesideCommand::Use`] or
+    /// Somebody else than the user and Asya Mail named the server, which could be forged: [`BesideCommand::Use`] or
     /// [`BesideCommand::Leave`]. Nothing was sent there.
     Confirm {
         /// The server.
@@ -165,7 +165,7 @@ pub enum BesideState {
         /// The password it refused was one of its own, not the mail's.
         refused_own: bool,
     },
-    /// The server sends my-mail to another one, which has seen nothing: [`BesideCommand::Allow`] or
+    /// The server sends Asya Mail to another one, which has seen nothing: [`BesideCommand::Allow`] or
     /// [`BesideCommand::Leave`].
     OtherServer {
         /// The other server.
@@ -218,7 +218,7 @@ pub enum BesideProblem {
     BadAddress,
     /// What was typed begins with `http:`. Nothing is used without encryption.
     NoEncryption,
-    /// The server takes no password, or only in a way my-mail doesn't know.
+    /// The server takes no password, or only in a way Asya Mail doesn't know.
     NoWayToSignIn,
     /// The keyring is locked; [`BesideCommand::TryAgain`] asks the user to open it.
     KeyringLocked,

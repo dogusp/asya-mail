@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactGroupId, DisplayName, EmailAddress, Mailbox, ParseAddressError, address_key,
     is_default_ignorable,
 };
@@ -595,7 +595,7 @@ fn entry_key(entry: &RecipientEntry) -> EntryKey {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::ClaimedAddress;
+    use asya_mail_model::ClaimedAddress;
 
     use super::*;
 

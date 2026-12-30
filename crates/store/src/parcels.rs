@@ -16,7 +16,7 @@
 
 use std::fmt;
 
-use my_mail_model::{AccountId, DraftId, EmailAddress, InternetId, ServerId, Timestamp};
+use asya_mail_model::{AccountId, DraftId, EmailAddress, InternetId, ServerId, Timestamp};
 use rusqlite::{Row, params};
 
 use crate::db::Db;
@@ -27,7 +27,7 @@ use crate::{Store, StoreError};
 /// The migration. Only adds; what waits in the outbox has no parcel and goes on as it was.
 ///
 /// - `outbox.agreed_protection`: what the user agreed to. Without it a readable mail could not be told from one that is so by a fault.
-/// - `drafts.purpose` and `drafts.meeting`: whether it is the user's own draft or an answer to an invitation that my-mail makes, and
+/// - `drafts.purpose` and `drafts.meeting`: whether it is the user's own draft or an answer to an invitation that Asya Mail makes, and
 ///   what that is about (written with invitations; nothing reads them before).
 /// - `parcels`: `version`, `account_id`, `files` and `protection` are what it was made of. `written_at` and `utc_offset_minutes` are the Date in it.
 ///   `recipients` (JSON) has those in Bcc, who stand nowhere in the bytes. `copy_file` are the bytes for Sent when they are others.

@@ -9,7 +9,7 @@
 
 #include "rust/cxx.h"
 
-namespace mymail {
+namespace asyamail {
 
 // What the engine needs before the QGuiApplication exists: a shared OpenGL context, and the names
 // of our two schemes. Starts nothing.
@@ -45,4 +45,4 @@ void scrollMailView(QObject* view, double x, double y);
 void giveMailPicture(std::uint64_t request, rust::Str mediaType, rust::Slice<const std::uint8_t> bytes);
 void refuseMailPicture(std::uint64_t request);
 
-} // namespace mymail
+} // namespace asyamail

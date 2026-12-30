@@ -2,13 +2,13 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_model::{
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_model::{
     Account, AccountId, AccountKind, ContactAbilities, ContactGroups, ContactPlaceId, Identity,
     Permissions, RemoteId,
 };
-use my_mail_provider::contacts::abilities;
-use my_mail_store::{ContactPlace, OpenContact, Store, StoreError};
+use asya_mail_provider::contacts::abilities;
+use asya_mail_store::{ContactPlace, OpenContact, Store, StoreError};
 
 use super::view::{Access, Directory, Place};
 use crate::accounts::manager::permission::state;

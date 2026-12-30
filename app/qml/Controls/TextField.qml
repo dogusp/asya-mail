@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A one-line text field (DESIGN §3.3): 36 tall, `window` fill, 1 px `border` (the focus ring
 // around it while it has the focus), radius 6, padding 0 10, 14 `text` or, with `mono`,

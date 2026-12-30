@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A meeting invitation (DESIGN §3.1): the day, what and when, whether you are free then and the
 // answers; once answered, what you said and Change, which brings the answers back; or that the

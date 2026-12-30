@@ -10,7 +10,7 @@
     reason = "a fuzz target reports a broken promise by panicking"
 )]
 
-use my_mail_net::{Credential, Host};
+use asya_mail_net::{Credential, Host};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 use crate::capabilities::Capabilities;

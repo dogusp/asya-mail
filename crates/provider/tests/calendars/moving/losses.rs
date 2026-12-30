@@ -1,12 +1,12 @@
 //! What only the server an event comes from has a word for: it is named before the event is moved.
 
-use my_mail_model::EventField;
+use asya_mail_model::EventField;
 use serde_json::json;
 
 use super::Pair;
 use crate::world::BEN;
 
-/// What each server knows of an event beyond what my-mail has a word for. (`other` in each `moving.rs` is complete by the type
+/// What each server knows of an event beyond what Asya Mail has a word for. (`other` in each `moving.rs` is complete by the type
 /// of what is read, or names whatever it does not know.)
 #[tokio::test]
 async fn what_no_other_calendar_knows_is_named() {

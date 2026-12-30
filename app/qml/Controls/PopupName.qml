@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What a popup is called by a screen reader. `Accessible` can only be attached to an item, and a popup
 // is none: its own item, the one that holds the content, says it.

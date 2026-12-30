@@ -9,15 +9,15 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AccountIdentity, AccountSecret, Ask, CredentialStore, CredentialStoreError, KeyEntry,
     RefreshToken,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, Capabilities, DavServers, DisplayName, Identity, IdentityKey, MailServers,
     NewAccount, Permissions, SentCopy, ServerId,
 };
-use my_mail_store::{
+use asya_mail_store::{
     DavDeclined, NotOnServer, OwnClient, OwnClientNeeds, OwnClientResult, SentCopies, Store,
     StoreError,
 };
@@ -170,7 +170,7 @@ pub(crate) trait Records: Clone + Send + Sync + 'static {
         &self,
         id: AccountId,
     ) -> impl Future<Output = Result<Option<Account>, StoreError>> + Send;
-    /// Whether nobody has looked yet at my-mail's guesses which folder is which.
+    /// Whether nobody has looked yet at Asya Mail's guesses which folder is which.
     fn folders_are_guessed(
         &self,
         id: AccountId,
@@ -461,7 +461,7 @@ pub(crate) trait Vault: Send + Sync + 'static {
     ) -> impl Future<Output = Result<(), CredentialStoreError>> + Send;
     /// Whether the tokens can be read now, without asking anything.
     fn check(&self) -> impl Future<Output = Result<(), CredentialStoreError>> + Send;
-    /// Whether a keyring that counts as locked is open, and only asks first whether a new version of my-mail may read it.
+    /// Whether a keyring that counts as locked is open, and only asks first whether a new version of Asya Mail may read it.
     fn asks_about_new_version(&self) -> impl Future<Output = bool> + Send {
         std::future::ready(false)
     }

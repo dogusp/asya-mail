@@ -8,11 +8,11 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use my_mail_graph::GraphError;
-use my_mail_model::AccountId;
-use my_mail_provider::Client;
-use my_mail_provider::gmail_post::{AtGmail, GmailPost, GmailPostError, GmailTakenBack};
-use my_mail_store::{LaidBehind, Store, StoreError};
+use asya_mail_graph::GraphError;
+use asya_mail_model::AccountId;
+use asya_mail_provider::Client;
+use asya_mail_provider::gmail_post::{AtGmail, GmailPost, GmailPostError, GmailTakenBack};
+use asya_mail_store::{LaidBehind, Store, StoreError};
 use tokio::task::AbortHandle;
 use tokio::time::Instant;
 
@@ -44,7 +44,7 @@ impl GivingBack {
         self.at
     }
 
-    /// my-mail ends; it goes on at the next start.
+    /// Asya Mail ends; it goes on at the next start.
     pub(in crate::writing) fn end(&mut self) {
         self.at = None;
         if let Some(work) = self.work.take() {

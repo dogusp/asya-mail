@@ -1,7 +1,7 @@
 //! What is ahead, of all accounts: the next meeting for the card under the folders, and the reminders (`docs/DESIGN.md` §3.15 and §3.28).
 //!
 //! Pure functions of the events, the marks and the time. **Nothing is lost silently**: a reminder that rang is held until the user
-//! is done with it or the event is over, one that came due while my-mail was closed, or that nobody had dealt with when it was, is in a list
+//! is done with it or the event is over, one that came due while Asya Mail was closed, or that nobody had dealt with when it was, is in a list
 //! after the start, and one of a hidden calendar rings like any other. **And nothing comes twice**: what the user is done with or put off is
 //! marked in the store, by the occurrence and its time, so an event that is moved reminds anew; and of the same meeting in two accounts
 //! every copy is marked, whichever of them rang.
@@ -9,9 +9,11 @@
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 
-use my_mail_model::{AccountId, Day, EventId, OccurrenceKey, OccurrenceTime, RemoteId, Timestamp};
-use my_mail_provider::calendar::DueReminders;
-use my_mail_store::{EventName, ReminderMark, ShownCalendar, ViewRow, Waits};
+use asya_mail_model::{
+    AccountId, Day, EventId, OccurrenceKey, OccurrenceTime, RemoteId, Timestamp,
+};
+use asya_mail_provider::calendar::DueReminders;
+use asya_mail_store::{EventName, ReminderMark, ShownCalendar, ViewRow, Waits};
 
 use super::days::{DAY_MINUTES, WallTime};
 use super::look::Look;
@@ -200,7 +202,7 @@ pub enum RemindAct {
     Snooze(SnoozeBy),
 }
 
-/// A reminder in a list: of those that came while my-mail was closed, or of those left when more came at once than the desktop was told of.
+/// A reminder in a list: of those that came while Asya Mail was closed, or of those left when more came at once than the desktop was told of.
 /// `Debug` does not show the title.
 #[derive(Clone, PartialEq, Eq)]
 pub struct MissedReminder {
@@ -764,12 +766,12 @@ impl Ring {
     }
 }
 
-/// The reminders as long as my-mail runs.
+/// The reminders as long as Asya Mail runs.
 #[derive(Debug, Default)]
 pub(super) struct Reminding {
     /// Those that rang and that the user is not done with, the last one last.
     ringing: Vec<Ring>,
-    /// Those that came while my-mail was closed, or that nobody had dealt with when it was.
+    /// Those that came while Asya Mail was closed, or that nobody had dealt with when it was.
     missed: Vec<Ring>,
     /// Those the desktop was only told the number of, since the user asked for them.
     opened: Vec<Ring>,
@@ -777,7 +779,7 @@ pub(super) struct Reminding {
     late: HashSet<(Key, OccurrenceTime)>,
     /// The events of the look before.
     known: HashSet<(Key, OccurrenceTime)>,
-    /// The first look is over: what is due from now on came while my-mail runs.
+    /// The first look is over: what is due from now on came while Asya Mail runs.
     has_looked: bool,
     numbers: u64,
 }
@@ -868,7 +870,7 @@ impl Reminding {
         None
     }
 
-    /// The user has seen the list of those that came while my-mail was closed.
+    /// The user has seen the list of those that came while Asya Mail was closed.
     pub(super) fn got_it(&mut self) -> Vec<ToMark> {
         let missed = std::mem::take(&mut self.missed).into_iter();
         missed.map(|ring| ring.ends(None)).collect()

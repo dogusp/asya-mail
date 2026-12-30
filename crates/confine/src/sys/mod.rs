@@ -4,10 +4,10 @@
 //!
 //! | Function | Called in | What it does |
 //! | --- | --- | --- |
-//! | `ready` | my-mail | says at once if this system has no way to lock a helper in |
-//! | `fits` | my-mail | whether a file can be handed over: a plain file, open for reading only |
-//! | `reopen` | my-mail | the same file, opened anew with a reading place of its own |
-//! | `start`, `joined`, `Child` | my-mail | makes the process with its channel, ends it, and says how it ended |
+//! | `ready` | Asya Mail | says at once if this system has no way to lock a helper in |
+//! | `fits` | Asya Mail | whether a file can be handed over: a plain file, open for reading only |
+//! | `reopen` | Asya Mail | the same file, opened anew with a reading place of its own |
+//! | `start`, `joined`, `Child` | Asya Mail | makes the process with its channel, ends it, and says how it ended |
 //! | `page`, `keep`, `let_go` | both | the size of a page, and keeping some out of the swap space or not any more |
 //! | `begin` | the helper | closes what it inherited and takes the channel, before anything is read |
 //! | `lock` | the helper | takes its rights away, for good, and tries whether they are gone |
@@ -108,9 +108,9 @@ pub enum Files {
 
 /// What a helper was given when it was started.
 pub(crate) struct Handles {
-    /// From my-mail.
+    /// From Asya Mail.
     pub(crate) input: File,
-    /// To my-mail.
+    /// To Asya Mail.
     pub(crate) output: File,
     /// The file that was handed over, or nothing of use.
     pub(crate) file: File,

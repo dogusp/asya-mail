@@ -1,7 +1,7 @@
 //! When people are free: what is not known is never free, and the times that suit the most.
 
-use my_mail_model::{AttendeeKind, Day, OccurrenceTime, PlaceName, ShowAs, Timestamp};
-use my_mail_provider::calendar::BusyTime;
+use asya_mail_model::{AttendeeKind, Day, OccurrenceTime, PlaceName, ShowAs, Timestamp};
+use asya_mail_provider::calendar::BusyTime;
 
 use super::super::days::tests::{day, wall};
 use super::super::free::{of_answer, of_row, of_server, suggestions};
@@ -153,7 +153,7 @@ fn the_users_own_time_is_taken_by_what_takes_it() {
     free.show_as = ShowAs::Free;
     assert_eq!(of_row(&free, &here), None);
     let mut asked = one.clone();
-    asked.answer = Some(my_mail_model::Answer::None);
+    asked.answer = Some(asya_mail_model::Answer::None);
     assert_eq!(of_row(&asked, &here).unwrap().how, NotFree::Maybe);
     let mut cancelled = one.clone();
     cancelled.signs.is_cancelled = true;

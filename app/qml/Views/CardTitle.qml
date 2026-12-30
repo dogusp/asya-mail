@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // The title of a card with its status circle (DESIGN §3.3): a 36 px circle with an 18 px glyph, 12 px gap,
 // then the title in `title` (20/600). Without a glyph the title stands alone.

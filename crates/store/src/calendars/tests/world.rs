@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarOutcome, CalendarRecord, CalendarRights, CalendarWork, Changeable, Clock,
     Counting, CutSince, Day, Description, EventCall, EventDraft, EventId, EventKind, EventNews,
     EventOutcome, EventRecord, EventSaved, EventSeen, EventTime, EventWish, EventWork, Kept,
@@ -343,7 +343,7 @@ pub(super) struct World {
     pub(super) account: AccountId,
     /// Another account, with one calendar: the third.
     pub(super) far: AccountId,
-    pub(super) calendars: Vec<my_mail_model::CalendarId>,
+    pub(super) calendars: Vec<asya_mail_model::CalendarId>,
     pub(super) now: i64,
     /// Every call as it was made first.
     made: BTreeMap<i64, ItemCall>,
@@ -405,7 +405,7 @@ impl World {
         let [account, far] = store
             .call(move |connection, _| {
                 let accounts = [1, 2].map(|number| add_account(connection, number).id);
-                // As an account of another provider would be: my-mail counts.
+                // As an account of another provider would be: Asya Mail counts.
                 let is_at = match kind {
                     Kind::There => None,
                     Kind::Apart => Some("provider = 'google', access = 'gmail', identity = id"),
@@ -490,7 +490,7 @@ impl World {
         .unwrap()
     }
 
-    /// my-mail is ended and started again.
+    /// Asya Mail is ended and started again.
     pub(super) async fn restart(&mut self) {
         let old = self.store.clone();
         old.close().await.unwrap();
@@ -777,7 +777,7 @@ impl World {
         true
     }
 
-    async fn again(&mut self, id: my_mail_model::ItemChangeId) {
+    async fn again(&mut self, id: asya_mail_model::ItemChangeId) {
         // Sometimes nobody lives to write down that it failed.
         if self.now % 3 == 0 {
             self.restart().await;

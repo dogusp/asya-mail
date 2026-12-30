@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactGroupId, ContactId, ContactPlaceId, ContactRecord, Kept, RemoteId, Timestamp,
 };
 use rusqlite::params;
@@ -132,11 +132,11 @@ pub struct OpenGroup {
     /// As in the left pane.
     pub group: ShownGroup,
     /// What a call names it by.
-    pub key: my_mail_model::GroupKey,
+    pub key: asya_mail_model::GroupKey,
     /// Its address book; `None` for one that is only a name on its people.
     pub place: Option<RemoteId>,
     /// The contacts in it, as a call names them.
-    pub members: Vec<(ContactId, my_mail_model::Member)>,
+    pub members: Vec<(ContactId, asya_mail_model::Member)>,
     /// Those it names by an address alone.
     pub others: Vec<String>,
 }
@@ -716,7 +716,7 @@ fn open_group(db: Db<'_>, group: ContactGroupId) -> Result<Option<OpenGroup>, St
             let uid = (member != id).then_some(member);
             Ok((
                 rows::contact_id(db, contact)?,
-                my_mail_model::Member {
+                asya_mail_model::Member {
                     place: rows::remote(db, &place)?,
                     id: rows::remote(db, &id)?,
                     uid,

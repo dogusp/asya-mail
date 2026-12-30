@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Minimise, Maximise or Restore, and Close on Windows (DESIGN §3.45): three of `captionButtonWidth` ×
 // `captionButtonHeight` that fill the window's upper right corner.

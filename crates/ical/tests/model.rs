@@ -10,12 +10,12 @@
 
 mod common;
 
-use common::{at, berlin, times};
-use jiff::{Timestamp, ToSpan as _};
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Answer, Attendee, Calendar, CalendarTime, Event, InstanceId, Message, Method,
     Organizer, Parties, Rule, Series, Status, Verdict,
 };
+use common::{at, berlin, times};
+use jiff::{Timestamp, ToSpan as _};
 use proptest::prelude::*;
 
 /// The organiser, her two guests, and the stranger, who has no calendar here.

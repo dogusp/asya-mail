@@ -7,8 +7,8 @@
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime};
 
-use my_mail_auth::AccessToken;
-use my_mail_graph::{
+use asya_mail_auth::AccessToken;
+use asya_mail_graph::{
     AccessTokens, GraphClient, GraphConfig, GraphEndpoint, RetryPolicy, TokenProblem,
     TokenUnavailable,
 };

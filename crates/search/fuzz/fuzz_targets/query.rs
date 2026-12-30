@@ -3,8 +3,8 @@
 
 #![no_main]
 
+use asya_mail_search::{DateOrder, Filter, Query, Term, Text};
 use libfuzzer_sys::fuzz_target;
-use my_mail_search::{DateOrder, Filter, Query, Term, Text};
 
 fn terms(query: &Query) -> Vec<(bool, Term)> {
     let items = query.items().iter();

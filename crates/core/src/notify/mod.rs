@@ -20,8 +20,8 @@ mod view;
 
 use std::time::Duration;
 
-use my_mail_model::{AccountId, ListScope, MessageId, Timestamp};
-use my_mail_store::Store;
+use asya_mail_model::{AccountId, ListScope, MessageId, Timestamp};
+use asya_mail_store::Store;
 use tokio::sync::{mpsc, oneshot, watch};
 
 pub use view::{Activation, NotifyCommand, NotifyEvent};
@@ -96,7 +96,7 @@ pub(crate) struct Parts {
     pub(crate) contacts: Option<mpsc::UnboundedSender<contacts::Input>>,
     /// What the calendar tells of the reminders.
     pub(crate) reminders: Option<mpsc::UnboundedReceiver<calendar::Note>>,
-    /// When my-mail started.
+    /// When Asya Mail started.
     pub(crate) since: Timestamp,
     pub(crate) pace: Pace,
     pub(crate) events: EventSink,

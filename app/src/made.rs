@@ -1,10 +1,10 @@
-//! What the application itself makes in my-mail's folder for data, beside what the core does.
+//! What the application itself makes in Asya Mail's folder for data, beside what the core does.
 
-use my_mail_system::ours::Kind;
+use asya_mail_system::ours::Kind;
 
 use crate::bridge::spelling::is_words;
 
-my_mail_system::ours! {
+asya_mail_system::ours! {
     /// What is made there.
     pub(crate) enum InData {
         /// The words the user added.

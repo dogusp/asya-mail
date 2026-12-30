@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A message that waits to go out (DESIGN §3.8): whom it is for, its subject, and what it waits for or
 // what is wrong. The rows that need the user come first, each group under its heading.

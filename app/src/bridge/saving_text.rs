@@ -1,7 +1,7 @@
 //! The words for calendars and contacts that are saved as files (DESIGN §3.43). Plain Rust, tested without Qt. The names of calendars, events,
 //! groups and files are a stranger's text: they go through [`words::shown`] and are drawn as plain text only.
 
-use my_mail_core::{
+use asya_mail_core::{
     ExportLoss, ExportRow, ExportShelfRow, ExportShelfState, ExportShelfTick, ExportState,
     ExportThingLoss, ExportThingLossRow, ImportKind,
 };

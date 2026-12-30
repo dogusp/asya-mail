@@ -1,7 +1,7 @@
 //! One mailbox, whoever keeps it.
 //!
 //! The clients (`crates/graph`, `crates/gmail`, `crates/imap`, `crates/smtp`) know nothing of each other or of this crate. What is
-//! above them asks a [`Client`], which speaks in my-mail's own types, and sees what went wrong as an [`ErrorKind`] that
+//! above them asks a [`Client`], which speaks in Asya Mail's own types, and sees what went wrong as an [`ErrorKind`] that
 //! means the same for every provider.
 //!
 //! The words for what is sent and what is kept are the store's (`MessageWork`, `Answer`, `AttachmentRecord`). Nothing here

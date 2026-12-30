@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A time of the form (DESIGN §3.29): typed, or chosen from the half hours of the day. The core reads what is typed. Down opens the
 // half hours.

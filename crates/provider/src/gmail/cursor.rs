@@ -4,10 +4,10 @@
 //! read, so whatever happens meanwhile is told by the next one.
 //!
 //! **A round goes on from the last message it told, not from a number of messages.** The messages of a round are told in the order of
-//! their ids, which never change: so a new start of my-mail finds the place again, however much came or went.
+//! their ids, which never change: so a new start of Asya Mail finds the place again, however much came or went.
 
-use my_mail_gmail::{HistoryId, MessageId};
-use my_mail_model::{DeltaCursor, DeltaLink, Timestamp};
+use asya_mail_gmail::{HistoryId, MessageId};
+use asya_mail_model::{DeltaCursor, DeltaLink, Timestamp};
 
 use super::NAME;
 use crate::error::ProviderError;

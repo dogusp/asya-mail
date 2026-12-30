@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A check box (DESIGN §3.12): the 16 px box in a pointer target of `targetSize`, and its words
 // beside it when `showText` is set; `text` is always its name. It decides nothing: a click, Space or

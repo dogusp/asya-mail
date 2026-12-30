@@ -1,9 +1,9 @@
 #![no_main]
 //! A calendar somebody sent: read, counted out, changed, cut and written, and what is written is read as the same.
 
+use asya_mail_ical::{Calendar, Series, Window, free_busy, zone_named};
 use jiff::tz::TimeZone;
 use libfuzzer_sys::fuzz_target;
-use my_mail_ical::{Calendar, Series, Window, free_busy, zone_named};
 
 fn window(zone: &TimeZone) -> Window {
     Window {
@@ -27,15 +27,35 @@ fuzz_target!(|bytes: &[u8]| {
     };
     let zone = zone_named("Europe/Berlin").unwrap();
     let text = calendar.to_text();
-    assert!(text.split("\r\n").all(|line| line.len() <= 75 && !line.contains('\n')));
+    assert!(
+        text.split("\r\n")
+            .all(|line| line.len() <= 75 && !line.contains('\n'))
+    );
     let read = Calendar::read(text.as_bytes()).expect("what we write is readable");
     assert_eq!(read.to_text(), text);
-    let _ = (calendar.name(), calendar.colour(), free_busy(&calendar), format!("{calendar:?}"));
+    let _ = (
+        calendar.name(),
+        calendar.colour(),
+        free_busy(&calendar),
+        format!("{calendar:?}"),
+    );
 
     for mut series in calendar.series.into_iter().take(4) {
         for event in series.events().take(4) {
-            let _ = (event.meeting_links(), event.alarms(), event.attendees(), event.categories(), event.html());
-            let _ = (event.end(), event.show_as(), event.class(), event.organizer(), event.modified());
+            let _ = (
+                event.meeting_links(),
+                event.alarms(),
+                event.attendees(),
+                event.categories(),
+                event.html(),
+            );
+            let _ = (
+                event.end(),
+                event.show_as(),
+                event.class(),
+                event.organizer(),
+                event.modified(),
+            );
             for file in event.attachments() {
                 let _ = (file.name(), file.bytes(), file.link());
             }
@@ -53,8 +73,14 @@ fuzz_target!(|bytes: &[u8]| {
             let _ = (again(&before), again(&after));
         }
         let start = one.start.clone();
-        series.change(one.id, &zone).expect("it is there").set_summary("a\r\nb");
-        assert_eq!(again(&series).expand(&window(&zone)).instances.len(), expansion.instances.len());
+        series
+            .change(one.id, &zone)
+            .expect("it is there")
+            .set_summary("a\r\nb");
+        assert_eq!(
+            again(&series).expand(&window(&zone)).instances.len(),
+            expansion.instances.len()
+        );
         assert!(series.leave_out(one.id, &zone));
         assert!(series.instance(one.id, &zone).is_none());
         // A single one of a series nobody has was all there was.

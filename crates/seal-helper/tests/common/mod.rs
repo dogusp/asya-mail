@@ -5,10 +5,10 @@ use std::io::Write;
 use std::sync::LazyLock;
 use std::time::{Duration, SystemTime};
 
-use my_mail_seal::facts::PgpKey;
-use my_mail_seal::pgp::{Fingerprint, Message as Read, Pick, PublicKeys, SecretKey};
-use my_mail_seal::protocol::Locked;
-use my_mail_seal::{Error, OpenedPgp, OwnPgp, Seals, Signers};
+use asya_mail_seal::facts::PgpKey;
+use asya_mail_seal::pgp::{Fingerprint, Message as Read, Pick, PublicKeys, SecretKey};
+use asya_mail_seal::protocol::Locked;
+use asya_mail_seal::{Error, OpenedPgp, OwnPgp, Seals, Signers};
 use sequoia_openpgp::cert::prelude::*;
 use sequoia_openpgp::packet::Key;
 use sequoia_openpgp::packet::key::{PublicParts, UnspecifiedRole};
@@ -28,7 +28,7 @@ pub const TEXT: &[u8] = b"Content-Type: text/plain\r\n\r\nSee you at nine.\r\n";
 pub static POLICY: LazyLock<StandardPolicy> = LazyLock::new(StandardPolicy::new);
 
 pub fn seals() -> Seals {
-    Seals::at(env!("CARGO_BIN_EXE_my-mail-seal"))
+    Seals::at(env!("CARGO_BIN_EXE_asya-mail-seal"))
 }
 
 /// Now, in whole seconds as OpenPGP has them.
@@ -69,7 +69,7 @@ pub fn builder(name: &str) -> CertBuilder<'static> {
         .add_transport_encryption_subkey()
 }
 
-/// Somebody with a key, in the open: the tests need it so to make things my-mail never makes.
+/// Somebody with a key, in the open: the tests need it so to make things Asya Mail never makes.
 #[derive(Clone)]
 pub struct Person(pub Cert);
 
@@ -182,7 +182,7 @@ impl Person {
         }
     }
 
-    /// Opens a message as my-mail does it.
+    /// Opens a message as Asya Mail does it.
     pub async fn open(&self, message: &[u8], signers: &[&Person]) -> Result<OpenedPgp, Error> {
         let read = Read::read(message).unwrap();
         let ours = self.look().await.subkeys;
@@ -230,7 +230,7 @@ pub fn name(fingerprint: &sequoia_openpgp::Fingerprint) -> Fingerprint {
     }
 }
 
-/// How a message is made that my-mail would not make.
+/// How a message is made that Asya Mail would not make.
 #[derive(Default)]
 pub struct Made<'a> {
     pub cipher: Option<SymmetricAlgorithm>,

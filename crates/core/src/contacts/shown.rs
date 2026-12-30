@@ -2,11 +2,11 @@
 
 use std::collections::HashSet;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactAbilities, ContactCard, ContactField, ContactGroupId, ContactGroups,
     ContactId, ContactMore, ContactRecord, ContactWork, Timestamp, address_key,
 };
-use my_mail_store::{
+use asya_mail_store::{
     ContactOrder, ContactRow, ContactStands, ContactsOf, FATE_UNKNOWN, ItemCall, ItemState,
     KnownPerson, OpenContact, OpenGroup, PLACE_GONE, ShownGroup, Store, StoreError, WaitingItem,
     fields_changed_elsewhere,
@@ -337,7 +337,7 @@ async fn group(
     Ok(Some(GroupPage {
         addresses,
         without_address,
-        ends_when_empty: matches!(open.key, my_mail_model::GroupKey::Name(_)),
+        ends_when_empty: matches!(open.key, asya_mail_model::GroupKey::Name(_)),
         can_change: can_change(accounts, &open),
         group: open.group,
         stopped,
@@ -374,7 +374,7 @@ pub(super) async fn choices(
         choices.push(GroupChoice {
             inside: count(people.iter().filter(is_in).count()),
             of: count(of),
-            ends_when_empty: matches!(open.key, my_mail_model::GroupKey::Name(_)),
+            ends_when_empty: matches!(open.key, asya_mail_model::GroupKey::Name(_)),
             group,
         });
     }
@@ -567,7 +567,7 @@ pub(super) async fn stopped(
     }))
 }
 
-/// What the engine writes before the words of an error that says so: the name of [`ErrorKind::QuotaExceeded`](my_mail_provider::ErrorKind::QuotaExceeded).
+/// What the engine writes before the words of an error that says so: the name of [`ErrorKind::QuotaExceeded`](asya_mail_provider::ErrorKind::QuotaExceeded).
 const QUOTA: &str = "QuotaExceeded:";
 
 /// Contacts of one account that may be the same person.
@@ -604,7 +604,7 @@ pub(super) async fn twins(store: &Store, accounts: &Accounts) -> Result<Vec<Twin
                 lost: union.lost,
                 holds_more: (!other.record.more.is_empty())
                     .then_some(true)
-                    .or_else(|| more.and_then(my_mail_provider::contacts::holds_more)),
+                    .or_else(|| more.and_then(asya_mail_provider::contacts::holds_more)),
                 one: (one.id, one.record.card),
                 other: (other.id, other.record.card),
             });
@@ -647,7 +647,7 @@ pub(super) async fn groups(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::ClaimedAddress;
+    use asya_mail_model::ClaimedAddress;
 
     use super::*;
 

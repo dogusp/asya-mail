@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A question of the calendar as a dialog (DESIGN §3.29): its title and words, what would go (`lines`), two ways to choose from
 // (`cards`), a message, and its buttons. All of it is the core's; only what there is shows. The middle scrolls when it is long, the

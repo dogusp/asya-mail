@@ -3,9 +3,9 @@
 
 use std::fmt::Write as _;
 
-use my_mail_google::{EventKind as Kind, EventRecord as Record};
-use my_mail_ical::{Address, Calendar, CalendarTime, Event, Organizer, Series, Status};
-use my_mail_model::Kept;
+use asya_mail_google::{EventKind as Kind, EventRecord as Record};
+use asya_mail_ical::{Address, Calendar, CalendarTime, Event, Organizer, Series, Status};
+use asya_mail_model::Kept;
 
 const BEGINS: &str = "BEGIN:VEVENT\r\n";
 const ENDS: &str = "END:VEVENT\r\n";
@@ -16,7 +16,7 @@ const ENDS: &str = "END:VEVENT\r\n";
 /// It has no `DTSTAMP`: Google's own time of the last change is also that of the user's answer, and a mail would look older than it is.
 #[must_use]
 pub fn google_meeting<'a>(kept: impl IntoIterator<Item = &'a Kept>) -> Option<Series> {
-    let mut text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:my-mail\r\n".to_owned();
+    let mut text = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:asya-mail\r\n".to_owned();
     let mut is_first = true;
     for kept in kept {
         let record = Record::from_stored(kept.as_str());
@@ -77,7 +77,7 @@ fn written(record: &Record) -> Option<String> {
     for line in record
         .repeats
         .iter()
-        .flat_map(my_mail_google::Repeats::lines)
+        .flat_map(asya_mail_google::Repeats::lines)
     {
         // Each is one line, and a rule or a list of days: anything else was left out when it was read.
         let _ = write!(all, "{line}\r\n");
@@ -102,8 +102,8 @@ fn place_of(time: &CalendarTime) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    use asya_mail_ical::Answer;
     use jiff::tz::TimeZone;
-    use my_mail_ical::Answer;
     use serde_json::{Value, json};
 
     use super::*;

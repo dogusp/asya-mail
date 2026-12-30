@@ -9,11 +9,11 @@
 //!   versions behind (`sealed_drafts.rs`), so that no draft ever has some of each.
 //! - The files it was made with are noted with it, so that a file added or taken out makes the server's copy an old one.
 //! - **One that is gone, and not through us, is forgotten in the same step in which that is written down of the draft** (`drafts.was_gone`).
-//!   It may have been sent from another device: that stays known until the user was told, however often my-mail ends before.
+//!   It may have been sent from another device: that stays known until the user was told, however often Asya Mail ends before.
 
 use std::fmt;
 
-use my_mail_model::{AccountId, DraftId, InternetId, ServerId, Timestamp};
+use asya_mail_model::{AccountId, DraftId, InternetId, ServerId, Timestamp};
 use rusqlite::params;
 
 use crate::db::Db;

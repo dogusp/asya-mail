@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The account whose folders, calendars or contacts are shown alone, over them (DESIGN §3.49): its name, and its address below. "Sign in again"
 // stands under them while it is needed.

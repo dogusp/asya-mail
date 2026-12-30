@@ -9,9 +9,9 @@ use std::io::Write;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use asya_mail_gmail::fake::Fault;
+use asya_mail_gmail::{ListQuery, RetryPolicy};
 use common::mailbox;
-use my_mail_gmail::fake::Fault;
-use my_mail_gmail::{ListQuery, RetryPolicy};
 
 #[tokio::test]
 async fn nothing_private_is_logged_or_shown() {

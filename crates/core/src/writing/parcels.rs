@@ -1,7 +1,7 @@
 //! The hub's other half: what is stored on its way to the server.
 //!
 //! Each stored draft with something to do has a [`Parcel`]. What is done for it next follows from what
-//! is stored and from nothing else, so it does not matter where my-mail ended before
+//! is stored and from nothing else, so it does not matter where Asya Mail ended before
 //! ([`Hub::advance_all`]):
 //!
 //! 1. one that was thrown away is deleted on the server once "Undo" is over;
@@ -30,12 +30,12 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_compose::{Evidence, FailureReason, OutboxItem, Outcome, State, UndoWindow, Wait};
-use my_mail_graph::{AttachmentUpload, GraphError};
-use my_mail_model::{AccountId, DraftId, SafeFileName, ServerId, Timestamp};
-use my_mail_provider::gmail_post::{GmailPost, GmailTakenBack};
-use my_mail_provider::{Client, ProviderError};
-use my_mail_store::{
+use asya_mail_compose::{Evidence, FailureReason, OutboxItem, Outcome, State, UndoWindow, Wait};
+use asya_mail_graph::{AttachmentUpload, GraphError};
+use asya_mail_model::{AccountId, DraftId, SafeFileName, ServerId, Timestamp};
+use asya_mail_provider::gmail_post::{GmailPost, GmailTakenBack};
+use asya_mail_provider::{Client, ProviderError};
+use asya_mail_store::{
     Agreed, DraftFile, DraftRow, OutboxRow, OwnKeyId, ParcelEnd, ParcelState, Protection,
     StoreError, Touched, Withheld,
 };
@@ -85,7 +85,7 @@ const LONGEST_REST: Duration = Duration::from_mins(5);
 /// that is given up.
 const MAX_PARTINGS: usize = 3;
 
-/// Where the user was told that a version of a draft was gone from its server, since my-mail began.
+/// Where the user was told that a version of a draft was gone from its server, since Asya Mail began.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ToldGone {
     Nowhere,
@@ -112,7 +112,7 @@ enum Pause {
 enum What {
     Text,
     Check,
-    Send(my_mail_compose::AttemptId),
+    Send(asya_mail_compose::AttemptId),
     Look,
     Discard,
     /// The message is made, whole, for the outgoing server.
@@ -234,7 +234,7 @@ pub(super) struct Parcel<M> {
     other: Option<Other>,
     /// When it is deleted on the server.
     discard_at: Option<Instant>,
-    /// It was thrown away, and there is something to say of it that nobody would see any more: my-mail is ending.
+    /// It was thrown away, and there is something to say of it that nobody would see any more: Asya Mail is ending.
     waits_for_start: bool,
     /// What the user heard already of one that was thrown away, while the store refuses to delete it.
     told_left: Option<Left>,
@@ -268,7 +268,7 @@ fn is_of_files(note: &str) -> bool {
     note == WITHOUT_FILES || file.is_some_and(|file| file.parse::<i64>().is_ok())
 }
 
-/// Whether there is no content of a file any more: my-mail ended while it was being copied.
+/// Whether there is no content of a file any more: Asya Mail ended while it was being copied.
 const fn is_nowhere(file: &DraftFile) -> bool {
     file.server_id.is_none() && file.stored.is_none() && file.origin.is_none()
 }
@@ -383,7 +383,7 @@ impl<M> Parcel<M> {
         };
     }
 
-    /// my-mail ends: what waits only for the user goes.
+    /// Asya Mail ends: what waits only for the user goes.
     pub(super) fn hurry(&mut self, now: Instant) {
         self.hold = self.hold.map(|_| now);
         self.discard_at = self.discard_at.map(|_| now);
@@ -625,7 +625,7 @@ impl<M> Parcel<M> {
         files
     }
 
-    /// The pictures that a waiting message goes without, for its text does not show them: my-mail ended before they
+    /// The pictures that a waiting message goes without, for its text does not show them: Asya Mail ended before they
     /// were deleted. None when anything else is there that was not agreed to, which the user is asked about.
     fn unused_pictures(&self) -> Vec<i64> {
         let refused = self.refused_files();
@@ -1372,12 +1372,12 @@ impl<M: Mailbox> Hub<M> {
                     is_prepared: true,
                 }
             }
-            // It is tried again as long as my-mail runs, and so is the outbox itself.
+            // It is tried again as long as Asya Mail runs, and so is the outbox itself.
             Err(error) => tracing::error!(%error, "it cannot be noted which orders count no more"),
         }
     }
 
-    /// The orders that counted no more when my-mail ended: they are not sent.
+    /// The orders that counted no more when Asya Mail ended: they are not sent.
     pub(super) async fn withhold_known(&mut self, withheld: Withheld) {
         let mut refused = BTreeMap::new();
         // All of them before the first is written down: the note is of all that are not.
@@ -1785,7 +1785,7 @@ impl<M: Mailbox> Hub<M> {
     }
 
     /// The draft was thrown away on the server. What the user has to hear is said before the last trace of it is
-    /// given up here, once. While my-mail ends there is no window to say it in: the trace stays, and the next start
+    /// given up here, once. While Asya Mail ends there is no window to say it in: the trace stays, and the next start
     /// looks again and says it.
     async fn discarded(&mut self, id: DraftId, discarded: Discarded, now: Instant) {
         let Discarded {
@@ -1918,7 +1918,7 @@ impl<M: Mailbox> Hub<M> {
 
     /// A version of the draft at a server was gone, and nobody can say whether another device sent it ([`DraftRow::was_gone`]). One that is
     /// on its way out waits for an answer. Of any other it is said, and it stays known until it was said where the mail is open: whoever sends
-    /// it has read that. While my-mail ends there is nobody to say it to; the next start does.
+    /// it has read that. While Asya Mail ends there is nobody to say it to; the next start does.
     pub(super) async fn say_gone(&mut self, id: DraftId) {
         if self.is_waiting(id) {
             return self.failed(id, FailureReason::GoneFromServer).await;
@@ -2135,7 +2135,7 @@ impl<M: Mailbox> Hub<M> {
         else {
             return;
         };
-        let last = my_mail_compose::AttemptId::from_raw(item.record().attempts);
+        let last = asya_mail_compose::AttemptId::from_raw(item.record().attempts);
         if is_ours && item.finish(last, Outcome::Accepted).is_ok() {
             // An attempt of ours arrived after all.
             self.sent(id, now).await;
@@ -2353,7 +2353,7 @@ impl<M: Mailbox> Hub<M> {
     async fn send_ended(
         &mut self,
         id: DraftId,
-        attempt: my_mail_compose::AttemptId,
+        attempt: asya_mail_compose::AttemptId,
         result: Result<(), GraphError>,
         found: Option<Found>,
         now: Instant,
@@ -2481,7 +2481,7 @@ impl<M: Mailbox> Hub<M> {
         }
     }
 
-    /// Nothing sends it any more while my-mail runs, and it is to be written down. `false` when it is too late.
+    /// Nothing sends it any more while Asya Mail runs, and it is to be written down. `false` when it is too late.
     fn refuse(&mut self, id: DraftId, reason: FailureReason) -> bool {
         let Some(parcel) = self.parcels.get_mut(&id) else {
             return false;
@@ -2857,7 +2857,7 @@ impl<M: Mailbox> Hub<M> {
         self.reload(id).await;
     }
 
-    /// The same for the messages that wait since before this start, when my-mail ended before it was done.
+    /// The same for the messages that wait since before this start, when Asya Mail ended before it was done.
     pub(super) async fn leave_behind_known(&mut self) {
         let ids: Vec<_> = self.parcels.keys().copied().collect();
         for id in ids {
@@ -2869,7 +2869,7 @@ impl<M: Mailbox> Hub<M> {
         }
     }
 
-    /// The files `rows` of a message in the outbox were still being copied when my-mail ended.
+    /// The files `rows` of a message in the outbox were still being copied when Asya Mail ended.
     pub(super) async fn cut_off(&mut self, id: DraftId, rows: Vec<i64>) {
         if let Some(parcel) = self.parcels.get_mut(&id) {
             let missing = rows.into_iter().map(|row| (row, FileFault::CutOff));

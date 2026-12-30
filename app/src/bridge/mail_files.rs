@@ -5,9 +5,9 @@ use core::pin::Pin;
 use std::cell::RefCell;
 use std::path::PathBuf;
 
+use asya_mail_core::{AccountId, Event, FolderId, ImportKind, MailEvent, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QStringList, QUrl, QVariant};
-use my_mail_core::{AccountId, Event, FolderId, ImportKind, MailEvent, Timestamp};
 
 use super::acting;
 use super::desktop::ffi::copy_to_clipboard;

@@ -5,7 +5,7 @@
 //! questions are the fields of [`SmimeAnswers`] and [`PgpAnswers`]: they have no default, a verdict cannot be had
 //! without each of them, and [`Verdict::InOrder`] cannot be made anywhere else.
 
-use my_mail_cms_envelope::{Digest, Purposes};
+use asya_mail_cms_envelope::{Digest, Purposes};
 
 use serde::{Deserialize, Serialize};
 
@@ -80,7 +80,7 @@ pub enum Known {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Record<K> {
     /// The key: a [`Fingerprint`](crate::pgp::Fingerprint), or for a certificate
-    /// [`Identity::key`](my_mail_cms_envelope::Identity::key).
+    /// [`Identity::key`](asya_mail_cms_envelope::Identity::key).
     pub key: K,
     /// What the person found.
     pub found: Found,
@@ -235,7 +235,7 @@ pub enum Verdict {
     NotChecked(InOrder),
     /// Too weak to prove anything.
     TooWeak,
-    /// Made in a way my-mail does not know.
+    /// Made in a way Asya Mail does not know.
     NotSupported,
     /// The sender signed it for others. Somebody passed on what was written to him. Where the signer is not the
     /// sender, or his key does not count, that is said instead: it is worse.

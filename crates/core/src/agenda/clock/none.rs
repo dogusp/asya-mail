@@ -2,7 +2,7 @@
 
 use std::io;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 /// There is none.
 #[derive(Debug)]

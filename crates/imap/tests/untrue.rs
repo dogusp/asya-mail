@@ -9,13 +9,13 @@ use std::future::pending;
 use std::sync::Arc;
 use std::time::Duration;
 
+use asya_mail_imap::{
+    Condition, Connection, ErrorKind, Flag, FolderChanges, FolderCheck, ImapError, KnownFolder,
+    ModSeq, NewMessage, Query, Term, UidSet, WatchEnd,
+};
 use common::{
     BARE, CONDSTORE, EVERYTHING, Fake, PASSWORD, PLAIN, Passwords, Trick, at, inbox, mail, named,
     uid, uids, validity,
-};
-use my_mail_imap::{
-    Condition, Connection, ErrorKind, Flag, FolderChanges, FolderCheck, ImapError, KnownFolder,
-    ModSeq, NewMessage, Query, Term, UidSet, WatchEnd,
 };
 use tokio::time::timeout;
 

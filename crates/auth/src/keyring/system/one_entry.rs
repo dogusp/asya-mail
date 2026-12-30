@@ -1,10 +1,10 @@
-//! Every secret of my-mail in one entry.
+//! Every secret of Asya Mail in one entry.
 //!
 //! macOS knows a program without Apple's certificate by the hash of its code alone, so after an update it asks the user
-//! once for each entry whether my-mail may still read it. With one entry that is one question, however many accounts
+//! once for each entry whether Asya Mail may still read it. With one entry that is one question, however many accounts
 //! there are.
 //!
-//! The entry is JSON: `{"my_mail": 1, "entries": {"<name>": {"secret": "…", "account": "…"}}}`. What a newer my-mail
+//! The entry is JSON: `{"asya_mail": 1, "entries": {"<name>": {"secret": "…", "account": "…"}}}`. What a newer Asya Mail
 //! added to it stays when this one writes it, and so does an account that can't be read: it says so when it is asked for, and
 //! the others are not touched. An entry that can't be read as a whole is never written over; only when the user is there and
 //! an account is to be deleted (which is how a new sign-in replaces what is broken) does it go, with every sign-in in it. It helps
@@ -24,7 +24,7 @@ const VERSION: u64 = 1;
 /// Why the entry cannot be used.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub(super) enum Unreadable {
-    /// It, or the account asked for, is not what my-mail writes.
+    /// It, or the account asked for, is not what Asya Mail writes.
     #[error("the entry is not one Asya Mail wrote")]
     Broken,
     /// It must not be written over.
@@ -155,7 +155,7 @@ struct One {
 
 #[derive(Serialize, Deserialize)]
 struct Written<T: Ord, One> {
-    my_mail: u64,
+    asya_mail: u64,
     entries: BTreeMap<T, One>,
     #[serde(flatten)]
     others: Map<String, Value>,
@@ -189,11 +189,11 @@ impl All {
     fn read(entry: &[u8]) -> Result<Self, Unreadable> {
         #[derive(Deserialize)]
         struct Version {
-            my_mail: u64,
+            asya_mail: u64,
         }
         // The version first: a newer form may have changed everything else.
         let version: Version = serde_json::from_slice(entry).map_err(|_| Unreadable::Broken)?;
-        if version.my_mail > VERSION {
+        if version.asya_mail > VERSION {
             return Err(Unreadable::TooNew);
         }
         let written: Written<String, Value> =
@@ -277,7 +277,7 @@ impl All {
             .sum();
         let mut entry = Zeroizing::new(Vec::with_capacity(room + 512));
         let written = Written {
-            my_mail: VERSION,
+            asya_mail: VERSION,
             entries,
             others: self.others.clone(),
         };
@@ -339,7 +339,7 @@ mod tests {
 
     #[test]
     fn what_a_newer_version_added_stays() {
-        let entry = br#"{"my_mail":1,"new":[1],"entries":{"a":{"secret":"s","more":true}}}"#;
+        let entry = br#"{"asya_mail":1,"new":[1],"entries":{"a":{"secret":"s","more":true}}}"#;
         let mut all = All::read(entry).unwrap();
         all.set("b".to_owned(), "t", None);
         let written: Value = serde_json::from_slice(&all.write().unwrap()).unwrap();
@@ -354,11 +354,14 @@ mod tests {
     #[test]
     fn another_form_is_told_from_no_form() {
         for (entry, expected) in [
-            (r#"{"my_mail":2,"secrets":"elsewhere"}"#, Unreadable::TooNew),
+            (
+                r#"{"asya_mail":2,"secrets":"elsewhere"}"#,
+                Unreadable::TooNew,
+            ),
             ("", Unreadable::Broken),
             ("a token", Unreadable::Broken),
             (r#"{"entries":{}}"#, Unreadable::Broken),
-            (r#"{"my_mail":1,"entries":[]}"#, Unreadable::Broken),
+            (r#"{"asya_mail":1,"entries":[]}"#, Unreadable::Broken),
         ] {
             assert_eq!(All::read(entry.as_bytes()).err(), Some(expected), "{entry}");
             // Nothing is written over it, and nothing is called deleted that is still there.
@@ -439,7 +442,7 @@ mod tests {
         ] {
             let odd_value: Value = serde_json::from_str(odd).unwrap();
             let store = Fake::holding(&format!(
-                r#"{{"my_mail":1,"entries":{{"a":{{"secret":"first"}},"odd":{odd}}}}}"#
+                r#"{{"asya_mail":1,"entries":{{"a":{{"secret":"first"}},"odd":{odd}}}}}"#
             ));
             assert_eq!(
                 load(&store, "odd"),
@@ -467,7 +470,7 @@ mod tests {
             "",
             "a token",
             r#"{"entries":{}}"#,
-            r#"{"my_mail":1,"entries":[]}"#,
+            r#"{"asya_mail":1,"entries":[]}"#,
         ] {
             let store = Fake::holding(entry);
             let broken = Err(Trouble::Unreadable(Unreadable::Broken));
@@ -479,8 +482,8 @@ mod tests {
             // The others are not there any more, so they ask to be signed in to.
             assert!(load(&store, "b").unwrap().is_none());
         }
-        // What a newer my-mail wrote is not broken.
-        let newer = r#"{"my_mail":2}"#;
+        // What a newer Asya Mail wrote is not broken.
+        let newer = r#"{"asya_mail":2}"#;
         let store = Fake::holding(newer);
         let trouble = Err(Trouble::Unreadable(Unreadable::TooNew));
         assert_eq!(delete(&store, "a", true), trouble);
@@ -497,7 +500,7 @@ mod tests {
         use crate::keyring::system::Place;
         let key = |number| Place::Key(KeyEntry::from_bytes([number; 16])).name();
         let (first, second, third) = (key(1), key(2), key(3));
-        let store = Fake::holding(r#"{"my_mail":1,"entries":{}}"#);
+        let store = Fake::holding(r#"{"asya_mail":1,"entries":{}}"#);
         save(&store, "a", "token", None).unwrap();
         for (name, secret) in [(&first, "one \"1\""), (&second, "two"), (&third, "three")] {
             save(&store, name, secret, None).unwrap();
@@ -508,7 +511,7 @@ mod tests {
             // Cut off in the last one, damaged at the start, and in the name of the second.
             (whole[..whole.len() - 8].to_owned(), [true, true, false]),
             (
-                whole.replacen("{\"my_mail\":1", "\u{0}", 1),
+                whole.replacen("{\"asya_mail\":1", "\u{0}", 1),
                 [true, true, true],
             ),
             (
@@ -549,9 +552,10 @@ mod tests {
 
     #[test]
     fn an_answer_that_was_garbled_once_deletes_no_other_account() {
-        for garbled in ["", "{\"my_mail\":1,\"entr"] {
-            let store =
-                Fake::holding(r#"{"my_mail":1,"entries":{"a":{"secret":"s"},"b":{"secret":"t"}}}"#);
+        for garbled in ["", "{\"asya_mail\":1,\"entr"] {
+            let store = Fake::holding(
+                r#"{"asya_mail":1,"entries":{"a":{"secret":"s"},"b":{"secret":"t"}}}"#,
+            );
             store.garbled.borrow_mut().push(garbled);
             delete(&store, "a", true).unwrap();
             assert_eq!(store.reads.get(), 2);
@@ -562,14 +566,14 @@ mod tests {
 
     #[test]
     fn a_change_the_system_refuses_is_no_success() {
-        let entry = r#"{"my_mail":1,"entries":{"a":{"secret":"s"},"b":{"secret":"t"}}}"#;
+        let entry = r#"{"asya_mail":1,"entries":{"a":{"secret":"s"},"b":{"secret":"t"}}}"#;
         let store = Fake::holding(entry);
         store.fails.set(true);
         let refused = || Err(Trouble::System("refused"));
         assert_eq!(delete(&store, "a", true), refused());
         assert_eq!(save(&store, "a", "u", None), refused());
         assert_eq!(store.text().as_deref(), Some(entry));
-        let store = Fake::holding(r#"{"my_mail":1,"entries":{"a":{"secret":"s"}}}"#);
+        let store = Fake::holding(r#"{"asya_mail":1,"entries":{"a":{"secret":"s"}}}"#);
         store.fails.set(true);
         assert_eq!(
             delete(&store, "a", true),

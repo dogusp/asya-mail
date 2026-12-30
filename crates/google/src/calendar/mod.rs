@@ -36,11 +36,11 @@ pub(crate) use record::parse as parse_event;
 pub(crate) fn read_time(
     value: &serde_json::Value,
     zone: &str,
-) -> Option<my_mail_ical::CalendarTime> {
+) -> Option<asya_mail_ical::CalendarTime> {
     time::read(value, zone).map(|time| time.clock)
 }
 
 #[cfg(feature = "test-endpoints")]
-pub(crate) fn write_time(time: &my_mail_ical::CalendarTime) -> serde_json::Value {
+pub(crate) fn write_time(time: &asya_mail_ical::CalendarTime) -> serde_json::Value {
     time::write(time, false).unwrap_or_default()
 }

@@ -3,8 +3,8 @@
 
 #![no_main]
 
+use asya_mail_model::TenantId;
 use libfuzzer_sys::fuzz_target;
-use my_mail_model::TenantId;
 
 fuzz_target!(|text: &str| {
     if let Ok(id) = text.parse::<TenantId>() {

@@ -1,7 +1,7 @@
 //! Rules for new mail in the Inbox, which run at Microsoft.
 //!
 //! <https://learn.microsoft.com/graph/api/resources/messagerule>, `messagerulepredicates`, `messageruleactions` (read
-//! 2026-12-23). They need `MailboxSettings.ReadWrite`, which my-mail signs in with, on work and personal accounts.
+//! 2026-12-23). They need `MailboxSettings.ReadWrite`, which Asya Mail signs in with, on work and personal accounts.
 //!
 //! How a rule is understood is said in Exchange's own guide
 //! (<https://learn.microsoft.com/exchange/client-developer/exchange-web-services/inbox-management-and-ews-in-exchange>):

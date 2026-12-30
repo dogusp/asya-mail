@@ -3,9 +3,9 @@
 
 mod common;
 
+use asya_mail_cms_envelope::Cipher;
+use asya_mail_openssl_cms::{Content, Digest, Error, KeyKind, State, Unfit, check};
 use common::{Person, text};
-use my_mail_cms_envelope::Cipher;
-use my_mail_openssl_cms::{Content, Digest, Error, KeyKind, State, Unfit, check};
 use openssl::cms::{CMSOptions, CmsContentInfo};
 use openssl::pkey::Private;
 use openssl::stack::Stack;

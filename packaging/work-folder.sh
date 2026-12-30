@@ -3,7 +3,7 @@
 #
 # Only a folder these scripts made is ever used: it holds a marker file. Anything else is refused, so that a
 # wrong path (`--work ~`) can never delete someone's own `src` or `packages`.
-MARKER=.my-mail-packages
+MARKER=.asya-mail-packages
 
 # own_work_folder <path>: prints the absolute path of the folder, or refuses.
 own_work_folder() {
@@ -20,7 +20,7 @@ make_work_folder() {
   [[ -n ${1:-} ]] || { echo "error: no work folder is named" >&2; return 1; }
   if [[ ! -e $1 && ! -L $1 ]]; then mkdir -p -- "$1" || return; fi
   if [[ -d $1 && -z $(ls -A -- "$1") ]]; then
-    echo "Made and emptied by my-mail's packaging/build-packages.sh. May be deleted at any time." > "$1/$MARKER" || return
+    echo "Made and emptied by asya-mail's packaging/build-packages.sh. May be deleted at any time." > "$1/$MARKER" || return
   fi
   own_work_folder "$1"
 }

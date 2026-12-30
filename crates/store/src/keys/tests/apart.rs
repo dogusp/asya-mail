@@ -15,7 +15,7 @@ const NEXT: Version = Version {
     ..FIRST
 };
 
-/// my-mail with these two files.
+/// Asya Mail with these two files.
 async fn go(world: &mut World, main: &[u8], copy: &[u8]) {
     let folder = lay(world, main, copy).await;
     world.store = KeyStore::open_in(&folder).await.unwrap();
@@ -226,7 +226,7 @@ async fn a_damaged_decision_is_none() {
     assert!(found.is_some_and(|one| one.source == KeySource::Unknown));
     world.store.say_key_is_good(reference(8)).await.unwrap();
     assert!(!is_unsafe(&world, 8).await);
-    // While my-mail runs, and at the next start.
+    // While Asya Mail runs, and at the next start.
     super::rows::spoil(&world.store, "UPDATE doubts SET check_sum = zeroblob(32)").await;
     assert!(is_unsafe(&world, 8).await);
     world.store.say_key_is_good(reference(8)).await.unwrap();
@@ -311,7 +311,7 @@ async fn a_disk_that_is_full_loses_nothing() {
 }
 
 /// Asks until it has its turn. The lock goes to whoever asks first when it is free, so on a slow disk others can be first for longer than
-/// my-mail waits. It says [`StoreError::Busy`] then, and has changed nothing.
+/// Asya Mail waits. It says [`StoreError::Busy`] then, and has changed nothing.
 async fn in_turn<T>(ask: impl AsyncFn() -> Result<T, StoreError>) -> T {
     loop {
         match ask().await {
@@ -321,7 +321,7 @@ async fn in_turn<T>(ask: impl AsyncFn() -> Result<T, StoreError>) -> T {
     }
 }
 
-/// Two my-mails at once, one of which starts again and again. Nothing waits for ever, and nothing is lost.
+/// Two asya-mails at once, one of which starts again and again. Nothing waits for ever, and nothing is lost.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn two_at_once_come_to_an_end() {
     let folder = tempfile::tempdir().unwrap();

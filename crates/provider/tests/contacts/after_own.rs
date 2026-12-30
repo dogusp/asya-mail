@@ -1,12 +1,12 @@
 //! A change that waited behind another one of the user's own: it is compared with what they saw, and what the earlier one wrote itself is not
 //! in its way.
 
-use my_mail_dav::fake::Manner;
-use my_mail_model::{
+use asya_mail_dav::fake::Manner;
+use asya_mail_model::{
     Birthday, ContactDay, ContactEmail, ContactField, ContactLabel, ContactNews, ContactOutcome,
     ContactPage, ContactPostal, ContactWish, ContactWork, Kept, PersonName, RemoteId, Seen,
 };
-use my_mail_provider::contacts::{Attempt, ContactRefusal};
+use asya_mail_provider::contacts::{Attempt, ContactRefusal};
 use serde_json::json;
 
 use crate::mobile;
@@ -188,7 +188,7 @@ async fn what_others_wrote_before_the_first_was_done_is_asked_about() {
     }
 }
 
-/// My-mail doesn't show it, and still it is somebody's.
+/// Asya Mail doesn't show it, and still it is somebody's.
 #[tokio::test]
 async fn what_is_not_shown_is_not_deleted_unseen_either() {
     for mut world in worlds().await {

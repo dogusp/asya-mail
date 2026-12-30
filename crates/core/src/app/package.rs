@@ -1,8 +1,8 @@
-//! How this copy of my-mail came to the computer.
+//! How this copy of Asya Mail came to the computer.
 
 use std::path::Path;
 
-/// The package my-mail was installed from.
+/// The package Asya Mail was installed from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Package {
     /// The Flatpak.
@@ -22,9 +22,9 @@ pub enum Package {
 /// In the Flatpak's sandbox, and only there.
 const FLATPAK: &str = "/.flatpak-info";
 /// Seen from the folder of the program: one word that says which package it came with (`docs/DEVELOPMENT.md`, "Packages").
-const WORD: &str = "../share/my-mail/package";
-/// Beside the program on Windows: what the installer put there (`packaging/windows/my-mail.iss`).
-const INSTALLED: &str = "my-mail.files";
+const WORD: &str = "../share/asya-mail/package";
+/// Beside the program on Windows: what the installer put there (`packaging/windows/asya-mail.iss`).
+const INSTALLED: &str = "asya-mail.files";
 
 impl Package {
     /// This copy's; `None` for one that was built from the source code.
@@ -94,7 +94,7 @@ mod tests {
     #[cfg(not(any(windows, target_os = "macos")))]
     fn the_word_beside_the_program_says_which_it_is() {
         let top = tempfile::tempdir().unwrap();
-        let (programs, shared) = (top.path().join("bin"), top.path().join("share/my-mail"));
+        let (programs, shared) = (top.path().join("bin"), top.path().join("share/asya-mail"));
         std::fs::create_dir_all(&programs).unwrap();
         std::fs::create_dir_all(&shared).unwrap();
         assert_eq!(Package::around(&programs), None);
@@ -122,7 +122,7 @@ mod tests {
     #[test]
     #[cfg(target_os = "macos")]
     fn a_bundle_is_the_package() {
-        let program = Path::new("/Applications/my-mail.app/Contents/MacOS");
+        let program = Path::new("/Applications/asya-mail.app/Contents/MacOS");
         assert_eq!(Package::around(program), Some(Package::MacOs));
         assert_eq!(Package::around(Path::new("/opt/bin")), None);
     }

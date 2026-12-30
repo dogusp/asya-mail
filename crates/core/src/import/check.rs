@@ -14,10 +14,10 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::Duration;
 
-use my_mail_model::{FolderName, FolderRole, ServerId};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::putting::{Found, Look, OldMessage, PutLoss, Removed};
-use my_mail_store::{
+use asya_mail_model::{FolderName, FolderRole, ServerId};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::putting::{Found, Look, OldMessage, PutLoss, Removed};
+use asya_mail_store::{
     ImportLook, ImportResult, ImportState, ItemInAccount, LossToAdd, RemovedAs, RemovedItem,
     StoreError,
 };
@@ -717,10 +717,10 @@ impl<W: Way, F: Files> Run<W, F> {
 /// Ends an import that is being stopped, unless a message is on its way, or something came in that can be looked at: then whoever looks
 /// does it.
 pub(super) async fn end_stopping(
-    store: &my_mail_store::Store,
-    import: my_mail_store::ImportId,
+    store: &asya_mail_store::Store,
+    import: asya_mail_store::ImportId,
     is_offline: bool,
-    now: my_mail_model::Timestamp,
+    now: asya_mail_model::Timestamp,
 ) -> Result<bool, StoreError> {
     if store.withdraw_import_things(import).await? > 0 {
         return Ok(false);
@@ -738,9 +738,9 @@ pub(super) async fn end_stopping(
 
 /// Ends an import that is being stopped and whose server can't be asked: whatever is still open is told as not certain.
 pub(super) async fn end_unlooked(
-    store: &my_mail_store::Store,
-    import: my_mail_store::ImportId,
-    now: my_mail_model::Timestamp,
+    store: &asya_mail_store::Store,
+    import: asya_mail_store::ImportId,
+    now: asya_mail_model::Timestamp,
 ) -> Result<bool, StoreError> {
     for kind in KINDS {
         store.leave_import_things(import, kind).await?;
@@ -753,8 +753,8 @@ pub(super) async fn end_unlooked(
 
 /// What may have come in after all could not be looked for: that is told, in place of "it isn't there". The same of what is still open.
 async fn nobody_knows(
-    store: &my_mail_store::Store,
-    import: my_mail_store::ImportId,
+    store: &asya_mail_store::Store,
+    import: asya_mail_store::ImportId,
 ) -> Result<(), StoreError> {
     let unsure = ImportLossKind::NotLooked.code().to_owned();
     store.missing_import_items_are_unsure(import, unsure).await

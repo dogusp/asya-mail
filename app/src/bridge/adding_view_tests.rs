@@ -1,12 +1,12 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountKind, AddressProblem, CheckStep, CheckSteps, ClientProblem, ConfirmServers,
     GoogleProblem, LocalProblem, Losses, PasswordCard, ServerFields, ServerName,
 };
 
-use my_mail_net::{Fingerprint, Host};
+use asya_mail_net::{Fingerprint, Host};
 
 use super::*;
 use crate::bridge::mail_data::tests::account;
@@ -101,7 +101,7 @@ fn fields() -> ServerFields {
     ServerFields {
         host: "mail.example.org".to_owned(),
         port: "993".to_owned(),
-        encryption: my_mail_core::Encryption::Tls,
+        encryption: asya_mail_core::Encryption::Tls,
         user: "club".to_owned(),
     }
 }
@@ -587,9 +587,9 @@ fn an_outgoing_password_of_its_own() {
 #[test]
 fn another_port_that_answers_is_said_under_the_port() {
     let problem = || ServerProblem::NoAnswer {
-        other: Some(my_mail_core::Way {
+        other: Some(asya_mail_core::Way {
             port: 143,
-            encryption: my_mail_core::Encryption::StartTls,
+            encryption: asya_mail_core::Encryption::StartTls,
         }),
     };
     let mut view = started("club@example.org");
@@ -607,7 +607,7 @@ fn another_port_that_answers_is_said_under_the_port() {
     // The user changes it himself.
     assert_eq!(form.incoming.port, "993");
     assert_eq!(view.card().wrong_field, "incoming.port");
-    // Found by my-mail itself, not typed: the card says it.
+    // Found by Asya Mail itself, not typed: the card says it.
     assert_eq!(after(&failed(problem())).card().state, "no-answer");
 }
 

@@ -1,4 +1,4 @@
-//! One account's access tokens while my-mail runs.
+//! One account's access tokens while Asya Mail runs.
 //!
 //! A [`TokenService`] belongs to one visible account. Its refresh token is read from the keyring
 //! the first time a token is asked for, without asking the user anything (a locked keyring is an error, and the
@@ -19,29 +19,29 @@ use std::fmt;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, MutexGuard, OnceLock, PoisonError};
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AccessToken, AccountIdentity, AccountSecret, AuthError, AuthErrorKind, Authenticator,
     CredentialStoreError, GoogleClientSecret, RefreshToken, RefreshTokenStore, Session,
     SignInRegistration, SignedIn,
 };
-use my_mail_dav::{Dav, DavError, Finder, Limits as DavLimits, Service};
-use my_mail_discover::Discoverer;
-use my_mail_gmail::sign_in::{
+use asya_mail_dav::{Dav, DavError, Finder, Limits as DavLimits, Service};
+use asya_mail_discover::Discoverer;
+use asya_mail_gmail::sign_in::{
     GoogleAccount, GoogleAuthenticator, GoogleClient, GoogleSession, GoogleTokenStore,
     SignInConfig, SignInError, SignInErrorKind, SignedIn as GoogleSignedIn,
 };
-use my_mail_gmail::{
+use asya_mail_gmail::{
     AccessTokens as GoogleTokens, GmailConfig, TokenProblem as GoogleTokenProblem,
     TokenUnavailable as GoogleUnavailable,
 };
-use my_mail_google::ServiceConfig;
-use my_mail_graph::{AccessTokens, TokenProblem, TokenUnavailable};
-use my_mail_imap::{CredentialProblem, CredentialUnavailable, Credentials, ImapServer, Security};
-use my_mail_model::{AccountId, Capabilities, DavServer, EmailAddress, Identity, MailServer};
-use my_mail_net::{Credential, Host, Reach, TlsClient};
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_provider::imap::AnyCredentials;
-use my_mail_provider::post::Post;
+use asya_mail_google::ServiceConfig;
+use asya_mail_graph::{AccessTokens, TokenProblem, TokenUnavailable};
+use asya_mail_imap::{CredentialProblem, CredentialUnavailable, Credentials, ImapServer, Security};
+use asya_mail_model::{AccountId, Capabilities, DavServer, EmailAddress, Identity, MailServer};
+use asya_mail_net::{Credential, Host, Reach, TlsClient};
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_provider::imap::AnyCredentials;
+use asya_mail_provider::post::Post;
 use secrecy::{ExposeSecret as _, SecretString};
 use std::time::Duration;
 
@@ -180,7 +180,7 @@ pub(crate) struct Davs {
     pub(crate) finder: Finder,
     /// The tests' own network.
     #[cfg(any(test, feature = "test-endpoints"))]
-    pub(crate) network: Option<my_mail_dav::TestNetwork>,
+    pub(crate) network: Option<asya_mail_dav::TestNetwork>,
     /// How long after a try that nobody answered the next one comes. It grows from there.
     pub(crate) first_pause: Duration,
 }
@@ -418,7 +418,7 @@ pub(crate) struct Reached {
     /// The same as it is kept: the password for it goes to no other.
     pub(crate) kept: MailServer,
     /// Where its mails leave.
-    pub(crate) outgoing: my_mail_smtp::Server,
+    pub(crate) outgoing: asya_mail_smtp::Server,
     /// The same as it is kept: the password for sending goes to no other.
     pub(crate) outgoing_kept: MailServer,
     /// What it could do when it was asked last.

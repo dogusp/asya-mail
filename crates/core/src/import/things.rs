@@ -1,11 +1,11 @@
 //! The events and contacts of an import: into a calendar, or a group of contacts, made for them, and out again.
 //!
 //! What is made of each is a waiting change like the user's own ([`Homes`](super::homes::Homes)), stored together with how far the thing is
-//! (`my_mail_store`, `imports/things.rs`). A run feeds the engines a few at a time and waits for what became of them: it can be cut off
+//! (`asya_mail_store`, `imports/things.rs`). A run feeds the engines a few at a time and waits for what became of them: it can be cut off
 //! anywhere, and the next one goes on from the store.
 //!
 //! - **Nobody is invited.** Every call says that nobody is to hear of it, and where a server would write all the same the guests stand in
-//!   the description (`my_mail_provider::calendar::bring_event`).
+//!   the description (`asya_mail_provider::calendar::bring_event`).
 //! - **A series comes in by steps**: itself, then each time of it that was called off or is different. The same file gives the same steps,
 //!   so a run that comes later knows which one is next.
 //! - **Events and contacts hold up neither each other nor the mail.**
@@ -14,21 +14,21 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
-use jiff::tz::TimeZone;
-use my_mail_import::items::Item;
-use my_mail_import::{GivenItem, ItemNow, Loss, ReadError};
-use my_mail_model::{
+use asya_mail_import::items::Item;
+use asya_mail_import::{GivenItem, ItemNow, Loss, ReadError};
+use asya_mail_model::{
     CalendarCall, CalendarWork, ContactCall, ContactCard, ContactGroups, ContactWork, EventCall,
     EventDraft, EventSeen, EventWish, EventWork, GroupKey, Kept, NewItemKey, OccurrenceKey,
     RemoteId, Telling, Timestamp,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{BroughtInto, bring_event};
-use my_mail_provider::contacts::bring_contact;
-use my_mail_store::{
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{BroughtInto, bring_event};
+use asya_mail_provider::contacts::bring_contact;
+use asya_mail_store::{
     FileText, ImportKind, ImportTarget, ImportThing, ItemCall, LossToAdd, MadeThing, NewItemChange,
     StoreError, TargetState, ThingSent, ThingStep,
 };
+use jiff::tz::TimeZone;
 use tokio::sync::Mutex;
 
 use super::choice::{self, Rules};
@@ -178,7 +178,7 @@ fn recipe(
             let mut parts = 0;
             for series in &calendar.series {
                 let event = series.any();
-                about.title = event.map(my_mail_ical::Event::summary);
+                about.title = event.map(asya_mail_ical::Event::summary);
                 let bounds = series.bounds(&now.zone);
                 about.date =
                     bounds.map(|(start, _)| Timestamp::from_unix_millis(start.as_millisecond()));
@@ -366,7 +366,7 @@ impl<W: Way, F: Files> Run<W, F> {
         let addresses = addresses.iter();
         let now = ItemNow {
             addresses: addresses
-                .map(|own| my_mail_ical::Address::mailbox(own))
+                .map(|own| asya_mail_ical::Address::mailbox(own))
                 .collect(),
             // Not the time of this run: every run makes the same of a file.
             at: jiff::Timestamp::from_millisecond(self.job.import.created_at.unix_millis())
@@ -876,7 +876,7 @@ impl<W: Way, F: Files> Run<W, F> {
     /// How the calendar or the group goes again. The server only knows what arrived there: what the user has on its way is for the store to
     /// see, in the step that stores this ([`Store::remove_import_target`]).
     ///
-    /// [`Store::remove_import_target`]: my_mail_store::Store::remove_import_target
+    /// [`Store::remove_import_target`]: asya_mail_store::Store::remove_import_target
     async fn way_out(&mut self, target: &ImportTarget) -> Result<WayOut, Stop> {
         let id: Option<RemoteId> = target.remote_id.as_deref().and_then(|id| id.parse().ok());
         let Some(id) = id.filter(|_| !target.is_only_named) else {

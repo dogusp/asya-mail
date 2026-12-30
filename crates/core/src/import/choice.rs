@@ -3,9 +3,9 @@
 
 use std::collections::{HashMap, HashSet};
 
-use my_mail_import::{AskedLabel, Folder, FolderId, Means, Overview, Role, Sum};
-use my_mail_model::FolderName;
-use my_mail_store::{FileText, FolderState, ImportFolder};
+use asya_mail_import::{AskedLabel, Folder, FolderId, Means, Overview, Role, Sum};
+use asya_mail_model::FolderName;
+use asya_mail_store::{FileText, FolderState, ImportFolder};
 
 /// How a tick stands beside a folder.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -361,7 +361,7 @@ pub(crate) fn order(labels: &mut [AskedLabel]) {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_import::{Entry, Found, Key};
+    use asya_mail_import::{Entry, Found, Key};
     use proptest::prelude::*;
 
     use super::ImportTick::{Off, On, Part};

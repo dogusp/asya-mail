@@ -32,7 +32,7 @@ pub(super) fn open_file(path: &Path) -> Result<(), OpenError> {
 /// On a thread of its own: extensions of the shell need COM as this thread, and no other, then has it.
 fn open(what: Vec<u16>) -> Result<(), OpenError> {
     std::thread::Builder::new()
-        .name("my-mail-open".to_owned())
+        .name("asya-mail-open".to_owned())
         .spawn(move || execute(&what))
         .map_err(|_| OpenError::Refused)?
         .join()
@@ -46,7 +46,7 @@ fn execute(what: &[u16]) -> Result<(), OpenError> {
     let com = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE) };
     let mut asked = SHELLEXECUTEINFOW {
         cbSize: u32::try_from(size_of::<SHELLEXECUTEINFOW>()).unwrap_or(0),
-        // Whole before this thread ends, and without a message of the shell's own: my-mail has its words for it.
+        // Whole before this thread ends, and without a message of the shell's own: Asya Mail has its words for it.
         fMask: SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI,
         lpVerb: w!("open"),
         lpFile: PCWSTR(what.as_ptr()),

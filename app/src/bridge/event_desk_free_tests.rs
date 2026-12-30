@@ -1,10 +1,12 @@
 //! "When everybody can", the places and whom to invite. Now is Thursday 17 December 2026, 10:00; the meeting is on Wednesday the 16th, 11:00 to
 //! 12:00 in Berlin, which is 10:00 to 11:00 on the wall here.
 
-use my_mail_core::calendar::{CalendarEvent, FormEnd, PlaceName, WorkHours};
-use my_mail_core::contacts::{ContactGroupId, SuggestedDirectory};
-use my_mail_core::writing::{Candidate, RecipientGroup, SuggestedGroup, Suggestion, WritingEvent};
-use my_mail_core::{Command, Recipient, SignInAttempt, SignInState};
+use asya_mail_core::calendar::{CalendarEvent, FormEnd, PlaceName, WorkHours};
+use asya_mail_core::contacts::{ContactGroupId, SuggestedDirectory};
+use asya_mail_core::writing::{
+    Candidate, RecipientGroup, SuggestedGroup, Suggestion, WritingEvent,
+};
+use asya_mail_core::{Command, Recipient, SignInAttempt, SignInState};
 
 use super::super::super::calendar_rows::tests::{day, timed, wall};
 use super::super::super::event_form_text::tests::{at, guest};

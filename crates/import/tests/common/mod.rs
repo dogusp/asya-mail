@@ -6,9 +6,9 @@ use std::fs::File;
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
 
-use my_mail_import::ItemNow;
-use my_mail_import::items::{Item, ItemKind};
-use my_mail_import::{
+use asya_mail_import::ItemNow;
+use asya_mail_import::items::{Item, ItemKind};
+use asya_mail_import::{
     Entry, FolderId, Found, Loss, Losses, Message, Options, Overview, Record, Source, Step, What,
 };
 

@@ -7,7 +7,7 @@
 //! (`moc.elpmaxe` read as `example.com`). Other invisible characters are kept: the zero-width
 //! joiner builds emoji and the zero-width non-joiner is part of Persian spelling.
 
-use my_mail_model::{Timestamp, is_bidi_control, is_default_ignorable};
+use asya_mail_model::{Timestamp, is_bidi_control, is_default_ignorable};
 
 /// Text for one line of the interface: control characters (line breaks and tabs too) become one
 /// space, bidirectional controls are removed, runs of white space collapse, the ends are

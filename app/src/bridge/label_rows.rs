@@ -1,8 +1,8 @@
 //! An account's labels as rows of a list one chooses from: as a tree, or what fits what is typed (DESIGN §3.35, §3.36). Plain Rust,
 //! tested without Qt.
 
+use asya_mail_core::{Category, LabelId, category_colour_id, nest};
 use cxx_qt_lib::QVariant;
-use my_mail_core::{Category, LabelId, category_colour_id, nest};
 
 use super::shortcuts_view::{found, marks};
 use super::values::{list, object, text};

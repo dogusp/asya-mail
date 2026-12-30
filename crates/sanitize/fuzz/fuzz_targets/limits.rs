@@ -2,8 +2,8 @@
 
 #![no_main]
 
+use asya_mail_sanitize::{Limits, Policy, RemoteContent, sanitize};
 use libfuzzer_sys::fuzz_target;
-use my_mail_sanitize::{Limits, Policy, RemoteContent, sanitize};
 
 fuzz_target!(|input: ([u8; 6], &str)| {
     let ([input_bytes, output, elements, depth, css, data], html) = input;
@@ -27,7 +27,7 @@ fuzz_target!(|input: ([u8; 6], &str)| {
     assert!(body.matches('<').count() - end_tags <= limits.max_elements + 1);
     // The container and the end tags of what was open come on top.
     let extra =
-        "<my-mail-body></my-mail-body>".len() + (limits.max_depth + 1) * "</blockquote>".len();
+        "<asya-mail-body></asya-mail-body>".len() + (limits.max_depth + 1) * "</blockquote>".len();
     assert!(
         body.len() <= limits.max_output_bytes * 2 + extra,
         "{} bytes",

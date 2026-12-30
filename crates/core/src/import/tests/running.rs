@@ -1,7 +1,7 @@
 //! Imports that run, against a server that does everything wrong.
 
-use my_mail_provider::ErrorKind;
-use my_mail_store::{ImportId, ImportResult};
+use asya_mail_provider::ErrorKind;
+use asya_mail_store::{ImportId, ImportResult};
 
 use super::super::losses::ImportLossKind;
 use super::super::wait::ImportReason;
@@ -24,7 +24,7 @@ impl Bench {
         self.takers.server.clone()
     }
 
-    async fn own(&self, import: ImportId) -> my_mail_store::Import {
+    async fn own(&self, import: ImportId) -> asya_mail_store::Import {
         let imports = self.store.imports().await.unwrap();
         imports.into_iter().find(|own| own.id == import).unwrap()
     }
@@ -33,8 +33,8 @@ impl Bench {
     async fn until(
         &self,
         import: ImportId,
-        is: impl Fn(&my_mail_store::Import) -> bool,
-    ) -> my_mail_store::Import {
+        is: impl Fn(&asya_mail_store::Import) -> bool,
+    ) -> asya_mail_store::Import {
         let wait = async {
             loop {
                 let own = self.own(import).await;
@@ -54,8 +54,8 @@ impl Bench {
         self.until(import, |own| own.state == state).await.result
     }
 
-    async fn waits(&self, import: ImportId, reason: ImportReason) -> my_mail_store::Import {
-        let is = |own: &my_mail_store::Import| own.reason.as_deref() == Some(reason.code());
+    async fn waits(&self, import: ImportId, reason: ImportReason) -> asya_mail_store::Import {
+        let is = |own: &asya_mail_store::Import| own.reason.as_deref() == Some(reason.code());
         self.until(import, is).await
     }
 
@@ -68,7 +68,7 @@ impl Bench {
     }
 
     /// A folder of the user's that is empty.
-    async fn own_folder(&self, name: &str) -> my_mail_model::FolderId {
+    async fn own_folder(&self, name: &str) -> asya_mail_model::FolderId {
         let id = self.server().state().add_folder(name);
         named_folder(
             &self.store,
@@ -88,7 +88,7 @@ impl Bench {
 
     async fn queued_to(
         &mut self,
-        folder: my_mail_model::FolderId,
+        folder: asya_mail_model::FolderId,
         file: &str,
         text: &str,
     ) -> ImportId {
@@ -105,7 +105,7 @@ impl Bench {
         self.store.imports().await.unwrap().last().unwrap().id
     }
 
-    /// my-mail is ended from outside, in the middle of something.
+    /// Asya Mail is ended from outside, in the middle of something.
     async fn kill(&mut self) {
         self.hub.abort();
         let _ = (&mut self.hub).await;
@@ -169,7 +169,7 @@ async fn everything_comes_in_once() {
     bench.stop().await;
 }
 
-/// Ends my-mail at each step at the server, before it is done and after it, and lets it go on.
+/// Ends Asya Mail at each step at the server, before it is done and after it, and lets it go on.
 async fn killed_everywhere(
     set_up: impl Fn(&Server),
     text: &str,
@@ -354,7 +354,7 @@ async fn a_message_that_is_never_shown_is_not_certain_and_not_sent_again() {
     bench.stop().await;
 }
 
-/// "Open the folder": the one the user chose at once, and a new one as soon as my-mail's list has it, also where the way in knows it by
+/// "Open the folder": the one the user chose at once, and a new one as soon as Asya Mail's list has it, also where the way in knows it by
 /// another id.
 #[tokio::test]
 async fn the_folder_it_goes_into_is_known() {
@@ -417,7 +417,7 @@ async fn a_server_that_answers_to_nothing_is_not_filled() {
     bench.stop().await;
 }
 
-/// The server is still taking a message in when the import is paused, or my-mail ends: it is not seen at once, and never sent again.
+/// The server is still taking a message in when the import is paused, or Asya Mail ends: it is not seen at once, and never sent again.
 #[tokio::test]
 async fn what_arrives_after_a_pause_or_a_restart_is_in_once() {
     for (hidden, is_there) in [(1, true), (3, true), (99, false)] {
@@ -435,7 +435,7 @@ async fn what_arrives_after_a_pause_or_a_restart_is_in_once() {
             bench.waits(import, ImportReason::SignIn).await;
             if pauses {
                 bench.send(ImportCommand::Pause(import));
-                let is_paused = |own: &my_mail_store::Import| own.state == ImportState::Paused;
+                let is_paused = |own: &asya_mail_store::Import| own.state == ImportState::Paused;
                 bench.until(import, is_paused).await;
             } else if crash {
                 bench.kill().await;
@@ -808,7 +808,7 @@ async fn one_that_is_stopped_waits_for_a_busy_server() {
     bench.stop().await;
 }
 
-/// An earlier my-mail left it at that, or the sign-in ended while it was stopping: it does not stand there for ever.
+/// An earlier Asya Mail left it at that, or the sign-in ended while it was stopping: it does not stand there for ever.
 #[tokio::test]
 async fn one_that_stands_at_stopping_goes_on_by_itself() {
     for reason in [
@@ -819,7 +819,7 @@ async fn one_that_stands_at_stopping_goes_on_by_itself() {
         let (mut bench, import) = with_one_unanswered().await;
         bench.waits(import, ImportReason::ServerFull).await;
         bench.hub.abort();
-        let wait = my_mail_store::ImportWait {
+        let wait = asya_mail_store::ImportWait {
             reason: reason.code().to_owned(),
             retry_at: None,
         };
@@ -1135,7 +1135,7 @@ async fn a_full_mailbox_is_no_try() {
     server.state().plans = [full, full, Plan::Refuse].into();
     let import = bench.queued("a.mbox", &mails(1)).await;
     for puts in 1..=2 {
-        let is_full = |own: &my_mail_store::Import| own.state == ImportState::Waiting;
+        let is_full = |own: &asya_mail_store::Import| own.state == ImportState::Waiting;
         bench.until(import, is_full).await;
         assert_eq!(server.state().puts, puts);
         bench.send(ImportCommand::GoOn(import));
@@ -1400,7 +1400,7 @@ async fn numbers_that_do_not_add_up_are_told() {
     bench.stop().await;
 }
 
-/// The messages a my-mail that was ended had prepared are private.
+/// The messages an Asya Mail that was ended had prepared are private.
 #[tokio::test]
 async fn what_was_prepared_before_a_crash_is_removed_at_the_start() {
     let mut bench = Bench::new().await;
@@ -1870,7 +1870,7 @@ async fn what_another_import_brought_stays_after_new_numbers() {
     }
 }
 
-/// Both imports have a message on its way whose answer never came, and my-mail is started anew in between.
+/// Both imports have a message on its way whose answer never came, and Asya Mail is started anew in between.
 #[tokio::test]
 async fn two_imports_in_doubt_across_a_restart() {
     for (a, b) in [
@@ -2008,7 +2008,7 @@ async fn new_ids_are_not_those_the_server_named() {
     bench.stop().await;
 }
 
-/// my-mail ended while it asked for the folder, and one of that name is there afterwards. The user can have made it: it stays, empty.
+/// Asya Mail ended while it asked for the folder, and one of that name is there afterwards. The user can have made it: it stays, empty.
 #[tokio::test]
 async fn a_folder_that_was_only_found_stays() {
     let mut bench = Bench::online().await;
@@ -2042,7 +2042,7 @@ async fn a_doubt_from_a_folder_that_is_gone_is_not_looked_for_in_the_new_one() {
     let import = bench.queued("a.mbox", &mails(2)).await;
     bench.waits(import, ImportReason::ServerFull).await;
     // As after its last try.
-    let given_up = my_mail_store::ImportOutcome::Failed("no_answer".to_owned());
+    let given_up = asya_mail_store::ImportOutcome::Failed("no_answer".to_owned());
     let settled = bench.store.settle_import_item(import, 1, given_up);
     assert!(settled.await.unwrap());
     server.state().folders.clear();
@@ -2059,7 +2059,7 @@ async fn a_doubt_from_a_folder_that_is_gone_is_not_looked_for_in_the_new_one() {
     bench.stop().await;
 }
 
-/// my-mail is cut off while it takes them out, and the folder is numbered anew before it goes on: they are still there, and that is told.
+/// Asya Mail is cut off while it takes them out, and the folder is numbered anew before it goes on: they are still there, and that is told.
 #[tokio::test]
 async fn what_stays_after_new_numbers_is_not_told_as_gone() {
     let mut bench = Bench::online().await;

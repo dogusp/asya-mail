@@ -8,13 +8,13 @@ mod common;
 
 use std::sync::Arc;
 
+use asya_mail_cms_envelope::Digest;
+use asya_mail_seal::facts::{Address, SmimeSignature, WhyWithdrawn};
+use asya_mail_seal::protocol::Locked;
+use asya_mail_seal::verdict::{Found, HowKnown, Record, Sender, Verdict};
+use asya_mail_trust::{Certified, Judge, Kept, Roots};
 use authority::{Authority, DAY, Wish, now};
 use common::{TEXT, seals, within};
-use my_mail_cms_envelope::Digest;
-use my_mail_seal::facts::{Address, SmimeSignature, WhyWithdrawn};
-use my_mail_seal::protocol::Locked;
-use my_mail_seal::verdict::{Found, HowKnown, Record, Sender, Verdict};
-use my_mail_trust::{Certified, Judge, Kept, Roots};
 
 const LIST: &str = "http://example.org/list";
 const ABOVE: &str = "http://example.org/above";

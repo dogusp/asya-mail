@@ -1,16 +1,16 @@
 //! Old mail that comes in from files (`imports` and the tables of it): what was chosen, how far it is, and what could not come in.
 //! `items.rs` has the messages, `losses.rs` what is missing. What is done with it is the core's.
 //!
-//! - **A message is `asked` on the disk before a byte of it goes out** ([`Store::ask_import_item`]). Whatever ends my-mail then, it is
+//! - **A message is `asked` on the disk before a byte of it goes out** ([`Store::ask_import_item`]). Whatever ends Asya Mail then, it is
 //!   looked for and never simply sent again.
 //! - **Nothing begins without the account's leave.** While its removal can be undone the imports of an account are *suspended*: they keep
-//!   their state, and no message begins, whoever asks. Undo has nothing to put back, so it cannot fail, and neither can my-mail ending
+//!   their state, and no message begins, whoever asks. Undo has nothing to put back, so it cannot fail, and neither can Asya Mail ending
 //!   in between. Once the removal is final they are dropped, and only then.
 //! - **What is dropped is gone at once, its rows go by and by**: half an import is never seen, and a million rows hold nobody up.
 
 use std::fmt;
 
-use my_mail_model::{AccountId, FolderName, Timestamp};
+use asya_mail_model::{AccountId, FolderName, Timestamp};
 use rusqlite::{Row, params};
 
 use crate::db::Db;
@@ -411,7 +411,7 @@ words! {
 words! {
     /// How an import stands.
     ImportState {
-        /// It is looked at, or the user chooses. Ends with my-mail.
+        /// It is looked at, or the user chooses. Ends with Asya Mail.
         New = "new",
         /// Another one runs.
         Queued = "queued",
@@ -495,7 +495,7 @@ pub struct ImportFolder {
 pub enum FolderState {
     /// Nothing happened yet.
     Wanted,
-    /// The server is asked to make it, or was when my-mail ended: it is looked for by its path.
+    /// The server is asked to make it, or was when Asya Mail ended: it is looked for by its path.
     Asked,
     /// It is there.
     There {
@@ -1106,7 +1106,7 @@ pub(crate) fn leave(db: Db<'_>, account: &str, now: Timestamp) -> Result<(), Sto
 }
 
 impl Store {
-    /// A source is looked at. The import ends with my-mail until [`Store::begin_import`].
+    /// A source is looked at. The import ends with Asya Mail until [`Store::begin_import`].
     ///
     /// # Errors
     ///
@@ -1327,7 +1327,7 @@ impl Store {
         Ok(ended)
     }
 
-    /// At the start, before anything is chosen or runs: ends what an earlier my-mail had not deleted yet, and drops the imports and exports that were being chosen when my-mail ended.
+    /// At the start, before anything is chosen or runs: ends what an earlier Asya Mail had not deleted yet, and drops the imports and exports that were being chosen when Asya Mail ended.
     ///
     /// # Errors
     ///

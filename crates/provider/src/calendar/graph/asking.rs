@@ -1,7 +1,7 @@
 //! What is asked of Microsoft by itself: one event, others' busy times, reminders.
 
-use my_mail_graph::{AccessTokens, EventId, GraphError, TimeSpan};
-use my_mail_model::{EmailAddress, EventNews, OccurrenceKey, RemoteId, Timestamp};
+use asya_mail_graph::{AccessTokens, EventId, GraphError, TimeSpan};
+use asya_mail_model::{EmailAddress, EventNews, OccurrenceKey, RemoteId, Timestamp};
 
 use super::{BUSY, Microsoft, place, show_as, stored};
 use crate::calendar::busy::BusyTime;

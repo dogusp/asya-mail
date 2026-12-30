@@ -11,7 +11,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{Description, EventKind, EventRecord, EventTime, EventWish, EventWork};
+use asya_mail_model::{Description, EventKind, EventRecord, EventTime, EventWish, EventWork};
 use serde::{Deserialize, Serialize};
 
 use super::changes::ItemCall;

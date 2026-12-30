@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The categories of the selected messages (DESIGN §3.13): a field that filters or names a new one,
 // a row for each category with its box, and under them "New category…" and "Manage categories…". A

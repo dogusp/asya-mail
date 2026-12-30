@@ -1,6 +1,6 @@
 //! What is no mail: an appointment as iCalendar (RFC 5545), a contact or a list of them as vCard (RFC 2426).
 //!
-//! The text is one that programs exchange, and my-mail reads it as a stranger's, with `crates/ical`. It is written with that
+//! The text is one that programs exchange, and Asya Mail reads it as a stranger's, with `crates/ical`. It is written with that
 //! crate too, but for the few lines it has no way to say: what single times of a series are different in, and the rules of a zone
 //! that has no name.
 //!
@@ -17,9 +17,9 @@ mod zone;
 use std::collections::HashSet;
 use std::io::{self, Read, Seek, Write};
 
+use asya_mail_ical::Component;
 use jiff::civil::DateTime;
 use jiff::tz::Offset;
-use my_mail_ical::Component;
 use sha2::{Digest as _, Sha256};
 
 use super::files::{Part, Source};
@@ -482,7 +482,7 @@ fn with_lines(component: &Component, lines: &[String]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_ical::{Attendee, CalendarTime, Event};
+    use asya_mail_ical::{Attendee, CalendarTime, Event};
 
     use super::*;
 
@@ -492,7 +492,7 @@ mod tests {
         let nothing = CalendarTime::from_moment(jiff::Timestamp::UNIX_EPOCH);
         let mut event = Event::new("a", &nothing, &nothing, jiff::Timestamp::UNIX_EPOCH);
         let guest = |index| {
-            let address = my_mail_ical::Address::mailbox(&format!("{index}@example.com"));
+            let address = asya_mail_ical::Address::mailbox(&format!("{index}@example.com"));
             Attendee::new(address, "")
         };
         event.set_attendees(&(0..100_000).map(guest).collect::<Vec<_>>());

@@ -1,7 +1,7 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
-// On the first start, when a link to an address was what started my-mail (DESIGN §3.23): it is not lost, it
+// On the first start, when a link to an address was what started Asya Mail (DESIGN §3.23): it is not lost, it
 // opens when there is an account. `text` is the core's sentence with the address of the link: plain text.
 Rectangle {
     id: waiting

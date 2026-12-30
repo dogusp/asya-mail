@@ -4,7 +4,7 @@
 //! (`<offset.length>`), so no answer is larger than was asked for, a download can go on where it
 //! stopped, and nothing large is ever held in memory.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use tokio::io::{AsyncWrite, AsyncWriteExt};
 
 use crate::capability::Feature;

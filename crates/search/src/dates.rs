@@ -6,10 +6,10 @@
 use std::fmt;
 use std::ops::Range;
 
+use asya_mail_model::Timestamp;
 use jiff::civil::{Date, Weekday};
 use jiff::tz::TimeZone;
 use jiff::{Span, ToSpan as _, ZonedDateTime};
-use my_mail_model::Timestamp;
 
 /// How `5/6/2026` is read. A date only one of them can be (`22/12/2026`) is read as that, and dates
 /// with dots are always written day first.

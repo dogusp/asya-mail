@@ -10,11 +10,11 @@
 use std::cell::RefCell;
 use std::path::PathBuf;
 
-use my_mail_core::commands::{
+use asya_mail_core::commands::{
     CommandId, FolderFacts, KeyPlace, Situation, takes_drop, takes_label,
 };
-use my_mail_core::palette::{Places, Recents, SettingPlace};
-use my_mail_core::{
+use asya_mail_core::palette::{Places, Recents, SettingPlace};
+use asya_mail_core::{
     AccountId, AccountSummary, ActionEvent, Category, Event, FlagChange, FolderId, FolderRole,
     HistoryStep, ListScope, MailAction, MailEvent, MessageId, ReadingTarget, Selection,
     SelectionFacts,
@@ -392,7 +392,7 @@ impl Acting {
 
     pub(crate) fn folder_facts(&self, id: FolderId) -> Option<FolderFacts> {
         let (_, folder) = self.data.folder(id)?;
-        let favourite = |favourites: &my_mail_core::Favourites| {
+        let favourite = |favourites: &asya_mail_core::Favourites| {
             favourites.folders.iter().any(|folder| folder.id == id)
         };
         Some(FolderFacts {
@@ -664,15 +664,15 @@ impl Acting {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use my_mail_core::{
+    use asya_mail_core::{
         AccountCategories, AccountKind, AccountSummary, Activity, CategoryColour, CategoryName,
         ConversationKey, FavouriteFolder, FolderName, FolderRow, LabelId, ListId, MessageId,
         UndoHistory,
     };
 
-    use my_mail_core::writing::DraftId;
+    use asya_mail_core::writing::DraftId;
 
-    use my_mail_core::commands::availability;
+    use asya_mail_core::commands::availability;
 
     use super::super::mail_data::tests::{
         account, activity, favourites, folder, folder_id, label, labels_of, sync, tree,
@@ -1095,7 +1095,7 @@ pub(crate) mod tests {
         assert_eq!(acting.categories(work.id), [] as [Category; 0]);
         let list = AccountCategories {
             account: work.id,
-            tags: my_mail_core::Tags::Categories,
+            tags: asya_mail_core::Tags::Categories,
             categories: vec![Category {
                 id: LabelId::from_raw(1).expect("an id"),
                 name: CategoryName::new("Travel").expect("a name"),

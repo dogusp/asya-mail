@@ -41,11 +41,11 @@
 <textarea>\n</textarea></textarea><img src=x>
 <div><frameset><frame></frameset>x</div>
 </body></html><p>x</p><!-- --><body class=y><html lang=en>
-<body><body style="color:red"><my-mail-body><my-mail-body>x
-<my-mail-body><my-mail-body id=x>x</my-mail-body></my-mail-body>
-<my-mail-body>x</my-mail-body>y
-<p>x</my-mail-body>y</p>
-<table><my-mail-body><tr><td>x</my-mail-body></table>
+<body><body style="color:red"><asya-mail-body><asya-mail-body>x
+<asya-mail-body><asya-mail-body id=x>x</asya-mail-body></asya-mail-body>
+<asya-mail-body>x</asya-mail-body>y
+<p>x</asya-mail-body>y</p>
+<table><asya-mail-body><tr><td>x</asya-mail-body></table>
 <math><mi></mi><mo><p>x</math>y
 <svg><b>x</svg>y
 <svg><font color=red>x</svg>y

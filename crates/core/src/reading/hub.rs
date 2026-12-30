@@ -14,19 +14,19 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
-use jiff::tz::TimeZone;
-use my_mail_compose::MailLink;
-use my_mail_graph::{EventId, GraphClient, TimeSpan};
-use my_mail_model::{
+use asya_mail_compose::MailLink;
+use asya_mail_graph::{EventId, GraphClient, TimeSpan};
+use asya_mail_model::{
     AccountId, ClaimedAddress, DraftId, MessageId, MessageProtection, ServerId, Timestamp,
 };
-use my_mail_provider::Client;
-use my_mail_sanitize::{ChosenLink, Link, RemoteContent};
-use my_mail_store::{
+use asya_mail_provider::Client;
+use asya_mail_sanitize::{ChosenLink, Link, RemoteContent};
+use asya_mail_store::{
     AttachmentKind, AttachmentRecord, BlockedSender, ConversationPart, InvitationAnswer, KeptBody,
     MessageToRead, OwnKeyId, PendingAnswer, Store,
 };
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
+use jiff::tz::TimeZone;
 use tokio::sync::{mpsc, watch};
 use tokio::task::{AbortHandle, JoinSet};
 use tokio::time::Instant;
@@ -231,7 +231,7 @@ pub(super) struct Card {
     pub(super) availability: Availability,
     /// The user's answers, where they go by mail.
     pub(super) mailed: Option<Mailed>,
-    /// What the calendar has to do with it, where my-mail judges it.
+    /// What the calendar has to do with it, where Asya Mail judges it.
     pub(super) calendar: Option<ToCalendar>,
 }
 
@@ -285,7 +285,7 @@ pub(super) struct Hub<M, D> {
     /// Hears that a list shows something else now.
     lists: Option<mpsc::UnboundedSender<mail::Input>>,
     from_files: FromFiles,
-    /// Where the invitations that my-mail judges are looked up and written.
+    /// Where the invitations that Asya Mail judges are looked up and written.
     pub(super) calendars: Option<Calendars<M>>,
     last_number: u64,
     /// The pane's and the windows', each with its own number.
@@ -1539,7 +1539,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
             return;
         }
         if MailLink::is_one(&url) {
-            // Writing is what my-mail does itself.
+            // Writing is what Asya Mail does itself.
             match MailLink::parse(&url) {
                 Ok(link) => self.events.emit(Event::App(AppEvent::Write {
                     link: Box::new(link),
@@ -1860,7 +1860,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
         let client = self.client(found.account)?;
         let stem = names::message(
             found.received_at,
-            found.from.as_ref().map(my_mail_model::Mailbox::label),
+            found.from.as_ref().map(asya_mail_model::Mailbox::label),
             found.subject_outside(),
             &TimeZone::system(),
             // The names are as in a folder that is saved; how long the path of this one is matters to nobody.
@@ -2239,7 +2239,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
         }
     }
 
-    /// The answers that waited when my-mail stopped, or while their account was not shown.
+    /// The answers that waited when Asya Mail stopped, or while their account was not shown.
     async fn load_answers(&mut self) {
         let kept = match self.store.pending_answers().await {
             Ok(kept) => kept,

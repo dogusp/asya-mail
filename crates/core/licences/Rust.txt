@@ -1,4 +1,4 @@
-Rust's standard library is part of my-mail and of the programs beside it. Its source is at
+Rust's standard library is part of asya-mail and of the programs beside it. Its source is at
 https://github.com/rust-lang/rust. It may be used under either of the two licences that follow. Copyrights in the Rust
 project are retained by its contributors; see https://thanks.rust-lang.org.
 

@@ -1,8 +1,8 @@
 //! Any bytes are read without a panic, and every part is a piece of them: nothing is lost or made up.
 #![no_main]
 
+use asya_mail_mime::{Block, Mime, Part, Protection, decode_header_text};
 use libfuzzer_sys::fuzz_target;
-use my_mail_mime::{Block, Mime, Part, Protection, decode_header_text};
 
 fuzz_target!(|bytes: &[u8]| {
     let _ = decode_header_text(bytes);

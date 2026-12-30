@@ -6,15 +6,15 @@ mod common;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use common::{count, mailbox};
-use my_mail_gmail::AccessTokens;
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::{
+use asya_mail_gmail::AccessTokens;
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::{
     ErrorKind, GmailClient, HistoryId, LabelId, ListQuery, MessageChange, MessageId, SystemLabel,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{count, mailbox};
 
-/// What my-mail would keep: each message with its labels.
+/// What Asya Mail would keep: each message with its labels.
 type Store = BTreeMap<MessageId, BTreeSet<LabelId>>;
 
 fn truth(gmail: &FakeGmail) -> Store {

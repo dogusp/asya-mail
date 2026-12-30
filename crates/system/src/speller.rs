@@ -1,5 +1,5 @@
 //! The system's own spell checker: Windows' `ISpellChecker` and macOS' `NSSpellChecker`. Both work on this computer
-//! alone, with the languages the system has. The user's added words stay my-mail's own and are not taught to them.
+//! alone, with the languages the system has. The user's added words stay Asya Mail's own and are not taught to them.
 
 #[cfg_attr(windows, path = "speller/windows.rs")]
 #[cfg_attr(target_os = "macos", path = "speller/macos.rs")]

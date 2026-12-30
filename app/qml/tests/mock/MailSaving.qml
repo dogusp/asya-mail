@@ -1,5 +1,5 @@
 import QtQml
-import MyMail
+import AsyaMail
 
 // Stands in for the core's object behind the dialog in which mail, calendars and contacts are saved as files (ARCHITECTURE §9.16, "Saving"). The words are those of
 // DESIGN §3.43.

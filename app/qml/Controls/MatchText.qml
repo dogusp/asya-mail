@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A name with the letters that were typed in 600 (DESIGN §3.13): "Q4 **rep**orts". `marks` names
 // the found parts as the core gives them, `start+length` pairs in order ("3+3 9+2"). It is drawn as

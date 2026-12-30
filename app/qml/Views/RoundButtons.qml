@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Minimise, Maximise or Restore, and Close on Linux (DESIGN §3.1): three circles in the upper right corner of a window
 // that draws its own title bar, `titleCircleInset` from its edges. No red close: calm.

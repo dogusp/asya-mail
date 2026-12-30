@@ -3,7 +3,7 @@
 use std::fmt;
 use std::sync::OnceLock;
 
-use my_mail_cms_envelope::{
+use asya_mail_cms_envelope::{
     Bag, KeyStore, Owner, Part, Protected, Refused, bags, private_key_kind,
 };
 use openssl::hash::MessageDigest;

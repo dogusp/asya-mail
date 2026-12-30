@@ -11,8 +11,8 @@ set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
 engine="${CONTAINER_ENGINE:-podman}"
 image="${DOVECOT_IMAGE:-docker.io/dovecot/dovecot:2.4.5}"
-port="${MY_MAIL_DOVECOT_PORT:-31993}"
-name="my-mail-dovecot-$$"
+port="${ASYA_MAIL_DOVECOT_PORT:-31993}"
+name="asya-mail-dovecot-$$"
 if ! "$engine" image inspect "$image" > /dev/null 2>&1; then
     echo "The image $image is not on this computer. Get it with: $engine pull $image" >&2
     exit 1
@@ -23,8 +23,8 @@ for configuration in "$@"; do
     echo "== $configuration"
     "$engine" run --rm -d --name "$name" --pull never -e USER_PASSWORD=made-up \
         -p "127.0.0.1:$port:31993" \
-        -v "$here/$configuration.conf:/etc/dovecot/conf.d/90-my-mail.conf:ro,Z" "$image" > /dev/null
-    MY_MAIL_SERVERS=1 MY_MAIL_DOVECOT_PORT="$port" MY_MAIL_DOVECOT="$configuration" \
-        cargo test -p my-mail-imap --test dovecot -- --ignored --test-threads=1 --nocapture
+        -v "$here/$configuration.conf:/etc/dovecot/conf.d/90-asya-mail.conf:ro,Z" "$image" > /dev/null
+    ASYA_MAIL_SERVERS=1 ASYA_MAIL_DOVECOT_PORT="$port" ASYA_MAIL_DOVECOT="$configuration" \
+        cargo test -p asya-mail-imap --test dovecot -- --ignored --test-threads=1 --nocapture
     "$engine" rm -f "$name" > /dev/null
 done

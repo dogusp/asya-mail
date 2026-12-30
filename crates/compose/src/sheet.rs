@@ -528,7 +528,7 @@ pub(crate) fn style_elements(css: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_sanitize::{Policy, sanitize};
+    use asya_mail_sanitize::{Policy, sanitize};
 
     use super::*;
 

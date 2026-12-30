@@ -20,17 +20,17 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use base64::Engine as _;
-use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_auth::{AuthConfig, CredentialStore, IdentityPlatform, RetryPolicy};
-use my_mail_core::{
+use asya_mail_auth::{AuthConfig, CredentialStore, IdentityPlatform, RetryPolicy};
+use asya_mail_core::{
     AccountSummary, AccountsConfig, AccountsError, Activity, Bus, Command, Core, CoreConfig,
     CoreError, Event, Events, FolderRole, FolderRow, ListId, ListScope, ListView, MailCommand,
     MailConfig, MailEvent, ParentWindow, Phase, SignInFailure, SignInState, SignInTarget, Status,
     WindowStart,
 };
-use my_mail_model::IdentityKey;
-use my_mail_store::{Store, StoreError};
+use asya_mail_model::IdentityKey;
+use asya_mail_store::{Store, StoreError};
+use base64::Engine as _;
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use serde_json::json;
 use url::Url;
 use wiremock::{Mock, MockServer, Request, ResponseTemplate, matchers};
@@ -158,7 +158,7 @@ impl FakeNetworkMonitor {
     }
 }
 
-/// The browser follows the sign-in page's redirect back to my-mail with a code.
+/// The browser follows the sign-in page's redirect back to Asya Mail with a code.
 async fn follow(authorize_url: &str) {
     let url = Url::parse(authorize_url).unwrap();
     let query: HashMap<String, String> = url.query_pairs().into_owned().collect();
@@ -167,7 +167,7 @@ async fn follow(authorize_url: &str) {
         .append_pair("state", &query["state"])
         .finish();
     let back = Url::parse(&format!("{}/?{answer}", query["redirect_uri"])).unwrap();
-    my_mail_auth::guard::local_only(&back);
+    asya_mail_auth::guard::local_only(&back);
     let _ = reqwest::Client::builder()
         .no_proxy()
         .timeout(Duration::from_secs(10))
@@ -359,7 +359,7 @@ impl Desk {
 
     /// The same, or the keyring's error: an item deleted while it is being read is reported as an
     /// error by the Secret Service.
-    fn try_keyring_token(&self) -> Result<Option<String>, my_mail_auth::CredentialStoreError> {
+    fn try_keyring_token(&self) -> Result<Option<String>, asya_mail_auth::CredentialStoreError> {
         let address = self.address.clone();
         self.runtime.block_on(async move {
             let connection = zbus::connection::Builder::address(address.as_str())
@@ -512,7 +512,7 @@ fn start(desk: &Desk, count: usize) -> (Core, Events, Vec<AccountSummary>) {
 fn add(core: &Core, events: &mut Events) -> AccountSummary {
     core.commands()
         .send(Command::StartSignIn {
-            attempt: my_mail_core::SignInAttempt::default(),
+            attempt: asya_mail_core::SignInAttempt::default(),
             target: SignInTarget::Ours,
             window: ParentWindow::x11(0x1234),
         })
@@ -606,9 +606,9 @@ fn quitting_in_the_undo_window_finishes_the_removal() {
 #[test]
 fn crash_child() {
     let (Ok(mail), Ok(bus), Ok(platform)) = (
-        std::env::var("MY_MAIL_CORE_CRASH_MAIL"),
-        std::env::var("MY_MAIL_CORE_CRASH_BUS"),
-        std::env::var("MY_MAIL_CORE_CRASH_PLATFORM"),
+        std::env::var("ASYA_MAIL_CORE_CRASH_MAIL"),
+        std::env::var("ASYA_MAIL_CORE_CRASH_BUS"),
+        std::env::var("ASYA_MAIL_CORE_CRASH_PLATFORM"),
     ) else {
         return;
     };
@@ -628,9 +628,9 @@ fn a_crash_in_the_undo_window_is_finished_at_the_next_start() {
     let desk = Desk::new("crash", true, true);
     let status = Process::new(std::env::current_exe().unwrap())
         .args(["--exact", "crash_child", "--nocapture", "--test-threads=1"])
-        .env("MY_MAIL_CORE_CRASH_MAIL", desk.mail())
-        .env("MY_MAIL_CORE_CRASH_BUS", &desk.address)
-        .env("MY_MAIL_CORE_CRASH_PLATFORM", desk.platform.uri())
+        .env("ASYA_MAIL_CORE_CRASH_MAIL", desk.mail())
+        .env("ASYA_MAIL_CORE_CRASH_BUS", &desk.address)
+        .env("ASYA_MAIL_CORE_CRASH_PLATFORM", desk.platform.uri())
         .stdout(Stdio::null())
         .status()
         .unwrap();
@@ -652,7 +652,7 @@ fn a_browser_that_does_not_open_offers_the_link_and_tries_again() {
     let (core, mut events, _) = start(&desk, 0);
     core.commands()
         .send(Command::StartSignIn {
-            attempt: my_mail_core::SignInAttempt::default(),
+            attempt: asya_mail_core::SignInAttempt::default(),
             target: SignInTarget::Ours,
             window: ParentWindow::none(),
         })
@@ -694,7 +694,7 @@ fn without_aportal_the_link_is_offered() {
     let (core, mut events, _) = start(&desk, 0);
     core.commands()
         .send(Command::StartSignIn {
-            attempt: my_mail_core::SignInAttempt::default(),
+            attempt: asya_mail_core::SignInAttempt::default(),
             target: SignInTarget::Ours,
             window: ParentWindow::none(),
         })
@@ -705,7 +705,7 @@ fn without_aportal_the_link_is_offered() {
     assert_eq!(state(&mut events), SignInState::BrowserNotOpened { url });
     core.commands()
         .send(Command::CancelSignIn {
-            attempt: my_mail_core::SignInAttempt::default(),
+            attempt: asya_mail_core::SignInAttempt::default(),
         })
         .unwrap();
     assert_eq!(state(&mut events), SignInState::Idle);
@@ -718,7 +718,7 @@ fn without_a_keyring_nothing_is_added() {
     let (core, mut events, _) = start(&desk, 0);
     core.commands()
         .send(Command::StartSignIn {
-            attempt: my_mail_core::SignInAttempt::default(),
+            attempt: asya_mail_core::SignInAttempt::default(),
             target: SignInTarget::Ours,
             window: ParentWindow::none(),
         })
@@ -785,11 +785,11 @@ fn a_sign_in_offline_starts_again_when_the_network_monitor_says_the_network_is_b
     .unwrap();
     assert_eq!(next(&mut events), status(Phase::Ready, 0));
     assert_eq!(next(&mut events), Event::Accounts(Vec::new()));
-    // Before the first answer my-mail can't promise to try again.
+    // Before the first answer Asya Mail can't promise to try again.
     desk.network_is_known();
     core.commands()
         .send(Command::StartSignIn {
-            attempt: my_mail_core::SignInAttempt::default(),
+            attempt: asya_mail_core::SignInAttempt::default(),
             target: SignInTarget::Ours,
             window: ParentWindow::none(),
         })
@@ -891,7 +891,7 @@ impl MailDesk {
     /// Adds the account and waits until its mail is in.
     fn add(core: &Core, events: &mut Events) -> AccountSummary {
         let start = Command::StartSignIn {
-            attempt: my_mail_core::SignInAttempt::default(),
+            attempt: asya_mail_core::SignInAttempt::default(),
             target: SignInTarget::Ours,
             window: ParentWindow::none(),
         };
@@ -968,7 +968,7 @@ fn mail_comes_with_the_account_and_goes_on_after_a_new_sign_in() {
         matches!(event, Event::Accounts(list) if list[0].needs_sign_in).then_some(())
     });
     let again = Command::SignInAgain {
-        attempt: my_mail_core::SignInAttempt::default(),
+        attempt: asya_mail_core::SignInAttempt::default(),
         account: account.id,
         window: ParentWindow::none(),
     };

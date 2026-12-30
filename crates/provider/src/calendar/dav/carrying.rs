@@ -7,8 +7,8 @@
 //! people only the difference goes in: who joins, who leaves, and who is needed now or not any more. The second time there is nothing left to
 //! do. The rule itself is [`EventWish::carried`] and [`carried_kind`], by which it is also shown while it waits.
 
-use my_mail_ical::{Address, Attendee, Event, Series};
-use my_mail_model::{EventWish, Invitee, Reminder, StillSays, carried_kind};
+use asya_mail_ical::{Address, Attendee, Event, Series};
+use asya_mail_model::{EventWish, Invitee, Reminder, StillSays, carried_kind};
 
 use super::{Writer, reminder};
 use crate::calendar::error::Refusal;

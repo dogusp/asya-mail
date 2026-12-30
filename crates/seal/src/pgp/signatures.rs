@@ -23,7 +23,7 @@ impl Signatures {
     /// back is refused, whatever it may be used for here.
     ///
     /// # Errors
-    /// Any [`Refused`]; [`Refused::Unsupported`] if there is none of a version that my-mail knows.
+    /// Any [`Refused`]; [`Refused::Unsupported`] if there is none of a version that Asya Mail knows.
     pub fn read(text: &[u8]) -> Result<Self, Refused> {
         if text.len() > TEXT {
             return Err(Refused::TooLarge);
@@ -66,7 +66,7 @@ impl Signatures {
         }
     }
 
-    /// All of them that my-mail knows, one packet after the other.
+    /// All of them that Asya Mail knows, one packet after the other.
     #[must_use]
     pub fn packets(&self) -> &[u8] {
         &self.packets

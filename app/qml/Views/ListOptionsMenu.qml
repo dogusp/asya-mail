@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The menu of the list's Sort and view button (DESIGN §3.1): what the list is sorted by and which
 // way, conversations, density and previews. Each group marks what is on; the core keeps it.

@@ -11,7 +11,7 @@
 
 use std::time::{Duration, SystemTime};
 
-use my_mail_web::{Jitter, RetryPolicy};
+use asya_mail_web::{Jitter, RetryPolicy};
 use reqwest::StatusCode;
 use reqwest::header::{HeaderMap, RETRY_AFTER};
 
@@ -52,7 +52,7 @@ const MAX_RETRY_AFTER: Duration = Duration::from_hours(24);
 /// The `Retry-After` header: a number of seconds or an HTTP date.
 pub(crate) fn retry_after(headers: &HeaderMap, now: SystemTime) -> Option<Duration> {
     let value = headers.get(RETRY_AFTER)?.to_str().ok()?;
-    my_mail_web::retry_after(value, now, MAX_RETRY_AFTER)
+    asya_mail_web::retry_after(value, now, MAX_RETRY_AFTER)
 }
 
 /// A random fraction between 0.5 and 1.

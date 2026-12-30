@@ -7,7 +7,7 @@
 //!   1,000 results." What is beyond is not to be had, also not page by page.
 //! - "If you do a search on messages […] the results are sorted by date and time that the messages
 //!   were sent"; `$search` cannot be combined with `$filter` or `$orderby` on messages.
-//! - The value is a KQL expression in double quotes. It is written by the caller (my-mail-search's
+//! - The value is a KQL expression in double quotes. It is written by the caller (asya-mail-search's
 //!   `Kql`), which knows what was asked for; here it is only encoded for the address.
 
 use std::collections::HashSet;

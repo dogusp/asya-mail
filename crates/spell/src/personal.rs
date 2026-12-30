@@ -1,4 +1,4 @@
-//! The words the user added, and those to pass over until my-mail is closed.
+//! The words the user added, and those to pass over until Asya Mail is closed.
 
 use std::collections::HashSet;
 use std::fs::{self, File};
@@ -6,7 +6,7 @@ use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{PoisonError, RwLock};
 
-use my_mail_system::replace;
+use asya_mail_system::replace;
 use tempfile::NamedTempFile;
 
 use crate::text::plain;
@@ -39,7 +39,7 @@ struct Lists {
 }
 
 impl PersonalWords {
-    /// Words that are kept in `file`; with none, they last until my-mail is closed. A file that is
+    /// Words that are kept in `file`; with none, they last until Asya Mail is closed. A file that is
     /// not there yet is empty.
     #[must_use]
     pub fn new(file: Option<PathBuf>) -> Self {
@@ -78,7 +78,7 @@ impl PersonalWords {
         lists.added_as(word)
     }
 
-    /// Passes over a word until my-mail is closed.
+    /// Passes over a word until Asya Mail is closed.
     pub fn ignore(&self, word: &str) {
         self.change(|lists| lists.ignored.insert(plain(word).into_owned()));
     }
@@ -87,7 +87,7 @@ impl PersonalWords {
     ///
     /// # Errors
     ///
-    /// When it cannot be kept. It is right until my-mail is closed all the same.
+    /// When it cannot be kept. It is right until Asya Mail is closed all the same.
     pub fn add(&self, word: &str) -> Result<(), WordsError> {
         let word = plain(word).into_owned();
         self.change(|lists| lists.added.insert(word.clone()));
@@ -217,7 +217,7 @@ mod tests {
         assert!(!again.know("kubernetes"), "a name has its capital");
         assert_eq!(again.added("Standup").as_deref(), Some("standup"));
 
-        // Added by hand while my-mail runs.
+        // Added by hand while Asya Mail runs.
         fs::write(&file, "\u{20}s\u{327}ey \n\nstandup\n").unwrap();
         again.remove("standup").unwrap();
         assert_eq!(fs::read_to_string(&file).unwrap(), "şey\n");

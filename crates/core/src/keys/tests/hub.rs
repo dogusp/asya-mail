@@ -5,9 +5,9 @@ use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use my_mail_auth::Ask;
-use my_mail_model::{AccountId, DraftId};
-use my_mail_store::StoreError;
+use asya_mail_auth::Ask;
+use asya_mail_model::{AccountId, DraftId};
+use asya_mail_store::StoreError;
 use tokio::sync::{mpsc, oneshot};
 use tokio::task::JoinHandle;
 
@@ -546,7 +546,7 @@ async fn a_key_that_ends_is_renewed_and_a_certificate_is_told_of() {
     let certificate = world.all().await;
     let certificate = certificate
         .iter()
-        .find(|one| one.key.kind() == my_mail_store::KeyKind::Smime)
+        .find(|one| one.key.kind() == asya_mail_store::KeyKind::Smime)
         .unwrap()
         .id;
     let mut hub = Running::start(&world);
@@ -997,7 +997,7 @@ async fn the_page_of_people_goes_through_the_hub() {
     hub.stop().await;
 }
 
-/// While my-mail is closed, something writes zeros over a part of the file with the keys, as after a file system was repaired.
+/// While Asya Mail is closed, something writes zeros over a part of the file with the keys, as after a file system was repaired.
 async fn damaged(world: &mut World) {
     let damage = |folder: &std::path::Path| {
         let file = folder.join("keys").join("keys.db");
@@ -1051,7 +1051,7 @@ async fn a_key_that_drafts_need_is_not_removed() {
     assert_eq!(hub.done().await, KeysDone::Removed(key));
     assert_eq!(
         world.keys.store.own_keys().await.unwrap(),
-        [] as [my_mail_store::OwnKey; 0]
+        [] as [asya_mail_store::OwnKey; 0]
     );
     let heard = std::mem::take(&mut hub.drafts.lock().unwrap().heard);
     let stayed = [Some(key), None].repeat(6);
@@ -1098,7 +1098,7 @@ async fn how_many_messages_need_a_key_is_counted_for_each() {
 #[tokio::test]
 async fn the_mail_says_how_many_messages_a_key_opened() {
     let folder = tempfile::tempdir().unwrap();
-    let store = my_mail_store::Store::open(folder.path().join("data"))
+    let store = asya_mail_store::Store::open(folder.path().join("data"))
         .await
         .unwrap();
     assert_eq!(store.count_opened_with(vec![7; 20]).await.unwrap(), 0);
@@ -1163,7 +1163,7 @@ async fn a_key_goes_with_the_drafts_the_user_agreed_to_lose() {
         assert_eq!(hub.done().await, KeysDone::Removed(key), "{lost:?}");
         assert_eq!(
             world.keys.store.own_keys().await.unwrap(),
-            [] as [my_mail_store::OwnKey; 0]
+            [] as [asya_mail_store::OwnKey; 0]
         );
         let heard = std::mem::take(&mut hub.drafts.lock().unwrap().heard);
         assert_eq!(heard, [Some(key)], "nobody is told that it stays");

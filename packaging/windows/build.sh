@@ -4,7 +4,7 @@
 #   packaging/windows/build.sh [--test-build] <folder>
 #
 # <folder> must not exist. It receives asya-mail-<version>-x86_64-setup.exe with its SHA256SUMS, and with --test-build also
-# tests/: the test build of my-mail and the tests that packaging/windows/test.sh runs where it is installed.
+# tests/: the test build of Asya Mail and the tests that packaging/windows/test.sh runs where it is installed.
 #
 #   QT, QMAKE                     Qt with Qt WebEngine, and its qmake.exe (.github/ports/qt.txt)
 #   OPENSSL_DIR, OPENSSL_STATIC   our own OpenSSL (packaging/openssl)
@@ -44,7 +44,7 @@ echo "== licences"
 # This and a trial of the installer come first: they take a minute, and the rest half an hour.
 licences=$bundle/licences
 mkdir -p "$licences/qt"
-cp LICENSE "$licences/my-mail.txt"
+cp LICENSE "$licences/asya-mail.txt"
 cp app/resources/fonts/LICENCE.txt "$licences/Ubuntu-Sans.txt"
 cp packaging/bundle/licences/ICU.txt "$licences/ICU.txt"
 cp "$openssl/LICENSE.txt" "$licences/OpenSSL.txt"
@@ -56,12 +56,20 @@ done
 
 "$here/installer.sh" try "$work/installer"
 
-echo "== my-mail.exe's icon and version"
+echo "== asya-mail.exe's icon and version"
 "$python" packaging/icons.py --check
 kits=("$programs/Windows Kits/10/bin/"10.*/x64/rc.exe)
 rc=${kits[${#kits[@]} - 1]}
 printf '#define VERSION_NUMBERS %s\n#define VERSION_TEXT "%s"\n' "${VERSION//./,},0" "$VERSION" > "$work/version.h"
-(cd "$here" && "$rc" /nologo "/i$(windows "$work")" "/fo$(windows "$work/my-mail.res")" my-mail.rc)
+(cd "$here" && "$rc" /nologo "/i$(windows "$work")" "/fo$(windows "$work/asya-mail.res")" asya-mail.rc)
+
+# Without this statement in its manifest Windows tells a program that it is version 8, and Qt WebEngine ends it.
+says_its_windows() {
+  grep -aq 'supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"' "$1" || {
+    echo "error: $1 doesn't say which Windows it knows" >&2
+    exit 1
+  }
+}
 
 echo "== the programs"
 # No path of this machine in them, and no time.
@@ -70,15 +78,18 @@ export RUSTFLAGS
 CARGO_TARGET_DIR=$(windows "$root/target")
 export CARGO_TARGET_DIR
 built=$root/target/release
-cargo rustc --release --locked -p my-mail --bin my-mail -- \
-  -C "link-arg=$(windows "$work/my-mail.res")" -C link-arg=/MANIFEST:NO
+# app/build.rs links it into every asya-mail.exe, the one for the tests too.
+ASYA_MAIL_WINDOWS_RESOURCE=$(windows "$work/asya-mail.res")
+export ASYA_MAIL_WINDOWS_RESOURCE
+cargo build --release --locked -p asya-mail --bin asya-mail
+says_its_windows "$built/asya-mail.exe"
 # The two that are locked in may read nothing of the folder they are installed in, so Microsoft's libraries that lie there are not
 # there for them: they have the runtime inside. (A Windows with Visual C++'s runtime in its own folder, as GitHub's, hides it.)
-RUSTFLAGS="$RUSTFLAGS -C target-feature=+crt-static" cargo build --release --locked -p my-mail-pst-helper --bin my-mail-pst
+RUSTFLAGS="$RUSTFLAGS -C target-feature=+crt-static" cargo build --release --locked -p asya-mail-pst-helper --bin asya-mail-pst
 RUSTFLAGS="$RUSTFLAGS -C target-feature=+crt-static" \
-  cargo build --release --locked -p my-mail-seal-helper --features program --bin my-mail-seal
-cp "$built"/{my-mail,my-mail-pst,my-mail-seal}.exe "$bundle/"
-"$here/../check-release-binary.sh" "$bundle"/my-mail{,-pst,-seal}.exe
+  cargo build --release --locked -p asya-mail-seal-helper --features program --bin asya-mail-seal
+cp "$built"/{asya-mail,asya-mail-pst,asya-mail-seal}.exe "$bundle/"
+"$here/../check-release-binary.sh" "$bundle"/asya-mail{,-pst,-seal}.exe
 
 echo "== Qt"
 "$qt/bin/windeployqt.exe" --release --no-patchqt --no-translations --no-compiler-runtime \
@@ -86,7 +97,7 @@ echo "== Qt"
   --skip-plugin-types generic,qmltooling,sqldrivers,styles,tls \
   --qmldir "$(windows "$root/app/qml")" --plugindir "$(windows "$bundle/plugins")" \
   --qml-deploy-dir "$(windows "$bundle/qml")" --translationdir "$(windows "$bundle/translations")" \
-  "$(windows "$bundle/my-mail.exe")"
+  "$(windows "$bundle/asya-mail.exe")"
 cp "$here/qt.conf" "$bundle/"
 
 echo "== Microsoft's libraries"
@@ -97,7 +108,7 @@ studio=$("$programs/Microsoft Visual Studio/Installer/vswhere.exe" -latest -prod
 runtimes=("$(cygpath -u "$studio")"/VC/Redist/MSVC/14.*/x64/Microsoft.VC*.CRT)
 cp "${runtimes[${#runtimes[@]} - 1]}"/*.dll "$bundle/"
 
-cp "$here/my-mail.png" "$bundle/"
+cp "$here/asya-mail.png" "$bundle/"
 
 # A part that is missing gives no error before it is needed.
 missing=0
@@ -119,11 +130,12 @@ if ((tests)); then
   CARGO_TARGET_DIR=$(windows "$root/target/package-tests")
   built=$root/target/package-tests/release
   mkdir -p "$out/tests"
-  cargo test --release --locked -p my-mail --no-run --test tour --message-format=json > "$work/tests.json"
+  cargo test --release --locked -p asya-mail --no-run --test tour --message-format=json > "$work/tests.json"
   tour=$("$python" "$(windows "$here/../tests/executable.py")" tour < "$work/tests.json" | tr -d '\r')
   cp "$(cygpath -u "$tour")" "$out/tests/tour.exe"
-  cp "$built/my-mail.exe" "$out/tests/my-mail.exe"
-  cargo build --release --locked -p my-mail-pst-helper --example pst_installed
-  cargo build --release --locked -p my-mail-seal --example seal_installed
+  says_its_windows "$built/asya-mail.exe"
+  cp "$built/asya-mail.exe" "$out/tests/asya-mail.exe"
+  cargo build --release --locked -p asya-mail-pst-helper --example pst_installed
+  cargo build --release --locked -p asya-mail-seal --example seal_installed
   cp "$built"/examples/{pst,seal}_installed.exe "$out/tests/"
 fi

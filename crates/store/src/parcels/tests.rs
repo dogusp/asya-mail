@@ -1,4 +1,4 @@
-use my_mail_model::NewAccount;
+use asya_mail_model::NewAccount;
 use tempfile::TempDir;
 
 use super::*;
@@ -38,13 +38,13 @@ impl Bench {
         let root = tempfile::tempdir().unwrap();
         let store = Store::open(root.path().join("data")).await.unwrap();
         let new = NewAccount::microsoft(
-            my_mail_model::IdentityKey {
+            asya_mail_model::IdentityKey {
                 tenant_id: "11111111-2222-4333-8444-555555555555".parse().unwrap(),
-                object_id: my_mail_model::ObjectId::from_bytes([1; 16]).unwrap(),
+                object_id: asya_mail_model::ObjectId::from_bytes([1; 16]).unwrap(),
             },
             "me@example.com".parse().unwrap(),
-            my_mail_model::DisplayName::new("Me"),
-            my_mail_model::AppRegistration::MyMail,
+            asya_mail_model::DisplayName::new("Me"),
+            asya_mail_model::AppRegistration::AsyaMail,
         );
         let account = store.add_account(new).await.unwrap().id;
         let draft = Self::draft_of(&store, account, "k").await;
@@ -382,7 +382,7 @@ async fn nothing_is_sealed_that_is_not_agreed_to() {
 async fn the_files_are_part_of_what_is_agreed_to() {
     let bench = Bench::new().await;
     let file = NewDraftFile {
-        name: my_mail_model::SafeFileName::new("a.txt"),
+        name: asya_mail_model::SafeFileName::new("a.txt"),
         media_type: String::new(),
         size: 4,
         content_id: None,
@@ -611,7 +611,7 @@ async fn a_mail_that_may_be_out_becomes_a_draft_only_on_purpose() {
     assert!(bench.seal(&["two"]).await);
 }
 
-/// A mark is still under way when my-mail stops waiting for it: settling comes after it all the same.
+/// A mark is still under way when Asya Mail stops waiting for it: settling comes after it all the same.
 #[tokio::test]
 async fn settling_comes_after_a_mark_nobody_waits_for() {
     let bench = Bench::new().await;
@@ -997,7 +997,7 @@ impl Bench {
         behind.into_iter().map(|one| one.remote).collect()
     }
 
-    /// More than that, and my-mail starts again.
+    /// More than that, and Asya Mail starts again.
     async fn a_day_passes(&self) {
         let sql = "UPDATE parcels SET done_at = 1 WHERE done_at IS NOT NULL";
         let write = move |connection: &mut _, path: &_| Db::new(connection, path).run(sql, []);

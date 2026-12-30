@@ -1,4 +1,4 @@
-//! The core of my-mail: the facade the interface talks to.
+//! The core of asya-mail: the facade the interface talks to.
 //!
 //! The interface (the `cxx-qt` bridge in `app/`) never calls into the core's parts directly. It
 //! starts a [`Core`], sends it [`Command`]s through a [`CommandSender`] and receives [`Event`]s
@@ -6,14 +6,14 @@
 //! threads and never on the interface's thread (`docs/ARCHITECTURE.md`, §4).
 //!
 //! ```
-//! use my_mail_core::{Command, Core, CoreConfig, Event};
+//! use asya_mail_core::{Command, Core, CoreConfig, Event};
 //!
 //! let (core, mut events) = Core::start(CoreConfig::default())?;
 //! core.commands().send(Command::QueryStatus)?;
 //! // The first event is always the status the core started with.
 //! assert!(matches!(events.blocking_recv(), Some(Event::Status(_))));
 //! core.shutdown()?;
-//! # Ok::<(), my_mail_core::CoreError>(())
+//! # Ok::<(), asya_mail_core::CoreError>(())
 //! ```
 //!
 //! Accounts are added by signing in through the browser, signed in again, ordered and removed
@@ -107,6 +107,10 @@ pub use appearance::{
     Appearance, AppearanceReader, AppearanceSource, ColorScheme, Contrast, ContrastTheme, Look,
     Motion, SystemAppearance,
 };
+pub use asya_mail_discover::{
+    AddressProblem, Help, Problem as ServerProblem, Provider, SignIn as ServerSignIn,
+    Step as HelpStep, Way,
+};
 pub use chooser::{Chosen, FileChoice};
 pub use command::{Command, CommandSender};
 pub use error::CoreError;
@@ -133,10 +137,6 @@ pub use mail::{
     AccountFolders, AccountSync, ConversationAnswer, FavouriteFolder, Favourites, FolderRow,
     ListChange, ListClosed, ListId, ListState, ListUpdate, MailCommand, MailConfig, MailEvent,
     WindowAnswer, WindowProblem,
-};
-pub use my_mail_discover::{
-    AddressProblem, Help, Problem as ServerProblem, Provider, SignIn as ServerSignIn,
-    Step as HelpStep, Way,
 };
 pub use notify::{Activation, NotifyCommand, NotifyEvent};
 pub use reading::{
@@ -174,17 +174,13 @@ pub use settings::{
 pub use status::{Phase, Status};
 pub use storage::{StorageCommand, StorageEvent};
 
-/// The types the commands and events carry, and what configures sign-in and the sync, from the
-/// crates that define them, so the interface needs no other dependency.
-pub use jiff::tz::TimeZone;
-pub use label_tree::{NestedLabel, nest};
-pub use my_mail_auth::{AuthConfig, IdentityPlatform, OUR_CLIENT_ID, RetryPolicy};
+pub use asya_mail_auth::{AuthConfig, IdentityPlatform, OUR_CLIENT_ID, RetryPolicy};
 #[cfg(windows)]
-pub use my_mail_auth::{WhichSecrets, remove_all_secrets};
-pub use my_mail_compose::{MailLink, Recipient};
-pub use my_mail_graph::{GraphConfig, GraphEndpoint};
-pub use my_mail_import::Means as LabelMeans;
-pub use my_mail_model::{
+pub use asya_mail_auth::{WhichSecrets, remove_all_secrets};
+pub use asya_mail_compose::{MailLink, Recipient};
+pub use asya_mail_graph::{GraphConfig, GraphEndpoint};
+pub use asya_mail_import::Means as LabelMeans;
+pub use asya_mail_model::{
     AccountId, AccountKind, ActionKind, CalendarId, Capabilities, CategoryColour, CategoryName,
     ClaimedAddress, Classification, ConversationId, ConversationKey, ConversationSummary,
     CountShown, Day, DisplayName, EmailAddress, Encryption, FailureReason, FlagChange, FlagDates,
@@ -193,35 +189,39 @@ pub use my_mail_model::{
     OccurrenceTime, SafeFileName, SentCopy, ServerId, SortBy, StepId, Subject, Tags, Timestamp,
     address_key, is_bidi_control,
 };
-pub use my_mail_model::{
+pub use asya_mail_model::{
     LabelId, Rule, RuleAction, RuleFolder, RuleId, RuleLine, RuleLock, RuleMailKind, RulePerson,
     RulePrivacy, RuleTest, RuleToMe,
 };
-pub use my_mail_pictures::Picture;
-pub use my_mail_provider::{RuleObstacle, RulesAt};
-pub use my_mail_sanitize::{Link, RemoteContent, Sanitized};
-pub use my_mail_search::{DateOrder, Field as SearchField, Snippet, Weekday};
-/// Its name in my-mail's folder.
-pub use my_mail_store::DATABASE_FILE_NAME;
-pub use my_mail_store::RuleProblem;
-pub use my_mail_store::SentCopies;
-pub use my_mail_store::{
+pub use asya_mail_pictures::Picture;
+pub use asya_mail_provider::{RuleObstacle, RulesAt};
+pub use asya_mail_sanitize::{Link, RemoteContent, Sanitized};
+pub use asya_mail_search::{DateOrder, Field as SearchField, Snippet, Weekday};
+/// Its name in Asya Mail's folder.
+pub use asya_mail_store::DATABASE_FILE_NAME;
+pub use asya_mail_store::RuleProblem;
+pub use asya_mail_store::SentCopies;
+pub use asya_mail_store::{
     CalendarAnswer, CalendarTime, ConversationRow, ConversationWindow, ExportId, ExportKind,
     ExportShelfState, ExportState, FavouriteCounts, FileText, HistoryStep, ImportId, ImportKind,
     ImportResult, ImportState, InvitationAnswer, ListRow, LongWait, Losses, MAX_WINDOW, PaneRow,
     RowKey, StoreError, Window, WindowStart, default_data_directory, has_our_database,
     mark_our_database,
 };
-pub use my_mail_store::{
+pub use asya_mail_store::{
     FolderOfResults, FoundMessage, FoundPerson, MAX_FOUND, MAX_RECENT, SearchOrder,
 };
-pub use my_mail_sync::{Activity, Backoff, FirstLoad, ProblemKind, SyncConfig, SyncStatus};
+pub use asya_mail_sync::{Activity, Backoff, FirstLoad, ProblemKind, SyncConfig, SyncStatus};
+/// The types the commands and events carry, and what configures sign-in and the sync, from the
+/// crates that define them, so the interface needs no other dependency.
+pub use jiff::tz::TimeZone;
+pub use label_tree::{NestedLabel, nest};
 pub use words::{
     CATEGORY_COLOURS, category_colour, category_colour_id, drag_text, drop_text, message_count,
     question_words,
 };
 
-/// The version of my-mail, shared by every crate of the workspace.
+/// The version of Asya Mail, shared by every crate of the workspace.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Where the project lives: its source, its issues, its releases.
@@ -230,6 +230,6 @@ pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 /// The product's name as the user sees it.
 pub const APP_NAME: &str = "Asya Mail";
 
-/// The name inside: of the program's file, its folders and its packages' parts. It stayed when my-mail became Asya Mail (1.1.0),
-/// so that nobody's mail, settings or sign-ins are left behind.
-pub const PROGRAM: &str = "my-mail";
+/// The name inside: of the program's file, its folders and its packages' parts. Changing it leaves mail, settings and sign-ins
+/// behind under the old one; it was `my-mail` until 1.2.2.
+pub const PROGRAM: &str = "asya-mail";

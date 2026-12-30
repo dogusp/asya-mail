@@ -1,10 +1,10 @@
 //! How it stands with the calendars in the status bar. Everything goes in as the object takes it, through `News::of`.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarRights, CalendarsStatus, Deed, ItemChangeId, ListedCalendar, Look, Offers, Room, Shape,
     ShownView, ToldGuests, WaitingChange, WhyNot,
 };
-use my_mail_core::{AccountSummary, Activity, Event};
+use asya_mail_core::{AccountSummary, Activity, Event};
 
 use super::super::calendar_rows::tests::{row, shown, timed, week};
 use super::super::mail_data::tests::{activity, sync};
@@ -236,7 +236,7 @@ fn the_most_pressing_is_said_and_the_calendar_before_the_mail() {
     assert_eq!(run.said().1, "Personal needs you to sign in again");
     // The mail of one can't be saved, and the calendar of the other isn't allowed: nothing can be done about that here.
     let problem = Activity::Problem {
-        kind: my_mail_core::ProblemKind::Storage,
+        kind: asya_mail_core::ProblemKind::Storage,
         details: String::new(),
         retry_at: None,
     };

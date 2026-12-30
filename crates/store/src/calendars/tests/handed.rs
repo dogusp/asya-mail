@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_model::{
+use asya_mail_model::{
     EventNews, EventOutcome, EventRecord, EventSaved, EventWork, ItemChangeId, Kept, MoveCall,
     MoveOutcome, Telling, Told,
 };
@@ -29,7 +29,7 @@ fn saved(news: Vec<EventNews>) -> ItemOutcome {
     }))
 }
 
-async fn lunch() -> (World, my_mail_model::EventId) {
+async fn lunch() -> (World, asya_mail_model::EventId) {
     let world = World::new(Kind::Apart).await;
     put(&world, page(vec![said("lunch", Some("1"), |_| {})], "1")).await;
     let event = shown(&world, "lunch").await.event;

@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use my_mail_store::{Searched, StoreError};
+use asya_mail_store::{Searched, StoreError};
 use tokio::time::Instant;
 
 use super::Hub;
@@ -21,7 +21,7 @@ pub(super) const INDEX_REST: Duration = Duration::from_secs(1);
 pub(super) struct Finding {
     asked: Option<(u64, EventSearch)>,
     /// What the store found.
-    stored: Option<my_mail_store::EventsFound>,
+    stored: Option<asya_mail_store::EventsFound>,
     told: Option<EventsFound>,
     /// Not every event is in the index yet: it is looked again then.
     again_at: Option<Instant>,

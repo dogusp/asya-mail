@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The writing windows (ARCHITECTURE §9.7): one for each row of the core's
 // `Compose`. (Rows come and go one by one, so a window that opens never touches the others.)

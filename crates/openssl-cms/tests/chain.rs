@@ -4,8 +4,8 @@
 #[path = "common/authority.rs"]
 mod authority;
 
+use asya_mail_openssl_cms::{Back, Certificate, Chain, End, Question, Taken, Use, Why, judge};
 use authority::{Authority, DAY, Wish, now, time};
-use my_mail_openssl_cms::{Back, Certificate, Chain, End, Question, Taken, Use, Why, judge};
 use openssl::hash::MessageDigest;
 use openssl::pkey::PKey;
 use openssl::rsa::Rsa;

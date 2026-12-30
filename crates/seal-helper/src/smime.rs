@@ -1,18 +1,18 @@
-//! S/MIME: from the questions of my-mail to `my-mail-openssl-cms`, and back.
+//! S/MIME: from the questions of Asya Mail to `asya-mail-openssl-cms`, and back.
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use my_mail_cms_envelope::{Cipher, ContentHeader, Digest, KeyHeader};
-use my_mail_confine::Secret;
-use my_mail_openssl_cms::{
+use asya_mail_cms_envelope::{Cipher, ContentHeader, Digest, KeyHeader};
+use asya_mail_confine::Secret;
+use asya_mail_openssl_cms::{
     self as cms, Certificate, Content, End, Error, KeyFile, Link, PrivateKey, Question, Recipient,
     State, Taken, Ticket, Use,
 };
-use my_mail_seal::facts::{
+use asya_mail_seal::facts::{
     Chain, ChainFacts, KeyKind, Place, SmimeSignature, SmimeState, Validity, WhyWithdrawn,
     Withdrawal, Withdrawn,
 };
-use my_mail_seal::protocol::{
+use asya_mail_seal::protocol::{
     Answer, Certificates, LeftOut, Locked, SMIME_TICKET, SmimeOwn, SmimeReader, Unfit, Why,
 };
 

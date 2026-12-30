@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use my_mail_net::{Host, ServerText};
+use asya_mail_net::{Host, ServerText};
 
 /// Why the network did not do its part. Trying again later can help.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -41,7 +41,7 @@ pub enum Certificate {
     Other,
 }
 
-/// A server that a confirmed one sent my-mail to, and that nobody confirmed. It has seen nothing.
+/// A server that a confirmed one sent Asya Mail to, and that nobody confirmed. It has seen nothing.
 ///
 /// Once the user agreed: [`Service::allowing`](crate::Service::allowing).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -71,7 +71,7 @@ pub enum BadAnswer {
     /// It is no XML, or not whole.
     #[error("it is not well-formed")]
     Malformed,
-    /// It is larger than anything my-mail reads.
+    /// It is larger than anything Asya Mail reads.
     #[error("it is too large")]
     TooLarge,
     /// It is something else than what was asked for, a web page for instance.
@@ -102,7 +102,7 @@ pub enum DavError {
     #[error(transparent)]
     Certificate(#[from] Certificate),
 
-    /// The server sends my-mail to one that nobody confirmed. Nothing was sent there.
+    /// The server sends Asya Mail to one that nobody confirmed. Nothing was sent there.
     #[error("the server points to another server")]
     OtherHost(OtherHost),
 
@@ -111,7 +111,7 @@ pub enum DavError {
     #[error("the sign-in was refused")]
     SignInRefused,
 
-    /// The server takes no password, or only in a way my-mail doesn't know.
+    /// The server takes no password, or only in a way Asya Mail doesn't know.
     #[error("the server offers no way to sign in that can be used")]
     NoWayToSignIn,
 

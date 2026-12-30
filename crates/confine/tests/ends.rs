@@ -1,4 +1,4 @@
-//! Every way a helper can end, and that none leaves my-mail waiting or a process behind.
+//! Every way a helper can end, and that none leaves Asya Mail waiting or a process behind.
 #![cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 #![allow(clippy::unwrap_used, clippy::panic, clippy::expect_used)] // In what the tests call, too.
 
@@ -7,13 +7,13 @@ mod common;
 use std::fmt::Write as _;
 use std::time::Duration;
 
+#[cfg(target_os = "linux")]
+use asya_mail_confine::Files;
+use asya_mail_confine::{Died, Error, Helper, Lie, Limits, Place, Program, Step};
 use common::{
     APP, Do, End, LIAR, PRISONER, Say, all, ask, file, gone, kill, limits, number, over, prisoner,
     prisoner_with, within,
 };
-#[cfg(target_os = "linux")]
-use my_mail_confine::Files;
-use my_mail_confine::{Died, Error, Helper, Lie, Limits, Place, Program, Step};
 use tokio::io::{AsyncReadExt, empty, repeat};
 
 #[test]
@@ -231,7 +231,7 @@ fn a_runtime_that_ends_takes_its_helpers_along() {
     });
 }
 
-/// What happens to a helper at work when my-mail itself is gone.
+/// What happens to a helper at work when Asya Mail itself is gone.
 #[test]
 #[cfg(unix)]
 fn it_does_not_outlive_us() {
@@ -247,7 +247,7 @@ fn it_does_not_outlive_us() {
                 .spawn()
                 .unwrap();
             let mut input = child.stdin.take().unwrap();
-            let mut hello = b"my-mail\x01".to_vec();
+            let mut hello = b"asya-mail\x01".to_vec();
             let version = env!("CARGO_PKG_VERSION");
             hello.push(u8::try_from(version.len()).unwrap());
             hello.extend(version.as_bytes());
@@ -307,7 +307,7 @@ fn taken_over_it_does_not_outlive_us_either() {
     });
 }
 
-/// The same when my-mail goes on and only drops it, in the middle of work.
+/// The same when Asya Mail goes on and only drops it, in the middle of work.
 #[test]
 fn taken_over_it_is_ended_when_it_is_dropped() {
     within(20, || async {
@@ -338,7 +338,7 @@ fn it_does_not_depend_on_the_thread_that_started_it() {
     });
 }
 
-/// A copy of my-mail made by `fork` has only one of its threads.
+/// A copy of Asya Mail made by `fork` has only one of its threads.
 #[test]
 #[cfg(target_os = "linux")]
 fn a_forked_copy_of_us_can_start_helpers_too() {
@@ -389,14 +389,14 @@ fn processor_time_ends_by_itself() {
         let mut helper = prisoner_with(limits).await;
         let error = ask(&mut helper, &Do::Spin).await.unwrap_err();
         assert!(matches!(error, Error::ComputedTooLong), "{error:?}");
-        // What the system computes for it counts too. (On Windows my-mail does the counting.)
+        // What the system computes for it counts too. (On Windows Asya Mail does the counting.)
         let mut helper = prisoner_with(limits).await;
         let error = ask(&mut helper, &Do::SpinInSystem).await.unwrap_err();
         assert!(matches!(error, Error::ComputedTooLong), "{error:?}");
     });
 }
 
-/// One that catches the first signal gets the other two seconds later. (On macOS it is my-mail that ends it then.)
+/// One that catches the first signal gets the other two seconds later. (On macOS it is Asya Mail that ends it then.)
 #[test]
 #[cfg(unix)]
 fn processor_time_ends_for_one_that_does_not_want_to_hear_of_it() {
@@ -588,7 +588,7 @@ fn nonsense_is_called_nonsense() {
         let size = |error: &Error| matches!(error, Error::Nonsense(Lie::Size));
         let form = |error: &Error| matches!(error, Error::Nonsense(Lie::Form));
         for (script, right) in [
-            // Instead of being ready: text, a kind there is not, one of my-mail's own, an answer nobody asked for.
+            // Instead of being ready: text, a kind there is not, one of Asya Mail's own, an answer nobody asked for.
             first(&format!("w {}\nh", hex(b"Hello, world")), place),
             first("w 0000000000\nh", place),
             first("w 0100000000\nh", place),

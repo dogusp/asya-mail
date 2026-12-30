@@ -10,9 +10,9 @@ mod worker;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use my_mail_model::AccountId;
-use my_mail_store::Store;
-use my_mail_sync::Connectivity;
+use asya_mail_model::AccountId;
+use asya_mail_store::Store;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 
 use crate::accounts::tokens::Mailboxes;
@@ -114,7 +114,7 @@ pub(crate) type FreeSpace = fn(&Path) -> Option<u64>;
 
 /// The room on the disk of `directory` that this user can take.
 pub(crate) fn free_space(directory: &Path) -> Option<u64> {
-    my_mail_store::room(directory)
+    asya_mail_store::room(directory)
 }
 
 /// What the hub works with.

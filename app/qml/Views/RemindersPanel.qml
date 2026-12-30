@@ -2,9 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
-// The reminders that came while my-mail was closed, or that are left when many came at once (DESIGN §3.28), in one list at the lower left:
+// The reminders that came while Asya Mail was closed, or that are left when many came at once (DESIGN §3.28), in one list at the lower left:
 // a row for each with its calendar's shape, its title and when it is, "Join" where it is time, then "Show the day" and "Got it".
 // The core (`Reminders`) says what is in it and leaves out what is over. It takes the keyboard from nobody; `F6` and Tab come to it.
 FocusScope {

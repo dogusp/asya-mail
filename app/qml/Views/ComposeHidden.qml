@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // People in the Bcc of a message that is attached (DESIGN §3.2): what that means, who they are, and what is to become of them. The core
 // has the words (`Draft.hiddenBar`, ARCHITECTURE §9.7). Send moves the focus here when it stops because of them.

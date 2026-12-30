@@ -3,7 +3,7 @@
 //! stop the whole application for good then (ARCHITECTURE §7.2, `src/web_engine.rs`).
 //!
 //! Only some cards show it: NVIDIA's own driver within seconds, Mesa's never. So on a computer without
-//! one this test cannot fail for that reason. `MY_MAIL_MANY_VIEWS_GPU=1` runs it with the card, to see it
+//! one this test cannot fail for that reason. `ASYA_MAIL_MANY_VIEWS_GPU=1` runs it with the card, to see it
 //! freeze.
 //!
 //! Skipped without `kwin_wayland` or `dbus-run-session`.
@@ -21,13 +21,13 @@ use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::Duration;
 
-use my_mail::test_support::{TestMessage, run_mail_views, use_any_graphics_card};
-use my_mail_pictures::Fetcher;
+use asya_mail::test_support::{TestMessage, run_mail_views, use_any_graphics_card};
+use asya_mail_pictures::Fetcher;
 
 /// Set in the child.
-const CHILD: &str = "MY_MAIL_MANY_VIEWS_CHILD";
+const CHILD: &str = "ASYA_MAIL_MANY_VIEWS_CHILD";
 /// Draws with the graphics card, whatever its driver is.
-const WITH_GPU: &str = "MY_MAIL_MANY_VIEWS_GPU";
+const WITH_GPU: &str = "ASYA_MAIL_MANY_VIEWS_GPU";
 /// So many pages are shown in turn. With the card, NVIDIA's driver freezes long before.
 const ENOUGH: &str = "400";
 /// The interface says something every half second; this long without a word, it is frozen.
@@ -77,7 +77,7 @@ fn child() {
     let qml = include_str!("many_views.qml").replace("@ENOUGH@", ENOUGH);
     let run = run_mail_views(
         &qml,
-        "qrc:/my-mail-tests/many_views.qml",
+        "qrc:/asya-mail-tests/many_views.qml",
         messages,
         fetcher,
         false,
@@ -124,7 +124,7 @@ fn parent() {
     std::fs::write(&bus, BUS_CONFIG).unwrap();
     let socket = format!("mm-views-{}", std::process::id());
     // On the screen of whoever runs it, if they say which (`desk/mod.rs`).
-    let shown = std::env::var_os("MY_MAIL_SCREEN").map_or_else(
+    let shown = std::env::var_os("ASYA_MAIL_SCREEN").map_or_else(
         || vec!["--virtual".into()],
         |screen| vec!["--wayland-display".into(), screen],
     );
@@ -157,7 +157,7 @@ fn parent() {
     ] {
         command.env(name, &folder);
     }
-    for (name, value) in my_mail::web_engine_environment() {
+    for (name, value) in asya_mail::web_engine_environment() {
         match value {
             Some(value) => command.env(name, value),
             None => command.env_remove(name),

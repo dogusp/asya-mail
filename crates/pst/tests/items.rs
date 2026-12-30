@@ -5,6 +5,13 @@
 mod maker;
 mod support;
 
+use asya_mail_ical::{
+    Answer, AttendeeKind, Calendar, CalendarTime, CardDate, Class, Contact, Event, Label, Member,
+    PartialDate, Role, ShowAs, Status, Trigger, Window,
+};
+use asya_mail_pst::{
+    Damage, ItemKind, Limits, LossKind, MessageError, MessageId, Options, Pst, WrittenItem,
+};
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use maker::outlook::{
@@ -13,13 +20,6 @@ use maker::outlook::{
     with_names, wrapped, zone, zone_rule,
 };
 use maker::{Attachment, Coding, File, Folder, LAYOUTS, Layout, Message, Props, Val, props, text};
-use my_mail_ical::{
-    Answer, AttendeeKind, Calendar, CalendarTime, CardDate, Class, Contact, Event, Label, Member,
-    PartialDate, Role, ShowAs, Status, Trigger, Window,
-};
-use my_mail_pst::{
-    Damage, ItemKind, Limits, LossKind, MessageError, MessageId, Options, Pst, WrittenItem,
-};
 use proptest::prelude::*;
 use support::{Open, mail, open, recipient};
 
@@ -71,7 +71,7 @@ fn card(message: Message) -> (Contact, WrittenItem, String) {
 }
 
 fn losses(told: &WrittenItem) -> Vec<(LossKind, &str)> {
-    let of = |loss: &'_ my_mail_pst::Loss| loss.what;
+    let of = |loss: &'_ asya_mail_pst::Loss| loss.what;
     told.losses
         .iter()
         .map(|loss| (of(loss), loss.name.as_deref().unwrap_or_default()))
@@ -101,7 +101,7 @@ fn moments(calendar: &Calendar) -> Vec<String> {
     let expansion = calendar.series[0].expand(&window);
     assert!(!expansion.is_cut);
     let times = expansion.instances.iter().map(|instance| {
-        use my_mail_ical::InstanceTime::{AllDay, Timed};
+        use asya_mail_ical::InstanceTime::{AllDay, Timed};
         match instance.time {
             AllDay { first, until } => format!("{first} {until}"),
             Timed { start, end } => format!("{start} {end}"),
@@ -120,7 +120,7 @@ fn a_plain_appointment_in_every_layout() {
             text,
             "BEGIN:VCALENDAR\r\n\
              VERSION:2.0\r\n\
-             PRODID:-//my-mail//my-mail//EN\r\n\
+             PRODID:-//asya-mail//asya-mail//EN\r\n\
              X-WR-TIMEZONE:Europe/Berlin\r\n\
              BEGIN:VEVENT\r\n\
              UID:040000008200E00074C5B7101A82E008000000000000000000000000000000000000000\r\n \
@@ -888,7 +888,7 @@ fn a_plain_contact() {
             format!(
                 "BEGIN:VCARD\r\n\
                  VERSION:3.0\r\n\
-                 PRODID:-//my-mail//my-mail//EN\r\n\
+                 PRODID:-//asya-mail//asya-mail//EN\r\n\
                  UID:{uid}\r\n\
                  N:Weber;Mara;;;\r\n\
                  FN:Mara Weber\r\n\

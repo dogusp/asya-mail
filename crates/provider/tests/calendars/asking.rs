@@ -1,9 +1,9 @@
 //! What is asked by itself: one event as it is now, the event a mail is about, others' busy times, and reminders.
 
-use my_mail_dav::fake::{Fault, USER};
-use my_mail_model::{EmailAddress, EventKind, EventNews, EventRecord, RemoteId, ShowAs, Telling};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{BusyTime, CalendarError, Refusal, Span};
+use asya_mail_dav::fake::{Fault, USER};
+use asya_mail_model::{EmailAddress, EventKind, EventNews, EventRecord, RemoteId, ShowAs, Telling};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{BusyTime, CalendarError, Refusal, Span};
 use serde_json::json;
 
 use crate::with_series;

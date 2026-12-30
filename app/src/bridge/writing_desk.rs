@@ -16,15 +16,15 @@ use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use my_mail_compose::PictureSource;
-use my_mail_core::writing::{
+use asya_mail_compose::PictureSource;
+use asya_mail_core::writing::{
     AnswerKind, Closed, ComposeId, Content, DraftId, DraftKind, DraftState, Field, FileRow,
     HiddenIn, MailProtection, MailTask, Missing, Notice, OutboxTask, Question, RecipientEntry,
     RecipientGroup, RecipientList, SaveState, SendBlocker, ShownSignature, SignatureId, Signatures,
     Start, TypedPassphrase, WritingCommand, WritingEvent, WritingProtection, picture_name,
     split_recipients,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, AppEvent, Chosen, Command, Event, FileChoice, MailLink, MessageId, ParentWindow,
     Problem, ProblemReason, ReadingTarget, Recipient, SafeFileName, SignInAttempt, Subject,
     Timestamp, contacts::ContactGroupId,
@@ -85,7 +85,7 @@ pub(crate) enum Place {
 #[derive(Debug, Clone, Default)]
 struct Text {
     html: String,
-    /// It is as Qt wrote it, not as `my-mail-compose` does.
+    /// It is as Qt wrote it, not as `asya-mail-compose` does.
     raw: bool,
     /// The user changed it since it was given to the editor.
     edited: bool,
@@ -105,7 +105,7 @@ impl Text {
             return self.html.clone();
         }
         // Longer than a message can be, it stays as our own editor wrote it: made of what went
-        // through `my-mail-compose` when it came in, and better than losing it.
+        // through `asya-mail-compose` when it came in, and better than losing it.
         paste::editor_html(&self.html).unwrap_or_else(|| self.html.clone())
     }
 }
@@ -149,7 +149,7 @@ struct Mail {
     has_quote: bool,
     quote_shown: bool,
     quote_from: String,
-    quote_at: Option<my_mail_core::Timestamp>,
+    quote_at: Option<asya_mail_core::Timestamp>,
     /// Of which texts a part is missing.
     missing: Missing,
     /// Of what was pasted into the text or the quote only the words came. The original is where it was copied: it is told as long
@@ -806,7 +806,7 @@ impl Desk {
         }
     }
 
-    /// Opens drafts again that were open when my-mail stopped, at `at`.
+    /// Opens drafts again that were open when Asya Mail stopped, at `at`.
     pub(crate) fn open_again(&mut self, drafts: Vec<DraftId>, at: Timestamp) {
         for draft in drafts {
             let compose = ComposeId(self.last + 1);
@@ -2502,7 +2502,7 @@ impl Desk {
     pub(crate) fn face(&self, id: ComposeId, calendar: &Calendar) -> Option<Face> {
         let mail = self.mail(id)?;
         let accounts = self.data.accounts();
-        let name = |account: &my_mail_core::AccountSummary| {
+        let name = |account: &asya_mail_core::AccountSummary| {
             format!(
                 "{} · {}",
                 self.data.name(account.id),

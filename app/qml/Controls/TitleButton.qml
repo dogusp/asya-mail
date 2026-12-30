@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A round window button (DESIGN §3.1): a circle of `titleCircle` with its sign of 12 px in the middle. What can
 // be pressed is more than the circle: `before`, `after`, `above` and `below` are the room round it that counts

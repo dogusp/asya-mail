@@ -1,9 +1,9 @@
-//! The certificates the user trusts besides those my-mail comes with: whoever has one of these can vouch for others.
+//! The certificates the user trusts besides those Asya Mail comes with: whoever has one of these can vouch for others.
 //!
 //! **One that can't be read is not trusted.** That is the safe side: what it vouched for is only no longer vouched for, and the user
 //! can bring the file in again. So there is no doubt about these, as there is about an "always encrypt".
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rusqlite::{Row, params};
 use sha2::{Digest as _, Sha256};
 

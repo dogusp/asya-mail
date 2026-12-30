@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Lies over somebody's name and opens the small card (DESIGN §3.38) with a press or Enter. The name itself is drawn, and stays, below it.
 T.AbstractButton {

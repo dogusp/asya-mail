@@ -3,10 +3,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::commands::{CommandId, command};
+use asya_mail_core::{Day, TimeZone, Timestamp};
 use cxx_qt::CxxQtType;
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::commands::{CommandId, command};
-use my_mail_core::{Day, TimeZone, Timestamp};
 
 use super::acting;
 use super::commands::act_on;

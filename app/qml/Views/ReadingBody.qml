@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What is under a message's header (DESIGN §3.1, "Body" and "States"): its text, its HTML in the
 // locked-down view, four static bars while it is on its way, or why it is not here and what to do.

@@ -6,11 +6,11 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::contacts::ContactsEvent;
+use asya_mail_core::writing::DraftId;
+use asya_mail_core::{AccountId, Command, Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::contacts::ContactsEvent;
-use my_mail_core::writing::DraftId;
-use my_mail_core::{AccountId, Command, Event, Timestamp};
 
 use super::acting;
 use super::calendar_change::Resolve;

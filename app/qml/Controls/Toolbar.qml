@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A row of buttons that is one Tab stop (DESIGN §4.3): Tab reaches the button used last, or the
 // first that works; Left and Right go to the one before and after, Home and End to the ends.

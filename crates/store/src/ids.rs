@@ -15,7 +15,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{AccountId, FolderId, InternetId, MessageId, ServerId, Timestamp};
+use asya_mail_model::{AccountId, FolderId, InternetId, MessageId, ServerId, Timestamp};
 use rusqlite::params;
 
 use crate::actions::value::Value;

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The quick look (DESIGN §3.28): an event beside its place in the grid, with what one most likely wants to do. Everything in it is
 // the core's (`details`): a view that can't show a line or a button doesn't exist. Esc or a press elsewhere closes it and gives the

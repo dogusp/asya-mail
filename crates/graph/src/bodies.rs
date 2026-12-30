@@ -9,7 +9,7 @@
 
 use std::fmt;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use reqwest::header::HeaderValue;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};

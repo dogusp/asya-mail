@@ -9,7 +9,7 @@
 use std::net::IpAddr;
 use std::time::Duration;
 
-use my_mail_seal::facts::Place;
+use asya_mail_seal::facts::Place;
 use reqwest::header::{ACCEPT, CONTENT_TYPE};
 use reqwest::redirect::Policy;
 use reqwest::{Client, RequestBuilder, Url};
@@ -23,7 +23,7 @@ const FILE: usize = 10 * 1024 * 1024;
 const LIMIT: Duration = Duration::from_secs(15);
 const REDIRECTS: usize = 3;
 /// It says what asks and nothing else.
-const USER_AGENT: &str = "my-mail";
+const USER_AGENT: &str = "asya-mail";
 
 /// The HTTP client could not be made.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
@@ -69,7 +69,7 @@ impl Lookup {
                 let is_fine = may_go && (is_same || attempt.url().scheme() == "https");
                 if attempt.previous().len() <= REDIRECTS && is_fine {
                     #[cfg(feature = "test-endpoints")]
-                    my_mail_auth::guard::local_only(attempt.url());
+                    asya_mail_auth::guard::local_only(attempt.url());
                     attempt.follow()
                 } else {
                     attempt.stop()
@@ -187,7 +187,7 @@ fn url(address: &str) -> Option<Url> {
     let is_fine = is_fine && (cfg!(feature = "test-endpoints") || may_be_asked(&url));
     #[cfg(feature = "test-endpoints")]
     if is_fine {
-        my_mail_auth::guard::local_only(&url);
+        asya_mail_auth::guard::local_only(&url);
     }
     is_fine.then_some(url)
 }
@@ -272,7 +272,7 @@ mod tests {
         let seen = server.received_requests().await.unwrap();
         assert_eq!(seen.len(), 2);
         for request in seen {
-            assert_eq!(request.headers.get("user-agent").unwrap(), "my-mail");
+            assert_eq!(request.headers.get("user-agent").unwrap(), "asya-mail");
             for name in ["referer", "cookie", "authorization", "accept-language"] {
                 assert!(!request.headers.contains_key(name), "{name}");
             }

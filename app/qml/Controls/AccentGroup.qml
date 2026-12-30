@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Shapes
-import MyMail
+import AsyaMail
 
 // The accents (DESIGN §2.3, §3.9): 18 px dots in 32 px cells, the current one with a 2 px `accent` ring
 // 2 px away from it. The colours are the core's; an empty one is the desktop's own, drawn as a wheel of

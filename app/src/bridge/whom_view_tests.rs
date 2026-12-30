@@ -1,9 +1,9 @@
 //! Whom to write to, from what is typed to what a directory answers.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     ContactCard, ContactEmail, ContactGroupId, ContactLabel, SuggestedDirectory,
 };
-use my_mail_core::{AccountKind, AccountPermissions, AccountSummary};
+use asya_mail_core::{AccountKind, AccountPermissions, AccountSummary};
 
 use super::super::mail_data::tests::account;
 use super::*;

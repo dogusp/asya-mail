@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The one card for adding an account and signing in again (DESIGN §3.3, §3.32): the address and every provider
 // but Microsoft in `AddingCard`, Microsoft's sign-in in `SignInCard` while there is one.

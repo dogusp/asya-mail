@@ -2,7 +2,7 @@
 //!
 //! [`EmailAddress`] is an address checked against the grammar of RFC 5321 (SMTP) with the
 //! international extension of RFC 6531 (UTF-8 in both parts), so it is an address a server can
-//! deliver to. It is for addresses my-mail relies on: an account's own address, and later the
+//! deliver to. It is for addresses Asya Mail relies on: an account's own address, and later the
 //! recipients of a message being written. What a received message claims in its headers is shown
 //! as written and does not have to parse.
 //!
@@ -15,7 +15,7 @@
 //!   hyphens (not at either end of a label) or non-ASCII letters (an internationalised domain
 //!   written in Unicode), at most 253 bytes, without a trailing dot.
 //! - The whole address is at most 254 bytes (RFC 5321's path limit, without the angle brackets).
-//! - Address literals (`user@[192.0.2.1]`) are refused: no mail service my-mail supports hands
+//! - Address literals (`user@[192.0.2.1]`) are refused: no mail service Asya Mail supports hands
 //!   them out, and accepting them would only widen what untrusted input can put here.
 //! - Invisible characters are refused anywhere in the address: every Unicode
 //!   `Default_Ignorable_Code_Point` ([`is_default_ignorable`](crate::is_default_ignorable)), which
@@ -30,7 +30,7 @@
 //! case-insensitive everywhere (DNS), so it is stored in lower case; two addresses are equal when
 //! their local parts are equal byte for byte and their domains are equal ignoring case.
 //!
-//! **Whether two are the same person's** is asked with [`address_key`], everywhere: no server my-mail talks to gives
+//! **Whether two are the same person's** is asked with [`address_key`], everywhere: no server Asya Mail talks to gives
 //! `John` and `john` to two people, and a domain can be written in two ways (`münchen.example` is sent as
 //! `xn--mnchen-3ya.example`).
 
@@ -83,7 +83,7 @@ pub enum ParseAddressError {
     /// The domain has a character, a hyphen or a dot where none may be.
     #[error("the domain is not valid")]
     InvalidDomain,
-    /// The domain is an address literal (`[192.0.2.1]`), which my-mail does not accept.
+    /// The domain is an address literal (`[192.0.2.1]`), which Asya Mail does not accept.
     #[error("addresses with an IP address instead of a domain are not supported")]
     DomainLiteral,
     /// The address contains an invisible character (a Unicode default-ignorable code point, such
@@ -187,7 +187,7 @@ impl fmt::Debug for EmailAddress {
     }
 }
 
-/// What an address is compared by, the only way my-mail compares them: in small letters, with the domain as it is sent
+/// What an address is compared by, the only way Asya Mail compares them: in small letters, with the domain as it is sent
 /// (`Jo@MÜNCHEN.example` and `jo@xn--mnchen-3ya.example` are the same).
 ///
 /// Something that only looks the same stays another: a name with a Kelvin sign is not the one with a `k`, `munchen` is

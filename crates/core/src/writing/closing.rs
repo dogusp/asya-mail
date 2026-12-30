@@ -6,8 +6,8 @@
 use std::io::Read as _;
 use std::sync::Arc;
 
-use my_mail_model::{AccountId, Mailbox};
-use my_mail_store::{
+use asya_mail_model::{AccountId, Mailbox};
+use asya_mail_store::{
     Copied, CopyError, DraftFile, DraftText, FileCopy, NewDraftFile, OwnKeyId, Protection,
     SealedFrom, Store, StoreError,
 };

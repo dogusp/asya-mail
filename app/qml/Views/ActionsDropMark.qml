@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The folder that takes the messages being dragged (DESIGN §3.12): `selection` with a 1 px `accent`
 // outline, over the row.

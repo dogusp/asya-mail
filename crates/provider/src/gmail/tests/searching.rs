@@ -1,11 +1,11 @@
 //! Finding messages at Gmail.
 
-use jiff::civil::date;
-use jiff::tz::TimeZone;
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, AppRegistration, DisplayName, IdentityKey, MailAccess, TenantId, Timestamp,
 };
-use my_mail_search::{Calendar, Places, Query, Weekday};
+use asya_mail_search::{Calendar, Places, Query, Weekday};
+use jiff::civil::date;
+use jiff::tz::TimeZone;
 use proptest::prelude::*;
 
 use super::search::words_of;
@@ -36,7 +36,7 @@ fn words_for(addresses: &[&str], text: &str) -> Vec<String> {
         .into(),
         address: address.parse().unwrap(),
         display_name: DisplayName::new("Ada"),
-        registration: AppRegistration::MyMail,
+        registration: AppRegistration::AsyaMail,
         access: MailAccess::Graph,
         added_at: Timestamp::from_unix_millis(0),
         position: 0,

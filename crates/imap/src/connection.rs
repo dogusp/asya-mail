@@ -12,12 +12,12 @@ use std::io;
 use std::sync::Arc;
 use std::time::Duration;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD as BASE64;
-use my_mail_net::sasl::{Exchange, Mechanism};
-use my_mail_net::{
+use asya_mail_net::sasl::{Exchange, Mechanism};
+use asya_mail_net::{
     Credential, Host, NetError, Pace, PlainStream, Reach, SecureStream, TlsClient, Trust,
 };
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use secrecy::ExposeSecret;
 use secrecy::zeroize::Zeroizing;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
@@ -131,7 +131,7 @@ pub struct ImapServer {
 }
 
 impl ImapServer {
-    /// A server the user named or my-mail knows, wherever its name leads, with the system's
+    /// A server the user named or Asya Mail knows, wherever its name leads, with the system's
     /// certificates and the ordinary waits. One that a stranger named needs [`Reach::Internet`].
     #[must_use]
     pub fn new(host: Host, port: u16, security: Security) -> Self {
@@ -644,7 +644,7 @@ impl Greeted {
                     } else {
                         let challenge = BASE64
                             .decode(challenge.trim_ascii())
-                            .map_err(|_| my_mail_net::sasl::SaslError::Challenge("not base64"));
+                            .map_err(|_| asya_mail_net::sasl::SaslError::Challenge("not base64"));
                         exchange.respond(&challenge?).await?
                     };
                     let mut text = Zeroizing::new(BASE64.encode(answer.as_slice()));

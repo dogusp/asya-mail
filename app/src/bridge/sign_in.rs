@@ -7,9 +7,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{AccountId, AccountSummary, Command, Event, SignInAttempt, SignInState};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::{AccountId, AccountSummary, Command, Event, SignInAttempt, SignInState};
 
 use super::desktop::{ffi::copy_to_clipboard, parent_window};
 use super::hub;
@@ -59,7 +59,7 @@ pub mod qobject {
         #[qsignal]
         fn finished(self: Pin<&mut SignIn>, account_id: QString);
 
-        /// Sign in with my-mail's registration (add an account).
+        /// Sign in with Asya Mail's registration (add an account).
         #[qinvokable]
         fn start(self: Pin<&mut SignIn>);
 

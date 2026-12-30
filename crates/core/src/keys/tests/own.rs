@@ -2,9 +2,9 @@
 
 use std::fs;
 
-use my_mail_auth::{Ask, CredentialStoreError};
-use my_mail_model::Timestamp;
-use my_mail_store::{AddedKey, AskPassphrase, NewOwnKey, NewPassphrase, StoreError};
+use asya_mail_auth::{Ask, CredentialStoreError};
+use asya_mail_model::Timestamp;
+use asya_mail_store::{AddedKey, AskPassphrase, NewOwnKey, NewPassphrase, StoreError};
 
 use super::bench::{DAY, ME, Made, Step, WORDS, World, file, named, secret, today};
 use crate::accounts::tests::support::{Door, Op, failed};
@@ -297,7 +297,7 @@ async fn a_start_takes_what_was_saved_and_drops_what_was_not() {
     let mut world = World::new().await;
     let (saved, lost) = (Made::pgp(1), Made::pgp(2));
     let store = &world.keys.store;
-    // my-mail was stopped after the passphrase of the first, and before that of the second.
+    // Asya Mail was stopped after the passphrase of the first, and before that of the second.
     let mut keys = Vec::new();
     for made in [&saved, &lost] {
         let new = new_key(made, WORDS, NewPassphrase::Saved);
@@ -403,7 +403,7 @@ async fn a_key_changed_meanwhile_is_not_overwritten() {
     let world = World::new().await;
     let key = world.make().await;
     let (stored, made, words) = world.stored(key).await;
-    // Another my-mail renewed it between the reading and the writing.
+    // Another Asya Mail renewed it between the reading and the writing.
     let later = Made {
         said: made.said + 1,
         ..made
@@ -521,7 +521,7 @@ async fn a_key_goes_back_to_a_form_beside_it_that_opens() {
     assert!(world.opens(keys[0]).await);
 }
 
-/// The store says that something isn't there also of a form another my-mail took away. That is no lost passphrase.
+/// The store says that something isn't there also of a form another Asya Mail took away. That is no lost passphrase.
 #[tokio::test]
 async fn a_key_that_goes_meanwhile_has_lost_nothing() {
     let mut world = World::new().await;

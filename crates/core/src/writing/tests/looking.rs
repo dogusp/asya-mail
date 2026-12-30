@@ -3,8 +3,8 @@
 
 use std::time::Duration;
 
-use my_mail_compose::FailureReason;
-use my_mail_sync::Connectivity;
+use asya_mail_compose::FailureReason;
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::handing::{Hand, LONG, MOMENT, WORDS};
@@ -271,7 +271,7 @@ async fn sent_again_it_goes_when_nobody_can_look() {
     hand.bench.stop().await;
 }
 
-/// my-mail ended in the middle of it. The next start finds it, also with an account that nothing was synced of yet.
+/// Asya Mail ended in the middle of it. The next start finds it, also with an account that nothing was synced of yet.
 #[tokio::test]
 async fn after_a_crash_it_is_looked_for() {
     let mut hand = Hand::unsaved_at(Keeps::AtOnce, patient).await;
@@ -323,7 +323,7 @@ async fn offline_after_a_crash_the_user_can_say_so() {
     hand.bench.stop().await;
 }
 
-/// Whoever ends my-mail does not wait for a mailbox: it is looked for at the next start.
+/// Whoever ends Asya Mail does not wait for a mailbox: it is looked for at the next start.
 #[tokio::test]
 async fn ending_does_not_wait_for_a_look() {
     let mut hand = Hand::unsaved_at(Keeps::Nothing, |config| {

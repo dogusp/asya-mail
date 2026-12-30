@@ -7,19 +7,19 @@
 
 use std::cell::RefCell;
 
+use asya_mail_sanitize::{Policy, RemoteContent, Sanitized, sanitize};
 use cssparser::{Parser, Token as Css};
 use html5ever::buffer_queue::BufferQueue;
 use html5ever::tokenizer::states::RawKind;
 use html5ever::tokenizer::{
     StartTag, Tag, Token, TokenSink, TokenSinkResult, Tokenizer, TokenizerOpts,
 };
-use my_mail_sanitize::{Policy, RemoteContent, Sanitized, sanitize};
 
 const ELEMENTS: &str = " a abbr acronym address article aside b bdi big blockquote br caption center \
     cite code col colgroup dd del dfn dir div dl dt em figcaption figure font footer h1 h2 h3 h4 \
     h5 h6 header hgroup hr i img ins kbd li main mark menu nav ol p pre q rp rt ruby s samp \
     section small span strike strong sub sup table tbody td tfoot th thead time tr tt u ul var \
-    wbr my-mail-body ";
+    wbr asya-mail-body ";
 
 const PLAIN_ATTRIBUTES: &str = " align alt aria-hidden bgcolor border bordercolor cellpadding \
     cellspacing clear color colspan datetime dir face frame headers height hidden hspace lang \
@@ -182,7 +182,7 @@ fn cannot_draw(result: &Sanitized) {
 fn is_safe(result: &Sanitized, remote: RemoteContent) {
     assert!(!result.css().contains("print") || !result.css().contains("@media print"));
     let body = result.body();
-    assert!(body.starts_with("<my-mail-body") && body.ends_with("</my-mail-body>"));
+    assert!(body.starts_with("<asya-mail-body") && body.ends_with("</asya-mail-body>"));
     assert!(!result.css().contains(['<', '&']), "{}", result.css());
     let checker = Checker {
         remote,
@@ -273,7 +273,7 @@ impl Checker {
         assert!(listed(ELEMENTS, name), "element {name}");
         assert_eq!(
             depth == 0,
-            name == "my-mail-body",
+            name == "asya-mail-body",
             "{name} at depth {depth}"
         );
         for attr in &tag.attrs {
@@ -299,7 +299,7 @@ impl Checker {
                     );
                     self.links.borrow_mut().push(value.to_owned());
                 }
-                assert!(!value.to_ascii_lowercase().starts_with("#my-mail-"));
+                assert!(!value.to_ascii_lowercase().starts_with("#asya-mail-"));
             }
             "src" => {
                 assert_eq!(element, "img");
@@ -311,7 +311,7 @@ impl Checker {
             "class" | "id" | "name" => assert!(
                 !value
                     .split_whitespace()
-                    .any(|v| v.to_ascii_lowercase().starts_with("my-mail-")),
+                    .any(|v| v.to_ascii_lowercase().starts_with("asya-mail-")),
                 "{name}={value}"
             ),
             _ => assert!(listed(PLAIN_ATTRIBUTES, name), "attribute {name}"),
@@ -319,7 +319,7 @@ impl Checker {
     }
 
     fn picture(&self, url: &str) {
-        let allowed = url.starts_with("my-mail-cid:")
+        let allowed = url.starts_with("asya-mail-cid:")
             || ["png", "jpeg", "gif", "webp"]
                 .iter()
                 .any(|kind| url.starts_with(&format!("data:image/{kind};base64,")))

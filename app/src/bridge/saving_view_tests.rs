@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 use std::time::Duration;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountKind, AccountSummary, CalendarId, Event, ExportFolderRow, ExportShelfState, ExportSum,
     ExportThingLoss, FileProblem, FolderName, ImportCommand, ImportDialog, ImportEvent,
     ImportRefusal, Timestamp,
@@ -634,7 +634,7 @@ fn an_import_that_is_asked_about_comes_first() {
     let row = bench.row(ExportState::Done, None);
     bench.view.apply(&dialog(ExportDialog::Result(row)));
     let refused = ImportDialog::Refused {
-        name: my_mail_core::FileText::new("a.txt".to_owned()),
+        name: asya_mail_core::FileText::new("a.txt".to_owned()),
         why: ImportRefusal::Unknown,
         details: None,
     };

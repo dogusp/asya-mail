@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 use rusqlite::params;
 
 use super::{places_of, shown};
@@ -14,7 +14,7 @@ use crate::{Store, StoreError};
 pub struct ContactAccount {
     /// They are shown and read.
     pub is_shown: bool,
-    /// "Not now" was said to the question whether my-mail may read them.
+    /// "Not now" was said to the question whether Asya Mail may read them.
     pub is_asked_later: bool,
 }
 
@@ -83,7 +83,7 @@ impl Store {
         .await
     }
 
-    /// "Not now", to the question whether my-mail may read the contacts of an account; `false` takes it back.
+    /// "Not now", to the question whether Asya Mail may read the contacts of an account; `false` takes it back.
     ///
     /// # Errors
     ///

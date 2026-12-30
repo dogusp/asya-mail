@@ -3,9 +3,9 @@
 
 use std::collections::HashMap;
 
-use my_mail_auth::OUR_CLIENT_ID;
-use my_mail_model::{AccountKind, AppRegistration};
-use my_mail_store::StoreError;
+use asya_mail_auth::OUR_CLIENT_ID;
+use asya_mail_model::{AccountKind, AppRegistration};
+use asya_mail_store::StoreError;
 use url::Url;
 
 use super::support::{
@@ -101,7 +101,7 @@ async fn a_work_account_is_added_with_our_registration() {
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].id, account.id);
     assert_eq!(rows[0].identity, person.key());
-    assert_eq!(rows[0].registration, AppRegistration::MyMail);
+    assert_eq!(rows[0].registration, AppRegistration::AsyaMail);
     assert!(!rows[0].removal_pending);
     assert_eq!(
         bench.vault.token(&person.key()).as_deref(),
@@ -223,7 +223,10 @@ async fn adding_an_account_that_is_here_with_another_registration_changes_nothin
         failure(bench.state().await),
         SignInFailure::AlreadyAdded { existing: first }
     );
-    assert_eq!(bench.rows().await[0].registration, AppRegistration::MyMail);
+    assert_eq!(
+        bench.rows().await[0].registration,
+        AppRegistration::AsyaMail
+    );
     assert_eq!(
         bench.vault.token(&person.key()).as_deref(),
         Some("FAKE-REFRESH-TOKEN-1")
@@ -239,7 +242,7 @@ async fn an_account_already_here_keeps_its_sign_in_when_the_keyring_refuses_the_
     let first = bench.add(&person).await;
     bench
         .vault
-        .fail(Op::Save, my_mail_auth::CredentialStoreError::Locked);
+        .fail(Op::Save, asya_mail_auth::CredentialStoreError::Locked);
     bench.send(ours());
     waiting(bench.state().await);
     assert_eq!(bench.state().await, SignInState::Finishing);
@@ -579,8 +582,8 @@ async fn an_answer_without_an_address_adds_nothing() {
 #[tokio::test]
 async fn a_locked_keyring_holds_the_sign_in_in_memory_until_continue() {
     for refusal in [
-        my_mail_auth::CredentialStoreError::Locked,
-        my_mail_auth::CredentialStoreError::Dismissed,
+        asya_mail_auth::CredentialStoreError::Locked,
+        asya_mail_auth::CredentialStoreError::Dismissed,
     ] {
         let mut bench = Bench::start().await;
         let person = Person::work(1);
@@ -618,10 +621,10 @@ async fn a_keyring_still_locked_at_continue_asks_again() {
     let mut bench = Bench::start().await;
     bench
         .vault
-        .fail(Op::Save, my_mail_auth::CredentialStoreError::Locked);
+        .fail(Op::Save, asya_mail_auth::CredentialStoreError::Locked);
     bench
         .vault
-        .fail(Op::Save, my_mail_auth::CredentialStoreError::Dismissed);
+        .fail(Op::Save, asya_mail_auth::CredentialStoreError::Dismissed);
     bench.send(ours());
     waiting(bench.state().await);
     assert_eq!(bench.state().await, SignInState::Finishing);
@@ -817,7 +820,7 @@ async fn signing_in_again_to_an_account_that_is_gone() {
     let mut bench = Bench::start().await;
     bench.send(Command::SignInAgain {
         attempt: crate::SignInAttempt::default(),
-        account: my_mail_model::AccountId::random(),
+        account: asya_mail_model::AccountId::random(),
         window: ParentWindow::none(),
     });
     assert_eq!(failure(bench.state().await), SignInFailure::AccountGone);

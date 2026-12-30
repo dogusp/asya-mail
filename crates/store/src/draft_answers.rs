@@ -3,7 +3,7 @@
 //!
 //! An answer needs the ids the original carries also when the original is gone, so they are kept with it.
 
-use my_mail_model::{AccountId, DraftId, InternetId, MessageId, References, ServerId};
+use asya_mail_model::{AccountId, DraftId, InternetId, MessageId, References, ServerId};
 use rusqlite::params;
 
 use crate::db::Db;

@@ -80,7 +80,7 @@ fn tag() -> impl Strategy<Value = &'static str> {
         "plaintext",
         "xmp",
         "listing",
-        "my-mail-body",
+        "asya-mail-body",
         "o:p",
         "bdo",
         "menu",
@@ -121,7 +121,7 @@ fn attribute() -> impl Strategy<Value = String> {
             "//example.com/a",
             "http://example.com/a.png",
             "cid:a@b",
-            "my-mail-cid:x",
+            "asya-mail-cid:x",
             "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAC",
             "data:text/html,x",
             "javascript:alert(1)",
@@ -134,8 +134,8 @@ fn attribute() -> impl Strategy<Value = String> {
             "display:none",
             "opacity:0;height:0",
             "#a",
-            "#my-mail-x",
-            "my-mail-x y",
+            "#asya-mail-x",
+            "asya-mail-x y",
             "1",
             "0",
             "text/html",
@@ -440,7 +440,7 @@ proptest! {
     fn text_without_markup_is_shown_as_it_is(text in "[a-zA-Z0-9<>&\"' \u{e9}]{1,40}") {
         let escaped = text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
         let html = format!("<p>.{escaped}.</p>");
-        let result = my_mail_sanitize::sanitize(&html, &my_mail_sanitize::Policy::default());
-        prop_assert_eq!(result.body(), format!("<my-mail-body>{html}</my-mail-body>"));
+        let result = asya_mail_sanitize::sanitize(&html, &asya_mail_sanitize::Policy::default());
+        prop_assert_eq!(result.body(), format!("<asya-mail-body>{html}</asya-mail-body>"));
     }
 }

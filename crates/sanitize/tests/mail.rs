@@ -3,10 +3,10 @@
 
 mod common;
 
-use common::check_with;
-use my_mail_sanitize::{
+use asya_mail_sanitize::{
     Colour, LimitsReached, PageColours, Policy, RemoteFound, Sanitized, sanitize,
 };
+use common::check_with;
 
 const OUTLOOK: &str = include_str!("corpus/mail/outlook.html");
 const GMAIL: &str = include_str!("corpus/mail/gmail.html");
@@ -56,14 +56,14 @@ fn a_message_from_outlook() {
             "p.MsoNormal, li.MsoNormal, div.MsoNormal{margin:0in;font-size:11pt;font-family:\"Aptos\", sans-serif}",
             "a:link, span.MsoHyperlink{color:#467886;text-decoration:underline}",
             "ol{margin-bottom:0in}",
-            "<my-mail-body lang=\"EN-GB\" style=\"word-wrap:break-word\">",
+            "<asya-mail-body lang=\"EN-GB\" style=\"word-wrap:break-word\">",
             "<p class=\"MsoNormal\">Hi Priya,</p>",
             "<p class=\"MsoNormal\">&nbsp;</p>",
             "style=\"text-indent:-0.25in\"",
             "font:7pt &quot;Times New Roman&quot;",
             "<table class=\"MsoTableGrid\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;border:none\">\n<tbody>",
             "border:solid windowtext 1pt;border-left:none;padding:0in 5.4pt 0in 5.4pt",
-            "src=\"my-mail-cid:image001.png@01DA0000.00000000\" alt=\"A logo\"",
+            "src=\"asya-mail-cid:image001.png@01DA0000.00000000\" alt=\"A logo\"",
         ],
     );
     let report = result.report();
@@ -113,11 +113,11 @@ fn a_newsletter_with_its_pictures_blocked() {
     contains(
         &result,
         &[
-            "my-mail-body, table, td, a{-webkit-text-size-adjust:100%}",
-            "my-mail-body{margin:0 !important;padding:0 !important;width:100% !important}",
+            "asya-mail-body, table, td, a{-webkit-text-size-adjust:100%}",
+            "asya-mail-body{margin:0 !important;padding:0 !important;width:100% !important}",
             ".button:hover{background-color:#0a5fd0 !important}",
             "@media only all and (max-width: 600px){.container{width:100% !important}.column{display:block !important;width:100% !important}}",
-            "<my-mail-body class=\"body\" lang=\"en\" style=\"background-color:#f4f4f4;color:#333333;margin:0;padding:0;background-color:#f4f4f4\">",
+            "<asya-mail-body class=\"body\" lang=\"en\" style=\"background-color:#f4f4f4;color:#333333;margin:0;padding:0;background-color:#f4f4f4\">",
             "background:#ffffff none no-repeat center top",
             "<img width=\"180\" height=\"40\" alt=\"The weekly example\" style=\"display:block\">",
             "background:linear-gradient(90deg, #1a73e8, #0a5fd0)",
@@ -234,14 +234,14 @@ fn a_message_without_markup_or_content() {
     ] {
         let result = check_with(html, &Policy::default());
         let inside = result.body().split_once('>').unwrap().1;
-        assert_eq!(inside, format!("{body}</my-mail-body>"), "{html}");
+        assert_eq!(inside, format!("{body}</asya-mail-body>"), "{html}");
         assert_eq!(result.css(), "");
         assert!(!format!("{result:?}").contains("just text"));
     }
     let result = check_with("<html lang=tr dir=RTL><body lang=en>x", &Policy::default());
     assert_eq!(
         result.body(),
-        "<my-mail-body lang=\"en\" dir=\"rtl\">x</my-mail-body>"
+        "<asya-mail-body lang=\"en\" dir=\"rtl\">x</asya-mail-body>"
     );
 }
 
@@ -432,15 +432,15 @@ fn a_plain_message_is_written_without_what_draws() {
         assert!(!wants_paper(mail), "{mail}");
         assert_eq!(
             body(mail),
-            format!("<my-mail-body>{expected}</my-mail-body>")
+            format!("<asya-mail-body>{expected}</asya-mail-body>")
         );
     }
     // With one thing more all of it stays as it was sent.
     let mail = "<p style='color:red'>a</p><blockquote style='border-left:1px solid;color:#000'>b";
     assert_eq!(
         body(mail),
-        "<my-mail-body><p style=\"color:red\">a</p>\
-         <blockquote style=\"border-left:1px solid;color:#000\">b</blockquote></my-mail-body>"
+        "<asya-mail-body><p style=\"color:red\">a</p>\
+         <blockquote style=\"border-left:1px solid;color:#000\">b</blockquote></asya-mail-body>"
     );
 }
 
@@ -718,9 +718,9 @@ fn long_conversations_stay_on_the_themes_ground() {
 /// and with nothing of our viewer's.
 #[test]
 fn what_goes_into_mail_is_not_changed_for_the_viewer() {
-    let ours = "<my-mail-body><div>On Monday, Mara wrote:</div>\
+    let ours = "<asya-mail-body><div>On Monday, Mara wrote:</div>\
         <blockquote style=\"margin:0 0 0 6pt;border-left:1.5pt solid #cccccc;padding:0 0 0 6pt\">\
-        <div style=\"color:#000000\">Hi</div></blockquote></my-mail-body>";
+        <div style=\"color:#000000\">Hi</div></blockquote></asya-mail-body>";
     let policy = Policy::for_writing();
     let mut html = ours.to_owned();
     for _ in 0..3 {

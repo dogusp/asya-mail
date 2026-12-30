@@ -634,7 +634,7 @@ impl<T: AccessTokens> GraphClient<T> {
                 .map_err(|left| GraphError::MailboxPaused { retry_after: left })
                 .map_err(|error| doubted(error, in_doubt))?;
             #[cfg(feature = "test-endpoints")]
-            my_mail_auth::guard::local_only(url);
+            asya_mail_auth::guard::local_only(url);
             let sent = self
                 .inner
                 .http
@@ -717,7 +717,7 @@ impl<T: AccessTokens> GraphClient<T> {
             return;
         };
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::local_only(&session.url);
+        asya_mail_auth::guard::local_only(&session.url);
         let answer = self
             .inner
             .http

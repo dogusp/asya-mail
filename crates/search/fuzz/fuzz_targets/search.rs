@@ -5,12 +5,12 @@
 
 use std::cell::RefCell;
 
-use libfuzzer_sys::fuzz_target;
-use my_mail_model::{MessageId, Timestamp};
-use my_mail_search::{
+use asya_mail_model::{MessageId, Timestamp};
+use asya_mail_search::{
     Body, Calendar, Document, Field, Highlighter, Kql, LocalQuery, Places, Query, SCHEMA, Weekday,
     index, search, search_best,
 };
+use libfuzzer_sys::fuzz_target;
 use rusqlite::Connection;
 
 thread_local! {

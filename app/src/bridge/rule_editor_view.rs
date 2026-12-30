@@ -5,7 +5,7 @@
 //! Saving goes through [`RulesView::change`](super::rules_view::RulesView::change), which asks first where that is
 //! needed.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, Command, Event, FolderId, FolderName, MessageId, Rule, RuleAction, RuleChecked,
     RuleFolder, RuleFound, RuleHome, RuleId, RuleLike, RuleLine, RuleMistake, RuleObstacle,
     RulesAt, RulesCommand, RulesEvent,
@@ -239,9 +239,10 @@ impl Like {
     fn tests(&self) -> Vec<TestLine> {
         let from = self.mail.from.as_ref().filter(|_| self.from);
         let word = self.mail.word.as_ref().filter(|_| self.word);
-        let from = from.map(|from| TestLine::of(&my_mail_core::RuleTest::From(vec![from.clone()])));
-        let word =
-            word.map(|word| TestLine::of(&my_mail_core::RuleTest::SubjectHas(vec![word.clone()])));
+        let from =
+            from.map(|from| TestLine::of(&asya_mail_core::RuleTest::From(vec![from.clone()])));
+        let word = word
+            .map(|word| TestLine::of(&asya_mail_core::RuleTest::SubjectHas(vec![word.clone()])));
         from.into_iter().chain(word).collect()
     }
 }
@@ -571,7 +572,7 @@ impl EditorView {
             return Vec::new();
         };
         let rule = open.draft.rule();
-        let is_empty = |test: &my_mail_core::RuleTest| test.is_empty();
+        let is_empty = |test: &asya_mail_core::RuleTest| test.is_empty();
         if rule.tests.iter().any(is_empty) || rule.exceptions.iter().any(is_empty) {
             open.found = None;
             return Vec::new();
@@ -1006,7 +1007,7 @@ impl Open {
     fn is_wrong_itself(&self, action: usize, line: &ActionLine) -> bool {
         let of = self.draft.lines_of(action);
         of.is_none_or(|(_, count)| count < 2) || {
-            let names = my_mail_core::RuleTest::InCategory(line.names.clone());
+            let names = asya_mail_core::RuleTest::InCategory(line.names.clone());
             names.is_empty() || names.is_too_long()
         }
     }

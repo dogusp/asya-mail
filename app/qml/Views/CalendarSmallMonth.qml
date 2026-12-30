@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The month in the calendar's left pane (DESIGN §3.27): the days on screen are one band, today is in the accent with a line under it.
 // A click shows that day in the view that is open. What the days are is the core's (`month`).

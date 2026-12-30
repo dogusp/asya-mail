@@ -2,7 +2,7 @@
 //!
 //! Built only with the `test-endpoints` feature, which every crate that can make a request turns on
 //! for its tests (checked by `crates/core/tests/guard.rs`) and no shipped build has. Every request
-//! of my-mail's own clients passes [`local_only`] right before it is sent, and so do those of the
+//! of Asya Mail's own clients passes [`local_only`] right before it is sent, and so do those of the
 //! tests' helpers; every connection that is no request passes [`local_address`], and every name [`local_name`] before the
 //! system is asked for it. A test that forgot to set up its fake server so fails, instead of asking
 //! Microsoft with a made-up token and taking the refusal for an answer.
@@ -13,7 +13,7 @@ use std::net::IpAddr;
 use url::{Host, Url};
 
 /// Set to 1, the live tests run (`docs/DEVELOPMENT.md`) and real servers may be reached.
-const LIVE: &str = "MY_MAIL_LIVE";
+const LIVE: &str = "ASYA_MAIL_LIVE";
 
 /// Ends the process when `url` leads to another computer, unless this is a live run.
 ///

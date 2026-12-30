@@ -1,12 +1,12 @@
 //! Links in a message being written.
 
-use my_mail_model::EmailAddress;
+use asya_mail_model::EmailAddress;
 use url::Url;
 
 /// The address a link goes to, made from what the user typed or pasted; `None` when it is none a
 /// message may carry.
 ///
-/// Links go to the web or to a mail address, as in the messages my-mail shows (ARCHITECTURE §7.1).
+/// Links go to the web or to a mail address, as in the messages Asya Mail shows (ARCHITECTURE §7.1).
 /// A web address may be written without its scheme (`example.com/a`) and a mail address without
 /// `mailto:`. A user's name and password are left out, as in the messages shown: before the `@` of
 /// `https://www.example.com@elsewhere.example` stands whatever its writer wants to be taken for the place.

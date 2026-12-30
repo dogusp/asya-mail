@@ -1,7 +1,7 @@
 //! From the address of a service to the places where an account's calendars or address books are (RFC 6764 6), and to
 //! what the server does with invitations.
 
-use my_mail_ical::Address;
+use asya_mail_ical::Address;
 
 use crate::answer::{Multi, Reply};
 use crate::client::Dav;
@@ -20,7 +20,7 @@ const MAX_ADDRESSES: usize = 50;
 pub enum Invitations {
     /// The server, as soon as an event with people is saved, changed or deleted (RFC 6638).
     ByServer,
-    /// Nobody but my-mail, by mail.
+    /// Nobody but Asya Mail, by mail.
     ByMail,
     /// The server did not say it, or it sends and did not say which addresses are the user's. Whatever could invite
     /// somebody is refused ([`DavError::InvitationsUnknown`]) until [`Dav::homes`] was asked once more.

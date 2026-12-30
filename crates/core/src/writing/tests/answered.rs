@@ -2,8 +2,8 @@
 
 use std::time::Duration;
 
-use my_mail_model::SafeFileName;
-use my_mail_sync::Connectivity;
+use asya_mail_model::SafeFileName;
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::sending::unsure;

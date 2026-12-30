@@ -1,6 +1,6 @@
 use proptest::prelude::*;
 
-use my_mail_core::{Problem, ProblemReason, RulePerson, RuleTest};
+use asya_mail_core::{Problem, ProblemReason, RulePerson, RuleTest};
 
 use super::super::acting::tests::{acting, message};
 use super::super::rules_text::tests::folder;
@@ -450,7 +450,7 @@ fn one_question_about_the_inbox_at_a_time() {
         messages: (1..=count).map(message).collect(),
         first: vec![RuleFound {
             from: "Green Line Travel".to_owned(),
-            subject: my_mail_core::Subject::new(""),
+            subject: asya_mail_core::Subject::new(""),
         }],
         unread: 0,
     };
@@ -705,10 +705,10 @@ fn any_test() -> impl Strategy<Value = RuleTest> {
         "\\PC{0,8}".prop_map(RuleTest::FlaggedFor),
         prop::sample::select(vec![
             RuleTest::WithFiles,
-            RuleTest::OfImportance(my_mail_core::Importance::Low),
-            RuleTest::OfPrivacy(my_mail_core::RulePrivacy::Private),
-            RuleTest::ToMe(my_mail_core::RuleToMe::Not),
-            RuleTest::OfKind(my_mail_core::RuleMailKind::Voicemail),
+            RuleTest::OfImportance(asya_mail_core::Importance::Low),
+            RuleTest::OfPrivacy(asya_mail_core::RulePrivacy::Private),
+            RuleTest::ToMe(asya_mail_core::RuleToMe::Not),
+            RuleTest::OfKind(asya_mail_core::RuleMailKind::Voicemail),
         ]),
     ]
 }
@@ -722,7 +722,7 @@ fn any_action() -> impl Strategy<Value = RuleAction<RuleFolder>> {
             RuleAction::Delete,
             RuleAction::MarkRead,
             RuleAction::Flag,
-            RuleAction::SetImportance(my_mail_core::Importance::Normal),
+            RuleAction::SetImportance(asya_mail_core::Importance::Normal),
         ]),
     ]
 }

@@ -15,7 +15,7 @@ use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use my_mail_model::{CalendarId, EventKind, EventNews, RemoteId, StoredEvent, Timestamp};
+use asya_mail_model::{CalendarId, EventKind, EventNews, RemoteId, StoredEvent, Timestamp};
 use rusqlite::params;
 
 use super::large::Safe;

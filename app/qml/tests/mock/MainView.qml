@@ -1,5 +1,5 @@
 import QtQml
-import MyMail
+import AsyaMail
 
 // A stand-in for the core's `MainView` (ARCHITECTURE §9.3) in the QML tests: how the main window is
 // laid out, kept between runs by the core.

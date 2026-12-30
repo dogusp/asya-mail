@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The writing window (DESIGN §3.2): the same frame as the main window's, the subject in its title
 // bar, and the writing view. Closing it keeps the draft and asks nothing, unless the core cannot keep
@@ -22,7 +22,7 @@ OwnWindow {
         draft.close()
     }
 
-    // my-mail quits: the core keeps the draft as it is now, and asks nothing any more.
+    // Asya Mail quits: the core keeps the draft as it is now, and asks nothing any more.
     function closeForQuit() {
         writing.settle()
         released = true

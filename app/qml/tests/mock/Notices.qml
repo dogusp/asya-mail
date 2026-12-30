@@ -13,7 +13,7 @@ QtObject {
     property bool keyCanWait: true
     property bool askMailLinks: false
     property string waitingText
-    property string linkCommand: "xdg-settings set default-url-scheme-handler mailto io.github.dogusp.my-mail.desktop"
+    property string linkCommand: "xdg-settings set default-url-scheme-handler mailto io.github.dogusp.asya-mail.desktop"
     property bool teachKeys: false
     property var taughtKeys: [{ name: "Next and previous message", keys: ["Up", "Down"] },
                               { name: "Archive", keys: ["Backspace"] }, { name: "Reply", keys: ["Ctrl+R"] },

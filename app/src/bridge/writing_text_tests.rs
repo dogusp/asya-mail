@@ -1,5 +1,5 @@
-use my_mail_core::writing::{HiddenPeople, RecipientList};
-use my_mail_core::{AccountId, ClaimedAddress, DisplayName, Timestamp};
+use asya_mail_core::writing::{HiddenPeople, RecipientList};
+use asya_mail_core::{AccountId, ClaimedAddress, DisplayName, Timestamp};
 
 use super::super::when::tests::calendar;
 use super::*;
@@ -10,8 +10,8 @@ fn at() -> Timestamp {
     Timestamp::from_unix_millis(NOW)
 }
 
-fn draft() -> my_mail_core::writing::DraftId {
-    my_mail_core::writing::DraftId::from_raw(1).expect("a draft's id")
+fn draft() -> asya_mail_core::writing::DraftId {
+    asya_mail_core::writing::DraftId::from_raw(1).expect("a draft's id")
 }
 
 #[test]

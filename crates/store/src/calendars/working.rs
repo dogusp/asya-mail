@@ -1,7 +1,7 @@
 //! When the user works, as their mailboxes say it. It is kept, so that the calendar looks the same before anybody was asked and
 //! without a network.
 
-use my_mail_model::{AccountId, Weekday, Weekdays, WorkTimes};
+use asya_mail_model::{AccountId, Weekday, Weekdays, WorkTimes};
 use rusqlite::params;
 
 use crate::db::Db;

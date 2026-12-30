@@ -4,7 +4,7 @@
 //! **what would tell somebody is refused unless the user asked for it** ([`Telling`]), and what the server does not
 //! do is reported, so that the core sends it by mail and nobody is told twice or never.
 
-use my_mail_ical::{Address, Calendar, Event};
+use asya_mail_ical::{Address, Calendar, Event};
 
 use crate::error::{DavError, Result};
 use crate::file::{File, differs_privately};
@@ -29,9 +29,9 @@ pub enum Telling {
 /// people alone. Where people are in it already, the server may tell them as well.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Choice {
-    /// my-mail tells them by mail ([`Told::ByMail`]).
+    /// Asya Mail tells them by mail ([`Told::ByMail`]).
     ByMail,
-    /// my-mail tells nobody.
+    /// Asya Mail tells nobody.
     Nobody,
 }
 
@@ -123,7 +123,7 @@ fn sender_of(homes: &Homes, calendar: Option<&Calendar>) -> (Sender, Option<Part
     for event in calendar
         .into_iter()
         .flat_map(|calendar| &calendar.series)
-        .flat_map(my_mail_ical::Series::events)
+        .flat_map(asya_mail_ical::Series::events)
     {
         match sender(homes, event) {
             by_server @ (Sender::Server | Sender::Unknown, _) => return by_server,
@@ -265,7 +265,7 @@ fn left_out<F: File>(homes: &Homes, before: Option<&F>, after: Option<&F>) -> Ve
             .into_iter()
             .flat_map(|calendar| &calendar.series);
         series
-            .flat_map(my_mail_ical::Series::events)
+            .flat_map(asya_mail_ical::Series::events)
             .cloned()
             .collect()
     };
@@ -304,7 +304,7 @@ fn audience<F: File>(own: &[Address], file: &F) -> Vec<Line> {
         .meetings()
         .into_iter()
         .flat_map(|calendar| &calendar.series)
-        .flat_map(my_mail_ical::Series::events);
+        .flat_map(asya_mail_ical::Series::events);
     let mut lines = Vec::new();
     for event in events {
         let holder = event.organizer().map(|organizer| organizer.address);
@@ -353,7 +353,7 @@ impl<F: File> Plan<F> {
             .and_then(F::meetings)
             .into_iter()
             .flat_map(|calendar| &calendar.series)
-            .flat_map(my_mail_ical::Series::events);
+            .flat_map(asya_mail_ical::Series::events);
         for event in events {
             // An earlier try of the same call can have told the server to leave them, when it didn't say yet that it
             // invites.
@@ -639,7 +639,7 @@ mod tests {
             let more = "ATTENDEE:mailto:cem@example.com\r\n";
             let is_mine = lines.starts_with(MINE);
             let mut quiet = event(&(lines + if is_mine { "" } else { more }));
-            quiet.set_schedule_agent(my_mail_ical::ScheduleAgent::Client);
+            quiet.set_schedule_agent(asya_mail_ical::ScheduleAgent::Client);
             let plan = plan(&server, None, Some(&event(MINE)), Telling::People).unwrap();
             let Told::ByServer { not_reached } = plan.told(Some(&quiet), plan.file.as_ref()) else {
                 panic!("the server")

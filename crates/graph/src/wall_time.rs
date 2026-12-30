@@ -4,7 +4,7 @@
 //! A flag that is due "on Friday" and an absence that ends "on Monday at 9" are days and hours
 //! where the user is, not moments: they are sent as the clock reads there, with the zone's name.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::{Value, json};
 
 use crate::text;

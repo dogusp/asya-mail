@@ -1,24 +1,24 @@
-; my-mail's installer for Windows (Inno Setup, inno.txt). build.sh compiles it:
+; asya-mail's installer for Windows (Inno Setup, inno.txt). build.sh compiles it:
 ;
-;   ISCC /DVersion=<x.y.z> /DNumbers=<x.y.z.0> /DBundle=<the folder to install> /O<where to> my-mail.iss
+;   ISCC /DVersion=<x.y.z> /DNumbers=<x.y.z.0> /DBundle=<the folder to install> /O<where to> asya-mail.iss
 ;
-; For one user, without administrator rights: into %LOCALAPPDATA%\Programs\my-mail, and all it writes to the registry is
-; that user's. The mail is in another folder, %LOCALAPPDATA%\my-mail, which an update never touches. Nothing is deleted but what an installed
-; my-mail wrote: its files are listed in my-mail.files, and Setup refuses a folder with other files in it unless
-; my-mail is installed there. Who removes my-mail
+; For one user, without administrator rights: into %LOCALAPPDATA%\Programs\asya-mail, and all it writes to the registry is
+; that user's. The mail is in another folder, %LOCALAPPDATA%\asya-mail, which an update never touches. Nothing is deleted but what an installed
+; asya-mail wrote: its files are listed in asya-mail.files, and Setup refuses a folder with other files in it unless
+; asya-mail is installed there. Who removes asya-mail
 ; is asked whether the mail goes too; without an answer (/VERYSILENT) it stays, unless /REMOVEMAIL says otherwise.
 
 ; What the user reads, and the name inside: of the program, its folder and its keys in the registry. The second one stayed when
-; my-mail became Asya Mail (1.1.0), so that a new version goes over the old one.
+; asya-mail became Asya Mail (1.1.0), so that a new version goes over the old one.
 #define Name "Asya Mail"
-#define Program "my-mail"
+#define Program "asya-mail"
 #define Publisher "dogusp"
-#define Id "io.github.dogusp.my-mail"
+#define Id "io.github.dogusp.asya-mail"
 #define Site "https://github.com/dogusp/asya-mail"
 ; What a link is opened by: a class of our own, which the list of default programs names.
-#define LinkClass "my-mail.Url.mailto"
+#define LinkClass "asya-mail.Url.mailto"
 ; The same for a message that is a file.
-#define FileClass "my-mail.File.eml"
+#define FileClass "asya-mail.File.eml"
 
 [Setup]
 AppId={#Id}
@@ -41,13 +41,13 @@ DisableDirPage=yes
 DisableProgramGroupPage=yes
 UninstallDisplayName={#Name}
 UninstallDisplayIcon={app}\{#Program}.exe
-SetupIconFile=my-mail.ico
+SetupIconFile=asya-mail.ico
 OutputBaseFilename=asya-mail-{#Version}-x86_64-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern dynamic
 ChangesAssociations=yes
-; A running my-mail is asked to close, as it is when the user signs out; it finishes what it writes.
+; A running asya-mail is asked to close, as it is when the user signs out; it finishes what it writes.
 CloseApplications=yes
 RestartApplications=no
 TimeStampsInUTC=yes
@@ -56,18 +56,18 @@ TimeStampsInUTC=yes
 Source: "{#Bundle}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [InstallDelete]
-; The entry in the Start menu of a version that was still called my-mail.
+; The entry in the Start menu of a version that was still called asya-mail.
 Type: files; Name: "{userprograms}\{#Program}.lnk"
 
 [Icons]
-; With the id Windows knows my-mail's notifications and its button on the taskbar by.
+; With the id Windows knows asya-mail's notifications and its button on the taskbar by.
 Name: "{userprograms}\{#Name}"; Filename: "{app}\{#Program}.exe"; AppUserModelID: "{#Id}"; Comment: "Mail and calendar"
 
 [Registry]
 ; The name and the picture of our notifications (crates/system/src/notifications/windows.rs).
 Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#Id}"; ValueType: string; ValueName: "DisplayName"; ValueData: "{#Name}"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#Id}"; ValueType: string; ValueName: "IconUri"; ValueData: "{app}\my-mail.png"
-; my-mail among the programs the user can choose for mail links, in Settings. It never makes itself the default.
+Root: HKCU; Subkey: "Software\Classes\AppUserModelId\{#Id}"; ValueType: string; ValueName: "IconUri"; ValueData: "{app}\asya-mail.png"
+; asya-mail among the programs the user can choose for mail links, in Settings. It never makes itself the default.
 Root: HKCU; Subkey: "Software\Classes\{#LinkClass}"; ValueType: string; ValueData: "Mail address"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\{#LinkClass}"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCU; Subkey: "Software\Classes\{#LinkClass}\DefaultIcon"; ValueType: string; ValueData: "{app}\{#Program}.exe,0"
@@ -91,13 +91,13 @@ Filename: "{app}\{#Program}.exe"; Description: "Start {#Name}"; Flags: nowait po
 [Code]
 const
   { Written by build.sh: the id, then every file of the bundle by its path in it. }
-  ListName = 'my-mail.files';
+  ListName = 'asya-mail.files';
   IsALink = $400; { FILE_ATTRIBUTE_REPARSE_POINT }
 
 var
   MailGoes: Boolean;
   KeysAreNamed: Boolean;
-  { What the my-mail that is installed over wrote. }
+  { What the asya-mail that is installed over wrote. }
   Before: TStringList;
 
 { The container the two helpers without rights run in (crates/confine), and that Windows writes no reports about them. }
@@ -122,7 +122,7 @@ begin
   end;
 end;
 
-{ Whether Windows knows my-mail to be installed in this folder. }
+{ Whether Windows knows asya-mail to be installed in this folder. }
 function IsOurs(Folder: String): Boolean;
 var
   Place: String;
@@ -131,7 +131,7 @@ begin
     and (CompareText(RemoveBackslashUnlessRoot(Place), RemoveBackslashUnlessRoot(Folder)) = 0);
 end;
 
-{ The files of the my-mail in this folder. Nothing when none is there, or when its list is gone: then nobody knows what is
+{ The files of the asya-mail in this folder. Nothing when none is there, or when its list is gone: then nobody knows what is
   its own, and nothing is deleted. }
 function FilesOfOurs(Folder: String): TStringList;
 begin
@@ -148,7 +148,7 @@ function GetFileVersionInfoSize(Name: String; var Unused: DWORD): DWORD;
 function GetFileVersionInfo(Name: String; Unused, Size: DWORD; Data: String): BOOL;
   external 'GetFileVersionInfoW@version.dll stdcall setuponly';
 
-{ Whether a program says this about itself in its version: my-mail.rc, or the like of another. }
+{ Whether a program says this about itself in its version: asya-mail.rc, or the like of another. }
 function Says(Data, What, Wanted: String): Boolean;
 var
   At: Integer;
@@ -165,7 +165,7 @@ begin
   Result := Copy(Data, At, Length(Wanted) + 1) = Wanted + #0;
 end;
 
-{ Whether my-mail.exe is in the folder, and is our program. The entry about it in the registry can be older than what is there. }
+{ Whether asya-mail.exe is in the folder, and is our program. The entry about it in the registry can be older than what is there. }
 function HasOurProgram(Folder: String): Boolean;
 var
   Program_, Data: String;
@@ -212,13 +212,13 @@ begin
     Exit;
   end;
   Before := FilesOfOurs(Folder);
-  { A my-mail without its list is damaged, and installing over it mends that. But it has to be there: what else is in the
+  { A asya-mail without its list is damaged, and installing over it mends that. But it has to be there: what else is in the
     folder could have names like ours, and would be written over. }
   if (Before.Count = 0) and not IsEmpty(Folder) and not (IsOurs(Folder) and HasOurProgram(Folder)) then
     Result := 'There are other files in ' + Folder + '. Asya Mail doesn''t mix with them: move them away, then start this again.';
 end;
 
-{ Removes one file of the my-mail before, and the folders it leaves empty. }
+{ Removes one file of the asya-mail before, and the folders it leaves empty. }
 procedure RemoveOld(Folder, Name: String);
 var
   Found: TFindRec;
@@ -249,7 +249,7 @@ begin
     Parent := ExtractFileDir(Parent);
 end;
 
-{ What the my-mail before had and this one hasn't goes when the new one is there. }
+{ What the asya-mail before had and this one hasn't goes when the new one is there. }
 procedure CurStepChanged(Step: TSetupStep);
 var
   Now: TStringList;
@@ -313,15 +313,15 @@ begin
     Exit;
   { Whatever was not made is not there: nothing to be told of. }
   try
-    DeleteAppContainerProfile('my-mail.helper');
-    WerRemoveExcludedApplication('my-mail-seal.exe', False);
-    WerRemoveExcludedApplication('my-mail-pst.exe', False);
+    DeleteAppContainerProfile('asya-mail.helper');
+    WerRemoveExcludedApplication('asya-mail-seal.exe', False);
+    WerRemoveExcludedApplication('asya-mail-pst.exe', False);
   except
     Log(GetExceptionMessage);
   end;
   if not MailGoes then
     Exit;
-  { my-mail knows which files are its own (app/src/uninstall.rs); the uninstaller deletes nothing out there itself. }
+  { asya-mail knows which files are its own (app/src/uninstall.rs); the uninstaller deletes nothing out there itself. }
   Option := '--remove-everything';
   if KeysAreNamed then
     Option := '--remove-everything-and-keys';

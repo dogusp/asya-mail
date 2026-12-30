@@ -23,7 +23,7 @@ yanked = "deny"
 ignore = []
 
 [licenses]
-# Every licence must be compatible with distributing my-mail under GPL-3.0-or-later. Only licences
+# Every licence must be compatible with distributing Asya Mail under GPL-3.0-or-later. Only licences
 # that actually occur in the tree are listed (`cargo deny list -l license`); a dependency with a new
 # licence fails the check until someone has looked at that licence and added it here.
 allow = [
@@ -34,7 +34,7 @@ allow = [
     "BSL-1.0",
     "GPL-3.0-or-later",
     "ISC",
-    # LGPL-2.0-or-later (2026-12-23): sequoia-openpgp and buffered-reader, which my-mail-seal signs and encrypts with
+    # LGPL-2.0-or-later (2026-12-23): sequoia-openpgp and buffered-reader, which asya-mail-seal signs and encrypts with
     # (crates/seal-helper). "Or later" includes the LGPL 3, which is the GPL 3 with more permissions, so a work under
     # GPL-3.0-or-later may have it inside.
     "LGPL-2.0-or-later",
@@ -61,7 +61,7 @@ ignore = false
 [bans]
 # Two versions of one crate cost build time, not correctness: reported, not fatal.
 multiple-versions = "warn"
-# `*` versions make builds unreproducible. Workspace path dependencies (`my-mail-core`) carry no
+# `*` versions make builds unreproducible. Workspace path dependencies (`asya-mail-core`) carry no
 # version and are allowed.
 wildcards = "deny"
 allow-wildcard-paths = true

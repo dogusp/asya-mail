@@ -1,4 +1,4 @@
-use my_mail_core::{
+use asya_mail_core::{
     AccountKind, Narrowed, Problem, ProblemReason, ReminderOf, RepliesMistake, Timestamp,
 };
 
@@ -176,7 +176,7 @@ fn an_account_is_chosen_by_its_place() {
 fn an_account_removed_while_its_page_is_open_makes_room_for_the_next() {
     let mut bench = Bench::with(RepliesMode::On);
     let left = account(AccountKind::Personal, "alex@example.org");
-    let left = my_mail_core::AccountSummary {
+    let left = asya_mail_core::AccountSummary {
         id: bench.own,
         ..left
     };
@@ -748,7 +748,7 @@ fn what_was_typed_last_is_kept_whatever_the_page_shows() {
     // The connection went while the typing did not rest yet.
     bench.told(RepliesPage {
         state: RepliesState::AsOf {
-            read_at: my_mail_core::Timestamp::now(),
+            read_at: asya_mail_core::Timestamp::now(),
         },
         ..page(account, RepliesMode::On)
     });

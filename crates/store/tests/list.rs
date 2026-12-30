@@ -6,15 +6,15 @@
 
 mod common;
 
-use common::{link, new_account, remote_folder, remote_message};
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Classification, DeltaCursor, FlagStatus, FolderId, FolderRole, Grouping, ListFilter,
     ListScope, ListView, RemoteMessage, SortBy,
 };
-use my_mail_store::{
+use asya_mail_store::{
     FolderChange, FolderCounts, FolderPage, MAX_WINDOW, MessageChange, MessagePage, Store,
     StoreError, WindowStart,
 };
+use common::{link, new_account, remote_folder, remote_message};
 
 fn done(text: &str) -> DeltaCursor {
     DeltaCursor::Done(link(text))
@@ -268,9 +268,9 @@ async fn to_me_finds_the_accounts_addresses_and_aliases() {
     let addressed = |server_id: &str, to: &str, cc: &str| {
         let mut message = remote_message(server_id, 1);
         message.to = vec![common::person("Someone")];
-        message.to[0].address = my_mail_model::ClaimedAddress::new(to);
+        message.to[0].address = asya_mail_model::ClaimedAddress::new(to);
         message.cc = vec![common::person("Else")];
-        message.cc[0].address = my_mail_model::ClaimedAddress::new(cc);
+        message.cc[0].address = asya_mail_model::ClaimedAddress::new(cc);
         message
     };
     put(
@@ -418,7 +418,7 @@ async fn windows_refuse_what_they_cannot_answer() {
         .list_window(all, WindowStart::Offset(0), 10)
         .await
         .unwrap();
-    assert_eq!(window, my_mail_store::Window::default());
+    assert_eq!(window, asya_mail_store::Window::default());
     // A folder that was removed is an error the list can show.
     store.set_removal_pending(account, false).await.unwrap();
     store

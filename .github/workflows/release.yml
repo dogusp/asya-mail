@@ -49,7 +49,7 @@ jobs:
             echo "::error::The tag says $version, Cargo.toml says $cargo_version."
             exit 1
           fi
-          if ! grep -F "version=\"$version\"" packaging/flatpak/io.github.dogusp.my-mail.metainfo.xml | grep -F "<release " | grep -qvF development; then
+          if ! grep -F "version=\"$version\"" packaging/flatpak/io.github.dogusp.asya-mail.metainfo.xml | grep -F "<release " | grep -qvF development; then
             echo "::error::The AppStream metadata has no release $version."
             exit 1
           fi
@@ -59,7 +59,7 @@ jobs:
       - name: The Flatpak stands on a runtime that is released
         if: github.event_name == 'push'
         run: |
-          if ! grep -Eq "^runtime-version: '[0-9]+\.[0-9]+'$" packaging/flatpak/io.github.dogusp.my-mail.yml; then
+          if ! grep -Eq "^runtime-version: '[0-9]+\.[0-9]+'$" packaging/flatpak/io.github.dogusp.asya-mail.yml; then
             echo "::error::The Flatpak's runtime is no released one."
             exit 1
           fi
@@ -131,7 +131,7 @@ jobs:
         with:
           name: flatpak-trial
           path: |
-            ${{ runner.temp }}/packages/.my-mail-packages
+            ${{ runner.temp }}/packages/.asya-mail-packages
             ${{ runner.temp }}/packages/build/tests/release/examples/seal_installed
             ${{ runner.temp }}/packages/build/tests/release/examples/pst_installed
           include-hidden-files: true
@@ -169,7 +169,7 @@ jobs:
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: my-mail-x86_64.flatpak
+          name: asya-mail-x86_64.flatpak
           path: ${{ runner.temp }}/flatpak
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -183,7 +183,7 @@ jobs:
           sudo apt-get install -yq --no-install-recommends flatpak dbus
           # An artifact loses the right to be started.
           chmod +x "$RUNNER_TEMP"/packages/build/tests/release/examples/*
-          dbus-run-session -- packaging/tests/flatpak.sh "$RUNNER_TEMP/flatpak/my-mail.flatpak" "$RUNNER_TEMP/packages"
+          dbus-run-session -- packaging/tests/flatpak.sh "$RUNNER_TEMP/flatpak/asya-mail.flatpak" "$RUNNER_TEMP/packages"
 
   # The installer for Windows and the disk image for macOS, built and then tried on machines that have neither Qt nor what
   # built them, by the same jobs as every trial of them. They take longest, so they are built while the tests run; nothing is
@@ -208,7 +208,7 @@ jobs:
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: my-mail-x86_64.flatpak
+          name: asya-mail-x86_64.flatpak
           path: parts/flatpak
 
       # packages-own-qt, packages-fedora

@@ -6,12 +6,12 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactCall, ContactCard, ContactEmail, ContactGroupId, ContactGroups, ContactId,
     ContactLabel, ContactPlaceId, ContactWork, EmailAddress, GroupKey, Kept, Member, NewItemKey,
     PersonName, RemoteId, Timestamp,
 };
-use my_mail_store::{
+use asya_mail_store::{
     ItemCall, ItemsAdded, NewItemChange, OpenContact, OpenGroup, Store, StoreError, WaitingItem,
 };
 
@@ -413,7 +413,7 @@ impl Doing<'_> {
     ) -> Result<bool, StoreError> {
         let name = name.to_lowercase();
         let groups = self.store.contact_groups().await?;
-        let is_so = |group: &my_mail_store::ShownGroup| {
+        let is_so = |group: &asya_mail_store::ShownGroup| {
             group.account == account && Some(group.id) != but && group.name.to_lowercase() == name
         };
         Ok(groups.iter().any(is_so))

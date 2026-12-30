@@ -3,10 +3,10 @@
 //! **No `_` in a `match` over [`Verdict`], [`Unchecked`] or [`Closed`]**: a case that is new in those crates must not compile here
 //! until somebody has said what the user is told.
 
-use my_mail_layers::{Closed, Unchecked};
-use my_mail_seal::facts::{WhyWithdrawn, Withdrawn};
-use my_mail_seal::verdict::{HowKnown as Why, InOrder, LookedUp as Looked, Verdict};
-use my_mail_store::OwnKeyId;
+use asya_mail_layers::{Closed, Unchecked};
+use asya_mail_seal::facts::{WhyWithdrawn, Withdrawn};
+use asya_mail_seal::verdict::{HowKnown as Why, InOrder, LookedUp as Looked, Verdict};
+use asya_mail_store::OwnKeyId;
 
 use super::view::{
     CannotOpen, Doubt, HowKnown, KeyChoice, LookedUp, NotKnown, ProtectionNotice as Notice,

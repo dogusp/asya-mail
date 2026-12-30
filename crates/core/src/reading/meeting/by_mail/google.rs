@@ -5,7 +5,7 @@
 //! Google doesn't have can be on its way there: Google is asked once more before the card says so. A meeting Google doesn't have is
 //! answered by mail, and not put there.
 
-use my_mail_ical::{Ignored, InMail, Known, Method, Unlike, Verdict};
+use asya_mail_ical::{Ignored, InMail, Known, Method, Unlike, Verdict};
 
 use super::{ByMail, Found, Held, Judging, Offers, Reading};
 use crate::reading::meeting::State;

@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, EventCall, EventDraft, EventKind, EventNews, EventOutcome, EventRecord, EventSaved,
     EventSeen, EventWish, EventWork, ItemChangeId, Kept, MoveCall, MoveOutcome, Moved, Reply,
     StoredEvent, Subject, Telling, Told,
@@ -42,7 +42,7 @@ enum Then {
     Done,
     /// The connection is lost, before or after it did it.
     Lost { is_done: bool },
-    /// my-mail dies, before or after it did it.
+    /// Asya Mail dies, before or after it did it.
     Died { is_done: bool },
     /// It answers with an error until the change is given up. The first time it did it, or never.
     GivenUp { is_done: bool },
@@ -206,17 +206,17 @@ impl Course {
         let kept = self.kept();
         let said = |name: &str, set: &dyn Fn(&mut EventRecord)| {
             let kind = if self.what == What::Cut {
-                let rule = my_mail_model::RepeatRule {
+                let rule = asya_mail_model::RepeatRule {
                     every: 1,
-                    on: my_mail_model::RepeatOn::Days,
-                    ends: my_mail_model::RepeatEnd::After(3),
+                    on: asya_mail_model::RepeatOn::Days,
+                    ends: asya_mail_model::RepeatEnd::After(3),
                 };
-                EventKind::Series(my_mail_model::Repeats::By(rule))
+                EventKind::Series(asya_mail_model::Repeats::By(rule))
             } else {
                 EventKind::Single
             };
             let mut event = record(&id(name), "lunch", 10, kind);
-            event.description = Some(my_mail_model::Description::Plain(String::new()));
+            event.description = Some(asya_mail_model::Description::Plain(String::new()));
             set(&mut event);
             EventNews::Event(Box::new(StoredEvent {
                 event,

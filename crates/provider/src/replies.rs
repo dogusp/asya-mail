@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use my_mail_graph::{AccessTokens, OutsideAudience, WallTime};
-use my_mail_model::Timestamp;
+use asya_mail_graph::{AccessTokens, OutsideAudience, WallTime};
+use asya_mail_model::Timestamp;
 
 use crate::client::Client;
 use crate::error::ProviderError;
@@ -24,7 +24,7 @@ pub enum ReplyPeriod {
     },
 }
 
-/// Whom the replies are narrowed to at Google, where everybody gets the same text. my-mail doesn't change it.
+/// Whom the replies are narrowed to at Google, where everybody gets the same text. Asya Mail doesn't change it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Narrowed {
     /// Those in the contacts.
@@ -91,9 +91,9 @@ impl fmt::Debug for AutomaticRepliesChange {
     }
 }
 
-impl From<my_mail_graph::ReplyPeriod> for ReplyPeriod {
-    fn from(period: my_mail_graph::ReplyPeriod) -> Self {
-        use my_mail_graph::ReplyPeriod as Graph;
+impl From<asya_mail_graph::ReplyPeriod> for ReplyPeriod {
+    fn from(period: asya_mail_graph::ReplyPeriod) -> Self {
+        use asya_mail_graph::ReplyPeriod as Graph;
         match period {
             Graph::Off => Self::Off,
             Graph::Always => Self::Always(None),
@@ -102,7 +102,7 @@ impl From<my_mail_graph::ReplyPeriod> for ReplyPeriod {
     }
 }
 
-impl From<ReplyPeriod> for my_mail_graph::ReplyPeriod {
+impl From<ReplyPeriod> for asya_mail_graph::ReplyPeriod {
     /// Microsoft has no beginning for replies without an end.
     fn from(period: ReplyPeriod) -> Self {
         match period {
@@ -113,8 +113,8 @@ impl From<ReplyPeriod> for my_mail_graph::ReplyPeriod {
     }
 }
 
-impl From<my_mail_graph::AutomaticReplies> for AutomaticReplies {
-    fn from(replies: my_mail_graph::AutomaticReplies) -> Self {
+impl From<asya_mail_graph::AutomaticReplies> for AutomaticReplies {
+    fn from(replies: asya_mail_graph::AutomaticReplies) -> Self {
         Self {
             period: replies.period.into(),
             outside: replies.outside,
@@ -125,7 +125,7 @@ impl From<my_mail_graph::AutomaticReplies> for AutomaticReplies {
     }
 }
 
-impl From<AutomaticRepliesChange> for my_mail_graph::AutomaticRepliesChange {
+impl From<AutomaticRepliesChange> for asya_mail_graph::AutomaticRepliesChange {
     fn from(change: AutomaticRepliesChange) -> Self {
         Self {
             period: change.period.map(Into::into),
@@ -146,7 +146,7 @@ impl<T> Client<T> {
 }
 
 /// Automatic replies, where the mailbox has them
-/// ([`Capabilities::automatic_replies`](my_mail_model::Capabilities::automatic_replies)).
+/// ([`Capabilities::automatic_replies`](asya_mail_model::Capabilities::automatic_replies)).
 impl<T: AccessTokens> Client<T> {
     /// The mailbox's automatic replies.
     ///

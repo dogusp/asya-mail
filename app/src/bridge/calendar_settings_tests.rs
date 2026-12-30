@@ -1,7 +1,7 @@
 //! Settings → Calendar. The desktop's week begins on Monday, and the first mailbox says when one works.
 
-use my_mail_core::calendar::{CalendarRights, Look, Offers, Shape};
-use my_mail_core::{AccountId, AccountKind, Zone};
+use asya_mail_core::calendar::{CalendarRights, Look, Offers, Shape};
+use asya_mail_core::{AccountId, AccountKind, Zone};
 
 use super::super::mail_data::tests::account;
 use super::super::when::tests::{NOW, american, calendar as clock};

@@ -2,18 +2,18 @@
 //!
 //! A signature is stored as HTML with its pictures inside (`data:`), so that it is whole by itself.
 //! In a mail each picture is a part of its own, known by a Content-ID; those are given when the
-//! signatures are read at the start and stay the same while my-mail runs, because the editors know the
+//! signatures are read at the start and stay the same while Asya Mail runs, because the editors know the
 //! pictures by them.
 
 use std::collections::HashMap;
 
-use base64::Engine as _;
-use base64::prelude::BASE64_STANDARD;
-use my_mail_compose::{
+use asya_mail_compose::{
     DraftSignature, EmbeddedPicture, Fragment, PictureSource, SignatureId, TextTooLong,
 };
-use my_mail_model::AccountId;
-use my_mail_store::{Signature, SignatureChoice, Store, StoreError};
+use asya_mail_model::AccountId;
+use asya_mail_store::{Signature, SignatureChoice, Store, StoreError};
+use base64::Engine as _;
+use base64::prelude::BASE64_STANDARD;
 
 use super::record::{picture_name, picture_source};
 use super::view::{AccountSignatures, SignatureRow, Signatures};

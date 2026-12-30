@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A new contact, or one that is changed (DESIGN §3.37). The core (`form`) reads what is typed, says what is wrong and what each account
 // can keep. The middle scrolls when it is long; Save and Cancel stay. `Ctrl+S` saves, Esc and Cancel leave: what was typed comes back

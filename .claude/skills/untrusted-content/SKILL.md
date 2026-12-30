@@ -1,6 +1,6 @@
 ---
 name: untrusted-content
-description: How my-mail handles mail content safely: parsing, HTML sanitising, the locked-down WebEngine view, remote content, links and attachments. Read before touching parsing, display or attachments.
+description: How Asya Mail handles mail content safely: parsing, HTML sanitising, the locked-down WebEngine view, remote content, links and attachments. Read before touching parsing, display or attachments.
 ---
 
 # Untrusted content

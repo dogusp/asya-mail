@@ -6,7 +6,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_gmail::{GmailClient, GmailError, HistoryId, LabelId};
+use asya_mail_gmail::{GmailClient, GmailError, HistoryId, LabelId};
 use tokio::sync::Notify;
 use tokio::task::JoinHandle;
 

@@ -8,7 +8,7 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarCall, CalendarId, CalendarWork, ContactCall, ContactGroupId, ContactId,
     ContactPlaceId, EventCall, EventKind, EventSeen, EventWork, ItemChangeId, Kept, MoveCall,
     NewItemKey, RemoteId, Timestamp,
@@ -210,7 +210,7 @@ pub struct WaitingItem {
     /// The account.
     pub account: AccountId,
     /// The event in question, as it is stored here.
-    pub event: Option<my_mail_model::EventId>,
+    pub event: Option<asya_mail_model::EventId>,
     /// The contact in question, for a change of contacts.
     pub contact: Option<ContactId>,
     /// The group.
@@ -241,7 +241,7 @@ pub struct WaitingItem {
     /// What the user knows of it going on for long ([`Store::note_late`]); `None`: nothing.
     pub late_told: Option<LateTold>,
     /// For a move: the event, and the meetings of its series that have a row of their own. What is shown of any of them is about it.
-    pub moves: Vec<my_mail_model::EventId>,
+    pub moves: Vec<asya_mail_model::EventId>,
 }
 
 /// What the user knows of a move that goes on for long.
@@ -339,7 +339,7 @@ impl Store {
     /// The read errors of [`Store::accounts`].
     pub async fn event_sight(
         &self,
-        event: my_mail_model::EventId,
+        event: asya_mail_model::EventId,
     ) -> Result<Option<EventSight>, StoreError> {
         self.call(move |connection, path| EventSight::of(Db::new(connection, path), event.raw()))
             .await
@@ -355,7 +355,7 @@ impl Store {
     pub async fn add_seen_change(
         &self,
         change: NewItemChange,
-        event: my_mail_model::EventId,
+        event: asya_mail_model::EventId,
         sight: EventSight,
         due_at: Option<Timestamp>,
     ) -> Result<ItemsAdded, StoreError> {
@@ -377,7 +377,7 @@ impl Store {
         &self,
         draft: i64,
         change: NewItemChange,
-        seen: Option<(my_mail_model::EventId, EventSight)>,
+        seen: Option<(asya_mail_model::EventId, EventSight)>,
         due_at: Option<Timestamp>,
     ) -> Result<ItemsAdded, StoreError> {
         self.step_with(Safe::AtOnce, vec![change], move |db, changes| {
@@ -510,7 +510,7 @@ impl Store {
         self.step(move |db| to_ask(db, now, Queue::Contacts)).await
     }
 
-    /// Puts back what an account's work on calendars was asking for when it ended, with my-mail or by itself; how many. The next time it is
+    /// Puts back what an account's work on calendars was asking for when it ended, with Asya Mail or by itself; how many. The next time it is
     /// asked as something that may have been done. **Before the first request**, when nobody waits for an answer any more: what
     /// is on its way is handed out to nobody.
     ///
@@ -984,7 +984,7 @@ fn waiting(db: Db<'_>, one: &Placed<'_>, all: &[Placed<'_>]) -> Result<WaitingIt
 }
 
 /// The rows of the event a move is about.
-fn moved_rows(db: Db<'_>, change: &ChangeRow) -> Result<Vec<my_mail_model::EventId>, StoreError> {
+fn moved_rows(db: Db<'_>, change: &ChangeRow) -> Result<Vec<asya_mail_model::EventId>, StoreError> {
     let Some(event) = change
         .event
         .filter(|_| matches!(change.call, ItemCall::Move(_)))
@@ -2068,7 +2068,7 @@ fn ask(
 fn add_seen(
     db: Db<'_>,
     changes: &[NewItemChange],
-    event: my_mail_model::EventId,
+    event: asya_mail_model::EventId,
     sight: &EventSight,
     due_at: Option<Timestamp>,
 ) -> Result<ItemsAdded, StoreError> {

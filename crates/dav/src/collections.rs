@@ -3,7 +3,7 @@
 
 use std::fmt::Write as _;
 
-use my_mail_net::ServerText;
+use asya_mail_net::ServerText;
 
 use crate::answer::{Multi, Reply, problem};
 use crate::client::Dav;

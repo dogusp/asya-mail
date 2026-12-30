@@ -3,8 +3,8 @@
 
 #![no_main]
 
+use asya_mail_graph::fuzzing;
 use libfuzzer_sys::fuzz_target;
-use my_mail_graph::fuzzing;
 
 fuzz_target!(|text: &str| {
     if let Ok(value) = serde_json::from_str::<serde_json::Value>(text) {

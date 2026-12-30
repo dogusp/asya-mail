@@ -4,11 +4,11 @@
 
 mod common;
 
-use common::{ALL_MAIL, BIN, Fake, PLAIN, Trick, at, inbox, named, next_size, uid, uids};
-use my_mail_imap::{
+use asya_mail_imap::{
     Condition, Feature, Flag, FolderCheck, GmailLabel, ImapError, KnownFolder, Query, SyncLevel,
     Term,
 };
+use common::{ALL_MAIL, BIN, Fake, PLAIN, Trick, at, inbox, named, next_size, uid, uids};
 
 fn own(name: &str) -> GmailLabel {
     GmailLabel::Own(named(name))

@@ -1,12 +1,12 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Run by many_views.rs: twelve views of moving pages, which end and begin anew while others are drawn. A
 // view's turn is over by what the others do, never by the clock, so a busy computer only makes it slower:
 // when `most` pages are on screen the oldest of them goes, and with every third page that comes, one that
 // is still on its way goes as well.
 //
-// Beside them small views end while my-mail still looks whether they are drawn. Qt's render thread jumps
+// Beside them small views end while Asya Mail still looks whether they are drawn. Qt's render thread jumps
 // to an address that is gone when such a look ends with its view (QTBUG-152921), or it deletes the look
 // while the main thread sends its signal, and the main thread crashes.
 //

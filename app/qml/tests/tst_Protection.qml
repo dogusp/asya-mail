@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Signed and encrypted mail in the reading pane (DESIGN §3.39): the marks, the panel that explains them, what stands over the text or

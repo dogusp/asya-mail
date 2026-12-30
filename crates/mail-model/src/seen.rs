@@ -75,7 +75,7 @@ impl<F: Clone + PartialEq + Serialize + DeserializeOwned> Seen<F> {
     ///
     /// # Errors
     ///
-    /// [`StoredError::NewerForm`] when a newer my-mail wrote it.
+    /// [`StoredError::NewerForm`] when a newer Asya Mail wrote it.
     pub fn read(kept: &Kept) -> Result<Self, StoredError> {
         let text: Text<F> = match stored::read(WHAT, FORM, kept.as_str()) {
             Ok(text) => text,

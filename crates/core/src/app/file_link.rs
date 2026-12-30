@@ -7,9 +7,9 @@ use std::path::{Path, PathBuf};
 use url::Url;
 
 /// What a start is handed over with for this argument, when it names a file with a message: the file's address, whole, as the
-/// running my-mail has another working directory. `None` for anything else.
+/// running Asya Mail has another working directory. `None` for anything else.
 ///
-/// Whether a message is in it is found out when it is read. An address is taken whatever the name, as the system chose my-mail
+/// Whether a message is in it is found out when it is read. An address is taken whatever the name, as the system chose Asya Mail
 /// for the file; a path must end in `.eml`, as arguments of other kinds look like paths.
 #[must_use]
 pub fn file_link(argument: &OsStr) -> Option<String> {

@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 use tokio::sync::{OwnedRwLockReadGuard, OwnedRwLockWriteGuard, RwLock, watch};
 
 /// The places. Cheap to clone; every clone is the same.
@@ -33,7 +33,7 @@ impl Working {
     /// Ends when somebody waits to change where the calendars are: the work is to be ended then, and this dropped.
     pub(crate) async fn is_unwanted(&mut self) {
         if self.waiting.wait_for(|waiting| *waiting > 0).await.is_err() {
-            // The account's place is there as long as my-mail runs.
+            // The account's place is there as long as Asya Mail runs.
             std::future::pending::<()>().await;
         }
     }

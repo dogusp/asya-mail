@@ -5,13 +5,13 @@
 
 mod common;
 
-use common::{client, fixture, json, preferences, query};
-use my_mail_graph::{
+use asya_mail_graph::{
     ConversationId, DeltaLink, ErrorKind, FlagStatus, FolderId, GraphError, Importance, Inference,
     ItemKind, MessageChange, MessageDelta, MessageField, MessageId, MessageRecord, MessageWindow,
     PageNext, RemovalReason,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{client, fixture, json, preferences, query};
 use wiremock::matchers::{method, path, query_param};
 use wiremock::{Mock, MockServer};
 
@@ -352,7 +352,7 @@ async fn a_smaller_page_size_is_asked_for_when_configured() {
         .respond_with(json(200, fixture("messages-delta-2.json", &server)))
         .mount(&server)
         .await;
-    let graph = my_mail_graph::GraphClient::new(
+    let graph = asya_mail_graph::GraphClient::new(
         common::config(&server).with_page_size(5),
         std::sync::Arc::new(common::FakeTokens::default()),
     )

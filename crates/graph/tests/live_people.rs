@@ -1,12 +1,12 @@
 //! Live tests of contacts, the directory and rules against the real Microsoft Graph with the test accounts (the
-//! `testing` skill). `#[ignore]`d, and run only with `MY_MAIL_LIVE=1`:
+//! `testing` skill). `#[ignore]`d, and run only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live_people -- --ignored --test-threads=1 --nocapture
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live_people -- --ignored --test-threads=1 --nocapture
 //! ```
 //!
 //! Contacts and the directory need `CONTACTS_PERMISSION` and `DIRECTORY_PERMISSION`, which the test accounts must
-//! have agreed to; without them that part says so and fails. Everything made is named `my-mail live test …` and
+//! have agreed to; without them that part says so and fails. Everything made is named `asya-mail live test …` and
 //! deleted at the end; what a crashed run left is deleted first.
 //!
 //! **Changing a rule may remove rules Outlook has switched off** (`rules/mod.rs`): for test accounts only.
@@ -23,12 +23,12 @@ mod live_support;
 
 use std::collections::HashSet;
 
-use live_support::{Live, PREFIX, Raw, client, live, session, unique};
-use my_mail_auth::LiveTestSlot;
-use my_mail_graph::{
+use asya_mail_auth::LiveTestSlot;
+use asya_mail_graph::{
     CalendarDate, ContactCard, ContactOutcome, ContactPlace, FolderId, GraphClient, Mailbox,
     PostalAddress, RuleAction, RuleOutcome, RuleTest, RuleWish, TransactionId, WishedAction,
 };
+use live_support::{Live, PREFIX, Raw, client, live, session, unique};
 use serde_json::json;
 
 const MAIN: ContactPlace = ContactPlace::Main;
@@ -176,7 +176,10 @@ async fn rules(slot: LiveTestSlot) {
         stops: true,
     };
     // Words no mail has.
-    let words = vec!["mymaillivetest a".to_owned(), "mymaillivetest b".to_owned()];
+    let words = vec![
+        "asyamaillivetest a".to_owned(),
+        "asyamaillivetest b".to_owned(),
+    ];
     let draft = wish(vec![RuleTest::SubjectHas(words)])
         .for_microsoft()
         .unwrap();
@@ -190,7 +193,7 @@ async fn rules(slot: LiveTestSlot) {
         Some(first.id.clone()),
         "{slot}"
     );
-    let sender = vec!["mymaillivetest@example.com".to_owned()];
+    let sender = vec!["asyamaillivetest@example.com".to_owned()];
     let other = wish(vec![RuleTest::FromHas(sender)])
         .for_microsoft()
         .unwrap();

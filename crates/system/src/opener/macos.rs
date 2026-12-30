@@ -1,4 +1,4 @@
-//! macOS's workspace. **Not tried yet**: it compiles, and never ran.
+//! macOS's workspace.
 
 use std::path::Path;
 

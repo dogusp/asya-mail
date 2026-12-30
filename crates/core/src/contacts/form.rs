@@ -13,7 +13,7 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactAbilities, ContactCard, ContactChat, ContactDay, ContactEmail, ContactField, ContactId,
     ContactLabel, ContactLimits, ContactPage, ContactPhone, ContactPostal, ContactWish,
     EmailAddress, PersonName, address_key,

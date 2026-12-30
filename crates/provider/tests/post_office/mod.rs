@@ -23,10 +23,10 @@ pub(crate) mod imap;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
+use asya_mail_net::{Host, Reach, Trust};
+use asya_mail_smtp::{Security, Server};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use my_mail_net::{Host, Reach, Trust};
-use my_mail_smtp::{Security, Server};
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::task::JoinHandle;

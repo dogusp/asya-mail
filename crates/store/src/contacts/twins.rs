@@ -3,8 +3,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{AccountId, ContactId, ContactRecord};
-use my_mail_search::fold;
+use asya_mail_model::{AccountId, ContactId, ContactRecord};
+use asya_mail_search::fold;
 
 use super::persons::MOST_HOLDERS;
 use super::rows::{self, PersonRow};

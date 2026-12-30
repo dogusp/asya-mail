@@ -21,9 +21,9 @@ pub mod qobject {
         type QQuickTextDocument;
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/body_text.h");
+        include!("asya-mail/shims/body_text.h");
 
         /// See `app/shims/body_text.h`.
         ///

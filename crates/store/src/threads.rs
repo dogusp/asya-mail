@@ -15,7 +15,7 @@
 
 use std::collections::BTreeSet;
 
-use my_mail_model::{FolderId, InternetId, MessageId, References};
+use asya_mail_model::{FolderId, InternetId, MessageId, References};
 use rusqlite::params;
 
 use crate::db::Db;
@@ -36,14 +36,14 @@ pub(crate) const SCHEMA: &str = "CREATE TABLE thread_ids (
         refs       TEXT    NOT NULL CHECK (octet_length(refs) BETWEEN 1 AND 16384)
     ) STRICT;
     CREATE INDEX messages_by_talk ON messages (account_id, conversation_id, subject_key)
-        WHERE conversation_id >= 'my-mail:' AND conversation_id < 'my-mail;';
+        WHERE conversation_id >= 'asya-mail:' AND conversation_id < 'asya-mail;';
     UPDATE sync_passes SET last = last + 1 WHERE EXISTS (SELECT 1 FROM accounts WHERE access = 'imap');
     UPDATE message_sync SET cursor_kind = NULL, cursor = NULL, pass_open = 1, pass = (SELECT last FROM sync_passes)
         WHERE folder_id IN (SELECT f.id FROM folders AS f JOIN accounts AS a ON a.id = f.account_id
             WHERE a.access = 'imap');";
 
 /// That a conversation of `messages` was made here, in the words of the index `messages_by_talk`.
-const MADE_HERE: &str = "conversation_id >= 'my-mail:' AND conversation_id < 'my-mail;'";
+const MADE_HERE: &str = "conversation_id >= 'asya-mail:' AND conversation_id < 'asya-mail;'";
 
 /// The same of the table that a statement calls `name`.
 fn made_here_of(name: &str) -> String {
@@ -277,7 +277,7 @@ impl Joining<'_> {
         let mut known = known.into_iter();
         let mut conversation = known
             .next()
-            .unwrap_or_else(|| format!("my-mail:{}", self.id));
+            .unwrap_or_else(|| format!("asya-mail:{}", self.id));
         for other in known {
             if self.all_have_its_subject(&conversation)? && self.all_have_its_subject(&other)? {
                 conversation = self.unite(conversation, other, folders)?;

@@ -2,8 +2,8 @@
 //! cryptography: what OpenSSL gets was read strictly here before.
 //!
 //! An encrypted message has two parts: for each reader the message's key, encrypted for him, and the content,
-//! encrypted with that key. my-mail opens them in two processes, so that the private key and the content are never
-//! in the same one (ARCHITECTURE, "The helper without rights"). This crate stands in between, in my-mail itself:
+//! encrypted with that key. Asya Mail opens them in two processes, so that the private key and the content are never
+//! in the same one (ARCHITECTURE, "The helper without rights"). This crate stands in between, in Asya Mail itself:
 //!
 //! 1. [`Envelope::read`] reads the message strictly. What mail does not need is refused before any C code sees it.
 //! 2. [`Envelope::for_owner`] picks **the one** entry that is meant for a certificate and gives it as a
@@ -15,7 +15,7 @@
 //! that computes needs that form.
 //!
 //! A signed message is read by [`Signed`]: no more signatures, certificates and hashes than mail has, and only over
-//! plain content. The check itself (`my-mail-openssl-cms`) calls it, so nobody can forget it.
+//! plain content. The check itself (`asya-mail-openssl-cms`) calls it, so nobody can forget it.
 //!
 //! A file with private keys is taken apart by [`KeyStore`], in the process that opens it.
 //!
@@ -68,7 +68,7 @@ pub enum Refused {
     /// More readers, signatures or pieces of its content, or longer parts, than any mail has.
     #[error("the message has parts of a size no mail has")]
     TooLarge,
-    /// It is encrypted in a way that my-mail does not read, because it is weak or because no mail program uses it.
+    /// It is encrypted in a way that Asya Mail does not read, because it is weak or because no mail program uses it.
     #[error("the message is encrypted in a way Asya Mail does not read")]
     Unsupported,
 }

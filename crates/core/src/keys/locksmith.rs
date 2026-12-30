@@ -1,4 +1,4 @@
-//! **The only one that starts the helper of `my-mail-seal`, and the only one that has passphrases.**
+//! **The only one that starts the helper of `asya-mail-seal`, and the only one that has passphrases.**
 //!
 //! How long one stays in memory depends on where it is kept and on what the user chose ([`AskPassphrase`]):
 //!
@@ -6,13 +6,13 @@
 //! | --- | --- |
 //! | in the credential store | not at all: it is read for each use and wiped after it |
 //! | by the user, "After 15 minutes" | until 15 minutes after the last use |
-//! | by the user, "When my-mail starts" | until my-mail ends |
+//! | by the user, "When Asya Mail starts" | until Asya Mail ends |
 //! | by the user, "Every time" | until it was used once, at most [`UNUSED`] |
 //!
-//! Only what the user does is a use. What my-mail does by itself, and the page with the keys, neither uses one up nor keeps it
+//! Only what the user does is a use. What Asya Mail does by itself, and the page with the keys, neither uses one up nor keeps it
 //! longer ([`Locksmith::glance`]).
 //!
-//! "Keep it unlocked until my-mail closes" goes before the last three, for one key and this run.
+//! "Keep it unlocked until Asya Mail closes" goes before the last three, for one key and this run.
 //!
 //! At most two helpers run for what the user looks at, and one for everything else: a message can take a lot of memory, and
 //! what is looked at must not wait behind a draft.
@@ -21,27 +21,27 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD;
-use my_mail_auth::Ask;
-use my_mail_cms_envelope::{Identity, Purposes};
-use my_mail_confine::Secret;
-use my_mail_key_lookup::{KeyLookup, Offer, Over, Place, Problem, Publication, Search, offers};
-use my_mail_layers::{Own, OwnKeys, OwnPgpKey, Unlock, Unlocked};
-use my_mail_model::DisplayName;
-use my_mail_seal::facts::{Address, PgpKey, WhyWithdrawn};
-use my_mail_seal::own::{
+use asya_mail_auth::Ask;
+use asya_mail_cms_envelope::{Identity, Purposes};
+use asya_mail_confine::Secret;
+use asya_mail_key_lookup::{KeyLookup, Offer, Over, Place, Problem, Publication, Search, offers};
+use asya_mail_layers::{Own, OwnKeys, OwnPgpKey, Unlock, Unlocked};
+use asya_mail_model::DisplayName;
+use asya_mail_seal::facts::{Address, PgpKey, WhyWithdrawn};
+use asya_mail_seal::own::{
     BACKUP_WORDS, KeyFile, OwnKey as MadeKey, Stored, new_passphrase, usual_end,
 };
-use my_mail_seal::pgp::{Fingerprint, PublicKeys, Refused, SecretKey, Subkey};
-use my_mail_seal::protocol::{LeftOut as NotTaken, Locked, Why};
-use my_mail_seal::verdict::{Sender, Verdict};
-use my_mail_seal::{Error, Seals};
-use my_mail_store::{
+use asya_mail_seal::pgp::{Fingerprint, PublicKeys, Refused, SecretKey, Subkey};
+use asya_mail_seal::protocol::{LeftOut as NotTaken, Locked, Why};
+use asya_mail_seal::verdict::{Sender, Verdict};
+use asya_mail_seal::{Error, Seals};
+use asya_mail_store::{
     AskPassphrase, CompanyId, KeyAddress, KeyEntryId, KeyForm, KeyKind, KeyName, KeyPart, KeyRef,
     KeyStore, OwnKeyId, StoreError,
 };
-use my_mail_trust::{Judge, Kept as Looked, Roots};
+use asya_mail_trust::{Judge, Kept as Looked, Roots};
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
 use sha2::{Digest as _, Sha256};
 use tokio::sync::{OnceCell, Semaphore, SemaphorePermit};
 
@@ -345,7 +345,7 @@ impl<V: Vault, W: Workshop> Locksmith<V, W> {
 
 /// For reading.
 impl<V: Vault, W: Workshop> Locksmith<V, W> {
-    /// What our own keys are, for a [`Reader`](my_mail_layers::Reader). Damaged ones and those with another kind of name aren't in it.
+    /// What our own keys are, for a [`Reader`](asya_mail_layers::Reader). Damaged ones and those with another kind of name aren't in it.
     pub(crate) async fn own_keys(&self) -> Result<OwnKeys, StoreError> {
         let mut own = OwnKeys::default();
         for key in self.store.own_keys().await? {
@@ -494,7 +494,7 @@ fn certificate_ref(certificate: &[u8]) -> Option<KeyRef> {
 
 /// What a kind of key is called.
 pub(super) fn kind_name(kind: u8) -> Option<&'static str> {
-    my_mail_seal::pgp::kind_name(kind)
+    asya_mail_seal::pgp::kind_name(kind)
 }
 
 /// A passphrase that nobody has to know, for the credential store.
@@ -518,7 +518,7 @@ pub(super) fn read_file(file: &Secret) -> Result<Vec<InFile>, Fault> {
     }
 }
 
-/// The program `my-mail-seal`, installed with my-mail.
+/// The program `asya-mail-seal`, installed with Asya Mail.
 pub(crate) struct Helper {
     seals: Seals,
     /// The way to the servers for keys, made when it is first needed.
@@ -729,15 +729,15 @@ fn locked(form: &KeyForm, passphrase: &Secret) -> Locked {
     }
 }
 
-/// That the words for a backup are long enough. The helper refuses short ones too, in words that could mean anything.
 /// Whether a passphrase that is chosen is good enough.
 pub(super) fn look_at_words(words: &str, names: &[String]) -> Result<(), Fault> {
     if words.chars().count() < BACKUP_WORDS {
         return Err(Fault::TooShort);
     }
-    my_mail_seal::passphrase::check(words, names).map_err(Fault::Easy)
+    asya_mail_seal::passphrase::check(words, names).map_err(Fault::Easy)
 }
 
+/// That the words for a backup are long enough. The helper refuses short ones too, in words that could mean anything.
 fn check_words(words: &Secret) -> Result<(), Fault> {
     let text = std::str::from_utf8(words).unwrap_or_default();
     if text.chars().count() < BACKUP_WORDS {
@@ -1126,7 +1126,7 @@ fn public_facts_of_pgp(key: &PgpKey, now: SystemTime) -> PublicFacts {
     PublicFacts {
         names: names.collect(),
         until: key.encrypts_until,
-        over: my_mail_key_lookup::over(key, now).map(over_of),
+        over: asya_mail_key_lookup::over(key, now).map(over_of),
     }
 }
 
@@ -1156,7 +1156,7 @@ fn public_facts_of_certificate(certificate: &[u8], now: SystemTime) -> Option<Pu
 
 /// Whom the certificates of a file are for, and those of them that can vouch for others.
 pub(super) fn whose_certificates(file: &[u8], now: SystemTime) -> Result<Whose, Fault> {
-    let all = my_mail_trust::certificates(file);
+    let all = asya_mail_trust::certificates(file);
     if all.is_empty() {
         return Err(Fault::BadFile);
     }
@@ -1255,12 +1255,22 @@ fn found(search: Search, from: Option<KeyPlace>, now: SystemTime) -> Found {
     }
 }
 
+/// What the certificates that name one address may take together with all the others of their file, which each of them is kept with. A
+/// real file has one or two for an address; one that somebody made for it could have thousands.
+const MOST_COPIED: usize = 64 * 1024 * 1024;
+
 /// The certificates of a file that name this address. Whether anybody vouches for them is asked when they are used.
-fn certificates_for(file: &[u8], address: &Address, now: SystemTime) -> Result<Found, Fault> {
-    let all = my_mail_trust::certificates(file);
+pub(super) fn certificates_for(
+    file: &[u8],
+    address: &Address,
+    now: SystemTime,
+) -> Result<Found, Fault> {
+    let all = asya_mail_trust::certificates(file);
     if all.is_empty() {
         return Err(Fault::BadFile);
     }
+    let size: usize = all.iter().map(Vec::len).sum();
+    let mut copied = 0;
     let mut found = Found::default();
     for certificate in &all {
         let Ok(facts) = facts_of_certificate(certificate, now) else {
@@ -1276,6 +1286,10 @@ fn certificates_for(file: &[u8], address: &Address, now: SystemTime) -> Result<F
         ) else {
             continue;
         };
+        copied += size;
+        if copied > MOST_COPIED {
+            return Err(Fault::TooLarge);
+        }
         let over = over_of_certificate(&facts, now);
         let one = FoundKey {
             key,

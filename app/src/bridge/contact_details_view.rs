@@ -1,12 +1,12 @@
 //! The page at the right (DESIGN §3.37): somebody in the contacts, a group, somebody one wrote to, or somebody a company's directory gave.
 //! Plain Rust, tested without Qt.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     Access, ContactAbilities, ContactCard, ContactField, ContactGroups, ContactId, ContactsCommand,
     ContactsEvent, Deed, DirectoryPerson, GroupPage, Lately, OccurrenceTime, Opened, Page, Pane,
     PaneAccount, PersonPage, Stopped, Unsaved, Why,
 };
-use my_mail_core::{AccountId, MessageId, Timestamp, initials};
+use asya_mail_core::{AccountId, MessageId, Timestamp, initials};
 
 use super::contacts_doing::{Does, NewContact};
 use super::contacts_text::{

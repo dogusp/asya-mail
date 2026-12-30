@@ -7,18 +7,18 @@
 //! A message on its way is written as [`OutboxRow`]. A state nobody can read (a newer version, a
 //! damaged file) is read as "it may have been sent", which never sends anything.
 
-use my_mail_compose::{
+use asya_mail_compose::{
     AnswerKind, Answering, Attachment, AttachmentId, AttemptId, DraftSignature, EmbeddedPicture,
     FailureReason, Field, Fragment, MessageIdHeader, OutboxItem, PictureSource, Recipient,
     RecipientEntry, RecipientGroup, RecipientList, Record, SavedBody, Sender, SignatureId, State,
     ThreadHeaders, Wait, parse_address_list,
 };
-use my_mail_graph::{BodyContent, Importance as GraphImportance, Mailbox as GraphMailbox};
-use my_mail_model::{
+use asya_mail_graph::{BodyContent, Importance as GraphImportance, Mailbox as GraphMailbox};
+use asya_mail_model::{
     Account, ContactGroupId, Importance, InternetId, MessageId, ServerId, Subject, Timestamp,
     address_key,
 };
-use my_mail_store::{Agreed, DraftFile, DraftRow, OutboxRow, ParcelRow, ParcelState};
+use asya_mail_store::{Agreed, DraftFile, DraftRow, OutboxRow, ParcelRow, ParcelState};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
 
@@ -203,17 +203,17 @@ impl From<AnswerWord> for AnswerKind {
 }
 
 impl AnswerWord {
-    pub(super) const fn for_graph(self) -> my_mail_graph::AnswerKind {
+    pub(super) const fn for_graph(self) -> asya_mail_graph::AnswerKind {
         match self {
-            Self::Reply => my_mail_graph::AnswerKind::Reply,
-            Self::ReplyAll => my_mail_graph::AnswerKind::ReplyAll,
-            Self::Forward => my_mail_graph::AnswerKind::Forward,
+            Self::Reply => asya_mail_graph::AnswerKind::Reply,
+            Self::ReplyAll => asya_mail_graph::AnswerKind::ReplyAll,
+            Self::Forward => asya_mail_graph::AnswerKind::Forward,
         }
     }
 }
 
 /// What a draft is, by what it answers.
-pub(super) fn kind_of(draft: &my_mail_compose::Draft) -> DraftKind {
+pub(super) fn kind_of(draft: &asya_mail_compose::Draft) -> DraftKind {
     match draft.answering.as_ref().map(|answering| answering.kind) {
         None => DraftKind::New,
         Some(AnswerKind::Reply) => DraftKind::Reply,
@@ -232,7 +232,7 @@ pub(super) fn written(list: &RecipientList) -> Vec<String> {
 }
 
 /// Where the groups of a draft stand in its fields as [`written`] writes them.
-pub(super) fn marked(draft: &my_mail_compose::Draft) -> Vec<GroupMark> {
+pub(super) fn marked(draft: &asya_mail_compose::Draft) -> Vec<GroupMark> {
     let mut marks = Vec::new();
     let fields = [
         (Field::To, &draft.to),
@@ -336,7 +336,7 @@ impl Fields {
     }
 
     /// The draft for Microsoft Graph with this text: what no address is stays here, and so does a subject that is hidden.
-    pub(super) fn for_graph(&self, body: &str) -> my_mail_graph::Draft {
+    pub(super) fn for_graph(&self, body: &str) -> asya_mail_graph::Draft {
         let mut seen = std::collections::HashSet::new();
         let mut people = |list: &[String]| -> Vec<GraphMailbox> {
             read_list(list)
@@ -348,7 +348,7 @@ impl Fields {
                 })
                 .collect()
         };
-        my_mail_graph::Draft {
+        asya_mail_graph::Draft {
             subject: self.protection.subject_outside(&self.subject).to_owned(),
             body: BodyContent::Html(body.to_owned()),
             to: people(&self.to),
@@ -402,7 +402,7 @@ pub(super) fn attachment(file: &DraftFile) -> Attachment {
 
 /// A stored draft, read again.
 pub(super) struct Revived {
-    pub(super) draft: my_mail_compose::Draft,
+    pub(super) draft: asya_mail_compose::Draft,
     /// Pictures another program put into the text; they have to become files.
     pub(super) embedded: Vec<EmbeddedPicture>,
     /// The end is missing: it must not be written over what it was read from.
@@ -460,7 +460,7 @@ fn revive_saved(
     Revived {
         is_cut: saved.written.is_cut,
         embedded: saved.embedded,
-        draft: my_mail_compose::Draft {
+        draft: asya_mail_compose::Draft {
             to: fields.field(Field::To),
             cc: fields.field(Field::Cc),
             bcc: fields.field(Field::Bcc),
@@ -471,7 +471,7 @@ fn revive_saved(
             attachments,
             importance: importance(fields.importance),
             answering,
-            ..my_mail_compose::Draft::new(from, DraftSignature::None)
+            ..asya_mail_compose::Draft::new(from, DraftSignature::None)
         },
     }
 }
@@ -553,14 +553,18 @@ fn words(
     let texts = [
         Some(saved.written.fragment.text()),
         signature.map(Fragment::text),
-        quote.map(my_mail_compose::Quote::text),
+        quote.map(asya_mail_compose::Quote::text),
     ];
     // In one: which of them is which is said by classes, which may get lost.
     add(&texts.into_iter().flatten().collect::<Vec<_>>().join(" "));
     let pictures = saved.written.fragment.pictures().iter();
     let pictures = pictures
         .chain(signature.into_iter().flat_map(Fragment::pictures))
-        .chain(quote.into_iter().flat_map(my_mail_compose::Quote::pictures));
+        .chain(
+            quote
+                .into_iter()
+                .flat_map(asya_mail_compose::Quote::pictures),
+        );
     for picture in pictures {
         add(&picture_name(picture));
     }
@@ -568,7 +572,7 @@ fn words(
 }
 
 /// The [`words`] of a draft for the server. Blocks.
-pub(super) fn words_sent(draft: &my_mail_graph::Draft) -> Option<[u8; 32]> {
+pub(super) fn words_sent(draft: &asya_mail_graph::Draft) -> Option<[u8; 32]> {
     let of = |people: &'_ [GraphMailbox]| -> Vec<String> {
         people.iter().map(|person| person.address.clone()).collect()
     };
@@ -586,8 +590,8 @@ pub(super) fn words_sent(draft: &my_mail_graph::Draft) -> Option<[u8; 32]> {
 
 /// The [`words`] of a message as the server says it. Blocks.
 pub(super) fn words_there(
-    record: &my_mail_graph::MessageRecord,
-    body: &my_mail_graph::MessageBody,
+    record: &asya_mail_graph::MessageRecord,
+    body: &asya_mail_graph::MessageBody,
 ) -> Option<[u8; 32]> {
     words(
         &record.subject,
@@ -602,8 +606,8 @@ pub(super) fn words_there(
 
 /// The hash of what the server says of a draft. A new date alone is no change by somebody.
 pub(super) fn seen(
-    record: &my_mail_graph::MessageRecord,
-    body: &my_mail_graph::MessageBody,
+    record: &asya_mail_graph::MessageRecord,
+    body: &asya_mail_graph::MessageBody,
 ) -> [u8; 32] {
     let mut hash = Sha256::new();
     let mut add = |part: &str| {
@@ -624,8 +628,8 @@ pub(super) fn seen(
 }
 
 /// The first server id that is one.
-pub(super) fn graph_id(id: &ServerId) -> Option<my_mail_graph::MessageId> {
-    my_mail_graph::MessageId::from_stored(id.as_str())
+pub(super) fn graph_id(id: &ServerId) -> Option<asya_mail_graph::MessageId> {
+    asya_mail_graph::MessageId::from_stored(id.as_str())
 }
 
 /// The words for why a message was not sent.
@@ -697,7 +701,7 @@ pub(super) fn write_outbox(item: &OutboxItem, queued_at: Timestamp, agreed: Agre
     }
 }
 
-/// A message as it was written down before my-mail ended, by whatever way it did. Of one that was sealed as `parcels` the mark says whether
+/// A message as it was written down before Asya Mail ended, by whatever way it did. Of one that was sealed as `parcels` the mark says whether
 /// the last attempt can have sent it; of any other one that was being sent nobody knows.
 pub(super) fn read_outbox(row: &OutboxRow, parcels: &[ParcelRow]) -> OutboxItem {
     let state = state(&row.state).unwrap_or_else(|| {
@@ -744,7 +748,7 @@ fn state(text: &str) -> Option<State> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_compose::{Draft, UndoWindow};
+    use asya_mail_compose::{Draft, UndoWindow};
     use proptest::prelude::*;
 
     use super::*;
@@ -768,9 +772,9 @@ mod tests {
     fn agreed() -> Agreed {
         Agreed {
             version: 1,
-            account: my_mail_model::AccountId::from_bytes([1; 16]).unwrap(),
+            account: asya_mail_model::AccountId::from_bytes([1; 16]).unwrap(),
             files: Vec::new(),
-            protection: my_mail_store::Protection::None,
+            protection: asya_mail_store::Protection::None,
         }
     }
 
@@ -868,7 +872,7 @@ mod tests {
     #[test]
     fn an_address_written_in_another_way_is_no_change_of_a_draft() {
         let sent = |address: &str| {
-            let draft = my_mail_graph::Draft {
+            let draft = asya_mail_graph::Draft {
                 to: vec![GraphMailbox {
                     name: String::new(),
                     address: address.to_owned(),
@@ -915,7 +919,7 @@ mod tests {
         let team = [person("ann"), person("ben")];
         let group = RecipientGroup::new(id, "Platform team", team, [person("cem")]);
         let from = Sender {
-            account: my_mail_model::AccountId::random(),
+            account: asya_mail_model::AccountId::random(),
             address: person("me"),
         };
         let mut draft = Draft::new(from.clone(), DraftSignature::None);
@@ -977,7 +981,7 @@ mod tests {
             names in prop::collection::vec("[^\\x00-\\x1f]{0,12}", 0..4),
         ) {
             let from = Sender {
-                account: my_mail_model::AccountId::random(),
+                account: asya_mail_model::AccountId::random(),
                 address: Recipient::new("Me", "me@example.com".parse().unwrap()),
             };
             let mut draft = Draft::new(from.clone(), DraftSignature::Kept {

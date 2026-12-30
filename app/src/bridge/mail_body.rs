@@ -1,7 +1,7 @@
 //! What one message view does, in plain Rust: which page it loads, when that is on screen, what went
 //! wrong and where its links lead ([`MailBody`](super::mail_view) only carries it to QML).
 
-use my_mail_sanitize::PageColours;
+use asya_mail_sanitize::PageColours;
 
 use super::mail_engine::EngineProblem;
 use super::mail_page::{Deliver, Load, Missing, ask_again};
@@ -234,7 +234,7 @@ mod tests {
     use std::collections::HashMap;
     use std::sync::Arc;
 
-    use my_mail_sanitize::{Colour, Policy, RemoteContent, sanitize};
+    use asya_mail_sanitize::{Colour, Policy, RemoteContent, sanitize};
 
     use super::*;
     use crate::bridge::mail_page::{Page, PublishedPage, SharedRoom, answer, publish};
@@ -277,7 +277,7 @@ mod tests {
         let picture = |side: u32| {
             let mut bytes = b"\x89PNG\r\n\x1a\n\0\0\0\x0dIHDR".to_vec();
             bytes.extend([side.to_be_bytes(), side.to_be_bytes()].concat());
-            my_mail_pictures::Picture::read(bytes).unwrap()
+            asya_mail_pictures::Picture::read(bytes).unwrap()
         };
         let pages: Vec<_> = (0..3)
             .map(|_| {
@@ -362,7 +362,7 @@ mod tests {
         body.show(page.name(), DARK, nobody());
         serve(&body);
         body.loaded("https://example.com/", Loaded::Failed);
-        body.loaded("my-mail-message://l0/", Loaded::Succeeded);
+        body.loaded("asya-mail-message://l0/", Loaded::Succeeded);
         assert_eq!(body.stage(), Stage::Loading);
         body.loaded(&body.address(), Loaded::Succeeded);
         assert_eq!(body.stage(), Stage::Arrived);
@@ -462,11 +462,11 @@ mod tests {
             assert_eq!(Body::link(link), Some(link));
         }
         for other in [
-            "my-mail-message://l1/#place",
+            "asya-mail-message://l1/#place",
             "",
             "javascript:alert(1)",
             "file:///etc/hostname",
-            "my-mail-cid:a",
+            "asya-mail-cid:a",
             "tel:1",
             "chrome://crash/",
             "nonsense",

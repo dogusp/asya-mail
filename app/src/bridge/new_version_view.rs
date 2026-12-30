@@ -1,7 +1,7 @@
 //! The words of the row about new versions in Settings → About, and of the line at the foot of the window (DESIGN §3.47).
 //! Plain Rust, tested without Qt.
 
-use my_mail_core::{Day, NewVersion, Package};
+use asya_mail_core::{Day, NewVersion, Package};
 
 /// What the row's icon is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -190,7 +190,7 @@ fn how_to_install(package: Package) -> String {
     format!("Download the {file} there and {rest}")
 }
 
-/// "my-mail is 3 months old", at the foot of the window.
+/// "Asya Mail is 3 months old", at the foot of the window.
 pub(crate) fn age(months: u32) -> String {
     format!("Asya Mail is {months} months old")
 }

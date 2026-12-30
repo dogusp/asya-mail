@@ -2,9 +2,9 @@
 
 use std::time::SystemTime;
 
-use my_mail_confine::Secret;
-use my_mail_seal::pgp::Subkey;
-use my_mail_seal::protocol::{Locked, PgpChange, PgpOwn, Why, Withdraw};
+use asya_mail_confine::Secret;
+use asya_mail_seal::pgp::Subkey;
+use asya_mail_seal::protocol::{Locked, PgpChange, PgpOwn, Why, Withdraw};
 use sequoia_openpgp::cert::amalgamation::ValidAmalgamation as _;
 use sequoia_openpgp::cert::amalgamation::key::ValidErasedKeyAmalgamation;
 use sequoia_openpgp::cert::{CertBuilder, CertRevocationBuilder, CipherSuite};

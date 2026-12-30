@@ -185,7 +185,7 @@ impl LabelId {
         ids.iter().map(Self::as_str).collect()
     }
 
-    /// Which system label it is, if one my-mail knows.
+    /// Which system label it is, if one Asya Mail knows.
     #[must_use]
     pub fn system(&self) -> Option<SystemLabel> {
         SystemLabel::ALL

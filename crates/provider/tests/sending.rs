@@ -11,14 +11,14 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use my_mail_model::{Capabilities, InternetId, ServerId, Timestamp};
-use my_mail_net::TlsClient;
-use my_mail_provider::Roles;
-use my_mail_provider::imap::{
+use asya_mail_model::{Capabilities, InternetId, ServerId, Timestamp};
+use asya_mail_net::TlsClient;
+use asya_mail_provider::Roles;
+use asya_mail_provider::imap::{
     AnyCredentials, FolderPosition, ImapMailbox, Kept, OwnMessage, SentLook, SentMessage,
 };
-use my_mail_provider::post::{Delivery, Envelope, MessageFacts, Next, Post, Refusal, Sealed};
-use my_mail_store::FolderChange;
+use asya_mail_provider::post::{Delivery, Envelope, MessageFacts, Next, Post, Refusal, Sealed};
+use asya_mail_store::FolderChange;
 use tokio::sync::OnceCell;
 
 use post_office::imap::{BARE, EVERYTHING, PASSWORD, Passwords, Trick};
@@ -112,7 +112,7 @@ impl Bench {
         self.mailbox.was_sent(&self.sent, &message).await.unwrap()
     }
 
-    async fn file(&self, was_tried: bool) -> Result<Kept, my_mail_provider::ProviderError> {
+    async fn file(&self, was_tried: bool) -> Result<Kept, asya_mail_provider::ProviderError> {
         let bytes = letter();
         let own = OwnMessage {
             internet_id: &InternetId::new(NAME).unwrap(),

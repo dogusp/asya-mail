@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-store"
-description = "my-mail's local database: SQLite, its schema and migrations, behind an async API."
+name = "asya-mail-store"
+description = "asya-mail's local database: SQLite, its schema and migrations, behind an async API."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,16 +9,16 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # Where the database is, and on Windows who may read it and the room on its disk.
-my-mail-system.workspace = true
+asya-mail-system.workspace = true
 # The text of a body, for the index and for the part of it a result shows.
-my-mail-sanitize.workspace = true
+asya-mail-sanitize.workspace = true
 # The full-text index in the same database, and the queries on it.
-my-mail-search.workspace = true
+asya-mail-search.workspace = true
 # SQLite, built from the bundled amalgamation so every Linux gets the same, current version (STRICT
 # tables, FTS5 later) whatever the distribution ships. `cache` keeps prepared statements; `functions` lets
-# queries compare addresses the way the rest of my-mail does.
+# queries compare addresses the way the rest of Asya Mail does.
 rusqlite = { workspace = true, features = ["bundled", "cache", "functions"] }
 # How a change to a message, and what a step was, are written in their columns.
 serde.workspace = true
@@ -47,7 +47,7 @@ workspace = true
 proptest.workspace = true
 tokio = { workspace = true, features = ["sync", "rt", "rt-multi-thread", "macros", "time"] }
 
-# The 100 000-message benchmark of the message list (`cargo bench -p my-mail-store --bench list`):
+# The 100 000-message benchmark of the message list (`cargo bench -p asya-mail-store --bench list`):
 # timed with the standard library, so it needs no benchmark framework.
 [[bench]]
 name = "list"

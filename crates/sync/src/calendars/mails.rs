@@ -1,13 +1,13 @@
 //! The mails to the guests of a meeting whose server doesn't tell them. What is in them is the core's to write ([`GuestMails`]); here
-//! they are stored in one step with the outcome of the change they are about. So a guest gets each of them once, however often my-mail
+//! they are stored in one step with the outcome of the change they are about. So a guest gets each of them once, however often Asya Mail
 //! stops: before that step the change is asked for again, and after it the mails are in the outbox.
 
 use std::future::Future;
 use std::pin::Pin;
 
-use my_mail_model::{AccountId, DraftId, ItemChangeId, Timestamp};
-use my_mail_provider::calendar::Calendars;
-use my_mail_store::{ItemCall, ItemEnd, ItemOutcome, NewMeetingOrder, StoreError};
+use asya_mail_model::{AccountId, DraftId, ItemChangeId, Timestamp};
+use asya_mail_provider::calendar::Calendars;
+use asya_mail_store::{ItemCall, ItemEnd, ItemOutcome, NewMeetingOrder, StoreError};
 
 use super::after::{Afterwards, HeldBack};
 use super::engine::Worker;
@@ -46,8 +46,8 @@ pub trait GuestMails: Send + Sync {
 
 impl<M, G> Worker<M, G>
 where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     /// Stores what a change came to, with the mails that follow from it and what is left to say or do.
     pub(super) async fn answered(
@@ -127,8 +127,8 @@ where
 /// The user's addresses at a server. Without them the account's own has to do.
 async fn own<M, G>(calendars: &Calendars<M, G>) -> Vec<String>
 where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     match calendars.own_addresses().await {
         Ok(all) => all.iter().map(|one| one.as_str().to_owned()).collect(),

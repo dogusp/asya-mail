@@ -1,12 +1,12 @@
 //! Live test of the server's search with the test accounts (the `testing` skill). `#[ignore]`d; it
-//! runs only with `MY_MAIL_LIVE=1`:
+//! runs only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live_search -- --ignored
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live_search -- --ignored
 //! ```
 //!
 //! It makes a draft in the test mailbox, waits until the server's search finds it by each kind of
-//! expression my-mail writes, and deletes it for good. Nothing here prints a name, an address, a
+//! expression Asya Mail writes, and deletes it for good. Nothing here prints a name, an address, a
 //! subject or a token.
 
 #![allow(
@@ -21,9 +21,9 @@ mod live_support;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use asya_mail_auth::LiveTestSlot;
+use asya_mail_graph::{FolderId, GraphClient, MessageId};
 use live_support::{Live, Raw, client, live, session, unique};
-use my_mail_auth::LiveTestSlot;
-use my_mail_graph::{FolderId, GraphClient, MessageId};
 use serde_json::json;
 
 /// Asks until the message is found: a new one is in the server's index after a while.
@@ -95,7 +95,7 @@ async fn search(slot: LiveTestSlot) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the work test account (live-sign-in work)"]
 async fn live_search_work() {
     if live() {
         search(LiveTestSlot::Work).await;
@@ -103,7 +103,7 @@ async fn live_search_work() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and the personal test account (live-sign-in personal)"]
 async fn live_search_personal() {
     if live() {
         search(LiveTestSlot::Personal).await;

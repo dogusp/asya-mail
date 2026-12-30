@@ -1,10 +1,10 @@
 //! macOS: the window's buttons are the system's, and so is what a double click on the title area does (DESIGN §3.46).
 
-use my_mail_system::title_bar;
+use asya_mail_system::title_bar;
 
-use my_mail_core::commands::{CommandId, find};
-use my_mail_core::{AppCommand, AppPage, Command, SettingChange, ThemePreference};
-use my_mail_system::menu_bar;
+use asya_mail_core::commands::{CommandId, find};
+use asya_mail_core::{AppCommand, AppPage, Command, SettingChange, ThemePreference};
+use asya_mail_system::{menu_bar, quitting};
 
 use super::{Dressed, Told};
 use crate::bridge::commands::perform;
@@ -19,6 +19,9 @@ pub(crate) fn name_program() {}
 
 pub(crate) const HAS_PART: bool = true;
 
+/// How high our title area is (`Theme.headerHeight`, DESIGN §3.46).
+const TITLE_AREA: f64 = 44.0;
+
 /// The number of Qt's handle as the system has it.
 fn handle(window: u64) -> isize {
     isize::try_from(window.cast_signed()).unwrap_or_default()
@@ -28,6 +31,7 @@ pub(crate) fn dress(window: u64, own: bool, _told: Told) -> Dressed {
     // Our header stands where it would be written.
     title_bar::draw(handle(window), !own);
     let end = if own {
+        title_bar::center_buttons(handle(window), TITLE_AREA);
         title_bar::buttons_end(handle(window))
     } else {
         0.0
@@ -43,11 +47,12 @@ pub(crate) fn title_bar_added() -> f64 {
     title_bar::height()
 }
 
-/// The menu bar and the Dock's menu, and my-mail stays when its last window is closed.
+/// The menu bar and the Dock's menu, and Asya Mail stays when its last window is closed.
 pub(crate) fn started() {
     desktop::stay_without_windows();
     let content = Box::new(|| acting::with(|acting| menus(acting, around())));
     menu_bar::install(content, &dock(), Box::new(run));
+    quitting::answer_with(Box::new(desktop::quit_now));
 }
 
 /// A window that was closed is no window to raise.
@@ -125,7 +130,7 @@ pub(crate) fn icon_number(unread: i32) {
         1..=99 => unread.to_string(),
         _ => "99+".to_owned(),
     };
-    my_mail_system::dock::set_number(&words);
+    asya_mail_system::dock::set_number(&words);
 }
 
 pub(crate) fn show_menu(_window: u64) {}

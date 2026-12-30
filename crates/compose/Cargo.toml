@@ -1,5 +1,5 @@
 [package]
-name = "my-mail-compose"
+name = "asya-mail-compose"
 description = "Writing mail: drafts, recipients, message bodies, quotes, signatures and the outbox's rules. No I/O."
 version.workspace = true
 edition.workspace = true
@@ -9,10 +9,10 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # The original of a reply or forward, and pasted HTML, are a stranger's: only sanitised HTML is
 # quoted or put in the editor.
-my-mail-sanitize = { path = "../sanitize" }
+asya-mail-sanitize = { path = "../sanitize" }
 # Pictures inside the HTML (`data:` URLs) become parts of the message. In the workspace already.
 base64.workspace = true
 # The colour names of CSS, and reading the selectors of a sanitised sheet. In the tree already

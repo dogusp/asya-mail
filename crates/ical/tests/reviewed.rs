@@ -8,11 +8,11 @@ mod common;
 use std::fmt::Write as _;
 use std::time::{Duration, Instant};
 
-use common::{at, berlin, series, times, window};
-use my_mail_ical::{
-    Address, Answer, Budget, Calendar, Claim, Contact, Delegate, Email, Ignored, Known, Message,
-    Parties, SentBy, Series, Status, Verdict, meeting_service,
+use asya_mail_ical::{
+    Address, Answer, Budget, Calendar, CardDate, Claim, Contact, Delegate, Email, Ignored, Known,
+    Message, PartialDate, Parties, SentBy, Series, Status, Verdict, meeting_service,
 };
+use common::{at, berlin, series, times, window};
 
 const ME: &str = "me@example.org";
 const BOSS: &str = "boss@example.org";
@@ -53,7 +53,7 @@ fn acts_for(who: &str, them: &str) -> Claim {
     }
 }
 
-fn updated(verdict: Verdict) -> my_mail_ical::Update {
+fn updated(verdict: Verdict) -> asya_mail_ical::Update {
     match verdict {
         Verdict::Update(update) => *update,
         other => panic!("{other:?}"),
@@ -96,7 +96,7 @@ fn moved(day: u8, hour: u8, sequence: u32, stamp: &str) -> String {
 const FIRST: &str = "20261201T000000Z";
 const SECOND: &str = "20261203T000000Z";
 
-fn reply(attendee: &str, from: &str, held: &Series) -> (Series, my_mail_ical::FromAttendee) {
+fn reply(attendee: &str, from: &str, held: &Series) -> (Series, asya_mail_ical::FromAttendee) {
     let body = format!(
         "BEGIN:VEVENT\nUID:1\nDTSTAMP:20261202T000000Z\nORGANIZER:mailto:me@example.org\n{attendee}\nEND:VEVENT"
     );
@@ -603,8 +603,8 @@ fn what_shares_a_group_stays_when_an_address_goes() {
         card("VERSION:3.0\nFN:A\nHOME.EMAIL:a@example.org\nHOME.TEL:+49 1\nHOME.X-ABLabel:Lake");
     let phones = mine.phones();
     for label in [
-        my_mail_ical::Label::Custom("Boat".to_owned()),
-        my_mail_ical::Label::Work,
+        asya_mail_ical::Label::Custom("Boat".to_owned()),
+        asya_mail_ical::Label::Work,
     ] {
         let email = Email {
             address: "a@example.org".to_owned(),
@@ -656,6 +656,50 @@ fn a_line_does_not_swallow_the_next_when_it_is_written() {
     let again = Calendar::read(read.to_text().as_bytes()).unwrap();
     assert_eq!(again.series.len(), 2);
     assert_eq!(again.to_text(), read.to_text());
+}
+
+/// The head is as long as what follows it, which is nothing but the sign that is taken away: looked at anew for each, it would never end.
+#[test]
+fn a_long_head_is_looked_at_once_when_its_line_is_written() {
+    const MANY: usize = 1_000_000;
+    let (head, signs) = ("a".repeat(MANY), "=".repeat(MANY));
+    let text = format!(
+        "BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:1\nDTSTART:20261215T100000Z\n\
+         X-A;B={head};ENCODING=QUOTED-PRINTABLE:a{signs}\nEND:VEVENT\nEND:VCALENDAR"
+    );
+    let read = Calendar::read(text.as_bytes()).unwrap();
+    let again = Calendar::read(read.to_text().as_bytes()).unwrap();
+    let event = again.series[0].master().unwrap();
+    assert_eq!(event.component().property("X-A").unwrap().value(), "a");
+}
+
+/// Each of them would be looked for among all labels.
+#[test]
+fn a_card_of_nothing_but_dates_is_read_in_time() {
+    let mut text = "BEGIN:VCARD\nVERSION:3.0\nFN:Mara\n".to_owned();
+    text.push_str("item1.X-ABDATE:2001-02-03\nitem1.X-ABLabel:_$!<Anniversary>!$_\n");
+    for number in 2..300_000 {
+        writeln!(
+            text,
+            "item{number}.X-ABDATE:2001-02-04\nitem{number}.X-ABLabel:Other"
+        )
+        .unwrap();
+    }
+    text.push_str("END:VCARD");
+    let card = Contact::read_all(text.as_bytes()).unwrap().remove(0);
+    let day = jiff::civil::date(2001, 2, 3);
+    assert_eq!(
+        card.anniversary(),
+        Some(CardDate::Day(PartialDate::full(day)))
+    );
+    // The first is another day, and none after it is one of these.
+    let text = text.replacen(
+        "item1.X-ABLabel:_$!<Anniversary>!$_",
+        "item1.X-ABLabel:Other",
+        1,
+    );
+    let card = Contact::read_all(text.as_bytes()).unwrap().remove(0);
+    assert_eq!(card.anniversary(), None);
 }
 
 #[test]
@@ -771,7 +815,7 @@ fn minutes(count: i64, more: &str) -> String {
     let first = at("2035-01-01T00:00:00Z");
     (0..count).fold(String::new(), |mut text, minute| {
         let time = first + jiff::SignedDuration::from_mins(minute);
-        let time = my_mail_ical::CalendarTime::from_moment(time).value();
+        let time = asya_mail_ical::CalendarTime::from_moment(time).value();
         let _ = write!(
             text,
             "BEGIN:VEVENT\nUID:1\n{more}RECURRENCE-ID:{time}\nDTSTART:{time}\nEND:VEVENT\n"
@@ -803,7 +847,7 @@ fn many_changes_do_not_cost_more_each() {
     let mine = held(&format!(
         "BEGIN:VEVENT\nUID:1\nDTSTART:20200101T000000Z\nRRULE:FREQ=HOURLY;COUNT=100000\nEND:VEVENT\n{days}"
     ));
-    let everything = my_mail_ical::Window {
+    let everything = asya_mail_ical::Window {
         from: jiff::Timestamp::MIN,
         until: jiff::Timestamp::MAX,
         zone: berlin(),
@@ -829,7 +873,7 @@ fn many_changes_do_not_cost_more_each() {
     let emails: Vec<Email> = (0..200)
         .map(|number| Email {
             address: format!("{number}@example.org"),
-            label: my_mail_ical::Label::Custom("q".to_owned()),
+            label: asya_mail_ical::Label::Custom("q".to_owned()),
             is_preferred: false,
         })
         .collect();

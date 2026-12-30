@@ -1,7 +1,7 @@
-//! One event as my-mail shows it, whoever keeps it, and what the user wishes to be different about it.
+//! One event as Asya Mail shows it, whoever keeps it, and what the user wishes to be different about it.
 //!
 //! There are two layers. [`EventRecord`] is what is shown, the same for every provider. [`Kept`] is what the provider's
-//! own side needs to change the event without losing what my-mail does not know; nobody else reads it. Both are stored
+//! own side needs to change the event without losing what Asya Mail does not know; nobody else reads it. Both are stored
 //! together ([`StoredEvent`]), and **nothing is ever written from the shown layer alone**: a change is an
 //! [`EventWish`], which names only what is to be different.
 //!
@@ -402,7 +402,7 @@ pub enum EventNews {
 pub enum CountedBy {
     /// The server: it gives every occurrence within a span as an event.
     Server,
-    /// my-mail, from the rule.
+    /// Asya Mail, from the rule.
     Us,
 }
 
@@ -627,7 +627,7 @@ pub enum Telling {
     /// is `People` or `Nobody` as soon as the server does say it.
     Chosen(TellingChoice),
     /// Nobody may hear of it in this account, but the user is fine with a server that can't keep quiet. The provider's side makes it `People`
-    /// at such a server, and "nobody" at every other one, so that my-mail itself writes to nobody.
+    /// at such a server, and "nobody" at every other one, so that Asya Mail itself writes to nobody.
     ByServerOnly,
 }
 
@@ -635,7 +635,7 @@ pub enum Telling {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TellingChoice {
-    /// my-mail tells them by mail.
+    /// Asya Mail tells them by mail.
     ByMail,
     /// Nobody does.
     Nobody,
@@ -663,7 +663,7 @@ pub enum Told {
         /// It could not reach these: a mail does, or nothing.
         not_reached: Vec<EmailAddress>,
     },
-    /// The server told nobody: my-mail has to do it by mail.
+    /// The server told nobody: Asya Mail has to do it by mail.
     ByMail,
     /// Nobody can say whether the server told them. **No mail goes by itself**: the user is asked.
     Unknown,

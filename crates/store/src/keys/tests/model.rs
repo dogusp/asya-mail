@@ -1,4 +1,4 @@
-//! Random histories: keys are made, changed and removed while my-mail ends anywhere and the credential store fails, forgets
+//! Random histories: keys are made, changed and removed while Asya Mail ends anywhere and the credential store fails, forgets
 //! and is locked. Whatever happened, **a key that was once certain opens until it is removed**, and what the user was told
 //! is so.
 
@@ -20,7 +20,7 @@ enum What {
 struct Turn {
     what: What,
     mood: Mood,
-    /// After how many steps my-mail ends, if it doesn't get to the end.
+    /// After how many steps Asya Mail ends, if it doesn't get to the end.
     stop: Option<usize>,
     /// How the credential store is at the start after it, and where that ends.
     start: Option<(Mood, Option<usize>)>,

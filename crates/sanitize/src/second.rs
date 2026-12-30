@@ -91,9 +91,9 @@ mod tests {
     #[test]
     fn our_own_form_is_left_as_it_is() {
         for body in [
-            "<my-mail-body class=\"x\" style=\"color:red\"><p align=\"left\">a &amp; b&nbsp;&lt;</p></my-mail-body>",
-            "<my-mail-body><a href=\"https://example.com/?a&amp;b\" rel=\"noopener noreferrer\">x</a><a href=\"#x\">y</a></my-mail-body>",
-            "<my-mail-body><img src=\"my-mail-cid:a\" alt=\"&quot;\"><td>x</td></my-mail-body>",
+            "<asya-mail-body class=\"x\" style=\"color:red\"><p align=\"left\">a &amp; b&nbsp;&lt;</p></asya-mail-body>",
+            "<asya-mail-body><a href=\"https://example.com/?a&amp;b\" rel=\"noopener noreferrer\">x</a><a href=\"#x\">y</a></asya-mail-body>",
+            "<asya-mail-body><img src=\"asya-mail-cid:a\" alt=\"&quot;\"><td>x</td></asya-mail-body>",
         ] {
             let body = body.replace(
                 "<td>x</td>",

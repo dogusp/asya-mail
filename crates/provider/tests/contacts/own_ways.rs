@@ -1,12 +1,12 @@
 //! What only one of the three does.
 
-use my_mail_dav::fake::Manner;
-use my_mail_model::{
+use asya_mail_dav::fake::Manner;
+use asya_mail_model::{
     Birthday, ContactDay, ContactEmail, ContactField, ContactLabel, ContactNews, ContactOutcome,
     ContactPostal, ContactWish, ContactWork, GroupKey, GroupMember, NewItemKey, Timestamp,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::contacts::{Attempt, ContactRefusal};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::contacts::{Attempt, ContactRefusal};
 use serde_json::json;
 
 use crate::graph::MAIN_FOLDER;
@@ -27,7 +27,7 @@ fn emails(all: &[(&str, ContactLabel, bool)]) -> ContactWish {
     }
 }
 
-fn group(name: &str, members: Vec<my_mail_model::Member>) -> ContactWork {
+fn group(name: &str, members: Vec<asya_mail_model::Member>) -> ContactWork {
     ContactWork::CreateGroup {
         key: NewItemKey::random(at(0)),
         name: name.to_owned(),
@@ -338,7 +338,7 @@ async fn groups_that_are_names_and_groups_that_are_cards_stand_side_by_side() {
     }
     world.read().await;
     let board = world.shelf.groups.values().next().unwrap();
-    // Whom my-mail cannot show as a contact stays in it.
+    // Whom Asya Mail cannot show as a contact stays in it.
     assert_eq!(
         board.members.as_deref().unwrap(),
         [

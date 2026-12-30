@@ -3,9 +3,9 @@
 //! **A change is compared with what the user saw when they made it, always.** When an earlier one of theirs is done, the server says
 //! something else in the fields that one wrote. Only these are taken from its answer (`change_own`); everything else in it can be
 //! somebody else's, and nobody has asked the user about it. The provider's side puts the two together
-//! ([`Seen`](my_mail_model::Seen)), as nobody else can read what is kept.
+//! ([`Seen`](asya_mail_model::Seen)), as nobody else can read what is kept.
 
-use my_mail_model::{Kept, OwnFields, Seen};
+use asya_mail_model::{Kept, OwnFields, Seen};
 use rusqlite::params;
 
 use super::changes::keep;

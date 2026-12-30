@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The reading pane (DESIGN §3.1): the toolbar, and under it the message or the conversation the list
 // has selected, or what to do when there is none. The core's `Reading` says what is shown

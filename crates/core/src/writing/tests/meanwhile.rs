@@ -1,5 +1,5 @@
 //! What can happen while something waits: a copy, a look, a request. The user goes on, another device goes
-//! on, my-mail is closed, or the account goes.
+//! on, Asya Mail is closed, or the account goes.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -164,7 +164,7 @@ async fn one_server_draft_opened_two_ways_at_once() {
     assert_eq!(said, ["opened", "raised"]);
 }
 
-/// Send waits for a file that is being copied, and my-mail is closed.
+/// Send waits for a file that is being copied, and Asya Mail is closed.
 #[tokio::test]
 async fn quitting_while_send_waits_for_a_copy_keeps_the_message_in_sight() {
     let mut bench = Bench::new().await;
@@ -312,7 +312,7 @@ async fn left_behind(bench: &mut Bench, act: Act) -> (Arc<Gate>, ComposeId) {
     (gate, compose)
 }
 
-/// my-mail ends while the look at the copy waits for the gate, which is opened then, or never.
+/// Asya Mail ends while the look at the copy waits for the gate, which is opened then, or never.
 async fn ends(bench: &mut Bench, gate: Option<Arc<Gate>>) {
     let (reply, done) = tokio::sync::oneshot::channel();
     bench.inputs.send(Input::Shutdown(reply)).unwrap();
@@ -329,7 +329,7 @@ async fn ends(bench: &mut Bench, gate: Option<Arc<Gate>>) {
     }
 }
 
-/// The user has heard of the copy before the last trace of it is given up here, so neither the end of my-mail nor a
+/// The user has heard of the copy before the last trace of it is given up here, so neither the end of Asya Mail nor a
 /// crash in between keeps it from them.
 #[tokio::test]
 async fn a_copy_that_stays_is_told_of_before_its_row_is_deleted() {
@@ -353,9 +353,9 @@ async fn a_copy_that_stays_is_told_of_before_its_row_is_deleted() {
     }
 }
 
-/// It is found out while my-mail ends, or not any more then: there is no window to say it in, and the next start says it.
+/// It is found out while Asya Mail ends, or not any more then: there is no window to say it in, and the next start says it.
 #[tokio::test]
-async fn a_copy_that_stays_is_told_of_at_the_next_start_when_my_mail_ends_meanwhile() {
+async fn a_copy_that_stays_is_told_of_at_the_next_start_when_asya_mail_ends_meanwhile() {
     for is_found in [true, false] {
         let mut bench = Bench::new().await;
         bench.stop().await;
@@ -663,7 +663,7 @@ async fn a_file_changed_after_the_phone_sent_it() {
         } else {
             bench
                 .network
-                .send_replace(my_mail_sync::Connectivity::Offline);
+                .send_replace(asya_mail_sync::Connectivity::Offline);
         }
         if has_file {
             let file = state.files[0].id;
@@ -687,7 +687,7 @@ async fn a_file_changed_after_the_phone_sent_it() {
                 .elsewhere(|mails| mails.values_mut().for_each(|m| m.is_draft = false));
             bench
                 .network
-                .send_replace(my_mail_sync::Connectivity::Online);
+                .send_replace(asya_mail_sync::Connectivity::Online);
         }
         outcome(&mut bench).await;
         tokio::time::sleep(Duration::from_millis(300)).await;
@@ -1317,7 +1317,7 @@ async fn what_another_device_did_is_told_although_the_next_request_fails() {
     }
 }
 
-/// Found by `interleavings.rs`: that another device sent it is found out only while my-mail ends after Send. No
+/// Found by `interleavings.rs`: that another device sent it is found out only while Asya Mail ends after Send. No
 /// window is left to say so, and a plain draft at the next start would say nothing.
 #[tokio::test]
 async fn sent_elsewhere_is_said_at_the_next_start_when_it_is_found_while_quitting() {

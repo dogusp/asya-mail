@@ -9,7 +9,7 @@
 use std::collections::HashSet;
 use std::path::Path;
 
-use my_mail_model::{AccountId, FolderId};
+use asya_mail_model::{AccountId, FolderId};
 use rusqlite::{Connection, OptionalExtension as _, TransactionBehavior};
 
 use crate::{StoreError, folders};
@@ -182,7 +182,7 @@ pub(crate) fn set_collapsed(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{DeltaCursor, FolderName, FolderRole, Timestamp};
+    use asya_mail_model::{DeltaCursor, FolderName, FolderRole, Timestamp};
 
     use super::*;
     use crate::accounts;

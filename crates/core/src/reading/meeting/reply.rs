@@ -3,12 +3,12 @@
 //! **There is none without a press**: it is made of one ([`Press`]) and of nothing else, only for a card that offers an
 //! answer, and only for the organiser the invitation names. Sending it belongs to the outbox, as for any other mail.
 
+use asya_mail_compose::{Recipient, ThreadHeaders};
+use asya_mail_ical::{Answer, CalendarTime, InMail};
+use asya_mail_meeting_mail::{Answering, MeetingMail, MeetingMailError, OtherTime};
+use asya_mail_model::Timestamp;
+use asya_mail_store::InvitationAnswer;
 use jiff::tz::TimeZone;
-use my_mail_compose::{Recipient, ThreadHeaders};
-use my_mail_ical::{Answer, CalendarTime, InMail};
-use my_mail_meeting_mail::{Answering, MeetingMail, MeetingMailError, OtherTime};
-use my_mail_model::Timestamp;
-use my_mail_store::InvitationAnswer;
 
 use super::by_mail::{ByMail, Found, Held, Reading};
 
@@ -19,7 +19,7 @@ pub(in crate::reading) struct Press<'a> {
     pub(in crate::reading) propose: Option<(Timestamp, Timestamp)>,
     /// What the user wrote with it.
     pub(in crate::reading) note: &'a str,
-    /// When, later than any earlier answer to the same meeting ([`my_mail_meeting_mail::stamp`]).
+    /// When, later than any earlier answer to the same meeting ([`asya_mail_meeting_mail::stamp`]).
     pub(in crate::reading) at: Timestamp,
 }
 

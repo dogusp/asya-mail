@@ -12,7 +12,7 @@ use std::io::Write;
 use std::sync::mpsc::{RecvTimeoutError, channel};
 use std::time::{Duration, Instant};
 
-use my_mail_confine::{Error, Event, Helper, Limits, Program, Source};
+use asya_mail_confine::{Error, Event, Helper, Limits, Program, Source};
 use tokio::io::AsyncRead;
 
 pub use words::{Do, Say};
@@ -243,16 +243,16 @@ pub enum End {
 }
 
 impl End {
-    pub fn died(self) -> my_mail_confine::Died {
+    pub fn died(self) -> asya_mail_confine::Died {
         #[cfg(unix)]
-        return my_mail_confine::Died::Signal(match self {
+        return asya_mail_confine::Died::Signal(match self {
             Self::Aborted => libc::SIGABRT,
             Self::Crashed => libc::SIGSEGV,
             Self::Killed => libc::SIGKILL,
         });
         // Windows' own names: STATUS_STACK_BUFFER_OVERRUN, which every quick end has, and STATUS_ACCESS_VIOLATION.
         #[cfg(windows)]
-        return my_mail_confine::Died::Code(match self {
+        return asya_mail_confine::Died::Code(match self {
             Self::Aborted => 0xC000_0409_u32.cast_signed(),
             Self::Crashed => 0xC000_0005_u32.cast_signed(),
             Self::Killed => 9,

@@ -1,11 +1,11 @@
 //! What a mail comes to, for every kind of mail and sender (DESIGN §3.1), and the answer to it.
 
-use my_mail_compose::Recipient;
-use my_mail_ical::{Calendar, SentBy as By, Series};
-use my_mail_meeting_mail::MeetingMailError;
-use my_mail_model::Timestamp;
-use my_mail_provider::{CalendarText, Names};
-use my_mail_store::{AttachmentKind, BodyKind, InvitationAnswer};
+use asya_mail_compose::Recipient;
+use asya_mail_ical::{Calendar, SentBy as By, Series};
+use asya_mail_meeting_mail::MeetingMailError;
+use asya_mail_model::Timestamp;
+use asya_mail_provider::{CalendarText, Names};
+use asya_mail_store::{AttachmentKind, BodyKind, InvitationAnswer};
 
 mod google;
 
@@ -595,7 +595,7 @@ fn an_answer_the_calendar_has_already_says_so_where_the_user_wrote_it_down() {
     assert_eq!(shown(&card).state, InvitationState::Guest);
     let guest = offers.guest.unwrap();
     assert!(guest.is_on_list && offers.offer.is_none() && !offers.is_by_itself);
-    // Where it is certain, my-mail wrote it down, and the mail says the rest.
+    // Where it is certain, Asya Mail wrote it down, and the mail says the rest.
     let mut proven = reply.clone();
     proven.sender = Sender::Checked;
     assert!(judged(&proven, &lena, Held::There(&after)).is_none());
@@ -734,7 +734,7 @@ fn body(parts: &[(&str, String)], sender: SenderCheck) -> Body {
             server_id: (at + 2).to_string().parse().unwrap(),
             kind: AttachmentKind::File,
             name: "invite.ics".to_owned(),
-            file_name: my_mail_model::SafeFileName::new("invite.ics"),
+            file_name: asya_mail_model::SafeFileName::new("invite.ics"),
             media_type: "text/calendar".to_owned(),
             size: 1,
             is_inline: true,
@@ -747,8 +747,8 @@ fn body(parts: &[(&str, String)], sender: SenderCheck) -> Body {
         reply_to: Vec::new(),
         bcc: Vec::new(),
         names: Some(Names {
-            internet_id: my_mail_model::InternetId::new("<invitation@example.com>"),
-            references: my_mail_model::InternetId::new("<first@example.com>")
+            internet_id: asya_mail_model::InternetId::new("<invitation@example.com>"),
+            references: asya_mail_model::InternetId::new("<first@example.com>")
                 .into_iter()
                 .collect(),
             ..Names::default()
@@ -829,7 +829,7 @@ fn answered(
     mail: &ByMail,
     reading: &Reading,
     press: &Press<'_>,
-) -> Result<my_mail_meeting_mail::MeetingMail, CannotAnswer> {
+) -> Result<asya_mail_meeting_mail::MeetingMail, CannotAnswer> {
     answer(mail, reading, Held::NotAsked, press, (&me(), &[]))
 }
 

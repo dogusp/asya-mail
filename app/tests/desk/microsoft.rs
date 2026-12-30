@@ -7,9 +7,9 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use asya_mail_model::IdentityKey;
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_model::IdentityKey;
 use serde_json::json;
 use url::Url;
 use wiremock::{Mock, MockServer, Request, ResponseTemplate, matchers};
@@ -72,10 +72,10 @@ fn back(authorize_url: &Url) -> Url {
     Url::parse(&format!("{}/?{answer}", query["redirect_uri"])).unwrap()
 }
 
-/// The browser follows the sign-in page's redirect back to my-mail with a code.
+/// The browser follows the sign-in page's redirect back to Asya Mail with a code.
 pub(crate) async fn follow(authorize_url: &str) {
     let back = back(&Url::parse(authorize_url).unwrap());
-    my_mail_auth::guard::local_only(&back);
+    asya_mail_auth::guard::local_only(&back);
     let _ = reqwest::Client::builder()
         .no_proxy()
         .timeout(Duration::from_secs(10))
@@ -86,7 +86,7 @@ pub(crate) async fn follow(authorize_url: &str) {
         .await;
 }
 
-/// The sign-in page for a real browser: it signs in at once, and leads back to my-mail as Microsoft's does.
+/// The sign-in page for a real browser: it signs in at once, and leads back to Asya Mail as Microsoft's does.
 pub(crate) async fn page(server: &MockServer) {
     Mock::given(matchers::method("GET"))
         .and(matchers::path_regex(r"^/[^/]+/oauth2/v2\.0/authorize$"))

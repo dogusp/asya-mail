@@ -5,9 +5,9 @@
 use std::pin::Pin;
 use std::sync::Arc;
 
+use asya_mail_sanitize::{Colour, PageColours};
 use cxx_qt::{CxxQtType as _, Threading as _};
 use cxx_qt_lib::{QColor, QString, QUrl};
-use my_mail_sanitize::{Colour, PageColours};
 
 use super::hub;
 use super::mail_body::{Body, Failure, Loaded, Stage};

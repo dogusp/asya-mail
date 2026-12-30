@@ -1,5 +1,4 @@
-//! my-mail on Windows' taskbar (`docs/DESIGN.md` §3.45): whose windows are ours, and what the icon's menu has under "Tasks".
-//! **Not tried yet**: it compiles, and never ran.
+//! Asya Mail on Windows' taskbar (`docs/DESIGN.md` §3.45): whose windows are ours, and what the icon's menu has under "Tasks".
 
 // The shell's objects are COM.
 #![allow(unsafe_code)]

@@ -31,9 +31,9 @@ mod way;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::Timestamp;
-use my_mail_store::Store;
-use my_mail_sync::Connectivity;
+use asya_mail_model::Timestamp;
+use asya_mail_store::Store;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::time::Instant;
 
@@ -64,7 +64,7 @@ pub(crate) enum Input {
     Shutdown(oneshot::Sender<()>),
 }
 
-/// What a server lets my-mail put into an account.
+/// What a server lets Asya Mail put into an account.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct Facts {
     /// The most bytes of one message.

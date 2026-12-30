@@ -283,7 +283,7 @@ pub enum MessageProtection {
     Partly,
 }
 
-/// A message as a server describes it for the list, before my-mail has filed it.
+/// A message as a server describes it for the list, before Asya Mail has filed it.
 ///
 /// The recipients are kept in full up to [`MAX_RECIPIENTS`] of each kind (the "To me" filter
 /// looks for the account's addresses among them); the store drops any beyond.
@@ -333,12 +333,12 @@ pub struct RemoteMessage {
     pub protection: Option<MessageProtection>,
 }
 
-/// A change to a message my-mail already holds, as a server reports it: only the fields it sent.
+/// A change to a message Asya Mail already holds, as a server reports it: only the fields it sent.
 ///
 /// Microsoft Graph reports an updated message "by its id with at least the updated properties",
 /// so an update can carry only `isRead`. A field left `None` keeps the stored value; an inner
 /// `None` (as in `from: Some(None)`) is a value: no sender. A patch is never stored as a whole
-/// message: one for a message my-mail does not hold is skipped.
+/// message: one for a message Asya Mail does not hold is skipped.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct MessagePatch {
     /// The conversation, when sent.
@@ -415,7 +415,7 @@ impl MessagePatch {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[allow(clippy::struct_excessive_bools, reason = "each is a fact of its own")]
 pub struct MessageSummary {
-    /// my-mail's own id for it.
+    /// Asya Mail's own id for it.
     pub id: MessageId,
     /// The account it belongs to.
     pub account: AccountId,

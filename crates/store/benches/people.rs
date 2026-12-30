@@ -1,7 +1,7 @@
 //! How long the store takes over contacts: 20 000 in two accounts, a quarter of the people in both, 60 groups. While one of these
 //! runs the store answers nobody else.
 //!
-//!   cargo bench -p my-mail-store --bench people
+//!   cargo bench -p asya-mail-store --bench people
 
 // A benchmark reports on standard output and may stop at the first thing that fails.
 #![allow(
@@ -16,13 +16,13 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use my_mail_model::{
+use asya_mail_model::{
     AppRegistration, ContactCall, ContactCard, ContactEmail, ContactLabel, ContactNews,
     ContactOutcome, ContactPhone, ContactPlaceRecord, ContactRecord, ContactRights, ContactSaved,
     ContactWish, ContactWork, DisplayName, GroupKey, IdentityKey, Kept, NewAccount, ObjectId,
     PersonName, StoredContact, Timestamp,
 };
-use my_mail_store::{
+use asya_mail_store::{
     ContactOrder, ContactPage, ContactsOf, ItemCall, ItemOutcome, ItemsAdded, NewItemChange, Store,
 };
 
@@ -52,7 +52,7 @@ fn account(number: u8) -> NewAccount {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new(&format!("User {number}")),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     )
 }
 

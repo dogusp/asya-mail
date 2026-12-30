@@ -3,7 +3,7 @@
 //!
 //! - **Nothing here ever leads to another sending.** The mail is sent, the user has heard so, and the outbox shows it no more.
 //! - It is looked for at once and at the times of [`WritingConfig::copy_pauses`]; where the server is known to keep copies, longer.
-//! - Before ours is uploaded it is written down that it is. Without an answer, or after my-mail ended, that is asked for again, and what
+//! - Before ours is uploaded it is written down that it is. Without an answer, or after Asya Mail ended, that is asked for again, and what
 //!   is there already is not put there twice.
 //! - Who keeps copies is learned from the first mails ([`Store::note_sent_copy`]), and the user's own choice comes before it.
 //! - When the server's own comes after ours, ours goes ([`WritingConfig::copy_late`]).
@@ -17,12 +17,12 @@
 use std::io::Read as _;
 use std::time::Duration;
 
-use my_mail_compose::State;
-use my_mail_model::{DraftId, FolderRole, SentCopy as Keeper, ServerId, Timestamp};
-use my_mail_provider::ErrorKind;
-use my_mail_provider::ProviderError;
-use my_mail_provider::imap::{Kept, OwnMessage, SentLook};
-use my_mail_store::{
+use asya_mail_compose::State;
+use asya_mail_model::{DraftId, FolderRole, SentCopy as Keeper, ServerId, Timestamp};
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::ProviderError;
+use asya_mail_provider::imap::{Kept, OwnMessage, SentLook};
+use asya_mail_store::{
     CopyState, ParcelBytes, ParcelRow, ParcelState, SentCopies, SentCopy, Store, StoreError,
 };
 use sha2::{Digest as _, Sha256};
@@ -282,7 +282,7 @@ impl<M: Mailbox> Hub<M> {
             return;
         }
         let filing = parcel.filing.get_or_insert_with(|| Copying::new(&one, now));
-        // What is not done when my-mail ends is so at the next start.
+        // What is not done when Asya Mail ends is so at the next start.
         if offline || is_ending || filing.next > now {
             return;
         }
@@ -297,7 +297,7 @@ impl<M: Mailbox> Hub<M> {
         let Some(parcel) = self.parcels.get_mut(&id) else {
             return;
         };
-        // Else an earlier upload may have arrived, also one from before my-mail ended.
+        // Else an earlier upload may have arrived, also one from before Asya Mail ended.
         let was_tried = !parcel
             .filing
             .as_mut()

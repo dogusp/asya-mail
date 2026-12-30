@@ -33,7 +33,7 @@ use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom};
 use std::path::PathBuf;
 
-use my_mail_ical::{Calendar, Contact, ReadError as SyntaxError};
+use asya_mail_ical::{Calendar, Contact, ReadError as SyntaxError};
 
 pub use self::find::{Finds, find};
 pub use self::gate::{Now, Whose};
@@ -161,7 +161,7 @@ impl Bytes {
         if !is_utf16 {
             return Ok(Some((Self::File(file), stamp)));
         }
-        if length > my_mail_ical::MAX_BYTES as u64 {
+        if length > asya_mail_ical::MAX_BYTES as u64 {
             return Ok(None);
         }
         let mut all = Vec::new();
@@ -258,7 +258,7 @@ struct Around {
 impl Around {
     /// Puts something behind the rest, as long as `crates/ical` would still read it.
     fn add(&mut self, bytes: &[u8]) -> Result<(), ItemError> {
-        if self.text.len() + bytes.len() > my_mail_ical::MAX_BYTES {
+        if self.text.len() + bytes.len() > asya_mail_ical::MAX_BYTES {
             return Err(ItemError::TooLarge);
         }
         self.text.extend(bytes);
@@ -449,7 +449,7 @@ impl Shelf {
             is_cut: group.is_cut,
         };
         let size: u64 = group.spans.iter().map(|span| span.length).sum();
-        if size > my_mail_ical::MAX_BYTES as u64 {
+        if size > asya_mail_ical::MAX_BYTES as u64 {
             return Err(ItemError::TooLarge);
         }
         self.wake().map_err(ItemError::Read)?;
@@ -558,7 +558,7 @@ impl Shelf {
                 let mut zone = Vec::new();
                 self.take(*span, &mut zone)?;
                 zone.extend(b"\r\n");
-                let document = my_mail_ical::Document::read(&zone).ok();
+                let document = asya_mail_ical::Document::read(&zone).ok();
                 let named = document.as_ref().and_then(|document| {
                     let name = document.components.first()?.property("TZID")?;
                     Some(name.as_text().trim().as_bytes().to_vec())

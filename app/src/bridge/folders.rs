@@ -5,13 +5,13 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{
+    AccountId, ActionEvent, Command, Event, FolderId, LabelId, ListScope, MailCommand, MailEvent,
+    SettingChange,
+};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{
     QByteArray, QHash, QHashPair_i32_QByteArray, QModelIndex, QString, QVariant, QVector,
-};
-use my_mail_core::{
-    AccountId, ActionEvent, Command, Event, FolderId, LabelId, ListScope, MailCommand, MailEvent,
-    SettingChange,
 };
 
 use super::acting::{self, PaneRow};

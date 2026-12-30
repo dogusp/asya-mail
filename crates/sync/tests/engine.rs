@@ -7,10 +7,10 @@ mod common;
 
 use std::time::Duration;
 
+use asya_mail_model::{FolderRole, ListFilter, ListScope, ListView};
+use asya_mail_store::WindowStart;
+use asya_mail_sync::{Activity, FirstLoad, Notice};
 use common::Bench;
-use my_mail_model::{FolderRole, ListFilter, ListScope, ListView};
-use my_mail_store::WindowStart;
-use my_mail_sync::{Activity, FirstLoad, Notice};
 use serde_json::json;
 use wiremock::ResponseTemplate;
 
@@ -505,7 +505,9 @@ async fn a_stopped_engine_goes_on_where_it_was() {
 
     // The next run, over the database as it was closed.
     bench.store.clone().close().await.unwrap();
-    bench.store = my_mail_store::Store::open(bench.dir.path()).await.unwrap();
+    bench.store = asya_mail_store::Store::open(bench.dir.path())
+        .await
+        .unwrap();
     bench.fake.mailbox().requests.clear();
     bench.start();
     let status = bench.status(|_| true).await;

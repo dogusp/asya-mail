@@ -10,7 +10,7 @@ const MINUTE: u64 = 60_000;
 /// answers false.
 pub(crate) fn every_minute(mut tick: impl FnMut() -> bool + Send + 'static) -> io::Result<()> {
     thread::Builder::new()
-        .name("my-mail-clock".to_owned())
+        .name("asya-mail-clock".to_owned())
         .spawn(move || {
             loop {
                 thread::sleep(until_next(SystemTime::now()));
@@ -26,7 +26,7 @@ pub(crate) fn every_minute(mut tick: impl FnMut() -> bool + Send + 'static) -> i
 /// after it began.
 pub(crate) fn every_second(mut tick: impl FnMut() -> bool + Send + 'static) -> io::Result<()> {
     thread::Builder::new()
-        .name("my-mail-seconds".to_owned())
+        .name("asya-mail-seconds".to_owned())
         .spawn(move || {
             loop {
                 thread::sleep(Duration::from_millis(250));

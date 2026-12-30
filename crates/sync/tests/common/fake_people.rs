@@ -2,7 +2,7 @@
 //! [`State::directory`]).
 //!
 //! As Microsoft's pages say (`contact-*`, `contactfolder-*`, `user-list`, read 2026-12-23). Where they are silent it does
-//! what makes my-mail's work hardest: a changed contact comes with its changed properties alone in a delta round,
+//! what makes Asya Mail's work hardest: a changed contact comes with its changed properties alone in a delta round,
 //! and a changed name writes over the name shown unless that is sent too.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};

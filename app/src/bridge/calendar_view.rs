@@ -3,12 +3,12 @@
 //!
 //! The core knows the days, what is chosen and the present time. Here nothing is worked out about them; they are written down.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Act, After, By, CalendarCommand, CalendarEvent, Cursor, Direction, EventId, Fits, Goal, Key,
     MARKS, MissingMeetings, On, Pointed, Press, Room, SeriesInPart, ShownView, View, ViewBody,
     Wall, half_hours,
 };
-use my_mail_core::{AccountId, CalendarId, Day, Event, Known, OccurrenceTime, Trouble};
+use asya_mail_core::{AccountId, CalendarId, Day, Event, Known, OccurrenceTime, Trouble};
 
 use self::editing::{EditFace, Editing};
 use super::calendar_change::About;

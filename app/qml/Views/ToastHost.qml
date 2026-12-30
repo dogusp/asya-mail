@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Shows the core's toast (`Toasts`, ARCHITECTURE §9.2; DESIGN §3.8) and reports what became of
 // it: its action, Dismiss, or its time running out. One at a time: a newer toast replaces the one

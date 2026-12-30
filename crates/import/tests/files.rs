@@ -3,11 +3,11 @@
 
 mod common;
 
-use common::{DAY, look, open, options, put, read};
-use my_mail_import::{
+use asya_mail_import::{
     Aside, FolderId, Labels, Means, OpenError, Options, Role, Sign, Source, State, What, Why,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::{DAY, look, open, options, put, read};
 
 #[allow(clippy::unnecessary_wraps)] // As an entry has it.
 fn date(millis: i64) -> Option<Timestamp> {
@@ -210,6 +210,22 @@ async fn google_takeout() {
     assert_eq!(message.number.unwrap().as_str(), "<a@example.com>");
     assert!(message.state.is_read);
     assert_eq!(seen.losses.question, None);
+}
+
+/// A label with far more parts than folders are made for: each would be read from its first letter on, which never ends.
+#[tokio::test]
+async fn a_label_with_endless_parts() {
+    let folder = tempfile::tempdir().unwrap();
+    let label = "a/".repeat(500_000);
+    let text = format!(
+        "From 1@xxx Mon Mar 03 10:12:00 +0000 2014\r\nX-GM-THRID: 14\r\nX-Gmail-Labels: {label}Trash\r\n\
+         Date: Sun, 2 Mar 2014 10:12:00 +0000\r\n\r\ntext\r\n\r\n"
+    );
+    let path = put(folder.path(), "Takeout/Mail/All mail.mbox", text);
+    let mut source = open(&[&path]).await;
+    let seen = look(&mut source).await;
+    assert_eq!(seen.entries.len(), 1);
+    assert!(seen.folders().len() <= 65, "{}", seen.folders().len());
 }
 
 #[tokio::test]
@@ -472,8 +488,9 @@ async fn deleted_mail_and_junk_are_known_at_every_place() {
     }
     put(root, "Work", MAIL);
     let seen = look(&mut open(&[root]).await).await;
-    let is_wanted =
-        |folder: &my_mail_import::Folder| !matches!(folder.role, Some(Role::Deleted | Role::Junk));
+    let is_wanted = |folder: &asya_mail_import::Folder| {
+        !matches!(folder.role, Some(Role::Deleted | Role::Junk))
+    };
     assert_eq!(seen.entries.len(), 8);
     assert_eq!(seen.overview.sum_of(is_wanted).messages, 1);
 }

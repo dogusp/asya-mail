@@ -4,13 +4,13 @@
 //! made here, in the form each program writes: nothing is a real message.
 #![allow(clippy::unwrap_used)]
 
-use my_mail_compose::Recipient;
-use my_mail_mime::{
+use asya_mail_compose::Recipient;
+use asya_mail_mime::{
     Autocrypt, Cover, CoverOptions, FileContent, Mime, Outgoing, PlainText, Protected, Readers,
     Seed, SentTime, SubjectOutside,
 };
-use my_mail_model::{Subject, Timestamp};
-use my_mail_trust::{Field, Headers};
+use asya_mail_model::{Subject, Timestamp};
+use asya_mail_trust::{Field, Headers};
 
 /// A message whose outside is `outside`, and what came out of it.
 struct Message {

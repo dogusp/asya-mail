@@ -1,4 +1,4 @@
-//! The permissions my-mail asks Google for.
+//! The permissions Asya Mail asks Google for.
 //!
 //! A crate for the calendar or for contacts names its own with [`Scope::new`]; the sign-in serves
 //! them all.

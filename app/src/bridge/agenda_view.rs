@@ -6,11 +6,11 @@
 
 use std::collections::HashSet;
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarCommand, CalendarEvent, Key as EventKey, ListedDay, Meaning, Row as EventRow,
     ShownView, Today, View, ViewBody, Wall,
 };
-use my_mail_core::{Day, Event, EventPhase, Known, OccurrenceTime, ParentWindow, Trouble};
+use asya_mail_core::{Day, Event, EventPhase, Known, OccurrenceTime, ParentWindow, Trouble};
 
 use super::agenda_text as words;
 use super::calendar_text::{self, Names, Words};

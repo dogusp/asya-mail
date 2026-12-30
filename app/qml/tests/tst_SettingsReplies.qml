@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Automatic replies (DESIGN §3.22) in the dialog, driven through the stand-in core objects.

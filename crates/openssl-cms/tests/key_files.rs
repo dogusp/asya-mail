@@ -1,7 +1,7 @@
 //! Key files (`.p12`) as other programs write them, and as nobody should.
 #![allow(clippy::unwrap_used)]
 
-use my_mail_openssl_cms::{Certificate, Digest, Error, KeyFile, LeftOut, PrivateKey};
+use asya_mail_openssl_cms::{Certificate, Digest, Error, KeyFile, LeftOut, PrivateKey};
 use openssl::hash::MessageDigest;
 use openssl::nid::Nid;
 use openssl::pkcs12::Pkcs12;
@@ -100,7 +100,7 @@ fn files_of_every_age_are_opened() {
         let _old = Provider::try_load(None, "legacy", true).unwrap();
         write([triple, old])
     };
-    assert!(my_mail_openssl_cms::prepare_old_key_files());
+    assert!(asya_mail_openssl_cms::prepare_old_key_files());
     for file in [write([aes, aes]), write([triple, triple]), windows] {
         let opened = KeyFile::open(&file, WORDS.as_bytes()).unwrap();
         assert_eq!((opened.keys.len(), &opened.left_out[..]), (1, &[][..]));
@@ -376,7 +376,7 @@ fn a_key_is_written_as_it_is_read() {
     let mara = Person::curve("Mara", "P-256");
     let key = mara.private();
     let written = key.write(b"new").unwrap();
-    my_mail_cms_envelope::check_key_file(&written).unwrap();
+    asya_mail_cms_envelope::check_key_file(&written).unwrap();
     // 600,000 rounds.
     assert!(written.windows(5).any(|part| part == [2, 3, 9, 0x27, 0xc0]));
     assert_ne!(written, key.write(b"new").unwrap());

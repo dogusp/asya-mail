@@ -5,8 +5,8 @@
 
 use std::collections::HashSet;
 
-use my_mail_model::ItemChangeId;
-use my_mail_store::{ItemEnd, ItemState, WaitingItem};
+use asya_mail_model::ItemChangeId;
+use asya_mail_store::{ItemEnd, ItemState, WaitingItem};
 
 /// Those the owner knows of.
 #[derive(Debug, Default)]

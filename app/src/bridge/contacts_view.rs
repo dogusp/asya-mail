@@ -7,12 +7,12 @@
 
 use std::collections::BTreeMap;
 
-use my_mail_core::commands::{KeyPlace, place_key};
-use my_mail_core::contacts::{
+use asya_mail_core::commands::{KeyPlace, place_key};
+use asya_mail_core::contacts::{
     Access, ContactGroupId, ContactId, ContactRow, ContactsCommand, ContactsEvent, Deed, Directory,
     DirectoryPerson, Found, Listed, Listing, Opened, Pane, PaneAccount, Row, ShownGroup, Unsaved,
 };
-use my_mail_core::{AccountId, ContactSort, Permission, SettingChange, initials};
+use asya_mail_core::{AccountId, ContactSort, Permission, SettingChange, initials};
 
 use super::contacts_doing::{Does, NewContact};
 use super::contacts_pane_view::waiting;
@@ -976,7 +976,7 @@ impl ContactsView {
                 let of = self.of_list();
                 let trouble = of.iter().find(|known| known.trouble.is_some());
                 match trouble {
-                    Some(known) if known.trouble != Some(my_mail_core::Trouble::Offline) => (
+                    Some(known) if known.trouble != Some(asya_mail_core::Trouble::Offline) => (
                         format!("{} didn't answer", server(data, known.account)),
                         "Your contacts come when it does.".to_owned(),
                         "Try again",
@@ -1034,7 +1034,7 @@ impl ContactsView {
     /// An account of the list whose contacts can't be asked for before it is signed in again.
     fn signed_out(&self) -> Option<AccountId> {
         let mut of = self.of_list().into_iter();
-        let one = of.find(|known| known.trouble == Some(my_mail_core::Trouble::SignInAgain));
+        let one = of.find(|known| known.trouble == Some(asya_mail_core::Trouble::SignInAgain));
         one.map(|known| known.account)
     }
 
@@ -1766,7 +1766,7 @@ impl ContactsView {
             }
             Found::NotAllowed => Looking::Permission(self.words.clone()),
             Found::Closed => Looking::Closed,
-            Found::Trouble(my_mail_core::Trouble::Offline) => Looking::Offline,
+            Found::Trouble(asya_mail_core::Trouble::Offline) => Looking::Offline,
             Found::Trouble(_) => Looking::NoAnswer,
         };
         // Whoever does not see the list hears what came of it.

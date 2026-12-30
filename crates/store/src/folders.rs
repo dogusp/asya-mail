@@ -16,7 +16,7 @@
 
 use std::path::Path;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CategoryName, DeltaCursor, Folder, FolderId, FolderName, FolderRole, RemoteFolder,
     ServerId, Timestamp, Whereabouts,
 };
@@ -41,7 +41,7 @@ pub enum FolderChange {
     /// The folder is new or changed: it is written as given.
     Upsert(RemoteFolder),
     /// As [`Self::Upsert`], from a server whose folders have a path that changes when they are renamed: with that path.
-    /// The folder's id is a token my-mail made for it.
+    /// The folder's id is a token Asya Mail made for it.
     UpsertAt(RemoteFolder, String),
     /// The folder is gone (deleted, or no longer visible): it is removed with its subfolders
     /// and their messages.
@@ -547,7 +547,7 @@ mod tests {
     use crate::testing::{add_account, add_folders, database, path, remote_folder};
 
     #[test]
-    fn values_my_mail_never_writes_are_invalid_rows() {
+    fn values_asya_mail_never_writes_are_invalid_rows() {
         let cases: [(&str, &dyn rusqlite::ToSql); 10] = [
             ("is_hidden", &2_i64),
             ("id", &-1_i64),

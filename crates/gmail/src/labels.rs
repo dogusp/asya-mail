@@ -1,6 +1,6 @@
 //! The mailbox itself and its labels: Gmail's folders, categories and marks in one.
 
-use my_mail_model::EmailAddress;
+use asya_mail_model::EmailAddress;
 use serde_json::{Value, json};
 
 use crate::GmailEndpoint;
@@ -179,7 +179,7 @@ pub struct Label {
     /// Its id.
     pub id: LabelId,
     /// Its name, for one line. A `/` puts it below another label (`Work/Plans`). Gmail names its
-    /// own in capitals: my-mail has names of its own for them ([`Label::system`]).
+    /// own in capitals: Asya Mail has names of its own for them ([`Label::system`]).
     pub name: String,
     /// Whether it is Gmail's own: then it cannot be changed or deleted.
     pub is_system: bool,
@@ -205,7 +205,7 @@ impl std::fmt::Debug for Label {
 }
 
 impl Label {
-    /// Which of Gmail's own it is, if my-mail knows it.
+    /// Which of Gmail's own it is, if Asya Mail knows it.
     #[must_use]
     pub fn system(&self) -> Option<SystemLabel> {
         self.id.system().filter(|_| self.is_system)

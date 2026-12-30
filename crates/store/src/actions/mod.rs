@@ -9,7 +9,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::Path;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ActionKind, CategoryColour, CategoryName, Classification, DraftId, FailureReason,
     FlagDates, FolderId, FolderName, FolderRole, Grouping, ListScope, ListView, MailAction,
     MessageId, RemoteMessage, RuleId, ServerId, StepId, Subject, Timestamp,
@@ -111,7 +111,7 @@ pub struct ChosenFacts {
     pub account: Option<AccountId>,
     /// The subject, of one message.
     pub subject: Option<Subject>,
-    /// Whether that stands only inside of what is encrypted, as [`MessageSummary::hides_subject`](my_mail_model::MessageSummary::hides_subject).
+    /// Whether that stands only inside of what is encrypted, as [`MessageSummary::hides_subject`](asya_mail_model::MessageSummary::hides_subject).
     pub hides_subject: bool,
     /// The flag's days, of one message.
     pub flag_dates: Option<FlagDates>,
@@ -188,7 +188,7 @@ pub struct StepDone {
     /// The message's subject, when it was one.
     pub subject: Option<Subject>,
     /// The account it was done in; `None` when there were several. What is a category at one is a label at another
-    /// ([`Capabilities::tags`](my_mail_model::Capabilities)).
+    /// ([`Capabilities::tags`](asya_mail_model::Capabilities)).
     pub account: Option<AccountId>,
     /// Whether it can be undone.
     pub undo: bool,
@@ -1095,7 +1095,7 @@ pub(crate) fn mark_all_read(
     now: Timestamp,
 ) -> Result<Acted, StoreError> {
     let view = ListView {
-        filter: my_mail_model::ListFilter::Unread,
+        filter: asya_mail_model::ListFilter::Unread,
         grouping: Grouping::Messages,
         ..ListView::new(scope)
     };
@@ -1144,7 +1144,7 @@ fn mark_read(
         let more = db.exists(
             &format!(
                 "SELECT 1 FROM folders AS f JOIN {} AS s ON s.folder_id = f.id \
-                 WHERE f.id = ?1 AND f.unread_count > 0 AND f.server_id NOT LIKE 'my-mail:new:%' \
+                 WHERE f.id = ?1 AND f.unread_count > 0 AND f.server_id NOT LIKE 'asya-mail:new:%' \
                  AND (s.cursor IS NULL OR s.pass_open = 1)",
                 sync::OF_FOLDERS
             ),
@@ -1211,7 +1211,7 @@ fn is_whole(db: Db<'_>, folder: i64) -> Result<bool, StoreError> {
     let empty_or_read = db.exists(
         &format!(
             "SELECT 1 FROM folders AS f JOIN {} AS s ON s.folder_id = f.id \
-             WHERE f.id = ?1 AND (f.server_id LIKE 'my-mail:new:%' OR f.total_count = 0 \
+             WHERE f.id = ?1 AND (f.server_id LIKE 'asya-mail:new:%' OR f.total_count = 0 \
              OR (s.cursor IS NOT NULL AND s.pass_open = 0))",
             sync::OF_FOLDERS
         ),
@@ -1422,7 +1422,7 @@ pub(crate) fn create_category(
     add_to: Option<&Chosen>,
     now: Timestamp,
 ) -> Result<Result<Acted, CategoryProblem>, StoreError> {
-    if name.trim().chars().count() > my_mail_model::MAX_CATEGORY_CHARS {
+    if name.trim().chars().count() > asya_mail_model::MAX_CATEGORY_CHARS {
         return Ok(Err(CategoryProblem::NameTooLong));
     }
     let Some(name) = CategoryName::new(name) else {

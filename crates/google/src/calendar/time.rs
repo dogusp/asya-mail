@@ -5,10 +5,10 @@
 //! with the `timeZone` it was made in
 //! (<https://developers.google.com/workspace/calendar/api/v3/reference/events>).
 
+use asya_mail_ical::{CalendarTime, zone_named};
 use jiff::Timestamp;
 use jiff::civil::{Date, DateTime};
 use jiff::tz::TimeZone;
-use my_mail_ical::{CalendarTime, zone_named};
 use serde_json::{Value, json};
 
 use crate::error::GoogleError;

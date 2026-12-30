@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::fmt;
 
-use my_mail_model::{AccountId, Importance, MessageId, SafeFileName, Subject};
+use asya_mail_model::{AccountId, Importance, MessageId, SafeFileName, Subject};
 
 use crate::body::Body;
 use crate::fragment::Fragment;
@@ -82,7 +82,7 @@ impl DraftSignature {
 pub struct Answering {
     /// How.
     pub kind: AnswerKind,
-    /// The message, as my-mail holds it.
+    /// The message, as Asya Mail holds it.
     pub message: MessageId,
     /// The headers that tie the answer to it.
     pub headers: ThreadHeaders,
@@ -168,7 +168,7 @@ impl Draft {
         }
     }
 
-    /// An answer to `original`, which my-mail holds as `message`: from the address it was sent to,
+    /// An answer to `original`, which Asya Mail holds as `message`: from the address it was sent to,
     /// to the people [`Original::answer_recipients`] gives.
     ///
     /// The quote is not in it yet: making it takes longer ([`Quote::new`]), and the editor opens at

@@ -4,7 +4,7 @@
 //! cost follows the size, 4 when it grows with its square. The median of the runs is printed. Last
 //! comes each shape once at the largest size that is read, which should take less than two seconds.
 //!
-//!   cargo bench -p my-mail-sanitize --bench sanitize
+//!   cargo bench -p asya-mail-sanitize --bench sanitize
 
 // A benchmark reports on standard output and prints approximate decimals.
 #![allow(clippy::print_stdout, clippy::cast_precision_loss, missing_docs)]
@@ -12,7 +12,7 @@
 use std::hint::black_box;
 use std::time::{Duration, Instant};
 
-use my_mail_sanitize::{Policy, sanitize};
+use asya_mail_sanitize::{Policy, sanitize};
 
 #[path = "../tests/common/shapes.rs"]
 mod shapes;

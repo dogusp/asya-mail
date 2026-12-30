@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The strip of accounts at the far left (DESIGN §3.49): all of them, each one alone, and the plus. What is chosen here goes for the folders, the
 // calendar and the contacts. It is there from the second account on; the core's `ShownAccounts` has its rows.

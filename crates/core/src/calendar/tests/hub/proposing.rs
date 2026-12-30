@@ -1,6 +1,6 @@
 //! Another time for somebody else's meeting: what a drag of it says, what else is then, and the proposal on its way to the organiser.
 
-use my_mail_model::{Reply, Timestamp};
+use asya_mail_model::{Reply, Timestamp};
 use serde_json::Value;
 
 use super::acting::{Answer, key, later};
@@ -177,7 +177,7 @@ async fn a_proposal_goes_to_the_organiser_with_the_answer() {
         reply: Reply {
             note: "Could we start later?".to_owned(),
             proposes: Some(wanted),
-            ..Reply::new(my_mail_model::Answer::Tentative)
+            ..Reply::new(asya_mail_model::Answer::Tentative)
         },
     };
     let done = bench.acts(&act, Agreed::default()).await;
@@ -226,7 +226,7 @@ fn proposal(key: Key) -> Act {
         reply: Reply {
             note: "Could we start later?".to_owned(),
             proposes: Some((local("2099-12-22T14:00"), local("2099-12-22T15:00"))),
-            ..Reply::new(my_mail_model::Answer::Tentative)
+            ..Reply::new(asya_mail_model::Answer::Tentative)
         },
     }
 }
@@ -320,7 +320,7 @@ async fn an_acceptance_has_no_other_time() {
         key: planning,
         reply: Reply {
             proposes: Some((local("2099-12-22T14:00"), local("2099-12-22T15:00"))),
-            ..Reply::new(my_mail_model::Answer::Accepted)
+            ..Reply::new(asya_mail_model::Answer::Accepted)
         },
     };
     let refused = bench.acts(&act, Agreed::default()).await;

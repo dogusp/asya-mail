@@ -4,9 +4,9 @@
 use std::io::{self, Read, Write};
 use std::process::ExitCode;
 
-use my_mail_confine::Secret;
-use my_mail_confine::helper::{Input, Output, Serve, run};
-use my_mail_openssl_cms::{Memory, PrivateKey, Ticket, open, protect_memory};
+use asya_mail_confine::Secret;
+use asya_mail_confine::helper::{Input, Output, Serve, run};
+use asya_mail_openssl_cms::{Memory, PrivateKey, Ticket, open, protect_memory};
 use zeroize::Zeroizing;
 
 mod words;

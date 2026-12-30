@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The writing window's action bar (DESIGN §3.2): Send, Attach, where the draft is saved, and Discard
 // draft; in the reading pane also the way to a window of its own.

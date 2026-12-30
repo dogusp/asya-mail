@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A new event, or one that is changed (DESIGN §3.29), with "When everybody can" beside it. The core (`form`) reads what is typed, says
 // what is wrong and what the choices are; the people, the text and the files are those of the writing window. Where there is no room

@@ -7,16 +7,16 @@ mod common;
 use std::io::Write as _;
 use std::time::Duration;
 
+use asya_mail_cms_envelope::Digest;
+use asya_mail_seal::facts::{Address, PgpSignature, PgpState, WhyWithdrawn};
+use asya_mail_seal::pgp::{KeyName, Message, Pick, PublicKeys, SecretKey, Signatures};
+use asya_mail_seal::protocol::{Unfit, Why};
+use asya_mail_seal::verdict::{self, Known, PgpAnswers, Sender, Verdict};
+use asya_mail_seal::{Error, Signers};
 use common::{
     Made, PASSPHRASE, Person, TEXT, builder, days, everybody, locked, now, public, seal, seals,
     within,
 };
-use my_mail_cms_envelope::Digest;
-use my_mail_seal::facts::{Address, PgpSignature, PgpState, WhyWithdrawn};
-use my_mail_seal::pgp::{KeyName, Message, Pick, PublicKeys, SecretKey, Signatures};
-use my_mail_seal::protocol::{Unfit, Why};
-use my_mail_seal::verdict::{self, Known, PgpAnswers, Sender, Verdict};
-use my_mail_seal::{Error, Signers};
 use sequoia_openpgp::Packet;
 use sequoia_openpgp::Profile;
 use sequoia_openpgp::cert::prelude::*;

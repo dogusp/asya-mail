@@ -1,6 +1,6 @@
 //! What contacts can do at Microsoft, so that the interface offers nothing that would be refused or lost.
 
-use my_mail_model::AccountKind;
+use asya_mail_model::AccountKind;
 
 /// What an account's contacts can do. Every other provider fills the same list.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

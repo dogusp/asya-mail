@@ -14,10 +14,10 @@
 use std::fmt;
 use std::io::Write;
 
+use asya_mail_compose::Recipient;
+use asya_mail_model::address_key;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use my_mail_compose::Recipient;
-use my_mail_model::address_key;
 
 use super::field::{self, Word};
 use super::{Field, Named, Outgoing, Protected, WriteError, output, write_fields};
@@ -211,7 +211,7 @@ impl Outgoing {
             // Folded at its spaces. Whoever reads it leaves them out.
             let lines = note.as_bytes().chunks(NOTE_LINE);
             inside.push(Field {
-                name: "X-My-Mail-Note",
+                name: "X-Asya-Mail-Note",
                 words: lines
                     .map(|line| Word::plain(&String::from_utf8_lossy(line)))
                     .collect(),

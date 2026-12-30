@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_model::MAX_RECIPIENTS;
+use asya_mail_model::MAX_RECIPIENTS;
 
 use crate::draft::Draft;
 use crate::original::AnswerKind;

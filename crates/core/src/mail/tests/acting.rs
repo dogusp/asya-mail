@@ -1,6 +1,6 @@
 //! What the user does, through the hub: the answers, what is told after, and the server behind it.
 
-use my_mail_model::{
+use asya_mail_model::{
     ActionKind, Capabilities, CategoryColour, CategoryName, FailureReason, FlagChange, MailAction,
     MessageId, StepId, Tags, Timestamp,
 };
@@ -12,7 +12,7 @@ use crate::mail::{
     FolderProblem, NamedFolder, Question, QuestionId, QuestionKind, Selection, SelectionFacts,
     WaitingChanges,
 };
-use my_mail_store::LongWait;
+use asya_mail_store::LongWait;
 
 impl Bench {
     /// Four messages in the Inbox, one in Deleted Items, a folder Work; all of it told, and the interface is there.

@@ -34,7 +34,7 @@ const URL: &AsciiSet = &CONTROLS.add(b' ').add(b'"').add(b'<').add(b'>');
 pub enum PictureSource {
     /// A part of the message, by its Content-ID (without angle brackets).
     Inline(String),
-    /// A picture on the web (`https:`), in a draft written with another program. my-mail adds none
+    /// A picture on the web (`https:`), in a draft written with another program. Asya Mail adds none
     /// itself.
     Remote(String),
 }
@@ -145,7 +145,7 @@ pub(crate) fn take_embedded(tree: &mut Tree) -> Vec<EmbeddedPicture> {
 /// the file, and unlike any other.
 #[must_use]
 pub fn new_content_id() -> String {
-    format!("{}@my-mail", Uuid::new_v4())
+    format!("{}@asya-mail", Uuid::new_v4())
 }
 
 #[cfg(test)]

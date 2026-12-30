@@ -4,7 +4,7 @@
 #   packaging/openssl/build.sh <archive> <folder>
 #
 # <archive> is what fetch.sh gave; <folder> must not exist and receives include/, lib/ and LICENSE.txt. The build of
-# my-mail then finds it with
+# Asya Mail then finds it with
 #
 #   OPENSSL_DIR=<folder> OPENSSL_STATIC=1 OPENSSL_NO_VENDOR=1
 #

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Text tabs (DESIGN §3.6, Focused and Other): 30 tall, 13/500 `muted`; the current one is `text`
 // 600 with a 2 px `accent` underline, over a 1 px `border` line as wide as the group. Moving to a

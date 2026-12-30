@@ -4,15 +4,19 @@
 
 #![no_main]
 
-use libfuzzer_sys::fuzz_target;
-use my_mail_model::{
+use asya_mail_model::{
     ClaimedAddress, FolderName, MAX_CLAIMED_ADDRESS_CHARS, MAX_FOLDER_NAME_CHARS,
     MAX_PREVIEW_CHARS, MAX_SUBJECT_CHARS, Preview, Subject, is_default_ignorable,
 };
+use libfuzzer_sys::fuzz_target;
 
 fn one_clean_line(text: &str, max: usize) {
     assert!(text.chars().count() <= max);
-    assert!(!text.chars().any(|c| c.is_control() || is_default_ignorable(c)));
+    assert!(
+        !text
+            .chars()
+            .any(|c| c.is_control() || is_default_ignorable(c))
+    );
     assert!(!text.chars().any(|c| c.is_whitespace() && c != ' '));
     assert!(!text.contains("  "));
     assert_eq!(text.trim(), text);
@@ -36,5 +40,5 @@ fuzz_target!(|text: &str| {
     let address = ClaimedAddress::new(text);
     one_clean_line(address.as_str(), MAX_CLAIMED_ADDRESS_CHARS);
     let compared = address.key();
-    assert_eq!(my_mail_model::address_key(&compared), compared);
+    assert_eq!(asya_mail_model::address_key(&compared), compared);
 });

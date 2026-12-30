@@ -2,10 +2,10 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::calendar::{CalendarEvent, WorkWeek, day_named};
+use asya_mail_core::{Day, Event, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::QString;
-use my_mail_core::calendar::{CalendarEvent, WorkWeek, day_named};
-use my_mail_core::{Day, Event, Timestamp};
 
 use super::hub;
 use super::when::Calendar;
@@ -137,7 +137,7 @@ impl qobject::CalendarDate {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::calendar::RepeatDay;
+    use asya_mail_core::calendar::RepeatDay;
 
     use super::super::when::tests::{NOW, calendar};
     use super::*;

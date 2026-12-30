@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What is known of a person (DESIGN §3.37): "Email", "Phone" and the like with their values, the kind behind an address or a number, and
 // Copy. A value that leads somewhere is a link. Everything here was written by somebody else and is plain text.

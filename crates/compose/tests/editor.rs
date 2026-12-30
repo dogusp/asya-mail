@@ -8,11 +8,11 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use my_mail_compose::{
+use asya_mail_compose::{
     Body, Fragment, MAX_EDITOR_BYTES, MAX_EDITOR_TAGS, MAX_KEPT_BYTES, PictureSource, Quote,
     SavedBody, TextTooLong,
 };
-use my_mail_sanitize::{Policy, sanitize};
+use asya_mail_sanitize::{Policy, sanitize};
 use proptest::prelude::*;
 
 /// The signature of a PNG file as a picture inside the HTML.

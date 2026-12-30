@@ -1,4 +1,4 @@
-use my_mail_model::{AccountId, DisplayName, SafeFileName, ServerId};
+use asya_mail_model::{AccountId, DisplayName, SafeFileName, ServerId};
 use rusqlite::Connection;
 use sha2::{Digest, Sha256};
 use tempfile::TempDir;
@@ -11,14 +11,14 @@ const SECRET: &str = "<p>the-secret-words</p>";
 async fn draft(server: Option<&str>) -> (TempDir, Store, DraftId) {
     let root = tempfile::tempdir().unwrap();
     let store = Store::open(root.path().join("data")).await.unwrap();
-    let new = my_mail_model::NewAccount::microsoft(
-        my_mail_model::IdentityKey {
+    let new = asya_mail_model::NewAccount::microsoft(
+        asya_mail_model::IdentityKey {
             tenant_id: "11111111-2222-4333-8444-555555555555".parse().unwrap(),
-            object_id: my_mail_model::ObjectId::from_bytes([1; 16]).unwrap(),
+            object_id: asya_mail_model::ObjectId::from_bytes([1; 16]).unwrap(),
         },
         "user1@example.com".parse().unwrap(),
         DisplayName::new("User"),
-        my_mail_model::AppRegistration::MyMail,
+        asya_mail_model::AppRegistration::AsyaMail,
     );
     let account: AccountId = store.add_account(new).await.unwrap().id;
     let new = NewDraft {
@@ -420,7 +420,7 @@ async fn closed_anew_for_another_key_it_is_the_same_draft() {
 
 fn version(is_readable: bool) -> NewDraftCopy {
     NewDraftCopy {
-        internet_id: my_mail_model::InternetId::new("v1@example.com").unwrap(),
+        internet_id: asya_mail_model::InternetId::new("v1@example.com").unwrap(),
         size: 40,
         revision: 7,
         files: vec![99],

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // An account's own page (DESIGN §3.35), inside Settings → Accounts: its line, its rows with what changes them, and what
 // works with it. The words are the core's (`AccountPage`, ARCHITECTURE §9.2).

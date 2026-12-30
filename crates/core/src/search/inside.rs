@@ -1,7 +1,7 @@
 //! "Find encrypted mail by its text" (DESIGN §3.41): off at first, and off means that nothing of such a text is on this computer in readable
-//! form. The store has the rule itself ([`my_mail_store::OpenedTexts`]); here it is switched, and what was begun is finished.
+//! form. The store has the rule itself ([`asya_mail_store::OpenedTexts`]); here it is switched, and what was begun is finished.
 
-use my_mail_store::{OpenedTexts, Store};
+use asya_mail_store::{OpenedTexts, Store};
 
 use super::view::InsideEncrypted;
 

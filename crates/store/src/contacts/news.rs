@@ -12,7 +12,7 @@
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use my_mail_model::{
+use asya_mail_model::{
     ContactCard, ContactDay, ContactField, ContactId, ContactNews, ContactPlaceId, ContactRecord,
     GroupKey, GroupMember, GroupRecord, NewItemKey, RemoteId, StoredContact, Timestamp,
 };

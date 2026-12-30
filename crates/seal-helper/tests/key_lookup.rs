@@ -6,15 +6,15 @@ mod common;
 #[path = "../../key-lookup/tests/common/mod.rs"]
 mod internet;
 
+use asya_mail_key_lookup::{Over, Place, Problem, Search, autocrypt, offers};
+use asya_mail_seal::facts::Address;
+use asya_mail_seal::own::OwnKey;
+use asya_mail_seal::own::{Stored, new_passphrase, usual_end};
+use asya_mail_seal::pgp::PublicKeys;
+use asya_mail_seal::protocol::Withdraw;
+use asya_mail_seal::verdict::{Found, Known, Record};
 use common::{Person, days, now, seals, within};
 use internet::{Internet, Page};
-use my_mail_key_lookup::{Over, Place, Problem, Search, autocrypt, offers};
-use my_mail_seal::facts::Address;
-use my_mail_seal::own::OwnKey;
-use my_mail_seal::own::{Stored, new_passphrase, usual_end};
-use my_mail_seal::pgp::PublicKeys;
-use my_mail_seal::protocol::Withdraw;
-use my_mail_seal::verdict::{Found, Known, Record};
 use sequoia_openpgp::Cert;
 use sequoia_openpgp::cert::{
     CertBuilder, CipherSuite, SubkeyRevocationBuilder, UserIDRevocationBuilder,

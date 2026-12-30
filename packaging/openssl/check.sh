@@ -35,13 +35,13 @@ fi
 
 status=0
 if [[ $newest != "$ours" ]]; then
-  echo "error: OpenSSL $newest is out, and every package of my-mail carries $ours. Read what it repairs" \
+  echo "error: OpenSSL $newest is out, and every package of asya-mail carries $ours. Read what it repairs" \
     "(https://openssl-library.org/news/vulnerabilities/), then change packaging/openssl/source.txt (README.md)." >&2
   status=1
 fi
 # Half a year to move to the next series.
 if [[ ${TODAY:-$(date -u +%F)} > $(date -u -d "$end - 6 months" +%F) ]]; then
-  echo "error: OpenSSL $series is repaired only until $end. my-mail has to move to a newer series with long support." >&2
+  echo "error: OpenSSL $series is repaired only until $end. asya-mail has to move to a newer series with long support." >&2
   status=1
 fi
 [[ $status != 0 ]] || echo "OpenSSL $ours is the newest of its series, which is repaired until $end"

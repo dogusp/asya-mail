@@ -9,9 +9,9 @@
 
 use std::time::Duration;
 
-use my_mail_graph::AccessTokens;
-use my_mail_model::ServerId;
-use my_mail_provider::{Client, ErrorKind, Heard, ProviderError};
+use asya_mail_graph::AccessTokens;
+use asya_mail_model::ServerId;
+use asya_mail_provider::{Client, ErrorKind, Heard, ProviderError};
 use tokio::sync::{mpsc, watch};
 use tokio::time::Instant;
 

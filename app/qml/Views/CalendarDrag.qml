@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import MyMail
+import AsyaMail
 
 // Dragging an event (DESIGN §3.29): over the grid it moves in the steps the core knows, over the left pane it goes to another
 // calendar. This lies over both, draws the label beside the pointer and tells the core where the pointer is; the old and the new

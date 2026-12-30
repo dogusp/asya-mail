@@ -3,14 +3,14 @@
 
 use core::pin::Pin;
 
-use cxx_qt::{CxxQtType, Threading};
-use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::calendar::{CalendarCommand, CalendarEvent};
-use my_mail_core::contacts::{ContactsCommand, ContactsEvent};
-use my_mail_core::{
+use asya_mail_core::calendar::{CalendarCommand, CalendarEvent};
+use asya_mail_core::contacts::{ContactsCommand, ContactsEvent};
+use asya_mail_core::{
     AccountChange, AccountId, ActionCommand, ActionEvent, BesideCommand, BesideState, Command,
     Event, Leaving, MailEvent, SentCopy,
 };
+use cxx_qt::{CxxQtType, Threading};
+use cxx_qt_lib::{QString, QVariant};
 
 use super::account_page_view::{self as page, AccountPageView, PageNotice, Row, Works};
 use super::acting;
@@ -90,7 +90,7 @@ pub mod qobject {
         /// Shows all of `labels` in the folder list, or hides them there: those that are listed now.
         #[qinvokable]
         fn show_labels(self: &AccountPage, shown: bool);
-        /// Shows the account's contacts in my-mail, or leaves them at the server alone.
+        /// Shows the account's contacts in Asya Mail, or leaves them at the server alone.
         #[qinvokable]
         fn set_contacts_shown(self: Pin<&mut AccountPage>, shown: bool);
 

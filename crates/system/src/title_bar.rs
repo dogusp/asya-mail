@@ -1,8 +1,8 @@
 //! A window that draws its own title bar on Windows (`docs/DESIGN.md` §3.45): it still gets the system's shadow and corners,
 //! its animations, and the snap layouts, which Windows shows beside whatever a window calls its maximise button.
 //!
-//! On a Mac the bar and its buttons are the system's own, and my-mail draws under them (§3.46): only where they end is asked, and
-//! what a double click there does.
+//! On a Mac the bar and its buttons are the system's own, and Asya Mail draws under them (§3.46): the buttons are put on one line with
+//! ours, where they end is asked, and what a double click there does.
 //!
 //! On Windows the window is Qt's, without a frame. Windows gives those things only to one whose style has a frame, so the style gets
 //! it back here, and Qt goes on answering that nothing of it takes room (`WM_NCCALCSIZE`).
@@ -17,7 +17,7 @@ pub use windows::{Told, dress, set_button, show_menu, undress};
 mod macos;
 
 #[cfg(target_os = "macos")]
-pub use macos::{buttons_end, double_clicked, draw, height};
+pub use macos::{buttons_end, center_buttons, double_clicked, draw, height};
 
 /// The maximise button in its window: pixels of the screen, from the window's upper left corner.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

@@ -1,6 +1,6 @@
 //! The address books: what the server says of them, and what becomes of one that is gone.
 
-use my_mail_model::{AccountId, ContactPlaceId, ContactPlaceRecord, Timestamp};
+use asya_mail_model::{AccountId, ContactPlaceId, ContactPlaceRecord, Timestamp};
 use rusqlite::params;
 
 use super::outcomes::place_is_gone;

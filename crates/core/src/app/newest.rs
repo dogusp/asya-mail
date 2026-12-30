@@ -1,4 +1,4 @@
-//! Whether there is a newer my-mail (DESIGN §3.47): asked at GitHub's public list of releases when the user presses the
+//! Whether there is a newer Asya Mail (DESIGN §3.47): asked at GitHub's public list of releases when the user presses the
 //! button, and at no other time. Nothing is downloaded. How old this version is needs nobody: the day of its release is inside.
 
 use std::future::Future;
@@ -6,9 +6,9 @@ use std::pin::Pin;
 use std::sync::Arc;
 use std::time::Duration;
 
+use asya_mail_discover::{NoFile, SmallFile};
+use asya_mail_model::{Day, Timestamp};
 use jiff::tz::TimeZone;
-use my_mail_discover::{NoFile, SmallFile};
-use my_mail_model::{Day, Timestamp};
 use serde::Deserialize;
 
 use crate::times;
@@ -19,7 +19,7 @@ const LIST: &str = "https://api.github.com/repos/dogusp/asya-mail/releases/lates
 /// How long the answer may take.
 const LIMIT: Duration = Duration::from_secs(20);
 
-/// The age at which my-mail says how old it is.
+/// The age at which Asya Mail says how old it is.
 pub(super) const OLD: u32 = 3;
 
 /// The day this version was released; `None` for one that was not.
@@ -80,7 +80,7 @@ pub(super) fn github() -> Ask {
     })
 }
 
-/// What the answer means for my-mail `own`.
+/// What the answer means for Asya Mail `own`.
 pub(super) fn read(answer: Result<Vec<u8>, NoFile>, own: &str) -> NewVersion {
     let answer = match answer {
         Ok(answer) => answer,
@@ -109,7 +109,7 @@ pub(super) fn read(answer: Result<Vec<u8>, NoFile>, own: &str) -> NewVersion {
     }
 }
 
-/// What is read of GitHub's answer. Its addresses are not: my-mail knows where its page is.
+/// What is read of GitHub's answer. Its addresses are not: Asya Mail knows where its page is.
 #[derive(Deserialize)]
 struct Release {
     tag_name: String,

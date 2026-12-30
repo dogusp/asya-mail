@@ -8,9 +8,9 @@ mod common;
 use std::io::Write;
 use std::sync::{Arc, Mutex};
 
+use asya_mail_google::fake::{ADDRESS, Fault};
+use asya_mail_google::{ContactId, EventChanges, EventDraft, SeriesCut, SeriesExceptions, Tell};
 use common::*;
-use my_mail_google::fake::{ADDRESS, Fault};
-use my_mail_google::{ContactId, EventChanges, EventDraft, SeriesCut, SeriesExceptions, Tell};
 use serde_json::json;
 
 #[derive(Clone, Default)]

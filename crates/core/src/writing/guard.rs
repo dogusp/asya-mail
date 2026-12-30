@@ -9,9 +9,9 @@
 
 use std::collections::HashSet;
 
-use my_mail_compose::{AnswerKind, Original, Recipient, RecipientList};
-use my_mail_model::{DraftId, HIDDEN_SUBJECT, Subject, address_key};
-use my_mail_store::{KeyKind, Protection};
+use asya_mail_compose::{AnswerKind, Original, Recipient, RecipientList};
+use asya_mail_model::{DraftId, HIDDEN_SUBJECT, Subject, address_key};
+use asya_mail_store::{KeyKind, Protection};
 use serde::{Deserialize, Serialize};
 use tokio::time::{Duration, Instant};
 
@@ -274,7 +274,7 @@ impl Guard {
     }
 
     /// Gives an answer to a message with a hidden subject the one that suits the way it goes now.
-    pub(super) fn place_subject(&mut self, draft: &mut my_mail_compose::Draft) {
+    pub(super) fn place_subject(&mut self, draft: &mut asya_mail_compose::Draft) {
         let is_hidden = self.hides_subject();
         let Some(hidden) = &mut self.kept.hidden_subject else {
             return;
@@ -293,7 +293,7 @@ impl Guard {
     }
 
     /// The user changed the subject of `draft` to `subject`.
-    pub(super) fn type_subject(&mut self, draft: &mut my_mail_compose::Draft, subject: Subject) {
+    pub(super) fn type_subject(&mut self, draft: &mut asya_mail_compose::Draft, subject: Subject) {
         let is_hidden = self.hides_subject();
         let is_late = self.covered_at.is_some_and(|at| at.elapsed() < LATE_PRESS);
         if let Some(hidden) = &mut self.kept.hidden_subject
@@ -509,7 +509,7 @@ pub(super) struct People {
 }
 
 impl People {
-    pub(super) fn of(draft: &my_mail_compose::Draft, has_secret: bool) -> Self {
+    pub(super) fn of(draft: &asya_mail_compose::Draft, has_secret: bool) -> Self {
         let mut seen = HashSet::new();
         let mut list = |list: &RecipientList| -> Vec<Recipient> {
             let people = list.recipients().cloned();
@@ -909,8 +909,8 @@ impl<M: Mailbox> Hub<M> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_compose::{Draft, DraftSignature, OriginalBody, Sender};
-    use my_mail_model::AccountId;
+    use asya_mail_compose::{Draft, DraftSignature, OriginalBody, Sender};
+    use asya_mail_model::AccountId;
 
     use super::*;
 
@@ -1015,7 +1015,7 @@ mod tests {
     #[test]
     fn an_address_that_is_written_in_two_ways_is_one_person() {
         let person = |address: &str| {
-            my_mail_compose::RecipientEntry::from(Recipient::new("", address.parse().unwrap()))
+            asya_mail_compose::RecipientEntry::from(Recipient::new("", address.parse().unwrap()))
         };
         let mut draft = draft("Lunch");
         draft.to = [person("Jo@m\u{fc}nchen.example")].into_iter().collect();

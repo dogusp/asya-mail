@@ -1,4 +1,4 @@
-use my_mail_cms_envelope::Capabilities;
+use asya_mail_cms_envelope::Capabilities;
 
 use super::*;
 use crate::pgp::Fingerprint;

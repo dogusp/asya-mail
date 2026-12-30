@@ -3,5 +3,5 @@ pragma Singleton
 import QtQml
 import ".." as Core
 
-// The stand-in `PersonCard` (../PersonCard.qml) as the `MyMail` singleton Main.qml uses in the QML tests.
+// The stand-in `PersonCard` (../PersonCard.qml) as the `AsyaMail` singleton Main.qml uses in the QML tests.
 Core.PersonCard {}

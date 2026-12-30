@@ -7,11 +7,11 @@ mod common;
 
 use std::time::{Duration, Instant};
 
-use common::{config, count, mailbox, quick};
-use my_mail_gmail::fake::{FakeGmail, Fault};
-use my_mail_gmail::{
+use asya_mail_gmail::fake::{FakeGmail, Fault};
+use asya_mail_gmail::{
     ErrorKind, GmailClient, GmailConfig, GmailEndpoint, GmailError, MessageId, QuotaBudget,
 };
+use common::{config, count, mailbox, quick};
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
 use tokio::net::{TcpListener, TcpStream};
 
@@ -245,7 +245,7 @@ async fn the_background_leaves_room_for_the_user() {
         async { background.message_summaries(&ids[3..]).await.unwrap() },
         async {
             tokio::time::sleep(Duration::from_millis(1)).await;
-            let label = [my_mail_gmail::SystemLabel::Inbox.id()];
+            let label = [asya_mail_gmail::SystemLabel::Inbox.id()];
             client.label_counts(&label).await.unwrap();
             start.elapsed()
         }

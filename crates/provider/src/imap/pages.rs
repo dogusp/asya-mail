@@ -23,11 +23,11 @@ use std::collections::{HashMap, HashSet};
 use std::hash::RandomState;
 use std::time::Duration;
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, FolderCheck, FolderRef, GmailData, ImapError, KnownFolder, MessageFlags,
     MessageRecord, SyncLevel, Uid, UidSet, UidValidity,
 };
-use my_mail_model::{DeltaCursor, MessagePatch, ServerId};
+use asya_mail_model::{DeltaCursor, MessagePatch, ServerId};
 use tokio::time::Instant;
 
 use super::cursor::{KnownUids, MAX_BYTES, Position, Previews};
@@ -91,7 +91,7 @@ impl Memory {
     fn is_news(
         &mut self,
         uid: Uid,
-        flags: &my_mail_imap::Flags,
+        flags: &asya_mail_imap::Flags,
         labels: Option<&GmailData>,
     ) -> bool {
         let digest = map::flags_digest(&self.hasher, flags, labels);
@@ -409,7 +409,7 @@ impl ImapMailbox {
     }
 }
 
-fn link(text: &str) -> Result<my_mail_model::DeltaLink, ProviderError> {
+fn link(text: &str) -> Result<asya_mail_model::DeltaLink, ProviderError> {
     text.parse()
         .map_err(|_| ProviderError::UnusableCursor(NAME))
 }

@@ -4,10 +4,10 @@
 use core::pin::Pin;
 use std::cell::RefCell;
 
+use asya_mail_core::{AccountId, Command, Day, Event, RepliesCommand, Timestamp};
 use cxx::UniquePtr;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QList, QString, QStringList, QVariant};
-use my_mail_core::{AccountId, Command, Day, Event, RepliesCommand, Timestamp};
 
 use super::desktop::parent_window;
 use super::hub;

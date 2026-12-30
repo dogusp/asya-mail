@@ -7,13 +7,13 @@
 
 use std::time::Duration;
 
-use my_mail_gmail::AccessTokens;
-use my_mail_google::{
+use asya_mail_gmail::AccessTokens;
+use asya_mail_google::{
     ContactCard as Card, ContactChange, ContactField as Field, ContactId, ContactName,
     ContactOutcome as Outcome, ContactRecord as Record, ContactsClient, Cursor as Token,
     GoogleError, Group, GroupId, SettledContact,
 };
-use my_mail_model::{
+use asya_mail_model::{
     ContactAbilities, ContactCall, ContactCard, ContactDay, ContactField, ContactGroups,
     ContactLabel, ContactMore, ContactNews, ContactOutcome, ContactPhone, ContactPlaceRecord,
     ContactRecord, ContactRights, ContactSaved, ContactWish, ContactWork, DirectoryAnswer,
@@ -36,7 +36,7 @@ const LAG: Duration = Duration::from_mins(10);
 
 /// What they can do.
 pub(super) const fn abilities(
-    can: my_mail_google::ContactAbilities,
+    can: asya_mail_google::ContactAbilities,
     in_organisation: bool,
 ) -> ContactAbilities {
     ContactAbilities {
@@ -54,7 +54,7 @@ pub(super) const fn abilities(
 #[derive(Debug)]
 pub struct Google<G> {
     client: ContactsClient<G>,
-    can: my_mail_google::ContactAbilities,
+    can: asya_mail_google::ContactAbilities,
     in_organisation: bool,
 }
 
@@ -325,7 +325,7 @@ fn left_of_lag(last: Timestamp, now: Timestamp) -> Duration {
 impl<G> Google<G> {
     pub(super) const fn new(
         client: ContactsClient<G>,
-        can: my_mail_google::ContactAbilities,
+        can: asya_mail_google::ContactAbilities,
         in_organisation: bool,
     ) -> Self {
         Self {

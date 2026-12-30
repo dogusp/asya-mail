@@ -6,8 +6,8 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
 
-use my_mail_imap::{CredentialUnavailable, Credentials};
-use my_mail_net::Credential;
+use asya_mail_imap::{CredentialUnavailable, Credentials};
+use asya_mail_net::Credential;
 
 type Waiting<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 

@@ -183,7 +183,7 @@ fn a_refused_mail_is_tried_again_or_edited() {
     end(app);
 }
 
-/// my-mail looks in Sent Items for more than a minute before it says that it does not know.
+/// Asya Mail looks in Sent Items for more than a minute before it says that it does not know.
 #[test]
 #[ignore = "takes minutes"]
 fn a_mail_nobody_knows_the_end_of_is_sent_again_only_by_the_user() {

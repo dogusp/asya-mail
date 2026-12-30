@@ -1,8 +1,8 @@
 //! Looking for somebody's key (ARCHITECTURE §9.18; DESIGN §3.40). **Nothing is asked anywhere before "Look" is pressed.** Plain
 //! Rust, tested without Qt.
 
-use my_mail_core::keys::{KeyTrouble, KeysCommand, KeysDone, KeysEvent, KeysTask, KeysWork};
-use my_mail_core::{
+use asya_mail_core::keys::{KeyTrouble, KeysCommand, KeysDone, KeysEvent, KeysTask, KeysWork};
+use asya_mail_core::{
     Chosen, ClaimedAddress, Command, DisplayName, Event, FileChoice, Mailbox, ParentWindow,
 };
 

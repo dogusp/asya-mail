@@ -5,15 +5,15 @@
 use std::io::{self, Read, Write};
 use std::process::ExitCode;
 
-use my_mail_cms_envelope::Capabilities;
-use my_mail_confine::Secret;
-use my_mail_confine::helper::{Input, Output, Serve, run};
-use my_mail_seal::facts::{
+use asya_mail_cms_envelope::Capabilities;
+use asya_mail_confine::Secret;
+use asya_mail_confine::helper::{Input, Output, Serve, run};
+use asya_mail_seal::facts::{
     Chain, ChainFacts, PgpKey, PgpSignature, PgpState, Place, SmimeSignature, SmimeState, Validity,
     WhyWithdrawn, Withdrawal, Withdrawn,
 };
-use my_mail_seal::pgp::{Cipher, Fingerprint, PublicKeys, Subkey};
-use my_mail_seal::protocol::{
+use asya_mail_seal::pgp::{Cipher, Fingerprint, PublicKeys, Subkey};
+use asya_mail_seal::protocol::{
     Answer, ContentWork, KeyWork, LeftOut, PGP_TICKET, PgpChange, PgpOwn, SMIME_TICKET, SmimeOwn,
     Where, Why, Work,
 };

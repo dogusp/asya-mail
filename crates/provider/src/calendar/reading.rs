@@ -2,9 +2,9 @@
 //!
 //! Both answer with [`EventNews`], which are stored like those of a round. They say nothing about any other event.
 
-use my_mail_gmail::AccessTokens as GoogleTokens;
-use my_mail_graph::AccessTokens as GraphTokens;
-use my_mail_model::{EventNews, RemoteId};
+use asya_mail_gmail::AccessTokens as GoogleTokens;
+use asya_mail_graph::AccessTokens as GraphTokens;
+use asya_mail_model::{EventNews, RemoteId};
 
 use super::error::{CalendarError, Refusal};
 use super::{Calendars, remote_id};
@@ -58,7 +58,7 @@ impl<M: GraphTokens, G: GoogleTokens> Calendars<M, G> {
 }
 
 /// What is told of an event that was read: itself, or, when it makes no sense here, that it is there.
-pub(super) fn told(stored: Option<my_mail_model::StoredEvent>, id: &str) -> Vec<EventNews> {
+pub(super) fn told(stored: Option<asya_mail_model::StoredEvent>, id: &str) -> Vec<EventNews> {
     stored
         .map(|stored| EventNews::Event(Box::new(stored)))
         .or_else(|| remote_id(id).map(EventNews::Unreadable))

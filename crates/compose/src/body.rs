@@ -7,7 +7,7 @@
 use std::collections::HashSet;
 use std::fmt::{self, Write as _};
 
-use my_mail_sanitize::{BODY_ELEMENT, Limits, Policy, sanitize};
+use asya_mail_sanitize::{BODY_ELEMENT, Limits, Policy, sanitize};
 
 use crate::document;
 use crate::fragment::{Converted, Fragment};
@@ -18,7 +18,7 @@ use crate::quote::{Quote, html_of, restore_content_ids};
 use crate::sheet::{Rules, style_elements};
 use crate::sight::{SameColour, Sight};
 
-/// The classes that mark the parts in a saved draft. (Those that start with `my-mail-` are the
+/// The classes that mark the parts in a saved draft. (Those that start with `asya-mail-` are the
 /// viewer's, and the sanitiser removes them.)
 const TEXT_CLASS: &str = "mail-text";
 const SIGNATURE_CLASS: &str = "mail-signature";

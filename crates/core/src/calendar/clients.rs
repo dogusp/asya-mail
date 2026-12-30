@@ -5,13 +5,13 @@
 
 use std::fmt;
 
-use my_mail_dav::{Dav, DavError};
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_google::{CalendarClient, ServiceConfig};
-use my_mail_model::AccountId;
-use my_mail_provider::calendar::Calendars;
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{Store, StoreError};
+use asya_mail_dav::{Dav, DavError};
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_google::{CalendarClient, ServiceConfig};
+use asya_mail_model::AccountId;
+use asya_mail_provider::calendar::Calendars;
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{Store, StoreError};
 
 use crate::mail::Mailbox;
 use crate::mail::clients::Clients;

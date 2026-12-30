@@ -15,14 +15,14 @@ use std::io;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Content, FolderRef, ImapError, MessageRecord, Part, PartKind, PartPath, Structure, UidSet,
 };
-use my_mail_mime::{
+use asya_mail_mime::{
     Block, FileRole, MessageView, Mime, Protection, TransferDecoder, TransferEncoding,
 };
-use my_mail_model::{InternetId, SafeFileName, ServerId};
-use my_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
+use asya_mail_model::{InternetId, SafeFileName, ServerId};
+use asya_mail_store::{AttachmentKind, AttachmentRecord, BodyKind};
 use sha2::{Digest as _, Sha256};
 use tokio::io::{AsyncReadExt as _, AsyncWrite, AsyncWriteExt as _};
 
@@ -39,9 +39,9 @@ use crate::sender_check::{SenderCheck, SenderSignature, sender_check};
 /// The largest message that is taken whole into memory, when its server cannot describe it.
 const MAX_WHOLE: u64 = 64 * 1024 * 1024;
 /// The most that is fetched of all texts of a message: what the reader shows, in the longest way to write it.
-const MAX_TEXT: u64 = 4 * my_mail_mime::MAX_BODY_BYTES as u64;
+const MAX_TEXT: u64 = 4 * asya_mail_mime::MAX_BODY_BYTES as u64;
 /// The most header of a message.
-const MAX_HEADER: u64 = my_mail_mime::MAX_HEADER_BYTES as u64;
+const MAX_HEADER: u64 = asya_mail_mime::MAX_HEADER_BYTES as u64;
 /// The most header of an attached mail, of which only the subject is wanted.
 const MAIL_HEADER: u64 = 64 * 1024;
 /// How many attached mails are asked for their subject, and how many pictures for what they are, a request each.
@@ -107,7 +107,7 @@ impl Opened {
     ///
     /// [`ImapError::NoContent`] when the message is gone, [`ImapError::Incomplete`] when it is there and the server does not
     /// give all of this content (what it gave is written), and as
-    /// [`Connection::download`](my_mail_imap::Connection::download).
+    /// [`Connection::download`](asya_mail_imap::Connection::download).
     async fn fetch(
         &mut self,
         content: Content<'_>,
@@ -315,7 +315,7 @@ impl Shown {
     /// Adds a message, or what was signed in one as part `inside`.
     pub(crate) fn add(&mut self, message: MessageView<'_>, inside: Option<&str>) {
         let root = message.root();
-        let number = |path: &my_mail_mime::PartPath| match inside {
+        let number = |path: &asya_mail_mime::PartPath| match inside {
             None => path.to_string(),
             // A part that is one leaf has the number it has outside.
             Some(outer) if !root.is_multipart() => outer.to_owned(),
@@ -362,7 +362,7 @@ impl Shown {
             let content_id = file.content_id.clone();
             let is_inline = file.role == FileRole::Inline
                 || content_id.is_some()
-                    && file.part.disposition() == Some(my_mail_mime::Disposition::Inline);
+                    && file.part.disposition() == Some(asya_mail_mime::Disposition::Inline);
             self.files.push(File {
                 path: number(&file.path),
                 name: file.name.clone(),

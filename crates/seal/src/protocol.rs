@@ -1,4 +1,4 @@
-//! What my-mail asks the helper, and what it answers.
+//! What Asya Mail asks the helper, and what it answers.
 //!
 //! There are two kinds of work, for two processes, and **none has a private key and something that came by mail**.
 //! [`KeyWork`] has the private key; the one thing from a stranger it ever gets is the entry of a message, made of
@@ -7,8 +7,8 @@
 
 use std::panic::Location;
 
-use my_mail_cms_envelope::{Cipher as SmimeCipher, ContentHeader, Digest, KeyHeader};
-use my_mail_confine::Secret;
+use asya_mail_cms_envelope::{Cipher as SmimeCipher, ContentHeader, Digest, KeyHeader};
+use asya_mail_confine::Secret;
 use serde::{Deserialize, Serialize};
 
 use crate::facts::{ChainFacts, PgpKey, PgpSignature, SmimeSignature};
@@ -411,7 +411,7 @@ impl Where {
 pub struct PgpOwn {
     /// The private key, as packets, under the passphrase that was asked for.
     pub secret: Secret,
-    /// Parts of the file's key that were left out, as my-mail can do nothing with their kind.
+    /// Parts of the file's key that were left out, as Asya Mail can do nothing with their kind.
     pub left_out: Vec<pgp::Subkey>,
 }
 
@@ -488,7 +488,7 @@ pub enum Why {
     /// There is more in it than in any mail or key file, or trying the passphrase would take far too long.
     #[error("there is more in it than in any mail or key file")]
     TooLarge,
-    /// The new passphrase is easy to guess. Said by my-mail itself, before any helper is started.
+    /// The new passphrase is easy to guess. Said by Asya Mail itself, before any helper is started.
     #[error("the new passphrase is easy to guess: {0}")]
     Easy(Easy),
     /// The library could not do it.
@@ -508,7 +508,7 @@ pub enum Unfit {
     /// It is too weak.
     #[error("it is too weak")]
     Weak,
-    /// It is of a kind that my-mail cannot use for this.
+    /// It is of a kind that Asya Mail cannot use for this.
     #[error("it is of another kind")]
     OtherKind,
     /// It is not for mail.

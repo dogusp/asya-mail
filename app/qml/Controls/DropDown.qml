@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A button that shows what is chosen and opens the choices in a menu (DESIGN §3.2, §3.9). It decides
 // nothing: `chosen` says which one was picked, and whoever owns the state changes `currentIndex`.

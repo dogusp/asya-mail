@@ -1,4 +1,4 @@
-//! Google's calendars: a series comes with its rule and with what is different about single meetings, and my-mail counts it
+//! Google's calendars: a series comes with its rule and with what is different about single meetings, and Asya Mail counts it
 //! out. Whether people get a mail is the user's choice.
 //!
 //! - One meeting of a series has an id of its own that nobody stored unless it differs; it is looked for then.
@@ -12,20 +12,20 @@ mod managing;
 mod moving;
 mod saving;
 
-use jiff::tz::TimeZone;
-use my_mail_gmail::AccessTokens;
-use my_mail_google::{
+use asya_mail_gmail::AccessTokens;
+use asya_mail_google::{
     CalendarClient, CalendarId, ChangeOutcome, Cursor as Token, EventChange, EventChanges, EventId,
     EventKind as Kind, EventRecord as Record, ReminderMethod, Settled, Tell,
 };
-use my_mail_ical::CalendarTime;
-use my_mail_model::{
+use asya_mail_ical::CalendarTime;
+use asya_mail_model::{
     Answer, CalendarAbilities, CalendarHabits, CalendarRecord, CalendarRights, Changeable,
     CountedBy, Description, EventCall, EventDraft, EventField, EventKind, EventNews, EventOutcome,
     EventRecord, EventSaved, EventSeen, EventWish, EventWork, Invitations, Kept, MeetingService,
     OccurrenceKey, Online, PlaceName, Reminder, ReminderAt, Reminders, RemoteCalendar, RemoteId,
     Repeats, Reply, Rgb, ShortMonths, ShowAs, StoredEvent, Subject, Telling, Timestamp, Told,
 };
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::error::{CalendarError, Refusal};
@@ -51,7 +51,7 @@ const DAY: i64 = 86_400_000;
 #[derive(Debug)]
 pub struct Google<G> {
     client: CalendarClient<G>,
-    can: my_mail_google::CalendarAbilities,
+    can: asya_mail_google::CalendarAbilities,
     pub(super) own: TimeZone,
 }
 
@@ -146,7 +146,7 @@ fn read(changes: &[EventChange], own: &TimeZone) -> (Vec<EventNews>, usize) {
 impl<G> Google<G> {
     pub(super) const fn new(
         client: CalendarClient<G>,
-        can: my_mail_google::CalendarAbilities,
+        can: asya_mail_google::CalendarAbilities,
         own: TimeZone,
     ) -> Self {
         Self { client, can, own }
@@ -443,15 +443,18 @@ impl<G: AccessTokens> Google<G> {
         }
         let changes = self.changes(calendar, &draft.says, &start, None).await?;
         let zone = start.zone().unwrap_or("UTC").to_owned();
-        let mut new =
-            my_mail_google::EventDraft::new(changes.title.clone().unwrap_or_default(), start, end);
+        let mut new = asya_mail_google::EventDraft::new(
+            changes.title.clone().unwrap_or_default(),
+            start,
+            end,
+        );
         new.description = changes.description.clone().unwrap_or_default();
         new.place = changes.place.clone().unwrap_or_default();
         new.repeats = changes
             .rule
             .as_ref()
             .and_then(Option::as_ref)
-            .map(my_mail_google::Repeats::by);
+            .map(asya_mail_google::Repeats::by);
         new.people = changes.people.clone().unwrap_or_default();
         new.show_as = changes.show_as.unwrap_or(new.show_as);
         new.class = changes.class.unwrap_or(new.class);
@@ -626,7 +629,7 @@ impl<G: AccessTokens> Google<G> {
         let needs_usual =
             wish.reminder.is_some() && own_reminders.is_none_or(|reminders| reminders.are_usual);
         let needs_meet = wish.online == Some(true)
-            && known.is_none_or(|known| known.online == my_mail_google::Online::No);
+            && known.is_none_or(|known| known.online == asya_mail_google::Online::No);
         let about = if needs_usual || needs_meet {
             self.client.calendar(calendar).await?
         } else {
@@ -643,7 +646,7 @@ impl<G: AccessTokens> Google<G> {
             .iter()
             .map(|one| reminder(*one))
             .collect();
-            my_mail_google::Reminders {
+            asya_mail_google::Reminders {
                 are_usual: false,
                 own: words::with_reminder(&there, minutes)
                     .into_iter()
@@ -698,18 +701,18 @@ fn description(text: &str) -> Description {
     }
 }
 
-fn reminder(one: my_mail_google::Reminder) -> Reminder {
+fn reminder(one: asya_mail_google::Reminder) -> Reminder {
     Reminder {
         at: ReminderAt::BeforeStart(i32::try_from(one.minutes).unwrap_or(i32::MAX)),
         by_mail: one.method == ReminderMethod::Email,
     }
 }
 
-fn to_reminder(one: Reminder) -> Option<my_mail_google::Reminder> {
+fn to_reminder(one: Reminder) -> Option<asya_mail_google::Reminder> {
     let ReminderAt::BeforeStart(minutes) = one.at else {
         return None;
     };
-    Some(my_mail_google::Reminder {
+    Some(asya_mail_google::Reminder {
         method: if one.by_mail {
             ReminderMethod::Email
         } else {
@@ -719,7 +722,7 @@ fn to_reminder(one: Reminder) -> Option<my_mail_google::Reminder> {
     })
 }
 
-fn calendar(said: &my_mail_google::Calendar) -> Option<CalendarRecord> {
+fn calendar(said: &asya_mail_google::Calendar) -> Option<CalendarRecord> {
     let rights = said.rights();
     Some(CalendarRecord {
         calendar: RemoteCalendar {
@@ -807,12 +810,12 @@ fn event(record: &Record, own: &TimeZone) -> Option<EventRecord> {
             )
         },
         online: match &record.online {
-            my_mail_google::Online::Link { url, service } => Online::Link {
+            asya_mail_google::Online::Link { url, service } => Online::Link {
                 url: url.clone(),
                 service: *service,
             },
-            my_mail_google::Online::Pending => Online::Pending,
-            my_mail_google::Online::No | my_mail_google::Online::Failed => Online::No,
+            asya_mail_google::Online::Pending => Online::Pending,
+            asya_mail_google::Online::No | asya_mail_google::Online::Failed => Online::No,
         },
         has_files: !record.files.is_empty(),
         is_cancelled: false,

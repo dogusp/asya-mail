@@ -12,20 +12,20 @@ use std::sync::{Arc, Mutex};
 use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 
-use common::PATIENCE;
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, Feature, Flag, FolderRef, ImapClient, ImapServer, MailboxName, MessageRecord,
     NewMessage, Pipes, Security, Uid, UidSet, UidValidity,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Capabilities, Folder, FolderRole, ListScope, MailAction, MessageSummary, ServerId,
 };
-use my_mail_net::TlsClient;
-use my_mail_provider::imap::{AnyCredentials, ImapMailbox, Kept, OldDraft, OwnCopy, OwnMessage};
-use my_mail_provider::{Client, DownloadError, ErrorKind, Found, Search};
-use my_mail_search::{Calendar, Places, Query};
-use my_mail_store::{Chosen, Store};
-use my_mail_sync::{Activity, BegunMoves, Connectivity, Engine, Notice, Parts};
+use asya_mail_net::TlsClient;
+use asya_mail_provider::imap::{AnyCredentials, ImapMailbox, Kept, OldDraft, OwnCopy, OwnMessage};
+use asya_mail_provider::{Client, DownloadError, ErrorKind, Found, Search};
+use asya_mail_search::{Calendar, Places, Query};
+use asya_mail_store::{Chosen, Store};
+use asya_mail_sync::{Activity, BegunMoves, Connectivity, Engine, Notice, Parts};
+use common::PATIENCE;
 use real::Fixed;
 use tokio::io::{AsyncReadExt as _, AsyncWrite, AsyncWriteExt as _, DuplexStream};
 use tokio::sync::{mpsc, watch};
@@ -60,7 +60,7 @@ impl Other {
             size: raw.len() as u64,
             flags,
             // Two copies are the same in this too.
-            date: Some(my_mail_model::Timestamp::from_unix_millis(
+            date: Some(asya_mail_model::Timestamp::from_unix_millis(
                 1_772_359_200_000,
             )),
         };
@@ -167,11 +167,11 @@ struct Bench {
     sender: mpsc::UnboundedSender<(AccountId, Notice)>,
     notices: mpsc::UnboundedReceiver<(AccountId, Notice)>,
     user: String,
-    /// What my-mail's connections go through, if they do.
+    /// What Asya Mail's connections go through, if they do.
     line: Option<Line>,
 }
 
-/// A new start of my-mail: nothing is in memory.
+/// A new start of asya-mail: nothing is in memory.
 async fn client(user: &str) -> ImapMailbox {
     let (server, tls) = real::server().await;
     let credentials = AnyCredentials::new(Fixed::of(user));
@@ -186,8 +186,10 @@ impl Bench {
     async fn new(name: &str) -> Self {
         let user = format!("{name}@example.org");
         let (server, tls) = real::server().await;
-        let greeted = my_mail_imap::Greeted::connect(&server, &tls).await.unwrap();
-        let credential = my_mail_imap::Credentials::credential(&Fixed::of(&user))
+        let greeted = asya_mail_imap::Greeted::connect(&server, &tls)
+            .await
+            .unwrap();
+        let credential = asya_mail_imap::Credentials::credential(&Fixed::of(&user))
             .await
             .unwrap();
         let mut other = Other(greeted.sign_in(&credential).await.unwrap());
@@ -216,7 +218,7 @@ impl Bench {
         }
     }
 
-    /// Starts my-mail anew, with what is in the store.
+    /// Starts Asya Mail anew, with what is in the store.
     async fn start(&mut self) {
         let (mut server, tls) = real::server().await;
         if let Some(line) = &self.line {
@@ -337,7 +339,7 @@ async fn what_happens_there_is_seen_here() {
     assert!(bench.message(INBOX, 4).await.read);
     bench.other.remove(INBOX, 1).await;
     bench.until(INBOX, |messages| messages.len() == 3).await;
-    // Another program changed the folder's numbers, its flags and its content while my-mail was not there.
+    // Another program changed the folder's numbers, its flags and its content while Asya Mail was not there.
     bench.stop().await;
     let before = bench.message(INBOX, 2).await;
     bench.other.flag(INBOX, 2, Flag::Seen, true).await;
@@ -808,8 +810,9 @@ async fn a_draft_and_a_sent_mail_are_there_once() {
         (FolderRole::Drafts, FolderRole::SentItems)
     );
     let write = |version: u32| letter(version);
-    let id =
-        |version: u32| my_mail_model::InternetId::new(&format!("<{version}@example.org>")).unwrap();
+    let id = |version: u32| {
+        asya_mail_model::InternetId::new(&format!("<{version}@example.org>")).unwrap()
+    };
     let mut old: Option<OwnCopy> = None;
     for version in 1..=3 {
         let raw = write(version);
@@ -901,7 +904,7 @@ async fn the_server_is_the_one_that_was_asked_for() {
         Feature::UidPlus,
     ]
     .map(|feature| bench.other.0.can(feature));
-    let wanted = match real::var("MY_MAIL_SERVER").as_str() {
+    let wanted = match real::var("ASYA_MAIL_SERVER").as_str() {
         "everything" => [true; 4],
         "no-qresync" => [false, true, true, true],
         "no-condstore" => [false, false, false, true],
@@ -912,7 +915,7 @@ async fn the_server_is_the_one_that_was_asked_for() {
     assert_eq!(can, wanted);
 }
 
-/// What lies between my-mail and the server: it can keep an answer back and break, and it can hide that the server moves by itself.
+/// What lies between Asya Mail and the server: it can keep an answer back and break, and it can hide that the server moves by itself.
 #[derive(Clone, Default)]
 struct Line(Arc<Mutex<Fault>>);
 
@@ -1005,7 +1008,7 @@ fn has(bytes: &[u8], text: &str) -> bool {
         .any(|part| part == text.as_bytes())
 }
 
-/// The condition for accounts at mail servers: a server without `MOVE` copies a message, the answer is lost, my-mail ends, and before it starts
+/// The condition for accounts at mail servers: a server without `MOVE` copies a message, the answer is lost, Asya Mail ends, and before it starts
 /// again the user marks the message, and leaves it, wants it back or into the bin, and folders are numbered anew. It is there once, where he
 /// wants it, and marked.
 #[tokio::test]

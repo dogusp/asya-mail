@@ -1,4 +1,4 @@
-# Fuzz targets for the parsers of my-mail-auth that read untrusted input: the ID token, the token
+# Fuzz targets for the parsers of asya-mail-auth that read untrusted input: the ID token, the token
 # endpoint's answers, Microsoft's error fields, the tenant the user types, and the
 # browser's request to the loopback listener (cargo-fuzz, libFuzzer). Not a workspace member:
 # fuzzing needs the nightly toolchain, everything else in the workspace builds on stable.
@@ -8,7 +8,7 @@
 # (run from crates/auth; see the `testing` skill).
 
 [package]
-name = "my-mail-auth-fuzz"
+name = "asya-mail-auth-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -20,7 +20,7 @@ cargo-fuzz = true
 [dependencies]
 base64 = { version = "0.23.1", default-features = false, features = ["std"] }
 libfuzzer-sys = "0.4.13"
-my-mail-auth = { path = "..", features = ["fuzzing"] }
+asya-mail-auth = { path = "..", features = ["fuzzing"] }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

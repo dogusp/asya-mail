@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The windows of the events being written (DESIGN §3.29, ARCHITECTURE §9.14): one for each row of the core's `EventForms`, as the writing
 // windows are. (Rows come and go one by one, so a window that opens never touches the others.)

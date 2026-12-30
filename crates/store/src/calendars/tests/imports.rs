@@ -1,6 +1,6 @@
 //! Events that come in from a file: each is a waiting change like the user's own, and what becomes of it is written down with it.
 
-use my_mail_model::{
+use asya_mail_model::{
     CalendarCall, CalendarOutcome, CalendarWork, EventDraft, EventNews, EventOutcome, EventSeen,
     EventWish, EventWork, FolderName, Kept, MoveCall, RemoteId, Timestamp,
 };
@@ -329,7 +329,7 @@ async fn take_out(world: &mut World, import: ImportId) -> ImportSums {
     sums(world, import).await
 }
 
-/// The answer to an event was lost, and somebody changed the event before my-mail asked again: what is found then is not what it wrote.
+/// The answer to an event was lost, and somebody changed the event before Asya Mail asked again: what is found then is not what it wrote.
 #[tokio::test]
 async fn what_was_changed_before_its_answer_came_stays() {
     for kind in [Kind::There, Kind::Apart, Kind::Files] {
@@ -564,7 +564,7 @@ async fn an_import_ends_when_every_event_has_its_outcome() {
 
     // The numbers stay when the rows go.
     let later =
-        my_mail_model::Timestamp::from_unix_millis(moment(2).unix_millis() + 40 * 86_400_000);
+        asya_mail_model::Timestamp::from_unix_millis(moment(2).unix_millis() + 40 * 86_400_000);
     store.tidy_imports(later).await.unwrap();
     let left = store.import_things_to_remove(import, 9).await.unwrap();
     assert_eq!(left, []);

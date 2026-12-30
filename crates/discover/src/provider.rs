@@ -1,10 +1,10 @@
-//! The providers my-mail knows more about than their servers: how one signs in there, what the card
+//! The providers Asya Mail knows more about than their servers: how one signs in there, what the card
 //! says about it, and what a refusal means.
 //!
 //! The words were read on the providers' own help pages on 2026-12-23
 //! (`target/design/accounts/decisions.md`); the owner approved the cards.
 
-use my_mail_net::Host;
+use asya_mail_net::Host;
 use secrecy::{ExposeSecret, SecretString};
 
 use crate::address::{Address, Domain};

@@ -1,4 +1,4 @@
-use my_mail_core::keys::{FileTrouble, OfferedKey};
+use asya_mail_core::keys::{FileTrouble, OfferedKey};
 
 use super::super::when::tests::{NOW, calendar};
 use super::*;

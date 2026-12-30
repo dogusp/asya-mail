@@ -15,7 +15,7 @@
 //! **Categories** are sent to some servers as a whole list, so a list learnt long ago could undo what was done
 //! elsewhere: the message is asked for just before. Where they are labels, only what is put on and taken off is sent.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CategoryName, Classification, FailureReason, FlagDates, FlagStatus, FolderId,
     MessageId, Places, RemoteMessage, ServerId, Timestamp, Whereabouts,
 };
@@ -365,7 +365,7 @@ fn messages_to_send(
          JOIN messages AS m ON m.id = c.message_id \
          WHERE m.account_id = ?1 AND {is_turn} AND s.unsure = 0 AND (s.retry_at IS NULL OR s.retry_at <= ?2) \
          AND (c.field <> 4 OR NOT EXISTS (SELECT 1 FROM folders AS f WHERE f.id = m.folder_id \
-              AND f.server_id LIKE 'my-mail:new:%')) \
+              AND f.server_id LIKE 'asya-mail:new:%')) \
          ORDER BY c.step_id LIMIT ?3"),
         params![
             account,

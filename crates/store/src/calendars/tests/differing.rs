@@ -1,6 +1,6 @@
 //! What is wished of a series, and the meetings in it that differ: shown at once as each kind of server will have them.
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, AttendeeKind, EventDraft, EventId, EventRecord, EventSeen, EventWish, EventWork,
     Invitee,
 };

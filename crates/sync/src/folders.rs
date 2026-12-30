@@ -4,10 +4,10 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use my_mail_graph::AccessTokens;
-use my_mail_model::{AccountId, DeltaCursor, Grouping, ListScope, ListView, folder_tree};
-use my_mail_provider::{Client, ErrorKind, Roles};
-use my_mail_store::{FolderPage, FoldersApplied, Store};
+use asya_mail_graph::AccessTokens;
+use asya_mail_model::{AccountId, DeltaCursor, Grouping, ListScope, ListView, folder_tree};
+use asya_mail_provider::{Client, ErrorKind, Roles};
+use asya_mail_store::{FolderPage, FoldersApplied, Store};
 
 use crate::agenda::{Listed, Stored};
 use crate::page::StepError;
@@ -86,7 +86,7 @@ async fn restart(store: &Store, account: AccountId) -> Result<RoundRead, StepErr
 pub(crate) async fn list(
     store: &Store,
     account: AccountId,
-    known: impl Fn(my_mail_model::FolderId) -> bool,
+    known: impl Fn(asya_mail_model::FolderId) -> bool,
 ) -> Result<Vec<Listed>, StepError> {
     let folders = store.folders(account).await?;
     let mut listed = Vec::with_capacity(folders.len());
@@ -114,7 +114,7 @@ pub(crate) async fn list(
 }
 
 /// How much of a folder is stored.
-async fn stored(store: &Store, folder: my_mail_model::FolderId) -> Result<Stored, StepError> {
+async fn stored(store: &Store, folder: asya_mail_model::FolderId) -> Result<Stored, StepError> {
     let state = store.message_sync_state(folder).await?;
     let started = state.cursor.is_some();
     let messages = if started && !state.is_complete() {
@@ -130,7 +130,10 @@ async fn stored(store: &Store, folder: my_mail_model::FolderId) -> Result<Stored
 }
 
 /// How many messages the folder shows.
-pub(crate) async fn held(store: &Store, folder: my_mail_model::FolderId) -> Result<u32, StepError> {
+pub(crate) async fn held(
+    store: &Store,
+    folder: asya_mail_model::FolderId,
+) -> Result<u32, StepError> {
     let mut view = ListView::new(ListScope::Folder(folder));
     view.grouping = Grouping::Messages;
     Ok(store.list_count(view).await?)

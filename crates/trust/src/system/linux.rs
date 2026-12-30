@@ -1,6 +1,6 @@
 //! Linux: the folders where an administrator puts certificates, for `update-ca-trust` and `update-ca-certificates`.
 //!
-//! In the Flatpak they are not to be seen; there the person adds a company's certificate to my-mail.
+//! In the Flatpak they are not to be seen; there the person adds a company's certificate to Asya Mail.
 
 use std::fs::{self, File};
 use std::io::Read;

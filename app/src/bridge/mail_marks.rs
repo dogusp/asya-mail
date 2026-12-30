@@ -6,7 +6,7 @@
 //! the page as it is. What goes into a script is numbers and names of ours, never a word of a
 //! message or of a search.
 
-use my_mail_sanitize::{Colour, LINE_ELEMENTS};
+use asya_mail_sanitize::{Colour, LINE_ELEMENTS};
 
 const READ: &str = include_str!("mail_marks_read.js");
 const SHOW: &str = include_str!("mail_marks_show.js");
@@ -25,13 +25,13 @@ pub(crate) fn read_script() -> String {
 }
 
 /// The script that marks `marks` in the text read last (`start+length` pairs as
-/// [`utf16_marks`](my_mail_core::utf16_marks) writes them), in place of what was marked before; none
+/// [`utf16_marks`](asya_mail_core::utf16_marks) writes them), in place of what was marked before; none
 /// takes the marks away. The words get a band in `band`, as opaque as `alpha` says, and are written in `text`,
 /// which reads on it, whatever colour the message gave them.
 pub(crate) fn show_script(marks: &str, band: Colour, alpha: u8, text: Colour) -> String {
     let places: Vec<String> = marks.split(' ').filter_map(place).collect();
     format!(
-        "{SHOW}([{}], \"@media screen{{::highlight(my-mail-search){{background-color:{band}{alpha:02x};\
+        "{SHOW}([{}], \"@media screen{{::highlight(asya-mail-search){{background-color:{band}{alpha:02x};\
          color:{text};-webkit-text-fill-color:{text};text-shadow:none}}}}\")",
         places.join(",")
     )

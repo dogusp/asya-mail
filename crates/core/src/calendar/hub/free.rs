@@ -6,11 +6,11 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Answer, Day, EmailAddress, Invitee, OccurrenceTime, Timestamp, address_key,
 };
-use my_mail_provider::calendar::{BusyTime, PersonsTime, Span};
-use my_mail_store::{StoreError, ViewSpan};
+use asya_mail_provider::calendar::{BusyTime, PersonsTime, Span};
+use asya_mail_store::{StoreError, ViewSpan};
 
 use super::super::days::{WorkHours, WorkWeek};
 use super::super::form::moments;

@@ -1,9 +1,9 @@
 //! A folder the server numbered anew: what is in it now, so that the store finds its messages again
-//! ([`Store::match_renumbered`](my_mail_store::Store::match_renumbered)).
+//! ([`Store::match_renumbered`](asya_mail_store::Store::match_renumbered)).
 
-use my_mail_imap::{FolderRef, Uid, UidSet};
-use my_mail_model::ServerId;
-use my_mail_store::Renumbered;
+use asya_mail_imap::{FolderRef, Uid, UidSet};
+use asya_mail_model::ServerId;
+use asya_mail_store::Renumbered;
 
 use super::pages::read_all;
 use super::{ImapMailbox, ids, map, validity_of};

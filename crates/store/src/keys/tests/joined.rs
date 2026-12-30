@@ -322,12 +322,12 @@ proptest! {
     }
 }
 
-/// Something a user, or my-mail, does.
+/// Something a user, or Asya Mail, does.
 #[derive(Debug, Clone)]
 enum Act {
     /// Brought in, with a passphrase the user knows.
     Add(u8),
-    /// Brought in, and my-mail ended before its passphrase was kept.
+    /// Brought in, and Asya Mail ended before its passphrase was kept.
     AddHalf(u8),
     /// Changed, perhaps with one part more.
     Change(u8, Option<u8>),
@@ -478,7 +478,7 @@ async fn does(world: &mut World, act: &Act, version: u32) {
     }
 }
 
-/// The two files, with my-mail closed.
+/// The two files, with Asya Mail closed.
 #[derive(Debug, Clone)]
 struct Files([Vec<u8>; 2]);
 
@@ -508,7 +508,7 @@ pub(super) fn read(world: &World, file: &Path) -> Found {
     let copy = aside.join("file");
     std::fs::copy(file, &copy).unwrap();
     let connection = Connection::open(&copy).unwrap();
-    // As my-mail does: of a file whose tables are described wrongly the first question may fail, and the next is answered.
+    // As Asya Mail does: of a file whose tables are described wrongly the first question may fail, and the next is answered.
     file::read_all(Db::new(&connection, &copy)).unwrap()
 }
 

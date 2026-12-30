@@ -6,7 +6,7 @@
 //! What the user wants stays a folder ("into the archive"), and what that does to the set is [`Places::moved_into`]: an archived mail that
 //! was sent is shown in Sent afterwards, and to find out later that it was archived the set is needed.
 
-use my_mail_model::{FolderRole, Place, Places, Timestamp};
+use asya_mail_model::{FolderRole, Place, Places, Timestamp};
 
 use rusqlite::params;
 

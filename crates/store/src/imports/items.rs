@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_model::{AccountId, InternetId, Timestamp};
+use asya_mail_model::{AccountId, InternetId, Timestamp};
 use rusqlite::{Row, params};
 
 use super::losses::{self, LossToAdd};
@@ -546,7 +546,7 @@ fn give_back(db: Db<'_>, id: ImportId, items: &[i64]) -> Result<(), StoreError> 
 /// The columns of [`read_put`].
 const PUT: &str = "message_id, sha256, put_date, put_size, put_flagged, put_labels, put_answered";
 
-/// A row's [`PUT`] from column `first` on; `None` when one my-mail writes is not one.
+/// A row's [`PUT`] from column `first` on; `None` when one Asya Mail writes is not one.
 fn read_put(row: &Row<'_>, first: usize) -> rusqlite::Result<Option<ImportPut>> {
     let message_id = InternetId::new(&row.get::<_, String>(first)?);
     let (sha256, date, size) = (
@@ -973,7 +973,7 @@ impl Store {
     }
 
     /// What is in a folder that was there before the import: the numbers and dates of its messages, in pieces. Until the last piece
-    /// no message goes into it; when my-mail ends in between, it begins with the first again.
+    /// no message goes into it; when Asya Mail ends in between, it begins with the first again.
     ///
     /// # Errors
     ///

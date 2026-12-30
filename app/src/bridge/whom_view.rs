@@ -6,9 +6,9 @@
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use my_mail_core::contacts::{ContactsCommand, ContactsEvent, DirectoryPerson, Found};
-use my_mail_core::writing::{Candidate, RecipientGroup, SuggestedGroup, Suggestion, Whom};
-use my_mail_core::{
+use asya_mail_core::contacts::{ContactsCommand, ContactsEvent, DirectoryPerson, Found};
+use asya_mail_core::writing::{Candidate, RecipientGroup, SuggestedGroup, Suggestion, Whom};
+use asya_mail_core::{
     AccountId, Command, EmailAddress, Event, Permission, PermissionState, Recipient, SignInAttempt,
     SignInFailure, SignInState, Trouble, address_key, utf16_marks,
 };

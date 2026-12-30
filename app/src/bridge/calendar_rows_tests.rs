@@ -1,10 +1,12 @@
 //! The pieces of a view and their words, from what the core laid out. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     AgendaDays, DayCounts, ListedDay, Look, MARKS, Meaning, MonthCell, NowLine, Overlapped, Room,
     Saving, Shape, Title, View, Wall, WorkHours, grid, month,
 };
-use my_mail_core::{AccountId, Day, EventPhase, Known, OccurrenceTime, Place, TimeZone, Timestamp};
+use asya_mail_core::{
+    AccountId, Day, EventPhase, Known, OccurrenceTime, Place, TimeZone, Timestamp,
+};
 
 use super::super::calendar_text::Names;
 use super::super::when::tests::{NOW, calendar};

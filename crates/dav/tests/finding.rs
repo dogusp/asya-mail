@@ -2,9 +2,9 @@
 
 #![allow(clippy::unwrap_used, clippy::panic)]
 
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
-use my_mail_dav::{Certificate, Finder, Found, Kind, NotFound, Origin, Service, Unconfirmed};
-use my_mail_net::Host;
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_dav::{Certificate, Finder, Found, Kind, NotFound, Origin, Service, Unconfirmed};
+use asya_mail_net::Host;
 
 const HERE: [u8; 4] = [127, 0, 0, 1];
 

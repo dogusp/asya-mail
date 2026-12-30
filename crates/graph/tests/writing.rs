@@ -11,13 +11,13 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use base64::Engine as _;
-use common::{FakeTokens, client, client_with, config, fixture, json, preferences, query};
-use my_mail_graph::{
+use asya_mail_graph::{
     AnswerKind, AttachmentId, AttachmentUpload, BodyContent, Draft, DraftKey, ErrorKind,
     GraphClient, GraphConfig, GraphEndpoint, GraphError, Importance, LARGEST_WHOLE, Mailbox,
     MessageField, MessageId, NewAttachment, SendState, TokenProblem,
 };
+use base64::Engine as _;
+use common::{FakeTokens, client, client_with, config, fixture, json, preferences, query};
 use serde_json::{Value, json as value};
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
 use tokio::sync::Notify;
@@ -35,7 +35,7 @@ fn draft_id() -> MessageId {
 
 /// As if it had been compared just now.
 fn soon() -> Instant {
-    Instant::now() + my_mail_graph::CHECK_HOLDS
+    Instant::now() + asya_mail_graph::CHECK_HOLDS
 }
 
 fn written() -> Draft {
@@ -747,7 +747,7 @@ async fn a_small_file_goes_in_one_request() {
         name: "logo.png".into(),
         media_type: Some("image/png".into()),
         size: 3,
-        content_id: Some("logo@my-mail".into()),
+        content_id: Some("logo@asya-mail".into()),
     };
     let mut upload = AttachmentUpload::new(draft_id(), file).unwrap();
     let mut told = Vec::new();
@@ -770,7 +770,7 @@ async fn a_small_file_goes_in_one_request() {
             "contentType": "image/png",
             "contentBytes": "YWJj",
             "isInline": true,
-            "contentId": "logo@my-mail"
+            "contentId": "logo@asya-mail"
         })
     );
 }

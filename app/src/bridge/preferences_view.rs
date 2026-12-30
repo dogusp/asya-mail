@@ -2,7 +2,7 @@
 //! changes. Plain Rust, tested without Qt. The lists of choices are written in the views; an index is
 //! a place in them.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccentColour, AccentPreference, AccountId, AfterRemoving, Command, Density, Event, KeepOffline,
     MailCommand, MailEvent, MarkRead, MotionPreference, ReadingEvent, SettingChange, Settings,
     StorageCommand, StorageEvent, TEXT_SIZE_STEP, TEXT_SIZES, ThemePreference,
@@ -318,8 +318,8 @@ impl PreferencesView {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountKind, AllowedSender, Appearance, Timestamp};
-    use my_mail_model::{ClaimedAddress, DisplayName};
+    use asya_mail_core::{AccountKind, AllowedSender, Appearance, Timestamp};
+    use asya_mail_model::{ClaimedAddress, DisplayName};
 
     use super::super::mail_data::tests::account;
     use super::*;
@@ -467,7 +467,7 @@ mod tests {
 
         // The first one is removed while the page is open, before the core counts anew.
         let left = account(AccountKind::Personal, "alex@example.org");
-        let left = my_mail_core::AccountSummary { id: own, ..left };
+        let left = asya_mail_core::AccountSummary { id: own, ..left };
         assert!(view.apply(&Event::Accounts(vec![left])).0);
         assert_eq!(
             view.face(&Settings::default()).focused_accounts,
@@ -585,7 +585,7 @@ mod tests {
     #[test]
     fn what_is_not_of_the_pages_changes_nothing() {
         let mut view = PreferencesView::default();
-        let other = Event::Mail(MailEvent::Favourites(my_mail_core::Favourites::default()));
+        let other = Event::Mail(MailEvent::Favourites(asya_mail_core::Favourites::default()));
         assert_eq!(view.apply(&other), (false, None));
     }
 }

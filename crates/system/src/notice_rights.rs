@@ -1,11 +1,10 @@
-//! Whether the user lets my-mail show notifications, on the system that asks them (`docs/DESIGN.md` §3.46). **Not tried yet** on macOS:
-//! it compiles, and never ran.
+//! Whether the user lets Asya Mail show notifications, on the system that asks them (`docs/DESIGN.md` §3.46).
 
 #[cfg(target_os = "macos")]
 #[path = "notice_rights/macos.rs"]
 mod here;
 
-/// Has `answer` told, once and on a thread of the system's, whether the user refused my-mail its notifications. Where the system asks
+/// Has `answer` told, once and on a thread of the system's, whether the user refused Asya Mail its notifications. Where the system asks
 /// nobody, and for a program that is not installed, it is never told.
 #[cfg_attr(not(target_os = "macos"), allow(clippy::needless_pass_by_value))]
 pub fn ask(answer: impl Fn(bool) + Send + 'static) {

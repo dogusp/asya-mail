@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A file with a key from elsewhere (DESIGN §3.41): its name, its password if it has one, and why it can't be used.
 KeyStep {

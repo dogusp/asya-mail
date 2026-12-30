@@ -9,7 +9,7 @@
 //! A row goes when the keyring has said that the entry is gone, and when an account comes to use it. An account that is removed isn't here:
 //! its own hidden row says it.
 
-use my_mail_model::{AccountId, Identity};
+use asya_mail_model::{AccountId, Identity};
 use tracing::warn;
 
 use crate::db::Db;
@@ -77,7 +77,7 @@ fn unused(db: Db<'_>) -> Result<Vec<Identity>, StoreError> {
 }
 
 impl Store {
-    /// Writes down that the keyring's entry of `identity` has to go, before it is made: my-mail can be stopped before an account has it.
+    /// Writes down that the keyring's entry of `identity` has to go, before it is made: Asya Mail can be stopped before an account has it.
     /// It is on the disk when this returns. Giving the entry to an account ([`Store::set_servers`], adding one) takes the note away.
     ///
     /// # Errors
@@ -112,7 +112,7 @@ impl Store {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{DavServers, Origin};
+    use asya_mail_model::{DavServers, Origin};
     use rusqlite::Connection;
 
     use super::*;
@@ -249,7 +249,7 @@ mod tests {
             .await;
         assert!(matches!(refused, Err(StoreError::NotFound { .. })));
         store.close().await.unwrap();
-        // It outlives my-mail and the account.
+        // It outlives Asya Mail and the account.
         let store = Store::open(directory.path()).await.unwrap();
         store.remove_account(account).await.unwrap();
         assert_eq!(

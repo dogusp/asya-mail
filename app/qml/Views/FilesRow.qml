@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A row of "Now and before" (DESIGN §3.43): its sign, which file to which account, how it stands, a thin bar while it runs, and its buttons at the
 // far edge, or under the words where they would be left too little room. What needs a decision stands in a box.

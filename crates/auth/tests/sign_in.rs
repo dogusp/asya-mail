@@ -9,15 +9,15 @@ mod common;
 use std::net::{Ipv6Addr, SocketAddr, TcpListener as StdListener};
 use std::time::{Duration, Instant, SystemTime};
 
+use asya_mail_auth::{
+    AuthConfig, AuthError, AuthErrorKind, Authenticator, IMAP_PERMISSION, IdentityPlatform,
+    OUR_CLIENT_ID, PendingSignIn, SignInRegistration, SignInRequest, Tenant,
+};
+use asya_mail_model::{AccountKind, AppRegistration};
 use common::{
     CLIENT, OBJECT, Platform, TENANT, client_id, fixture, id_token, id_token_with, json_response,
     query, redirect, registration, s256,
 };
-use my_mail_auth::{
-    AuthConfig, AuthError, AuthErrorKind, Authenticator, IMAP_PERMISSION, IdentityPlatform,
-    OUR_CLIENT_ID, PendingSignIn, SignInRegistration, SignInRequest, Tenant,
-};
-use my_mail_model::{AccountKind, AppRegistration};
 use serde_json::json;
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
 use tokio::net::TcpStream;
@@ -492,7 +492,7 @@ async fn other_browser_errors_keep_their_details() {
 /// The browser brings a code, the token endpoint answers with this.
 async fn redeem(
     response: ResponseTemplate,
-) -> (Result<my_mail_auth::SignedIn, AuthError>, Platform) {
+) -> (Result<asya_mail_auth::SignedIn, AuthError>, Platform) {
     let platform = Platform::start().await;
     platform.answer(response).await;
     let pending = start(&platform).await;
@@ -707,7 +707,7 @@ async fn our_registration_stays_ours_after_a_sign_in() {
     redirect(&redirect_uri, &format!("code=c&state={state}")).await;
     let signed_in = finish.await.unwrap().unwrap();
     assert_eq!(signed_in.registration, ours);
-    assert_eq!(signed_in.app_registration(), AppRegistration::MyMail);
+    assert_eq!(signed_in.app_registration(), AppRegistration::AsyaMail);
     assert_eq!(signed_in.account.username, None);
     assert!(format!("{signed_in:?}").contains("username: None"));
 }
@@ -743,7 +743,7 @@ async fn a_further_permission_is_asked_for_beside_the_others() {
     let scope = query(pending.authorization_url())["scope"].clone();
     assert_eq!(
         scope,
-        format!("{} Contacts.ReadWrite", my_mail_auth::SCOPES.join(" "))
+        format!("{} Contacts.ReadWrite", asya_mail_auth::SCOPES.join(" "))
     );
     let (uri, state) = (pending.redirect_uri().to_owned(), state_of(&pending));
     let waiting = tokio::spawn(pending.finish());
@@ -786,7 +786,7 @@ async fn the_mail_server_is_asked_for_on_the_same_page() {
             .start_sign_in(request)
             .await
             .unwrap();
-        let graphs = format!("{} Contacts.ReadWrite", my_mail_auth::SCOPES.join(" "));
+        let graphs = format!("{} Contacts.ReadWrite", asya_mail_auth::SCOPES.join(" "));
         assert_eq!(
             query(pending.authorization_url())["scope"],
             format!("{graphs} {IMAP_PERMISSION}")

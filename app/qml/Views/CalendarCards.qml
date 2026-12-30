@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Two ways to go on, as cards under each other (DESIGN §3.29, "Who should tell the others?"). Neither is chosen at first, so the keys
 // move without choosing: Up and Down go, Space or Enter chooses.

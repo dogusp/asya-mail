@@ -2,7 +2,7 @@
 //!
 //! Events come as times in the order they are to be shown in, and are named by their place in that order.
 
-use my_mail_model::{Day, OccurrenceTime, Timestamp};
+use asya_mail_model::{Day, OccurrenceTime, Timestamp};
 
 use super::days::{DAY_MINUTES, MINUTE, Wall};
 

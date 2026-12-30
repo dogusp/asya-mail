@@ -146,7 +146,7 @@ mod tests {
 
     #[test]
     fn in_a_file() {
-        let name = format!("my-mail-pst-{}", std::process::id());
+        let name = format!("asya-mail-pst-{}", std::process::id());
         let path = std::env::temp_dir().join(name);
         let mut out = BufWriter::new(File::create(&path).unwrap());
         fill(&mut out);

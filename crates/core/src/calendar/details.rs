@@ -1,16 +1,16 @@
 //! What is known of one event: for the quick look, its own window and the agenda's right side. It is told again whenever it
 //! changes, as long as it is looked at.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarAbilities, CalendarId, CutSince, Day, Description, EmailAddress, EventCall,
     EventId, EventRecord, EventTime, EventWork, Invitations, Kept, OccurrenceKey, OccurrenceTime,
     Online, SinceCut, Timestamp, Told,
 };
-use my_mail_sanitize::{Limits, plain_text};
-use my_mail_store::{
+use asya_mail_sanitize::{Limits, plain_text};
+use asya_mail_store::{
     FoundBy, ItemCall, ItemNotice, MissingMeetings, OpenEvent, Store, StoreError, ViewSpan, Waits,
 };
-use my_mail_sync::Afterwards;
+use asya_mail_sync::Afterwards;
 
 use super::acting::time_of;
 use super::allowed::{Allowed, Facts, allowed};
@@ -149,7 +149,7 @@ pub struct After {
     pub cut: Option<Box<AfterCut>>,
     /// Since when.
     pub at: Timestamp,
-    /// my-mail can tell the people by mail, should the user want that.
+    /// Asya Mail can tell the people by mail, should the user want that.
     pub can_mail: bool,
     /// The title of the event as it is now, or as it was when it is gone. Empty when it has none.
     pub title: String,
@@ -157,7 +157,7 @@ pub struct After {
     pub key: Option<(Key, Day)>,
     /// How many people are in it besides the user, while it is there. Rooms are none.
     pub guests: usize,
-    /// So many people the server could not tell, and my-mail could not write to them either.
+    /// So many people the server could not tell, and Asya Mail could not write to them either.
     pub not_reached: usize,
     /// So many people have no mail address and were not told. The others were.
     pub no_address: usize,
@@ -684,7 +684,7 @@ pub(super) async fn beside(
         end: wall.day_of(until).plus(1),
     });
     let view = view.await?;
-    let is_other = |row: &&my_mail_store::ViewRow| {
+    let is_other = |row: &&asya_mail_store::ViewRow| {
         let signs = row.signs;
         let meaning = Meaning::of(
             row.show_as,

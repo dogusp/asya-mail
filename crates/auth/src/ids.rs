@@ -1,13 +1,13 @@
 //! The identifiers of a sign-in: which registration and which accounts it is for ([`Tenant`],
 //! [`SignInRegistration`]) and who signed in ([`AccountIdentity`]). The identifiers themselves
-//! (client, tenant and object ids, the account's [`IdentityKey`]) are my-mail-model's.
+//! (client, tenant and object ids, the account's [`IdentityKey`]) are asya-mail-model's.
 
 use std::fmt;
 use std::str::FromStr;
 
-use my_mail_model::{AccountKind, AppRegistration, ClientId, IdentityKey, TenantId};
+use asya_mail_model::{AccountKind, AppRegistration, ClientId, IdentityKey, TenantId};
 
-/// my-mail's own app registration in Microsoft Entra ID: one multi-tenant app ("accounts in any
+/// Asya Mail's own app registration in Microsoft Entra ID: one multi-tenant app ("accounts in any
 /// organisational directory and personal Microsoft accounts"), platform "Mobile and desktop",
 /// redirect URI `http://localhost` (`docs/ARCHITECTURE.md` §5), registered by the owner.
 ///
@@ -26,7 +26,7 @@ pub const OUR_CLIENT_ID: ClientId =
 
 /// Why a directory (tenant) the user typed was refused. The variant names the field, so the
 /// interface can put the line under it and focus it (`docs/DESIGN.md` §3.3). A client id is a
-/// [`ClientId`] and is refused with its own [`ParseGuidError`](my_mail_model::ParseGuidError).
+/// [`ClientId`] and is refused with its own [`ParseGuidError`](asya_mail_model::ParseGuidError).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum InvalidId {
@@ -106,7 +106,7 @@ impl fmt::Debug for TenantDomain {
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum Tenant {
-    /// Work, school and personal accounts (`common`): the default for my-mail's own registration.
+    /// Work, school and personal accounts (`common`): the default for Asya Mail's own registration.
     Common,
     /// Work and school accounts only (`organizations`).
     Organizations,
@@ -158,7 +158,7 @@ impl fmt::Display for Tenant {
 }
 
 /// The app registration a sign-in or a refresh uses: whose app (client id) and which accounts
-/// (tenant). The account keeps it as my-mail-model's [`AppRegistration`]; this is the same with
+/// (tenant). The account keeps it as asya-mail-model's [`AppRegistration`]; this is the same with
 /// the tenant as the endpoints need it, which at sign-in may still be a domain the user typed.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SignInRegistration {
@@ -168,7 +168,7 @@ pub struct SignInRegistration {
 }
 
 impl SignInRegistration {
-    /// my-mail's own registration with the `common` authority (work, school and personal accounts).
+    /// Asya Mail's own registration with the `common` authority (work, school and personal accounts).
     #[must_use]
     pub fn ours() -> Self {
         Self {
@@ -201,20 +201,20 @@ impl SignInRegistration {
         &self.tenant
     }
 
-    /// Whether this is my-mail's own registration.
+    /// Whether this is Asya Mail's own registration.
     #[must_use]
     pub fn is_ours(&self) -> bool {
         self.ours
     }
 
-    /// The registration as an account keeps it: [`AppRegistration::MyMail`] for ours, an
+    /// The registration as an account keeps it: [`AppRegistration::AsyaMail`] for ours, an
     /// organisation's with its directory id otherwise. `None` for an organisation's registration
     /// whose tenant is not a directory id yet (a domain, or an audience such as `organizations`);
     /// [`SignedIn::app_registration`](crate::SignedIn::app_registration) always has one.
     #[must_use]
     pub fn app_registration(&self) -> Option<AppRegistration> {
         if self.ours {
-            return Some(AppRegistration::MyMail);
+            return Some(AppRegistration::AsyaMail);
         }
         match &self.tenant {
             Tenant::Id(tenant_id) => Some(AppRegistration::Organisation {
@@ -243,7 +243,7 @@ impl From<&AppRegistration> for SignInRegistration {
     /// The registration an added account refreshes with.
     fn from(registration: &AppRegistration) -> Self {
         match *registration {
-            AppRegistration::MyMail => Self::ours(),
+            AppRegistration::AsyaMail => Self::ours(),
             AppRegistration::Organisation {
                 client_id,
                 tenant_id,
@@ -304,13 +304,13 @@ pub(crate) fn parse_identity_key(text: &str) -> Option<IdentityKey> {
     let (object, tenant) = text.split_once('.')?;
     Some(IdentityKey {
         tenant_id: TenantId::from_hyphenated(tenant)?,
-        object_id: my_mail_model::ObjectId::from_hyphenated(object)?,
+        object_id: asya_mail_model::ObjectId::from_hyphenated(object)?,
     })
 }
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::ObjectId;
+    use asya_mail_model::ObjectId;
     use proptest::prelude::*;
 
     use super::*;
@@ -422,12 +422,12 @@ mod tests {
         assert!(ours.is_ours());
         assert_eq!(ours.client_id(), OUR_CLIENT_ID);
         assert_eq!(ours.tenant(), &Tenant::Common);
-        assert_eq!(ours.app_registration(), Some(AppRegistration::MyMail));
+        assert_eq!(ours.app_registration(), Some(AppRegistration::AsyaMail));
         // Signing in does not pin ours to the account's tenant: it stays `common`.
         let tenant: TenantId = SAMPLE.parse().unwrap();
         assert_eq!(ours.clone().resolved(tenant), ours);
         assert_eq!(
-            SignInRegistration::from(&AppRegistration::MyMail),
+            SignInRegistration::from(&AppRegistration::AsyaMail),
             SignInRegistration::ours()
         );
     }

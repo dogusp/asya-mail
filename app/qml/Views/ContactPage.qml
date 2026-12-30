@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A person, a group, somebody one wrote to or somebody of the company's directory (DESIGN §3.37). Everything here is the core's
 // (`details`): what isn't offered doesn't exist. In a narrow window it stands in the list's place, with the way back.

@@ -1,7 +1,7 @@
 //! The calendars in the left pane. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::AccountKind;
-use my_mail_core::calendar::{
+use asya_mail_core::AccountKind;
+use asya_mail_core::calendar::{
     CalendarContents, CalendarRights, Colleague, Look, Offers, SeriesInPart, Shape, WhyNot,
 };
 
@@ -291,7 +291,7 @@ fn what_has_nothing_to_do_with_it_is_left_alone() {
     let mut run = Run::new();
     let before = (run.view.lines(), run.view.face());
     let in_part = Vec::<SeriesInPart>::new();
-    let status = my_mail_core::calendar::CalendarsStatus {
+    let status = asya_mail_core::calendar::CalendarsStatus {
         accounts: Vec::new(),
         in_part,
     };

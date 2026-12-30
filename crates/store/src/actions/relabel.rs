@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use my_mail_model::{AccountId, MessageId, Tags};
+use asya_mail_model::{AccountId, MessageId, Tags};
 use rusqlite::params;
 
 use super::organise::RemoteCategory;

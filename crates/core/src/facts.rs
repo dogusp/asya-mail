@@ -5,7 +5,7 @@
 //! core's configuration ([`AppearanceSource::Application`](crate::AppearanceSource) and
 //! [`AccountsConfig::with_facts`](crate::AccountsConfig::with_facts)).
 
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, watch};
 
 use crate::appearance::SystemAppearance;

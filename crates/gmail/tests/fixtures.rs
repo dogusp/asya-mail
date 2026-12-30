@@ -6,14 +6,14 @@
 
 mod common;
 
-use common::quick;
-use my_mail_gmail::fake::FakeGmail;
-use my_mail_gmail::sign_in::{ClientError, GoogleClient};
-use my_mail_gmail::{
+use asya_mail_gmail::fake::FakeGmail;
+use asya_mail_gmail::sign_in::{ClientError, GoogleClient};
+use asya_mail_gmail::{
     ErrorKind, FilterSize, GmailClient, GmailConfig, GmailEndpoint, HistoryId, Label, LabelChange,
     LabelVisibility, ListQuery, MessageChange, MessageId, PartBody, SendAttempt, ThreadId,
 };
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
+use common::quick;
 use wiremock::matchers::{header, method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
@@ -29,7 +29,7 @@ struct Server {
     google: MockServer,
     /// Only for its tokens.
     _fake: FakeGmail,
-    client: GmailClient<my_mail_gmail::fake::FakeTokens>,
+    client: GmailClient<asya_mail_gmail::fake::FakeTokens>,
 }
 
 impl Server {
@@ -77,7 +77,7 @@ async fn the_mailbox_and_its_labels() {
     assert_eq!(profile.history_id, HistoryId::new(987_654_321_012));
     assert_eq!(profile.messages, Some(10_432));
     let labels = server.client.labels().await.unwrap();
-    // One my-mail does not know is still Gmail's own.
+    // One Asya Mail does not know is still Gmail's own.
     assert!(labels[2].is_system && labels[2].system().is_none());
     let Label {
         name,
@@ -134,7 +134,7 @@ async fn a_list_and_its_rows() {
         Some(Timestamp::from_unix_millis(1_764_583_200_000))
     );
     // Google decodes nothing in a header; crates/mime does.
-    let header = my_mail_mime::Mime::read(row.headers.to_message_header()).unwrap();
+    let header = asya_mail_mime::Mime::read(row.headers.to_message_header()).unwrap();
     let from = header.message().from().unwrap();
     assert_eq!(from.address.as_str(), "jose@example.com");
     assert_eq!(
@@ -326,7 +326,7 @@ async fn an_upload_that_arrived_whole_is_not_sent_again() {
     assert_eq!(begun.count(), 1);
 }
 
-/// The token goes to the address my-mail knows and is carried nowhere else.
+/// The token goes to the address Asya Mail knows and is carried nowhere else.
 #[tokio::test]
 async fn no_redirect_is_followed() {
     let server = Server::start().await;
@@ -355,7 +355,7 @@ async fn an_upload_is_sent_nowhere_else() {
         .create_draft(&b"Subject: x\r\n\r\n"[..], None, &|_| {})
         .await
         .unwrap_err();
-    assert!(matches!(error, my_mail_gmail::GmailError::ForeignLink));
+    assert!(matches!(error, asya_mail_gmail::GmailError::ForeignLink));
 }
 
 #[tokio::test]

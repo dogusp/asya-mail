@@ -1,13 +1,13 @@
 //! The page of a person or a group, the small card, the duplicates and the toasts, told as the core tells them.
 
-use my_mail_core::contacts::{
+use asya_mail_core::contacts::{
     Birthday, ContactCard, ContactDay, ContactEmail, ContactField, ContactId, ContactLabel,
     ContactMore, ContactPhone, ContactPlaceId, ContactRights, ContactsCommand, ContactsEvent, Deed,
     Did, DirectoryPerson, GroupAddress, GroupPage, ItemChangeId, KnownCard, Lately, MessageWith,
     NotDone, Opened, Page, Pane, Part, PersonCard, PersonName, PersonPage, Place, SameBy, Star,
     Stopped, Twin, Unsaved, Waits, Wanted, Why,
 };
-use my_mail_core::{AccountId, Command, Event, MessageId, Subject, Timestamp};
+use asya_mail_core::{AccountId, Command, Event, MessageId, Subject, Timestamp};
 
 use super::super::contact_details_view::{DetailsView, Face};
 use super::super::contact_twins_view::TwinsView;

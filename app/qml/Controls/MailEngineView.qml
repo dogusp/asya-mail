@@ -1,6 +1,6 @@
 import QtQuick
 import QtWebEngine
-import MyMail
+import AsyaMail
 
 // The engine of a MailBodyView: Qt WebEngine showing the one page its `body` names, with everything
 // else it could do refused (ARCHITECTURE §7.2). It is loaded with the first HTML message, since
@@ -49,9 +49,9 @@ WebEngineView {
         runBeside("innerWidth", (wide) => done(Number(wide)))
     }
 
-    // How high the page finds itself, in pixels of its own; never less than its view.
+    // How high the page finds itself, never less than its view, and how high it finds that; in pixels of its own.
     function askHeight(done: var) {
-        runBeside("document.scrollingElement.scrollHeight", (high) => done(Number(high)))
+        runBeside("[document.scrollingElement.scrollHeight, innerHeight]", (told) => done(Number(told?.[0]), Number(told?.[1])))
     }
 
     activeFocusOnTab: true
@@ -103,7 +103,7 @@ WebEngineView {
     }
     onRenderProcessTerminated: body.crashed()
 
-    // The engine's own menus, bubbles and dialogs never show: they are no part of my-mail, and what
+    // The engine's own menus, bubbles and dialogs never show: they are no part of Asya Mail, and what
     // they offer (save, view source, choose a file) is none of a message's business.
     onContextMenuRequested: (request) => {
         request.accepted = true

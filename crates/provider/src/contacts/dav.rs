@@ -7,11 +7,11 @@
 //!   field, as with the others.
 //! - Which contact is a favourite nobody has agreed on how to write.
 
-use my_mail_dav::{
+use asya_mail_dav::{
     Collection, DavError, Deleted, Homes, Href, Item, Outcome, Telling, is_same, name_for,
 };
-use my_mail_ical::{CardDate, CardVersion, Contact, Member as CardMember, Property};
-use my_mail_model::{
+use asya_mail_ical::{CardDate, CardVersion, Contact, Member as CardMember, Property};
+use asya_mail_model::{
     ContactAbilities, ContactCall, ContactCard, ContactDay, ContactField, ContactGroups,
     ContactMore, ContactNews, ContactOutcome, ContactPlaceRecord, ContactRecord, ContactRights,
     ContactSaved, ContactWish, ContactWork, GroupKey, GroupMember, GroupRecord, Member, NewItemKey,
@@ -337,7 +337,7 @@ enum Edited {
 }
 
 impl CardDav {
-    pub(super) fn new(client: my_mail_dav::Dav) -> Self {
+    pub(super) fn new(client: asya_mail_dav::Dav) -> Self {
         Self {
             server: Server::new(client),
         }

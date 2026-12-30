@@ -6,11 +6,11 @@ mod common;
 
 use std::collections::HashSet;
 
-use common::{client, fixture, json};
-use my_mail_graph::{
+use asya_mail_graph::{
     ErrorKind, FolderId, GraphError, RuleAction, RuleDraft, RuleId, RuleLock, RuleOutcome,
     RuleRecord, RuleTest, RuleWish, WishedAction,
 };
+use common::{client, fixture, json};
 use serde_json::{Value, json as value};
 use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer};

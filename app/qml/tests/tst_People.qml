@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Encryption → People's keys (DESIGN §3.41): the list, one person, comparing a key and trusting a company, driven

@@ -1,9 +1,9 @@
-//! my-mail's sync engine: keeps an account's folders and message lists in the local store current
+//! Asya Mail's sync engine: keeps an account's folders and message lists in the local store current
 //! with the server, and sends the server what the user changed.
 //!
 //! One [`Engine`] runs per account. It reads the folder list and each folder's messages through
-//! its provider's client ([`my_mail_provider::Client`]), which speaks in my-mail's types, and stores
-//! every page together with the link the next one comes from ([`my_mail_store`]), so it can be
+//! its provider's client ([`asya_mail_provider::Client`]), which speaks in Asya Mail's types, and stores
+//! every page together with the link the next one comes from ([`asya_mail_store`]), so it can be
 //! stopped at any moment and goes on where it was. The interface never waits for it: lists are
 //! read from the store, and the engine's [`Notice`]s say what changed there and how the sync
 //! stands ([`SyncStatus`]).

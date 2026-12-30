@@ -1,6 +1,6 @@
 //! Single rules for our own keys, and what is and isn't in the files.
 
-use my_mail_system::ours::Precious;
+use asya_mail_system::ours::Precious;
 
 use super::super::sealed::tests::packet_of;
 use super::damage::delete_all_damaged;
@@ -903,12 +903,12 @@ async fn a_key_that_comes_again_is_not_used_by_itself() {
     assert!(!is_used().await);
 }
 
-/// Who removes my-mail deletes by the names in [`Beside`]: everything of the keys is in their folder, with a name that is known as ours.
+/// Who removes Asya Mail deletes by the names in [`Beside`]: everything of the keys is in their folder, with a name that is known as ours.
 /// Nothing stands beside the mail but that folder, and nobody else may look into it. A link in its place is refused.
 #[tokio::test]
 async fn everything_of_the_keys_is_in_a_folder_of_their_own() {
     let directory = tempfile::tempdir().unwrap();
-    let data = directory.path().join("my-mail");
+    let data = directory.path().join("asya-mail");
     let store = KeyStore::open(&data).await.unwrap();
     let names = |folder: &Path| -> Vec<String> {
         let all = std::fs::read_dir(folder).unwrap();
@@ -945,7 +945,7 @@ async fn everything_of_the_keys_is_in_a_folder_of_their_own() {
     }
 }
 
-/// A removal of my-mail asks whether there is a key of the user's, and does no harm to one that stays.
+/// A removal of Asya Mail asks whether there is a key of the user's, and does no harm to one that stays.
 #[tokio::test]
 async fn whether_a_key_of_ones_own_is_here_is_known_without_opening_the_store() {
     let mut world = World::new().await;
@@ -1011,11 +1011,11 @@ async fn whether_a_key_of_ones_own_is_here_is_known_without_opening_the_store() 
     }
 }
 
-/// Before anything was released my-mail kept the keys beside the mail. They are left alone, whatever is done with those in the folder.
+/// Before anything was released Asya Mail kept the keys beside the mail. They are left alone, whatever is done with those in the folder.
 #[tokio::test]
 async fn keys_beside_the_mail_are_not_touched() {
     let root = tempfile::tempdir().unwrap();
-    let data = root.path().join("my-mail");
+    let data = root.path().join("asya-mail");
     let old = KeyStore::open_in(&data).await.unwrap();
     asked(&old, FIRST).await;
     old.close().await.unwrap();

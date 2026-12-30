@@ -9,8 +9,8 @@
 use std::collections::HashSet;
 use std::fmt;
 
-use my_mail_model::Mailbox;
-use my_mail_sanitize::{BODY_ELEMENT, CID_SCHEME, Limits, Policy, sanitize};
+use asya_mail_model::Mailbox;
+use asya_mail_sanitize::{BODY_ELEMENT, CID_SCHEME, Limits, Policy, sanitize};
 
 use crate::body::{Body, SavedBody, whole_draft};
 use crate::document::{self, Block, Document, Inline, Paragraph, Source};

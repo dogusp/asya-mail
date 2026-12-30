@@ -1,4 +1,4 @@
-# Fuzz targets for everything my-mail-imap reads from a server: its answers, whole and in portions,
+# Fuzz targets for everything asya-mail-imap reads from a server: its answers, whole and in portions,
 # the structure of a mail, and names of folders (cargo-fuzz, libFuzzer). Not a workspace member:
 # fuzzing needs the nightly toolchain, everything else in the workspace builds on stable.
 #
@@ -8,7 +8,7 @@
 # (run from crates/imap; see the `testing` skill). `seed.sh` writes a few answers to begin with.
 
 [package]
-name = "my-mail-imap-fuzz"
+name = "asya-mail-imap-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -19,7 +19,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-imap = { path = "..", features = ["fuzzing"] }
+asya-mail-imap = { path = "..", features = ["fuzzing"] }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

@@ -1,6 +1,6 @@
 //! Notifications on Windows and macOS, by the system's own centre.
 
-use my_mail_system::notifications::{self, Center, NotShown, Notification};
+use asya_mail_system::notifications::{self, Center, NotShown, Notification};
 
 use super::desk::{Button, Note, Reaction};
 use crate::accounts::Bus;

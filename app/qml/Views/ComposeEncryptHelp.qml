@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "What does encrypting do?", from the menu of Encrypt (DESIGN §3.40): what it does, and what it can't do (§3.41).
 Dialog {

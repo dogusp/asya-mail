@@ -363,7 +363,7 @@ impl PlainStream {
 /// The addresses of a name, asked of the system.
 async fn look_up(name: String) -> io::Result<Vec<IpAddr>> {
     #[cfg(feature = "test-endpoints")]
-    my_mail_auth::guard::local_name(&name)?;
+    asya_mail_auth::guard::local_name(&name)?;
     let found = tokio::net::lookup_host((name.as_str(), 0)).await?;
     Ok(found.map(|address| address.ip()).collect())
 }
@@ -376,7 +376,7 @@ async fn first_of(found: Vec<SocketAddr>) -> Result<(TcpStream, SocketAddr), Net
     loop {
         if let Some(address) = addresses.next() {
             #[cfg(feature = "test-endpoints")]
-            my_mail_auth::guard::local_address(address.ip());
+            asya_mail_auth::guard::local_address(address.ip());
             attempts.spawn(async move { Ok((TcpStream::connect(address).await?, address)) });
         }
         let more = addresses.len() > 0;

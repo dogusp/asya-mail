@@ -9,8 +9,8 @@ use std::io::{Seek as _, SeekFrom, Write as _};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
+use asya_mail_import::{Entry, OpenError, Options, ReadError, Record, Source, Step, What};
 use common::{Seen, everything, look, open, options, put, read};
-use my_mail_import::{Entry, OpenError, Options, ReadError, Record, Source, Step, What};
 use proptest::prelude::*;
 
 const LINE: &str = "From mara@example.com Mon Mar  3 10:12:00 2014\n";
@@ -483,9 +483,9 @@ proptest! {
     /// What goes into an mbox file comes out of it, message by message.
     #[test]
     fn every_message_comes_back(texts in proptest::collection::vec("(Subject: [a-z]{0,9}\r\n)?(X: 1\r\n)\r\n((>?From [a-z0-9: ]{0,30}|[a-zé]{0,20}|)\r\n){0,6}", 1..12)) {
-        let mut writer = my_mail_mime::MboxWriter::new(Vec::new());
+        let mut writer = asya_mail_mime::MboxWriter::new(Vec::new());
         for text in &texts {
-            let date = my_mail_model::Timestamp::from_unix_millis(common::DAY);
+            let date = asya_mail_model::Timestamp::from_unix_millis(common::DAY);
             writer.write_message(None, date, &mut text.as_bytes()).unwrap();
         }
         let bytes = writer.finish().unwrap();
@@ -529,7 +529,7 @@ proptest! {
                 assert!(last < Some(entry.key));
                 last = Some(entry.key);
                 let (message, losses, _) = read(&mut source, entry).await;
-                assert_eq!(entry.date.is_none(), !losses.is_empty() && losses[0].what == my_mail_import::Why::Date);
+                assert_eq!(entry.date.is_none(), !losses.is_empty() && losses[0].what == asya_mail_import::Why::Date);
                 assert!(entry.date.is_none_or(|date| date == message.date));
             }
         });

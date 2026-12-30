@@ -6,11 +6,11 @@ mod common;
 
 use std::time::{Duration, SystemTime};
 
+use asya_mail_key_lookup::{Place, Problem, Publication, Search};
+use asya_mail_seal::Seals;
+use asya_mail_seal::facts::{PgpKey, WhyWithdrawn, Withdrawn};
+use asya_mail_seal::pgp::{Fingerprint, PublicKeys};
 use common::{Internet, Name, Page, header};
-use my_mail_key_lookup::{Place, Problem, Publication, Search};
-use my_mail_seal::Seals;
-use my_mail_seal::facts::{PgpKey, WhyWithdrawn, Withdrawn};
-use my_mail_seal::pgp::{Fingerprint, PublicKeys};
 
 const ADDRESS: &str = "Joe.Doe@Example.org";
 /// The address of the draft, section 3.1.
@@ -57,7 +57,7 @@ fn the_domain_is_asked_first_and_then_the_list() {
         assert_eq!(requests.len(), 2);
         for request in &requests {
             // Who asks is not said, and nothing is remembered.
-            assert_eq!(header(request, "user-agent").unwrap(), "my-mail");
+            assert_eq!(header(request, "user-agent").unwrap(), "asya-mail");
             for name in [
                 "cookie",
                 "referer",

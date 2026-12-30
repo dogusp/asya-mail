@@ -3,8 +3,8 @@
 use std::fmt;
 use std::path::PathBuf;
 
-use my_mail_compose::{MailLink, Recipient};
-use my_mail_model::{DraftId, MessageId, Timestamp};
+use asya_mail_compose::{MailLink, Recipient};
+use asya_mail_model::{DraftId, MessageId, Timestamp};
 
 use super::newest::NewVersion;
 use crate::ParentWindow;
@@ -46,7 +46,7 @@ impl TaughtKey {
     }
 }
 
-/// A page about my-mail itself.
+/// A page about Asya Mail itself.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AppPage {
     /// The source code.
@@ -89,7 +89,7 @@ pub enum AppCommand {
         /// The messages.
         messages: Vec<MessageId>,
     },
-    /// "Try a mail link": the desktop is asked to open one. When it opens them in my-mail,
+    /// "Try a mail link": the desktop is asked to open one. When it opens them in Asya Mail,
     /// [`AppEvent::Write`] comes.
     TryMailLink {
         /// The window it is opened for.
@@ -108,14 +108,14 @@ pub enum AppCommand {
         /// `Wayland` or `X11`.
         window_system: String,
     },
-    /// The user wants to know whether there is a newer my-mail. The only command that has GitHub asked; answered with
+    /// The user wants to know whether there is a newer Asya Mail. The only command that has GitHub asked; answered with
     /// [`AppEvent::NewVersion`], once however often it is sent meanwhile.
     AskForNewVersion,
     /// Whoever shows how old this version is, is there: [`AppEvent::Old`] comes from now on, once a month.
     TellAge,
     /// The user does not want to know any more: no answer comes.
     StopAsking,
-    /// Open a page about my-mail in the browser.
+    /// Open a page about Asya Mail in the browser.
     OpenPage {
         /// Which.
         page: AppPage,
@@ -165,7 +165,7 @@ pub struct Stopped {
     pub messages: Vec<MessageId>,
 }
 
-/// What a start of my-mail can ask for beside a mail to a link's address: the lines of its icon's menu in Windows' taskbar
+/// What a start of Asya Mail can ask for beside a mail to a link's address: the lines of its icon's menu in Windows' taskbar
 /// (DESIGN §3.45).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Task {
@@ -179,7 +179,7 @@ impl Task {
     /// All of them, in their order in the menu.
     pub const ALL: [Self; 2] = [Self::NewMail, Self::Search];
 
-    /// The option of the command line that asks for it. It also goes where the link does ([`AppConfig::link`]), on to the my-mail
+    /// The option of the command line that asks for it. It also goes where the link does ([`AppConfig::link`]), on to the Asya Mail
     /// that runs: no link looks like it.
     ///
     /// [`AppConfig::link`]: crate::AppConfig::link
@@ -201,7 +201,7 @@ impl Task {
 /// How this run starts.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Started {
-    /// my-mail was started by a mail link, or to write a new mail, and there is an account: only the writing window opens.
+    /// Asya Mail was started by a mail link, or to write a new mail, and there is an account: only the writing window opens.
     pub only_writing: bool,
     /// The last run ended unexpectedly.
     pub stopped: Option<Stopped>,
@@ -222,7 +222,7 @@ pub enum AppEvent {
         /// application.
         activation: Option<String>,
     },
-    /// my-mail was given a file, which may hold a message: read it ([`ReadingCommand::TakeFile`](crate::ReadingCommand::TakeFile)).
+    /// Asya Mail was given a file, which may hold a message: read it ([`ReadingCommand::TakeFile`](crate::ReadingCommand::TakeFile)).
     OpenFile {
         /// The file.
         path: PathBuf,
@@ -239,19 +239,19 @@ pub enum AppEvent {
         /// The XDG activation token to raise it with.
         activation: Option<String>,
     },
-    /// my-mail was started a second time: its window comes to the front.
+    /// Asya Mail was started a second time: its window comes to the front.
     Raise {
         /// The XDG activation token to raise it with.
         activation: Option<String>,
     },
-    /// my-mail was started to do this. There is an account.
+    /// Asya Mail was started to do this. There is an account.
     Task {
         /// What.
         task: Task,
         /// The XDG activation token to raise a window with.
         activation: Option<String>,
     },
-    /// Ask whether mail links are to open in my-mail.
+    /// Ask whether mail links are to open in Asya Mail.
     AskAboutMailLinks,
     /// The desktop could not be asked to open a link.
     TryMailLinkFailed,
@@ -259,7 +259,7 @@ pub enum AppEvent {
     KeysLearned,
     /// The text of "Copy details".
     Details(String),
-    /// Whether there is a newer my-mail.
+    /// Whether there is a newer Asya Mail.
     NewVersion(NewVersion),
     /// This version is so many months old: said once a month from the third on.
     Old {

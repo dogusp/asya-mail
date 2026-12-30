@@ -11,9 +11,9 @@
 
 use std::sync::Arc;
 
-use my_mail_compose::{Recipient, RecipientList};
-use my_mail_model::{Timestamp, address_key};
-use my_mail_store::KnownPerson;
+use asya_mail_compose::{Recipient, RecipientList};
+use asya_mail_model::{Timestamp, address_key};
+use asya_mail_store::KnownPerson;
 
 use super::view::Suggestion;
 use crate::contacts::Written;
@@ -213,7 +213,7 @@ fn fits(entry: &Entry, typed: &[&str]) -> Option<Marks> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{ClaimedAddress, DisplayName};
+    use asya_mail_model::{ClaimedAddress, DisplayName};
     use proptest::prelude::*;
 
     use super::*;

@@ -298,8 +298,8 @@ mod tests {
 
     fn part(bytes: &[u8]) -> Part {
         Part {
-            name: my_mail_model::SafeFileName::new("a"),
-            media_type: my_mail_mime::MediaType::octet_stream(),
+            name: asya_mail_model::SafeFileName::new("a"),
+            media_type: asya_mail_mime::MediaType::octet_stream(),
             full_type: None,
             content_id: None,
             is_in_text: false,

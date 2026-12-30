@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A numbered step (DESIGN §2.16): `stepMark`, what to do (14 `text`, what has to be typed or pressed there
 // in 600), a line 12 `muted` under it, and "Open" at the right when it has a page. The words come one by

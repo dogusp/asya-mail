@@ -1,11 +1,11 @@
-//! Whether a contact holds something that my-mail doesn't show, asked before two contacts become one: it stays with the one that is
+//! Whether a contact holds something that Asya Mail doesn't show, asked before two contacts become one: it stays with the one that is
 //! deleted then.
 
-use my_mail_model::{ContactField, Kept, Seen};
+use asya_mail_model::{ContactField, Kept, Seen};
 
 use super::{files, google};
 
-/// Whether something is kept of a contact that a [`ContactCard`](my_mail_model::ContactCard) has no place for: a picture, a spouse, how a
+/// Whether something is kept of a contact that a [`ContactCard`](asya_mail_model::ContactCard) has no place for: a picture, a spouse, how a
 /// name is spoken. `None` when the server was never asked for everything it has, so that it can't be said: Microsoft always, and Google when
 /// nothing of what it was asked for is of that kind.
 #[must_use]

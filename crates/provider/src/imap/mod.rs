@@ -3,7 +3,7 @@
 //! - `folders`: the list with roles and names, and the folders' tokens;
 //! - `pages`: what is new in a folder, by the best way its server has;
 //! - `cursor`: what is remembered of a folder between two looks;
-//! - `map`: messages, flags and keywords as my-mail's types;
+//! - `map`: messages, flags and keywords as Asya Mail's types;
 //! - `preview`: the first words of a text;
 //! - `reading` and `skeleton`: a message's text and files, a part at a time;
 //! - `search`: finding messages at the server;
@@ -52,10 +52,10 @@ use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, Feature, FolderRef, ImapClient, ImapError, Lease, MailboxName, UidSet, UidValidity,
 };
-use my_mail_model::{Capabilities, ServerId, SyncScope, Tags};
+use asya_mail_model::{Capabilities, ServerId, SyncScope, Tags};
 
 use crate::error::ProviderError;
 use crate::paths::FolderPaths;
@@ -88,7 +88,7 @@ pub struct ImapMailbox {
     known: Arc<Mutex<Known>>,
 }
 
-/// What was learned since my-mail started.
+/// What was learned since Asya Mail started.
 struct Known {
     can: Capabilities,
     folders: HashMap<ServerId, Memory>,
@@ -155,7 +155,7 @@ impl ImapMailbox {
     }
 
     /// Writes down in `log` what is begun and takes more than one command. Without it, a move that was cut off is remembered only until
-    /// my-mail ends.
+    /// Asya Mail ends.
     #[must_use]
     pub fn with_move_log(self, log: impl MoveLog + 'static) -> Self {
         Self {

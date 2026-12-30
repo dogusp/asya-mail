@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A message's category in its row of the list (DESIGN §3.13): the dot and name of the first, "+1"
 // for the others, before the preview. The row's own sentence names them for screen readers.

@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-spell"
-description = "my-mail's spell checking: the dictionaries on this computer, what is a word, and suggestions."
+name = "asya-mail-spell"
+description = "asya-mail's spell checking: the dictionaries on this computer, what is a word, and suggestions."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -18,7 +18,7 @@ icu_normalizer = { version = "2.4.0", default-features = false, features = ["com
 # Helix editor's developers, MPL-2.0. Why this one: docs/ARCHITECTURE.md §9.7.
 spellbook = "0.4.2"
 # The systems' spell checkers, and replacing the file of the user's words.
-my-mail-system.workspace = true
+asya-mail-system.workspace = true
 tempfile.workspace = true
 thiserror.workspace = true
 tracing.workspace = true

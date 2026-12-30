@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A line in a message's header that says what was done with it (DESIGN §3.13): "Back in Inbox
 // tomorrow at 08:00" with Change and Unsnooze, "Flagged · due Friday 18 December" with Change and

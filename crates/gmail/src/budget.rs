@@ -3,7 +3,7 @@
 //!
 //! Google counts "6,000 quota units" a minute for each user of a project, and every method has its
 //! price (<https://developers.google.com/workspace/gmail/api/reference/quota>). [`Budget`] never
-//! spends more than that in any sixty seconds, so an account with one my-mail never sees the limit.
+//! spends more than that in any sixty seconds, so an account with one Asya Mail never sees the limit.
 //! Other computers of the user share the budget without knowing of each other: what Google then
 //! answers is obeyed as a pause.
 //!

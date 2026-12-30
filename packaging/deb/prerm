@@ -2,7 +2,7 @@
 # Takes the profile back while its file is still there. An upgrade keeps it.
 set -e
 
-profile=/etc/apparmor.d/my-mail
+profile=/etc/apparmor.d/asya-mail
 
 if [ "$1" = remove ] && [ -e "$profile" ]; then
     if command -v aa-enabled >/dev/null && aa-enabled --quiet 2>/dev/null; then

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // Kbd, Avatar, Spinner and FloatingSurface.
 TestCase {
@@ -220,7 +220,7 @@ TestCase {
     // Only the owner's state is heard: from the start, after a press nobody answered, and when Qt's
     // button wrote its own.
     function test_what_is_on_is_heard(data) {
-        const button = createTemporaryQmlObject("import MyMail; " + data.type + " { text: \"One\"" + (data.more ?? "")
+        const button = createTemporaryQmlObject("import AsyaMail; " + data.type + " { text: \"One\"" + (data.more ?? "")
                                                 + "; " + data.state + ": " + data.on + " }", testCase)
         verify(button.Accessible.checkable)
         verify(button.Accessible.checked, "on from the start")
@@ -245,7 +245,7 @@ TestCase {
     function test_what_only_acts_is_not_heard_as_off() {
         for (const what of ["FormatButton { switches: false;", "MenuItem { markable: true; chooses: false;",
                             "MenuItem {", "FilterChip { opens: true;"]) {
-            const button = createTemporaryQmlObject("import MyMail; " + what + " text: \"One\" }", testCase)
+            const button = createTemporaryQmlObject("import AsyaMail; " + what + " text: \"One\" }", testCase)
             verify(!button.Accessible.checkable, what)
         }
     }

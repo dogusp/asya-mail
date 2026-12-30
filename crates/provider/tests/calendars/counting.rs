@@ -1,11 +1,11 @@
 //! What is shown while a change waits is what the server says once it is done: each is counted out first, then really made at
 //! every one of them, and read again.
 
-use my_mail_model::{
+use asya_mail_model::{
     Clock, Counting, EventTime, EventWish, EventWork, NewItemKey, OccurrenceTime, RepeatEnd,
     RepeatOn, RepeatRule, Telling, WaitingWork, Weekday,
 };
-use my_mail_provider::calendar::{Occurrences, Refusal, Span};
+use asya_mail_provider::calendar::{Occurrences, Refusal, Span};
 
 use crate::world::{BERLIN, World, at, day, done, hour, key, spring, titled};
 use crate::{weekly, with_series};

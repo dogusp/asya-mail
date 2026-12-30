@@ -5,14 +5,14 @@
 use std::sync::Arc;
 use std::time::SystemTime;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD;
-use my_mail_compose::Recipient;
-use my_mail_mime::{Attached, Outgoing, Readers, Seed, SentTime};
-use my_mail_model::{Subject, Timestamp};
-use my_mail_store::{
+use asya_mail_compose::Recipient;
+use asya_mail_mime::{Attached, Outgoing, Readers, Seed, SentTime};
+use asya_mail_model::{Subject, Timestamp};
+use asya_mail_store::{
     KeyKind, KeyRef, KeySource, KeyStore, KeyWord, NewPeerKey, OwnKeyId, Protection,
 };
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
 use tokio::sync::Mutex;
 
 use super::bench::{ME, WORDS, secret};
@@ -26,7 +26,7 @@ use crate::protection::{
     NotProtected, OwnState, Protecting, Protects, Reading, Unsure, Wish, WithoutKeys,
 };
 
-const PROGRAM: &str = env!("MY_MAIL_SEAL");
+const PROGRAM: &str = env!("ASYA_MAIL_SEAL");
 const MATEO: &str = "mateo@example.org";
 const PRIYA: &str = "priya@example.net";
 const TEXT: &str = "The plan stays between us.";
@@ -140,31 +140,34 @@ fn wish(people: &[&str]) -> Wish {
 }
 
 fn person(address: &str) -> Recipient {
-    Recipient::new("", address.parse::<my_mail_model::EmailAddress>().unwrap())
+    Recipient::new(
+        "",
+        address.parse::<asya_mail_model::EmailAddress>().unwrap(),
+    )
 }
 
 fn mail(to: &[&str], bcc: &[&str]) -> Outgoing {
     let people = |all: &[&str]| all.iter().map(|one| person(one)).collect::<Vec<_>>();
-    let mut draft = my_mail_compose::Draft::new(
-        my_mail_compose::Sender {
-            account: my_mail_model::AccountId::from_bytes([7; 16]).unwrap(),
+    let mut draft = asya_mail_compose::Draft::new(
+        asya_mail_compose::Sender {
+            account: asya_mail_model::AccountId::from_bytes([7; 16]).unwrap(),
             address: person(ME),
         },
-        my_mail_compose::DraftSignature::None,
+        asya_mail_compose::DraftSignature::None,
     );
     draft.to = people(to)
         .into_iter()
-        .map(my_mail_compose::RecipientEntry::from)
+        .map(asya_mail_compose::RecipientEntry::from)
         .collect();
     draft.bcc = people(bcc)
         .into_iter()
-        .map(my_mail_compose::RecipientEntry::from)
+        .map(asya_mail_compose::RecipientEntry::from)
         .collect();
     draft.subject = Subject::new("Salary bands");
-    draft.written = my_mail_compose::Fragment::from_text(TEXT);
+    draft.written = asya_mail_compose::Fragment::from_text(TEXT);
     let body = draft.body();
     let time = SentTime::new(Timestamp::now(), 0);
-    let none = |_: &_| Attached::File(my_mail_mime::FileContent::Bytes(Vec::new()));
+    let none = |_: &_| Attached::File(asya_mail_mime::FileContent::Bytes(Vec::new()));
     Outgoing::from_draft(&draft, body, time, Seed::random().unwrap(), none).unwrap()
 }
 
@@ -310,11 +313,11 @@ async fn a_draft_for_the_server_can_be_read_by_its_writer_alone() {
             assert!(!text.contains(inside), "{inside}: {text}");
         }
 
-        let mime = my_mail_mime::Mime::read(made).unwrap();
+        let mime = asya_mail_mime::Mime::read(made).unwrap();
         let data = match mime.message().protection().unwrap() {
-            my_mail_mime::Protection::PgpEncrypted { data }
-            | my_mail_mime::Protection::Smime { data, .. } => data.decode(),
-            my_mail_mime::Protection::Signed { .. } => panic!("it is encrypted"),
+            asya_mail_mime::Protection::PgpEncrypted { data }
+            | asya_mail_mime::Protection::Smime { data, .. } => data.decode(),
+            asya_mail_mime::Protection::Signed { .. } => panic!("it is encrypted"),
         };
         let other = Desk::with_pgp().await.0;
         assert!(other.protecting.open(data.clone()).await.is_err());
@@ -342,7 +345,7 @@ async fn a_draft_for_the_server_can_be_read_by_its_writer_alone() {
 async fn a_certificate_counts_when_somebody_vouches_for_it_and_not_beside_a_key() {
     let desk = Desk::with_certificate().await;
     let public = decoded(include_str!("mateo.cer.b64"));
-    let identity = my_mail_cms_envelope::Identity::of_certificate(&public).unwrap();
+    let identity = asya_mail_cms_envelope::Identity::of_certificate(&public).unwrap();
     let key = KeyRef::smime(&identity.key, &public);
     desk.keep(MATEO, key, public, 1).await;
     // It stands there, and nobody says that it is his.
@@ -405,7 +408,7 @@ async fn what_is_made_names_nobody_in_bcc_to_the_others() {
         let sealed = made[from..]
             .split_inclusive("-----END PGP MESSAGE-----")
             .next();
-        let read = my_mail_seal::pgp::Message::read(sealed.unwrap().as_bytes()).unwrap();
+        let read = asya_mail_seal::pgp::Message::read(sealed.unwrap().as_bytes()).unwrap();
         assert_eq!(read.readers(), 2);
     }
     // Priya's key is removed: all of it stops.
@@ -442,7 +445,7 @@ async fn without_the_credential_store_nothing_is_made_and_it_is_said_why() {
 async fn a_passphrase_that_is_asked_for_stays_while_a_mail_needs_it() {
     let desk = Desk::new().await;
     let words = secret(WORDS);
-    let rule = my_mail_store::AskPassphrase::EveryTime;
+    let rule = asya_mail_store::AskPassphrase::EveryTime;
     desk.keys.ask_when(rule, None).await.unwrap();
     let key = desk.keys.make("Alex", ME, Some(&words)).await.unwrap();
     let asks = |state: &OwnState| {
@@ -480,7 +483,7 @@ async fn a_passphrase_that_is_asked_for_stays_while_a_mail_needs_it() {
     let left = desk
         .keys
         .smith
-        .passphrase(key, None, my_mail_auth::Ask::Nobody)
+        .passphrase(key, None, asya_mail_auth::Ask::Nobody)
         .await;
     assert!(matches!(left, Err(NoPassphrase::Ask)));
 }
@@ -491,7 +494,7 @@ async fn of_two_keys_the_one_that_is_used_is_named_and_opened() {
     let desk = Desk::with_certificate().await;
     let certificate = desk.keys.store.own_keys().await.unwrap()[0].id;
     // The certificate's stays with the system: nobody typed one for it.
-    let rule = my_mail_store::AskPassphrase::EveryTime;
+    let rule = asya_mail_store::AskPassphrase::EveryTime;
     desk.keys.ask_when(rule, None).await.unwrap();
     let words = secret(WORDS);
     let pgp = desk.keys.make("Alex", ME, Some(&words)).await.unwrap();

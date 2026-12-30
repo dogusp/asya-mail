@@ -9,11 +9,11 @@ use std::future::Future;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_auth::{
+use asya_mail_auth::{
     AccountIdentity, AuthConfig, Authenticator, CredentialStore, CredentialStoreError,
     LiveTestSlot, RefreshToken, RefreshTokenStore, Session, SignInRegistration,
 };
-use my_mail_graph::{AccessTokens, GraphClient, GraphConfig};
+use asya_mail_graph::{AccessTokens, GraphClient, GraphConfig};
 use serde_json::{Value, json};
 use url::Url;
 
@@ -22,9 +22,9 @@ pub(crate) const GRAPH: &str = "https://graph.microsoft.com/v1.0";
 
 /// Whether live tests were asked for.
 pub(crate) fn live() -> bool {
-    let on = std::env::var("MY_MAIL_LIVE").as_deref() == Ok("1");
+    let on = std::env::var("ASYA_MAIL_LIVE").as_deref() == Ok("1");
     if !on {
-        eprintln!("live tests run only with MY_MAIL_LIVE=1; skipped");
+        eprintln!("live tests run only with ASYA_MAIL_LIVE=1; skipped");
     }
     on
 }
@@ -53,7 +53,7 @@ pub(crate) async fn session(slot: LiveTestSlot) -> Live {
         .expect("the Secret Service is available");
     let Some((account, refresh)) = store.load_live_test(slot).await.unwrap() else {
         panic!(
-            "no {slot} live-test credential: run `cargo run -p my-mail-auth --example live-sign-in -- {slot}` first"
+            "no {slot} live-test credential: run `cargo run -p asya-mail-auth --example live-sign-in -- {slot}` first"
         );
     };
     Arc::new(Session::new(
@@ -135,7 +135,7 @@ impl Raw {
         body: Option<Value>,
     ) -> (reqwest::StatusCode, Vec<u8>) {
         let url = Url::parse(&format!("{GRAPH}{path}")).unwrap();
-        my_mail_auth::guard::local_only(&url);
+        asya_mail_auth::guard::local_only(&url);
         let token = AccessTokens::access_token(&*self.tokens).await.unwrap();
         let mut request = self
             .http

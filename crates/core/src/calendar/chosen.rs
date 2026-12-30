@@ -3,7 +3,7 @@
 //! An event stays chosen by what it is and not by its place, as others come and go before it. When it is gone, the free time where it
 //! was is chosen.
 
-use my_mail_model::Day;
+use asya_mail_model::Day;
 
 use super::days::{DAY_MINUTES, Direction, Stretch, View, WorkHours};
 use super::keys::{

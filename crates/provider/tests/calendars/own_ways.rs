@@ -1,27 +1,27 @@
 //! What only one of the three does, or can do.
 
-use my_mail_dav::fake::Fault;
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_google::CalendarClient;
-use my_mail_google::fake::ADDRESS;
-use my_mail_model::{
+use asya_mail_dav::fake::Fault;
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_google::CalendarClient;
+use asya_mail_google::fake::ADDRESS;
+use asya_mail_model::{
     Answer, Changeable, Description, EventField, EventKind, EventNews, EventWish, EventWork,
     Online, Reply, ShowAs, Telling, Told,
 };
-use my_mail_provider::calendar::{Refusal, colleague, meeting_in};
+use asya_mail_provider::calendar::{Refusal, colleague, meeting_in};
 use serde_json::json;
 
 use crate::world::{BEN, BERLIN, Client, Fake, LENA, World, at, done, hour, key, spring, titled};
 use crate::{ben, weekly, with_series};
 
-fn dav(world: &World) -> &my_mail_dav::fake::FakeDav {
+fn dav(world: &World) -> &asya_mail_dav::fake::FakeDav {
     let Fake::Dav(fake) = &world.fake else {
         panic!("a CalDAV server");
     };
     fake
 }
 
-fn google(world: &World) -> &my_mail_google::fake::FakeGoogle {
+fn google(world: &World) -> &asya_mail_google::fake::FakeGoogle {
     let Fake::Google(fake) = &world.fake else {
         panic!("Google");
     };
@@ -142,7 +142,7 @@ async fn one_meeting_of_an_unknown_series_can_be_answered_and_deleted() {
     assert_eq!(world.agenda(), ["03-22 09:00 Guest"]);
     let stored = world.shelf.events.values().next().unwrap();
     assert!(stored.kept.is_some());
-    let seen = my_mail_model::EventSeen {
+    let seen = asya_mail_model::EventSeen {
         id: stored.event.id.clone(),
         occurrence: Some(key(3, 22, 9)),
     };
@@ -262,7 +262,7 @@ async fn files_have_no_words_for_some_things() {
     assert_eq!(world.writes(), 0);
 }
 
-/// Where my-mail writes the mails, they have room for a word.
+/// Where Asya Mail writes the mails, they have room for a word.
 #[tokio::test]
 async fn a_meeting_is_called_off_with_a_message_where_the_mail_is_ours() {
     for key in [None, Some(key(3, 22, 9))] {
@@ -287,7 +287,7 @@ async fn a_meeting_is_called_off_with_a_message_where_the_mail_is_ours() {
     assert!(!world.client.abilities().await.unwrap().cancel_message);
 }
 
-fn sequence(series: &my_mail_ical::Series) -> u32 {
+fn sequence(series: &asya_mail_ical::Series) -> u32 {
     series.master().unwrap().sequence()
 }
 
@@ -349,7 +349,7 @@ async fn whoever_is_uninvited_makes_a_new_version() {
     assert_eq!(sequence(&present(&world)), first + 1);
 }
 
-/// Only a server of files keeps calendar text, and only there my-mail has to know who the user is.
+/// Only a server of files keeps calendar text, and only there Asya Mail has to know who the user is.
 #[tokio::test]
 async fn what_is_kept_is_read_as_calendar_text() {
     for mut world in World::all().await {
@@ -362,13 +362,13 @@ async fn what_is_kept_is_read_as_calendar_text() {
         }
         let own = world.client.own_addresses().await.unwrap();
         assert_eq!(
-            own.first().and_then(my_mail_ical::Address::email),
+            own.first().and_then(asya_mail_ical::Address::email),
             is_file.then(|| world.me.to_owned()),
             "{}",
             world.name
         );
     }
-    let broken = my_mail_model::Kept::new("nothing".to_owned());
+    let broken = asya_mail_model::Kept::new("nothing".to_owned());
     assert!(meeting_in(&broken).is_none());
 }
 
@@ -568,7 +568,7 @@ async fn google_keeps_nothing_it_would_say_of_more_than_was_meant() {
     world.put_invitation();
     world.read().await;
     let private = EventWish {
-        privacy: Some(my_mail_model::Privacy::Private),
+        privacy: Some(asya_mail_model::Privacy::Private),
         ..EventWish::default()
     };
     let seen = world.seen("Stand-up", Some(key(3, 22, 9)));
@@ -648,7 +648,7 @@ async fn a_rule_nobody_here_has_a_word_for_is_shown_and_kept() {
             "{}",
             world.name
         );
-        let EventKind::Series(my_mail_model::Repeats::OwnWay(lines)) =
+        let EventKind::Series(asya_mail_model::Repeats::OwnWay(lines)) =
             &world.shelf.event("Odd").event.kind
         else {
             panic!("{}", world.name);
@@ -696,7 +696,7 @@ async fn a_server_that_did_not_say_who_invites_is_asked_once_more() {
         "{refusal:?}"
     );
     assert_eq!(world.count(), 0);
-    let choice = Telling::Chosen(my_mail_model::TellingChoice::ByMail);
+    let choice = Telling::Chosen(asya_mail_model::TellingChoice::ByMail);
     let saved = done(world.create(hour(3, 19, 12), says, choice).await.unwrap());
     assert_eq!((saved.told, world.told()), (Told::ByMail, 0));
 }
@@ -705,8 +705,8 @@ async fn a_server_that_did_not_say_who_invites_is_asked_once_more() {
 /// hour to the last. No `CalDAV` server says it.
 #[tokio::test]
 async fn the_mailbox_says_when_the_user_works() {
-    let to_friday = |days: my_mail_model::Weekdays| {
-        use my_mail_model::Weekday::{Friday, Monday, Saturday, Sunday};
+    let to_friday = |days: asya_mail_model::Weekdays| {
+        use asya_mail_model::Weekday::{Friday, Monday, Saturday, Sunday};
         days.has(Monday) && days.has(Friday) && !days.has(Saturday) && !days.has(Sunday)
     };
     let world = World::microsoft().await;
@@ -755,7 +755,7 @@ async fn the_mailbox_says_when_the_user_works() {
     assert_eq!(client.work_times().await.unwrap(), None);
     assert_eq!(
         google(&world).asked(),
-        [] as [my_mail_google::fake::Asked; 0]
+        [] as [asya_mail_google::fake::Asked; 0]
     );
 
     let world = World::dav(true).await;

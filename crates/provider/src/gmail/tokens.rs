@@ -4,8 +4,8 @@ use std::fmt;
 use std::pin::Pin;
 use std::sync::Arc;
 
-use my_mail_auth::AccessToken;
-use my_mail_gmail::{AccessTokens, TokenUnavailable};
+use asya_mail_auth::AccessToken;
+use asya_mail_gmail::{AccessTokens, TokenUnavailable};
 
 type Waiting<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 

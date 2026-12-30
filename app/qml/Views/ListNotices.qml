@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What the main window reminds of over the list, under its title (DESIGN §3.23): that the keyring is locked, that automatic replies go
 // out, which stays while they do, that a key has no backup or ends, and once whether links to addresses should open here. It has no height

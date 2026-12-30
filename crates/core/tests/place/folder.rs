@@ -1,6 +1,6 @@
 //! Windows and macOS: a name of its own. On macOS it is that of a folder; Windows makes it a part of its pipe's name.
 
-use my_mail_core::Bus;
+use asya_mail_core::Bus;
 
 /// Gone when dropped.
 pub(crate) struct Place(tempfile::TempDir);
@@ -23,7 +23,7 @@ impl Place {
         })
     }
 
-    /// Where no my-mail can be found.
+    /// Where no Asya Mail can be found.
     pub(crate) fn nowhere() -> Bus {
         // No folder can be made in a device, and no pipe has so long a name.
         Bus::Address(format!("/dev/null/{}", "a".repeat(300)))

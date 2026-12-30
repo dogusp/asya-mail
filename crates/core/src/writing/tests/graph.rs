@@ -2,8 +2,8 @@
 
 use std::time::Duration;
 
-use my_mail_model::{AccountId, MessageId, ServerId};
-use my_mail_store::{DraftFile, DraftRow};
+use asya_mail_model::{AccountId, MessageId, ServerId};
+use asya_mail_store::{DraftFile, DraftRow};
 
 use super::support::{Act, Bench, Fault, Graph, Mail, Record, Tokens};
 use super::world::{Moment, World, Wrong};

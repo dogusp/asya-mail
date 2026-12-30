@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // What has to be said over a signed or encrypted message, or in place of one that stays closed (DESIGN §3.39, the notice of §2.16):
 // the words, the passphrase of a key, the keys a message may be for, and the buttons. The core writes it (`protection.notices`,

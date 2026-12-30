@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One's own key (DESIGN §3.41): when it was made, its backup, its end and the older ones, with what can be done.
 KeyStep {

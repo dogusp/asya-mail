@@ -2,8 +2,8 @@
 
 use std::time::Duration;
 
+use asya_mail_core::{AppCommand, Command};
 use cxx_qt_lib::{QGuiApplication, QString};
-use my_mail_core::{AppCommand, Command};
 
 use crate::context;
 
@@ -20,9 +20,9 @@ pub mod ffi {
         fn link_arrived(link: &QString);
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/links.h");
+        include!("asya-mail/shims/links.h");
 
         /// From now on every link that arrives goes to the core. Call it once, when the application object
         /// exists.
@@ -44,7 +44,7 @@ pub mod ffi {
 }
 
 /// How long a start that is about to hand over waits for its link. The system gives it as soon as the event loop runs;
-/// a start without one shows the running my-mail's window that much later.
+/// a start without one shows the running Asya Mail's window that much later.
 const LINK_LAST: Duration = Duration::from_secs(1);
 
 /// The link this start was made with, where the system tells it as an event. For a start that hands over and ends: it
@@ -61,7 +61,7 @@ pub(crate) fn link_of_this_start(before: impl FnOnce()) -> Option<String> {
 fn link_arrived(link: &ffi::QString) {
     if let Some(context) = context::get() {
         let link = link.to_string();
-        // The core is gone only when my-mail ends.
+        // The core is gone only when Asya Mail ends.
         let _ = context
             .commands
             .send(Command::App(AppCommand::LinkArrived { link }));

@@ -2,8 +2,8 @@
 
 mod common;
 
+use asya_mail_search::{Kql, MAX_KQL_CHARS, Places, Query, Reason};
 use common::{account, calendar};
-use my_mail_search::{Kql, MAX_KQL_CHARS, Places, Query, Reason};
 use proptest::prelude::*;
 
 fn kql(text: &str) -> Kql {

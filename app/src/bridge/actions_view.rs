@@ -2,11 +2,11 @@
 //! before something final, the folder whose name is typed, and what a drag would do. Plain Rust,
 //! tested without Qt.
 
-use my_mail_core::commands::{
+use asya_mail_core::commands::{
     AccountRow, CommandId, FavouriteRow, MenuLine, PaneLine, PaneRow, Situation, command, label,
     main_menu, message_menu, more_menu, pane_menu, selected, several_actions,
 };
-use my_mail_core::{
+use asya_mail_core::{
     AccountId, ActionCommand, CategoryName, FolderId, FolderProblem, FolderRole, Question,
     QuestionKind, SelectionFacts, category_colour_id, drag_text, message_count, question_words,
 };
@@ -475,13 +475,15 @@ pub(crate) fn quick_actions(row: i32, acting: &Acting) -> Vec<Entry> {
 pub(crate) fn drop_text(row: i32, acting: &Acting) -> (String, String) {
     acting
         .takes(row)
-        .map_or_else(Default::default, |(_, name)| my_mail_core::drop_text(name))
+        .map_or_else(Default::default, |(_, name)| {
+            asya_mail_core::drop_text(name)
+        })
 }
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::writing::DraftId;
-    use my_mail_core::{Activity, Day, FlagDates, ListScope, QuestionId, Selection, Timestamp};
+    use asya_mail_core::writing::DraftId;
+    use asya_mail_core::{Activity, Day, FlagDates, ListScope, QuestionId, Selection, Timestamp};
 
     use super::super::acting::PaneRow as PaneRowOf;
     use super::super::acting::tests::{acting, choose};

@@ -10,15 +10,15 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
-use jiff::tz::TimeZone;
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarId, Day, Folder, FolderId, FolderRole, Timestamp, folder_tree,
 };
-use my_mail_store::{
+use asya_mail_store::{
     Export, ExportChoice, ExportId, ExportKind, ExportPlace, ExportState, ExportSums, FileText,
     ImportWait, Store, StoreError,
 };
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
+use jiff::tz::TimeZone;
 use tokio::sync::{mpsc, watch};
 use tokio::task::{Id, JoinSet};
 use tokio::time::Instant;
@@ -57,7 +57,7 @@ const LONGEST_WAIT: Duration = Duration::from_mins(1);
 /// How often it is looked whether the list of the messages is complete now.
 const LOOK_AGAIN: Duration = Duration::from_secs(2);
 
-/// So long a run has to make safe what it has when my-mail quits. What it doesn't is fetched again.
+/// So long a run has to make safe what it has when Asya Mail quits. What it doesn't is fetched again.
 const LAST_WORDS: Duration = Duration::from_secs(5);
 
 /// The step the dialog is at.
@@ -524,7 +524,7 @@ impl<M: Mailbox, S: Sources> Hub<M, S> {
             freed: HashSet::new(),
             resting: HashMap::new(),
             misses: HashMap::new(),
-            // What waited for that when my-mail ended is tried once.
+            // What waited for that when Asya Mail ended is tried once.
             is_connected_anew: true,
             is_signed_in_anew: true,
             talk: None,
@@ -608,7 +608,7 @@ impl<M: Mailbox, S: Sources> Hub<M, S> {
         self.emit(ExportEvent::Failed(error.to_string()));
     }
 
-    /// What is written becomes safe before my-mail quits.
+    /// What is written becomes safe before Asya Mail quits.
     async fn shut_down(&mut self) {
         if let Some(running) = &self.running {
             running.leave.send_replace(Leave::Pause);
@@ -769,7 +769,7 @@ impl<M: Mailbox, S: Sources> Hub<M, S> {
             Err(why) => {
                 let (kind, after) = match why {
                     Unfetched::Server { kind, after } => (kind, after),
-                    _ => (my_mail_provider::ErrorKind::Other, None),
+                    _ => (asya_mail_provider::ErrorKind::Other, None),
                 };
                 let hold = run::held_by_server(kind, after, misses, self.clock.now());
                 self.misses.insert(own.id, misses + 1);

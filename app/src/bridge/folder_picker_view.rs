@@ -3,8 +3,8 @@
 
 use std::path::PathBuf;
 
-use my_mail_core::palette::{FolderHit, LabelHit};
-use my_mail_core::{
+use asya_mail_core::palette::{FolderHit, LabelHit};
+use asya_mail_core::{
     AccountId, ActionCommand, CategoryName, FolderId, FolderProblem, FolderRole, LabelId,
     ListScope, MailAction, category_colour_id, utf16_marks,
 };
@@ -565,9 +565,9 @@ mod tests {
     #[test]
     fn a_file_is_copied_into_a_folder_that_is_there() {
         let (mut acting, ..) = acting();
-        let message = my_mail_core::MessageId::from_raw(7).unwrap();
+        let message = asya_mail_core::MessageId::from_raw(7).unwrap();
         acting.in_window = true;
-        acting.reading = Some(my_mail_core::ReadingTarget::Message(message));
+        acting.reading = Some(asya_mail_core::ReadingTarget::Message(message));
         acting.files = vec![super::super::acting::OpenFile {
             message,
             path: "/files/offer.eml".into(),

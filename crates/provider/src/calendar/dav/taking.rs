@@ -4,17 +4,19 @@
 //!   as it is that very file (`If-Match`). When somebody was faster, the message is judged once more, against theirs.
 //! - **Nothing is taken by itself unless the sender is proven** and says what is theirs to say. Neither is a meeting the calendar does
 //!   not have, whoever invites: anybody can.
-//! - **What nobody could prove is marked as such** (`X-MY-MAIL-UNPROVED`): it is judged as if somebody else had sent it, so that the
+//! - **What nobody could prove is marked as such** (`X-ASYA-MAIL-UNPROVED`): it is judged as if somebody else had sent it, so that the
 //!   organiser's own next word prevails whatever numbers a stranger wrote.
 //! - **What came by mail is answered by mail**: the server is told to leave the organiser alone, and the outcome says that the mail is
 //!   still to be sent. What the server itself put there is answered through it.
 
-use my_mail_dav::{Choice, Collection, DavError, Deleted, Homes, Item, Outcome, Telling, name_for};
-use my_mail_ical::{
+use asya_mail_dav::{
+    Choice, Collection, DavError, Deleted, Homes, Item, Outcome, Telling, name_for,
+};
+use asya_mail_ical::{
     Address, Calendar, Event, FromAttendee, Ignored, Known, Message, Method, Parties, SentBy,
     Series, Status, Verdict,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Answer, CameByMail, EventCall, EventField, EventNews, EventOutcome, EventSaved, EventWork,
     NewItemKey, RemoteId, Reply, TakenBy, Told,
 };
@@ -47,7 +49,7 @@ struct Taking<'a> {
     answer: Option<&'a Reply>,
 }
 
-/// Whether my-mail tells the organiser by mail what the user does with the meeting. It is so for every event of a file or for none.
+/// Whether Asya Mail tells the organiser by mail what the user does with the meeting. It is so for every event of a file or for none.
 #[must_use]
 pub fn is_answered_by_mail(series: &Series) -> bool {
     let mut events = series.events().filter(|event| event.organizer().is_some());
@@ -93,7 +95,7 @@ impl<'a> Taking<'a> {
         })
     }
 
-    /// What the server is told about the people of `series`. Only an answer is for anybody's ears, and where the mail is my-mail's to
+    /// What the server is told about the people of `series`. Only an answer is for anybody's ears, and where the mail is Asya Mail's to
     /// send nobody has to be asked who sends it.
     fn telling(&self, call: &EventCall, series: Option<&Series>) -> Telling {
         if self.answer.is_none() || !call.telling.is_wanted() {
@@ -116,7 +118,7 @@ impl<'a> Taking<'a> {
 
     fn known(&self, held: Option<&Series>) -> Option<Known> {
         let delegates = self.came.delegates.iter();
-        let delegates = delegates.map(|one| my_mail_ical::Delegate {
+        let delegates = delegates.map(|one| asya_mail_ical::Delegate {
             who: Address::mailbox(one.who.as_str()),
             them: Address::mailbox(one.them.as_str()),
         });
@@ -317,10 +319,10 @@ impl<'a> Taking<'a> {
             };
             // What a zone is called in one file means something in that file alone.
             let moment = which.and_then(|which| match which {
-                my_mail_ical::CalendarTime::Zoned(..) => came
+                asya_mail_ical::CalendarTime::Zoned(..) => came
                     .zones()
                     .moment(&which, writer.own)
-                    .map(my_mail_ical::CalendarTime::from_moment),
+                    .map(asya_mail_ical::CalendarTime::from_moment),
                 _ => Some(which),
             });
             let id = moment.and_then(|moment| series.id_of(&moment, writer.own));

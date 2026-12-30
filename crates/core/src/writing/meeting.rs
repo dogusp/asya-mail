@@ -8,11 +8,11 @@
 //! - **Nobody writes it**, so it never gets a window. Drafts does not list it, and the Outbox only when it needs the user.
 //! - **Whoever asked for it is told** how it goes ([`OrderNews`]), by its number: the reading hub, for the card of the invitation.
 
-use my_mail_compose::{FailureReason, OutboxItem, Recipient, State, UndoWindow};
-use my_mail_ical::Method;
-use my_mail_meeting_mail::MeetingMail;
-use my_mail_model::{AccountId, ClaimedAddress, DisplayName, DraftId, Subject, Timestamp};
-use my_mail_store::{InvitationAnswer, NewMeetingOrder, NewMeetingReply, StoreError};
+use asya_mail_compose::{FailureReason, OutboxItem, Recipient, State, UndoWindow};
+use asya_mail_ical::Method;
+use asya_mail_meeting_mail::MeetingMail;
+use asya_mail_model::{AccountId, ClaimedAddress, DisplayName, DraftId, Subject, Timestamp};
+use asya_mail_store::{InvitationAnswer, NewMeetingOrder, NewMeetingReply, StoreError};
 use serde::{Deserialize, Serialize};
 use tokio::sync::{mpsc, oneshot};
 use tokio::time::Instant;
@@ -193,7 +193,7 @@ impl Order {
             to: self
                 .to
                 .iter()
-                .map(|person| my_mail_model::Mailbox {
+                .map(|person| asya_mail_model::Mailbox {
                     name: DisplayName::new(&person.name),
                     address: ClaimedAddress::new(&person.address),
                 })
@@ -249,11 +249,11 @@ pub(crate) fn order_of(
         reply,
     } = letter;
     let order = Order::of(&mail, kind, title)?;
-    let agreed = my_mail_store::Agreed {
+    let agreed = asya_mail_store::Agreed {
         version: 1,
         account,
         files: Vec::new(),
-        protection: my_mail_store::Protection::None,
+        protection: asya_mail_store::Protection::None,
     };
     Some(NewMeetingOrder {
         account,
@@ -329,11 +329,11 @@ pub(crate) enum MeetingTask {
     Queued,
     /// These went into the outbox together with a change of the calendar. The user's time to undo was over before that.
     Stored(Vec<DraftId>),
-    /// The user has my-mail tell the people the server may not have told: "Send it by mail". They can be taken back, all together, and
+    /// The user has Asya Mail tell the people the server may not have told: "Send it by mail". They can be taken back, all together, and
     /// then the user is asked again.
     Tell {
         letters: Vec<MeetingLetter>,
-        /// The questions that are answered by it ([`Store::queue_for_notices`](my_mail_store::Store::queue_for_notices)).
+        /// The questions that are answered by it ([`Store::queue_for_notices`](asya_mail_store::Store::queue_for_notices)).
         notices: Vec<i64>,
         /// As for an answer.
         agreed: Option<Marked>,
@@ -457,7 +457,7 @@ impl<M: Mailbox> Hub<M> {
     /// How something the user presses now waits in the outbox.
     async fn begins(&mut self, now: Timestamp) -> OutboxItem {
         self.prepare_to_withhold().await;
-        // While my-mail ends it is still taken, as the user pressed it, and nobody can take it back any more.
+        // While Asya Mail ends it is still taken, as the user pressed it, and nobody can take it back any more.
         let undo = if self.stop_at.is_some() {
             UndoWindow::Off
         } else {
@@ -698,7 +698,7 @@ impl<M: Mailbox> Hub<M> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_compose::ThreadHeaders;
+    use asya_mail_compose::ThreadHeaders;
 
     use super::*;
 

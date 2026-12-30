@@ -1,7 +1,7 @@
 import QtQml
 import QtQml.Models
 
-// A stand-in for the core's `Licences` (ARCHITECTURE §9.13) in the QML tests: my-mail's own licence, then
+// A stand-in for the core's `Licences` (ARCHITECTURE §9.13) in the QML tests: Asya Mail's own licence, then
 // those of everything it is made with.
 ListModel {
     id: model

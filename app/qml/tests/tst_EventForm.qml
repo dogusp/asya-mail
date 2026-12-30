@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtTest
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // The form of an event, its repeat panel and "When everybody can" (DESIGN §3.29, §3.44), over the stand-ins of the core.

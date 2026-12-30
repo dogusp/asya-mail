@@ -2,15 +2,15 @@
 //! object, and what a process can do without from its start. All of it is documented by Microsoft; Chromium locks
 //! its renderers in by the same means, and this follows its order (`docs/design/sandbox.md` there).
 //!
-//! my-mail does it from outside, when it makes the process:
+//! Asya Mail does it from outside, when it makes the process:
 //!
 //! 1. **The container** has no capability. So there is no network, not even to this computer, and nothing of the
 //!    user's: what doesn't name the container keeps it out. What Windows gives to all containers is refused as well
 //!    (a "less privileged" one), which leaves some of Windows' own files.
 //! 2. **The token** of the process is allowed nothing at all ([`Rights::None`]). No program could start with it, so the first
 //!    thread acts with a better one, inside the same container, until [`lock`] gives that up for good.
-//! 3. **The job** has limits on memory and processor time and room for one process, and ends with my-mail: Windows ends what
-//!    is in it when its last handle is closed, and only my-mail has one.
+//! 3. **The job** has limits on memory and processor time and room for one process, and ends with asya-mail: Windows ends what
+//!    is in it when its last handle is closed, and only Asya Mail has one.
 //! 4. No new executable memory, no calls into the part of the kernel that draws windows, no other process.
 //!
 //! Before a request is read the helper asks Windows whether all of that is so, and tries what must fail.
@@ -21,9 +21,9 @@
 //!   together, and no more rights than it.
 //! - **No short list of calls into the kernel.** All that don't draw are left, and each may have a fault. A forbidden one
 //!   fails; it doesn't end the helper, so [`Error::BrokeRules`](crate::Error::BrokeRules) is never said here.
-//! - **Processor time** counts only the program's own, not what Windows computes for it. my-mail counts both, once a
+//! - **Processor time** counts only the program's own, not what Windows computes for it. Asya Mail counts both, once a
 //!   second ([`watch`]), as long as it runs; after that there is no helper.
-//! - **A look into it.** Other programs of the same user can read its memory, as they can my-mail's.
+//! - **A look into it.** Other programs of the same user can read its memory, as they can Asya Mail's.
 //! - **Reports of crashes.** Windows is told to write none about helpers, by their name and for this user, and to leave the
 //!   heap out of any it writes all the same. What remains: if that name can't be entered, a report can hold the stacks and
 //!   the processor's state, and with them whatever lay there: parts of a key or a passphrase, or of a message. And an administrator can have Windows keep the
@@ -58,11 +58,11 @@ use crate::wire::Hello;
 use crate::{Died, Refusal, Step};
 use raw::{Container, Job, Rights, Running, With, Without};
 
-/// The size of a page on every processor my-mail runs on.
+/// The size of a page on every processor Asya Mail runs on.
 const PAGE: usize = 4096;
 /// What the channel holds in each direction, as pipes do on Linux.
 const PIPE: u32 = 64 * 1024;
-/// How often my-mail looks at a helper's processor time.
+/// How often Asya Mail looks at a helper's processor time.
 const LOOK: Duration = Duration::from_secs(1);
 /// How often it looks whether one has ended, once it waits for that.
 const WAIT: Duration = Duration::from_millis(2);
@@ -73,7 +73,7 @@ const MORE_THAN_READING: u32 =
 
 /// The name of the container. There is one for all helpers: without capabilities and with a token that is allowed nothing,
 /// they can't reach each other either.
-const CONTAINER: &str = "my-mail.helper";
+const CONTAINER: &str = "asya-mail.helper";
 const ABOUT: &str = "Asya Mail: reads encrypted mail and Outlook's files";
 
 /// What a process does without from its start: the bits of `PROCESS_CREATION_MITIGATION_POLICY`.
@@ -161,12 +161,12 @@ enum Way {
     From,
 }
 
-/// A pipe: my-mail's end, which does not block, and the helper's, which does.
+/// A pipe: Asya Mail's end, which does not block, and the helper's, which does.
 fn pipe(way: Way) -> io::Result<(NamedPipeServer, File)> {
     // Windows has pipes that don't block only with a name, and a name is seen by everybody. This one can't be known
     // beforehand, and there is room for one at the other end: whoever takes it leaves none for us, and nothing starts.
     let part = || RandomState::new().hash_one(std::process::id());
-    let name = format!(r"\\.\pipe\my-mail-{:016x}{:016x}", part(), part());
+    let name = format!(r"\\.\pipe\asya-mail-{:016x}{:016x}", part(), part());
     let ours = ServerOptions::new()
         .first_pipe_instance(true)
         .max_instances(1)
@@ -208,10 +208,10 @@ static GROUND: Mutex<Option<Ground>> = Mutex::new(None);
 /// A process whose rights are taken away. Dropped, it is ended.
 pub(crate) struct Child {
     process: Running,
-    /// my-mail's only lasting handle to it.
+    /// Asya Mail's only lasting handle to it.
     job: Arc<Job>,
     seconds: u32,
-    /// Whether my-mail ended it for its processor time.
+    /// Whether Asya Mail ended it for its processor time.
     is_used_up: Arc<AtomicBool>,
     watch: JoinHandle<()>,
 }
@@ -391,7 +391,7 @@ impl Drop for Child {
 
 pub(crate) fn begin() -> Result<Handles, Refusal> {
     raw::crash_quietly().map_err(at(Step::Memory))?;
-    // my-mail named the three handles that go into this process, so there is no other to be closed. The channel moves
+    // Asya Mail named the three handles that go into this process, so there is no other to be closed. The channel moves
     // away from the standard ones, so a library that prints something cannot disturb it.
     let own = |handle: io::Result<OwnedHandle>| handle.map(File::from).map_err(at(Step::Handles));
     let taken = Handles {
@@ -405,7 +405,7 @@ pub(crate) fn begin() -> Result<Handles, Refusal> {
     Ok(taken)
 }
 
-/// The channel is not needed here: what ends the helper with my-mail is the job.
+/// The channel is not needed here: what ends the helper with Asya Mail is the job.
 pub(crate) fn lock(hello: &Hello, _: &File) -> Result<Files, Refusal> {
     let me = raw::me().map_err(at(Step::Access))?;
     sure(

@@ -13,11 +13,11 @@ use std::net::{IpAddr, SocketAddr};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 
+use asya_mail_model::is_public_address;
+use asya_mail_net::Host;
 use hickory_resolver::TokioResolver;
 use hickory_resolver::config::{ResolveHosts, ResolverOpts};
 use hickory_resolver::proto::rr::{Name, RData, RecordType};
-use my_mail_model::is_public_address;
-use my_mail_net::Host;
 use reqwest::dns::{Addrs, Name as WebName, Resolve, Resolving};
 use tracing::instrument::WithSubscriber as _;
 use tracing::subscriber::NoSubscriber;
@@ -104,7 +104,7 @@ impl Net {
             return Dns(Dns::at(test.dns));
         }
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::no_system_dns();
+        asya_mail_auth::guard::no_system_dns();
         // It reads a file, or asks the system.
         let resolver = tokio::task::spawn_blocking(|| {
             tracing::subscriber::with_default(NoSubscriber::default(), || {
@@ -140,7 +140,7 @@ impl Net {
                 .collect());
         }
         #[cfg(feature = "test-endpoints")]
-        my_mail_auth::guard::local_name(host.as_str())?;
+        asya_mail_auth::guard::local_name(host.as_str())?;
         let found = tokio::net::lookup_host((host.as_str(), 0)).await?;
         Ok(found.map(|address| address.ip()).collect())
     }

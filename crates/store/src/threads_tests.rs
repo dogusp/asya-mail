@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use my_mail_model::{AccountId, DeltaCursor, FolderRole, RemoteMessage, Subject, Timestamp};
+use asya_mail_model::{AccountId, DeltaCursor, FolderRole, RemoteMessage, Subject, Timestamp};
 use proptest::prelude::*;
 use rusqlite::Connection;
 
@@ -131,7 +131,11 @@ fn an_answer_is_in_the_conversation_of_what_it_answers() {
     // It only names the last one, and calls itself something else.
     bench.comes(&mail("c", &["b"], "Lunch"));
     bench.comes(&mail("d", &[], "Plans"));
-    assert!(bench.of("a").is_some_and(|one| one.starts_with("my-mail:")));
+    assert!(
+        bench
+            .of("a")
+            .is_some_and(|one| one.starts_with("asya-mail:"))
+    );
     assert_eq!(bench.of("a"), bench.of("b"));
     assert_eq!(bench.of("a"), bench.of("c"));
     // The same subject alone means nothing.
@@ -351,7 +355,7 @@ fn a_conversation_stays_when_a_message_is_written_again() {
         bench.inbox,
         vec![MessageChange::Update {
             server_id: message.server_id,
-            patch: my_mail_model::MessagePatch {
+            patch: asya_mail_model::MessagePatch {
                 read: Some(true),
                 ..Default::default()
             },
@@ -400,7 +404,7 @@ fn the_index_of_conversations_is_used() {
         lines.collect::<Result<Vec<_>, _>>().unwrap().join("; ")
     };
     let of = format!(
-        "SELECT 1 FROM messages WHERE account_id = 'a' AND conversation_id = 'my-mail:1' AND {MADE_HERE}"
+        "SELECT 1 FROM messages WHERE account_id = 'a' AND conversation_id = 'asya-mail:1' AND {MADE_HERE}"
     );
     assert!(plan(&of).contains("messages_by_talk"), "{}", plan(&of));
 }

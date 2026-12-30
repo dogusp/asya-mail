@@ -13,8 +13,8 @@
 <style>@scope (html){:scope{display:none}}</style><p>x
 <style>@layer x{p{color:red}}@container (width>0){p{color:red}}@property --x{syntax:'*'}</style>
 <style>@namespace x url(https://example.com);x|p{color:red}</style>
-<style>html,body,:root,*,my-mail-body,:scope,:host{display:none!important}</style><p>x
-<style>.my-mail-x,#my-mail-y{color:red}</style>
+<style>html,body,:root,*,asya-mail-body,:scope,:host{display:none!important}</style><p>x
+<style>.asya-mail-x,#asya-mail-y{color:red}</style>
 <style>p{&:hover{color:red}color:blue;b{color:red}}</style>
 <style>input[value^="a"]{background:url(cid:a)}</style>
 <style type="text/x">p{color:red}</style><style type=TEXT/CSS media=screen>p{color:red}</style>

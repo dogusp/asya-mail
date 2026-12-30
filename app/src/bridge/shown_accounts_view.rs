@@ -1,7 +1,7 @@
 //! What the strip of accounts at the far left shows (DESIGN §3.49): all accounts, then each one with its letter and what is unread in its
 //! Inbox. Plain Rust, tested without Qt.
 
-use my_mail_core::AccountId;
+use asya_mail_core::AccountId;
 
 use super::mail_data::MailData;
 
@@ -113,12 +113,12 @@ pub(crate) fn position(rows: &[Row], from: i32, to: i32) -> Option<(AccountId, u
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountKind, Activity, Event, FolderRole, SyncStatus};
+    use asya_mail_core::{AccountKind, Activity, Event, FolderRole, SyncStatus};
 
     use super::super::mail_data::tests::{account, activity, favourites, folder, sync, tree};
     use super::*;
 
-    fn unread(data: &mut MailData, account: &my_mail_core::AccountSummary, id: i64, unread: u32) {
+    fn unread(data: &mut MailData, account: &asya_mail_core::AccountSummary, id: i64, unread: u32) {
         data.apply(&tree(
             account,
             vec![folder(id, "Inbox", FolderRole::Inbox, unread)],

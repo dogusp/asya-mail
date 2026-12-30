@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The picture of somebody in the contacts (DESIGN §3.37): their initials, or the people's sign for a group. A picture that is
 // kept in a contact is never shown.

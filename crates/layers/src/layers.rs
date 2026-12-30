@@ -1,10 +1,10 @@
 //! What came of the layers of a message, and what follows from it.
 
-use my_mail_mime::{MessageView, Scheme};
-use my_mail_seal::facts::{PgpSignature, SmimeSignature};
-use my_mail_seal::pgp::Fingerprint;
-use my_mail_seal::verdict::{Known, PgpAnswers, Record, Sender, Verdict, pgp};
-use my_mail_trust::{Certified, Headers, Judge};
+use asya_mail_mime::{MessageView, Scheme};
+use asya_mail_seal::facts::{PgpSignature, SmimeSignature};
+use asya_mail_seal::pgp::Fingerprint;
+use asya_mail_seal::verdict::{Known, PgpAnswers, Record, Sender, Verdict, pgp};
+use asya_mail_trust::{Certified, Headers, Judge};
 
 use crate::{Own, Source};
 
@@ -43,7 +43,7 @@ pub enum Signed {
     },
     /// Of OpenPGP.
     Pgp(PgpSignature),
-    /// Made in a way my-mail does not know.
+    /// Made in a way Asya Mail does not know.
     Unknown,
 }
 
@@ -95,7 +95,7 @@ pub enum Closed {
     /// It was made in the way only GnuPG has, which never became a standard. It opens there.
     #[error("the message was made in a way only GnuPG reads")]
     OnlyGnuPg,
-    /// It was made in a way my-mail does not read.
+    /// It was made in a way Asya Mail does not read.
     #[error("the message was made in a way Asya Mail does not read")]
     Unsupported,
     /// It is larger than what is opened.
@@ -191,8 +191,8 @@ impl Layers {
     /// The same with the certificates judged once more, by who is trusted and what is kept now. Nothing is opened for it.
     ///
     /// # Errors
-    /// Any [`Error`](my_mail_seal::Error) of the helper.
-    pub async fn judged_again(&self, judge: &Judge<'_>) -> Result<Self, my_mail_seal::Error> {
+    /// Any [`Error`](asya_mail_seal::Error) of the helper.
+    pub async fn judged_again(&self, judge: &Judge<'_>) -> Result<Self, asya_mail_seal::Error> {
         let mut layers = self.clone();
         for signature in &mut layers.signatures {
             if let Signed::Smime { certified, .. } = signature {

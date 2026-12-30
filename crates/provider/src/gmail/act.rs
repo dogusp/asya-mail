@@ -5,18 +5,18 @@
 //! - **Each request sets a state**, and may be sent again.
 //! - **A refusal is of one change of one message.** When Gmail refuses several at once, each is sent by itself.
 //! - **A move takes the message out of where it was.** The labels of the user stay.
-//! - **Nothing is deleted for good**: that needs a wider permission than my-mail has.
+//! - **Nothing is deleted for good**: that needs a wider permission than Asya Mail has.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
-use my_mail_gmail::{
+use asya_mail_gmail::{
     ErrorKind, GmailError, LabelChange, LabelEdit, LabelId, Marked, MessageId, SystemLabel,
 };
-use my_mail_model::{
+use asya_mail_model::{
     CategoryColour, CategoryName, FailureReason, FlagStatus, Place, Places, ServerId, Whereabouts,
 };
-use my_mail_store::{
+use asya_mail_store::{
     Answer, CategoryResult, CategoryTask, CategoryWork, DeletionResult, DeletionWork, MessageWork,
     Send, SenderResult, Sent,
 };
@@ -779,7 +779,7 @@ pub(crate) const fn change_sender() -> SenderResult {
     SenderResult::Refused(FailureReason::NotAllowed, None)
 }
 
-fn is(message: &my_mail_gmail::Message, labels: &Labels) -> Told {
+fn is(message: &asya_mail_gmail::Message, labels: &Labels) -> Told {
     let Some(placed) = map::placed(message, labels) else {
         return Told::Nothing;
     };

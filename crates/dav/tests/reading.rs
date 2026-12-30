@@ -7,12 +7,12 @@ mod common;
 use std::collections::BTreeMap;
 use std::time::Duration;
 
-use common::{Account, account, calendars, summary, text};
-use my_mail_dav::fake::{Fault, Manner};
-use my_mail_dav::{
+use asya_mail_dav::fake::{Fault, Manner};
+use asya_mail_dav::{
     BadAnswer, Changes, DavError, Fetched, Following, Href, Kind, Known, Mark, Network, Problem,
 };
-use my_mail_ical::{Calendar, Contact};
+use asya_mail_ical::{Calendar, Contact};
+use common::{Account, account, calendars, summary, text};
 
 /// What a program keeps between the rounds.
 #[derive(Default)]

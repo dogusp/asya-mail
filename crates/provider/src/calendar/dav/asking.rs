@@ -1,8 +1,8 @@
 //! What is asked of a server by itself: one file, and others' busy times.
 
-use my_mail_dav::{BadAnswer, Collection, DavError, Entry, Href, Item};
-use my_mail_ical::{Address, Calendar};
-use my_mail_model::{EmailAddress, EventNews, NewItemKey, RemoteId, ShowAs, Timestamp};
+use asya_mail_dav::{BadAnswer, Collection, DavError, Entry, Href, Item};
+use asya_mail_ical::{Address, Calendar};
+use asya_mail_model::{EmailAddress, EventNews, NewItemKey, RemoteId, ShowAs, Timestamp};
 
 use super::{CalDav, read_file};
 use crate::calendar::busy::BusyTime;
@@ -97,7 +97,7 @@ impl CalDav {
         people: &[EmailAddress],
         span: Span,
     ) -> Result<Vec<Option<Vec<BusyTime>>>, CalendarError> {
-        use my_mail_ical::Busy;
+        use asya_mail_ical::Busy;
         let homes = self.homes().await?;
         if !homes.abilities().free_busy {
             return Ok(vec![None; people.len()]);

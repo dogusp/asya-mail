@@ -4,14 +4,14 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
-use my_mail_auth::AccessToken;
-use my_mail_graph::{AccessTokens, GraphConfig, TokenProblem, TokenUnavailable};
-use my_mail_model::{
+use asya_mail_auth::AccessToken;
+use asya_mail_graph::{AccessTokens, GraphConfig, TokenProblem, TokenUnavailable};
+use asya_mail_model::{
     AccountId, AppRegistration, Classification, ConversationKey, DisplayName, FolderId, FolderRole,
     Grouping, IdentityKey, ListFilter, ListScope, ListView, NewAccount, SortBy,
 };
-use my_mail_store::{ConversationWindow, MAX_WINDOW, PaneRow, Store, Window, WindowStart};
-use my_mail_sync::{Activity, Backoff, Connectivity, SyncConfig};
+use asya_mail_store::{ConversationWindow, MAX_WINDOW, PaneRow, Store, Window, WindowStart};
+use asya_mail_sync::{Activity, Backoff, Connectivity, SyncConfig};
 use serde_json::json;
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio::task::JoinHandle;
@@ -41,7 +41,7 @@ struct Tokens {
     source: Arc<FakeTokens>,
     refused: Arc<std::sync::Mutex<Vec<Option<String>>>>,
     /// A server of its own for the calendars; otherwise they are where the mail is.
-    calendars: Option<my_mail_dav::Dav>,
+    calendars: Option<asya_mail_dav::Dav>,
     /// Another speaks for the account now.
     is_over: bool,
 }
@@ -75,7 +75,7 @@ impl Mailbox for Tokens {
 
     fn calendars_at(
         &self,
-        _: Option<&my_mail_model::DavServer>,
+        _: Option<&asya_mail_model::DavServer>,
     ) -> impl Future<Output = Result<CalendarsAt, NoCalendars>> + Send {
         let own = self.calendars.clone();
         std::future::ready(Ok(own.map_or(CalendarsAt::Microsoft, |client| {
@@ -291,7 +291,7 @@ impl Bench {
         }
     }
 
-    /// my-mail ends, and starts again over the same data.
+    /// Asya Mail ends, and starts again over the same data.
     async fn starts_again(&mut self) {
         let (reply, done) = oneshot::channel();
         self.inputs.send(Input::Shutdown(reply)).unwrap();
@@ -336,7 +336,7 @@ async fn account(store: &Store, n: u8) -> AccountId {
             },
             "me@example.com".parse().unwrap(),
             DisplayName::new("Test Person"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         ))
         .await
         .unwrap()
@@ -1528,12 +1528,12 @@ async fn what_the_writing_hub_hides_leaves_the_open_list_at_once() {
     let list = bench.open_list(folder_view(drafts));
     let ids = bench.ids(list).await;
     assert_eq!(ids.len(), 2);
-    let draft = my_mail_store::NewDraft {
+    let draft = asya_mail_store::NewDraft {
         account,
         key: "k".to_owned(),
         fields: "{}".to_owned(),
         body: String::new(),
-        server: Some(my_mail_store::ServerCopy {
+        server: Some(asya_mail_store::ServerCopy {
             id: ids[0].parse().unwrap(),
             seen_at: None,
             seen: None,

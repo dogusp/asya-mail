@@ -1,4 +1,4 @@
-//! Rules for new mail, in the one form my-mail has for them: as they stand in the editor, wherever they run.
+//! Rules for new mail, in the one form Asya Mail has for them: as they stand in the editor, wherever they run.
 //!
 //! What names a folder is a parameter ([`Rule`]): a server's id where a provider is spoken to, [`RuleFolder`] where a rule is kept and
 //! shown. There is **no action that sends mail on or deletes it for good**, so no such rule can be made here.
@@ -203,7 +203,7 @@ pub enum RuleLock {
     Forwards,
     /// It deletes mail for good.
     DeletesForGood,
-    /// It has parts my-mail has no words for.
+    /// It has parts Asya Mail has no words for.
     Unknown,
 }
 
@@ -389,7 +389,7 @@ pub fn rule_address_read(text: &str) -> String {
 /// so nothing that goes over both is ever found ("Green Line <green@example.com>"), nor are two addresses, nor a pattern.
 fn is_in_somebody(word: &str) -> bool {
     let word = rule_text(word);
-    // Exchange's own address stands in no message as my-mail gets it.
+    // Exchange's own address stands in no message as Asya Mail gets it.
     if word.contains(['<', '>', '*']) || word.starts_with("/o=") {
         return false;
     }

@@ -1,6 +1,6 @@
 //! A large file, sound and with a broken tree, and messages built to take long.
 //!
-//! `cargo bench -p my-mail-pst --bench large`, on Linux: it reads the memory from `/proc`. The file has 2 GB, or as
+//! `cargo bench -p asya-mail-pst --bench large`, on Linux: it reads the memory from `/proc`. The file has 2 GB, or as
 //! many as `PST_GB` says, and 100,000 messages, or `PST_MESSAGES`. It is made in the build folder and deleted at the
 //! end. Each measurement runs in a process of its own, so that the memory is that of the reader alone.
 
@@ -18,8 +18,8 @@ use std::path::Path;
 use std::process::Command;
 use std::time::Instant;
 
+use asya_mail_pst::{MessageId, Options, Output, Patch, Pst};
 use maker::{Attachment, Coding, Folder, Layout, Message, Val, What, props, text};
-use my_mail_pst::{MessageId, Options, Output, Patch, Pst};
 use support::{mail, recipient};
 
 /// The most memory the process has had, in MB.
@@ -114,7 +114,7 @@ fn read(path: &Path) -> Result<(), Box<dyn Error>> {
         while let Some(entry) = support::next(&mut pst, folder, ids.last().copied())? {
             ids.push(entry.id);
         }
-        Ok::<_, my_mail_pst::PstError>(())
+        Ok::<_, asya_mail_pst::PstError>(())
     })?;
     let mut count = Count::default();
     let mut lost = 0;
@@ -122,7 +122,7 @@ fn read(path: &Path) -> Result<(), Box<dyn Error>> {
         for id in &ids {
             lost += pst.write_message(*id, &mut count)?.losses.len();
         }
-        Ok::<_, my_mail_pst::MessageError>(())
+        Ok::<_, asya_mail_pst::MessageError>(())
     })?;
     writeln!(
         io::stdout(),

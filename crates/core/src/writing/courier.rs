@@ -7,8 +7,8 @@
 
 use std::future::Future;
 
-use my_mail_graph::{AttachmentUpload, MessageId};
-use my_mail_store::{DraftFile, DraftRow, Protection};
+use asya_mail_graph::{AttachmentUpload, MessageId};
+use asya_mail_store::{DraftFile, DraftRow, Protection};
 
 use super::record::graph_id;
 use super::server_draft::{self, Cleared, Contents, End, Found, Leave};
@@ -68,7 +68,7 @@ pub(super) enum Errand<M> {
     /// It is looked whether what goes out is what is here.
     Check,
     /// It goes out, just as it was compared.
-    Send(Box<Cleared<M>>, my_mail_compose::AttemptId),
+    Send(Box<Cleared<M>>, asya_mail_compose::AttemptId),
     /// It is looked whether it went out.
     Look,
     /// The server's copy is thrown away, and then the draft. `is_last`: one that was asked for and is still not there is
@@ -127,7 +127,7 @@ impl<M: Mailbox> Courier<M> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::SafeFileName;
+    use asya_mail_model::SafeFileName;
 
     use super::*;
 

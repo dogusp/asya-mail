@@ -2,7 +2,7 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use my_mail_imap::ImapError;
+use asya_mail_imap::ImapError;
 
 use super::*;
 

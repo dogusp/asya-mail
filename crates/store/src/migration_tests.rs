@@ -116,7 +116,7 @@ fn more(version: usize) -> String {
 }
 
 fn path() -> &'static Path {
-    Path::new("/data/my-mail/mail.db")
+    Path::new("/data/asya-mail/mail.db")
 }
 
 /// Writes the mailbox as version `version` had it.
@@ -695,7 +695,7 @@ fn cut_off_after_every_statement(before: usize) {
 }
 
 #[test]
-fn an_older_my_mail_refuses_the_database_and_leaves_it_alone() {
+fn an_older_asya_mail_refuses_the_database_and_leaves_it_alone() {
     let root = tempfile::tempdir().unwrap();
     let source = directory(root.path(), BEFORE);
     drop(database::open(&source, MIGRATIONS).unwrap());
@@ -713,7 +713,7 @@ fn an_older_my_mail_refuses_the_database_and_leaves_it_alone() {
 
 /// Set in the child: the directory of the database it opens.
 #[cfg(unix)]
-const CHILD: &str = "MY_MAIL_STORE_MIGRATION_CHILD";
+const CHILD: &str = "ASYA_MAIL_STORE_MIGRATION_CHILD";
 #[cfg(unix)]
 const REFUSED: i32 = 7;
 /// What the child says first. Without it the program never ran, and its end says nothing about the store: a shell and the

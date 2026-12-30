@@ -1,5 +1,5 @@
-//! A mail that was to be sent when my-mail ended, before it was known whether it goes encrypted. It is a draft again (`guard.rs`), and
-//! the user hears of it at the next start: whoever pressed Send and closed my-mail believes that it is out.
+//! A mail that was to be sent when Asya Mail ended, before it was known whether it goes encrypted. It is a draft again (`guard.rs`), and
+//! the user hears of it at the next start: whoever pressed Send and closed Asya Mail believes that it is out.
 //!
 //! It is written down of the draft (`drafts.held_back`), said once, and forgotten when it was said or the draft goes out. It is not
 //! said before somebody shows it (`listening.rs`). A toast takes the place of the one before it, so with several of them one is said at
@@ -11,7 +11,7 @@ use super::view::{ComposeId, Notice, WritingEvent};
 use crate::mail::Mailbox;
 
 impl<M: Mailbox> Hub<M> {
-    /// my-mail ends, and nobody knows how the mail in this window was to go.
+    /// Asya Mail ends, and nobody knows how the mail in this window was to go.
     pub(super) async fn hold_back(&mut self, compose: ComposeId) {
         tracing::warn!("a mail is a draft again: it was not known how it is to go");
         let Some(id) = self.windows.get(&compose).and_then(|window| window.id) else {
@@ -23,7 +23,7 @@ impl<M: Mailbox> Hub<M> {
         }
     }
 
-    /// Says of one mail that it wasn't sent when my-mail ended, once the interface is there and the drafts are read.
+    /// Says of one mail that it wasn't sent when Asya Mail ended, once the interface is there and the drafts are read.
     pub(super) async fn say_held_back(&mut self) {
         if !self.listening.may_tell_held_back() || self.stop_at.is_some() {
             return;

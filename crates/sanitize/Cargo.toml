@@ -1,6 +1,6 @@
 [package]
-name = "my-mail-sanitize"
-description = "my-mail's HTML sanitiser for message bodies: an allow-list, CSS reduced to presentation, and the remote-content policy."
+name = "asya-mail-sanitize"
+description = "asya-mail's HTML sanitiser for message bodies: an allow-list, CSS reduced to presentation, and the remote-content policy."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,7 +10,7 @@ publish.workspace = true
 
 [dependencies]
 # Which characters are invisible, for the text of links, and which addresses are public.
-my-mail-model.workspace = true
+asya-mail-model.workspace = true
 # The last line of defence: our own pass writes allow-listed HTML, and ammonia parses and cleans
 # it again with the same allow-list before anything is returned (ARCHITECTURE §7).
 ammonia = "4.2.7"
@@ -42,7 +42,7 @@ workspace = true
 proptest.workspace = true
 
 # A typical newsletter, a long reply thread and the hostile shapes, timed
-# (`cargo bench -p my-mail-sanitize --bench sanitize`): timed with the standard library, so it
+# (`cargo bench -p asya-mail-sanitize --bench sanitize`): timed with the standard library, so it
 # needs no benchmark framework.
 [[bench]]
 name = "sanitize"

@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::thread;
 
-use my_mail_model::{
+use asya_mail_model::{
     Account, AccountId, CategoryColour, CategoryName, ConversationKey, DisplayName, EmailAddress,
     Folder, FolderId, ListScope, ListView, MailAction, MessageId, MessageSummary, NewAccount,
     ServerId, StepId, Timestamp,
@@ -51,7 +51,7 @@ pub(crate) const QUEUE_LENGTH: usize = 64;
 pub const PURGE_CHUNK: usize = 5000;
 
 /// The name of the store's thread, as debuggers and `top -H` show it.
-const THREAD_NAME: &str = "my-mail-store";
+const THREAD_NAME: &str = "asya-mail-store";
 
 /// The open database, as the store's thread holds it.
 pub(crate) struct Database {
@@ -69,7 +69,7 @@ pub(crate) enum Message {
     Close(oneshot::Sender<Result<(), StoreError>>),
 }
 
-/// my-mail's local database.
+/// Asya Mail's local database.
 ///
 /// Open it with [`Store::open`] (or [`Store::open_default`] for the user's data directory).
 /// A `Store` is a cheap handle: clones share the one database and its thread, and every method
@@ -102,8 +102,8 @@ impl Store {
     /// - [`StoreError::ReadOnly`] or [`StoreError::DiskFull`] when the directory or the file
     ///   cannot be created or written;
     /// - [`StoreError::Corrupt`] when the file is not an SQLite database or is damaged,
-    ///   [`StoreError::NotMyMail`] when it is another program's, [`StoreError::TooNew`] when a
-    ///   newer my-mail wrote it; in all three cases nothing in the file was changed;
+    ///   [`StoreError::NotAsyaMail`] when it is another program's, [`StoreError::TooNew`] when a
+    ///   newer Asya Mail wrote it; in all three cases nothing in the file was changed;
     /// - [`StoreError::Busy`] when another process holds the database locked too long;
     /// - [`StoreError::Io`] and [`StoreError::Sqlite`] for any other failure, and
     ///   [`StoreError::Thread`] when the store's thread cannot be started.
@@ -111,7 +111,7 @@ impl Store {
         Self::open_with(directory.into(), schema::MIGRATIONS).await
     }
 
-    /// Opens the database in my-mail's data directory, `$XDG_DATA_HOME/my-mail`
+    /// Opens the database in Asya Mail's data directory, `$XDG_DATA_HOME/asya-mail`
     /// ([`default_data_directory`](crate::default_data_directory)).
     ///
     /// # Errors
@@ -140,8 +140,8 @@ impl Store {
         let path: Arc<Path> = Arc::from(data.given_database());
         Ok(Self {
             sender,
-            reader: Arc::new(Reader::new(data.clone(), "my-mail-search")),
-            views: Arc::new(Reader::new(data.clone(), "my-mail-views")),
+            reader: Arc::new(Reader::new(data.clone(), "asya-mail-search")),
+            views: Arc::new(Reader::new(data.clone(), "asya-mail-views")),
             path,
             contents: Arc::new(Contents::new(data.clone())),
             data,
@@ -212,7 +212,7 @@ impl Store {
     /// # Errors
     ///
     /// [`StoreError::AlreadyAdded`], with the id of the account already there, when an account
-    /// with the same [`IdentityKey`](my_mail_model::IdentityKey) exists; nothing is changed.
+    /// with the same [`IdentityKey`](asya_mail_model::IdentityKey) exists; nothing is changed.
     /// [`StoreError::DiskFull`] and [`StoreError::ReadOnly`] when it cannot be written, and the
     /// errors of [`Store::accounts`].
     pub async fn add_account(&self, new: NewAccount) -> Result<Account, StoreError> {
@@ -227,7 +227,7 @@ impl Store {
     /// only when [`Store::set_removal_pending`] takes the mark away.
     ///
     /// This is how the core adds an account whose refresh token is not in the keyring yet: the
-    /// row comes first, the keyring entry second, the confirmation last. If my-mail stops anywhere
+    /// row comes first, the keyring entry second, the confirmation last. If Asya Mail stops anywhere
     /// in between, the next start finds a pending removal and finishes it, so neither a row
     /// without its sign-in nor a keyring entry without its account is left behind.
     ///
@@ -275,7 +275,7 @@ impl Store {
     /// (`false`, the user's Undo), and returns the account.
     ///
     /// A pending removal is how a removal survives a crash: the account keeps its row and its
-    /// place, [`Account::removal_pending`](my_mail_model::Account::removal_pending) tells the core
+    /// place, [`Account::removal_pending`](asya_mail_model::Account::removal_pending) tells the core
     /// to hide it, and the core finishes the removal (keyring entry, then
     /// [`Store::remove_account`]) when the undo window ends, at quit, or at the next start.
     ///
@@ -313,11 +313,11 @@ impl Store {
     /// Removes the account `id` with everything the database keeps for it (folders, messages,
     /// sync state), and returns it as it was, so the caller can remove what is kept outside the
     /// database for it (its refresh token, filed in the keyring under its
-    /// [`IdentityKey`](my_mail_model::IdentityKey)). The accounts after it move up one place.
+    /// [`IdentityKey`](asya_mail_model::IdentityKey)). The accounts after it move up one place.
     ///
     /// The mail of an account whose removal is pending (hidden, as the core removes accounts) is
     /// deleted first in short transactions of [`PURGE_CHUNK`] messages, so a large mailbox does
-    /// not hold the store, and the other accounts' lists, for seconds. If my-mail stops in
+    /// not hold the store, and the other accounts' lists, for seconds. If Asya Mail stops in
     /// between, the account is still pending and its removal is finished at the next start.
     ///
     /// # Errors
@@ -366,7 +366,7 @@ impl Store {
     }
 
     /// Every folder of the account `account`, in the order they were first synced; the folder
-    /// pane's order is [`folder_tree`](my_mail_model::folder_tree)'s. An unknown account has
+    /// pane's order is [`folder_tree`](asya_mail_model::folder_tree)'s. An unknown account has
     /// none.
     ///
     /// # Errors
@@ -972,7 +972,7 @@ impl Store {
         .await
     }
 
-    /// The folder for snoozed messages of `account`, where it is ours: my-mail made it, or put messages into it that sleep. The user can have a folder
+    /// The folder for snoozed messages of `account`, where it is ours: Asya Mail made it, or put messages into it that sleep. The user can have a folder
     /// of that name, which is theirs. `None` before the server has it.
     ///
     /// # Errors
@@ -1384,7 +1384,7 @@ fn close(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{AppRegistration, IdentityKey, ObjectId, TenantId};
+    use asya_mail_model::{AppRegistration, IdentityKey, ObjectId, TenantId};
 
     use super::*;
 
@@ -1398,7 +1398,7 @@ mod tests {
             },
             format!("user{object}@example.com").parse().unwrap(),
             DisplayName::new("User"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         )
     }
 
@@ -1468,17 +1468,17 @@ mod tests {
         durable!(
             store.put_answer(answer),
             store.keep_replies(account, crate::KeptReplies::default()),
-            store.set_draft_answer(my_mail_model::DraftId::from_raw(1).unwrap(), None),
+            store.set_draft_answer(asya_mail_model::DraftId::from_raw(1).unwrap(), None),
         );
         // Who an account is, and what it was allowed: nobody else could say it again, and the keyring goes by it.
-        let mail = crate::providers::tests::some_servers("me", my_mail_model::Origin::Typed);
-        let dav = my_mail_model::DavServers::default();
+        let mail = crate::providers::tests::some_servers("me", asya_mail_model::Origin::Typed);
+        let dav = asya_mail_model::DavServers::default();
         durable!(
             store.set_servers(account, mail, dav.clone(), false),
             store.set_dav_servers(account, dav, false),
-            store.set_capabilities(account, my_mail_model::Capabilities::MICROSOFT),
-            store.set_permissions(account, my_mail_model::Permissions::default()),
-            store.set_confirmed_folders(account, my_mail_model::ConfirmedFolders::default()),
+            store.set_capabilities(account, asya_mail_model::Capabilities::MICROSOFT),
+            store.set_permissions(account, asya_mail_model::Permissions::default()),
+            store.set_confirmed_folders(account, asya_mail_model::ConfirmedFolders::default()),
         );
         // What the server said can be asked for again.
         store.waiting_steps().await.unwrap();

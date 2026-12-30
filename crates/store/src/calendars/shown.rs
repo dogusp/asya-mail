@@ -14,7 +14,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, CalendarRecord, Day, EventKind, EventRecord, EventTime, EventWish, EventWork,
     OccurrenceKey, OccurrenceTime, Reminder, RepeatEnd, Repeats, StoredEvent, Timestamp,
     WaitingWork,
@@ -262,7 +262,7 @@ pub(super) fn root(
             ) => plain(EventRecord {
                 is_own: false,
                 answer: answer.as_ref().map(|reply| reply.answer),
-                changeable: my_mail_model::Changeable::OwnPart,
+                changeable: asya_mail_model::Changeable::OwnPart,
                 ..EventRecord::of_draft(id, draft, usual)
             }),
             (EventWork::Cut { seen, wish, .. }, Some(from)) => {
@@ -308,7 +308,7 @@ pub(super) fn root(
 fn later_part(
     series: &Root,
     key: OccurrenceKey,
-    id: my_mail_model::RemoteId,
+    id: asya_mail_model::RemoteId,
     wish: &EventWish,
     calendar: &CalendarRow,
 ) -> Root {
@@ -347,7 +347,7 @@ fn comes_along(
     calendar: &CalendarRow,
     from: (&EventRow, &Root),
     cut: (OccurrenceKey, i64),
-    to: &my_mail_model::RemoteId,
+    to: &asya_mail_model::RemoteId,
     wish: &EventWish,
 ) -> Result<Along, StoreError> {
     let ((row, series), (first, upto)) = (from, cut);
@@ -774,7 +774,7 @@ pub(super) enum Base {
     /// The server has it.
     Stored(i64),
     /// It is new.
-    New(EventTime, Option<my_mail_model::RepeatRule>),
+    New(EventTime, Option<asya_mail_model::RepeatRule>),
 }
 
 /// How a series that waits comes about: from what, and by which changes. `None` when nothing is known of it.

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The filter chips (DESIGN §3.1): 26 tall pills, 12/500 `muted` in a 1 px `border`; the current
 // one has the `selection` fill, `text` and a 1 px `accent` outline. Exactly one is current, so

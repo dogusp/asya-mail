@@ -1,5 +1,5 @@
 //! The news of a mailbox that is followed as a whole, with **one cursor for all of it** (`mailbox_sync`), as Gmail's history is
-//! ([`SyncScope::Mailbox`](my_mail_model::SyncScope::Mailbox)). The others have a cursor for each folder (`messages.rs`).
+//! ([`SyncScope::Mailbox`](asya_mail_model::SyncScope::Mailbox)). The others have a cursor for each folder (`messages.rs`).
 //!
 //! **A full pass deletes nothing by itself.** It reads lists while mail moves between them, so a message it did not name proves nothing.
 //! It is only *in doubt*: it stays, and the server is asked about it ([`Work::Ask`](crate::Work::Ask)), as about any message whose
@@ -13,7 +13,7 @@
 use std::collections::{BTreeSet, HashMap};
 use std::path::Path;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, DeltaCursor, Folder, FolderId, InternetId, Marks, MessageId, MessagePatch, Place,
     Places, RemoteMessage, ServerId, Timestamp, Whereabouts,
 };

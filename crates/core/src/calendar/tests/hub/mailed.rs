@@ -1,12 +1,12 @@
-//! Guests whose calendar server tells nobody get a mail from my-mail, each one, and nobody is told twice unless the user says so.
+//! Guests whose calendar server tells nobody get a mail from Asya Mail, each one, and nobody is told twice unless the user says so.
 
-use my_mail_compose::{OutboxItem, UndoWindow};
-use my_mail_model::{
+use asya_mail_compose::{OutboxItem, UndoWindow};
+use asya_mail_model::{
     AttendeeKind, CutSince, DraftId, EmailAddress, EventCall, EventId, EventSeen, EventTime,
     EventWish, EventWork, Invitee, Kept, OccurrenceKey, Reply, SinceCut, Telling, Timestamp, Told,
 };
-use my_mail_store::{InvitationAnswer, ItemCall};
-use my_mail_sync::Afterwards;
+use asya_mail_store::{InvitationAnswer, ItemCall};
+use asya_mail_sync::Afterwards;
 
 use super::acting::{Answer, between, daily, delete, key, later, meeting, moved, only, titled};
 use super::details::{invitation, yes};
@@ -281,8 +281,8 @@ async fn a_new_meeting_invites_and_one_without_guests_writes_to_nobody() {
     for (people, wanted) in [(Vec::new(), 0), (vec![person("mara@example.org")], 1)] {
         let act = Act::Make {
             calendar,
-            draft: Box::new(my_mail_model::EventDraft {
-                time: my_mail_model::EventTime::AllDay {
+            draft: Box::new(asya_mail_model::EventDraft {
+                time: asya_mail_model::EventTime::AllDay {
                     first: tuesday(),
                     until: tuesday().plus(1),
                 },
@@ -343,7 +343,7 @@ async fn who_has_no_mail_address_is_left_to_say_and_the_others_hear_of_it() {
     bench.after(<[_]>::is_empty).await;
     assert_eq!(
         bench.store.item_notices().await.unwrap(),
-        [] as [my_mail_store::ItemNotice; 0]
+        [] as [asya_mail_store::ItemNotice; 0]
     );
     // Nothing is left, and nothing is said.
     bench.send(CalendarCommand::TellAfter);
@@ -396,7 +396,7 @@ async fn whom_the_server_did_not_reach_is_counted_once() {
 #[tokio::test]
 async fn whoever_chose_to_tell_nobody_tells_nobody() {
     let (_fake, mut bench, key) = with(meeting(), "review").await;
-    let nobody = Some(my_mail_model::TellingChoice::Nobody);
+    let nobody = Some(asya_mail_model::TellingChoice::Nobody);
     let kept = bench.store.set_telling_choice(bench.account(0), nobody);
     kept.await.unwrap();
     bench.does(&later(key), Agreed::default()).await;
@@ -497,7 +497,7 @@ async fn an_answer_goes_to_whoever_holds_the_meeting_and_is_remembered() {
     // Another answer is the later one, however soon it comes.
     let act = Act::Answer {
         key,
-        reply: Reply::new(my_mail_model::Answer::Declined),
+        reply: Reply::new(asya_mail_model::Answer::Declined),
     };
     bench.does(&act, Agreed::default()).await;
     bench.goes().await;
@@ -576,8 +576,8 @@ async fn details_left(bench: &Bench) -> Vec<After> {
 /// What was wished: from this day of December on, two hours later.
 fn two_hours_later(date: u8) -> EventWish {
     let at = |hour, minute| {
-        let shown = my_mail_model::LocalTime::new(day(2026, 12, date), hour, minute, 0);
-        (shown.unwrap(), my_mail_model::Clock::Utc)
+        let shown = asya_mail_model::LocalTime::new(day(2026, 12, date), hour, minute, 0);
+        (shown.unwrap(), asya_mail_model::Clock::Utc)
     };
     EventWish {
         time: Some(EventTime::Timed {
@@ -617,7 +617,7 @@ async fn cut_since(since: SinceCut, wish: EventWish) -> (FakeDav, Bench) {
                     occurrence: Some(half_past_eight(22)),
                 },
                 wish: Box::new(wish),
-                key: my_mail_model::NewItemKey::random(Timestamp::now()),
+                key: asya_mail_model::NewItemKey::random(Timestamp::now()),
             },
             telling: Telling::People,
             at: Timestamp::now(),
@@ -648,9 +648,9 @@ fn half_past_eight(day: u8) -> OccurrenceKey {
 
 #[tokio::test]
 async fn what_is_named_after_a_cut_is_found_in_the_series_it_is_in() {
-    let named = |day| my_mail_model::LostChange {
+    let named = |day| asya_mail_model::LostChange {
         key: half_past_eight(day),
-        parts: vec![my_mail_model::CutPart::Title],
+        parts: vec![asya_mail_model::CutPart::Title],
         invited: Vec::new(),
         answers: 0,
         other: Vec::new(),
@@ -1068,9 +1068,9 @@ async fn send_it_by_mail_asks_first_where_somebody_is_marked() {
     let (_, _, agreed, done) = tells(&mut hears).await;
     assert_eq!(agreed, None);
     let sam = Marked {
-        people: vec![my_mail_model::Mailbox {
+        people: vec![asya_mail_model::Mailbox {
             name: DisplayName::new("Sam"),
-            address: my_mail_model::ClaimedAddress::new(SAM),
+            address: asya_mail_model::ClaimedAddress::new(SAM),
         }],
         is_certain: true,
     };
@@ -1187,10 +1187,10 @@ async fn leaving_somebody_untold_answers_no_other_question() {
     let doubt = Afterwards::from_stored(&notices[0].what).unwrap();
     let waits = Afterwards {
         told: Told::Nobody,
-        held: Some(my_mail_sync::HeldBack {
-            here: vec![my_mail_model::Mailbox {
+        held: Some(asya_mail_sync::HeldBack {
+            here: vec![asya_mail_model::Mailbox {
                 name: DisplayName::new("Sam"),
-                address: my_mail_model::ClaimedAddress::new(SAM),
+                address: asya_mail_model::ClaimedAddress::new(SAM),
             }],
             there: Vec::new(),
             is_certain: true,
@@ -1227,8 +1227,8 @@ async fn what_was_made_and_deleted_again_needs_no_word_about_its_beginning() {
     bench.has(&[]).await;
     let act = Act::Make {
         calendar: bench.store.calendars().await.unwrap()[0].id,
-        draft: Box::new(my_mail_model::EventDraft {
-            time: my_mail_model::EventTime::AllDay {
+        draft: Box::new(asya_mail_model::EventDraft {
+            time: asya_mail_model::EventTime::AllDay {
                 first: tuesday(),
                 until: tuesday().plus(1),
             },

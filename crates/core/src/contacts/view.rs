@@ -3,11 +3,11 @@
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ContactAbilities, ContactCard, ContactField, ContactGroupId, ContactId, ContactMore,
     ContactPlaceId, ContactRights, DirectoryPerson, ItemChangeId, Timestamp,
 };
-use my_mail_store::{ContactRow, KnownPerson, Lately, SameBy, ShownGroup, Waits};
+use asya_mail_store::{ContactRow, KnownPerson, Lately, SameBy, ShownGroup, Waits};
 
 use super::form::{FormCard, Trouble as FormTrouble};
 use crate::agenda::Trouble;
@@ -157,7 +157,7 @@ pub enum ContactsCommand {
         /// What was typed.
         words: String,
     },
-    /// "Not now", to the question whether my-mail may read an account's contacts; `false` asks again.
+    /// "Not now", to the question whether Asya Mail may read an account's contacts; `false` asks again.
     AskLater {
         /// The account.
         account: AccountId,
@@ -427,7 +427,7 @@ pub struct Pane {
 pub struct PaneAccount {
     /// Which.
     pub account: AccountId,
-    /// Whether my-mail may read its contacts.
+    /// Whether Asya Mail may read its contacts.
     pub access: Access,
     /// "Not now" was said to asking for that.
     pub is_asked_later: bool,
@@ -451,7 +451,7 @@ pub struct PaneAccount {
     pub waiting: u32,
 }
 
-/// Whether my-mail may read an account's contacts.
+/// Whether Asya Mail may read an account's contacts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Access {
     /// The account keeps none.
@@ -724,7 +724,7 @@ pub struct PersonCard {
     /// The first mail from them that is on this computer.
     pub first_mail: Option<Timestamp>,
     /// The next meeting with them, or the one going on.
-    pub next: Option<my_mail_store::FoundEvent>,
+    pub next: Option<asya_mail_store::FoundEvent>,
     /// Where they would be added; `None` when no account keeps contacts.
     pub adds_to: Option<AccountId>,
 }
@@ -739,7 +739,7 @@ pub struct KnownCard {
     /// The company.
     pub company: String,
     /// Their phone numbers, the first is the one to call.
-    pub phones: Vec<my_mail_model::ContactPhone>,
+    pub phones: Vec<asya_mail_model::ContactPhone>,
     /// The star.
     pub star: Star,
 }
@@ -912,7 +912,7 @@ pub struct Twin {
     pub together: ContactCard,
     /// These fields say two things, or more than there is room for, and what the one that goes says would be lost.
     pub lost: Vec<ContactField>,
-    /// Whether the one that goes says something my-mail doesn't show, which would be lost too; `None` when nobody can say.
+    /// Whether the one that goes says something Asya Mail doesn't show, which would be lost too; `None` when nobody can say.
     pub holds_more: Option<bool>,
 }
 

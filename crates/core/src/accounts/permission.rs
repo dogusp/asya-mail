@@ -1,15 +1,15 @@
-//! What an account allows my-mail beyond its mail, and asking for it when it is first used (`docs/DESIGN.md` §3.29, §3.37).
+//! What an account allows Asya Mail beyond its mail, and asking for it when it is first used (`docs/DESIGN.md` §3.29, §3.37).
 //!
 //! Nobody signs in again for what they don't use: a permission is asked for once, in the browser, by
 //! [`PermissionCommand::Allow`]. How that goes is told as a sign-in is: [`Event::SignIn`](crate::Event::SignIn) for an account
 //! at Microsoft, [`Event::Adding`](crate::Event::Adding) for one at Google. When it worked, [`AccountPermissions`] comes
 //! before the last of those.
 
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 
 use super::view::{ParentWindow, SignInAttempt};
 
-/// Something my-mail does with a permission of its own.
+/// Something Asya Mail does with a permission of its own.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Permission {
     /// Calendars and their events.

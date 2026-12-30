@@ -4,7 +4,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::reviewed::{body, past_the_store};
@@ -456,7 +456,7 @@ async fn found_to_be_sent_elsewhere_right_after_send_the_user_is_asked_to_press_
 }
 
 /// Send was pressed twice, the second time just as it was found out why the first went no further. Nobody could have read that by then, and
-/// my-mail is closed right after it: it does not go, neither now nor at the next start.
+/// Asya Mail is closed right after it: it does not go, neither now nor at the next start.
 #[tokio::test]
 async fn a_press_that_crosses_with_the_news_sends_nothing() {
     for is_first_waiting in [true, false] {

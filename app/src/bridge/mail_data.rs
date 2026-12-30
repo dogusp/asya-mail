@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountCategories, AccountFolders, AccountId, AccountKind, AccountSummary, ActionEvent,
     Activity, Category, Event, Favourites, FolderId, FolderRole, FolderRow, LabelId, ListScope,
     MailEvent, ProblemKind, Provider, SettingChange, Settings, SyncStatus, Tags,
@@ -213,7 +213,7 @@ impl MailData {
                 .is_some_and(|sync| sync.activity == Activity::NeedsSignIn)
     }
 
-    /// Whether the account signs in with a password that my-mail keeps: a new one has to be typed, and nothing opens in the
+    /// Whether the account signs in with a password that Asya Mail keeps: a new one has to be typed, and nothing opens in the
     /// browser.
     pub(crate) fn has_password(&self, id: AccountId) -> bool {
         self.account(id)
@@ -267,7 +267,7 @@ impl MailData {
     }
 
     /// The bar for an account whose server leads into the network this computer is in (DESIGN §3.34), and whether its servers can be
-    /// changed: one that my-mail knows is on the internet, so there is nothing to allow.
+    /// changed: one that Asya Mail knows is on the internet, so there is nothing to allow.
     pub(crate) fn server_in_network(&self, id: AccountId) -> Option<(String, bool)> {
         let Activity::Problem {
             kind: ProblemKind::PrivateServer,
@@ -329,7 +329,7 @@ impl MailData {
             return SERVER;
         };
         self.whose_servers(&[id])
-            .or_else(|| account.provider().map(my_mail_core::Provider::name))
+            .or_else(|| account.provider().map(asya_mail_core::Provider::name))
             .or(account.server.as_deref())
             .unwrap_or(SERVER)
     }
@@ -409,15 +409,15 @@ pub(crate) fn inside(server: &str) -> &str {
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use my_mail_core::{AccountSync, FavouriteCounts, FolderName};
+    use asya_mail_core::{AccountSync, FavouriteCounts, FolderName};
 
     use super::*;
 
     pub(crate) fn label(id: i64, name: &str, shown: bool) -> Category {
         Category {
             id: LabelId::from_raw(id).expect("an id"),
-            name: my_mail_core::CategoryName::new(name).expect("a name"),
-            colour: my_mail_core::CategoryColour::NONE,
+            name: asya_mail_core::CategoryName::new(name).expect("a name"),
+            colour: asya_mail_core::CategoryColour::NONE,
             messages: 48,
             unread: 0,
             shown,
@@ -555,7 +555,7 @@ pub(crate) mod tests {
         }))
     }
 
-    pub(crate) fn favourites(folders: Vec<my_mail_core::FavouriteFolder>) -> Event {
+    pub(crate) fn favourites(folders: Vec<asya_mail_core::FavouriteFolder>) -> Event {
         Event::Mail(MailEvent::Favourites(Favourites {
             counts: FavouriteCounts {
                 all_inboxes_unread: 10,

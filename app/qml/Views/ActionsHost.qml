@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Everything the actions open over the main window (DESIGN §3.4, §3.12–§3.14), in one place: the menus,
 // the pickers, the palette, the shortcut sheet, the two questions and the label of a drag. The main

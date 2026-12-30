@@ -11,8 +11,8 @@ use std::error::Error as _;
 use std::sync::Arc;
 use std::time::Duration;
 
+use asya_mail_net::Host;
 use bytes::Bytes;
-use my_mail_net::Host;
 use reqwest::header::{HeaderMap, HeaderValue};
 use reqwest::{Method, StatusCode};
 use url::Url;
@@ -21,7 +21,7 @@ use crate::error::{BadAnswer, Certificate, DavError, Network, Result};
 use crate::net::{Names, Net, NotFound, NotPublic};
 
 /// It says what asks and nothing else.
-const USER_AGENT: &str = "my-mail";
+const USER_AGENT: &str = "asya-mail";
 
 /// How long things may take, and how large they may be.
 #[derive(Debug, Clone)]
@@ -229,7 +229,7 @@ impl Http {
     ) -> std::result::Result<Answer, Failure> {
         #[cfg(feature = "test-endpoints")]
         if !self.is_test {
-            my_mail_auth::guard::local_only(&call.url);
+            asya_mail_auth::guard::local_only(&call.url);
         }
         self.names.mark(host, only_public);
         let method = call.method.clone();

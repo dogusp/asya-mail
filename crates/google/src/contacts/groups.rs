@@ -6,7 +6,7 @@
 
 use std::fmt;
 
-use my_mail_gmail::{AccessTokens, ErrorKind};
+use asya_mail_gmail::{AccessTokens, ErrorKind};
 use reqwest::Method;
 use serde_json::{Value, json};
 

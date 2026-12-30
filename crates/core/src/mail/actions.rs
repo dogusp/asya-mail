@@ -2,18 +2,18 @@
 //! (`docs/ARCHITECTURE.md` §9.6). The rules are the store's; this module only names lists and questions
 //! the way the interface knows them.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ActionKind, CategoryColour, CategoryName, FailureReason, FolderId, FolderName,
     FolderRole, LabelId, MailAction, MessageId, StepId, Subject, Tags,
 };
-use my_mail_store::{
+use asya_mail_store::{
     ChosenFacts, Deletion, HistoryStep, LongWait, StepDone, StepFailure, StoreError,
 };
 
 use super::view::ListId;
 use crate::accounts::error_details;
 
-/// So many messages can be dragged out of my-mail at once.
+/// So many messages can be dragged out of Asya Mail at once.
 pub const MOST_DRAGGED: usize = 100;
 
 /// Which messages. "Select all" names what it leaves out, so nobody lists 100 000 ids.
@@ -65,7 +65,7 @@ pub enum ActionCommand {
         /// The selection.
         selection: Selection,
     },
-    /// Say which messages a selection has, to drag them out of my-mail. Always answered, with
+    /// Say which messages a selection has, to drag them out of Asya Mail. Always answered, with
     /// [`ActionEvent::MessagesNamed`].
     NameMessages {
         /// The interface's number for the request, repeated in the answer.
@@ -112,7 +112,7 @@ pub enum ActionCommand {
     /// Mark everything in a folder or a favourite as read.
     MarkAllRead {
         /// Which.
-        scope: my_mail_model::ListScope,
+        scope: asya_mail_model::ListScope,
     },
     /// Empty a folder.
     EmptyFolder {
@@ -309,7 +309,7 @@ pub struct ActionDone {
     /// The subject, of one message.
     pub subject: Option<Subject>,
     /// The account it was done in; `None` when there were several. What is a category at one is a label at another
-    /// ([`Capabilities::tags`](my_mail_model::Capabilities)).
+    /// ([`Capabilities::tags`](asya_mail_model::Capabilities)).
     pub account: Option<AccountId>,
     /// Whether a toast says so. Reading or flagging one message shows in its row.
     pub toast: bool,
@@ -384,7 +384,7 @@ impl From<StepFailure> for ActionFailed {
             account: failure.account,
             back_in: failure.back_in,
             reason: failure.reason,
-            try_again: my_mail_store::can_try_again(failure.reason),
+            try_again: asya_mail_store::can_try_again(failure.reason),
             details: failure.details,
         }
     }
@@ -470,9 +470,9 @@ pub enum FolderProblem {
     },
 }
 
-impl From<my_mail_store::FolderProblem> for FolderProblem {
-    fn from(problem: my_mail_store::FolderProblem) -> Self {
-        use my_mail_store::FolderProblem as Stored;
+impl From<asya_mail_store::FolderProblem> for FolderProblem {
+    fn from(problem: asya_mail_store::FolderProblem) -> Self {
+        use asya_mail_store::FolderProblem as Stored;
         match problem {
             Stored::NameTaken => Self::NameTaken,
             Stored::NoName => Self::NoName,
@@ -516,9 +516,9 @@ pub enum CategoryProblem {
     },
 }
 
-impl From<my_mail_store::CategoryProblem> for CategoryProblem {
-    fn from(problem: my_mail_store::CategoryProblem) -> Self {
-        use my_mail_store::CategoryProblem as Stored;
+impl From<asya_mail_store::CategoryProblem> for CategoryProblem {
+    fn from(problem: asya_mail_store::CategoryProblem) -> Self {
+        use asya_mail_store::CategoryProblem as Stored;
         match problem {
             Stored::NameTaken => Self::NameTaken,
             Stored::NoName => Self::NoName,
@@ -551,7 +551,7 @@ pub struct AccountCategories {
 }
 
 /// A category of an account's list: its name, its colour and how many messages here have it.
-pub type Category = my_mail_store::ListedCategory;
+pub type Category = asya_mail_store::ListedCategory;
 
 /// What the server does not have yet, of all accounts together.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

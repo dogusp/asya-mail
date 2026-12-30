@@ -3,9 +3,9 @@
 
 use std::io::Cursor;
 
+use asya_mail_mime::{MboxReader, MboxWriter};
+use asya_mail_model::Timestamp;
 use libfuzzer_sys::fuzz_target;
-use my_mail_mime::{MboxReader, MboxWriter};
-use my_mail_model::Timestamp;
 
 /// The messages of a file, with LF for CRLF.
 fn read(file: &[u8]) -> Vec<Vec<u8>> {

@@ -5,9 +5,9 @@
 
 use std::sync::Arc;
 
-use my_mail_auth::{Ask, CredentialStoreError, KeyEntry};
-use my_mail_confine::Secret;
-use my_mail_store::KeyEntryId;
+use asya_mail_auth::{Ask, CredentialStoreError, KeyEntry};
+use asya_mail_confine::Secret;
+use asya_mail_store::KeyEntryId;
 use secrecy::{ExposeSecret as _, SecretString};
 use tokio::sync::Mutex;
 

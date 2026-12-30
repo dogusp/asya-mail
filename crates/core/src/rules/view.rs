@@ -2,11 +2,11 @@
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, MessageId, Rule, RuleFolder, RuleId, RuleLock, RulePerson, StepId, Subject,
 };
-use my_mail_provider::RulesAt;
-use my_mail_store::RuleProblem;
+use asya_mail_provider::RulesAt;
+use asya_mail_store::RuleProblem;
 
 pub use super::form::{RuleChecked, RuleHome, RuleMistake};
 use crate::reading::Problem;
@@ -152,7 +152,7 @@ pub struct RuleRow {
     pub is_waiting: bool,
     /// Another number whenever it says something else.
     pub version: i64,
-    /// For the editor. Of a locked one only what my-mail has words for.
+    /// For the editor. Of a locked one only what Asya Mail has words for.
     pub rule: Rule<RuleFolder>,
 }
 

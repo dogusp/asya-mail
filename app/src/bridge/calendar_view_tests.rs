@@ -1,9 +1,9 @@
 //! What is asked of the core's calendar and what comes of its answers. Now is Thursday 17 December 2026, 10:00.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     CalendarRights, CalendarsStatus, EventId, ListedCalendar, Look, OccurrenceKey, Offers, Shape,
 };
-use my_mail_core::{AccountKind, AccountTrouble, OccurrenceTime, Timestamp};
+use asya_mail_core::{AccountKind, AccountTrouble, OccurrenceTime, Timestamp};
 
 use super::super::calendar_rows::tests::{all_day, day, row, shown, timed, wall, week};
 use super::super::mail_data::tests::account;
@@ -217,7 +217,7 @@ fn nothing_is_said_only_when_it_is_known() {
     let calendar = "1"
         .parse()
         .ok()
-        .and_then(my_mail_core::CalendarId::from_raw);
+        .and_then(asya_mail_core::CalendarId::from_raw);
     run.show(ShownView {
         not_here: calendar.into_iter().collect(),
         ..empty.clone()
@@ -295,7 +295,7 @@ fn a_calendar(number: i64, see_details: bool) -> ListedCalendar {
 fn often(number: i64, title: &str, missing: MissingMeetings) -> SeriesInPart {
     SeriesInPart {
         event: EventId::from_raw(number).expect("an event"),
-        title: my_mail_core::Subject::new(title),
+        title: asya_mail_core::Subject::new(title),
         missing,
     }
 }
@@ -397,7 +397,7 @@ fn series_that_arent_shown_in_full_are_named() {
 #[test]
 fn a_series_that_was_changed_while_it_was_cut_has_a_bar() {
     use super::super::calendar_since::tests::{after, change, on, these};
-    use my_mail_core::calendar::{After, CutPart, CutSince, SinceCut};
+    use asya_mail_core::calendar::{After, CutPart, CutSince, SinceCut};
 
     let mut run = Run::new();
     let work = account(AccountKind::WorkOrSchool, "alex@example.com");

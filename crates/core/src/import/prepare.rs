@@ -1,7 +1,7 @@
 //! Messages on their way from the files to the server: each is read into a file of its own first, as a server wants to know its size, and
 //! nothing is kept in memory. A task of its own reads ahead a little.
 //!
-//! The files lie in `imports` beside the database, for the user alone. A message leaves with its [`Prepared`]; what a my-mail that was
+//! The files lie in `imports` beside the database, for the user alone. A message leaves with its [`Prepared`]; what an Asya Mail that was
 //! killed left is swept away at the next start.
 
 use std::fs::{File, OpenOptions};
@@ -10,10 +10,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use my_mail_import::{Key, Loss, Message, ReadError};
-use my_mail_model::{InternetId, Timestamp};
-use my_mail_store::{ImportId, ImportItem, ImportPut, LossToAdd, Store};
-use my_mail_system::private::{self, Readers};
+use asya_mail_import::{Key, Loss, Message, ReadError};
+use asya_mail_model::{InternetId, Timestamp};
+use asya_mail_store::{ImportId, ImportItem, ImportPut, LossToAdd, Store};
+use asya_mail_system::private::{self, Readers};
 use sha2::{Digest as _, Sha256};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore, mpsc};
 use tokio::task::AbortHandle;
@@ -37,7 +37,7 @@ pub(super) fn directory(store: &Store) -> PathBuf {
     crate::storage::directory(store).join("imports")
 }
 
-/// Removes what an earlier my-mail left there.
+/// Removes what an earlier Asya Mail left there.
 pub(super) fn sweep(directory: &Path) -> io::Result<()> {
     match std::fs::remove_dir_all(directory) {
         Err(error) if error.kind() != io::ErrorKind::NotFound => Err(error),
@@ -93,7 +93,7 @@ pub(super) enum Next {
     /// It goes no further, for this reason.
     Stuck(ImportReason),
     /// The store did not answer.
-    Store(my_mail_store::StoreError),
+    Store(asya_mail_store::StoreError),
 }
 
 /// What is read, and how.
@@ -378,7 +378,7 @@ fn date_line(date: Timestamp) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_import::State;
+    use asya_mail_import::State;
 
     use super::*;
 

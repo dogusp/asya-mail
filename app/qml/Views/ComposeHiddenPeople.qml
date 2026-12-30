@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Who is in the Bcc of the messages that are attached (DESIGN §3.2): under each file's heading its people, one below the other. It is only
 // read: the arrows scroll a long list, `Esc` closes it.

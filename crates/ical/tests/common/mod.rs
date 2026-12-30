@@ -3,9 +3,9 @@
 
 use std::path::{Path, PathBuf};
 
+use asya_mail_ical::{Calendar, Instance, InstanceTime, Series, Window, zone_named};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
-use my_mail_ical::{Calendar, Instance, InstanceTime, Series, Window, zone_named};
 
 /// Every file of a folder of the corpus, by name.
 pub(crate) fn files(folder: &str) -> Vec<(String, Vec<u8>)> {

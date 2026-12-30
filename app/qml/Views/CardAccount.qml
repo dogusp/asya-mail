@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // The account a card is about (DESIGN §3.3, state 5): its 32 px avatar, its name, and its address with its kind.
 Rectangle {

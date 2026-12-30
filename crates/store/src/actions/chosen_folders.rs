@@ -4,7 +4,7 @@
 //! it, also what the lists show elsewhere. Each message is there once: in the folder that shows it when that one is chosen, otherwise in the
 //! first chosen one of drafts, inbox, snoozed and sent. What is in the bin or in junk mail is nowhere else.
 
-use my_mail_model::{AccountId, FolderId, Place, Places};
+use asya_mail_model::{AccountId, FolderId, Place, Places};
 
 use super::labels::Shown;
 use crate::db::Db;
@@ -58,7 +58,7 @@ impl ChosenFolders {
     pub(crate) fn holds(&self) -> String {
         let bits = self.places.iter().fold(0, |all, (bit, _)| all | bit);
         format!(
-            "(m.server_id NOT LIKE 'my-mail:draft:%' AND ({} OR (m.places & {bits} <> 0 AND m.places & {} = 0)))",
+            "(m.server_id NOT LIKE 'asya-mail:draft:%' AND ({} OR (m.places & {bits} <> 0 AND m.places & {} = 0)))",
             self.shows(),
             hidden(),
         )

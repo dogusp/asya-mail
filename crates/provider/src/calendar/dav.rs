@@ -20,16 +20,15 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use jiff::tz::TimeZone;
-use my_mail_dav::{
+use asya_mail_dav::{
     BadAnswer, Choice, Collection, Dav, DavError, Deleted, Entry, Fetched, Homes, Href, Item,
     Known, Mark, Outcome, Problem, Waiting, name_for,
 };
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, AlarmAction, Attendee, Calendar, CalendarTime, Component, Differences, Event,
     Organizer, Property, Series, Status, Trigger,
 };
-use my_mail_model::{
+use asya_mail_model::{
     Answer, CalendarAbilities, CalendarHabits, CalendarRecord, CalendarRights, CategoryName,
     Changeable, Clock, CountedBy, Description, EmailAddress, EventCall, EventDraft, EventField,
     EventKind, EventNews, EventOutcome, EventRecord, EventSaved, EventSeen, EventTime, EventWish,
@@ -37,6 +36,7 @@ use my_mail_model::{
     Reminders, RemoteCalendar, RemoteId, Reply, Rgb, ShortMonths, ShowAs, StoredEvent, Subject,
     Telling, TellingChoice, Timestamp, Told, stored,
 };
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::error::{CalendarError, Refusal};
@@ -207,8 +207,8 @@ impl WaitingFile {
     }
 }
 
-const fn telling(asked: Telling) -> my_mail_dav::Telling {
-    use my_mail_dav::Telling as Dav;
+const fn telling(asked: Telling) -> asya_mail_dav::Telling {
+    use asya_mail_dav::Telling as Dav;
     match asked {
         Telling::People => Dav::People,
         // The second never comes as far as this (`Client::settled`): it would be refused, and nobody told.
@@ -228,8 +228,8 @@ fn removed(item: &Item<Calendar>, told: Told) -> EventOutcome {
     })
 }
 
-fn told(said: my_mail_dav::Told) -> Told {
-    use my_mail_dav::Told as Dav;
+fn told(said: asya_mail_dav::Told) -> Told {
+    use asya_mail_dav::Told as Dav;
     match said {
         Dav::Nobody => Told::Nobody,
         Dav::ByServer { not_reached } => Told::ByServer {
@@ -240,8 +240,8 @@ fn told(said: my_mail_dav::Told) -> Told {
     }
 }
 
-const fn invitations(said: my_mail_dav::Invitations) -> Invitations {
-    use my_mail_dav::Invitations as Dav;
+const fn invitations(said: asya_mail_dav::Invitations) -> Invitations {
+    use asya_mail_dav::Invitations as Dav;
     match said {
         Dav::ByServer => Invitations::ByServer,
         Dav::ByMail => Invitations::ByMail,
@@ -256,7 +256,7 @@ struct Writer<'a> {
     me: &'a [Address],
     own: &'a TimeZone,
     at: Timestamp,
-    /// my-mail tells the people, by mail: so they can be told more than a file has room for.
+    /// Asya Mail tells the people, by mail: so they can be told more than a file has room for.
     is_by_mail: bool,
 }
 
@@ -310,7 +310,7 @@ impl CalDav {
         Ok(self.addresses(&self.homes().await?))
     }
 
-    async fn list(&self, known: &[Href]) -> Result<my_mail_dav::Collections, DavError> {
+    async fn list(&self, known: &[Href]) -> Result<asya_mail_dav::Collections, DavError> {
         let homes = self.homes().await?;
         let found = self.client.collections(&homes, known).await?;
         let fresh = Instant::now().checked_add(FRESH);
@@ -360,7 +360,7 @@ impl CalDav {
 
     pub(super) async fn abilities(&self) -> Result<CalendarAbilities, CalendarError> {
         let mut homes = self.homes().await?;
-        if homes.abilities().invitations == my_mail_dav::Invitations::Unknown {
+        if homes.abilities().invitations == asya_mail_dav::Invitations::Unknown {
             // Once more: if it still doesn't say who invites people, the user is asked before anything is changed.
             homes = self.ask_homes().await?;
         }
@@ -371,7 +371,7 @@ impl CalDav {
             free_busy: can.free_busy,
             colleagues_calendars: false,
             // The mail that calls it off carries it; a server has no place for it.
-            cancel_message: can.invitations == my_mail_dav::Invitations::ByMail,
+            cancel_message: can.invitations == asya_mail_dav::Invitations::ByMail,
             propose_time: false,
             categories: true,
             private: true,
@@ -413,7 +413,7 @@ impl CalDav {
 
     /// The main calendar among those `found`: where the server puts invitations. Where it names none, the only one that can take
     /// events is it, as there would be no place for them without it.
-    async fn main(&self, found: &my_mail_dav::Collections) -> Result<Main, DavError> {
+    async fn main(&self, found: &asya_mail_dav::Collections) -> Result<Main, DavError> {
         let homes = self.homes().await?;
         let named = match self.client.invitations_calendar(&homes).await {
             // It does not say. Anything else that goes wrong leaves it open, and is no reason to delete one.
@@ -568,7 +568,7 @@ impl CalDav {
             me: &me,
             own: &self.own,
             at: call.at,
-            is_by_mail: homes.abilities().invitations == my_mail_dav::Invitations::ByMail
+            is_by_mail: homes.abilities().invitations == asya_mail_dav::Invitations::ByMail
                 || call.telling == Telling::Chosen(TellingChoice::ByMail),
         };
         let at = self.collection(calendar, false).await?;
@@ -605,7 +605,7 @@ impl CalDav {
         let is_own_part =
             matches!(&call.work, EventWork::Change { wish, .. } if wish.is_own_part());
         let asked = if is_own_part {
-            my_mail_dav::Telling::Nobody
+            asya_mail_dav::Telling::Nobody
         } else {
             asked
         };
@@ -1212,7 +1212,7 @@ impl Writer<'_> {
 }
 
 fn trigger(at: ReminderAt) -> Option<Trigger> {
-    use my_mail_ical::Length;
+    use asya_mail_ical::Length;
     Some(match at {
         ReminderAt::BeforeStart(minutes) => Trigger::Start(Length::minutes(minutes.checked_neg()?)),
         ReminderAt::BeforeEnd(minutes) => Trigger::End(Length::minutes(minutes.checked_neg()?)),
@@ -1220,13 +1220,13 @@ fn trigger(at: ReminderAt) -> Option<Trigger> {
     })
 }
 
-fn reminder(alarm: &my_mail_ical::Alarm) -> Option<Reminder> {
+fn reminder(alarm: &asya_mail_ical::Alarm) -> Option<Reminder> {
     if alarm.action == AlarmAction::Other {
         return None;
     }
     // To the minute, as it is shown.
     let before =
-        |length: my_mail_ical::Length| i32::try_from(-(length.exact().as_secs() / 60)).ok();
+        |length: asya_mail_ical::Length| i32::try_from(-(length.exact().as_secs() / 60)).ok();
     Some(Reminder {
         at: match alarm.trigger {
             Trigger::Start(length) => ReminderAt::BeforeStart(before(length)?),

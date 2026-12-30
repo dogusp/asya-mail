@@ -30,11 +30,11 @@ use crate::{Died, Refusal, Step};
 /// How many files may be open at most: the channel, the file, what stands in for the standard handles, and room.
 const OPEN: u64 = 16;
 /// How many signals may wait. They count for all programs of the user together, so a helper that queued as many as
-/// it is given would leave none for my-mail, whose timers need them too.
+/// it is given would leave none for Asya Mail, whose timers need them too.
 const SIGNALS: u64 = 16;
 /// How long a helper whose processor time is up may go on if it catches the signal, in seconds.
 const LAST_SECONDS: u64 = 2;
-/// The stack of the thread that waits for my-mail's end.
+/// The stack of the thread that waits for Asya Mail's end.
 const SMALL_STACK: usize = 64 * 1024;
 
 // All systems share this form; the others do refuse.
@@ -78,7 +78,7 @@ pub(crate) fn page() -> usize {
 pub(crate) fn begin() -> Result<Handles, Refusal> {
     // Before anything is read. Nobody of the same user can look into the memory from here on, and none of it
     // ever gets into a file: a process that cannot be dumped has no core dump, not even through a crash
-    // reporter. (my-mail itself cannot do this, see `app/src/core_dumps.rs`; a helper needs no portal.)
+    // reporter. (Asya Mail itself cannot do this, see `app/src/core_dumps.rs`; a helper needs no portal.)
     let memory = at(Step::Memory);
     limit(Resource::Core, 0).map_err(&memory)?;
     rustix::process::set_dumpable_behavior(DumpableBehavior::NotDumpable).map_err(memory)?;
@@ -104,17 +104,17 @@ pub(crate) fn begin() -> Result<Handles, Refusal> {
     rustix::stdio::dup2_stderr(&nothing).map_err(&handles)?;
     // The last one: until here a refusal can still be said through it.
     rustix::stdio::dup2_stdout(&nothing).map_err(&handles)?;
-    end_with_my_mail(&taken.input).map_err(at(Step::Watch))?;
+    end_with_asya_mail(&taken.input).map_err(at(Step::Watch))?;
     Ok(taken)
 }
 
-/// Has the kernel end this process when my-mail ends. Nothing here can take that back once `prctl` is gone.
+/// Has the kernel end this process when Asya Mail ends. Nothing here can take that back once `prctl` is gone.
 ///
 /// The kernel looks at the *thread* that started the process; `host/process.rs` starts every helper from one that
-/// lives as long as my-mail.
-fn end_with_my_mail(input: &File) -> Result<(), Errno> {
+/// lives as long as Asya Mail.
+fn end_with_asya_mail(input: &File) -> Result<(), Errno> {
     rustix::process::set_parent_process_death_signal(Some(Signal::KILL))?;
-    // my-mail may have ended before that. Its end of the channel closed first, then.
+    // Asya Mail may have ended before that. Its end of the channel closed first, then.
     let mut handles = [PollFd::new(input, PollFlags::empty())];
     let now = Timespec::default();
     if poll(&mut handles, Some(&now))? > 0 {
@@ -208,11 +208,11 @@ fn access() -> Result<Files, Refusal> {
     })
 }
 
-/// Ends the process when my-mail's end of the channel is gone, whatever the main thread is doing. Otherwise a
-/// helper in the middle of long work would outlive a my-mail that crashed.
+/// Ends the process when Asya Mail's end of the channel is gone, whatever the main thread is doing. Otherwise a
+/// helper in the middle of long work would outlive an Asya Mail that crashed.
 ///
-/// This is the second way: the kernel does the same by itself ([`end_with_my_mail`]), even for a helper that was
-/// taken over and keeps this thread busy. The thread also notices a channel that my-mail closes while it goes on.
+/// This is the second way: the kernel does the same by itself ([`end_with_asya_mail`]), even for a helper that was
+/// taken over and keeps this thread busy. The thread also notices a channel that Asya Mail closes while it goes on.
 fn watch(input: &File) -> io::Result<()> {
     let input = input.try_clone()?;
     let (started, starting) = std::sync::mpsc::sync_channel(1);

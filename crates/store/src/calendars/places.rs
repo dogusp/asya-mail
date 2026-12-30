@@ -1,6 +1,6 @@
 //! Where the events of an account were: the rooms and places that are suggested for the next one.
 
-use my_mail_model::{AccountId, AttendeeKind, EmailAddress, PlaceName};
+use asya_mail_model::{AccountId, AttendeeKind, EmailAddress, PlaceName};
 use rusqlite::params;
 
 use super::rows::{DAY, EventRow};

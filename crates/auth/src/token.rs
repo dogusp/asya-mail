@@ -3,7 +3,7 @@
 
 use std::time::{Duration, SystemTime};
 
-use my_mail_web::{Jitter, RetryPolicy, retry_after};
+use asya_mail_web::{Jitter, RetryPolicy, retry_after};
 use reqwest::StatusCode;
 use reqwest::header::{ACCEPT, HeaderMap, RETRY_AFTER};
 use secrecy::zeroize::Zeroizing;
@@ -72,7 +72,7 @@ impl TokenEndpoint {
     pub(crate) fn new(config: &AuthConfig) -> Result<Self, AuthError> {
         let platform = config.platform.clone();
         let mut builder = reqwest::Client::builder()
-            .user_agent(concat!("my-mail/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("asya-mail/", env!("CARGO_PKG_VERSION")))
             .connect_timeout(config.connect_timeout)
             .timeout(config.request_timeout)
             // The token endpoint never redirects; an answer that does is not Microsoft's.
@@ -283,7 +283,7 @@ mod tests {
 
     use super::*;
     use crate::AuthErrorKind;
-    use my_mail_model::ClientId;
+    use asya_mail_model::ClientId;
 
     use crate::ids::Tenant;
 

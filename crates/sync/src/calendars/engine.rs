@@ -10,15 +10,15 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarId, CutStart, EventCall, EventId, EventNews, EventWork, ItemChangeId, Kept,
     MoveStart, RemoteId, Timestamp,
 };
-use my_mail_provider::ErrorKind;
-use my_mail_provider::calendar::{
+use asya_mail_provider::ErrorKind;
+use asya_mail_provider::calendar::{
     Attempt, CalendarError, CalendarRound, Calendars, Cursor, Span, zone_rules,
 };
-use my_mail_store::{
+use asya_mail_store::{
     AskedItem, CALENDAR_GONE, CalendarPage, CalendarWindow, GONE, ItemCall, ItemEnd, ItemOutcome,
     ItemState, ItemToAsk, Store, StoreError, WaitingItem, WindowId, WindowWish,
 };
@@ -133,8 +133,8 @@ impl CalendarEngine {
     #[must_use]
     pub fn start<M, G>(parts: CalendarParts<M, G>) -> Self
     where
-        M: my_mail_graph::AccessTokens,
-        G: my_mail_gmail::AccessTokens,
+        M: asya_mail_graph::AccessTokens,
+        G: asya_mail_gmail::AccessTokens,
     {
         let (inputs, receiver) = mpsc::unbounded_channel();
         let stop = CancellationToken::new();
@@ -196,8 +196,8 @@ async fn run<M, G>(
     inputs: mpsc::UnboundedReceiver<Input>,
     stop: CancellationToken,
 ) where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     let CalendarParts {
         account,
@@ -306,8 +306,8 @@ enum Heard {
 impl Desk {
     async fn run<M, G>(mut self, mut worker: Worker<M, G>)
     where
-        M: my_mail_graph::AccessTokens,
-        G: my_mail_gmail::AccessTokens,
+        M: asya_mail_graph::AccessTokens,
+        G: asya_mail_gmail::AccessTokens,
     {
         // What the owner said while a job was being done, which has the worker until then.
         let mut said = Vec::new();
@@ -346,8 +346,8 @@ impl Desk {
         said: &mut Vec<Input>,
     ) -> bool
     where
-        M: my_mail_graph::AccessTokens,
-        G: my_mail_gmail::AccessTokens,
+        M: asya_mail_graph::AccessTokens,
+        G: asya_mail_gmail::AccessTokens,
     {
         self.plan.started(job, read(&self.clock));
         self.tell_status();
@@ -598,8 +598,8 @@ impl<M, G> Worker<M, G> {
 
 impl<M, G> Worker<M, G>
 where
-    M: my_mail_graph::AccessTokens,
-    G: my_mail_gmail::AccessTokens,
+    M: asya_mail_graph::AccessTokens,
+    G: asya_mail_gmail::AccessTokens,
 {
     /// Does `job`. `None` when the engine is over: the store is closed, or the account gone.
     async fn perform(&mut self, job: Job) -> Option<Done> {
@@ -1112,7 +1112,7 @@ where
                 outcome.map(ItemOutcome::Event)
             }
             ItemCall::Move(call) => {
-                let kept = kept.ok_or(my_mail_provider::calendar::Refusal::Kept)?;
+                let kept = kept.ok_or(asya_mail_provider::calendar::Refusal::Kept)?;
                 let outcome = self.calendars.move_event(call, kept, into, attempt).await;
                 outcome.map(ItemOutcome::Move)
             }
@@ -1121,7 +1121,7 @@ where
                 outcome.map(ItemOutcome::Calendar)
             }
             // The store gives none of these to this engine.
-            ItemCall::Contact(_) => Err(my_mail_provider::calendar::Refusal::Kept.into()),
+            ItemCall::Contact(_) => Err(asya_mail_provider::calendar::Refusal::Kept.into()),
         }
     }
 

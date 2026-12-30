@@ -6,19 +6,19 @@
 
 use std::sync::Arc;
 
-use my_mail_compose::{
+use asya_mail_compose::{
     AnswerKind, Attachment, AttachmentId, Draft, DraftSignature, EmbeddedPicture, Fragment,
     MessageIdHeader, Original, OriginalBody, OwnAddresses, PictureSource, Quote, Recipient, Sender,
     SentAt, SignatureId,
 };
-use my_mail_graph::{BodyContent, DraftKey, GraphClient, GraphError, MessageBody, MessageRecord};
-use my_mail_model::{
+use asya_mail_graph::{BodyContent, DraftKey, GraphClient, GraphError, MessageBody, MessageRecord};
+use asya_mail_model::{
     AccountId, ClaimedAddress, DisplayName, FolderRole, InternetId, Mailbox as Person,
     MessageProtection, Place, SafeFileName, ServerId, Subject, Timestamp, Whereabouts,
 };
-use my_mail_provider::gmail_post::GmailPost;
-use my_mail_provider::{Body, Client};
-use my_mail_store::{
+use asya_mail_provider::gmail_post::GmailPost;
+use asya_mail_provider::{Body, Client};
+use asya_mail_store::{
     BodyKind, DraftFile, DraftRow, HiddenPeople, KeptBody, KeyKind, MessageToRead, NewDraft,
     NewDraftCopy, NewDraftFile, Origin, ServerCopy, Store, StoreError,
 };
@@ -58,7 +58,7 @@ pub(super) struct Fresh {
     pub(super) stored: Option<String>,
     /// Whether that copy is encrypted, as the draft was.
     pub(super) is_sealed: bool,
-    /// What was noted of that copy ([`my_mail_store::DraftFile::sha256`]).
+    /// What was noted of that copy ([`asya_mail_store::DraftFile::sha256`]).
     pub(super) sha256: Option<[u8; 32]>,
     /// Whom that copy names in Bcc.
     pub(super) hidden: Option<HiddenPeople>,
@@ -75,7 +75,10 @@ impl Fresh {
     }
 
     /// The file for the store, with its copy as that is: [`Self::is_sealed`] is seen to by [`super::closing`]. Blocks when it has content.
-    pub(super) fn into_new(self, store: &Store) -> Result<NewDraftFile, my_mail_store::CopyError> {
+    pub(super) fn into_new(
+        self,
+        store: &Store,
+    ) -> Result<NewDraftFile, asya_mail_store::CopyError> {
         let copy = match (&self.bytes, &self.stored) {
             (Some(bytes), _) => {
                 Some(store.copy_for_draft(&mut bytes.as_slice(), u64::MAX, &|| true)?)
@@ -131,7 +134,7 @@ pub(super) struct Opening {
 pub(super) enum Found {
     Ready(Box<Opening>),
     /// It is this draft of ours, which the server made a moment ago and which does not know its message yet.
-    Ours(my_mail_model::DraftId),
+    Ours(asya_mail_model::DraftId),
     /// The server has a newer version than this computer: it takes the place of the draft that was
     /// compared with it, if nothing happened to that meanwhile.
     Newer {
@@ -245,7 +248,7 @@ pub(super) struct Part {
 /// The parts of a message on the server.
 async fn parts<M: Mailbox>(
     client: &GraphClient<M>,
-    message: &my_mail_graph::MessageId,
+    message: &asya_mail_graph::MessageId,
 ) -> Result<Vec<Part>, GraphError> {
     let attachments = client.attachments(message).await?;
     Ok(attachments
@@ -345,7 +348,7 @@ impl Text {
         })
     }
 
-    fn kept(body: my_mail_store::KeptBody) -> Self {
+    fn kept(body: asya_mail_store::KeptBody) -> Self {
         Self {
             kind: body.kind,
             content: body.content,
@@ -533,7 +536,7 @@ async fn secret_text<M: Mailbox>(
     opens: Option<&dyn Opens>,
     protects: Option<&dyn Protects>,
     message: &MessageToRead,
-    account: &my_mail_model::EmailAddress,
+    account: &asya_mail_model::EmailAddress,
     is_told: bool,
 ) -> Inside {
     let summary = &message.message;
@@ -626,7 +629,7 @@ async fn secret_file(
     mail: &FileMail,
     opens: Option<&dyn Opens>,
     protects: Option<&dyn Protects>,
-    account: &my_mail_model::EmailAddress,
+    account: &asya_mail_model::EmailAddress,
 ) -> Inside {
     let protection = mail.read.message.protection;
     let is_encrypted = protection == Some(MessageProtection::Encrypted);
@@ -635,7 +638,7 @@ async fn secret_file(
             return Inside::Nothing;
         }
         None
-    } else if mail.bytes().len() > my_mail_seal::MESSAGE {
+    } else if mail.bytes().len() > asya_mail_seal::MESSAGE {
         return Inside::closed(is_encrypted, &mail.body.reply_to);
     } else {
         Some(Arc::new(mail.bytes().to_vec()))
@@ -661,7 +664,7 @@ async fn opened_text(
     (opens, protects): (Option<&dyn Opens>, Option<&dyn Protects>),
     asked: Asked,
     is_encrypted: bool,
-    account: &my_mail_model::EmailAddress,
+    account: &asya_mail_model::EmailAddress,
 ) -> Inside {
     // Where the message says nothing of it inside, whom the answer goes to stands outside.
     let reply_to = asked.outer.reply_to.clone();
@@ -745,7 +748,7 @@ async fn fill(opened: Opened, parts: &mut [Part]) {
 }
 
 /// Whether the account can encrypt an answer. When that can't be found out it counts as if it could: the answer then stops until it can.
-async fn has_key(protects: Option<&dyn Protects>, account: &my_mail_model::EmailAddress) -> bool {
+async fn has_key(protects: Option<&dyn Protects>, account: &asya_mail_model::EmailAddress) -> bool {
     let Some(protects) = protects else {
         return false;
     };
@@ -793,7 +796,7 @@ async fn quoted<M: Mailbox>(
     around: &Around<M>,
     message: &MessageToRead,
     kind: AnswerKind,
-    account: &my_mail_model::EmailAddress,
+    account: &asya_mail_model::EmailAddress,
 ) -> Result<Text, Trouble> {
     let (store, client) = (&around.store, around.client.as_ref());
     let (opens, protects) = (around.opens.as_deref(), around.protects.as_deref());
@@ -945,7 +948,7 @@ fn build_answer(
         .iter()
         .filter_map(|alias| {
             Some(Recipient::from(
-                alias.parse::<my_mail_model::EmailAddress>().ok()?,
+                alias.parse::<asya_mail_model::EmailAddress>().ok()?,
             ))
         })
         .collect();
@@ -1043,8 +1046,8 @@ pub(super) async fn message<M: Mailbox>(
     here_is: Stock,
     client: GraphClient<M>,
     server_id: ServerId,
-    here: Option<my_mail_model::DraftId>,
-    unmade: Vec<(my_mail_model::DraftId, DraftKey)>,
+    here: Option<asya_mail_model::DraftId>,
+    unmade: Vec<(asya_mail_model::DraftId, DraftKey)>,
     from: Sender,
     known: Known,
 ) -> Result<Option<Found>, Trouble> {
@@ -1081,7 +1084,7 @@ pub(super) async fn message<M: Mailbox>(
     let is_ahead = row.saved_revision < row.revision
         || row.dropped
         || row.outbox.is_some()
-        || row.protection != my_mail_store::Protection::None
+        || row.protection != asya_mail_store::Protection::None
         // Only a draft that the server keeps is opened from there.
         || !Way::ServerDraft.has_all(&row.files);
     let mut is_deleted = false;
@@ -1158,7 +1161,7 @@ pub(super) async fn version<M: Mailbox>(
     here_is: Stock,
     client: Client<M>,
     server_id: ServerId,
-    here: Option<my_mail_model::DraftId>,
+    here: Option<asya_mail_model::DraftId>,
     from: Sender,
     known: Known,
 ) -> Result<Option<Found>, Trouble> {
@@ -1254,7 +1257,7 @@ pub(super) async fn version<M: Mailbox>(
         BodyKind::Text => html_of_text(&body.content),
     };
     let list = |people: &[Person]| -> Vec<String> {
-        let entries = people.iter().map(my_mail_compose::RecipientEntry::from);
+        let entries = people.iter().map(asya_mail_compose::RecipientEntry::from);
         entries.map(|entry| entry.to_string()).collect()
     };
     let message = &record.message;
@@ -1312,7 +1315,7 @@ pub(super) async fn read_text(
 
 /// A text without any markup, as HTML.
 pub(super) fn html_of_text(text: &str) -> String {
-    my_mail_compose::Body::new(&Fragment::from_text(text), None, None).html
+    asya_mail_compose::Body::new(&Fragment::from_text(text), None, None).html
 }
 
 /// The text of a draft of the server's, as HTML.
@@ -1325,11 +1328,11 @@ fn html_of(body: &MessageBody) -> String {
 
 /// The fields of a draft of the server's.
 fn fields_of(record: &MessageRecord, body: &MessageBody) -> Fields {
-    let list = |people: &[my_mail_graph::Mailbox]| -> Vec<String> {
+    let list = |people: &[asya_mail_graph::Mailbox]| -> Vec<String> {
         people
             .iter()
             .map(|person| {
-                my_mail_compose::RecipientEntry::from(&Person {
+                asya_mail_compose::RecipientEntry::from(&Person {
                     name: DisplayName::new(&person.name),
                     address: ClaimedAddress::new(&person.address),
                 })
@@ -1343,9 +1346,9 @@ fn fields_of(record: &MessageRecord, body: &MessageBody) -> Fields {
         cc: list(&record.cc),
         bcc: list(&body.bcc),
         importance: importance_number(match record.importance {
-            my_mail_graph::Importance::Low => my_mail_model::Importance::Low,
-            my_mail_graph::Importance::High => my_mail_model::Importance::High,
-            _ => my_mail_model::Importance::Normal,
+            asya_mail_graph::Importance::Low => asya_mail_model::Importance::Low,
+            asya_mail_graph::Importance::High => asya_mail_model::Importance::High,
+            _ => asya_mail_model::Importance::Normal,
         }),
         ..Fields::default()
     }
@@ -1354,7 +1357,7 @@ fn fields_of(record: &MessageRecord, body: &MessageBody) -> Fields {
 /// Whether a message at Microsoft is encrypted, by all of it.
 async fn is_closed<M: Mailbox>(
     client: &GraphClient<M>,
-    id: &my_mail_graph::MessageId,
+    id: &asya_mail_graph::MessageId,
 ) -> Result<bool, Trouble> {
     let bytes = AtMicrosoft::whole(client, id).await?;
     Ok(own_draft::payload_of(bytes).await?.is_some())
@@ -1530,7 +1533,7 @@ pub(super) async fn keep(store: &Store, fetched: Fetched) -> Result<Opening, Tro
 /// Opens a draft of this computer.
 pub(super) async fn stored(
     here_is: Stock,
-    draft: my_mail_model::DraftId,
+    draft: asya_mail_model::DraftId,
     sender: impl FnOnce(AccountId) -> Option<Sender>,
     known: Known,
 ) -> Result<Option<Opening>, Trouble> {
@@ -1544,7 +1547,7 @@ pub(super) async fn stored(
         NotClosed::Keys(error) => Trouble::Closed(error),
         _ => Trouble::Unreadable,
     })?;
-    // Nothing of it was kept before my-mail ended: it says so.
+    // Nothing of it was kept before Asya Mail ended: it says so.
     let is_lost = body.is_none();
     let body = body.unwrap_or_default();
     let Some(from) = sender(row.account).filter(|_| !row.dropped) else {
@@ -1565,7 +1568,7 @@ pub(super) async fn stored(
         is_cut,
     } = read;
     if is_cut {
-        // Nothing we keep is ([`my_mail_compose::SavedBody::read_own`]). Should it happen all the same, it
+        // Nothing we keep is ([`asya_mail_compose::SavedBody::read_own`]). Should it happen all the same, it
         // is not opened: the next saving would write what is left over what is there.
         tracing::error!("a stored draft cannot be read whole; it stays as it is");
         return Err(Trouble::Unreadable);
@@ -1622,8 +1625,8 @@ pub(super) async fn picture<M: Mailbox>(
     client: Option<Client<M>>,
     closer: Option<Closer>,
     at: PictureAt,
-) -> Option<my_mail_pictures::Picture> {
-    let limit = my_mail_pictures::MAX_PICTURE_BYTES as u64;
+) -> Option<asya_mail_pictures::Picture> {
+    let limit = asya_mail_pictures::MAX_PICTURE_BYTES as u64;
     let bytes = match at {
         PictureAt::Here(bytes) => bytes,
         PictureAt::Closed(file) => {
@@ -1656,7 +1659,7 @@ pub(super) async fn picture<M: Mailbox>(
             bytes
         }
     };
-    my_mail_pictures::Picture::read(bytes).ok()
+    asya_mail_pictures::Picture::read(bytes).ok()
 }
 
 #[cfg(test)]

@@ -1,13 +1,13 @@
 //! Reminders, as Outlook keeps them: which are due, and snoozing and dismissing one for every device at once.
 //!
 //! <https://learn.microsoft.com/graph/api/user-reminderview>, `event-snoozereminder`, `event-dismissreminder`
-//! (read 2026-12-23), with `Calendars.ReadWrite`, on work and personal accounts. my-mail works out from the
+//! (read 2026-12-23), with `Calendars.ReadWrite`, on work and personal accounts. Asya Mail works out from the
 //! events themselves when to remind, so that it does offline too; what is asked here is what another device
 //! snoozed or dismissed.
 
 use std::fmt;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::{Value, json};
 
 use crate::calendar::{

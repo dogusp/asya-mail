@@ -25,13 +25,13 @@ fn opened(path: &Path) -> File {
 
 #[track_caller]
 pub(super) fn assert_private(path: &Path) {
-    let is_closed = my_mail_system::private::is_closed(&opened(path)).unwrap();
+    let is_closed = asya_mail_system::private::is_closed(&opened(path)).unwrap();
     assert!(is_closed, "others may read {}", path.display());
 }
 
 #[track_caller]
 pub(super) fn assert_open(path: &Path) {
-    let is_closed = my_mail_system::private::is_closed(&opened(path)).unwrap();
+    let is_closed = asya_mail_system::private::is_closed(&opened(path)).unwrap();
     assert!(!is_closed, "{} was closed", path.display());
 }
 

@@ -5,12 +5,12 @@
 
 mod common;
 
-use common::{client, fixture, json, preferences};
-use my_mail_graph::{
+use asya_mail_graph::{
     ContactCard, ContactChange, ContactDelta, ContactField, ContactFolderId, ContactId,
     ContactOutcome, ContactPlace, ContactRecord, DeltaLink, ErrorKind, GraphClient, GraphError,
     Mailbox, PageNext, TransactionId,
 };
+use common::{client, fixture, json, preferences};
 use serde_json::{Value, json as value};
 use wiremock::matchers::{header, method, path, query_param, query_param_contains};
 use wiremock::{Mock, MockServer, ResponseTemplate};
@@ -66,7 +66,7 @@ fn changed(server: &MockServer, changes: &Value) -> String {
     contact.to_string()
 }
 
-async fn known<T: my_mail_graph::AccessTokens>(client: &GraphClient<T>) -> ContactRecord {
+async fn known<T: asya_mail_graph::AccessTokens>(client: &GraphClient<T>) -> ContactRecord {
     let id = ContactId::from_stored(LENA).unwrap();
     client.contact(&MAIN, &id).await.unwrap().unwrap()
 }

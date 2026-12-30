@@ -1,10 +1,10 @@
 //! `Editor`: the QML singleton behind the rich-text editor (ARCHITECTURE §9.7), through the C++ shim
 //! (`app/shims/editor.cpp`). QML gives it the `textDocument` of a `TextEdit` and where the cursor
 //! is; it holds nothing itself. What comes from the clipboard is decided and cleaned in
-//! [`paste`](super::paste), and link addresses are checked by `my-mail-compose`.
+//! [`paste`](super::paste), and link addresses are checked by `asya-mail-compose`.
 
+use asya_mail_compose::link_target;
 use cxx_qt_lib::{CaseSensitivity, QByteArray, QColor, QString, QStringList};
-use my_mail_compose::link_target;
 
 use super::long_words;
 use super::paste::{self, Clipboard, Paste};
@@ -41,9 +41,9 @@ pub mod qobject {
         type QQuickTextDocument;
     }
 
-    #[namespace = "mymail"]
+    #[namespace = "asyamail"]
     unsafe extern "C++" {
-        include!("my-mail/shims/editor.h");
+        include!("asya-mail/shims/editor.h");
 
         /// See `app/shims/editor.h`.
         ///

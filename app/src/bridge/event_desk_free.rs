@@ -4,12 +4,12 @@
 //!
 //! Beside the form a time that is chosen counts at once. On the page of a narrow window it counts once it is used ([`Panel::found`]).
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     AttendeeKind, EventTime, FormAct, FormValue, FreeTimes, NotFree, NotFreeThen, PersonsTimes,
     Taken, UsedPlace, Verdict, Wall, matching_places, moments, on_own_clock, on_the_wall,
 };
-use my_mail_core::writing::{RecipientList, Whom};
-use my_mail_core::{Day, EmailAddress, Event, OccurrenceTime, Recipient, Timestamp, initials};
+use asya_mail_core::writing::{RecipientList, Whom};
+use asya_mail_core::{Day, EmailAddress, Event, OccurrenceTime, Recipient, Timestamp, initials};
 
 use super::super::agenda_text::span;
 use super::super::calendar_change_text::short_day;

@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_model::AccountId;
-use my_mail_store::{Store, StoreError};
+use asya_mail_model::AccountId;
+use asya_mail_store::{Store, StoreError};
 use tokio::sync::{Notify, mpsc};
 use tokio::task::{AbortHandle, JoinSet};
 use tokio::time::Instant;

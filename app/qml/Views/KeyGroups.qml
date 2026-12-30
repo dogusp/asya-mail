@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A key in groups of four letters, as two people read them to each other (DESIGN §3.41): two lines of five, or four of four. A
 // line never breaks; with large text the groups move closer together. A screen reader reads line by line.

@@ -4,12 +4,12 @@
 //! Every name here comes out of a message or a certificate and is untrusted. **A mark never names whoever a message says it is from:**
 //! "Signed by" is followed by what the certificate says, or by the address the signature was held against.
 
-use my_mail_core::keys::KeyKind;
-use my_mail_core::protection::{
+use asya_mail_core::keys::KeyKind;
+use asya_mail_core::protection::{
     CannotOpen, Doubt, EncryptionMark, FrameState, HowKnown, KeyChoice, LookedUp, NotKnown,
     ProtectedFrame, ProtectionNotice, ProtectionView, SignatureMark, Signer,
 };
-use my_mail_core::{Mailbox, Quote, ReadMessage, TextLink, Timestamp, address_key, is_from_file};
+use asya_mail_core::{Mailbox, Quote, ReadMessage, TextLink, Timestamp, address_key, is_from_file};
 
 use super::keys_text::{day, near_day};
 use super::message_text::first_name;
@@ -990,7 +990,7 @@ impl Words<'_> {
     fn which_key(
         &self,
         choices: &[KeyChoice],
-        tried: &[my_mail_core::keys::OwnKeyId],
+        tried: &[asya_mail_core::keys::OwnKeyId],
     ) -> NoticeFace {
         let is_tried = |choice: &KeyChoice| tried.contains(&choice.key);
         let next = choices.iter().position(|choice| !is_tried(choice));

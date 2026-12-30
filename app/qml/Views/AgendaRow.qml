@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One row of the agenda (DESIGN §3.15). `kind` says which:
 // - `day`: the heading of a day ("Today"); `part`: that of a part of the results ("Coming up");

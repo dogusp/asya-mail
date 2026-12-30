@@ -1,6 +1,6 @@
 //! Bringing in keys: what is taken from a file, what is told of the rest, and who writes with it afterwards.
 
-use my_mail_store::AskPassphrase;
+use asya_mail_store::AskPassphrase;
 
 use super::bench::{DAY, ME, Made, Step, WORDS, World, file, named, ring, secret, today};
 use crate::keys::own::{BroughtIn, Came, NotDone, addresses};
@@ -16,7 +16,7 @@ impl World {
     }
 }
 
-fn here(came: &BroughtIn) -> Vec<my_mail_store::OwnKeyId> {
+fn here(came: &BroughtIn) -> Vec<asya_mail_store::OwnKeyId> {
     let one = |one: &Came| match one {
         Came::Here(key) => Some(*key),
         _ => None,

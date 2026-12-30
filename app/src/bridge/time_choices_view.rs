@@ -1,8 +1,8 @@
 //! When to snooze to, or to flag for (DESIGN §3.13): the lines of the menu, then a month and a time
 //! to choose from. Plain Rust, tested without Qt; the arithmetic is the core's (`times`).
 
-use my_mail_core::times::{self, USUAL_TIMES};
-use my_mail_core::{Day, FlagChange, FlagDates, MailAction, SelectionFacts, TimeZone, Timestamp};
+use asya_mail_core::times::{self, USUAL_TIMES};
+use asya_mail_core::{Day, FlagChange, FlagDates, MailAction, SelectionFacts, TimeZone, Timestamp};
 
 use super::when::Calendar;
 

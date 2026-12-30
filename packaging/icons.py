@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Draws the icons for Windows and macOS from the one drawing, packaging/flatpak/io.github.dogusp.my-mail.svg.
+"""Draws the icons for Windows and macOS from the one drawing, packaging/flatpak/io.github.dogusp.asya-mail.svg.
 
-    icons.py            writes windows/my-mail.ico, windows/my-mail.png and macos/my-mail.icns
+    icons.py            writes windows/asya-mail.ico, windows/asya-mail.png and macos/asya-mail.icns
     icons.py --check    fails when one of them was drawn from another drawing
 
 Both kinds are containers of PNG pictures. The drawing is done by ImageMagick with librsvg, which GitHub's machines for
@@ -17,14 +17,14 @@ import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DRAWING = HERE / "flatpak" / "io.github.dogusp.my-mail.svg"
+DRAWING = HERE / "flatpak" / "io.github.dogusp.asya-mail.svg"
 # Windows draws the sizes between these itself.
 ICO = [16, 20, 24, 32, 40, 48, 64, 256]
 # The kinds of an ICNS that hold a PNG, with their size in pixels: 16 to 512 points, each once more for screens with twice
 # as many.
 ICNS = [("icp4", 16), ("icp5", 32), ("ic11", 32), ("ic12", 64), ("ic07", 128), ("ic13", 256), ("ic08", 256)]
 ICNS += [("ic14", 512), ("ic09", 512), ("ic10", 1024)]
-FILES = [HERE / "windows/my-mail.ico", HERE / "windows/my-mail.png", HERE / "macos/my-mail.icns"]
+FILES = [HERE / "windows/asya-mail.ico", HERE / "windows/asya-mail.png", HERE / "macos/asya-mail.icns"]
 
 
 def draw(size, mark):

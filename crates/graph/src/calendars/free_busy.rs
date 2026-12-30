@@ -7,7 +7,7 @@
 //!   [`SUGGESTIONS_PERMISSION`] or [`SHARED_CALENDARS_PERMISSION`](crate::SHARED_CALENDARS_PERMISSION).
 //!
 //! **Neither exists for personal accounts** ("Not supported", both
-//! permission tables, read 2026-12-23): there only the user's own calendar is known. my-mail's own suggestions
+//! permission tables, read 2026-12-23): there only the user's own calendar is known. Asya Mail's own suggestions
 //! are worked out from the free times (the same for every provider); Microsoft's are here for an account that
 //! has the permission anyway.
 //!
@@ -16,7 +16,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 
-use my_mail_model::{EmailAddress, address_key};
+use asya_mail_model::{EmailAddress, address_key};
 use serde_json::{Value, json};
 
 use super::draft::Invitee;
@@ -37,7 +37,7 @@ use crate::tokens::AccessTokens;
 const MAX_SCHEDULES: usize = 20;
 /// "The time period … must be less than 62 days".
 const MAX_DAYS: i64 = 62;
-/// How long one character of `availabilityView` is: as finely as my-mail plans.
+/// How long one character of `availabilityView` is: as finely as Asya Mail plans.
 const VIEW_MINUTES: i64 = 15;
 /// The most suggestions asked for.
 const MAX_SUGGESTIONS: u8 = 50;
@@ -343,8 +343,8 @@ fn from_view(view: &str, span: TimeSpan) -> Option<Vec<BusyTime>> {
             .start()
             .unix_millis()
             .checked_add(slot.checked_mul(step)?)?;
-        let start = my_mail_model::Timestamp::from_unix_millis(at);
-        let end = my_mail_model::Timestamp::from_unix_millis(at.saturating_add(step));
+        let start = asya_mail_model::Timestamp::from_unix_millis(at);
+        let end = asya_mail_model::Timestamp::from_unix_millis(at.saturating_add(step));
         match busy.last_mut() {
             Some(last) if last.time.end() == start && last.show_as == show_as => {
                 last.time = TimeSpan::new(last.time.start(), end)?;
@@ -424,7 +424,7 @@ fn suggestion(value: &Value) -> Option<SuggestedTime> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::Timestamp;
+    use asya_mail_model::Timestamp;
 
     use super::*;
 

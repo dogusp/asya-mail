@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // Bringing in mail, calendars and contacts from files, step by step (DESIGN §3.43): looking through the file, its password, what Gmail's labels mean, what is in it,
 // where to, Microsoft's permission, the card about IMAP, and how it ended. It is there as long as the core has a step (`MailFiles.step`), from

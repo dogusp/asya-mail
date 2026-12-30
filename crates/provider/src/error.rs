@@ -2,9 +2,9 @@
 
 use std::time::Duration;
 
-use my_mail_gmail::GmailError;
-use my_mail_graph::GraphError;
-use my_mail_imap::ImapError;
+use asya_mail_gmail::GmailError;
+use asya_mail_graph::GraphError;
+use asya_mail_imap::ImapError;
 
 /// What is done about an error. Each means the same whoever the provider is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -13,9 +13,9 @@ pub enum ErrorKind {
     SignInAgain,
     /// The sign-in did not include the permission for this: ask for it in a new one.
     PermissionMissing,
-    /// The organisation does not let my-mail in; its administrator can.
+    /// The organisation does not let Asya Mail in; its administrator can.
     BlockedByAdmin,
-    /// The interface my-mail uses is switched off in the user's own project at the provider.
+    /// The interface Asya Mail uses is switched off in the user's own project at the provider.
     ApiDisabled,
     /// No connection: work from what is stored and try again when online.
     Offline,
@@ -62,9 +62,9 @@ pub enum ErrorKind {
     Other,
 }
 
-impl From<my_mail_graph::ErrorKind> for ErrorKind {
-    fn from(kind: my_mail_graph::ErrorKind) -> Self {
-        use my_mail_graph::ErrorKind as Graph;
+impl From<asya_mail_graph::ErrorKind> for ErrorKind {
+    fn from(kind: asya_mail_graph::ErrorKind) -> Self {
+        use asya_mail_graph::ErrorKind as Graph;
         match kind {
             Graph::SignInAgain => Self::SignInAgain,
             Graph::Offline => Self::Offline,
@@ -87,9 +87,9 @@ impl From<my_mail_graph::ErrorKind> for ErrorKind {
     }
 }
 
-impl From<my_mail_gmail::ErrorKind> for ErrorKind {
-    fn from(kind: my_mail_gmail::ErrorKind) -> Self {
-        use my_mail_gmail::ErrorKind as Gmail;
+impl From<asya_mail_gmail::ErrorKind> for ErrorKind {
+    fn from(kind: asya_mail_gmail::ErrorKind) -> Self {
+        use asya_mail_gmail::ErrorKind as Gmail;
         match kind {
             Gmail::SignInAgain => Self::SignInAgain,
             Gmail::Offline => Self::Offline,
@@ -111,9 +111,9 @@ impl From<my_mail_gmail::ErrorKind> for ErrorKind {
     }
 }
 
-impl From<my_mail_imap::ErrorKind> for ErrorKind {
-    fn from(kind: my_mail_imap::ErrorKind) -> Self {
-        use my_mail_imap::ErrorKind as Imap;
+impl From<asya_mail_imap::ErrorKind> for ErrorKind {
+    fn from(kind: asya_mail_imap::ErrorKind) -> Self {
+        use asya_mail_imap::ErrorKind as Imap;
         match kind {
             Imap::SignInAgain => Self::SignInAgain,
             Imap::Offline => Self::Offline,
@@ -165,7 +165,7 @@ pub enum ProviderError {
     /// What the server, which is named, gave as a message cannot be read.
     #[error("{0} gave a message that cannot be read")]
     Unreadable(&'static str),
-    /// my-mail is being closed.
+    /// Asya Mail is being closed.
     #[error("it was ended before it was done")]
     Interrupted,
 }
@@ -209,11 +209,11 @@ impl ProviderError {
     pub fn is_keyring_locked(&self) -> bool {
         match self {
             Self::Graph(error) => matches!(error.underlying(), GraphError::Token(token)
-                if token.problem() == my_mail_graph::TokenProblem::KeyringLocked),
+                if token.problem() == asya_mail_graph::TokenProblem::KeyringLocked),
             Self::Gmail(error) => matches!(beneath_gmail(error), GmailError::Token(token)
-                if token.problem() == my_mail_gmail::TokenProblem::KeyringLocked),
+                if token.problem() == asya_mail_gmail::TokenProblem::KeyringLocked),
             Self::Imap(error) => matches!(beneath_imap(error), ImapError::Credential(credential)
-                if credential.problem() == my_mail_imap::CredentialProblem::KeyringLocked),
+                if credential.problem() == asya_mail_imap::CredentialProblem::KeyringLocked),
             Self::UnusableCursor(_)
             | Self::WrongScope(_)
             | Self::Unsupported(_)
@@ -332,9 +332,9 @@ mod tests {
 
     #[test]
     fn a_kind_means_the_same_at_every_provider() {
-        use my_mail_gmail::ErrorKind as Gmail;
-        use my_mail_graph::ErrorKind as Graph;
-        use my_mail_imap::ErrorKind as Imap;
+        use asya_mail_gmail::ErrorKind as Gmail;
+        use asya_mail_graph::ErrorKind as Graph;
+        use asya_mail_imap::ErrorKind as Imap;
 
         for (graph, gmail, imap, ours) in [
             (
@@ -506,9 +506,9 @@ mod tests {
 
     #[test]
     fn a_locked_keyring_is_told_from_other_reasons_to_have_no_token() {
-        use my_mail_gmail::{TokenProblem as GmailToken, TokenUnavailable as GmailUnavailable};
-        use my_mail_graph::{TokenProblem, TokenUnavailable};
-        use my_mail_imap::{CredentialProblem, CredentialUnavailable};
+        use asya_mail_gmail::{TokenProblem as GmailToken, TokenUnavailable as GmailUnavailable};
+        use asya_mail_graph::{TokenProblem, TokenUnavailable};
+        use asya_mail_imap::{CredentialProblem, CredentialUnavailable};
 
         let graph = |problem| {
             ProviderError::from(GraphError::Token(TokenUnavailable::new(

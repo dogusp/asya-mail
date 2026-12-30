@@ -1,6 +1,6 @@
-use my_mail_core::keys::{DamagedFile, Easy, FileTrouble, LeftOut};
-use my_mail_core::writing::DraftId;
-use my_mail_core::{AccountKind, AccountSummary, Timestamp};
+use asya_mail_core::keys::{DamagedFile, Easy, FileTrouble, LeftOut};
+use asya_mail_core::writing::DraftId;
+use asya_mail_core::{AccountKind, AccountSummary, Timestamp};
 
 use super::super::mail_data::tests::account;
 use super::super::when::tests::{NOW, calendar};
@@ -769,7 +769,7 @@ fn a_key_that_drafts_need_stays_when_the_dialog_is_closed() {
         desk.told(),
         ("The key can't be removed yet.".to_owned(), true)
     );
-    // Another my-mail removed it: there is nothing to ask any more.
+    // Another Asya Mail removed it: there is nothing to ask any more.
     desk.open_at(Step::RemoveAnyway {
         key: number(1),
         lost: drafts(&[5, 6]),
@@ -944,7 +944,7 @@ fn a_key_whose_passphrase_is_gone_is_brought_in_again() {
 }
 
 #[test]
-fn a_key_another_my_mail_removed_closes_its_step() {
+fn a_key_another_asya_mail_removed_closes_its_step() {
     let mut desk = Desk::with_key();
     desk.manage();
     desk.page.keys.clear();
@@ -1764,7 +1764,7 @@ fn several_damaged_files_are_named_and_a_new_one_is_asked_about() {
         desk.face().problem,
         "The damaged files couldn't be deleted. Another program may have one open. Try again."
     );
-    // Another my-mail deleted them.
+    // Another Asya Mail deleted them.
     desk.page.damaged_files = Vec::new();
     desk.show();
     assert_eq!(desk.step(), "");

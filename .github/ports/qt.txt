@@ -1,5 +1,5 @@
 # Qt for the trial on Windows and macOS (ports.py qt): Qt's own builds, as packaging/bundle/qt.txt has them for Linux.
-# Only what my-mail is built with. Both follow that file: the same versions, changed together.
+# Only what Asya Mail is built with. Both follow that file: the same versions, changed together.
 #
 # <SHA-256> <address under https://download.qt.io/online/qtsdkrepository/>
 # The checksums are those Qt publishes beside each archive (<address>.sha256).

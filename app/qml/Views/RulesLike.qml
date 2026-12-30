@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // "Mail like this one" (DESIGN §3.42): the short form of a new rule, from "Always do this with such mail…" in a
 // message's menu. "More…" opens the whole editor, filled in.

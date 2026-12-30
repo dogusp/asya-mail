@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The formatting bar (DESIGN §3.2): one Tab stop, 44 tall. It shows what is on at the cursor of
 // `area` and changes the text there; the text keeps the focus. Where the bar does not fit, the rarer

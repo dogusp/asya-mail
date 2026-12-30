@@ -8,8 +8,8 @@
 
 use std::collections::HashMap;
 
-use my_mail_core::calendar::{Act, Answer, CalendarCommand, CalendarEvent, Key, Reply};
-use my_mail_core::{
+use asya_mail_core::calendar::{Act, Answer, CalendarCommand, CalendarEvent, Key, Reply};
+use asya_mail_core::{
     Availability, BusyTime, Command, Day, Event, InvitationAnswer, MessageId, ReadingCommand,
     ReadingEvent, TimeZone, Timestamp, times,
 };
@@ -429,7 +429,7 @@ fn length(start: Timestamp, end: Timestamp) -> i64 {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{Problem, ProblemReason};
+    use asya_mail_core::{Problem, ProblemReason};
 
     use super::super::calendar_change_text::Doing;
     use super::super::when::tests::{NOW, calendar};

@@ -1,6 +1,6 @@
 //! A mailbox that has labels (Gmail): one message in several places, labels that are renamed, and folders that lie in nothing.
 
-use my_mail_model::{
+use asya_mail_model::{
     Capabilities, CategoryColour, FolderName, Marks, Place, Places, RemoteFolder, SNOOZED,
     ServerId, Whereabouts,
 };
@@ -106,7 +106,7 @@ impl Bench {
     }
 
     fn page(&mut self, changes: Vec<MailboxChange>) -> mailbox_sync::MailboxApplied {
-        let cursor = my_mail_model::DeltaCursor::Done("history".parse().unwrap());
+        let cursor = asya_mail_model::DeltaCursor::Done("history".parse().unwrap());
         let page = MailboxPage { changes, cursor };
         mailbox_sync::apply(&mut self.connection, path(), self.account, page, NOW).unwrap()
     }
@@ -135,7 +135,7 @@ impl Bench {
         self.message(server_id).folder
     }
 
-    fn message(&mut self, server_id: &str) -> my_mail_model::MessageSummary {
+    fn message(&mut self, server_id: &str) -> asya_mail_model::MessageSummary {
         let id = MessageId::from_raw(self.number(server_id)).unwrap();
         messages::summary(&self.connection, path(), id)
             .unwrap()
@@ -316,7 +316,7 @@ fn marks_are_put_on_and_taken_off() {
     assert_eq!(page.changed.len(), 1);
     assert_eq!(page.folders, [bench.inbox, bench.all]);
     let now = bench.message("new");
-    assert!(!now.read && now.flag == my_mail_model::FlagStatus::Flagged);
+    assert!(!now.read && now.flag == asya_mail_model::FlagStatus::Flagged);
     assert_eq!(
         (now.folder, now.categories),
         (bench.all, vec![name("Trip")])
@@ -708,7 +708,7 @@ fn snoozed_messages_outlive_their_label() {
     for _ in 0..2 {
         let page = crate::FolderPage {
             changes: vec![crate::FolderChange::Remove("Label_1".parse().unwrap())],
-            cursor: my_mail_model::DeltaCursor::Done("folders".parse().unwrap()),
+            cursor: asya_mail_model::DeltaCursor::Done("folders".parse().unwrap()),
         };
         let account = bench.account;
         crate::folders::apply(
@@ -817,7 +817,7 @@ fn chosen_folders_without_labels_are_what_they_show() {
         remote_folder("work", FolderRole::Regular),
     ];
     let ids = add_folders(&mut connection, account, folders);
-    for (server_id, folder) in [("a", 0), ("b", 1), ("c", 1), ("my-mail:draft:7", 0)] {
+    for (server_id, folder) in [("a", 0), ("b", 1), ("c", 1), ("asya-mail:draft:7", 0)] {
         let messages = vec![remote_message(server_id, 1)];
         crate::testing::add_messages(&mut connection, ids[folder], messages);
     }
@@ -1025,7 +1025,7 @@ fn messages_of_an_account_without_labels_are_refused() {
         let theirs = messages::summary(&bench.connection, path(), theirs);
         let theirs = theirs.unwrap().unwrap();
         assert_eq!(theirs.folder, folders[0]);
-        assert_eq!(theirs.categories, [] as [my_mail_model::CategoryName; 0]);
+        assert_eq!(theirs.categories, [] as [asya_mail_model::CategoryName; 0]);
     };
 
     let done = bench.db(|db| act(db, &Chosen::Messages(vec![ours, theirs]), &to, NOW));

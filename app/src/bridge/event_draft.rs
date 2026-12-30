@@ -2,9 +2,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::Timestamp;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QStringList, QVariant};
-use my_mail_core::Timestamp;
 
 use super::desktop::parent_window;
 use super::event_desk::{self as desk, EventDesk, Face, FormId, Places};

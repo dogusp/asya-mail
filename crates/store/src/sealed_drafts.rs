@@ -15,7 +15,7 @@
 //! - **With the text and with each file stands which of our keys opens it** (`sealed_for`): when the account has another key, or the draft
 //!   another account, it is closed anew for that one ([`Store::reseal_draft`]) before the old key may go.
 
-use my_mail_model::{DraftId, Timestamp};
+use asya_mail_model::{DraftId, Timestamp};
 use rusqlite::{Connection, params};
 
 use crate::db::Db;
@@ -61,7 +61,7 @@ pub enum DraftText {
     Readable(String),
     /// Encrypted for whoever writes it.
     Sealed(Vec<u8>),
-    /// It is to be encrypted, and nothing of it was written down before my-mail ended.
+    /// It is to be encrypted, and nothing of it was written down before Asya Mail ended.
     NotYet,
 }
 
@@ -205,7 +205,7 @@ pub(crate) fn leave_behind(
                     file.media_type,
                     i64::try_from(file.size).unwrap_or(i64::MAX),
                     file.content_id,
-                    file.server_id.as_ref().map(my_mail_model::ServerId::as_str),
+                    file.server_id.as_ref().map(asya_mail_model::ServerId::as_str),
                     file.asked,
                     file.stored.as_ref().filter(|_| kept),
                     file.sha256.filter(|_| is_unknown)
@@ -408,7 +408,7 @@ impl Store {
         .await
     }
 
-    /// The draft was to be sent, and my-mail ended before it was known whether it goes encrypted: it is a draft again
+    /// The draft was to be sent, and Asya Mail ended before it was known whether it goes encrypted: it is a draft again
     /// ([`DraftRow::held_back`]).
     ///
     /// # Errors

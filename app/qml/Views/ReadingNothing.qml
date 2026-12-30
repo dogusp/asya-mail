@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The reading pane without a message (DESIGN §3.1, "States"): an invitation to choose one with the
 // folder's counts, or how many are selected with what can be done with them together. Those

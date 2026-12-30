@@ -1,6 +1,8 @@
 //! The words of automatic replies (DESIGN §3.22, §3.23). Plain Rust, tested without Qt.
 
-use my_mail_core::{Narrowed, Problem, ProblemReason, ReminderOf, RepliesMistake, RepliesOn, Zone};
+use asya_mail_core::{
+    Narrowed, Problem, ProblemReason, ReminderOf, RepliesMistake, RepliesOn, Zone,
+};
 
 use super::reading_text::reason;
 use super::when::Calendar;
@@ -31,7 +33,7 @@ pub(crate) fn not_read(problem: &Problem, whose: &str) -> String {
     reason(problem.reason, whose)
 }
 
-/// Fewer than all get them, as it is set at Google; my-mail only says so.
+/// Fewer than all get them, as it is set at Google; Asya Mail only says so.
 pub(crate) const fn narrowed(to: Narrowed) -> &'static str {
     match to {
         Narrowed::Contacts => "At Google it is set that only your contacts get this.",
@@ -59,7 +61,7 @@ pub(crate) fn not_saved(problem: &Problem, on: &RepliesOn, whose: &str) -> Strin
 }
 
 /// How long ago they were read, while there is no connection.
-pub(crate) fn as_of(calendar: &Calendar, read_at: my_mail_core::Timestamp) -> String {
+pub(crate) fn as_of(calendar: &Calendar, read_at: asya_mail_core::Timestamp) -> String {
     let when = match calendar.behind(read_at) {
         (day, time) if day == "today" => format!("at {time}"),
         (day, time) if day == "yesterday" => format!("yesterday at {time}"),
@@ -190,7 +192,7 @@ pub(crate) fn reminder<'a>(
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountId, Timestamp};
+    use asya_mail_core::{AccountId, Timestamp};
 
     use super::super::when::tests::{NOW, calendar};
     use super::*;

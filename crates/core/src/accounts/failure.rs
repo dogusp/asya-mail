@@ -5,7 +5,7 @@ use std::error::Error;
 use std::fmt::Write as _;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use my_mail_auth::{AuthError, AuthErrorKind};
+use asya_mail_auth::{AuthError, AuthErrorKind};
 
 use super::view::SignInFailure;
 

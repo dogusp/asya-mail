@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The agenda, in the message list's place (DESIGN §3.15): eight days from top to bottom.
 // What is in it, which row is the present time and which meeting is chosen are the core's (`agenda`,

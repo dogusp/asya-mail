@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Settings (DESIGN §3.9): the dialog frame, the section navigation on the left and the selected
 // section on the right. The sections and the one shown are the core's (`Settings`,
@@ -157,7 +157,7 @@ Dialog {
     Connections {
         target: dialog.people
 
-        // The keys were removed, here or by another my-mail.
+        // The keys were removed, here or by another Asya Mail.
         function onPersonChanged() {
             if (dialog.people.person.length === 0 && dialog.subPage === "person") {
                 dialog.leavePerson()

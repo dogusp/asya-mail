@@ -1,13 +1,13 @@
-//! An Outlook file as a source: the words of `my-mail-pst-helper` made those of this crate.
+//! An Outlook file as a source: the words of `asya-mail-pst-helper` made those of this crate.
 
 use std::collections::{HashMap, VecDeque};
 use std::fs::File;
 use std::io::{Seek as _, SeekFrom};
 use std::path::PathBuf;
 
-use my_mail_model::{FolderName, Timestamp};
-use my_mail_pst::{Contents, FolderKind, ItemKind, MessageId};
-use my_mail_pst_helper::{Error as HelperError, PstFile};
+use asya_mail_model::{FolderName, Timestamp};
+use asya_mail_pst::{Contents, FolderKind, ItemKind, MessageId};
+use asya_mail_pst_helper::{Error as HelperError, PstFile};
 
 use crate::account::Ledger;
 use crate::archive::number_of;
@@ -39,7 +39,7 @@ impl Outlook {
     /// Opens it; with a `known` print only if it is the same file.
     pub(crate) async fn open(
         path: PathBuf,
-        options: my_mail_pst_helper::Options,
+        options: asya_mail_pst_helper::Options,
         known: Option<Print>,
     ) -> Result<Self, OpenError> {
         let opened = {
@@ -177,7 +177,7 @@ impl Outlook {
         &mut self,
         id: MessageId,
         out: &File,
-    ) -> Result<my_mail_pst_helper::Message, ReadError> {
+    ) -> Result<asya_mail_pst_helper::Message, ReadError> {
         let out = out.try_clone().map_err(ReadError::Output)?;
         let out = blocking(move || {
             let mut out = out;
@@ -225,7 +225,7 @@ impl Place {
 /// A folder that is gone through.
 #[derive(Clone, Copy)]
 struct Open {
-    theirs: my_mail_pst::FolderId,
+    theirs: asya_mail_pst::FolderId,
     own: Place,
     /// How many items are said to be in it, and how many came.
     items: u64,
@@ -321,16 +321,16 @@ impl Look {
         self.of = contents.mail();
         let mut tree = Tree::default();
         let mut shelves = 0;
-        let mut nodes: HashMap<my_mail_pst::FolderId, Node> = HashMap::new();
+        let mut nodes: HashMap<asya_mail_pst::FolderId, Node> = HashMap::new();
         let is_damaged = is_cut_off || contents.is_damaged;
         for folder in contents.folders {
             let parent = folder.parent.and_then(|parent| nodes.get(&parent).copied());
             let role = match folder.role {
-                Some(my_mail_pst::Role::Deleted) => Some(Role::Deleted),
-                Some(my_mail_pst::Role::Junk) => Some(Role::Junk),
-                Some(my_mail_pst::Role::Sent) => Some(Role::Sent),
-                Some(my_mail_pst::Role::Outbox) => Some(Role::Outbox),
-                Some(my_mail_pst::Role::Found) => Some(Role::Found),
+                Some(asya_mail_pst::Role::Deleted) => Some(Role::Deleted),
+                Some(asya_mail_pst::Role::Junk) => Some(Role::Junk),
+                Some(asya_mail_pst::Role::Sent) => Some(Role::Sent),
+                Some(asya_mail_pst::Role::Outbox) => Some(Role::Outbox),
+                Some(asya_mail_pst::Role::Found) => Some(Role::Found),
                 _ => None,
             };
             let kind = match folder.kind {
@@ -391,7 +391,7 @@ impl Look {
     }
 
     /// A calendar or contacts, to be gone through like a folder of mail.
-    fn shelf(&mut self, number: u32, kind: items::ItemKind, folder: &my_mail_pst::Folder) {
+    fn shelf(&mut self, number: u32, kind: items::ItemKind, folder: &asya_mail_pst::Folder) {
         self.ready.push_back(Found::Shelf(ShelfFound {
             number,
             name: FolderName::new(&folder.name),
@@ -410,7 +410,7 @@ impl Look {
         }
     }
 
-    fn messages(&mut self, folder: &mut Open, items: &[my_mail_pst_helper::Item], file: u64) {
+    fn messages(&mut self, folder: &mut Open, items: &[asya_mail_pst_helper::Item], file: u64) {
         let mut entries = Vec::new();
         let mut at = Vec::new();
         for item in items {
@@ -463,15 +463,15 @@ impl Look {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_pst::Folder;
-    use my_mail_pst_helper::Item;
+    use asya_mail_pst::Folder;
+    use asya_mail_pst_helper::Item;
 
     use super::*;
 
     fn folder(id: u32, parent: Option<u32>, items: u64) -> Folder {
         Folder {
-            id: my_mail_pst::FolderId::from_number(id),
-            parent: parent.map(my_mail_pst::FolderId::from_number),
+            id: asya_mail_pst::FolderId::from_number(id),
+            parent: parent.map(asya_mail_pst::FolderId::from_number),
             name: "Rome".to_owned(),
             kind: FolderKind::Mail,
             role: None,
@@ -483,7 +483,7 @@ mod tests {
     fn contents(folders: Vec<Folder>) -> Contents {
         Contents {
             folders,
-            left_out: my_mail_pst::LeftOut::default(),
+            left_out: asya_mail_pst::LeftOut::default(),
             is_damaged: false,
             is_complete: true,
         }
@@ -569,7 +569,7 @@ mod tests {
         let mut deep = (0..70)
             .map(|id| folder(id + 1, (id > 0).then_some(id), 0))
             .collect::<Vec<_>>();
-        deep[0].role = Some(my_mail_pst::Role::Deleted);
+        deep[0].role = Some(asya_mail_pst::Role::Deleted);
         let mut look = Look::new();
         look.start(contents(deep), false);
         for found in &look.ready {

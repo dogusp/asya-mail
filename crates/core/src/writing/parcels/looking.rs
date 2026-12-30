@@ -15,13 +15,13 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_compose::{Evidence, State, Wait};
-use my_mail_graph::SendState;
-use my_mail_model::{AccountId, DraftId, FolderRole, ServerId, Timestamp};
-use my_mail_provider::gmail_post::{AtGmail, GmailLook, GmailPost, GmailPostError};
-use my_mail_provider::imap::{FolderPosition, ImapMailbox, SentLook, SentMessage};
-use my_mail_provider::{Client, ProviderError};
-use my_mail_store::{ParcelRow, ParcelState, SentEnd, Store, StoreError};
+use asya_mail_compose::{Evidence, State, Wait};
+use asya_mail_graph::SendState;
+use asya_mail_model::{AccountId, DraftId, FolderRole, ServerId, Timestamp};
+use asya_mail_provider::gmail_post::{AtGmail, GmailLook, GmailPost, GmailPostError};
+use asya_mail_provider::imap::{FolderPosition, ImapMailbox, SentLook, SentMessage};
+use asya_mail_provider::{Client, ProviderError};
+use asya_mail_store::{ParcelRow, ParcelState, SentEnd, Store, StoreError};
 use tokio::time::Instant;
 
 use super::{Job, Parcel, STORE_AGAIN, What, Work, later};
@@ -295,7 +295,7 @@ impl<M> Parcel<M> {
         }
     }
 
-    /// my-mail ends: a look can be made at the next start, and what is done for a copy in Sent goes on there. An upload that is
+    /// Asya Mail ends: a look can be made at the next start, and what is done for a copy in Sent goes on there. An upload that is
     /// cut off is noted, so it is looked for before another one.
     pub(in crate::writing) fn end_search(&mut self) {
         if self.way == Way::Parcel {

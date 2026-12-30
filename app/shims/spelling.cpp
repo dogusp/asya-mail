@@ -1,4 +1,4 @@
-#include "my-mail/shims/spelling.h"
+#include "asya-mail/shims/spelling.h"
 
 #include <QtCore/QHash>
 #include <QtCore/QLocale>
@@ -11,7 +11,7 @@
 #include <algorithm>
 #include <utility>
 
-namespace mymail {
+namespace asyamail {
 
 namespace {
 
@@ -279,4 +279,4 @@ QString languageName(const QString& name, bool withRegion)
     return words;
 }
 
-} // namespace mymail
+} // namespace asyamail

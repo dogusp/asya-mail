@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // Managing an account's categories (DESIGN §3.13): each with its colour, which a click changes, how
 // many messages have it, and Delete, which can be undone from its toast. Microsoft does not let a

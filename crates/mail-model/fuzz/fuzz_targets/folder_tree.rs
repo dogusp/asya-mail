@@ -5,8 +5,8 @@
 
 #![no_main]
 
+use asya_mail_model::{AccountId, Folder, FolderId, FolderName, FolderRole, folder_tree};
 use libfuzzer_sys::fuzz_target;
-use my_mail_model::{AccountId, Folder, FolderId, FolderName, FolderRole, folder_tree};
 
 const ROLES: [FolderRole; 7] = [
     FolderRole::Inbox,

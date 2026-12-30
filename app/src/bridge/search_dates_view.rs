@@ -2,7 +2,7 @@
 //! searched between. Among mail only today and the days before it can be chosen, among events a year back and ahead
 //! (§3.30). Plain Rust, tested without Qt.
 
-use my_mail_core::{Day, times};
+use asya_mail_core::{Day, times};
 
 use super::when::Calendar;
 

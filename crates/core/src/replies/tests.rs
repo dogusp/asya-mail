@@ -1,15 +1,15 @@
 //! The hub over a real store, with fake mailboxes.
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 
-use my_mail_auth::AccessToken;
-use my_mail_graph::{AccessTokens, TokenProblem, TokenUnavailable};
+use asya_mail_auth::AccessToken;
+use asya_mail_graph::{AccessTokens, TokenProblem, TokenUnavailable};
 use serde_json::{Value, json};
 use tokio::task::JoinHandle;
 use wiremock::{Mock, MockServer, ResponseTemplate, matchers};
 
-use my_mail_model::{AccountId, Timestamp};
+use asya_mail_model::{AccountId, Timestamp};
 
 use super::*;
 use crate::Events;
@@ -28,6 +28,7 @@ const PACE: Pace = Pace {
     again: Duration::from_millis(200),
     read_last: PATIENCE,
     send_last: PATIENCE,
+    now: Timestamp::now,
 };
 
 /// Longer than any test waits.
@@ -501,25 +502,31 @@ async fn the_reminder_turns_them_off_and_undo_brings_them_back() {
 
 #[tokio::test]
 async fn the_reminder_goes_when_the_time_is_over() {
-    // On a busy machine the first may be over before it is read.
-    for left in [5000, 15_000] {
-        let end = Timestamp::now().unix_millis() + left;
-        let end = jiff::Timestamp::from_millisecond(end).unwrap();
-        let end = end.strftime("%Y-%m-%dT%H:%M:%S").to_string();
-        let mut bench = Bench::new(&setting("scheduled", "2020-01-01T00:00:00", &end)).await;
-        bench.asked(&format!("GET {SETTING}"), 1).await;
-        bench.open();
-        bench.current().await;
-        bench.send(RepliesCommand::Query);
-        let on = bench.on(|_| true).await;
-        if on.is_empty() {
-            continue;
-        }
-        assert!(on[0].until.is_some());
-        bench.on(<[_]>::is_empty).await;
-        return;
-    }
-    panic!("the time was over before it was read, twice");
+    // Its own clock: however busy the machine is, the hour isn't over before it is read.
+    static AHEAD: AtomicI64 = AtomicI64::new(0);
+    let real = || Timestamp::now().unix_millis();
+    let pace = Pace {
+        now: || {
+            let ahead = AHEAD.load(Ordering::SeqCst);
+            Timestamp::from_unix_millis(Timestamp::now().unix_millis() + ahead)
+        },
+        ..PACE
+    };
+    let end = real() / 1000 * 1000 + 3_600_000;
+    let written = jiff::Timestamp::from_millisecond(end).unwrap();
+    let written = written.strftime("%Y-%m-%dT%H:%M:%S").to_string();
+    let setting = setting("scheduled", "2020-01-01T00:00:00", &written);
+    let mut bench = Bench::at_pace(&setting, pace).await;
+    bench.asked(&format!("GET {SETTING}"), 1).await;
+    bench.open();
+    bench.current().await;
+    bench.send(RepliesCommand::Query);
+    let on = bench.on(|_| true).await;
+    assert_eq!(on[0].until.map(Timestamp::unix_millis), Some(end));
+    // A moment before the end. Nothing but the clock says that it has come.
+    AHEAD.store(end - real() - 300, Ordering::SeqCst);
+    bench.send(RepliesCommand::Query);
+    bench.on(<[_]>::is_empty).await;
 }
 
 #[tokio::test]
@@ -554,7 +561,7 @@ async fn zones_are_found_and_outlook_opens() {
 
 #[test]
 fn each_provider_has_a_page_of_its_own() {
-    use my_mail_model::AccountKind;
+    use asya_mail_model::AccountKind;
     for (kind, host) in [
         (AccountKind::WorkOrSchool, "https://outlook.office.com/"),
         (AccountKind::Personal, "https://outlook.live.com/"),
@@ -1122,7 +1129,7 @@ async fn discard_ends_a_save_that_waits() {
 }
 
 #[tokio::test]
-async fn what_waits_when_my_mail_quits_is_kept_and_not_sent() {
+async fn what_waits_when_asya_mail_quits_is_kept_and_not_sent() {
     let (mut bench, _) = one_save_waits_for_another().await;
     bench.restart().await;
     assert_eq!(bench.fake.asked(PATCH), 1);

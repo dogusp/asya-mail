@@ -1,8 +1,8 @@
 //! Where a mail domain has the keys of its people: the Web Key Directory (draft-koch-openpgp-webkey-service-22).
 
-use my_mail_net::Host;
-use my_mail_seal::facts::Address;
-use my_mail_seal::pgp::PublicKeys;
+use asya_mail_net::Host;
+use asya_mail_seal::facts::Address;
+use asya_mail_seal::pgp::PublicKeys;
 use sha1::{Digest as _, Sha1};
 use url::Url;
 

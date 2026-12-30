@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-namespace mymail {
+namespace asyamail {
 
 namespace {
 
@@ -77,4 +77,4 @@ void styleTitle(QQuickTextDocument* document, double lineHeight)
     all.setBlockFormat(format);
 }
 
-} // namespace mymail
+} // namespace asyamail

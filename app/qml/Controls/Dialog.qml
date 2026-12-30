@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The modal dialog frame of DESIGN §3.9, shared by every dialog: `pane`, 1 px `borderStrong`,
 // radius 12, `shadowDialog`, on `scrimTint` + `scrim`; a 52 px header with the title

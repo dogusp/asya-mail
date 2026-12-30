@@ -8,7 +8,7 @@
 //! out: single events, occurrences and exceptions come, never a series.
 //!
 //! **What changed since** ([`GraphClient::event_delta`]) is bound to the span its round began with, which is
-//! inside the link. A view that moves on in time therefore needs a new round for the new span: my-mail keeps
+//! inside the link. A view that moves on in time therefore needs a new round for the new span: Asya Mail keeps
 //! one round for a fixed stretch (say a month back to a year on) and begins another when that has grown old.
 //! Further:
 //! - It takes no `$select`: every event comes whole, with its body.
@@ -22,7 +22,7 @@
 use std::collections::{HashMap, HashSet};
 use std::time::SystemTime;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::Value;
 use url::Url;
 

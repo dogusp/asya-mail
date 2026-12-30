@@ -1,7 +1,7 @@
 //! Characters of a message's text that are not shown as written: controls and the characters that
 //! turn text around.
 
-use my_mail_model::is_default_ignorable;
+use asya_mail_model::is_default_ignorable;
 
 /// What happens to a character of the text.
 enum Fate {

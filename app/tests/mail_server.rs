@@ -16,14 +16,14 @@ use std::net::Ipv4Addr;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_model::ConfirmedFolders;
+use asya_mail_store::{SentCopies, Store};
 use common::{EVERYTHING, Fake, Folder, Trick};
 use desk::import::{
     bring_it_in, open_import_and_export, page_anew, page_from_the_list, stands, step, tab_to,
 };
 use desk::{App, Desk, keysym};
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
-use my_mail_model::ConfirmedFolders;
-use my_mail_store::{SentCopies, Store};
 use tokio::io::{AsyncBufRead, AsyncBufReadExt, AsyncRead, AsyncWrite, AsyncWriteExt, BufReader};
 use tokio::net::TcpListener;
 use tokio_rustls::TlsAcceptor;
@@ -277,7 +277,7 @@ fn name_the_folders(app: &mut App) {
 
 /// The names of the folders the user named, in the order of `ConfirmedFolders::ROLES`.
 fn named(desk: &Desk) -> Vec<String> {
-    let mail = desk.folder.join("data").join("my-mail");
+    let mail = desk.folder.join("data").join("asya-mail");
     desk.runtime.block_on(async move {
         let store = Store::open(mail).await.unwrap();
         let account = store.accounts().await.unwrap()[0].id;
@@ -295,7 +295,7 @@ fn named(desk: &Desk) -> Vec<String> {
 
 /// The account's name, and what is noted about the copy in Sent.
 fn account_now(desk: &Desk) -> (String, SentCopies) {
-    let mail = desk.folder.join("data").join("my-mail");
+    let mail = desk.folder.join("data").join("asya-mail");
     desk.runtime.block_on(async move {
         let store = Store::open(mail).await.unwrap();
         let account = store.accounts().await.unwrap().remove(0);
@@ -608,7 +608,7 @@ fn dav_beside(desk: &mut Desk) -> FakeDav {
         .map(|(of, stands)| format!("{of}:{stands}"))
         .collect();
     desk.servers.push((
-        my_mail::TEST_DAV_VAR,
+        asya_mail::TEST_DAV_VAR,
         format!("{} {} {}", network.dns, ports.join(","), root.display()),
     ));
     dav
@@ -691,7 +691,7 @@ fn takeout(desk: &Desk) -> std::path::PathBuf {
 
 /// The events in the calendar an import made: the only one beside `work`.
 fn events_there(dav: &FakeDav) -> Vec<(String, String)> {
-    let made = |request: &my_mail_dav::fake::Request| {
+    let made = |request: &asya_mail_dav::fake::Request| {
         let name = request.path.trim_end_matches('/').rsplit('/').next();
         (request.method == "MKCALENDAR").then(|| name.unwrap().to_owned())
     };
@@ -702,7 +702,7 @@ fn events_there(dav: &FakeDav) -> Vec<(String, String)> {
     names.map(|name| (calendar.clone(), name)).collect()
 }
 
-/// Mail, events and contacts of a Google Takeout go to a mail server with one for calendars and contacts beside it. my-mail ends while the
+/// Mail, events and contacts of a Google Takeout go to a mail server with one for calendars and contacts beside it. Asya Mail ends while the
 /// events come in and brings in the rest at its next start; then all of it is taken out again, but for an event that was changed since.
 #[test]
 fn a_takeout_comes_into_an_account_with_a_calendar_server() {
@@ -798,8 +798,8 @@ fn the_agenda_has_the_events_of_a_calendar_server() {
         return;
     };
     let dav = dav_beside(&mut desk);
-    let today = my_mail_model::Day::from_epoch_days(
-        my_mail_model::Timestamp::now()
+    let today = asya_mail_model::Day::from_epoch_days(
+        asya_mail_model::Timestamp::now()
             .unix_millis()
             .div_euclid(86_400_000),
     )

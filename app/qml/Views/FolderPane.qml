@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The folder pane (DESIGN §3.1): New mail, the favourites and accounts as one tree, the next meeting, and
 // the Mail and Calendar buttons. The tree is the core's `Folders` model (ARCHITECTURE

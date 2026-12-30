@@ -4,9 +4,9 @@
 //! character that is not visible ASCII in an encoded form or not at all. So no text, wherever it comes
 //! from, can end its field and begin another.
 
+use asya_mail_compose::{MessageIdHeader, Recipient};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use my_mail_compose::{MessageIdHeader, Recipient};
 
 use super::WriteError;
 use super::encode::hex;
@@ -472,12 +472,12 @@ mod tests {
     proptest! {
         #[test]
         fn a_text_comes_back(value in "([a-z=?_é日 ]|\\PC){0,120}") {
-            let value = my_mail_model::Subject::new(&value);
+            let value = asya_mail_model::Subject::new(&value);
             let written = subject(value.as_str());
             prop_assert!(written.is_ascii());
             prop_assert!(written.split("\r\n").all(|line| line.len() <= 90));
             let read = decode_header_text(written.strip_prefix("Subject:").unwrap().as_bytes());
-            prop_assert_eq!(my_mail_model::Subject::new(&read), value);
+            prop_assert_eq!(asya_mail_model::Subject::new(&read), value);
         }
 
         #[test]

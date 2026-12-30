@@ -1,4 +1,4 @@
-//! From what an IMAP server says to what my-mail keeps, with a defined answer for everything that is missing or odd.
+//! From what an IMAP server says to what Asya Mail keeps, with a defined answer for everything that is missing or odd.
 //!
 //! | Missing or odd | What is kept |
 //! |---|---|
@@ -10,12 +10,12 @@
 
 use std::hash::{BuildHasher as _, Hash as _, Hasher as _};
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Flags, GmailData, Keyword, MessageFlags, MessageRecord, Part, PartKind, Structure, Uid,
     UidValidity,
 };
-use my_mail_mime::{MessageView, Mime};
-use my_mail_model::{
+use asya_mail_mime::{MessageView, Mime};
+use asya_mail_model::{
     CategoryName, Classification, FlagStatus, Importance, InternetId, MeetingMessage, MessagePatch,
     MessageProtection, Place, Preview, References, RemoteMessage, ServerId, Subject, Timestamp,
 };
@@ -81,7 +81,7 @@ pub(super) fn flags_news(
     (patch, Some(Whereabouts::Places(marking.places)))
 }
 
-/// A number that is another one, but for a chance nobody meets, when anything of the flags my-mail shows is different, or of the labels, where
+/// A number that is another one, but for a chance nobody meets, when anything of the flags Asya Mail shows is different, or of the labels, where
 /// they are followed.
 pub(super) fn flags_digest(
     state: &std::hash::RandomState,
@@ -117,7 +117,7 @@ pub(super) fn own_parts(structure: &Structure) -> impl Iterator<Item = &Part> {
     })
 }
 
-pub(super) fn parameter<'a>(list: &'a [my_mail_imap::Parameter], name: &str) -> Option<&'a [u8]> {
+pub(super) fn parameter<'a>(list: &'a [asya_mail_imap::Parameter], name: &str) -> Option<&'a [u8]> {
     list.iter()
         .find(|one| one.name == name || one.name.starts_with(&format!("{name}*")))
         .map(|one| one.value.as_slice())

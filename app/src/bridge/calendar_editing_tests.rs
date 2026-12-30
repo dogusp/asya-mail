@@ -1,7 +1,7 @@
 //! What the user does with the events of a view. Now is Thursday 17 December 2026, 10:00, and the week from Monday is shown.
 
-use my_mail_core::Event;
-use my_mail_core::calendar::{
+use asya_mail_core::Event;
+use asya_mail_core::calendar::{
     CalendarEvent, CalendarRights, Cursor, EventId, Room, Shape, ShownView, View,
 };
 
@@ -63,7 +63,10 @@ impl Run {
         };
         run.logic.set_shown(true);
         run.logic.set_room(7, 2, 5, false);
-        let work = account(my_mail_core::AccountKind::WorkOrSchool, "alex@example.com");
+        let work = account(
+            asya_mail_core::AccountKind::WorkOrSchool,
+            "alex@example.com",
+        );
         let listed = |raw, name: &str, change| ListedCalendar {
             id: id(raw),
             account: work.id,
@@ -79,7 +82,7 @@ impl Run {
             is_closed: false,
             waits: false,
             is_going: false,
-            offers: my_mail_core::calendar::Offers::default(),
+            offers: asya_mail_core::calendar::Offers::default(),
             rights: CalendarRights {
                 add: change,
                 change,

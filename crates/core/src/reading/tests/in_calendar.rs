@@ -3,14 +3,14 @@
 
 use std::num::NonZeroU16;
 
-use jiff::tz::TimeZone;
-use my_mail_compose::UndoWindow;
-use my_mail_dav::Kind;
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
-use my_mail_model::{
+use asya_mail_compose::UndoWindow;
+use asya_mail_dav::Kind;
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_model::{
     ConfirmedFolders, DavOrigin, DavServers, Encryption, MailServer, MailServers, NewAccess,
     Origin, Permissions,
 };
+use jiff::tz::TimeZone;
 
 use super::by_mail::mail;
 use super::*;
@@ -92,7 +92,7 @@ async fn add_account(store: &Store) -> AccountId {
         identity: mail.mailbox().into(),
         address: ME.parse().unwrap(),
         display_name: DisplayName::new("Test Person"),
-        registration: AppRegistration::MyMail,
+        registration: AppRegistration::AsyaMail,
         access: NewAccess::Imap {
             mail: Box::new(mail),
             dav: Box::new(dav),
@@ -143,7 +143,7 @@ impl Said {
             .into_bytes()
     }
 
-    /// As a calendar has it, whose server leaves the mails to my-mail.
+    /// As a calendar has it, whose server leaves the mails to Asya Mail.
     fn file(&self) -> String {
         let event = self
             .event()
@@ -255,7 +255,7 @@ impl Both {
         self.dav.text("work", HELD)
     }
 
-    /// The meeting wherever my-mail put it.
+    /// The meeting wherever Asya Mail put it.
     fn file(&self) -> Option<String> {
         let names = self.dav.names("work");
         self.dav.text("work", names.first()?)
@@ -336,10 +336,10 @@ impl Bench {
         calendar: &mpsc::UnboundedSender<calendar::Input>,
         mut waiting: mpsc::UnboundedReceiver<calendar::Input>,
     ) -> mpsc::UnboundedReceiver<writing::Input> {
-        let mut config = my_mail_sync::CalendarConfig::default();
+        let mut config = asya_mail_sync::CalendarConfig::default();
         config.soon = Duration::from_millis(20);
         // What a server refuses is tried a few times.
-        config.offline_backoff = my_mail_sync::Backoff {
+        config.offline_backoff = asya_mail_sync::Backoff {
             first: Duration::from_millis(10),
             longest: Duration::from_millis(50),
         };

@@ -10,12 +10,12 @@
 use std::collections::HashMap;
 use std::io::{Read, Seek};
 
-use jiff::ToSpan as _;
-use jiff::civil::{Date, DateTime};
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Answer, Attendee, AttendeeKind, Calendar, CalendarTime, Class, Event, Length,
     Organizer, Role, ShowAs, Status, Trigger,
 };
+use jiff::ToSpan as _;
+use jiff::civil::{Date, DateTime};
 
 use super::repeat::{Changed, Repeat, Words, minutes};
 use super::zone::{Definition, Rule, Zone, known};

@@ -9,7 +9,7 @@
 
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     DraftId, FolderRole, Importance, MAX_RECIPIENTS, Mailbox, MessageId, Preview, ServerId, Subject,
 };
 use rusqlite::{TransactionBehavior, params};
@@ -41,7 +41,7 @@ pub(crate) const KEEPING: &str = "
     END;
     CREATE TRIGGER drafts_list_gone AFTER DELETE ON drafts BEGIN
         DELETE FROM messages WHERE account_id IN (SELECT id FROM accounts)
-            AND server_id = 'my-mail:draft:' || old.id;
+            AND server_id = 'asya-mail:draft:' || old.id;
     END;
     CREATE TRIGGER draft_files_list_added AFTER INSERT ON draft_files BEGIN
         INSERT INTO drafts_to_list (draft_id) SELECT id FROM drafts
@@ -85,7 +85,7 @@ pub(crate) const KEEPING: &str = "
 /// The ids of the messages that stand for drafts of this computer only. By way of the drafts, which are
 /// few; the account is any, since a draft may just have moved.
 pub(crate) const ROWS_HERE: &str = "SELECT x.id FROM drafts AS d CROSS JOIN accounts AS a \
-     CROSS JOIN messages AS x ON x.account_id = a.id AND x.server_id = 'my-mail:draft:' || d.id";
+     CROSS JOIN messages AS x ON x.account_id = a.id AND x.server_id = 'asya-mail:draft:' || d.id";
 
 /// How many drafts are listed at once.
 const PIECE: i64 = 20;

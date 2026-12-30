@@ -2,11 +2,11 @@
 
 use std::io::{Read, Seek};
 
-use my_mail_ical::{
+use asya_mail_ical::{
     CardDate, CardVersion, Chat, Contact, Email, Label, Member, Name, Page, PartialDate, Phone,
     PostalAddress,
 };
-use my_mail_model::address_key;
+use asya_mail_model::address_key;
 
 use super::bytes::Bytes;
 use super::event::{day_is_doubtful, day_of};

@@ -2,17 +2,17 @@
 //! which judges the mail against it; nothing here changes anything.
 //!
 //! **"Not on this computer yet" is never "not there".** As long as a calendar was not read whole its server is asked for the meeting, and
-//! where that gets no answer nobody can say. Google puts a meeting there by itself, and before my-mail reads it: there the server is asked
+//! where that gets no answer nobody can say. Google puts a meeting there by itself, and before Asya Mail reads it: there the server is asked
 //! also when everything was read ([`Served`]).
 
-use jiff::tz::TimeZone;
-use my_mail_ical::Series;
-use my_mail_model::{
+use asya_mail_ical::Series;
+use asya_mail_model::{
     AccountId, Day, EventId, EventKind, EventNews, EventRecord, EventSeen, EventTime, ItemVersion,
     Kept, OccurrenceKey, OccurrenceTime, RemoteId, Timestamp,
 };
-use my_mail_provider::calendar::{google_meeting, meeting_of};
-use my_mail_store::{OpenEvent, Store, StoreError, ViewRow, ViewSpan, Waits};
+use asya_mail_provider::calendar::{google_meeting, meeting_of};
+use asya_mail_store::{OpenEvent, Store, StoreError, ViewRow, ViewSpan, Waits};
+use jiff::tz::TimeZone;
 
 use super::clients::CalendarClients;
 use super::days::Wall;
@@ -408,7 +408,7 @@ const fn meaning(row: &ViewRow) -> Meaning {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{EventDraft, EventWish, StoredEvent};
+    use asya_mail_model::{EventDraft, EventWish, StoredEvent};
 
     use super::*;
 

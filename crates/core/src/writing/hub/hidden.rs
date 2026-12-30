@@ -9,8 +9,8 @@
 
 use std::path::Path;
 
-use my_mail_model::DraftId;
-use my_mail_store::{
+use asya_mail_model::DraftId;
+use asya_mail_store::{
     Copied, DraftFile, HiddenFate, HiddenPeople, NewDraftFile, Protection, SealedFrom, Store,
 };
 
@@ -64,7 +64,7 @@ pub(super) fn noted(hidden: &Hidden) -> HiddenPeople {
     }
 }
 
-/// Whether a file is a message whose Bcc is asked about: not one that my-mail made to be dragged out of it. Those lose it without a word.
+/// Whether a file is a message whose Bcc is asked about: not one that Asya Mail made to be dragged out of it. Those lose it without a word.
 pub(super) fn is_asked_about(path: &Path, is_ours: bool) -> bool {
     attached::is_message(path) && !is_ours
 }

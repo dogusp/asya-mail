@@ -8,10 +8,10 @@ use std::fmt::Write as _;
 use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use common::{berlin, series, window};
-use my_mail_ical::{
+use asya_mail_ical::{
     Address, Calendar, Contact, Ignored, Message, Parties, ReadError, Rule, Verdict, Window,
 };
+use common::{berlin, series, window};
 
 /// A test build is some ten times slower than a real one, and other work runs beside it.
 const SOON: Duration = Duration::from_secs(10);
@@ -272,8 +272,10 @@ fn text_from_outside_cannot_add_lines() {
     let event = series.master_mut().unwrap();
     event.set_summary(evil);
     event.set_categories(&[evil, "b"]);
-    let mut person =
-        my_mail_ical::Attendee::new(my_mail_ical::Address::mailbox("a@example.com\r\nX:1"), evil);
+    let mut person = asya_mail_ical::Attendee::new(
+        asya_mail_ical::Address::mailbox("a@example.com\r\nX:1"),
+        evil,
+    );
     person.comment = evil.to_owned();
     event.set_attendees(&[person]);
     let text = series.to_calendar().to_text();
@@ -285,15 +287,15 @@ fn text_from_outside_cannot_add_lines() {
             .contains(|letter: char| letter.is_ascii_control())
     );
 
-    let mut card = Contact::new("a\r\nX:1", my_mail_ical::CardVersion::V4);
-    card.set_emails(&[my_mail_ical::Email {
+    let mut card = Contact::new("a\r\nX:1", asya_mail_ical::CardVersion::V4);
+    card.set_emails(&[asya_mail_ical::Email {
         address: evil.to_owned(),
-        label: my_mail_ical::Label::Custom(evil.to_owned()),
+        label: asya_mail_ical::Label::Custom(evil.to_owned()),
         is_preferred: true,
     }]);
-    card.set_pages(&[my_mail_ical::Page {
+    card.set_pages(&[asya_mail_ical::Page {
         address: evil.to_owned(),
-        label: my_mail_ical::Label::Home,
+        label: asya_mail_ical::Label::Home,
     }]);
     let text = card.to_text();
     assert!(!text.contains("\r\nBEGIN:"));
@@ -349,7 +351,7 @@ fn nothing_at_the_ends_of_time_breaks() {
                 let _ = series.split_at(one.id, "two", jiff::Timestamp::MAX, &zone);
                 let _ = series.change(one.id, &zone);
             }
-            let end = my_mail_ical::CalendarTime::parse("99991231T235959Z", None).unwrap();
+            let end = asya_mail_ical::CalendarTime::parse("99991231T235959Z", None).unwrap();
             series.move_to(&end, &end, &zone);
             let _ = series.to_calendar().to_text();
         }

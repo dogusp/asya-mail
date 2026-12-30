@@ -426,7 +426,7 @@ fn month_stops(month: &MonthGrid, day: usize, minute: u16) -> Vec<Cursor> {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_model::{Day, OccurrenceTime, Timestamp};
+    use asya_mail_model::{Day, OccurrenceTime, Timestamp};
     use proptest::prelude::*;
 
     use super::super::days::MINUTE;

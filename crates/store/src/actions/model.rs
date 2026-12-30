@@ -12,7 +12,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
-use my_mail_model::{
+use asya_mail_model::{
     Capabilities, Classification, DeltaCursor, FlagStatus, FolderRole, InternetId, ListScope,
     Marks, MessagePatch, Place, Places, RemoteFolder, Whereabouts,
 };
@@ -385,7 +385,7 @@ impl World {
             .map(|(id, name)| organise::RemoteCategory {
                 server_id: id.parse().unwrap(),
                 name: CategoryName::new(name).unwrap(),
-                colour: my_mail_model::CategoryColour::NONE,
+                colour: asya_mail_model::CategoryColour::NONE,
             })
             .collect();
         let account = self.account.to_string();
@@ -1270,7 +1270,7 @@ impl World {
         }
     }
 
-    fn is_busy(&self, id: &my_mail_model::ServerId) -> bool {
+    fn is_busy(&self, id: &asya_mail_model::ServerId) -> bool {
         self.busy.contains(&self.was[id.as_str()])
     }
 
@@ -1507,7 +1507,7 @@ impl World {
         self.last_said.insert(name, said);
     }
 
-    fn look(&self, id: &my_mail_model::ServerId) -> Answer {
+    fn look(&self, id: &asya_mail_model::ServerId) -> Answer {
         // One that is not under this id is looked for by its `Message-ID`.
         let name = &self.was[id.as_str()];
         self.mails.get(name).map_or(Answer::Gone, |mail| {
@@ -1520,7 +1520,7 @@ impl World {
 
     fn send(
         &mut self,
-        id: &my_mail_model::ServerId,
+        id: &asya_mail_model::ServerId,
         send: &Send,
         fate: Fate,
         arrives: bool,
@@ -1693,7 +1693,7 @@ impl World {
         let waiting = self.db(|db| {
             db.all(
                 "SELECT m.server_id FROM message_changes AS c JOIN messages AS m ON m.id = c.message_id \
-                 JOIN folders AS f ON f.id = m.folder_id WHERE f.server_id NOT LIKE 'my-mail:new:%' \
+                 JOIN folders AS f ON f.id = m.folder_id WHERE f.server_id NOT LIKE 'asya-mail:new:%' \
                  UNION SELECT server_id FROM message_deletions",
                 [],
                 |row| row.get::<_, String>(0),
@@ -1816,9 +1816,9 @@ fn event() -> impl Strategy<Value = Event> {
     let name = |name: &str| CategoryName::new(name).unwrap();
     let action = prop_oneof![
         1 => any::<bool>().prop_map(MailAction::Read),
-        1 => Just(MailAction::Flag(my_mail_model::FlagChange::Set)),
-        1 => Just(MailAction::Flag(my_mail_model::FlagChange::Clear)),
-        1 => Just(MailAction::Flag(my_mail_model::FlagChange::Complete)),
+        1 => Just(MailAction::Flag(asya_mail_model::FlagChange::Set)),
+        1 => Just(MailAction::Flag(asya_mail_model::FlagChange::Clear)),
+        1 => Just(MailAction::Flag(asya_mail_model::FlagChange::Complete)),
         1 => Just(MailAction::Categories {
             add: vec![name("Red")],
             remove: vec![name("Blue")]
@@ -1923,11 +1923,11 @@ impl World {
             Event::Act(chosen, action) => {
                 let action = match action {
                     // There a message is flagged or not, and not sorted; what cannot be is not offered.
-                    MailAction::Flag(my_mail_model::FlagChange::Complete)
+                    MailAction::Flag(asya_mail_model::FlagChange::Complete)
                     | MailAction::Focus(_)
                         if self.labels.is_some() =>
                     {
-                        MailAction::Flag(my_mail_model::FlagChange::Clear)
+                        MailAction::Flag(asya_mail_model::FlagChange::Clear)
                     }
                     action => action,
                 };
@@ -2222,7 +2222,7 @@ fn a_mail_that_was_not_deleted_after_all_is_found_again() {
         Event::Act(vec![1], MailAction::DeleteForever),
         Event::Work(Fate::Refused),
         Event::Renumber(0),
-        Event::Act(vec![1], MailAction::Flag(my_mail_model::FlagChange::Set)),
+        Event::Act(vec![1], MailAction::Flag(asya_mail_model::FlagChange::Set)),
     ] {
         world.run(event);
     }
@@ -2286,14 +2286,14 @@ fn two_rows_of_a_mail_that_was_moved_again_become_one() {
             Event::Elsewhere(0, 2),
             Event::Act(
                 vec![0, 0],
-                MailAction::Flag(my_mail_model::FlagChange::Complete),
+                MailAction::Flag(asya_mail_model::FlagChange::Complete),
             ),
         ],
         vec![
             Event::Act(vec![0], MailAction::Read(false)),
             Event::Act(
                 vec![2],
-                MailAction::Flag(my_mail_model::FlagChange::Complete),
+                MailAction::Flag(asya_mail_model::FlagChange::Complete),
             ),
             Event::Elsewhere(2, 3),
             Event::Page(3, 1),
@@ -2378,7 +2378,7 @@ fn a_message_destroyed_between_an_answer_and_the_pass_over_a_mailbox_goes() {
         add: vec![CategoryName::new("Red").unwrap()],
         remove: vec![CategoryName::new("Blue").unwrap()],
     };
-    let flag = MailAction::Flag(my_mail_model::FlagChange::Set);
+    let flag = MailAction::Flag(asya_mail_model::FlagChange::Set);
     let histories = [
         (
             0,

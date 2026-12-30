@@ -1,4 +1,4 @@
-//! Gmail behind its own API, as a [`World`]: a fake Gmail for each account ([`my_mail_gmail::fake`]), whose requests are heard one by one,
+//! Gmail behind its own API, as a [`World`]: a fake Gmail for each account ([`asya_mail_gmail::fake`]), whose requests are heard one by one,
 //! so that whatever goes wrong or happens elsewhere happens at the moment a story names.
 //!
 //! - A sealed mail lies in a draft there until that draft is sent. Every version of a draft is another message, and another device that
@@ -11,18 +11,18 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
 use std::time::{Duration, Instant};
 
-use my_mail_auth::AccessToken;
-use my_mail_gmail::fake::{FakeGmail, FakeMessage, FakeTokens, Fault, Listener};
-use my_mail_gmail::{
+use asya_mail_auth::AccessToken;
+use asya_mail_gmail::fake::{FakeGmail, FakeMessage, FakeTokens, Fault, Listener};
+use asya_mail_gmail::{
     AccessTokens, DraftId as Place, GmailConfig, QuotaBudget, RetryPolicy, TokenProblem,
     TokenUnavailable,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, Capabilities, ConfirmedFolders, DeltaCursor, DisplayName, FolderName, FolderRole,
     Identity, MessageId, NewAccess, NewAccount, Permissions, RemoteFolder, ServerId,
 };
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{DraftFile, DraftRow, FolderChange, FolderPage, Store};
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{DraftFile, DraftRow, FolderChange, FolderPage, Store};
 
 use super::office::{read, written};
 use super::support::{Act, Attached, Bench, Gate, Mail, Record, Tokens};
@@ -60,7 +60,7 @@ struct Rule {
     what: Happening,
 }
 
-/// What another device did that my-mail has not looked at since.
+/// What another device did that Asya Mail has not looked at since.
 struct Unseen {
     side: usize,
     word: String,
@@ -81,7 +81,7 @@ struct Book {
     about: [Option<String>; 2],
     /// The uploads that were cut off. The client asks after one by itself, and hears nothing more of it either.
     cut: BTreeSet<String>,
-    /// The `Message-ID`s of what my-mail put there.
+    /// The `Message-ID`s of what Asya Mail put there.
     ours: BTreeSet<String>,
     /// The drafts and what was sent, as they were at the last look.
     drafts: BTreeMap<String, Mail>,
@@ -95,14 +95,14 @@ struct Book {
     tried: Vec<((usize, Place), Mail)>,
     /// How many messages other devices wrote.
     theirs: usize,
-    /// The drafts my-mail made and had no answer about, until it looks through them; and those that were written anew elsewhere before that.
+    /// The drafts Asya Mail made and had no answer about, until it looks through them; and those that were written anew elsewhere before that.
     unheard: Vec<(usize, Place)>,
     apart: Vec<(usize, Place)>,
     /// The mailboxes in which a draft can still be made by an upload nobody waits for any more.
     late_makes: BTreeSet<usize>,
-    /// How much was in the log when my-mail was last killed.
+    /// How much was in the log when Asya Mail was last killed.
     killed: Option<usize>,
-    /// The first account left my-mail at some time.
+    /// The first account left Asya Mail at some time.
     has_left: bool,
     /// The drafts a request that had no answer can still write anew.
     late_writes: Vec<(usize, Place)>,
@@ -129,7 +129,7 @@ impl AccessTokens for Keys {
         let problem = *self.0.problem.lock().unwrap();
         if let Some(problem) = problem {
             return Err(TokenUnavailable::bare(match problem {
-                my_mail_graph::TokenProblem::SignInAgain => TokenProblem::SignInAgain,
+                asya_mail_graph::TokenProblem::SignInAgain => TokenProblem::SignInAgain,
                 _ => TokenProblem::Other,
             }));
         }
@@ -198,7 +198,7 @@ impl Inner {
             .collect()
     }
 
-    /// Brings the record up to date with what came and went since the last look, by my-mail (`is_ours`) or by another device.
+    /// Brings the record up to date with what came and went since the last look, by Asya Mail (`is_ours`) or by another device.
     fn look_around(&self, book: &mut Book, is_ours: bool) {
         let mut went = Vec::new();
         let mut drafts = BTreeMap::new();
@@ -253,7 +253,7 @@ impl Inner {
         }
     }
 
-    /// The same at any other time than the end of a request. What my-mail made meanwhile came from an upload it hears nothing more of.
+    /// The same at any other time than the end of a request. What Asya Mail made meanwhile came from an upload it hears nothing more of.
     fn look_between(&self, book: &mut Book) {
         let before: BTreeSet<String> = book.drafts.keys().cloned().collect();
         self.look_around(book, true);
@@ -278,13 +278,13 @@ impl Inner {
         made.map(|(id, _)| (side, id)).collect()
     }
 
-    /// Whether the last thing this mailbox was asked for is an upload whose answer my-mail didn't live to hear.
+    /// Whether the last thing this mailbox was asked for is an upload whose answer Asya Mail didn't live to hear.
     fn was_cut_by_the_end(book: &Book, side: usize) -> bool {
         let name = format!("{}: ", side + 1);
         let of_side = |line: &&String| line.starts_with(&name);
         let is_piece = |line: &String| line.contains(&format!(": {PIECE}"));
         if side == 0 && book.has_left && book.log.iter().rev().find(of_side).is_some_and(is_piece) {
-            // An account that leaves ends what is on its way, and requests go out until my-mail comes to that: when it did is not known.
+            // An account that leaves ends what is on its way, and requests go out until Asya Mail comes to that: when it did is not known.
             return true;
         }
         let Some(killed) = book.killed else {
@@ -395,7 +395,7 @@ impl Inner {
             && book.apart.contains(&(side, draft.clone()))
             && let Some((_, mail)) = book.record.went.last()
         {
-            // my-mail never heard of the draft, and now it has another name and another text: nobody can know it again.
+            // Asya Mail never heard of the draft, and now it has another name and another text: nobody can know it again.
             book.record.excused.push(mail.id.clone());
         }
         if act == Act::Sent
@@ -653,7 +653,7 @@ impl Google {
             identity: Identity::Google(format!("10000000000000000000{owner}").parse().unwrap()),
             address: format!("ann{owner}@example.org").parse().unwrap(),
             display_name: DisplayName::new("Test Person"),
-            registration: my_mail_model::AppRegistration::MyMail,
+            registration: asya_mail_model::AppRegistration::AsyaMail,
             access: NewAccess::Gmail,
             capabilities: Some(Capabilities::GMAIL),
             permissions: Permissions::default(),
@@ -706,7 +706,7 @@ impl Google {
         log.iter().filter(|line| line.contains(what)).count()
     }
 
-    /// What was sent, by my-mail or by another device.
+    /// What was sent, by Asya Mail or by another device.
     pub(super) fn went(&self) -> Vec<(bool, Mail)> {
         self.record().went
     }
@@ -772,7 +772,7 @@ impl World for Google {
         let folders = bench.store.folders(account).await.unwrap();
         let folder = folders.iter().find(|one| one.role == role).unwrap().id;
         let (side, id) = place(id);
-        let there = self.0.sides[side].message(&my_mail_gmail::MessageId::new(id).unwrap());
+        let there = self.0.sides[side].message(&asya_mail_gmail::MessageId::new(id).unwrap());
         let known = bench.known_in(folder, id, true, |known| {
             known.draft = is_draft;
             known.conversation = there.map(|there| there.thread.parse().unwrap());
@@ -805,7 +805,7 @@ impl World for Google {
         let mut book = self.0.book();
         let book = &mut *book;
         book.killed = Some(book.log.len());
-        // Another device can have sent it before that was written down, while my-mail was ending already.
+        // Another device can have sent it before that was written down, while Asya Mail was ending already.
         let of_others = |line: &&String| line.starts_with("another device: ");
         let since = book.log.iter().rev().take_while(of_others).count();
         let is_sent = |line: &String| line.starts_with("another device: Sent ");

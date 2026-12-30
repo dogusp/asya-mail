@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A square button that shows only an icon. `text` is its name: screen readers say it and the
 // tooltip shows it, with `shortcut` (the keys, as the user reads them) when there is one.

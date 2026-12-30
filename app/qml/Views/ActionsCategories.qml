@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A message's categories under its subject (DESIGN §3.13): a chip for each, 26 tall, with its dot,
 // its name and a button that takes it off.

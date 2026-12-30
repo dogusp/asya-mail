@@ -8,17 +8,17 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::Path;
 
-use my_mail_compose::{
+use asya_mail_compose::{
     AnswerKind, Attachment, AttachmentId, AttachmentWords, Blocker, Body, Changes, Draft,
     DraftSignature, Field, Fragment, MANY_PEOPLE, Mention, Original, OriginalBody, OwnAddresses,
     PictureSource, Quote, Recipient, RecipientList, Save, SavedBody, SavedState, Sender, SentAt,
     SignatureId, Warning, check, large_audience, new_content_id,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, ClaimedAddress, Importance, MAX_RECIPIENTS, Mailbox, MessageId, SafeFileName,
     Subject, Timestamp,
 };
-use my_mail_sanitize::{Policy, sanitize};
+use asya_mail_sanitize::{Policy, sanitize};
 use proptest::prelude::*;
 
 fn mailbox(name: &str, address: &str) -> Mailbox {
@@ -164,7 +164,7 @@ fn a_quoted_message_is_confined_and_harmless() {
                 <body class=\"x\" style=\"background:url(cid:bg)\"><p onclick=\"x()\">Hi \
                 <img src=\"cid:logo@example.com\"><img src=\"https://example.com/a.png\" width=\"40\">\
                 <img src=\"https://example.com/t.gif\" width=\"1\" height=\"1\"></p>\
-                <table background=\"cid:logo2\"><tr><td>my-mail-cid:text</td></tr></table>\
+                <table background=\"cid:logo2\"><tr><td>asya-mail-cid:text</td></tr></table>\
                 <script>x()</script></body></html>";
     let quote = Quote::new(&original(OriginalBody::Html(html)), AnswerKind::Reply);
     assert_eq!(
@@ -176,13 +176,13 @@ fn a_quoted_message_is_confined_and_harmless() {
         "script",
         "onclick",
         "t.gif",
-        "my-mail-body",
-        "url(\"my-mail",
+        "asya-mail-body",
+        "url(\"asya-mail",
     ] {
         assert!(!quote.html().contains(absent), "{absent}");
     }
     assert!(quote.html().contains("https://example.com/a.png"));
-    assert!(quote.html().contains("<td>my-mail-cid:text</td>"));
+    assert!(quote.html().contains("<td>asya-mail-cid:text</td>"));
     let parts = quote.pictures().iter().filter_map(|picture| match picture {
         PictureSource::Inline(id) => Some(id.as_str()),
         PictureSource::Remote(_) => None,

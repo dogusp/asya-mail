@@ -16,12 +16,12 @@ pub(crate) mod join;
 mod map;
 mod view;
 
-use my_mail_model::AccountId;
-use my_mail_store::{CalendarEntry, KeptAgenda, Store};
-use my_mail_sync::Connectivity;
+use asya_mail_model::AccountId;
+use asya_mail_store::{CalendarEntry, KeptAgenda, Store};
+use asya_mail_sync::Connectivity;
 use tokio::sync::{mpsc, oneshot, watch};
 
-pub use my_mail_model::MeetingService;
+pub use asya_mail_model::MeetingService;
 pub use view::{
     AccountTrouble, Agenda, AgendaCommand, AgendaDay, AgendaEvent, AgendaRow, AsOf, Countdown,
     EventDetails, EventKey, Known, LinkText, MonthDay, Participant, Phase, Phase as EventPhase,

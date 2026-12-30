@@ -5,8 +5,8 @@
 
 use std::fmt;
 
-use my_mail_ical::{Attendee, AttendeeKind, CalendarTime, Class, Role, Rule, ShowAs};
-use my_mail_model::address_key;
+use asya_mail_ical::{Attendee, AttendeeKind, CalendarTime, Class, Role, Rule, ShowAs};
+use asya_mail_model::address_key;
 use serde_json::{Map, Value, json};
 
 use super::range::SeriesExceptions;
@@ -61,7 +61,7 @@ pub struct EventDraft {
     pub online: bool,
     /// What the invited may do.
     pub guests: GuestRights,
-    /// What an event this one is made after said that my-mail does not read.
+    /// What an event this one is made after said that Asya Mail does not read.
     kept: Map<String, Value>,
     /// The time of the event this one is made after.
     given: Option<Given>,
@@ -608,7 +608,7 @@ fn people(wanted: &[Attendee], now: &EventRecord) -> Result<Option<Vec<Value>>, 
 
 #[cfg(test)]
 mod tests {
-    use my_mail_ical::{Address, Answer, Frequency};
+    use asya_mail_ical::{Address, Answer, Frequency};
 
     use super::super::record::tests::event;
     use super::*;

@@ -4,13 +4,13 @@
 
 mod common;
 
+use asya_mail_imap::{
+    Condition, Content, ErrorKind, Feature, FolderRef, ImapError, PartPath, Preview, Query, Term,
+    UidSet,
+};
 use common::{
     BARE, CONDSTORE, EVERYTHING, Fake, PLAIN, Trick, at, inbox, mail, named, numbers, uid, uids,
     validity,
-};
-use my_mail_imap::{
-    Condition, Content, ErrorKind, Feature, FolderRef, ImapError, PartPath, Preview, Query, Term,
-    UidSet,
 };
 
 #[tokio::test]

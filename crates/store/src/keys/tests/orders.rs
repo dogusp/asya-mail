@@ -211,7 +211,7 @@ async fn what_is_coming_is_offered_to_nobody() {
 }
 
 #[tokio::test]
-async fn a_second_my_mail_leaves_nothing_behind_either() {
+async fn a_second_asya_mail_leaves_nothing_behind_either() {
     let (mut one, _, _) = world(0).await;
     let new = Version {
         key: 2,
@@ -328,13 +328,13 @@ async fn a_full_disk_leaves_the_key_as_it_was() {
 
 /// Set in the child: the folder of its database.
 #[cfg(unix)]
-const CHILD: &str = "MY_MAIL_STORE_KEYS_CHILD";
+const CHILD: &str = "ASYA_MAIL_STORE_KEYS_CHILD";
 #[cfg(unix)]
 const REFUSED: i32 = 7;
 
 /// Set in the child: what it does, one of [`ACTS`].
 #[cfg(unix)]
-const ACT: &str = "MY_MAIL_STORE_KEYS_ACT";
+const ACT: &str = "ASYA_MAIL_STORE_KEYS_ACT";
 /// The copy is written before the change is done and is larger than what the log grows by. So that the log is cut too, one change goes without it.
 #[cfg(unix)]
 const ACTS: [&str; 3] = ["change", "change without the copy", "remove"];

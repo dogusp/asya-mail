@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The base of ChipGroup and TabGroup: a few choices of which exactly one is current. The group is
 // one Tab stop (DESIGN §4.3); Left and Right (or Up and Down) choose the one before or after,

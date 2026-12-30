@@ -1,10 +1,10 @@
 //! What the shortcut sheet lists (DESIGN §3.14): the keys of the core's commands that the interface
 //! has, and what a search finds among them. Plain Rust, tested without Qt.
 
-use my_mail_core::commands::{
+use asya_mail_core::commands::{
     COMMANDS, Group, KeyPlace, find_shortcuts, message_window_shortcuts, shortcuts, with_first,
 };
-use my_mail_core::utf16_marks;
+use asya_mail_core::utf16_marks;
 
 use super::acting::Acting;
 
@@ -161,7 +161,7 @@ fn other_word(keys: &str, wanted: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::commands::{CommandId, command};
+    use asya_mail_core::commands::{CommandId, command};
 
     use super::*;
 

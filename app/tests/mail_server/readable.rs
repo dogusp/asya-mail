@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 use std::time::Duration;
 
-use my_mail_store::KeyStore;
+use asya_mail_store::KeyStore;
 
 use super::common::Parts;
 use super::desk::pointer::Eyes;
@@ -83,7 +83,7 @@ fn an_answer_that_would_go_readable_needs_a_yes_of_its_own() {
     name_the_folders(&mut app);
     app.quit();
     // She is marked, as with "Always encrypt to these people".
-    let keys = desk.folder.join("data/my-mail");
+    let keys = desk.folder.join("data/asya-mail");
     desk.runtime.block_on(async {
         let store = KeyStore::open(keys).await.unwrap();
         let priya = PRIYA.parse().unwrap();

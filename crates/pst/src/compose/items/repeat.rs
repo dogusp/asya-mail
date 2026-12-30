@@ -3,9 +3,9 @@
 //! All its times are minutes since 1601 on the clock of the series' own time zone. It says the rule, the days that are
 //! left out, and what is different about single ones; a day that was changed stands among those left out too.
 
+use asya_mail_ical::{CalendarTime, Frequency, Rule, WeekdayOf};
 use jiff::civil::{Date, DateTime, Weekday};
 use jiff::{SignedDuration, ToSpan as _};
-use my_mail_ical::{CalendarTime, Frequency, Rule, WeekdayOf};
 
 use super::bytes::Bytes;
 

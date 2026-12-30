@@ -3,7 +3,7 @@
 // rules can tell. The style is for the screen only, so nothing of it is printed.
 ((places, style) => {
     "use strict"
-    const pieces = globalThis.myMailPieces ?? []
+    const pieces = globalThis.asyaMailPieces ?? []
     const highlight = new Highlight()
     let at = 0
     for (const [start, length] of places) {
@@ -24,13 +24,13 @@
         }))
     }
     if (highlight.size === 0) {
-        CSS.highlights.delete("my-mail-search")
+        CSS.highlights.delete("asya-mail-search")
         return 0
     }
     const sheet = new CSSStyleSheet()
     sheet.replaceSync(style)
     // Not through the document itself: see mail_marks_read.js.
     Object.getOwnPropertyDescriptor(Document.prototype, "adoptedStyleSheets").set.call(document, [sheet])
-    CSS.highlights.set("my-mail-search", highlight)
+    CSS.highlights.set("asya-mail-search", highlight)
     return highlight.size
 })

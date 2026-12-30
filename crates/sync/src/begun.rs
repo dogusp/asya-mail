@@ -2,12 +2,12 @@
 
 use std::collections::HashMap;
 
-use my_mail_model::{AccountId, ServerId};
-use my_mail_provider::imap::{MoveLog, MoveLogUnavailable, Waiting};
-use my_mail_store::{Store, StoreError};
+use asya_mail_model::{AccountId, ServerId};
+use asya_mail_provider::imap::{MoveLog, MoveLogUnavailable, Waiting};
+use asya_mail_store::{Store, StoreError};
 
 /// The [`MoveLog`] of one account. Every mailbox at a mail server that an [`Engine`](crate::Engine) works with needs it: without it a move
-/// that was cut off by the end of my-mail can leave a message twice.
+/// that was cut off by the end of Asya Mail can leave a message twice.
 #[derive(Debug, Clone)]
 pub struct BegunMoves {
     store: Store,

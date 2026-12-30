@@ -5,7 +5,7 @@
 //! its memory, and is ended when it takes too long. All it can do is read what it is given, compute, and answer.
 //! If there is a fault in a parser or in a C library, that is all an attacker gets.
 //!
-//! **In my-mail** ([`Helper`]): [`Helper::start`] starts a [`Program`] under [`Limits`], [`Helper::job`] gives it
+//! **In asya-mail** ([`Helper`]): [`Helper::start`] starts a [`Program`] under [`Limits`], [`Helper::job`] gives it
 //! one job, and [`Job::next`] hands over the answers one by one, content streamed in both directions. Whatever
 //! the helper does, the caller gets an [`Error`] in time: it never waits for good, and no process stays behind.
 //! What the helper says is not trusted: sizes, order and form are checked, and an answer is only as true as the

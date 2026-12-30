@@ -2,10 +2,10 @@
 
 use std::fmt;
 
-use my_mail_mime::MessageView;
-use my_mail_model::{InternetId, Mailbox, MeetingMessage, MessageProtection, Timestamp};
-use my_mail_search::{Calendar, Places, Query};
-use my_mail_store::{AttachmentRecord, BodyKind};
+use asya_mail_mime::MessageView;
+use asya_mail_model::{InternetId, Mailbox, MeetingMessage, MessageProtection, Timestamp};
+use asya_mail_search::{Calendar, Places, Query};
+use asya_mail_store::{AttachmentRecord, BodyKind};
 
 use crate::error::ProviderError;
 use crate::imap::reading::{File, Shown};
@@ -246,7 +246,7 @@ pub struct Found {
     pub reached: Option<Timestamp>,
 }
 
-/// Where a search goes on: for the same query in the same place, and only while my-mail runs.
+/// Where a search goes on: for the same query in the same place, and only while Asya Mail runs.
 #[derive(Clone, PartialEq, Eq)]
 pub struct SearchOn(pub(crate) Rest);
 

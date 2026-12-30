@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A few choices of which one holds, under each other with a line that explains each (DESIGN §3.17):
 // a 16 px round mark, 14 px words and 12 px `muted` ones under them. See ChoiceGroup for the keys.

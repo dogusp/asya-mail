@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import MyMail
+import AsyaMail
 
 // Saving mail, calendars and contacts as files (DESIGN §3.43), in two steps: what ("Save as files"), then as what and where
 // ("As what?"). Only mail has a choice of files; without any the second step asks for the place alone. It is there as long as the core has a step (`saving.step`); the core writes the words and counts. `Esc` closes it.

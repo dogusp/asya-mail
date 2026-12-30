@@ -6,10 +6,10 @@
 use std::ffi::OsString;
 use std::fmt;
 
-use my_mail_core::{ParseThemePreferenceError, Task, ThemePreference, file_link};
+use asya_mail_core::{ParseThemePreferenceError, Task, ThemePreference, file_link};
 
 /// The environment variable that sets the theme when `--theme` is not given.
-pub(crate) const THEME_ENV: &str = "MY_MAIL_THEME";
+pub(crate) const THEME_ENV: &str = "ASYA_MAIL_THEME";
 
 /// What the user asked for on the command line.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -25,9 +25,9 @@ pub(crate) enum Invocation {
 /// How to run the application.
 #[derive(Clone, Default, PartialEq, Eq)]
 pub(crate) struct Options {
-    /// The colour theme: from `--theme`, else from `MY_MAIL_THEME`, else as the settings say.
+    /// The colour theme: from `--theme`, else from `ASYA_MAIL_THEME`, else as the settings say.
     pub theme: Option<ThemePreference>,
-    /// A `mailto:` link to write to, as the desktop hands it over (`Exec=my-mail %u`). It is as it
+    /// A `mailto:` link to write to, as the desktop hands it over (`Exec=asya-mail %u`). It is as it
     /// came: the core reads it. Or the option of a [`Task`], or the address of a file with a message, which go the same way.
     pub link: Option<String>,
 }
@@ -73,7 +73,7 @@ impl std::error::Error for CliError {}
 /// The text `--help` prints.
 pub(crate) fn usage() -> String {
     format!(
-        "Usage: my-mail [OPTIONS] [MAILTO-LINK | FILE.eml]\n\
+        "Usage: asya-mail [OPTIONS] [MAILTO-LINK | FILE.eml]\n\
          \n\
          A mail client for Microsoft 365, Gmail and any other mail server. With a mailto:\n\
          link it writes a message to its address, and a message that is a file (.eml)\n\
@@ -326,7 +326,7 @@ mod tests {
         assert!(
             error
                 .to_string()
-                .starts_with("MY_MAIL_THEME: unknown theme")
+                .starts_with("ASYA_MAIL_THEME: unknown theme")
         );
     }
 
@@ -527,7 +527,7 @@ mod tests {
         );
         assert_eq!(
             CliError::NotUnicode(THEME_ENV).to_string(),
-            "MY_MAIL_THEME: the value is not valid text"
+            "ASYA_MAIL_THEME: the value is not valid text"
         );
     }
 
@@ -540,7 +540,7 @@ mod tests {
     #[test]
     fn usage_is_plain_text_that_fits_a_terminal() {
         let text = usage();
-        assert!(text.starts_with("Usage: my-mail [OPTIONS] [MAILTO-LINK | FILE.eml]\n"));
+        assert!(text.starts_with("Usage: asya-mail [OPTIONS] [MAILTO-LINK | FILE.eml]\n"));
         assert!(text.ends_with('\n'));
         for line in text.lines() {
             assert!(line.len() <= 80, "too wide: {line:?}");

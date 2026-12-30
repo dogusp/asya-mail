@@ -1,7 +1,7 @@
 //! What the user does with messages: labels on and off, the bin and back.
 //!
 //! Everything here sets a state, so it may be repeated and settles by itself after a lost answer.
-//! Nothing deletes for good: that needs a wider permission than my-mail asks for.
+//! Nothing deletes for good: that needs a wider permission than Asya Mail asks for.
 
 use std::sync::Arc;
 

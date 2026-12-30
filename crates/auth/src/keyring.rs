@@ -8,12 +8,12 @@
 //! a refresh token there and nothing else.
 //!
 //! **One entry for each passphrase of a private key**, filed under a number by chance ([`KeyEntry`]). The key itself is in
-//! my-mail's database, sealed with it. Whoever looks at the entry learns that my-mail has a key, and not whose.
+//! Asya Mail's database, sealed with it. Whoever looks at the entry learns that Asya Mail has a key, and not whose.
 
 use std::error::Error as StdError;
 use std::fmt;
 
-use my_mail_model::{Identity, IdentityKey};
+use asya_mail_model::{Identity, IdentityKey};
 
 use self::system::{Kept, Place, SystemStore as _};
 use crate::account_secret::AccountSecret;
@@ -24,7 +24,7 @@ use secrecy::{ExposeSecret as _, SecretString};
 mod system;
 
 /// The application id, the same as the Flatpak's.
-pub const APP_ID: &str = "io.github.dogusp.my-mail";
+pub const APP_ID: &str = "io.github.dogusp.asya-mail";
 
 /// The test account a live-test credential belongs to (the `testing` skill: a Microsoft 365 work
 /// mailbox and an Outlook.com personal one, both created for testing).
@@ -134,7 +134,7 @@ impl StdError for SystemError {
 #[non_exhaustive]
 pub enum CredentialStoreError {
     /// No Secret Service answers: no keyring is installed or running (or, inside Flatpak, no
-    /// secret portal). On Windows and macOS: my-mail runs where no user is signed in.
+    /// secret portal). On Windows and macOS: Asya Mail runs where no user is signed in.
     #[error(
         "no keyring is available: install or start one that offers the Secret Service \
          (for example GNOME Keyring or KeePassXC)"
@@ -150,17 +150,17 @@ pub enum CredentialStoreError {
     #[error("the keyring's question was closed without an answer: try again and answer it")]
     Dismissed,
 
-    /// The stored item is not something my-mail wrote, or not whole.
+    /// The stored item is not something Asya Mail wrote, or not whole.
     #[error("the keyring holds something unreadable for this account: sign in again")]
     Corrupt,
 
-    /// The stored passphrase of a key is not something my-mail wrote, or not whole. **It is not the same as having none.**
+    /// The stored passphrase of a key is not something Asya Mail wrote, or not whole. **It is not the same as having none.**
     #[error(
         "the keyring holds something unreadable for this key: bring the key in from its backup"
     )]
     CorruptKey,
 
-    /// A newer my-mail wrote the item. Nothing is wrong with it, and it must not be written over.
+    /// A newer Asya Mail wrote the item. Nothing is wrong with it, and it must not be written over.
     #[error("a newer version of Asya Mail saved this sign-in: use that version")]
     TooNew,
 
@@ -169,7 +169,7 @@ pub enum CredentialStoreError {
     Failed(#[source] SystemError),
 }
 
-/// The label a password manager shows for every account but Microsoft's ([`CredentialStore::save_secret`]).
+/// The label a password manager shows for every account: nothing of whose it is ([`CredentialStore::save_secret`]).
 const LABEL: &str = "Asya Mail: sign-in of an account";
 
 /// The label a password manager shows for the passphrase of a private key: nothing of whose it is.
@@ -181,16 +181,6 @@ fn of_key(error: CredentialStoreError) -> CredentialStoreError {
         CredentialStoreError::Corrupt => CredentialStoreError::CorruptKey,
         other => other,
     }
-}
-
-/// The label a password manager shows for an account of Microsoft, as it always was: `my-mail: <address>`.
-fn label(account: &AccountIdentity) -> String {
-    let name = account
-        .username
-        .as_deref()
-        .or(account.display_name.as_deref())
-        .map_or_else(|| account.id.keyring_key(), str::to_owned);
-    format!("Asya Mail: {name}")
 }
 
 /// The text of what was kept.
@@ -224,8 +214,8 @@ pub enum WhichSecrets {
     AllButKeys,
 }
 
-/// Removes the secrets of my-mail from the Credential Manager, for the uninstaller of a user who wants nothing to stay
-/// (`packaging/windows/my-mail.iss`). On the other systems no uninstaller runs a program of ours.
+/// Removes the secrets of Asya Mail from the Credential Manager, for the uninstaller of a user who wants nothing to stay
+/// (`packaging/windows/asya-mail.iss`). On the other systems no uninstaller runs a program of ours.
 ///
 /// # Errors
 ///
@@ -269,7 +259,7 @@ impl CredentialStore {
         self.system.is_locked().await
     }
 
-    /// Whether the store itself is open, and the system asks the user first whether this version of my-mail may read what an earlier one
+    /// Whether the store itself is open, and the system asks the user first whether this version of Asya Mail may read what an earlier one
     /// kept there: macOS does, after every update. To be asked when the store counts as locked; it asks the user nothing.
     /// [`CredentialStore::unlock`] brings that question up.
     pub async fn asks_about_new_version(&self) -> bool {
@@ -286,10 +276,10 @@ impl CredentialStore {
         self.system.unlock().await
     }
 
-    /// Stores (or replaces) all the secrets of an account. Parts of them that a newer my-mail wrote stay.
+    /// Stores (or replaces) all the secrets of an account. Parts of them that a newer Asya Mail wrote stay.
     ///
     /// The entry's label, which the system's own window shows, does not say whose it is: on Linux every program on the bus can
-    /// read it while the keyring is locked. The user does not need it there, as my-mail itself changes and removes what it stored.
+    /// read it while the keyring is locked. The user does not need it there, as Asya Mail itself changes and removes what it stored.
     ///
     /// They are filed under `identity`. When that changes, because the user changed the server or the user name, the
     /// caller saves them under the new one first and then deletes the old.
@@ -333,7 +323,7 @@ impl CredentialStore {
     /// # Errors
     ///
     /// [`CredentialStoreError`] when the store is unavailable, locked, or fails; [`CredentialStoreError::Corrupt`] when
-    /// they can't be read; [`CredentialStoreError::TooNew`] when a newer my-mail wrote them.
+    /// they can't be read; [`CredentialStoreError::TooNew`] when a newer Asya Mail wrote them.
     pub async fn load_secret(
         &self,
         identity: &Identity,
@@ -456,7 +446,7 @@ impl CredentialStore {
         // What else is in the entry stays, and one that can't be read is an error.
         let mut secret = self.load_secret(&identity, ask).await?.unwrap_or_default();
         secret.refresh = Some(token.clone());
-        self.write(&identity, &label(account), &secret, ask).await
+        self.write(&identity, LABEL, &secret, ask).await
     }
 
     /// The account's refresh token, or `None` if the keyring has none for it.
@@ -544,34 +534,6 @@ impl CredentialStore {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn account(username: Option<&str>, name: Option<&str>) -> AccountIdentity {
-        AccountIdentity {
-            id: IdentityKey {
-                tenant_id: "aaaabbbb-0000-cccc-1111-dddd2222eeee".parse().unwrap(),
-                object_id: "00000000-0000-0000-0000-000000000001".parse().unwrap(),
-            },
-            username: username.map(str::to_owned),
-            display_name: name.map(str::to_owned),
-        }
-    }
-
-    #[test]
-    fn the_label_names_the_account() {
-        assert_eq!(
-            label(&account(Some("a@example.com"), Some("A"))),
-            "Asya Mail: a@example.com"
-        );
-        assert_eq!(
-            label(&account(None, Some("A Person"))),
-            "Asya Mail: A Person"
-        );
-        let anonymous = account(None, None);
-        assert_eq!(
-            label(&anonymous),
-            format!("Asya Mail: {}", anonymous.id.keyring_key())
-        );
-    }
 
     #[test]
     fn a_slot_is_named_work_or_personal() {

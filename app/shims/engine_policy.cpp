@@ -1,4 +1,4 @@
-#include "my-mail/shims/engine_policy.h"
+#include "asya-mail/shims/engine_policy.h"
 
 #include <cxx-qt-lib/qguiapplication.h>
 #include <cxx-qt-lib/core/qvector/qvector_QByteArray.h>
@@ -105,7 +105,7 @@ RefusingInterceptor refusingInterceptor;
 
 } // namespace
 
-namespace mymail {
+namespace asyamail {
 
 std::unique_ptr<QGuiApplication> newApplication(const QByteArray& program)
 {
@@ -132,4 +132,4 @@ QString platformName()
     return QGuiApplication::platformName();
 }
 
-} // namespace mymail
+} // namespace asyamail

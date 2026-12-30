@@ -13,13 +13,13 @@
 use std::collections::HashSet;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use futures_util::{StreamExt as _, TryStreamExt as _};
-use my_mail_graph::AccessTokens;
-use my_mail_model::{AccountId, DeltaCursor, ServerId, Timestamp};
-use my_mail_provider::{
+use asya_mail_graph::AccessTokens;
+use asya_mail_model::{AccountId, DeltaCursor, ServerId, Timestamp};
+use asya_mail_provider::{
     Client, ErrorKind, MessageNews, NewsError, NewsPage, PageOf, Placed, ProviderError,
 };
-use my_mail_store::{MailboxApplied, MailboxChange, MailboxPage, Store};
+use asya_mail_store::{MailboxApplied, MailboxChange, MailboxPage, Store};
+use futures_util::{StreamExt as _, TryStreamExt as _};
 
 use crate::page::{self, PageRead, RETRIES_AT_ONCE, StepError, Trying};
 

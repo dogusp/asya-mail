@@ -7,24 +7,24 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 
-use base64::Engine as _;
-use base64::prelude::BASE64_STANDARD;
-use my_mail_auth::AccessToken;
-use my_mail_gmail::GmailConfig;
-use my_mail_graph::{
+use asya_mail_auth::AccessToken;
+use asya_mail_gmail::GmailConfig;
+use asya_mail_graph::{
     AccessTokens, GraphConfig, GraphEndpoint, RetryPolicy, TokenProblem, TokenUnavailable,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, AppRegistration, ClaimedAddress, Classification, DeltaCursor, DisplayName,
     FlagStatus, FolderId, FolderName, FolderRole, IdentityKey, Importance, Mailbox as Person,
     MessageId, NewAccount, Preview, RemoteFolder, RemoteMessage, Subject, Timestamp,
 };
-use my_mail_provider::Client;
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_provider::imap::AnyCredentials;
-use my_mail_provider::post::Post;
-use my_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, Store};
-use my_mail_sync::Connectivity;
+use asya_mail_provider::Client;
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_provider::imap::AnyCredentials;
+use asya_mail_provider::post::Post;
+use asya_mail_store::{FolderChange, FolderPage, MessageChange, MessagePage, Store};
+use asya_mail_sync::Connectivity;
+use base64::Engine as _;
+use base64::prelude::BASE64_STANDARD;
 use serde_json::{Value, json};
 use tokio::sync::{Notify, mpsc, oneshot, watch};
 use tokio::task::JoinHandle;
@@ -99,7 +99,7 @@ pub(super) struct Mail {
     pub(super) looked: Looked,
 }
 
-/// Graph has no "only if unchanged", so what another device does between my-mail's last look and the
+/// Graph has no "only if unchanged", so what another device does between Asya Mail's last look and the
 /// write right after it is not seen. [`Looked`] tells that gap from any other.
 #[derive(Debug, Clone, Copy, Default)]
 pub(super) struct Unseen {
@@ -159,11 +159,11 @@ fn kind_of(method: &str, rest: &[&str]) -> Option<&'static str> {
 /// What became of the messages, for a test that looks at all of it in the end.
 #[derive(Debug, Clone, Default)]
 pub(super) struct Record {
-    /// The messages that were sent, by my-mail or not, as they were at that moment.
+    /// The messages that were sent, by Asya Mail or not, as they were at that moment.
     pub(super) went: Vec<(bool, Mail)>,
     /// Texts and names of files that were changed in the gap that cannot be closed ([`Unseen`]).
     pub(super) excused: Vec<String>,
-    /// The messages my-mail threw away: into Deleted Items, or for good.
+    /// The messages Asya Mail threw away: into Deleted Items, or for good.
     pub(super) moved: Vec<String>,
     /// The words of the [`Act`]s that were done. `Sent` and `Deleted` have none in the message.
     pub(super) acts: Vec<(Act, String)>,
@@ -172,10 +172,10 @@ pub(super) struct Record {
     /// The drafts of sendings that had no answer and were never done, as they were then, once another device changed or deleted them:
     /// only the user can say that another one goes. Told by Gmail alone, where a draft keeps its number.
     pub(super) orphaned: Vec<Mail>,
-    /// The drafts another device wrote anew before my-mail could hear that it had made them. Nothing says of them whose they were: they stay
+    /// The drafts another device wrote anew before Asya Mail could hear that it had made them. Nothing says of them whose they were: they stay
     /// beside ours, and nobody can be told.
     pub(super) apart: Vec<String>,
-    /// What was sent elsewhere just as it was, before my-mail could hear that it had made it. Found in Sent by its `Message-ID`, it is the
+    /// What was sent elsewhere just as it was, before Asya Mail could hear that it had made it. Found in Sent by its `Message-ID`, it is the
     /// mail that was to go.
     pub(super) sent_unheard: Vec<String>,
 }
@@ -1132,7 +1132,7 @@ struct MailServerAt {
     reached: Reached,
     credentials: AnyCredentials,
     outlet: Post,
-    paths: HashMap<my_mail_model::ServerId, String>,
+    paths: HashMap<asya_mail_model::ServerId, String>,
 }
 
 /// How many tokens there were: each request says when it got its own.
@@ -1263,7 +1263,7 @@ impl Tokens {
     pub(super) fn at_server(
         mut self,
         reached: Reached,
-        paths: HashMap<my_mail_model::ServerId, String>,
+        paths: HashMap<asya_mail_model::ServerId, String>,
         credentials: impl FnOnce(Self) -> AnyCredentials,
     ) -> Self {
         let credentials = credentials(self.clone());
@@ -1374,7 +1374,7 @@ pub(super) async fn add_account(store: &Store, n: u8) -> AccountId {
         },
         format!("me{n}@example.com").parse().unwrap(),
         DisplayName::new("Test Person"),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     );
     store.add_account(new).await.unwrap().id
 }
@@ -1505,7 +1505,7 @@ pub(super) struct Bench {
     pub(super) reading: mpsc::UnboundedReceiver<crate::reading::Input>,
     /// The messages that are files and open.
     pub(super) from_files: FromFiles,
-    /// What my-mail puts where other programs can take it.
+    /// What Asya Mail puts where other programs can take it.
     pub(super) copies: Copies,
     /// What the accounts are told.
     pub(super) accounts: mpsc::UnboundedReceiver<crate::accounts::manager::Input>,
@@ -1539,7 +1539,7 @@ fn quick() -> WritingConfig {
         key_patience: Duration::from_secs(20),
         send_patience: Duration::from_millis(100),
         late_patience: Duration::from_millis(400),
-        look_holds: my_mail_graph::CHECK_HOLDS,
+        look_holds: asya_mail_graph::CHECK_HOLDS,
         look_pauses: [20, 60, 150].map(Duration::from_millis),
         look_quietly: Duration::from_millis(400),
         look_patience: Duration::from_secs(5),
@@ -1716,8 +1716,8 @@ impl Bench {
     }
 
     /// A client of the first account beside the hub's.
-    pub(super) fn graph_client(&self) -> my_mail_graph::GraphClient<Tokens> {
-        my_mail_graph::GraphClient::new(graph_at(&self.server), self.tokens()).unwrap()
+    pub(super) fn graph_client(&self) -> asya_mail_graph::GraphClient<Tokens> {
+        asya_mail_graph::GraphClient::new(graph_at(&self.server), self.tokens()).unwrap()
     }
 
     /// A client of this account as the hub makes one.
@@ -1827,7 +1827,7 @@ impl Bench {
         compose
     }
 
-    /// A mail with a text that only the editor has yet. The first version goes to the server as soon as my-mail has the text, so nothing
+    /// A mail with a text that only the editor has yet. The first version goes to the server as soon as Asya Mail has the text, so nothing
     /// is there before [`Self::sends_typed`] when `save_after` is long.
     pub(super) async fn typed(&mut self) -> ComposeId {
         let compose = self.open_new().await;
@@ -1978,12 +1978,12 @@ impl Bench {
         self.execute(&format!("ALTER TABLE {table} RENAME COLUMN {from} TO {to}"));
     }
 
-    /// Where my-mail keeps its data.
+    /// Where Asya Mail keeps its data.
     pub(super) fn data(&self) -> PathBuf {
         self.dir.path().join("data")
     }
 
-    /// Does this to the database, beside my-mail.
+    /// Does this to the database, beside Asya Mail.
     pub(super) fn execute(&self, sql: &str) {
         self.database().execute_batch(sql).unwrap();
     }

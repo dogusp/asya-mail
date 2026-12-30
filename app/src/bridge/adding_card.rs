@@ -1,7 +1,7 @@
 //! The cards of adding an account (DESIGN §3.32 to §3.35): what stands on each, worked out from what the core says. Plain
 //! Rust, tested without Qt. A card is made of the same few parts everywhere, so that the view only draws them.
 
-use my_mail_core::{
+use asya_mail_core::{
     AccountSummary, AddingState, CheckFailure, CheckStep, CheckSteps, ClientProblem, Encryption,
     FieldProblems, GoogleProblem, HelpStep, Leaving, LeftOut, LocalProblem, Losses, PasswordCard,
     Provider, ServerFields, ServerName, ServerProblem, ServerTrouble, Timestamp,
@@ -296,7 +296,7 @@ pub(crate) struct Around {
     pub(crate) outgoing_refused: bool,
     /// The servers in the last form were typed.
     pub(crate) from_form: bool,
-    /// The account is in my-mail already.
+    /// The account is in Asya Mail already.
     pub(crate) is_here: bool,
 }
 

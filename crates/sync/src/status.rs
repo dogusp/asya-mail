@@ -1,8 +1,8 @@
 //! What an engine tells its owner: what changed in the store, and how the account's sync stands
 //! (everything the status bar of DESIGN §3.1 shows).
 
-use my_mail_model::{FolderId, MessageId, Timestamp};
-use my_mail_store::Touched;
+use asya_mail_model::{FolderId, MessageId, Timestamp};
+use asya_mail_store::Touched;
 
 /// Whether the computer is online, as far as the desktop says (the freedesktop `NetworkMonitor`
 /// portal, which the core follows).
@@ -136,9 +136,9 @@ pub enum ProblemKind {
     AccessDenied,
     /// The sign-in did not include the permission for the mail: a new one has to ask for it.
     PermissionMissing,
-    /// The interface my-mail uses is switched off in the user's own project at the provider.
+    /// The interface Asya Mail uses is switched off in the user's own project at the provider.
     ApiDisabled,
-    /// The server's name leads into the network the computer is in, where my-mail does not go on a name's word. It is
+    /// The server's name leads into the network the computer is in, where Asya Mail does not go on a name's word. It is
     /// tried again as when offline: in another network it leads elsewhere.
     PrivateServer,
     /// No secure connection could be made. Nothing was sent.

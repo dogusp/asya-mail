@@ -10,7 +10,7 @@
 use std::collections::HashSet;
 use std::fmt;
 
-use my_mail_model::SafeFileName;
+use asya_mail_model::SafeFileName;
 use percent_encoding::{NON_ALPHANUMERIC, utf8_percent_encode};
 
 use super::shown::shown_ids;

@@ -7,11 +7,11 @@
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use my_mail_model::AccountId;
-use my_mail_provider::calendar::{Calendars, Span};
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::Store;
-use my_mail_sync::{
+use asya_mail_model::AccountId;
+use asya_mail_provider::calendar::{Calendars, Span};
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::Store;
+use asya_mail_sync::{
     Backoff, CalendarConfig, CalendarEngine, CalendarNotice, CalendarParts, Clock, Connectivity,
     OtherAccounts,
 };

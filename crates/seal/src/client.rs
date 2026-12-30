@@ -3,8 +3,8 @@
 use std::path::PathBuf;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use my_mail_cms_envelope::{Cipher, ContentHeader, Digest, Envelope, KeyHeader, Owner};
-use my_mail_confine::{Error as HelperError, Event, Helper, Limits, Program, Secret, Source};
+use asya_mail_cms_envelope::{Cipher, ContentHeader, Digest, Envelope, KeyHeader, Owner};
+use asya_mail_confine::{Error as HelperError, Event, Helper, Limits, Program, Secret, Source};
 
 use crate::MESSAGE;
 use crate::facts::{
@@ -19,13 +19,13 @@ use crate::protocol::{
 };
 
 /// The program's name, as every package has it.
-const PROGRAM: &str = "my-mail-seal";
+const PROGRAM: &str = "asya-mail-seal";
 /// The largest request: many keys of people.
 const REQUEST: u32 = 64 * 1024 * 1024;
 /// The largest signature that is made.
 const MADE: usize = 1024 * 1024;
 
-/// Counted while my-mail is built, so that the texts are not in the program.
+/// Counted while Asya Mail is built, so that the texts are not in the program.
 const fn lines(text: &str) -> u32 {
     let (bytes, mut at, mut lines) = (text.as_bytes(), 0, 0);
     while at < bytes.len() {
@@ -174,7 +174,7 @@ pub struct Seals {
 }
 
 impl Seals {
-    /// The one that was installed with my-mail, in the same folder.
+    /// The one that was installed with Asya Mail, in the same folder.
     #[must_use]
     pub fn installed() -> Self {
         Self { program: None }

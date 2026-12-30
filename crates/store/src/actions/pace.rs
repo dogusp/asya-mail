@@ -13,7 +13,7 @@
 //! Many changes go in one piece, and one of them can be what the server stumbles over, with the others behind it. After a piece nothing was heard of
 //! the next ones are smaller, down to a single change, and with every answer they grow again.
 
-use my_mail_model::{AccountId, Timestamp};
+use asya_mail_model::{AccountId, Timestamp};
 use rusqlite::params;
 
 use super::queue::Work;

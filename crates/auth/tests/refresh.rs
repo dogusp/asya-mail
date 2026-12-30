@@ -11,13 +11,13 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use common::{OBJECT, OTHER_OBJECT, Platform, fixture, id_token, json_response, registration};
-use my_mail_auth::{
+use asya_mail_auth::{
     AccessToken, AccountIdentity, AuthConfig, AuthError, AuthErrorKind, Authenticator,
     CredentialStoreError, IMAP_PERMISSION, IdentityPlatform, RefreshToken, RefreshTokenStore,
     RetryPolicy, Session,
 };
-use my_mail_model::IdentityKey;
+use asya_mail_model::IdentityKey;
+use common::{OBJECT, OTHER_OBJECT, Platform, fixture, id_token, json_response, registration};
 use wiremock::{Mock, ResponseTemplate, matchers};
 
 fn account() -> IdentityKey {
@@ -36,7 +36,7 @@ fn old_token() -> RefreshToken {
     RefreshToken::new("FAKE-REFRESH-TOKEN-1".to_owned())
 }
 
-async fn refresh(platform: &Platform) -> Result<my_mail_auth::Tokens, AuthError> {
+async fn refresh(platform: &Platform) -> Result<asya_mail_auth::Tokens, AuthError> {
     platform
         .authenticator()
         .refresh(&registration(), &account(), &old_token())
@@ -155,7 +155,7 @@ async fn a_closed_port_is_offline() {
 async fn a_name_that_does_not_resolve_is_offline() {
     // `.invalid` never resolves (RFC 6761).
     let platform =
-        IdentityPlatform::at("https://login.my-mail-test.invalid".parse().unwrap()).unwrap();
+        IdentityPlatform::at("https://login.asya-mail-test.invalid".parse().unwrap()).unwrap();
     let authenticator = Authenticator::new(
         &AuthConfig::default()
             .with_platform(platform)
@@ -499,7 +499,7 @@ async fn a_rejected_token_is_refreshed_once() {
 /// session's token; on `401`, reject it and send once more with a new one. Returns the last
 /// status.
 async fn graph_get(session: &Session<MemoryStore>, url: &str) -> u16 {
-    my_mail_auth::guard::local_only(&url.parse().unwrap());
+    asya_mail_auth::guard::local_only(&url.parse().unwrap());
     let http = reqwest::Client::new();
     let send = |token: AccessToken| {
         let request = http.get(url).bearer_auth(token.expose_secret());
@@ -726,7 +726,7 @@ async fn a_session_after_sign_in_starts_with_its_access_token() {
         .await
         .unwrap();
     let store = MemoryStore::default();
-    let signed_in = my_mail_auth::SignedIn {
+    let signed_in = asya_mail_auth::SignedIn {
         account: identity(),
         registration: registration(),
         tokens,
@@ -744,7 +744,7 @@ async fn a_session_after_sign_in_starts_with_its_access_token() {
 /// which asks a real address (one kept for documentation, which nothing answers) and must not live to tell.
 #[tokio::test]
 async fn a_test_that_asks_a_real_server_ends_with_an_error() {
-    const PROBE: &str = "MY_MAIL_GUARD_PROBE";
+    const PROBE: &str = "ASYA_MAIL_GUARD_PROBE";
     if std::env::var_os(PROBE).is_some() {
         let platform = IdentityPlatform::at("https://192.0.2.1".parse().unwrap()).unwrap();
         let config = AuthConfig::default().with_platform(platform);
@@ -760,7 +760,7 @@ async fn a_test_that_asks_a_real_server_ends_with_an_error() {
             "a_test_that_asks_a_real_server_ends_with_an_error",
         ])
         .env(PROBE, "1")
-        .env_remove("MY_MAIL_LIVE")
+        .env_remove("ASYA_MAIL_LIVE")
         .output()
         .unwrap();
     let (out, err) = (
@@ -801,7 +801,7 @@ async fn further_permissions_are_asked_for_with_every_new_access_token() {
         // One that every account has is not named twice.
         assert_eq!(
             request["scope"],
-            format!("{} {CONTACTS}", my_mail_auth::SCOPES.join(" "))
+            format!("{} {CONTACTS}", asya_mail_auth::SCOPES.join(" "))
         );
     }
 }
@@ -852,7 +852,7 @@ async fn the_token_of_a_sign_in_is_replaced_when_it_lacks_a_permission_the_accou
         let (platform, _) = counting_platform(3600).await;
         let mut tokens = refresh(&platform).await.unwrap();
         tokens.granted_scopes = vec![granted.to_owned()];
-        let signed_in = my_mail_auth::SignedIn {
+        let signed_in = asya_mail_auth::SignedIn {
             account: identity(),
             registration: registration(),
             tokens,
@@ -908,7 +908,7 @@ async fn the_mail_server_has_an_access_token_of_its_own() {
     let scopes: Vec<&str> = asked.iter().map(|form| form["scope"].as_str()).collect();
     let imap = format!("{IMAP_PERMISSION} offline_access");
     // A token is for one resource: neither names the other's.
-    assert_eq!(scopes, [&imap, &my_mail_auth::SCOPES.join(" "), &imap]);
+    assert_eq!(scopes, [&imap, &asya_mail_auth::SCOPES.join(" "), &imap]);
     // One refresh token for both, each time the one that came last.
     assert_eq!(asked[1]["refresh_token"], "FAKE-REFRESH-TOKEN-OF-IMAP-1");
     assert_ne!(asked[2]["refresh_token"], asked[1]["refresh_token"]);

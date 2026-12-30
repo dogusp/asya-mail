@@ -4,13 +4,13 @@ use std::collections::{BTreeMap, VecDeque};
 use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
-use my_mail_imap::ImapError;
-use my_mail_model::{
+use asya_mail_imap::ImapError;
+use asya_mail_model::{
     AppRegistration, CategoryName, Classification, DisplayName, FlagStatus, Folder, FolderName,
     FolderRole, Grouping, IdentityKey, Importance, ListScope, ListView, Marks, MessagePatch,
     NewAccount, Places, Preview, References, RemoteFolder, RemoteMessage, Subject, Whereabouts,
 };
-use my_mail_store::{Answer, FolderChange, FolderPage, WindowStart, Work};
+use asya_mail_store::{Answer, FolderChange, FolderPage, WindowStart, Work};
 use tempfile::TempDir;
 
 use super::*;
@@ -178,7 +178,7 @@ impl Bench {
                 },
                 "me@example.com".parse().unwrap(),
                 DisplayName::new("Test Person"),
-                AppRegistration::MyMail,
+                AppRegistration::AsyaMail,
             ))
             .await
             .unwrap()

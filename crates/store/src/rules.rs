@@ -12,7 +12,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fmt;
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CategoryName, FlagStatus, Folder, FolderId, FolderName, FolderRole, Importance,
     MailAction, Mailbox, MeetingMessage, MessageId, Rule, RuleAction, RuleFolder, RuleId, RuleLock,
     ServerId, Subject, Timestamp, rule_text,
@@ -79,7 +79,7 @@ const DAY: i64 = 86_400_000;
 /// Mail does not always come in the order it was received in: what is this much older than the newest is looked at too.
 const GRACE: i64 = 10 * 60_000;
 /// What a folder's id begins with as long as the server has not made it.
-const PROVISIONAL: &str = "my-mail:new:";
+const PROVISIONAL: &str = "asya-mail:new:";
 
 /// A rule as the server has it. `Debug` shows neither its name nor what or whom it is about.
 #[derive(Clone, PartialEq, Eq)]
@@ -817,7 +817,7 @@ fn switch(db: Db<'_>, id: RuleId, is_on: bool, now: Timestamp) -> Result<bool, S
     let Some(row) = row(db, id)? else {
         return Ok(false);
     };
-    // At Google "off" is deleted, and what my-mail has no words for could never be made again.
+    // At Google "off" is deleted, and what Asya Mail has no words for could never be made again.
     let lock = row.lock.map(lock_from);
     if lock == Some(RuleLock::ReadOnly) || (lock.is_some() && !row.has_switch) {
         return Ok(false);
@@ -1165,7 +1165,7 @@ pub(crate) fn sent(
             if row.held_until.is_some() {
                 db.run("DELETE FROM rules WHERE id = ?1", [row.id])?;
             } else if row.belongs_there() && row.lock.is_some() {
-                // Undo came while it was being deleted, and what my-mail has no words for can't be made again.
+                // Undo came while it was being deleted, and what Asya Mail has no words for can't be made again.
                 db.run("DELETE FROM rules WHERE id = ?1", [row.id])?;
                 return Ok(false);
             } else {
@@ -1516,8 +1516,8 @@ fn mail(db: Db<'_>, id: i64, tries: u32) -> Result<Option<RuleMail>, StoreError>
             [id.raw(), kind],
             |row| {
                 Ok(Mailbox {
-                    name: my_mail_model::DisplayName::new(&row.get::<_, String>(0)?),
-                    address: my_mail_model::ClaimedAddress::new(&row.get::<_, String>(1)?),
+                    name: asya_mail_model::DisplayName::new(&row.get::<_, String>(0)?),
+                    address: asya_mail_model::ClaimedAddress::new(&row.get::<_, String>(1)?),
                 })
             },
         )
@@ -1782,7 +1782,7 @@ impl Store {
             .await
     }
 
-    /// The server of `account` lets my-mail change no rules: what waits to be sent is dropped, and what the server has is shown again.
+    /// The server of `account` lets Asya Mail change no rules: what waits to be sent is dropped, and what the server has is shown again.
     ///
     /// # Errors
     ///
@@ -2140,7 +2140,7 @@ pub fn mail_actions(rule: &Rule<RuleFolder>) -> Option<Vec<MailAction>> {
             RuleAction::MoveTo(folder) => MailAction::MoveTo(folder.id?),
             RuleAction::Delete => MailAction::Delete,
             RuleAction::MarkRead => MailAction::Read(true),
-            RuleAction::Flag => MailAction::Flag(my_mail_model::FlagChange::Set),
+            RuleAction::Flag => MailAction::Flag(asya_mail_model::FlagChange::Set),
             RuleAction::Categorise(list) => {
                 for name in list {
                     let name = CategoryName::new(name)?;

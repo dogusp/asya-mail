@@ -21,7 +21,7 @@ mod smith;
 mod words;
 
 /// A made-up key and its form.
-pub(super) fn made_up(no: u8) -> (my_mail_store::KeyRef, my_mail_store::KeyForm) {
+pub(super) fn made_up(no: u8) -> (asya_mail_store::KeyRef, asya_mail_store::KeyForm) {
     let made = bench::Made::pgp(no);
     (made.key(), made.form(bench::WORDS))
 }

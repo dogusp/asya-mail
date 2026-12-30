@@ -3,7 +3,7 @@
 //!
 //! CPU work on untrusted input: call [`read`] on a blocking thread. Its cost follows the length.
 
-use my_mail_sanitize::{Limits, Link, Policy, sanitize};
+use asya_mail_sanitize::{Limits, Link, Policy, sanitize};
 
 use super::view::{Quote, TextBody, TextLink};
 

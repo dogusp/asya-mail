@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtTest
-import MyMail
+import AsyaMail
 
 // Run by editor.rs in the application's engine: the real `Editor` changes a real text. Every check that
 // fails is printed, and any makes the exit code 2.
@@ -356,6 +356,22 @@ Window {
         Editor.setPictureDescription(area.textDocument, 1, "A \"dot\"")
         equal("in words", Editor.pictureDescription(area.textDocument, 1), "A \"dot\"")
         check("written", area.html().includes("alt=") && area.html().includes("image://compose/a"))
+        // Wider than there is room, as a signature written in a wide window: shown whole, and sent as it was.
+        const wide = area.width
+        const written = "<p>a<img src=\"image://compose/a\" width=\"400\" height=\"200\"></p>"
+        area.width = 100
+        load(written)
+        equal("no wider than the text", Array.from(Editor.pictureSize(area.textDocument, 1)), [100, 50, 4, 2])
+        test.wait(50)
+        check("nor does it take more room", area.contentWidth <= 100 && area.contentHeight < 100)
+        check("sent as it was", area.html().includes("width=\"400\"") && area.html().includes("height=\"200\"")
+              && !area.html().includes("max-width"))
+        area.width = 500
+        test.wait(50)
+        equal("as large as it is where there is room", Array.from(Editor.pictureSize(area.textDocument, 1)), [400, 200, 4, 2])
+        check("and as high", area.contentHeight >= 200)
+        area.width = wide
+        load("<p>a<img src=\"image://compose/a\"></p>")
         area.choosePicture(1)
         equal("chosen", area.picture, 1)
         area.deselect()

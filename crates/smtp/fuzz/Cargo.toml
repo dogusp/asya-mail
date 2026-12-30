@@ -6,7 +6,7 @@
 # (run from crates/smtp; see the `testing` skill).
 
 [package]
-name = "my-mail-smtp-fuzz"
+name = "asya-mail-smtp-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -17,7 +17,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-smtp = { path = "..", features = ["fuzzing"] }
+asya-mail-smtp = { path = "..", features = ["fuzzing"] }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

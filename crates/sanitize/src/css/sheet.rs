@@ -686,13 +686,13 @@ mod tests {
 
     #[test]
     fn a_scoped_sheet_matches_in_the_message_only() {
-        let css = "my-mail-body, a > b:hover{color:red}@media (width){*{color:red}}";
+        let css = "asya-mail-body, a > b:hover{color:red}@media (width){*{color:red}}";
         assert_eq!(kept(css), css);
         assert_eq!(
             scoped(css, &Policy::default()),
-            "my-mail-body:where(my-mail-body, my-mail-body *), \
-             a > b:hover:where(my-mail-body, my-mail-body *){color:red}\
-             @media (width){*:where(my-mail-body, my-mail-body *){color:red}}"
+            "asya-mail-body:where(asya-mail-body, asya-mail-body *), \
+             a > b:hover:where(asya-mail-body, asya-mail-body *){color:red}\
+             @media (width){*:where(asya-mail-body, asya-mail-body *){color:red}}"
         );
     }
 

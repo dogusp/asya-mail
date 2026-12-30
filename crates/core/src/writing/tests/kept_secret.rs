@@ -3,10 +3,10 @@
 
 use std::sync::Arc;
 
-use my_mail_compose::AnswerKind;
-use my_mail_model::{MessageProtection, Subject};
-use my_mail_store::{KeyKind, OpenedNote};
-use my_mail_sync::Connectivity;
+use asya_mail_compose::AnswerKind;
+use asya_mail_model::{MessageProtection, Subject};
+use asya_mail_store::{KeyKind, OpenedNote};
+use asya_mail_sync::Connectivity;
 
 use super::super::*;
 use super::google::Google;
@@ -319,9 +319,9 @@ async fn an_error_about_somebody_who_is_not_marked_stops_nothing() {
     assert_eq!(bench.graph.sent().len(), 1);
 }
 
-// ----- The end of my-mail -----
+// ----- The end of Asya Mail -----
 
-/// Send was pressed, and my-mail ends before it is known whether everybody is marked. It is a draft at the next start.
+/// Send was pressed, and Asya Mail ends before it is known whether everybody is marked. It is a draft at the next start.
 #[tokio::test]
 async fn quitting_before_it_is_known_how_it_goes_sends_nothing() {
     let mut bench = Bench::new().await;
@@ -351,7 +351,7 @@ async fn quitting_before_it_is_known_how_it_goes_sends_nothing() {
     bench.state(compose, is_encrypted).await;
 }
 
-/// What the user hears at the start of a mail that wasn't sent when my-mail ended.
+/// What the user hears at the start of a mail that wasn't sent when Asya Mail ended.
 async fn held_back(bench: &mut Bench) -> (DraftId, String) {
     let is_it = |notice: &Notice| matches!(notice, Notice::HeldBack { .. });
     match bench.notice(is_it).await {
@@ -372,7 +372,7 @@ async fn nothing_held_back(bench: &mut Bench) {
         .await;
 }
 
-/// Send was pressed for each of these, and my-mail ends while nobody says whether they are to be encrypted.
+/// Send was pressed for each of these, and Asya Mail ends while nobody says whether they are to be encrypted.
 async fn ends_unknowing(bench: &mut Bench, subjects: &[&str]) -> Vec<DraftId> {
     let mut mails = Vec::new();
     for subject in subjects {
@@ -443,7 +443,7 @@ async fn a_mail_that_was_held_back_is_told_when_the_interface_is_there() {
     // Asking for something is not listening.
     nothing_held_back(&mut bench).await;
     assert!(bench.store.draft(draft).await.unwrap().unwrap().held_back);
-    // my-mail ended before the window came: it is still to be said.
+    // Asya Mail ended before the window came: it is still to be said.
     bench.stop().await;
     assert_eq!(told_so_far(&mut bench), []);
     bench.start_unheard();
@@ -523,7 +523,7 @@ fn a_notice_of_a_mail_that_was_held_back_keeps_its_subject_out_of_the_log() {
     assert_eq!(format!("{notice:?}"), format!("HeldBack({draft})"));
 }
 
-/// Encrypt was switched on and Send was pressed, and what is stored is still the readable text when my-mail ends.
+/// Encrypt was switched on and Send was pressed, and what is stored is still the readable text when Asya Mail ends.
 #[tokio::test]
 async fn quitting_while_it_is_being_encrypted_sends_nothing_readable() {
     let mut bench = Bench::new().await;
@@ -541,7 +541,7 @@ async fn quitting_while_it_is_being_encrypted_sends_nothing_readable() {
     bench.stop().await;
     assert!(bench.graph.sent().is_empty());
     let row = bench.store.draft(draft).await.unwrap().unwrap();
-    let is_readable = row.protection == my_mail_store::Protection::None;
+    let is_readable = row.protection == asya_mail_store::Protection::None;
     assert!(!(is_readable && row.outbox.is_some()));
     bench.start();
     tokio::time::sleep(MOMENT).await;
@@ -812,7 +812,7 @@ async fn an_encrypted_draft_at_microsoft_is_not_taken_over() {
     assert_eq!(why.await, crate::ProblemReason::EncryptedElsewhere);
     assert_eq!(
         bench.store.drafts().await.unwrap(),
-        [] as [my_mail_store::DraftRow; 0]
+        [] as [asya_mail_store::DraftRow; 0]
     );
     let drafts = bench.graph.drafts();
     assert_eq!((drafts.len(), drafts[0].files.len()), (1, 1));

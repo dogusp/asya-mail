@@ -1,6 +1,6 @@
 //! Windows and macOS have no portal that watches the network.
 
-use my_mail_sync::Connectivity;
+use asya_mail_sync::Connectivity;
 use tokio::sync::watch;
 
 use super::super::Bus;

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQml.Models
-import MyMail
+import AsyaMail
 
 // A protected part of a message that isn't protected as a whole, in a frame of its own (DESIGN §3.39): nothing outside of it is ever
 // taken for protected. What came out of it is plain text.

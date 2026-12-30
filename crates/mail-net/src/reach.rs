@@ -8,7 +8,7 @@
 use std::io;
 use std::net::{IpAddr, SocketAddr};
 
-use my_mail_model::is_public_address;
+use asya_mail_model::is_public_address;
 
 use crate::error::NetError;
 use crate::host::Host;
@@ -16,7 +16,7 @@ use crate::host::Host;
 /// Where a server may be. There is no default: the caller knows who named the server.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Reach {
-    /// Wherever the name leads, the user's own network included: they typed it, or my-mail knows
+    /// Wherever the name leads, the user's own network included: they typed it, or Asya Mail knows
     /// it.
     Anywhere,
     /// The public internet only: a stranger named it (DNS, a web page). Every connection asks for the

@@ -1,7 +1,7 @@
-use my_mail_core::keys::OwnKeyId;
-use my_mail_core::protection::{ProtectionDetails, Signer};
-use my_mail_core::{AccountId, FolderRole, TextBody};
-use my_mail_store::{KeyName, KeyRef};
+use asya_mail_core::keys::OwnKeyId;
+use asya_mail_core::protection::{ProtectionDetails, Signer};
+use asya_mail_core::{AccountId, FolderRole, TextBody};
+use asya_mail_store::{KeyName, KeyRef};
 
 use super::super::message_text::tests::{message, who};
 use super::super::when::tests::{NOW, calendar};
@@ -863,7 +863,7 @@ fn a_message_that_is_a_file_is_not_moved_and_may_be_to_any_account() {
     let mut case = Case::new(view);
     case.read.own = Vec::new();
     // Above every number of the store.
-    case.read.message.id = my_mail_core::MessageId::from_raw(i64::MAX - 1).expect("a number");
+    case.read.message.id = asya_mail_core::MessageId::from_raw(i64::MAX - 1).expect("a number");
     assert!(is_from_file(case.read.message.id));
     let said = case.said();
     assert_eq!(buttons(&said.notice.expect("a notice")), ["Show the key"]);

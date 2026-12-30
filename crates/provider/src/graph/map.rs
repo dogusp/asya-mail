@@ -1,5 +1,5 @@
-//! From what Microsoft Graph says ([`my_mail_graph`]'s records) to what my-mail keeps
-//! ([`my_mail_model`]'s types), with a defined answer for every value that is missing or odd.
+//! From what Microsoft Graph says ([`asya_mail_graph`]'s records) to what Asya Mail keeps
+//! ([`asya_mail_model`]'s types), with a defined answer for every value that is missing or odd.
 //!
 //! | Missing or odd | What is kept |
 //! |---|---|
@@ -15,14 +15,14 @@
 //! A record that carries only some fields becomes a [`MessagePatch`] of exactly those, or a
 //! folder merged over the stored one: a field Graph left out never overwrites a stored value.
 
-use jiff::tz::TimeZone;
-use my_mail_graph as graph;
-use my_mail_graph::{FolderField, FolderRecord, MessageField, MessageRecord, WellKnownFolder};
-use my_mail_model::{
+use asya_mail_graph as graph;
+use asya_mail_graph::{FolderField, FolderRecord, MessageField, MessageRecord, WellKnownFolder};
+use asya_mail_model::{
     CategoryName, ClaimedAddress, Classification, ConversationId, DisplayName, FlagDates,
     FlagStatus, Folder, FolderName, FolderRole, Importance, Mailbox, MeetingMessage, MessagePatch,
     Preview, RemoteFolder, RemoteMessage, ServerId, Subject, Timestamp,
 };
+use jiff::tz::TimeZone;
 
 use super::days;
 
@@ -39,14 +39,14 @@ pub(super) const ROLES: [(WellKnownFolder, FolderRole); 6] = [
     (WellKnownFolder::JunkEmail, FolderRole::JunkEmail),
 ];
 
-/// The server's id of a message, as my-mail keeps it. Both types accept the same ids (visible
+/// The server's id of a message, as Asya Mail keeps it. Both types accept the same ids (visible
 /// ASCII, at most 1024 bytes), so `None` does not happen; a caller that sees it leaves the item
 /// out.
 pub(super) fn message_id(id: &graph::MessageId) -> Option<ServerId> {
     id.as_str().parse().ok()
 }
 
-/// The server's id of a folder, as my-mail keeps it (see [`message_id`]).
+/// The server's id of a folder, as Asya Mail keeps it (see [`message_id`]).
 pub(super) fn folder_id(id: &graph::FolderId) -> Option<ServerId> {
     id.as_str().parse().ok()
 }

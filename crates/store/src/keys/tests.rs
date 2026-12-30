@@ -23,7 +23,7 @@ use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 
 use super::sealed::tests::{certificate as certified, pgp, pkcs8, public};
 use super::*;
@@ -193,7 +193,7 @@ impl Keyring {
 /// Why something came to no end.
 #[derive(Debug)]
 enum Halt {
-    /// my-mail ended here.
+    /// Asya Mail ended here.
     Stopped,
     Store(StoreError),
 }
@@ -211,7 +211,7 @@ enum Told {
     NotSaved,
 }
 
-/// A my-mail with its database and its credential store, which can end after any step.
+/// A Asya Mail with its database and its credential store, which can end after any step.
 struct World {
     directory: tempfile::TempDir,
     opened: u32,
@@ -259,7 +259,7 @@ impl World {
         self.directory.path().join(self.opened.to_string())
     }
 
-    /// my-mail ends as it is, and another begins with the files as they were at that moment.
+    /// Asya Mail ends as it is, and another begins with the files as they were at that moment.
     async fn die(&mut self) {
         let from = self.folder();
         self.opened += 1;
@@ -303,7 +303,7 @@ impl World {
         };
         match result {
             Ok(()) => Ok(Told::Saved),
-            // Another my-mail took it for unfinished.
+            // Another Asya Mail took it for unfinished.
             Err(StoreError::KeyNotFound) => {
                 self.step()?;
                 let _ = self.keyring.delete(entry);
@@ -363,7 +363,7 @@ impl World {
         Some(passphrase == Some(Version::read(&stored.form).passphrase))
     }
 
-    /// What my-mail does at every start.
+    /// What Asya Mail does at every start.
     async fn start(&mut self) -> Result<(), Halt> {
         for unfinished in self.store.own_key_work().await?.unfinished {
             let opens = self.opens(&self.store.own_key_form(unfinished.form).await?);

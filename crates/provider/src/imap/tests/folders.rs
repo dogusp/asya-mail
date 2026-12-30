@@ -222,18 +222,18 @@ async fn other_peoples_folders_beside_the_inbox_move_no_folder_of_the_user() {
     assert_eq!(work.parent, None);
     assert_eq!(holder.named("Deep").parent, Some(work.server_id.clone()));
     // What is made at the top is there in the answer, in the list, and for an import that looks for it.
-    let name = my_mail_model::FolderName::new("New");
-    let task = my_mail_store::FolderTask::Create {
+    let name = asya_mail_model::FolderName::new("New");
+    let task = asya_mail_store::FolderTask::Create {
         parent: None,
         name: name.clone(),
     };
-    let made = my_mail_store::FolderWork {
+    let made = asya_mail_store::FolderWork {
         folder: FolderId::from_raw(1).unwrap(),
         task,
         unsure: false,
     };
     let sent = mailbox.change_folder(&made).await.unwrap();
-    let crate::changes::FolderSent::At(my_mail_store::FolderResult::Made(made), _) = sent else {
+    let crate::changes::FolderSent::At(asya_mail_store::FolderResult::Made(made), _) = sent else {
         panic!("{sent:?}");
     };
     assert_eq!(made.parent, None);

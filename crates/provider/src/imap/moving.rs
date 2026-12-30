@@ -1,7 +1,7 @@
 //! What is known of a move at a server that moves by copying: where the message goes, from which number on its copy can be there, and how
 //! it was marked when it was copied.
 //!
-//! Such a move is three commands, and my-mail can end between any two of them. What was begun is written down before the copy is made
+//! Such a move is three commands, and Asya Mail can end between any two of them. What was begun is written down before the copy is made
 //! ([`MoveLog`]), so that the next start knows which copy is whose: it is finished instead of made again, a move the user wants to
 //! somewhere else begins at the copy, and **how the original was marked meanwhile is passed on before it goes**.
 //!
@@ -14,10 +14,10 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
 
-use my_mail_imap::{
+use asya_mail_imap::{
     Connection, Flag, Flags, FolderRef, ImapError, Keyword, MailboxName, Uid, UidSet, UidValidity,
 };
-use my_mail_model::ServerId;
+use asya_mail_model::ServerId;
 
 use super::act::{Verdict, verdict};
 use super::ids::{Mark, MessageAt};
@@ -36,7 +36,7 @@ pub type Waiting<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 #[error("the moves that were begun could not be kept")]
 pub struct MoveLogUnavailable;
 
-/// Where moves are written down that were begun, one text for each message. It outlives my-mail.
+/// Where moves are written down that were begun, one text for each message. It outlives Asya Mail.
 ///
 /// Whoever keeps it lets go of a text when the message has an answer: it was moved, the move was refused, or the server said where the
 /// message is or that it is gone. "Nobody knows" and a try that failed are none. When the message gets another id, because its folder

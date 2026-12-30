@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Says that a message's pictures were blocked, and lets them in: this once, or always from this
 // sender (DESIGN §3.1). Or that there were too many (`missing`, as the core says it), and shows them where

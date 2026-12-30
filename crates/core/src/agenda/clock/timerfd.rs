@@ -5,7 +5,7 @@ use std::io;
 use std::os::fd::OwnedFd;
 use std::sync::Arc;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use rustix::event::{EventfdFlags, PollFd, PollFlags, eventfd, poll};
 use rustix::io::Errno;
 use rustix::time::{
@@ -15,7 +15,7 @@ use rustix::time::{
 use tokio::sync::Notify;
 
 /// A timer on the wall clock, and a thread that waits for it: Tokio takes a timer's descriptor only
-/// through unsafe code, which my-mail has none of. The thread sleeps in the kernel all the time.
+/// through unsafe code, which Asya Mail has none of. The thread sleeps in the kernel all the time.
 #[derive(Debug)]
 pub(super) struct Alarm {
     timer: Arc<OwnedFd>,
@@ -38,7 +38,7 @@ impl Alarm {
             rang: Arc::clone(&rang),
         };
         std::thread::Builder::new()
-            .name("my-mail-alarm".to_owned())
+            .name("asya-mail-alarm".to_owned())
             .spawn(move || wait_for(&timer, &stop, &rang))?;
         Ok(alarm)
     }

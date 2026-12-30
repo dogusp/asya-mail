@@ -1,7 +1,7 @@
 //! What `CalendarDay` shows: one day with everything it has, and which event the keys are on. Plain Rust, tested without Qt.
 
-use my_mail_core::calendar::{CalendarEvent, DayList, Key, Pointed, Wall};
-use my_mail_core::{Day, Event};
+use asya_mail_core::calendar::{CalendarEvent, DayList, Key, Pointed, Wall};
+use asya_mail_core::{Day, Event};
 
 use super::calendar_rows::{self as rows, Piece};
 use super::calendar_text::{Names, Words};
@@ -143,7 +143,7 @@ impl DayLogic {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::calendar::{ListedDay, Overlapped};
+    use asya_mail_core::calendar::{ListedDay, Overlapped};
 
     use super::super::calendar_rows::tests::{all_day, day, row, timed, wall};
     use super::super::when::tests::{NOW, calendar};

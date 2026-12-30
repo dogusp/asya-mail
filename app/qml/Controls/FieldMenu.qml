@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // What a one-line field of plain text has besides its words (DESIGN §3.2): the menu of the right button,
 // `Menu` and `Shift+F10`, and, with `spelling`, the lines under misspelt words. It is put into the field:

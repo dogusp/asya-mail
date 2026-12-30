@@ -4,9 +4,9 @@
 
 use core::pin::Pin;
 
+use asya_mail_core::{AllowedSender, Event, ReadingEvent, Timestamp};
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QString, QVariant};
-use my_mail_core::{AllowedSender, Event, ReadingEvent, Timestamp};
 
 use super::hub;
 use super::picture_senders_view::{Face, Row, SendersView};

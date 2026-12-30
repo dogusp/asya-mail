@@ -9,11 +9,11 @@ use std::pin::pin;
 use std::sync::Arc;
 use std::time::Duration;
 
+use asya_mail_model::{AccountId, AccountKind, Timestamp};
+use asya_mail_provider::{AutomaticReplies, AutomaticRepliesChange, Client, ProviderError};
+use asya_mail_store::{KeptReplies, Store, StoreError};
+use asya_mail_sync::Connectivity;
 use jiff::tz::TimeZone;
-use my_mail_model::{AccountId, AccountKind, Timestamp};
-use my_mail_provider::{AutomaticReplies, AutomaticRepliesChange, Client, ProviderError};
-use my_mail_store::{KeptReplies, Store, StoreError};
-use my_mail_sync::Connectivity;
 use tokio::sync::{mpsc, watch};
 use tokio::task::{self, AbortHandle, JoinSet};
 use tokio::time::Instant;
@@ -48,7 +48,7 @@ pub(super) const fn page_on_the_web(kind: AccountKind) -> &'static str {
     match kind {
         AccountKind::Personal => OUTLOOK_PERSONAL,
         AccountKind::Gmail | AccountKind::GoogleWorkspace => GMAIL,
-        // A mail server has no automatic replies my-mail could ask for.
+        // A mail server has no automatic replies Asya Mail could ask for.
         AccountKind::WorkOrSchool | AccountKind::MailServer => OUTLOOK_WORK,
     }
 }
@@ -106,7 +106,7 @@ pub(super) struct Hub<M, D> {
     read_at: Instant,
     /// The connection was missing.
     was_offline: bool,
-    /// my-mail quits: nothing is asked for any more.
+    /// Asya Mail quits: nothing is asked for any more.
     quits: bool,
 }
 
@@ -247,7 +247,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
                 let one_text = kind == AccountKind::Personal
                     || client.is_ok_and(|client| client.has_one_reply_text());
                 let kept = kept.remove(&id).unwrap_or_default();
-                Own::new(mailbox, kind, one_text, kept).await
+                Own::new(mailbox, kind, one_text, kept, self.pace.now).await
             };
             self.accounts.insert(id, own);
         }
@@ -485,8 +485,9 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
             return;
         };
         let mut course = own.course.clone();
+        let now = self.pace.now;
         let done = tokio::task::spawn_blocking(move || {
-            let step = what(&mut course, &here());
+            let step = what(&mut course, &here(now()));
             (course, step)
         });
         match done.await {
@@ -601,7 +602,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
     /// The user asks for something.
     fn asked(&mut self, account: AccountId, what: impl FnOnce(&mut Course, &Here) -> Step) {
         if let Some(own) = self.accounts.get_mut(&account) {
-            let step = what(&mut own.course, &here());
+            let step = what(&mut own.course, &here((self.pace.now)()));
             self.follow(account, step);
         }
     }
@@ -614,10 +615,11 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
             .filter(|form| form.mode == RepliesMode::Between)
             .and_then(|form| zones::of_clock(form.from, &zones::known(&form.zone)?.1));
         let events = self.events.clone();
+        let now = self.pace.now;
         // The database is on the disk the first time.
         tokio::task::spawn_blocking(move || {
             let home = TimeZone::system();
-            let at = start.unwrap_or_else(Timestamp::now);
+            let at = start.unwrap_or_else(now);
             let found = zones::find(
                 jiff::tz::db(),
                 &text,
@@ -652,7 +654,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
 
     /// How long until what is true changes by itself.
     fn next_change(&self) -> Option<Duration> {
-        let now = Timestamp::now();
+        let now = (self.pace.now)();
         let known = self.accounts.values().filter_map(|own| own.course.known());
         let next = known.filter_map(|known| known.next_change(now)).min()?;
         let millis = next.unix_millis().saturating_sub(now.unix_millis());
@@ -660,7 +662,7 @@ impl<M: Mailbox, D: Desktop> Hub<M, D> {
     }
 
     fn tell(&mut self) {
-        let now = Timestamp::now();
+        let now = (self.pace.now)();
         let going_out = |id: &AccountId| {
             let known = self.accounts.get(id)?.course.known()?;
             let until = match known.on(now) {
@@ -701,9 +703,9 @@ fn problem<M: Mailbox>(error: &ProviderError, mailbox: &M) -> Problem {
     problem
 }
 
-fn here() -> Here {
+fn here(now: Timestamp) -> Here {
     Here {
-        now: Timestamp::now(),
+        now,
         zone: TimeZone::system(),
     }
 }
@@ -739,7 +741,13 @@ fn read<T: serde::de::DeserializeOwned>(text: &str) -> Option<T> {
 }
 
 impl<M> Own<M> {
-    async fn new(mailbox: M, kind: AccountKind, one_text: bool, kept: KeptReplies) -> Self {
+    async fn new(
+        mailbox: M,
+        kind: AccountKind,
+        one_text: bool,
+        kept: KeptReplies,
+        now: fn() -> Timestamp,
+    ) -> Self {
         let known = kept.known;
         let kept = Kept {
             known: known.and_then(|(known, at)| Some((read(&known)?, at))),
@@ -747,10 +755,10 @@ impl<M> Own<M> {
             before_off: kept.turned_off.as_deref().and_then(read),
         };
         // Texts can be long: off the runtime's threads.
-        let made = tokio::task::spawn_blocking(move || Course::new(one_text, kept, &here()));
+        let made = tokio::task::spawn_blocking(move || Course::new(one_text, kept, &here(now())));
         let course = made.await.unwrap_or_else(|error| {
             tracing::error!(panicked = error.is_panic(), "a form could not be made");
-            Course::new(one_text, Kept::default(), &here())
+            Course::new(one_text, Kept::default(), &here(now()))
         });
         Self {
             mailbox,

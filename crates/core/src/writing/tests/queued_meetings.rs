@@ -1,8 +1,8 @@
 //! Answers that came into the outbox with the change of a calendar: the hub is only told that there may be some.
 
-use my_mail_compose::{OutboxItem, UndoWindow};
-use my_mail_model::Timestamp;
-use my_mail_store::InvitationAnswer::Accepted;
+use asya_mail_compose::{OutboxItem, UndoWindow};
+use asya_mail_model::Timestamp;
+use asya_mail_store::InvitationAnswer::Accepted;
 
 use super::super::*;
 use super::handing::{Hand, MOMENT};
@@ -47,7 +47,7 @@ async fn an_answer_the_calendar_let_go_is_sent_once_however_often_it_is_told() {
     hand.bench.stop().await;
 }
 
-/// my-mail ended before the hub was told.
+/// Asya Mail ended before the hub was told.
 #[tokio::test]
 async fn it_goes_at_the_next_start_too() {
     let mut hand = Hand::at(Keeps::Nothing, |_| ()).await;

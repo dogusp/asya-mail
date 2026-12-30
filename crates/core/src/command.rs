@@ -24,7 +24,7 @@ use crate::search::SearchCommand;
 use crate::settings::SettingChange;
 use crate::storage::StorageCommand;
 use crate::writing::WritingCommand;
-use my_mail_model::AccountId;
+use asya_mail_model::AccountId;
 
 /// A request from the interface to the core.
 ///
@@ -157,7 +157,7 @@ pub enum Command {
     },
 
     /// Open the system's keyring: "Unlock…" and "Try again" in the bar over the list
-    /// (`docs/DESIGN.md` §3.48). The system may ask in a window of its own; nothing else brings that window up while my-mail
+    /// (`docs/DESIGN.md` §3.48). The system may ask in a window of its own; nothing else brings that window up while Asya Mail
     /// starts. Answered with [`Event::Keyring`](crate::Event::Keyring); ignored while the answer to an earlier one is to come.
     UnlockKeyring,
 

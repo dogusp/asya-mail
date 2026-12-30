@@ -5,7 +5,7 @@
 //! counts and removing the account, and prints the median, the 95th percentile and the slowest
 //! of each, in milliseconds.
 //!
-//!   cargo bench -p my-mail-store --bench list
+//!   cargo bench -p asya-mail-store --bench list
 //!
 //! The numbers are this computer's; the targets (ARCHITECTURE §1) are a list that scrolls at the
 //! display's refresh rate, so a window must come back well inside one frame (16 ms at 60 Hz).
@@ -22,13 +22,13 @@
 
 use std::time::{Duration, Instant};
 
-use my_mail_model::{
+use asya_mail_model::{
     AppRegistration, ClaimedAddress, Classification, DeltaCursor, DisplayName, FlagStatus,
     FolderId, FolderName, FolderRole, Grouping, IdentityKey, Importance, ListFilter, ListScope,
     ListView, Mailbox, NewAccount, ObjectId, Preview, RemoteFolder, RemoteMessage, SortBy, Subject,
     Timestamp,
 };
-use my_mail_store::{
+use asya_mail_store::{
     FolderChange, FolderPage, MessageChange, MessagePage, Store, Window, WindowStart,
 };
 
@@ -62,7 +62,7 @@ fn account(number: u8) -> NewAccount {
         },
         format!("user{number}@example.com").parse().unwrap(),
         DisplayName::new(&format!("User {number}")),
-        AppRegistration::MyMail,
+        AppRegistration::AsyaMail,
     )
 }
 

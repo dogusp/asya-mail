@@ -1,13 +1,13 @@
 //! Live tests of the full calendar against the real Microsoft Graph with the test accounts (the `testing`
-//! skill). `#[ignore]`d, and run only with `MY_MAIL_LIVE=1`:
+//! skill). `#[ignore]`d, and run only with `ASYA_MAIL_LIVE=1`:
 //!
 //! ```text
-//! MY_MAIL_LIVE=1 cargo test -p my-mail-graph --test live_calendar -- --ignored --test-threads=1 --nocapture
+//! ASYA_MAIL_LIVE=1 cargo test -p asya-mail-graph --test live_calendar -- --ignored --test-threads=1 --nocapture
 //! ```
 //!
-//! Everything happens in a calendar of its own, named `my-mail live test …`, and one event of the main calendar;
+//! Everything happens in a calendar of its own, named `asya-mail live test …`, and one event of the main calendar;
 //! both are deleted at the end, and what a crashed run left is deleted first. **Nobody is invited.** What
-//! Microsoft's pages leave open is printed (yes or no, never what is in the mailbox); what my-mail relies on is
+//! Microsoft's pages leave open is printed (yes or no, never what is in the mailbox); what Asya Mail relies on is
 //! asserted.
 
 #![allow(
@@ -22,15 +22,15 @@ mod live_support;
 use std::future::pending;
 use std::io::Cursor;
 
-use live_support::{Live, PREFIX, Raw, client, live, session, unique};
-use my_mail_auth::LiveTestSlot;
-use my_mail_graph::{
+use asya_mail_auth::LiveTestSlot;
+use asya_mail_graph::{
     AttachmentUpload, CalendarColor, CalendarDate, CalendarId, CalendarPlace, ChangeOutcome,
     ErrorKind, EventChange, EventChanges, EventDeletion, EventDelta, EventDraft, EventKind,
     EventRecord, EventTime, GraphClient, NewAttachment, Recurrence, RecurrenceEnd,
     RecurrencePattern, SeriesCut, SeriesRule, TimeSpan, TransactionId, Weekday, Zone,
 };
-use my_mail_model::{EmailAddress, Timestamp};
+use asya_mail_model::{EmailAddress, Timestamp};
+use live_support::{Live, PREFIX, Raw, client, live, session, unique};
 use serde_json::json;
 
 const HOUR: i64 = 3_600_000;
@@ -330,7 +330,7 @@ async fn round_trip(slot: LiveTestSlot) {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and a signed-in personal test account"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and a signed-in personal test account"]
 async fn calendar_personal() {
     if live() {
         round_trip(LiveTestSlot::Personal).await;
@@ -349,7 +349,7 @@ async fn calendar_personal() {
 }
 
 #[tokio::test]
-#[ignore = "live: needs MY_MAIL_LIVE=1 and a signed-in work or school test account"]
+#[ignore = "live: needs ASYA_MAIL_LIVE=1 and a signed-in work or school test account"]
 async fn calendar_work() {
     if live() {
         round_trip(LiveTestSlot::Work).await;

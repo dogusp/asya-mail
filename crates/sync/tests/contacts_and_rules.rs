@@ -7,12 +7,12 @@ mod common;
 use std::collections::{BTreeMap, HashSet};
 use std::sync::Arc;
 
-use common::fake::{AddressBook, FakeGraph, FakeTokens, MAIN_FOLDER, Rules, Trouble};
-use my_mail_graph::{
+use asya_mail_graph::{
     CalendarDate, ContactCard, ContactChange, ContactField, ContactId, ContactOutcome,
     ContactPlace, ContactRecord, ErrorKind, FolderId, GraphClient, Mailbox, PostalAddress,
     RuleAction, RuleId, RuleLock, RuleOutcome, RuleTest, RuleWish, TransactionId, WishedAction,
 };
+use common::fake::{AddressBook, FakeGraph, FakeTokens, MAIN_FOLDER, Rules, Trouble};
 use serde_json::{Value, json};
 
 const MAIN: ContactPlace = ContactPlace::Main;
@@ -360,9 +360,9 @@ async fn a_rule_whose_folder_is_gone_says_so() {
 
 // ----- The same rules in the one form for every provider -----
 
-use my_mail_model::{Rule, RuleAction as Action, RuleLock as Lock, RuleTest as Test, ServerId};
-use my_mail_provider::{Client as AnyClient, RuleOutcome as Outcome};
-use my_mail_store::ServerRule;
+use asya_mail_model::{Rule, RuleAction as Action, RuleLock as Lock, RuleTest as Test, ServerId};
+use asya_mail_provider::{Client as AnyClient, RuleOutcome as Outcome};
+use asya_mail_store::ServerRule;
 
 fn for_subject(words: &[&str], folder: &str) -> Rule<ServerId> {
     Rule {
@@ -457,7 +457,7 @@ async fn a_rule_of_the_editor_runs_at_microsoft() {
 }
 
 #[tokio::test]
-async fn what_my_mail_has_no_words_for_is_locked_and_kept() {
+async fn what_asya_mail_has_no_words_for_is_locked_and_kept() {
     let (fake, client) = start().await;
     let client = AnyClient::from(client);
     let rules = client.rules().unwrap();
@@ -490,7 +490,7 @@ async fn what_my_mail_has_no_words_for_is_locked_and_kept() {
         .delete(&fixed, &listed[4].said, None)
         .await
         .unwrap_err();
-    assert_eq!(error.kind(), my_mail_provider::ErrorKind::Other);
+    assert_eq!(error.kind(), asya_mail_provider::ErrorKind::Other);
     let wanted = for_subject(&["x"], "inbox");
     let change = rules.change(&on.id, &on.said, &wanted).await;
     assert!(change.is_err());

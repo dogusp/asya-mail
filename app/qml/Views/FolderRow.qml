@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // One row of the folder pane (DESIGN §3.1, §3.36): a favourite, an account's heading, one of its folders,
 // the heading over its labels, a label, or the three placeholder bars of an account whose folders are not here yet. The core decides

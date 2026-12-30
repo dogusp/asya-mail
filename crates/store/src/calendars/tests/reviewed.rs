@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use my_mail_model::{
+use asya_mail_model::{
     Answer, CalendarRecord, Clock, EventKind, EventNews, EventOutcome, EventRecord, EventSaved,
     EventSeen, EventTime, EventWork, Kept, LocalTime, MoveCall, OccurrenceRow, OccurrenceTime,
     Repeats, Reply, StoredEvent, Telling, Timestamp, Told,
@@ -23,7 +23,7 @@ pub(super) fn said(
     set: impl FnOnce(&mut EventRecord),
 ) -> EventNews {
     let mut event = record(&id(name), name, 10, EventKind::Single);
-    event.description = Some(my_mail_model::Description::Plain("about it".to_owned()));
+    event.description = Some(asya_mail_model::Description::Plain("about it".to_owned()));
     set(&mut event);
     EventNews::Event(Box::new(StoredEvent {
         event,
@@ -60,7 +60,7 @@ async fn lost(work: impl Fn(&str) -> EventWork) -> World {
     let ItemCall::Event(call) = world.event_call(0, work("lunch")) else {
         panic!()
     };
-    let call = ItemCall::Event(my_mail_model::EventCall {
+    let call = ItemCall::Event(asya_mail_model::EventCall {
         telling: Telling::People,
         ..call
     });
@@ -110,7 +110,7 @@ pub(super) fn accept(name: &str) -> EventWork {
 async fn what_was_done_after_all_is_over_and_nobody_knows_who_heard() {
     let world = lost(|name| change(name, "dinner")).await;
     let done = said("lunch", Some("2"), |event| {
-        event.title = my_mail_model::Subject::new("dinner");
+        event.title = asya_mail_model::Subject::new("dinner");
     });
     read(&world, done).await;
     assert_eq!(world.store.waiting_items().await.unwrap(), []);
@@ -262,7 +262,7 @@ async fn a_question_keeps_its_reason_when_the_words_are_lost() {
     let waiting = only(&world).await.id;
     ask(&world, waiting).await;
     let outcome = EventOutcome::ChangedElsewhere(vec![said("lunch", Some(&large), |event| {
-        event.title = my_mail_model::Subject::new("supper");
+        event.title = asya_mail_model::Subject::new("supper");
     })]);
     end(&world, waiting, ItemOutcome::Event(outcome)).await;
     break_files(&world);
@@ -292,7 +292,7 @@ async fn a_begun_move_without_its_words_is_not_planned_anew() {
     end(
         &world,
         waiting,
-        ItemOutcome::Move(my_mail_model::MoveOutcome::GoesOn(next)),
+        ItemOutcome::Move(asya_mail_model::MoveOutcome::GoesOn(next)),
     )
     .await;
     // The next stage was never asked for, the one before it was done.
@@ -624,7 +624,7 @@ async fn what_was_written_between_two_pieces_is_not_taken_away() {
     });
     let old = old.await.unwrap();
     let newer = said("a", Some("2"), |event| {
-        event.title = my_mail_model::Subject::new("newer");
+        event.title = asya_mail_model::Subject::new("newer");
     });
     read(&world, newer).await;
     let gone = world.store.step(move |db| {
@@ -811,7 +811,7 @@ async fn an_account_on_its_way_out_is_not_missed() {
     let last = OccurrenceTime::Timed(moment(44), moment(45));
     let expected = SeriesInPart {
         event: one.event,
-        title: my_mail_model::Subject::new("far"),
+        title: asya_mail_model::Subject::new("far"),
         missing: MissingMeetings::After(last),
     };
     assert_eq!(in_part, [expected]);
@@ -885,7 +885,7 @@ async fn an_event_that_is_deleted_before_any_server_heard_of_it_never_goes_out()
         other => panic!("{other:?}"),
     };
     let second = |second: i64| {
-        my_mail_model::Timestamp::from_unix_millis(moment(50).unix_millis() + second * 1000)
+        asya_mail_model::Timestamp::from_unix_millis(moment(50).unix_millis() + second * 1000)
     };
     let mut world = World::new(Kind::Apart).await;
     step(world.create_held(0, "new", 10, second(0)).await);
@@ -939,7 +939,7 @@ async fn an_event_that_may_be_at_the_server_is_deleted_there() {
     let call = world.event_call(0, delete(name.as_str()));
     let added = world.add(call, Some(event), None).await;
     assert!(matches!(added, ItemsAdded::Step(_)));
-    // my-mail ended meanwhile: nobody knows whether the event was made.
+    // Asya Mail ended meanwhile: nobody knows whether the event was made.
     let store = &world.store;
     store.item_changes_after_start(world.account).await.unwrap();
     let turn = store.items_to_ask(moment(2)).await.unwrap();
@@ -1059,7 +1059,7 @@ async fn a_request_that_is_out_keeps_what_it_was_made_with() {
     let asked = ask(&world, second).await;
     assert_eq!(asked.kept.unwrap().as_str(), "sent");
     assert_eq!(
-        asked.last_at.map(my_mail_model::Timestamp::unix_millis),
+        asked.last_at.map(asya_mail_model::Timestamp::unix_millis),
         Some(5)
     );
 }
@@ -1102,9 +1102,9 @@ async fn a_reminder_is_done_for_the_time_it_was_marked_for() {
             occurrence: Some(key(34)),
             ..seen(&name)
         },
-        wish: Box::new(my_mail_model::EventWish {
+        wish: Box::new(asya_mail_model::EventWish {
             title: Some("other".to_owned()),
-            ..my_mail_model::EventWish::default()
+            ..asya_mail_model::EventWish::default()
         }),
         loses: Box::default(),
     };
@@ -1125,9 +1125,9 @@ async fn a_reminder_is_done_for_the_time_it_was_marked_for() {
             occurrence: Some(key(10)),
             ..seen(&name)
         },
-        wish: Box::new(my_mail_model::EventWish {
+        wish: Box::new(asya_mail_model::EventWish {
             time: Some(super::world::time(12)),
-            ..my_mail_model::EventWish::default()
+            ..asya_mail_model::EventWish::default()
         }),
         loses: Box::default(),
     };
@@ -1148,7 +1148,7 @@ async fn a_reminder_is_done_for_the_time_it_was_marked_for() {
 /// What is ahead has every reminder of an event, and an event far ahead whose reminder comes sooner.
 #[tokio::test]
 async fn what_is_ahead_has_each_reminder_and_those_from_afar() {
-    use my_mail_model::{Reminder, ReminderAt, Reminders};
+    use asya_mail_model::{Reminder, ReminderAt, Reminders};
     let mut world = World::new(Kind::Apart).await;
     let reminds = |minutes: &[i32]| {
         let one = |minutes: &i32| Reminder {
@@ -1295,7 +1295,7 @@ async fn old_marks_are_tidied_away() {
 /// "Always do this" is kept for one account, until the user says otherwise.
 #[tokio::test]
 async fn who_tells_people_is_chosen_for_each_account() {
-    use my_mail_model::TellingChoice::{ByMail, Nobody};
+    use asya_mail_model::TellingChoice::{ByMail, Nobody};
     let mut world = World::new(Kind::Files).await;
     assert_eq!(world.store.telling_choices().await.unwrap(), []);
     let set = async |world: &World, account, choice| {
@@ -1387,7 +1387,7 @@ async fn a_change_without_what_was_seen_is_a_question() {
             said("lunch", Some(&large), |_| {})
         } else {
             said("lunch", Some("2"), |event| {
-                event.title = my_mail_model::Subject::new("supper");
+                event.title = asya_mail_model::Subject::new("supper");
             })
         };
         read(&world, news).await;

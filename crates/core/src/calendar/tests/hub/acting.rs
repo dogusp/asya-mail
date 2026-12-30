@@ -1,9 +1,9 @@
-use my_mail_compose::UndoWindow;
-use my_mail_model::{
+use asya_mail_compose::UndoWindow;
+use asya_mail_model::{
     AttendeeKind, CalendarId, EmailAddress, EventDraft, EventId, EventTime, EventWish, Invitee,
     MoveCall, NewItemKey, Telling, TellingChoice, Timestamp,
 };
-use my_mail_store::{ItemCall, ItemsAdded, NewItemChange};
+use asya_mail_store::{ItemCall, ItemsAdded, NewItemChange};
 
 use super::*;
 use crate::calendar::{
@@ -106,7 +106,7 @@ impl Bench {
         self.clock.pass(60_000, false);
     }
 
-    async fn first_calendar(&self) -> my_mail_model::CalendarId {
+    async fn first_calendar(&self) -> asya_mail_model::CalendarId {
         self.store.calendars().await.unwrap()[0].id
     }
 }
@@ -1115,7 +1115,7 @@ async fn always_is_kept_for_the_account_that_was_asked_about() {
         assert_eq!(asked, [account]);
         let kept = bench.store.telling_choices().await.unwrap();
         assert_eq!(kept, [(account, TellingChoice::Nobody)]);
-        // For this move it holds for the other account too, for which my-mail would have written.
+        // For this move it holds for the other account too, for which Asya Mail would have written.
         assert_eq!(bench.moving().await, [SILENT, SILENT]);
         bench.goes().await;
         assert_eq!(bench.sent().await, []);
@@ -1299,7 +1299,7 @@ async fn who_tells_is_asked_before_what_the_move_comes_to() {
     bench.stop().await;
 }
 
-/// Where a server certainly tells nobody my-mail writes itself, and nobody is asked. Whoever says "nobody" now silences both, but not what
+/// Where a server certainly tells nobody Asya Mail writes itself, and nobody is asked. Whoever says "nobody" now silences both, but not what
 /// always holds for one of them; "always" is kept for no account that was not asked about.
 #[tokio::test]
 async fn nobody_holds_for_the_whole_move_but_for_what_always_holds() {

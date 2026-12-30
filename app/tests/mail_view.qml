@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 
 // Run by mail_view.rs in the application's engine, with messages it published; the numbers below are
 // their order there. Every check that fails is printed, and the exit code is how many did. "KILL"
@@ -11,7 +11,7 @@ Window {
     readonly property var pages: @PAGES@
     readonly property int harmless: @HARMLESS@
     readonly property var names: ["plain", "tall", "long", "red", "green", "foreign", "blocked", "allowed",
-                                  "links", "busy", "wide", "mixed", "empty", "letter",
+                                  "links", "busy", "wide", "mixed", "table", "empty", "letter",
                                   "spelled", "crowded", "marked", "clobbered", "moving"]
     // What is read of "marked" and "clobbered", each with where the search finds its words.
     readonly property var searched: @SEARCHED@
@@ -159,7 +159,7 @@ Window {
             for (let at = 0; at < used; ++at) {
                 const one = parked.itemAt(at) as MailBodyView
                 check("message " + (first + at) + " stays", one.shown
-                      && one.engine.url.toString().startsWith("my-mail-message://"))
+                      && one.engine.url.toString().startsWith("asya-mail-message://"))
             }
         }
         parked.model = 0
@@ -249,6 +249,10 @@ Window {
         view.width = 400
         until("wider is lower again", () => Math.abs(view.contentHeight - narrow) < 2)
         check("as low as before", Math.abs(view.contentHeight - narrow) < 2, view.contentHeight + " and not " + narrow)
+        // The engine is asked again for what came late, with a view a pixel lower: that pixel comes back.
+        show("table")
+        until("the view is as high as the message", () => !view.nudged && !view.held && view.engine.height === view.contentHeight)
+        untilPixel("the table's lowest line", 100, view.contentHeight - 1, "#c80000")
         show("empty")
         check("an empty message is low", view.contentHeight < 60, view.contentHeight)
         view.maximumHeight = 400
@@ -376,7 +380,7 @@ Window {
     }
 
     function markedWords(): string {
-        return beside("[...CSS.highlights.get('my-mail-search') ?? []].map((one) => { const range = new Range();"
+        return beside("[...CSS.highlights.get('asya-mail-search') ?? []].map((one) => { const range = new Range();"
                       + "range.setStart(one.startContainer, one.startOffset);"
                       + "range.setEnd(one.endContainer, one.endOffset); return range.toString() }).join('|')")
     }
@@ -410,7 +414,7 @@ Window {
         show("marked")
         test.wait(300)
         check("nothing is read without a search", search.asked.length === 0)
-        check("nor kept", beside("typeof myMailPieces") === "undefined")
+        check("nor kept", beside("typeof asyaMailPieces") === "undefined")
         const markup = beside("document.documentElement.outerHTML")
 
         search.active = true

@@ -9,13 +9,13 @@ mod common;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::time::Duration;
 
-use common::fake::{Addresses, Look, Mentions, Trouble, error};
-use common::{Bench, messages_if_there};
-use my_mail_model::{
+use asya_mail_model::{
     CategoryName, Classification, FailureReason, FlagChange, Folder, FolderId, FolderRole,
     MailAction, MessageId, StepId, Timestamp,
 };
-use my_mail_store::{Acted, Chosen, Deletion, StepFailure, StoreError, can_try_again};
+use asya_mail_store::{Acted, Chosen, Deletion, StepFailure, StoreError, can_try_again};
+use common::fake::{Addresses, Look, Mentions, Trouble, error};
+use common::{Bench, messages_if_there};
 use proptest::prelude::*;
 use proptest::test_runner::Config;
 
@@ -87,7 +87,7 @@ enum Event {
     DeleteInner,
     /// The next answer about such an outer folder takes [`SLOW`].
     SlowOuter,
-    /// my-mail is killed, and started again.
+    /// Asya Mail is killed, and started again.
     Restart,
 }
 
@@ -707,7 +707,7 @@ impl User {
         // anybody looked that is all that is known of it.
         let is = |folder: &FolderId, server: &str| {
             let known = &self.folders[folder];
-            known == server || (known.starts_with("my-mail:") && server.starts_with("made"))
+            known == server || (known.starts_with("asya-mail:") && server.starts_with("made"))
         };
         let Some(place) = way.first() else {
             return false;

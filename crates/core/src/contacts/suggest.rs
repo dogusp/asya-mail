@@ -4,8 +4,8 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use my_mail_model::{AccountId, ContactGroupId};
-use my_mail_store::{Store, StoreError, SuggestedContact};
+use asya_mail_model::{AccountId, ContactGroupId};
+use asya_mail_store::{Store, StoreError, SuggestedContact};
 
 use super::accounts::Accounts;
 use super::shown::members;

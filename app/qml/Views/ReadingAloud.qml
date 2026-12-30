@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // Everything the reading pane shows as one text, for a screen reader (ARCHITECTURE §7.2). A screen reader
 // goes through a text by line, word and letter, and reads on by itself, only where the keyboard is: the

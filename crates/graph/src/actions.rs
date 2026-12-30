@@ -20,7 +20,7 @@
 
 use std::collections::HashSet;
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use serde_json::{Value, json};
 
 use crate::batch::{Part, PartOutcome};

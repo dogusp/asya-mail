@@ -1,8 +1,8 @@
 //! Mail beside calendars that do not answer: the hubs of mail, writing and calendars as the core opens them, over one store and with the
 //! same clients.
 
-use my_mail_compose::UndoWindow;
-use my_mail_dav::fake::{FakeDav, Fault, Manner};
+use asya_mail_compose::UndoWindow;
+use asya_mail_dav::fake::{FakeDav, Fault, Manner};
 use wiremock::{Mock, ResponseTemplate, matchers};
 
 use super::*;
@@ -34,7 +34,7 @@ fn calendars_of(
         places: Places::default(),
         settings: settings.subscribe(),
         network: bench.network.subscribe(),
-        config: my_mail_sync::CalendarConfig::default(),
+        config: asya_mail_sync::CalendarConfig::default(),
         cache: None,
         desktop: crate::agenda::tests::hub::FakeDesktop::default(),
         clock: SystemClock::new(),
@@ -221,7 +221,7 @@ async fn mail_comes_and_goes_while_the_calendars_at_microsoft_hang() {
 #[tokio::test]
 async fn mail_comes_and_goes_while_a_calendar_server_hangs() {
     let calendars = FakeDav::start(Manner::default()).await;
-    let client = calendars.client(my_mail_dav::Kind::Calendars).await;
+    let client = calendars.client(asya_mail_dav::Kind::Calendars).await;
     calendars.clear_requests();
     for method in ["PROPFIND", "REPORT", "OPTIONS", "GET"] {
         calendars.fail(method, "", Fault::Late(FOR_EVER), usize::MAX);

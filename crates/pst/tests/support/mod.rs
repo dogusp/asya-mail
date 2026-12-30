@@ -11,8 +11,8 @@ use std::cell::Cell;
 use std::io::{self, Cursor, Read, Seek, SeekFrom};
 use std::rc::Rc;
 
-use my_mail_mime::Mime;
-use my_mail_pst::{
+use asya_mail_mime::Mime;
+use asya_mail_pst::{
     Entry, FolderId, MessageError, MessageId, Options, Pst, PstError, Step, Written,
 };
 

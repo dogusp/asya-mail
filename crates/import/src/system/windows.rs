@@ -1,4 +1,4 @@
-//! Windows. **Not tried yet**: it compiles, and never ran.
+//! Windows.
 
 use std::ffi::{OsStr, OsString};
 use std::fs::File;

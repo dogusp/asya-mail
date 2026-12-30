@@ -5,15 +5,15 @@
 mod maker;
 mod support;
 
+use asya_mail_mime::{FileRole, Mime, Part, Protection, SmimeKind};
+use asya_mail_model::SafeFileName;
+use asya_mail_pst::{
+    Body, Damage, Header, ItemKind, Loss, LossKind, MessageError, MessageId, Options, Output,
+    Patch, Pst, Written,
+};
 use maker::{
     Attachment, Coding, File, Folder, LAYOUTS, Layout, Message, Props, Val, filling, props, text,
     ticks,
-};
-use my_mail_mime::{FileRole, Mime, Part, Protection, SmimeKind};
-use my_mail_model::SafeFileName;
-use my_mail_pst::{
-    Body, Damage, Header, ItemKind, Loss, LossKind, MessageError, MessageId, Options, Output,
-    Patch, Pst, Written,
 };
 use support::{DAY, Open, mail, next, open, read, recipient};
 
@@ -223,7 +223,7 @@ fn a_header_that_is_too_large_is_made_anew() {
 #[test]
 fn dates_from_where_they_are() {
     let never = Val::Time(0x0cb3_4557_a3dd_4000);
-    let date = |told: &Written| told.date.map(my_mail_model::Timestamp::unix_millis);
+    let date = |told: &Written| told.date.map(asya_mail_model::Timestamp::unix_millis);
     let (told, message) = go(with([(0x0039, None)]));
     assert_eq!(date(&told), Some(DAY + 5000));
     assert!(header(&message).contains("10:12:05"));
@@ -1437,8 +1437,8 @@ fn old_texts_in_a_code_page() {
     assert_eq!(entry.subject.as_deref(), Some("İyi günler"));
 }
 
-fn pst_folder() -> my_mail_pst::FolderId {
-    my_mail_pst::FolderId::from_number(0x500 << 5 | 2)
+fn pst_folder() -> asya_mail_pst::FolderId {
+    asya_mail_pst::FolderId::from_number(0x500 << 5 | 2)
 }
 
 #[test]

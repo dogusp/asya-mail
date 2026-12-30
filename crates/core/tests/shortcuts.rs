@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 use std::fmt::Write as _;
 use std::path::Path;
 
-use my_mail_core::commands::{
+use asya_mail_core::commands::{
     COMMANDS, KeyPlace, Keyboard, PLACE_KEYS, message_window_shortcuts_on, place_keys, shortcuts_on,
 };
 

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A button that shows a value and opens its choices: 32 tall, 14/400 `text` and a chevron at the far
 // edge, outlined in Settings and `flat` (no outline, 13 `textSoft`) in the writing window. `label`

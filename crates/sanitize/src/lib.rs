@@ -350,7 +350,7 @@ mod tests {
             ("", ""),
         ] {
             let written = text_only(html, &Policy::default());
-            let expected = format!("<my-mail-body>{left}</my-mail-body>");
+            let expected = format!("<asya-mail-body>{left}</asya-mail-body>");
             assert_eq!(written.body, expected, "{html}");
             assert_eq!(written.css, "");
             assert!(written.links.is_empty() && written.found.inline_parts.is_empty());
@@ -759,11 +759,11 @@ mod tests {
         let mut policy = Policy::default();
         policy.limits.max_elements = 2;
         let body = text_only(&"<p>x</p>".repeat(5), &policy).body;
-        assert_eq!(body, "<my-mail-body>x<br>x<br>x</my-mail-body>");
+        assert_eq!(body, "<asya-mail-body>x<br>x<br>x</asya-mail-body>");
         let mut policy = Policy::default();
-        policy.limits.max_output_bytes = "<my-mail-body>x<br>x".len();
+        policy.limits.max_output_bytes = "<asya-mail-body>x<br>x".len();
         let body = text_only(&"<p>x</p>".repeat(5), &policy).body;
-        assert_eq!(body, "<my-mail-body>x<br>x</my-mail-body>");
+        assert_eq!(body, "<asya-mail-body>x<br>x</asya-mail-body>");
     }
 
     #[test]
@@ -774,7 +774,7 @@ mod tests {
         let result = sanitize(&html, &Policy::default());
         let limits = result.report().limits;
         assert!(limits.markup && !limits.text_is_missing(), "{limits:?}");
-        assert!(result.body().starts_with("<my-mail-body>x<br>x<br>x"));
+        assert!(result.body().starts_with("<asya-mail-body>x<br>x<br>x"));
         assert_eq!(result.body().matches('x').count(), 60_000);
         assert_eq!(result.report().remote, RemoteFound::default());
     }
@@ -783,17 +783,17 @@ mod tests {
     fn the_last_rounds_lose_what_still_changes_and_nothing_else() {
         let html = "<style>p { color: red }</style><p class=a style='color: RED' id=b>\
                     <a href='https://example.com/a'>x</a><a href=HTTPS://EXAMPLE.com>y</a>\
-                    <img src='my-mail-cid:a' alt=z><img src=cid:b><b hidden=until-found>w";
+                    <img src='asya-mail-cid:a' alt=z><img src=cid:b><b hidden=until-found>w";
         let mut work = MAX_WORK;
         let mut limits = LimitsReached::default();
         let written = round(html, &Policy::default(), true, &mut limits, &mut work).unwrap();
         assert_eq!(written.css, "");
         assert_eq!(
             written.body,
-            "<my-mail-body><p class=\"a\" id=\"b\">\
+            "<asya-mail-body><p class=\"a\" id=\"b\">\
              <a href=\"https://example.com/a\" rel=\"noopener noreferrer\">x</a>\
              <a rel=\"noopener noreferrer\">y</a>\
-             <img src=\"my-mail-cid:a\" alt=\"z\"><img><b>w</b></p></my-mail-body>"
+             <img src=\"asya-mail-cid:a\" alt=\"z\"><img><b>w</b></p></asya-mail-body>"
         );
         assert!(work < MAX_WORK);
     }
@@ -808,7 +808,7 @@ mod tests {
         assert!(!format!("{message:?}").contains("secret"));
         assert_eq!(
             message.html(),
-            "<style>.secret{color:red}</style><my-mail-body><p>secret</p></my-mail-body>"
+            "<style>.secret{color:red}</style><asya-mail-body><p>secret</p></asya-mail-body>"
         );
     }
 

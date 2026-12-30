@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // A small panel that asks for one thing (DESIGN §3.13): `raised`, 1 px `borderStrong`, radius 8,
 // `shadowPopup`. It opens under the control it belongs to (`openUnder`), centred on it and kept

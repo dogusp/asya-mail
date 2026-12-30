@@ -6,8 +6,8 @@
 
 use std::fmt;
 
-use my_mail_gmail::AccessTokens;
-use my_mail_model::EmailAddress;
+use asya_mail_gmail::AccessTokens;
+use asya_mail_model::EmailAddress;
 use reqwest::Method;
 use serde_json::{Map, Value};
 
@@ -110,7 +110,7 @@ impl<T: AccessTokens> ContactsClient<T> {
     /// # Errors
     ///
     /// Any [`GoogleError`]; [`GoogleError::InvalidInput`] without words: the directory is searched, never
-    /// copied. [`ErrorKind::AccessDenied`](my_mail_gmail::ErrorKind::AccessDenied) when the organisation does
+    /// copied. [`ErrorKind::AccessDenied`](asya_mail_gmail::ErrorKind::AccessDenied) when the organisation does
     /// not share it, and for an account that belongs to none.
     pub async fn search_directory(&self, words: &str) -> Result<DirectoryAnswer, GoogleError> {
         let words = words.trim();

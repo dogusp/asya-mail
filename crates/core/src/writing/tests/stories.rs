@@ -23,7 +23,7 @@ pub(super) enum Step {
     Close,
     Discard,
     UndoDiscard,
-    /// The same, and my-mail is killed, or quits, when that is done and nobody has heard it.
+    /// The same, and Asya Mail is killed, or quits, when that is done and nobody has heard it.
     UndoUnheard(bool),
     /// However long it takes, a mail is open; there is a draft of it; or its window is closed.
     UntilOpened,
@@ -71,7 +71,7 @@ pub(super) enum Step {
     Run(u8),
     /// It waits until the server has the mail.
     Saved,
-    /// "Send without the files" while the disk takes nothing about files and the outbox. Then my-mail ends or
+    /// "Send without the files" while the disk takes nothing about files and the outbox. Then Asya Mail ends or
     /// not, and the disk has room again: before that, or only after it.
     WithoutFilesFull(Option<End>, bool),
     /// What the server has of the mail takes long to be looked at.
@@ -226,7 +226,7 @@ fn scene() -> impl Strategy<Value = Vec<Step>> {
             };
             vec![stop, Step::Send, first, Step::There(act, 0), go_on, then]
         }),
-        // my-mail ends while Send still waits for a file, or for the text.
+        // Asya Mail ends while Send still waits for a file, or for the text.
         1 => (any::<bool>(), 0_u8..8, any::<bool>()).prop_map(|(is_file, pause, is_kill)| {
             let end = if is_kill { Step::Kill } else { Step::Quit };
             let mut steps = vec![Step::Type, Step::Give, Step::Send, Step::Run(pause), end];
@@ -369,7 +369,7 @@ fn scene() -> impl Strategy<Value = Vec<Step>> {
             let cuts = std::iter::repeat_n(Step::Cut(at), if is_twice { 2 } else { 1 });
             cuts.chain(going).chain([pause]).collect()
         }),
-        // It cannot be written down how a sending goes, and perhaps my-mail ends before that is mended.
+        // It cannot be written down how a sending goes, and perhaps Asya Mail ends before that is mended.
         2 => (any::<u8>(), end(), proptest::option::of(trouble()), pause(), pause()).prop_map(
             |(what, end, how, first, then)| {
                 let trouble = how.map(|how| Step::Trouble(Moment::Send, how));
@@ -429,7 +429,7 @@ pub(super) fn story() -> impl Strategy<Value = Vec<Step>> {
     })
 }
 
-/// A story in which my-mail reaches nobody: the steps that need no server.
+/// A story in which Asya Mail reaches nobody: the steps that need no server.
 pub(super) fn story_here() -> impl Strategy<Value = Vec<Step>> {
     let n = any::<u8>;
     let step = prop_oneof![
@@ -795,7 +795,7 @@ pub(super) fn cases() -> Vec<Vec<Step>> {
             Give,
             Run(250),
         ],
-        // my-mail ends while it waits for the server: what was typed right before that is not heard.
+        // Asya Mail ends while it waits for the server: what was typed right before that is not heard.
         vec![
             Type,
             Saved,
@@ -1009,7 +1009,7 @@ pub(super) fn cases() -> Vec<Vec<Step>> {
             Run(250),
             Answer(true),
         ],
-        // my-mail ended when it had found that the copy in the other account stays, and had not said so.
+        // Asya Mail ended when it had found that the copy in the other account stays, and had not said so.
         vec![
             Answer(false),
             Type,

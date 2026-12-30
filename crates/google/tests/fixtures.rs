@@ -6,14 +6,14 @@
 
 mod common;
 
-use common::{at, berlin, id, limited, own, quick};
-use my_mail_google::fake::{FakeGoogle, FakeTokens};
-use my_mail_google::{
+use asya_mail_google::fake::{FakeGoogle, FakeTokens};
+use asya_mail_google::{
     CalendarClient, ChangeOutcome, ContactChange, ContactOutcome, ContactsClient, Cursor,
     ErrorKind, EventChange, EventChanges, EventKind, FreeBusy, GoogleError, Online, Role,
     ServiceConfig, Special, Tell,
 };
-use my_mail_ical::{Answer, AttendeeKind, Class, Label, MeetingService};
+use asya_mail_ical::{Answer, AttendeeKind, Class, Label, MeetingService};
+use common::{at, berlin, id, limited, own, quick};
 use wiremock::matchers::{header, method, path, query_param, query_param_is_missing};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
@@ -352,7 +352,7 @@ async fn a_contact_that_changed_since() {
         person["names"][0]["givenName"] = "Helena".into();
         get(person.to_string()).mount(&server.google).await;
         let client = server.contacts();
-        let seen = client.contact(&my_mail_google::ContactId::new("people/c1000000000000000001").unwrap()).await.unwrap().unwrap();
+        let seen = client.contact(&asya_mail_google::ContactId::new("people/c1000000000000000001").unwrap()).await.unwrap().unwrap();
         let mut wanted = seen.card.clone();
         wanted.name.given = "Magdalena".to_owned();
         let outcome = client.change_contact(&seen, &wanted).await.unwrap();

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // A message's HTML, locked down (ARCHITECTURE §7.2): the sanitised page the core calls `page`, in
 // the theme's colours, or in the light ones when it stands on white `paper`; `darkened`, the engine turns
@@ -150,7 +150,8 @@ FocusScope {
     readonly property bool laidOut: sized && !measuring
     property real lastWidth: 0
     // The engine tells a new size of the page only together with one of its view: a pixel less or
-    // more makes it tell what the pictures that came since have changed.
+    // more makes it tell what the pictures that came since have changed. A page that is shown gets the pixel
+    // back when it is drawn, or its lowest line would be missing.
     property bool nudged: false
     readonly property int patientAsks: 20
     property int asking: 0
@@ -379,8 +380,7 @@ FocusScope {
     }
 
     function believe() {
-        // A new page is not shown before it is measured, and has no height before that.
-        if (mail.state !== "shown" || !measuring || doubts >= mostDoubts) {
+        if (mail.state !== "shown" && mail.state !== "loading" || !measuring || doubts >= mostDoubts) {
             endMeasuring()
             return
         }
@@ -389,11 +389,12 @@ FocusScope {
         ++doubts
         // Without an answer it is asked again.
         wait(time)
-        engine.askHeight((high) => {
-            if (round !== view.measureRound || !view.measuring || mail.state !== "shown")
+        engine.askHeight((high, viewHigh) => {
+            if (round !== view.measureRound || !view.measuring)
                 return
-            // The page tells whole pixels of its own.
-            if (Math.abs(high * view.pageZoom - view.engine.contentsSize.height) <= view.pageZoom + 1) {
+            // The page tells whole pixels of its own. A slow computer's may still be in the view it had before, and be as high as that.
+            if (viewHigh * view.pageZoom <= 2 + view.pageZoom
+                    && Math.abs(high * view.pageZoom - view.engine.contentsSize.height) <= view.pageZoom + 1) {
                 view.endMeasuring()
                 return
             }
@@ -480,6 +481,8 @@ FocusScope {
         }
         held = false
         mail.drawn()
+        if (nudged && !nudging.running)
+            nudged = false
     }
 
     // The page is held when its picture is taken; where Qt draws without a graphics card it takes

@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use my_mail_cms_envelope::{Agreement, ContentHeader, KeyHeader, Way, wrapped_key};
+use asya_mail_cms_envelope::{Agreement, ContentHeader, KeyHeader, Way, wrapped_key};
 use openssl::aes::{AesKey, wrap_key};
 use openssl::bn::BigNumContext;
 use openssl::ec::{EcGroupRef, EcPoint, PointConversionForm};
@@ -141,7 +141,7 @@ pub fn one_point(curve: &EcGroupRef, point: &[u8]) -> Option<Vec<u8>> {
 fn instead(key: &PKey<Private>, header: &[u8]) -> Result<Zeroizing<[u8; 32]>, Error> {
     let own = Zeroizing::new(key.private_key_to_der().map_err(|_| Error::library())?);
     let mut hash = Sha256::new();
-    hash.update(b"my-mail: no key fits this entry");
+    hash.update(b"asya-mail: no key fits this entry");
     // Its length keeps the two parts from running into each other.
     hash.update(&(own.len() as u64).to_be_bytes());
     hash.update(&own);

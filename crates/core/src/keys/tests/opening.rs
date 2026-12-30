@@ -3,18 +3,18 @@
 use std::sync::Arc;
 use std::time::SystemTime;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD;
-use my_mail_cms_envelope::Identity;
-use my_mail_model::{MessageId, MessageProtection, Timestamp};
-use my_mail_seal::OwnPgp;
-use my_mail_seal::pgp::PublicKeys;
-use my_mail_seal::protocol::Locked;
-use my_mail_store::{
+use asya_mail_cms_envelope::Identity;
+use asya_mail_model::{MessageId, MessageProtection, Timestamp};
+use asya_mail_seal::OwnPgp;
+use asya_mail_seal::pgp::PublicKeys;
+use asya_mail_seal::protocol::Locked;
+use asya_mail_store::{
     AskPassphrase, BodyKind, KeptBody, KeyKind, KeyRef, KeySource, KeyStore, KeyWithdrawal,
     KeyWord, OwnKeyId, WhyWithdrawn,
 };
-use my_mail_trust::Kept;
+use asya_mail_trust::Kept;
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
 use tokio::sync::Mutex;
 
 use super::bench::{ME, WORDS, secret};
@@ -30,7 +30,7 @@ use crate::protection::{
     Protects as _, Reading, SignatureMark as Mark, SubjectInside, ToKeep, Trying, Wish,
 };
 
-const PROGRAM: &str = env!("MY_MAIL_SEAL");
+const PROGRAM: &str = env!("ASYA_MAIL_SEAL");
 const MATEO: &str = "mateo@example.org";
 /// What nobody but the reader sees.
 const INSIDE: &str = "The code is 4711.";
@@ -292,9 +292,10 @@ async fn what_a_mail_says_of_a_key_that_is_here_is_kept() {
     let before = STANDARD.decode(before).unwrap();
     let before = PublicKeys::read(&before).unwrap();
     let name = before.names()[0].unwrap();
-    // As my-mail writes it.
+    // As Asya Mail writes it.
     let before = before.all().concat();
-    let key = my_mail_store::KeyRef::openpgp(my_mail_store::KeyName::new(name.bytes()).unwrap());
+    let key =
+        asya_mail_store::KeyRef::openpgp(asya_mail_store::KeyName::new(name.bytes()).unwrap());
     // Nobody knows the key: it isn't kept for that.
     let (opened, _) = desk.read(signed).await;
     assert!(!matches!(
@@ -310,13 +311,13 @@ async fn what_a_mail_says_of_a_key_that_is_here_is_kept() {
             .is_none()
     );
 
-    let new = my_mail_store::NewPeerKey {
+    let new = asya_mail_store::NewPeerKey {
         key: key.clone(),
         public: before.clone(),
         above: Vec::new(),
         from: None,
         addresses: vec![key_address(MATEO).unwrap()],
-        source: my_mail_store::KeySource::Mail,
+        source: asya_mail_store::KeySource::Mail,
         at: Timestamp::now(),
     };
     desk.keys.store.keep_peer_key(new).await.unwrap();
@@ -347,11 +348,11 @@ async fn a_key_that_was_taken_back_stays_so_when_an_old_copy_comes() {
     desk.say(&desk.mateo, KeyWord::Same).await;
     let (before, _) = desk.read(&letter).await;
     assert!(matches!(before.view.signature, Some(Mark::SignedBy { .. })));
-    let withdrawal = my_mail_store::KeyWithdrawal {
+    let withdrawal = asya_mail_store::KeyWithdrawal {
         key: desk.mateo.key.clone(),
-        why: my_mail_store::WhyWithdrawn::Unsafe,
+        why: asya_mail_store::WhyWithdrawn::Unsafe,
         since: None,
-        source: my_mail_store::KeySource::PublicList,
+        source: asya_mail_store::KeySource::PublicList,
         learnt_at: Timestamp::now(),
     };
     desk.keys.store.withdraw_key(withdrawal).await.unwrap();
@@ -761,13 +762,13 @@ async fn a_certificate_that_is_not_theirs_stays_so_after_it_was_removed() {
     let public = include_str!("signed-smime.cer.b64").replace('\n', "");
     let mateo = crate::keys::key_address(MATEO).unwrap();
     let store = &desk.keys.store;
-    let new = my_mail_store::NewPeerKey {
+    let new = asya_mail_store::NewPeerKey {
         key: key.clone(),
         public: STANDARD.decode(public).unwrap(),
         above: Vec::new(),
         from: None,
         addresses: vec![mateo.clone()],
-        source: my_mail_store::KeySource::Mail,
+        source: asya_mail_store::KeySource::Mail,
         at: Timestamp::now(),
     };
     store.keep_peer_key(new).await.unwrap();
@@ -788,7 +789,7 @@ async fn a_certificate_that_is_not_theirs_stays_so_after_it_was_removed() {
 async fn without_the_helper_nothing_opens_and_it_is_said() {
     let desk = Desk::new().await;
     let letter = desk.letter().await;
-    let gone = "/nowhere/my-mail-seal";
+    let gone = "/nowhere/asya-mail-seal";
     let entries = Entries::new(Arc::clone(&desk.vault), Arc::new(Mutex::new(())));
     let smith = Locksmith::new(desk.keys.store.clone(), entries, Helper::at(gone));
     let keys = Keys::new(desk.keys.store.clone(), Arc::new(smith));
@@ -841,10 +842,10 @@ async fn answered(inside: &str, kind: &str) -> (Opened, ToKeep) {
     desk.open(asked).await
 }
 
-fn person(address: &str) -> my_mail_model::Mailbox {
-    my_mail_model::Mailbox {
-        name: my_mail_model::DisplayName::default(),
-        address: my_mail_model::ClaimedAddress::new(address),
+fn person(address: &str) -> asya_mail_model::Mailbox {
+    asya_mail_model::Mailbox {
+        name: asya_mail_model::DisplayName::default(),
+        address: asya_mail_model::ClaimedAddress::new(address),
     }
 }
 
@@ -896,7 +897,7 @@ async fn whom_an_answer_goes_to_is_what_the_message_says_inside() {
 async fn the_subject_inside_counts_and_only_a_hidden_one_is_hidden() {
     let inside = |is_hidden| {
         Some(SubjectInside {
-            subject: my_mail_model::Subject::new("The code"),
+            subject: asya_mail_model::Subject::new("The code"),
             is_hidden,
         })
     };
@@ -1005,7 +1006,7 @@ fn looked_up(view: &ProtectionView) -> Option<LookedUp> {
 }
 
 impl Desk {
-    async fn trusts_the_company(&self) -> my_mail_store::CompanyId {
+    async fn trusts_the_company(&self) -> asya_mail_store::CompanyId {
         let store = &self.keys.store;
         let id = store.trust_company(company(), Timestamp::now()).await;
         id.unwrap()
@@ -1039,7 +1040,7 @@ impl Desk {
         }
     }
 
-    /// The same folder after my-mail was closed: nothing that was only in memory is there.
+    /// The same folder after Asya Mail was closed: nothing that was only in memory is there.
     fn started_again(&self) -> Opening<FakeVault> {
         Opening::new(Some(self.keys.clone()), Helper::at(PROGRAM))
     }
@@ -1072,7 +1073,7 @@ async fn a_company_the_user_trusts_vouches_for_who_signed() {
     assert_eq!(desk.read(&source).await.0.view.signature, nobody);
 }
 
-/// What was said while the user looked at the message is known for good, also when my-mail was closed since.
+/// What was said while the user looked at the message is known for good, also when Asya Mail was closed since.
 #[tokio::test]
 async fn a_certificate_that_was_taken_back_stays_so_after_a_restart() {
     let desk = Desk::new().await;

@@ -4,8 +4,8 @@
 
 use std::sync::LazyLock;
 
+use asya_mail_cms_envelope::{Bag, KeyStore, Part, Protected, bags, private_key_kind};
 use libfuzzer_sys::fuzz_target;
-use my_mail_cms_envelope::{Bag, KeyStore, Part, Protected, bags, private_key_kind};
 
 #[path = "../../tests/common/mod.rs"]
 mod common;

@@ -1,7 +1,7 @@
 //! What an account can do. It is kept with the account, so the interface knows it without a connection, and offers
 //! nothing that the provider lacks.
 
-/// How my-mail reaches the mail of an account.
+/// How Asya Mail reaches the mail of an account.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum MailAccess {
     /// Microsoft Graph.
@@ -60,7 +60,7 @@ pub enum Tags {
 pub enum Sending {
     /// The server has the draft and is told to send it.
     ServerDraft,
-    /// my-mail makes the whole message, seals it, and hands over the same bytes at every attempt.
+    /// Asya Mail makes the whole message, seals it, and hands over the same bytes at every attempt.
     Parcel,
 }
 
@@ -69,7 +69,7 @@ pub enum Sending {
 pub enum SentCopy {
     /// The server.
     Server,
-    /// my-mail.
+    /// Asya Mail.
     Ours,
 }
 

@@ -1,5 +1,5 @@
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The words of a message that is sent on (DESIGN §3.3): 13/1.5 `textSoft`, selectable so they can be copied by hand.
 TextEdit {

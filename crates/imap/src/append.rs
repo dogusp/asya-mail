@@ -1,6 +1,6 @@
 //! Adding a message to a folder: a draft, or the copy of a sent mail.
 
-use my_mail_model::Timestamp;
+use asya_mail_model::Timestamp;
 use tokio::io::AsyncRead;
 
 use crate::act::{Flag, NewPlace};

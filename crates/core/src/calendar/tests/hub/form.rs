@@ -1,6 +1,6 @@
 //! The forms: what is written is never lost, only what differs is sent, and nobody else's change is overwritten unasked.
 
-use my_mail_model::{
+use asya_mail_model::{
     AttendeeKind, EmailAddress, EventField, EventTime, Invitee, Kept, OccurrenceTime, Privacy,
     RepeatEnd, RepeatOn, RepeatRule, TellingChoice, Weekday,
 };
@@ -367,7 +367,7 @@ async fn what_nobody_wrote_anything_in_leaves_nothing_and_what_was_thrown_away_c
 }
 
 #[tokio::test]
-async fn what_is_written_is_on_the_disk_when_my_mail_ends() {
+async fn what_is_written_is_on_the_disk_when_asya_mail_ends() {
     let fake = dav().await;
     let mut bench = Bench::new(vec![at_dav(&fake).await]).await;
     bench.opens_new(1);
@@ -663,7 +663,7 @@ async fn what_stops_it_and_what_only_warns() {
 
     // Over the stand-up, from half past seven on.
     let at = |hour, minute| {
-        let time = my_mail_model::LocalTime::new(tuesday(), hour, minute, 0).unwrap();
+        let time = asya_mail_model::LocalTime::new(tuesday(), hour, minute, 0).unwrap();
         (time, start.1.clone())
     };
     let early = EventTime::Timed {
@@ -707,7 +707,7 @@ async fn a_text_that_is_too_long_to_keep_is_said_and_nothing_is_sent() {
     assert_eq!(bench.words(1).await, ShownWords::Whole(String::new()));
     bench.sets(1, title("Lunch"));
     bench.sets(1, FormValue::Words("<p>Bring cake</p>".to_owned()));
-    let endless = "<br />".repeat(my_mail_compose::MAX_EDITOR_TAGS + 1);
+    let endless = "<br />".repeat(asya_mail_compose::MAX_EDITOR_TAGS + 1);
     bench.sets(1, FormValue::Words(endless));
     let shown = loop {
         match bench.event().await {
@@ -989,13 +989,13 @@ async fn what_somebody_else_wrote_is_not_taken_for_the_users_own() {
     let open = bench.store.open_event(event, occurrence).await.unwrap();
     let open = open.unwrap();
     let mut theirs = open.event.clone();
-    theirs.title = my_mail_model::Subject::new("Theirs");
-    let stored = my_mail_model::StoredEvent {
+    theirs.title = asya_mail_model::Subject::new("Theirs");
+    let stored = asya_mail_model::StoredEvent {
         event: theirs,
         kept: open.kept.clone(),
         kept_with: None,
     };
-    let news = vec![my_mail_model::EventNews::Event(Box::new(stored))];
+    let news = vec![asya_mail_model::EventNews::Event(Box::new(stored))];
     let written = bench.store.put_read_event(open.calendar, news).await;
     written.unwrap();
     let moved = later(key(&view, "walk"));
@@ -1021,17 +1021,17 @@ async fn what_came_with_the_users_own_change_is_asked_about() {
     let open = bench.store.open_event(event, occurrence).await.unwrap();
     let open = open.unwrap();
     let mut theirs = open.event.clone();
-    theirs.title = my_mail_model::Subject::new("Theirs");
+    theirs.title = asya_mail_model::Subject::new("Theirs");
     // Another text of the server, and still one that can be read.
     let kept = open
         .kept
         .map(|kept| Kept::new(format!("{} ", kept.as_str())));
-    let stored = my_mail_model::StoredEvent {
+    let stored = asya_mail_model::StoredEvent {
         event: theirs,
         kept,
         kept_with: None,
     };
-    let news = vec![my_mail_model::EventNews::Event(Box::new(stored))];
+    let news = vec![asya_mail_model::EventNews::Event(Box::new(stored))];
     let (store, calendar) = (bench.store.clone(), open.calendar);
     let runtime = tokio::runtime::Handle::current();
     bench.clock.meanwhile(move || {

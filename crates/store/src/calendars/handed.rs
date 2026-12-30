@@ -8,7 +8,7 @@
 
 use std::fmt::Write as _;
 
-use my_mail_model::{CalendarWork, ContactWork, EventWork, NewItemKey, Timestamp};
+use asya_mail_model::{CalendarWork, ContactWork, EventWork, NewItemKey, Timestamp};
 use rusqlite::params;
 
 use super::changes::ItemCall;

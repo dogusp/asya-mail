@@ -13,14 +13,14 @@ use core::pin::Pin;
 use std::cell::RefCell;
 use std::time::{Duration, Instant};
 
-use cxx_qt::{CxxQtThread, Threading};
-use cxx_qt_lib::QString;
-use my_mail_core::commands::CommandId;
-use my_mail_core::writing::DraftId;
-use my_mail_core::{
+use asya_mail_core::commands::CommandId;
+use asya_mail_core::writing::DraftId;
+use asya_mail_core::{
     AccountId, ActionCommand, AppCommand, Command, Day, FolderId, LabelId, ListScope, MessageId,
     ReadingTarget, SearchCommand, SelectionFacts, SettingChange, Settings, SignInAttempt,
 };
+use cxx_qt::{CxxQtThread, Threading};
+use cxx_qt_lib::QString;
 
 use super::account_page::qobject::AccountPage;
 use super::acting::{self, Read};
@@ -133,7 +133,7 @@ impl Shared {
         std::mem::replace(&mut self.sign_in_over_accounts, hold) != hold
     }
 
-    /// What "Try again" starts: the last sign-in, or my-mail's own registration before any.
+    /// What "Try again" starts: the last sign-in, or Asya Mail's own registration before any.
     pub(crate) fn try_again(&self) -> Start {
         self.last_start.clone().unwrap_or(Start::Ours)
     }
@@ -1640,7 +1640,7 @@ pub(crate) fn change(f: impl FnOnce(&mut Shared) -> bool) {
 
 #[cfg(test)]
 mod tests {
-    use my_mail_core::{AccountKind, AccountSummary, Command, ParentWindow};
+    use asya_mail_core::{AccountKind, AccountSummary, Command, ParentWindow};
 
     use super::*;
     use crate::bridge::sign_in_view::{Start, organisation};
@@ -1674,25 +1674,25 @@ mod tests {
             SettingChange::ListPaneWidth(Some(400)),
             SettingChange::FolderPaneShown(false),
             SettingChange::ReadingPaneShown(false),
-            SettingChange::Density(my_mail_core::Density::Compact),
+            SettingChange::Density(asya_mail_core::Density::Compact),
             SettingChange::Previews(false),
             SettingChange::Conversations(false),
-            SettingChange::Theme(my_mail_core::ThemePreference::Dark),
+            SettingChange::Theme(asya_mail_core::ThemePreference::Dark),
             SettingChange::BodyZoom(125),
             SettingChange::Notifications(false),
             SettingChange::NextMeeting(false),
             SettingChange::Reminders(false),
-            SettingChange::NotificationContent(my_mail_core::NotificationContent::SenderOnly),
-            SettingChange::Accent(my_mail_core::AccentPreference::Colour(
-                my_mail_core::AccentColour::Graphite,
+            SettingChange::NotificationContent(asya_mail_core::NotificationContent::SenderOnly),
+            SettingChange::Accent(asya_mail_core::AccentPreference::Colour(
+                asya_mail_core::AccentColour::Graphite,
             )),
             SettingChange::TextSize(120),
-            SettingChange::Motion(my_mail_core::MotionPreference::Reduced),
+            SettingChange::Motion(asya_mail_core::MotionPreference::Reduced),
             SettingChange::DesktopTitleBar(true),
-            SettingChange::MarkRead(my_mail_core::MarkRead::Never),
-            SettingChange::AfterRemoving(my_mail_core::AfterRemoving::Previous),
-            SettingChange::KeepOffline(my_mail_core::KeepOffline::OneYear),
-            SettingChange::UndoSend(my_mail_core::writing::UndoWindow::Off),
+            SettingChange::MarkRead(asya_mail_core::MarkRead::Never),
+            SettingChange::AfterRemoving(asya_mail_core::AfterRemoving::Previous),
+            SettingChange::KeepOffline(asya_mail_core::KeepOffline::OneYear),
+            SettingChange::UndoSend(asya_mail_core::writing::UndoWindow::Off),
         ] {
             assert!(kept.change(change), "{change:?}");
             assert!(!kept.change(change), "{change:?}");
@@ -1741,7 +1741,7 @@ mod tests {
         assert!(matches!(
             command(&shared.try_again()),
             Command::StartSignIn {
-                target: my_mail_core::SignInTarget::Ours,
+                target: asya_mail_core::SignInTarget::Ours,
                 ..
             }
         ));

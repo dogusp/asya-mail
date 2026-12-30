@@ -13,14 +13,13 @@ mod moving;
 mod saving;
 mod shared;
 
-use jiff::tz::TimeZone;
-use my_mail_graph::{
+use asya_mail_graph::{
     AccessTokens, BodyContent, CalendarId, CalendarPlace, ChangeOutcome, DeltaLink, EventChange,
     EventChanges, EventDeletion, EventDelta, EventId, EventRecord as Record, GraphClient,
     MeetingAnswer, MeetingReply, MeetingTime, OnlineMeetingProvider, ResponseState, Sensitivity,
     TimeSpan, TransactionId, Zone,
 };
-use my_mail_model::{
+use asya_mail_model::{
     AccountKind, Answer, AttendeeKind, CalendarAbilities, CalendarHabits, CalendarRecord,
     CalendarRights, CategoryName, Changeable, CountedBy, Description, EmailAddress, EventCall,
     EventDraft, EventField, EventKind, EventNews, EventOutcome, EventRecord, EventSaved, EventSeen,
@@ -28,6 +27,7 @@ use my_mail_model::{
     Online, PlaceName, Privacy, Reminder, ReminderAt, Reminders, RemoteCalendar, RemoteId, Reply,
     Rgb, ShortMonths, ShowAs, StoredEvent, Subject, Telling, Timestamp, Told, WholeLosses,
 };
+use jiff::tz::TimeZone;
 use serde::{Deserialize, Serialize};
 
 use super::error::{CalendarError, Refusal};
@@ -144,7 +144,7 @@ impl<M> Microsoft<M> {
     }
 
     pub(super) fn abilities(&self) -> CalendarAbilities {
-        let can = my_mail_graph::CalendarAbilities::of(self.account);
+        let can = asya_mail_graph::CalendarAbilities::of(self.account);
         CalendarAbilities {
             invitations: Invitations::ByServer,
             telling_is_a_choice: false,
@@ -380,7 +380,7 @@ impl<M: AccessTokens> Microsoft<M> {
         let Some(key) = seen.occurrence else {
             return Ok(Some(record));
         };
-        if record.event.kind != my_mail_graph::EventKind::Series {
+        if record.event.kind != asya_mail_graph::EventKind::Series {
             return if key_of(&record) == Some(key) {
                 Ok(Some(record))
             } else {
@@ -509,7 +509,7 @@ impl<M: AccessTokens> Microsoft<M> {
             return Box::pin(whole).await;
         }
         if attempt == Attempt::Again
-            && let my_mail_graph::Settled::Done(now) = self
+            && let asya_mail_graph::Settled::Done(now) = self
                 .client
                 .settle_change(place, &known.event.id, &changes)
                 .await?
@@ -520,7 +520,7 @@ impl<M: AccessTokens> Microsoft<M> {
             // Everything that was wished is so already.
             return Ok(self.done(known, Told::Nobody, true));
         }
-        if known.event.kind == my_mail_graph::EventKind::Series
+        if known.event.kind == asya_mail_graph::EventKind::Series
             && (changes.time.is_some() || changes.rule.is_some())
             && let Some(news) = Box::pin(self.unseen_losses(place, known, agreed)).await?
         {
@@ -686,7 +686,7 @@ impl<M: AccessTokens> Microsoft<M> {
                 is_told = true;
             }
         }
-        Err(my_mail_graph::GraphError::CheckAgain.into())
+        Err(asya_mail_graph::GraphError::CheckAgain.into())
     }
 
     /// A wish in Microsoft's words. `known` is the event it is about; without one it is new.
@@ -764,7 +764,7 @@ impl<M: AccessTokens> Microsoft<M> {
     ) -> Result<(), Refusal> {
         let time = wish.time.as_ref().or(there).ok_or(Refusal::Kept)?;
         let first = times::first_day(time);
-        let series = known.filter(|known| known.event.kind == my_mail_graph::EventKind::Series);
+        let series = known.filter(|known| known.event.kind == asya_mail_graph::EventKind::Series);
         match (&wish.repeats, series, there) {
             (Some(None), series, _) => changes.rule = series.map(|_| None),
             (Some(Some(rule)), series, _) => {
@@ -812,7 +812,7 @@ fn new_event(
     changes: &EventChanges,
     time: &EventTime,
     own: &TimeZone,
-) -> Result<my_mail_graph::EventDraft, Refusal> {
+) -> Result<asya_mail_graph::EventDraft, Refusal> {
     let days_of = own.iana_name().and_then(Zone::named);
     let days_of = days_of.as_ref().and_then(Zone::microsoft).unwrap_or("UTC");
     let time = match &changes.time {
@@ -820,7 +820,7 @@ fn new_event(
         None => times::graph_time(time, days_of)?,
     };
     let subject = changes.subject.clone().unwrap_or_default();
-    let mut new = my_mail_graph::EventDraft::new(subject, time);
+    let mut new = asya_mail_graph::EventDraft::new(subject, time);
     new.body.clone_from(&changes.body);
     new.rule = changes.rule.clone().flatten();
     new.people = changes.people.clone().unwrap_or_default();
@@ -833,22 +833,22 @@ fn new_event(
     Ok(new)
 }
 
-fn invitee(who: &my_mail_model::Invitee) -> my_mail_graph::Invitee {
-    my_mail_graph::Invitee {
-        mailbox: my_mail_graph::Mailbox {
+fn invitee(who: &asya_mail_model::Invitee) -> asya_mail_graph::Invitee {
+    asya_mail_graph::Invitee {
+        mailbox: asya_mail_graph::Mailbox {
             name: who.name.clone(),
             address: who.address.as_str().to_owned(),
         },
         kind: match who.kind {
-            AttendeeKind::Required => my_mail_graph::AttendeeKind::Required,
-            AttendeeKind::Optional => my_mail_graph::AttendeeKind::Optional,
-            AttendeeKind::Resource => my_mail_graph::AttendeeKind::Resource,
+            AttendeeKind::Required => asya_mail_graph::AttendeeKind::Required,
+            AttendeeKind::Optional => asya_mail_graph::AttendeeKind::Optional,
+            AttendeeKind::Resource => asya_mail_graph::AttendeeKind::Resource,
         },
     }
 }
 
 /// The places called `name`: those that are there, when they are called so together, with all that Outlook knows of them.
-fn places(name: &str, known: Option<&Record>) -> Vec<my_mail_graph::Place> {
+fn places(name: &str, known: Option<&Record>) -> Vec<asya_mail_graph::Place> {
     let name = PlaceName::new(name);
     if name.as_str().is_empty() {
         return Vec::new();
@@ -859,16 +859,16 @@ fn places(name: &str, known: Option<&Record>) -> Vec<my_mail_graph::Place> {
     {
         return known.places.clone();
     }
-    vec![my_mail_graph::Place {
+    vec![asya_mail_graph::Place {
         name: name.as_str().to_owned(),
         address: None,
         is_room: false,
-        details: my_mail_graph::PlaceDetails::default(),
+        details: asya_mail_graph::PlaceDetails::default(),
     }]
 }
 
-const fn show_as(said: my_mail_graph::ShowAs) -> ShowAs {
-    use my_mail_graph::ShowAs as Graph;
+const fn show_as(said: asya_mail_graph::ShowAs) -> ShowAs {
+    use asya_mail_graph::ShowAs as Graph;
     match said {
         Graph::Free => ShowAs::Free,
         Graph::Tentative => ShowAs::Tentative,
@@ -878,8 +878,8 @@ const fn show_as(said: my_mail_graph::ShowAs) -> ShowAs {
     }
 }
 
-const fn to_show_as(wished: ShowAs) -> my_mail_graph::ShowAs {
-    use my_mail_graph::ShowAs as Graph;
+const fn to_show_as(wished: ShowAs) -> asya_mail_graph::ShowAs {
+    use asya_mail_graph::ShowAs as Graph;
     match wished {
         ShowAs::Free => Graph::Free,
         ShowAs::Tentative => Graph::Tentative,
@@ -926,7 +926,7 @@ const fn service(known: OnlineMeetingProvider) -> Option<MeetingService> {
 
 /// Which occurrence of its series an event is.
 fn key_of(record: &Record) -> Option<OccurrenceKey> {
-    use my_mail_graph::EventKind as Graph;
+    use asya_mail_graph::EventKind as Graph;
     if !matches!(record.event.kind, Graph::Occurrence | Graph::Exception) {
         return None;
     }
@@ -940,7 +940,7 @@ fn key_of(record: &Record) -> Option<OccurrenceKey> {
     }
 }
 
-fn calendar(said: &my_mail_graph::Calendar) -> Option<CalendarRecord> {
+fn calendar(said: &asya_mail_graph::Calendar) -> Option<CalendarRecord> {
     let rights = said.rights;
     Some(CalendarRecord {
         calendar: RemoteCalendar {
@@ -968,8 +968,8 @@ fn calendar(said: &my_mail_graph::Calendar) -> Option<CalendarRecord> {
 }
 
 /// Outlook's nine colours, as Outlook on the web draws them.
-fn colour(named: my_mail_graph::CalendarColor) -> Option<Rgb> {
-    use my_mail_graph::CalendarColor as Named;
+fn colour(named: asya_mail_graph::CalendarColor) -> Option<Rgb> {
+    use asya_mail_graph::CalendarColor as Named;
     Some(Rgb(match named {
         Named::Auto => return None,
         Named::Blue => [0x00, 0x78, 0xd4],
@@ -985,7 +985,7 @@ fn colour(named: my_mail_graph::CalendarColor) -> Option<Rgb> {
 }
 
 fn kind(record: &Record) -> Option<EventKind> {
-    use my_mail_graph::EventKind as Graph;
+    use asya_mail_graph::EventKind as Graph;
     Some(match record.event.kind {
         Graph::Single => EventKind::Single,
         Graph::Series => EventKind::Series(rules::from_graph(record.rule.as_ref())),
@@ -1024,11 +1024,11 @@ fn event(record: &Record, own: &TimeZone) -> Option<EventRecord> {
     let said = &record.event;
     let (time, zone_is_guessed) = time(record, own)?;
     let is_own = record.is_own();
-    let person = |who: &my_mail_graph::Mailbox| words::mailbox(&who.name, &who.address);
+    let person = |who: &asya_mail_graph::Mailbox| words::mailbox(&who.name, &who.address);
     let online = match (&said.join_link, record.is_online) {
         (Some(link), _) => Online::Link {
             url: link.to_string(),
-            service: my_mail_model::meeting_service(link)
+            service: asya_mail_model::meeting_service(link)
                 .or_else(|| record.online.and_then(service)),
         },
         (None, true) => Online::Pending,
@@ -1091,15 +1091,15 @@ fn event(record: &Record, own: &TimeZone) -> Option<EventRecord> {
 }
 
 fn invited(
-    one: &my_mail_graph::Attendee,
-    person: impl Fn(&my_mail_graph::Mailbox) -> my_mail_model::Mailbox,
+    one: &asya_mail_graph::Attendee,
+    person: impl Fn(&asya_mail_graph::Mailbox) -> asya_mail_model::Mailbox,
 ) -> Invited {
     Invited {
         who: person(&one.mailbox),
         kind: match one.kind {
-            my_mail_graph::AttendeeKind::Required => AttendeeKind::Required,
-            my_mail_graph::AttendeeKind::Optional => AttendeeKind::Optional,
-            my_mail_graph::AttendeeKind::Resource => AttendeeKind::Resource,
+            asya_mail_graph::AttendeeKind::Required => AttendeeKind::Required,
+            asya_mail_graph::AttendeeKind::Optional => AttendeeKind::Optional,
+            asya_mail_graph::AttendeeKind::Resource => AttendeeKind::Resource,
         },
         answer: if one.answer == ResponseState::Organizer {
             Answer::Accepted

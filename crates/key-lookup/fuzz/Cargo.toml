@@ -1,4 +1,4 @@
-# Fuzz target for my-mail-key-lookup (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
+# Fuzz target for asya-mail-key-lookup (cargo-fuzz, libFuzzer). Not a workspace member: fuzzing needs the nightly
 # toolchain, everything else in the workspace builds on stable.
 #
 #   cargo +nightly fuzz run autocrypt -- -max_total_time=120 -max_len=3000
@@ -6,7 +6,7 @@
 # (run from crates/key-lookup; see the `testing` skill)
 
 [package]
-name = "my-mail-key-lookup-fuzz"
+name = "asya-mail-key-lookup-fuzz"
 version = "0.0.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
@@ -17,8 +17,8 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4.13"
-my-mail-key-lookup = { path = ".." }
-my-mail-seal = { path = "../../seal" }
+asya-mail-key-lookup = { path = ".." }
+asya-mail-seal = { path = "../../seal" }
 
 # Its own workspace, so the main workspace neither builds it nor claims it.
 [workspace]

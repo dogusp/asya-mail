@@ -1,4 +1,4 @@
-//! Our own keys from the real helper into my-mail's database and back: the store takes each as sealed, and what it gives back
+//! Our own keys from the real helper into Asya Mail's database and back: the store takes each as sealed, and what it gives back
 //! opens. The store's own tests have only made-up ones.
 #![cfg(all(feature = "program", target_os = "linux"))]
 #![allow(clippy::unwrap_used, clippy::doc_markdown, clippy::panic)]
@@ -7,17 +7,17 @@
 mod authority;
 mod common;
 
-use authority::{Authority, Wish};
-use common::{PASSPHRASE, Person, now, seals, within};
-use my_mail_confine::Secret;
-use my_mail_model::Timestamp;
-use my_mail_seal::own::{KeyFile, OwnKey, usual_end};
-use my_mail_seal::pgp::SecretKey;
-use my_mail_seal::protocol::Locked;
-use my_mail_store::{
+use asya_mail_confine::Secret;
+use asya_mail_model::Timestamp;
+use asya_mail_seal::own::{KeyFile, OwnKey, usual_end};
+use asya_mail_seal::pgp::SecretKey;
+use asya_mail_seal::protocol::Locked;
+use asya_mail_store::{
     AddedKey, KeyForm, KeyName, KeyPart, KeyRef, KeyStore, NewOwnKey, NewPassphrase, StoreError,
     StoredForm,
 };
+use authority::{Authority, Wish};
+use common::{PASSPHRASE, Person, now, seals, within};
 use openssl::hash::MessageDigest;
 use openssl::nid::Nid;
 use openssl::pkcs12::Pkcs12;
@@ -33,7 +33,7 @@ fn words(text: &str) -> Secret {
 
 fn form(own: &OwnKey) -> KeyForm {
     let part = |is_missing| {
-        move |part: &my_mail_seal::pgp::Subkey| KeyPart {
+        move |part: &asya_mail_seal::pgp::Subkey| KeyPart {
             name: KeyName::new(part.name.bytes()).unwrap(),
             algorithm: part.algorithm,
             is_missing,
@@ -219,7 +219,7 @@ fn a_certificate_and_its_key_come_back_and_open() {
                 above: vec![root.der()],
                 parts: Vec::new(),
             };
-            let identity = my_mail_cms_envelope::Identity::of_certificate(&mara.der()).unwrap();
+            let identity = asya_mail_cms_envelope::Identity::of_certificate(&mara.der()).unwrap();
             let key = KeyRef::smime(&identity.key, &mara.der());
             let stored = through(key, form).await;
             seals

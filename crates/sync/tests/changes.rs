@@ -7,15 +7,15 @@ mod common;
 
 use std::time::Duration;
 
-use common::fake::{Trouble, error};
-use common::{Bench, PATIENCE};
-use my_mail_auth as _;
-use my_mail_graph::TokenProblem;
-use my_mail_model::{
+use asya_mail_auth as _;
+use asya_mail_graph::TokenProblem;
+use asya_mail_model::{
     CategoryColour, CategoryName, Classification, Day, FailureReason, FlagChange, FlagDates,
     MailAction, Timestamp,
 };
-use my_mail_sync::{Activity, Connectivity, Notice};
+use asya_mail_sync::{Activity, Connectivity, Notice};
+use common::fake::{Trouble, error};
+use common::{Bench, PATIENCE};
 use serde_json::json;
 
 const FIRST: &str = "f-inbox-0000";

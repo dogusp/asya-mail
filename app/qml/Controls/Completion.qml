@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The people suggested under a field while one types (DESIGN §3.2, §3.27). The focus stays in the field, whose keys move the mark
 // (`mark`) and take a line (`taken`); `people` is the core's `Suggestions`, or another list with their roles.

@@ -9,16 +9,16 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
-use fake::{FakeGraph, FakeTokens};
-use my_mail_graph::GraphClient;
-use my_mail_model::{
+use asya_mail_graph::GraphClient;
+use asya_mail_model::{
     AccountId, AppRegistration, DisplayName, FlagStatus, Folder, FolderId, FolderRole, Grouping,
     IdentityKey, ListScope, ListView, MailAction, MessageSummary, NewAccount,
 };
-use my_mail_store::{Acted, Chosen, StepFailure, Store, StoreError, WindowStart};
-use my_mail_sync::{
+use asya_mail_store::{Acted, Chosen, StepFailure, Store, StoreError, WindowStart};
+use asya_mail_sync::{
     Activity, Backoff, Connectivity, Engine, Notice, Parts, SyncConfig, SyncStatus,
 };
+use fake::{FakeGraph, FakeTokens};
 use tempfile::TempDir;
 use tokio::sync::{mpsc, watch};
 
@@ -89,7 +89,7 @@ pub(crate) async fn account(store: &Store, n: u8) -> AccountId {
             },
             format!("me{n}@example.com").parse().unwrap(),
             DisplayName::new("Test Person"),
-            AppRegistration::MyMail,
+            AppRegistration::AsyaMail,
         ))
         .await
         .unwrap()
@@ -403,7 +403,7 @@ impl Bench {
                         message.subject.to_string(),
                         message.read,
                         format!("{:?}", message.flag),
-                        message.classification == my_mail_model::Classification::Focused,
+                        message.classification == asya_mail_model::Classification::Focused,
                         message
                             .categories
                             .iter()

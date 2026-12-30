@@ -4,7 +4,7 @@
 //! The length is checked against the kind before anything is taken for it.
 //!
 //! ```text
-//! my-mail  Hello                       Request Content* End
+//! Asya Mail  Hello                       Request Content* End
 //! helper          Ready or Refused                      (Answer | Content)* Done or Panicked
 //! ```
 //!
@@ -23,7 +23,7 @@ pub(crate) const HEAD: usize = 5;
 pub(crate) const CHUNK: usize = 64 * 1024;
 /// What a hello begins with. It never changes, and neither does the place of the version behind it, so that two
 /// versions can tell that they are two.
-const MAGIC: [u8; 8] = *b"my-mail\x01";
+const MAGIC: [u8; 10] = *b"asya-mail\x01";
 /// The longest hello.
 const HELLO: u32 = 256;
 /// The version both sides must have: their programs come from one build.
@@ -34,7 +34,7 @@ const PLACE: u32 = 300;
 /// What a frame is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Kind {
-    // From my-mail.
+    // From Asya Mail.
     Hello,
     Request,
     Give,
@@ -297,7 +297,7 @@ pub(crate) fn unpack_refusal(body: &[u8]) -> Result<Option<Refusal>, Lie> {
     }))
 }
 
-/// Where a panic was, as it is sent. my-mail believes only the places it knows, see `Place::find`.
+/// Where a panic was, as it is sent. Asya Mail believes only the places it knows, see `Place::find`.
 pub(crate) fn pack_place(file: &str, line: u32) -> Vec<u8> {
     let line = format!(":{line}");
     let room = PLACE as usize - line.len();

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import MyMail
+import AsyaMail
 
 // The Outbox in place of the message list (DESIGN §3.8): the messages of all accounts that wait to go
 // out, first those that need the user. One Tab stop: Up, Down, Home and End choose, Enter or a double

@@ -12,10 +12,10 @@ which the MPL allows (its section 3.3).
 Mozilla no longer believes what a root made after that day; `src/roots.rs` reads it. In this version Mozilla has such dates
 for web sites only, and those say nothing about mail.
 
-**Who is left out.** `LEFT_OUT` in `make.py` has an entry for each root that Mozilla trusts and my-mail does not: its name, its
+**Who is left out.** `LEFT_OUT` in `make.py` has an entry for each root that Mozilla trusts and Asya Mail does not: its name, its
 hash, the reason and where that can be checked. It is one, "Comodo AAA Services root", which Fedora took out because
 intermediates under it were compromised. `make.py` stops when an entry no longer fits Mozilla's list. Whoever needs such a
-root can trust it himself in my-mail.
+root can trust it himself in Asya Mail.
 
 **Keeping it new.** `update.sh --newer` runs in the weekly CI: it fails when Mozilla has released another list. Then
 put the tag and commit it names into `SOURCE`, run `update.sh`, and read the diff. `update.sh --check` compares the

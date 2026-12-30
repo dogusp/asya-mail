@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import MyMail
+import AsyaMail
 import "mock" as Core
 
 // Settings → Import and export and the steps in which mail from files is brought in (DESIGN §3.43, ARCHITECTURE §9.16).

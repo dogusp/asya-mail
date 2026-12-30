@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import MyMail
+import AsyaMail
 
 // The words that were searched for, marked in a text that is read (DESIGN §3.16): bands in `selection`
 // behind them. It is put under a read-only TextEdit (`target`) at the same place, so the text itself

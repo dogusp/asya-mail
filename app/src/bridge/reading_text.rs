@@ -2,7 +2,7 @@
 //! invitation, what went wrong. Everything of a message is untrusted: the lines composed here have no
 //! control characters and nothing that turns text around.
 
-use my_mail_core::{
+use asya_mail_core::{
     AnswerByMail, AnswerProgress, AttachedFile, Availability, BodyState, FileKind, FileProblem,
     FileState, Folded, Invitation, InvitationAnswer, InvitationNote, InvitationState,
     InvitationTime, Mailbox, ProblemReason, ReadMessage, TextBody, is_bidi_control,
@@ -656,7 +656,7 @@ pub(crate) fn named(who: &Mailbox, whole: bool) -> String {
     })
 }
 
-/// Whether the mail really speaks for whoever it names (DESIGN §3.1, "Invitations my-mail judges by itself"): `warning` or `info`,
+/// Whether the mail really speaks for whoever it names (DESIGN §3.1, "Invitations Asya Mail judges by itself"): `warning` or `info`,
 /// and the words; both empty when there is nothing to say.
 ///
 /// What speaks against the sender stands alone; what is only worth knowing stands together, in the order of the notes.

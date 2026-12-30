@@ -12,26 +12,26 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::SystemTime;
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD;
-use my_mail_cms_envelope::Identity;
-use my_mail_layers::{
+use asya_mail_cms_envelope::Identity;
+use asya_mail_layers::{
     Closed, Layers, Mark, Own, OwnKeys, Place, Reader, Records, Rules, Signed, Source, Unlock,
     Unlocked, inline_messages,
 };
-use my_mail_mime::{MessageView, Mime, PartPath, Scheme};
-use my_mail_model::{DisplayName, MessageId, MessageProtection, ServerId, Subject, Timestamp};
-use my_mail_provider::Readable;
-use my_mail_sanitize::{Limits, plain_text};
-use my_mail_seal::facts::{Address, WhyWithdrawn, Withdrawn};
-use my_mail_seal::pgp::{Fingerprint, PublicKeys};
-use my_mail_seal::verdict::{Found, Record, Verdict, made_at};
-use my_mail_store::{
+use asya_mail_mime::{MessageView, Mime, PartPath, Scheme};
+use asya_mail_model::{DisplayName, MessageId, MessageProtection, ServerId, Subject, Timestamp};
+use asya_mail_provider::Readable;
+use asya_mail_sanitize::{Limits, plain_text};
+use asya_mail_seal::facts::{Address, WhyWithdrawn, Withdrawn};
+use asya_mail_seal::pgp::{Fingerprint, PublicKeys};
+use asya_mail_seal::verdict::{Found, Record, Verdict, made_at};
+use asya_mail_store::{
     AttachmentRecord, BodyKind, CompanyId, KeptBody, KeyAddress, KeyKind, KeyName, KeyRef,
     KeySource, KeyWithdrawal, KeyWord, OwnKey, OwnKeyId, PeerKey, StoreError,
     WhyWithdrawn as Reason,
 };
-use my_mail_trust::{Certified, Field, Kept, Lookup, Roots};
+use asya_mail_trust::{Certified, Field, Kept, Lookup, Roots};
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
 use tokio::sync::OnceCell;
 
 use super::opened::{Inside, JudgedBy, Opened, People, SubjectInside};
@@ -53,7 +53,7 @@ const HEADER_KEY: usize = 64 * 1024;
 /// The most keys that a message brings along as files.
 const KEY_FILES: usize = 5;
 /// How the ids of the files inside begin. No server has such an id for an attachment.
-const INSIDE: &str = "my-mail:inside:";
+const INSIDE: &str = "asya-mail:inside:";
 /// What stands for the whole message where a part is named.
 pub(crate) const WHOLE: &str = "";
 /// How the parts are called that are written into the text.
@@ -147,7 +147,7 @@ pub(crate) struct Opening<V> {
 }
 
 /// What was looked up in this run, and is by whoever may say it. The files aren't written down: they can be asked for again, and tell
-/// whose certificates were looked at. **What they took back for good is** ([`KeyStore::withdraw_key`](my_mail_store::KeyStore)).
+/// whose certificates were looked at. **What they took back for good is** ([`KeyStore::withdraw_key`](asya_mail_store::KeyStore)).
 #[derive(Default)]
 struct News {
     kept: Arc<Kept>,
@@ -173,7 +173,7 @@ struct Known {
     is_whole: bool,
     certificates: Vec<Vec<u8>>,
     peers: Vec<PeerKey>,
-    /// The keys that signed and don't count any more, as my-mail heard elsewhere: they, or a certificate above them, were taken back.
+    /// The keys that signed and don't count any more, as Asya Mail heard elsewhere: they, or a certificate above them, were taken back.
     back: Vec<(KeyRef, Withdrawn)>,
     /// Whether the message is shown as being from somebody else than it says itself.
     is_shown_as_another: bool,
@@ -400,7 +400,7 @@ impl<V: Vault> Opening<V> {
         Ok(is_known)
     }
 
-    /// Writes down which certificates were taken back for good, those above the signer's too: a list is only here until my-mail ends, and
+    /// Writes down which certificates were taken back for good, those above the signer's too: a list is only here until Asya Mail ends, and
     /// whoever sits on the way could keep the next one from coming.
     async fn remember(&self, layers: &Layers) {
         let Some(keys) = &self.keys else {
@@ -986,7 +986,7 @@ enum NotTaken {
     #[error(transparent)]
     Store(#[from] StoreError),
     #[error(transparent)]
-    Helper(#[from] my_mail_seal::Error),
+    Helper(#[from] asya_mail_seal::Error),
 }
 
 /// The helper, the way to the keys and what else one message is read with.
@@ -1135,7 +1135,7 @@ impl Known {
         }
     }
 
-    /// Asks what my-mail wrote down of the keys that signed and of the certificates above them: that they were taken back was looked up
+    /// Asks what Asya Mail wrote down of the keys that signed and of the certificates above them: that they were taken back was looked up
     /// once, or a server or an earlier mail said so. The message itself says nothing of it.
     async fn hear<V: Vault>(&mut self, keys: Option<&Keys<V, Helper>>, layers: &Layers) {
         let Some(keys) = keys else {
@@ -1200,7 +1200,7 @@ impl Known {
             mark.verdict = Some(Verdict::OtherSender(its.collect()));
             return (mark, None);
         }
-        // The key says nothing of it, and my-mail heard it elsewhere.
+        // The key says nothing of it, and Asya Mail heard it elsewhere.
         let back = signer.as_ref().and_then(|signer| self.withdrawn(signer));
         if let Some(back) = back
             && mark.verdict.as_ref().is_some_and(counts_still)
@@ -1239,7 +1239,7 @@ impl Known {
         found.unwrap_or(Found::Nothing)
     }
 
-    /// Whether my-mail heard elsewhere that the key was taken back, and the worst of it.
+    /// Whether Asya Mail heard elsewhere that the key was taken back, and the worst of it.
     fn withdrawn(&self, signer: &Signer) -> Option<Withdrawn> {
         let all = self.back.iter().filter(|(key, _)| *key == signer.key);
         let all: Vec<_> = all.map(|(_, back)| *back).collect();
@@ -1333,7 +1333,7 @@ pub(super) fn for_good(why: WhyWithdrawn) -> Option<Reason> {
     }
 }
 
-/// Whether what my-mail heard elsewhere can still make this verdict worse.
+/// Whether what Asya Mail heard elsewhere can still make this verdict worse.
 fn counts_still(verdict: &Verdict) -> bool {
     matches!(
         verdict,

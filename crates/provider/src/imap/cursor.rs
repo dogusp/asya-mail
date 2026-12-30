@@ -7,9 +7,9 @@
 //! stretch counts as known, and what the server does not have of it is said to be gone, which does no harm for a
 //! message that nobody had.
 
+use asya_mail_imap::{ModSeq, Uid, UidSet, UidValidity};
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use my_mail_imap::{ModSeq, Uid, UidSet, UidValidity};
 
 /// The most bytes: their text stays below the store's limit for a cursor (16 KB).
 pub(super) const MAX_BYTES: usize = 12_000;

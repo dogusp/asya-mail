@@ -1,9 +1,9 @@
 //! What the hub does for the left pane: the calendars themselves.
 
-use my_mail_model::{
+use asya_mail_model::{
     AccountId, CalendarCall, CalendarId, CalendarRecord, CalendarWork, NewItemKey, RemoteId,
 };
-use my_mail_store::{
+use asya_mail_store::{
     CalendarDeletion, CalendarLook, ItemCall, ItemsAdded, NewItemChange, ShownCalendar, StoreError,
 };
 

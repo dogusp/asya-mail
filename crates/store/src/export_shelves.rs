@@ -2,10 +2,10 @@
 //! is and what is not in it.
 //!
 //! - **A shelf is ready when its whole file is on the disk**, and [`Whole`](ExportShelfState::Whole) when that file has its name. In between
-//!   my-mail can end: the file is there, whole, and only its name is missing.
+//!   Asya Mail can end: the file is there, whole, and only its name is missing.
 //! - One that was not ready is begun again from its start: nothing is kept of half a calendar.
 
-use my_mail_model::CalendarId;
+use asya_mail_model::CalendarId;
 use rusqlite::params;
 
 use crate::db::Db;
@@ -203,7 +203,7 @@ impl Store {
         .await
     }
 
-    /// The file of a shelf is whole and on the disk, under a name of my-mail's own. `false`, and nothing changed, when it did not wait for that
+    /// The file of a shelf is whole and on the disk, under a name of Asya Mail's own. `false`, and nothing changed, when it did not wait for that
     /// or the export has ended.
     ///
     /// # Errors
@@ -323,7 +323,7 @@ impl Store {
 mod tests {
     use std::path::Path;
 
-    use my_mail_model::{AccountId, Timestamp};
+    use asya_mail_model::{AccountId, Timestamp};
 
     use super::*;
     use crate::testing::add_account;

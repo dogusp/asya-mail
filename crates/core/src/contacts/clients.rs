@@ -5,13 +5,13 @@
 
 use std::fmt;
 
-use my_mail_dav::{Dav, DavError};
-use my_mail_gmail::sign_in::scope::GrantedScopes;
-use my_mail_google::{ContactsClient, ServiceConfig};
-use my_mail_model::{AccountId, AccountKind};
-use my_mail_provider::contacts::Contacts;
-use my_mail_provider::gmail::AnyTokens;
-use my_mail_store::{Store, StoreError};
+use asya_mail_dav::{Dav, DavError};
+use asya_mail_gmail::sign_in::scope::GrantedScopes;
+use asya_mail_google::{ContactsClient, ServiceConfig};
+use asya_mail_model::{AccountId, AccountKind};
+use asya_mail_provider::contacts::Contacts;
+use asya_mail_provider::gmail::AnyTokens;
+use asya_mail_store::{Store, StoreError};
 
 use crate::accounts::manager::permission;
 use crate::accounts::{Permission, PermissionState};

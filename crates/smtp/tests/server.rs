@@ -9,8 +9,8 @@ use std::future::{Future, pending};
 use std::sync::Arc;
 use std::time::Duration;
 
-use my_mail_net::{Credential, Fingerprint, Host, NetError, Reach, TlsClient, Trust};
-use my_mail_smtp::{
+use asya_mail_net::{Credential, Fingerprint, Host, NetError, Reach, TlsClient, Trust};
+use asya_mail_smtp::{
     Accepted, Connection, Envelope, MessageFacts, NotSent, OpenError, Security, SendError, Sender,
     Server, SignInError,
 };
@@ -400,22 +400,22 @@ async fn sending_can_be_spawned() {
 /// and in another:
 ///
 /// ```text
-/// MY_MAIL_SERVERS=1 MY_MAIL_SMTP_PORT=3465 MY_MAIL_SMTP_USER=ann MY_MAIL_SMTP_PASSWORD=secret \
-///   MY_MAIL_SMTP_ADDRESS=ann@example.org cargo test -p my-mail-smtp --test server -- --ignored
+/// ASYA_MAIL_SERVERS=1 ASYA_MAIL_SMTP_PORT=3465 ASYA_MAIL_SMTP_USER=ann ASYA_MAIL_SMTP_PASSWORD=secret \
+///   ASYA_MAIL_SMTP_ADDRESS=ann@example.org cargo test -p asya-mail-smtp --test server -- --ignored
 /// ```
 ///
-/// `MY_MAIL_SMTP_STARTTLS=1` for a port that begins in the clear. The server's own certificate is
+/// `ASYA_MAIL_SMTP_STARTTLS=1` for a port that begins in the clear. The server's own certificate is
 /// pinned, as the app does for a server on this computer once the user confirmed it.
 #[tokio::test]
 #[ignore = "needs a mail server on this computer: see the comment above"]
 async fn a_real_server_takes_a_message() {
     let setting = |name: &str| std::env::var(name).ok();
-    assert_eq!(setting("MY_MAIL_SERVERS").as_deref(), Some("1"));
+    assert_eq!(setting("ASYA_MAIL_SERVERS").as_deref(), Some("1"));
     let needed = |name: &str| setting(name).unwrap_or_else(|| panic!("{name} is not set"));
     let mut server = Server {
         host: Host::new("127.0.0.1").unwrap(),
-        port: needed("MY_MAIL_SMTP_PORT").parse().unwrap(),
-        security: match setting("MY_MAIL_SMTP_STARTTLS") {
+        port: needed("ASYA_MAIL_SMTP_PORT").parse().unwrap(),
+        security: match setting("ASYA_MAIL_SMTP_STARTTLS") {
             Some(_) => Security::StartTls,
             None => Security::Tls,
         },
@@ -429,11 +429,11 @@ async fn a_real_server_takes_a_message() {
         let seen: Fingerprint = untrusted.fingerprint;
         server.trust = Trust::Pinned(seen);
     }
-    let me = needed("MY_MAIL_SMTP_ADDRESS").parse().unwrap();
+    let me = needed("ASYA_MAIL_SMTP_ADDRESS").parse().unwrap();
     let envelope = Envelope::new(&me, [&me]).unwrap();
-    let user = needed("MY_MAIL_SMTP_USER");
+    let user = needed("ASYA_MAIL_SMTP_USER");
     let wrong = Credential::password(&user, "certainly wrong".into()).unwrap();
-    let right = Credential::password(&user, needed("MY_MAIL_SMTP_PASSWORD").into()).unwrap();
+    let right = Credential::password(&user, needed("ASYA_MAIL_SMTP_PASSWORD").into()).unwrap();
 
     let connection = Connection::open(&tls, &server).await.unwrap();
     let error = connection.sign_in(wrong).await.unwrap_err();

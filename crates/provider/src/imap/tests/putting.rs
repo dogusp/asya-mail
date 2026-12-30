@@ -2,7 +2,7 @@
 
 use std::io::Cursor;
 
-use my_mail_model::{CategoryName, FolderName, InternetId, Timestamp};
+use asya_mail_model::{CategoryName, FolderName, InternetId, Timestamp};
 use sha2::{Digest as _, Sha256};
 
 use super::common::{ALL_MAIL, BARE, EVERYTHING, PLAIN, State, Trick, mail};
@@ -91,7 +91,7 @@ async fn import(fake: &Fake) -> (Putting, PutFolder) {
     if mailbox.is_labelled() {
         // There a folder of the user's is a label, which the list of folders doesn't have.
         let putting = Putting::imap(mailbox);
-        let name = my_mail_model::FolderName::new("Archive");
+        let name = asya_mail_model::FolderName::new("Archive");
         let folder = putting.find_folder(None, &name).await.unwrap();
         return (putting, folder.unwrap());
     }
@@ -602,8 +602,8 @@ async fn such_a_name_is_as_little_a_proof_as_any() {
         let twin = stranger(&fake, &raw, AS_SENT);
         assert_eq!(old.find(&putting, &folder).await, Found::Unsure);
         // Where the server told us that it is, its name is enough for a look; without one it is read.
-        let validity = my_mail_imap::UidValidity::new(7).unwrap();
-        let uid = my_mail_imap::Uid::new(twin).unwrap();
+        let validity = asya_mail_imap::UidValidity::new(7).unwrap();
+        let uid = asya_mail_imap::Uid::new(twin).unwrap();
         let id = message_id(&folder.server_id, validity, uid);
         let looks = putting.look(&folder, &[(id, old.message())]).await;
         let is_there = matches!(looks.unwrap().as_slice(), [Look::There(_)]);

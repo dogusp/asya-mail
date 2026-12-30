@@ -8,11 +8,11 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use my_mail_dav::{
+use asya_mail_dav::{
     BadAnswer, Collection, Collections, Dav, DavError, Entry, Fetched, File, Homes, Href, Item,
     Known, Mark, Problem, Waiting,
 };
-use my_mail_model::{Kept, RemoteId, Timestamp, stored};
+use asya_mail_model::{Kept, RemoteId, Timestamp, stored};
 use serde::{Deserialize, Serialize};
 
 use super::error::{ContactError, ContactRefusal};
@@ -95,7 +95,7 @@ pub(super) fn read_kept<F: File>(kept: &Kept, id: &RemoteId) -> Result<Item<F>, 
 /// Whether a card in a file says something else than what is shown; `None` when it is no such file, or not all of it.
 pub(super) fn holds_more(kept: &Kept) -> Option<bool> {
     let file: KeptFile = stored::read(FILE, FORM, kept.as_str()).ok()?;
-    let cards = my_mail_ical::Contact::read_all(file.text.as_bytes()).ok()?;
+    let cards = asya_mail_ical::Contact::read_all(file.text.as_bytes()).ok()?;
     let says_more = cards.iter().any(|card| {
         let properties = card.component().properties();
         properties

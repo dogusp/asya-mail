@@ -8,9 +8,9 @@ use std::io::Write;
 use std::sync::mpsc::{RecvTimeoutError, channel};
 use std::time::Duration;
 
-use my_mail_pst_helper::{Options, PstFile};
+use asya_mail_pst_helper::{Options, PstFile};
 
-pub const READER: &str = env!("CARGO_BIN_EXE_my-mail-pst");
+pub const READER: &str = env!("CARGO_BIN_EXE_asya-mail-pst");
 pub const LIAR: &str = env!("CARGO_BIN_EXE_pst-test-liar");
 
 /// Runs a test on a thread of its own and gives up after so many seconds.
@@ -47,7 +47,7 @@ pub fn options(program: &str) -> Options {
 }
 
 /// The file that says how the liar begins.
-pub async fn liar(script: &str) -> Result<PstFile, my_mail_pst_helper::Error> {
+pub async fn liar(script: &str) -> Result<PstFile, asya_mail_pst_helper::Error> {
     let mut options = options(LIAR);
     options.memory = 256 * 1024 * 1024;
     options.question = Duration::from_millis(700);

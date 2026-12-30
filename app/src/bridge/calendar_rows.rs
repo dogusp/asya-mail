@@ -3,11 +3,11 @@
 //! A row is one piece on the screen; an event of three days in two weeks of a month is two. A piece is known by its event and where it
 //! belongs, so that a change touches only the pieces it is about and the views make nothing anew for the rest.
 
-use my_mail_core::calendar::{
+use asya_mail_core::calendar::{
     Bar, Block, Cursor, DayList, Grid, GridDay, HALF_HOUR, Key, MOST_BARS, MonthCell, MonthGrid,
     On, Row, ShownDay, ShownView, ViewBody,
 };
-use my_mail_core::{Day, EventPhase, OccurrenceTime};
+use asya_mail_core::{Day, EventPhase, OccurrenceTime};
 
 use super::agenda_text;
 use super::calendar_text::{self as words, Words};

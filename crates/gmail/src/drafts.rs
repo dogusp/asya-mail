@@ -18,8 +18,8 @@
 
 use std::fmt;
 
+use asya_mail_model::Timestamp;
 use bytes::Bytes;
-use my_mail_model::Timestamp;
 use reqwest::Method;
 use serde_json::{Value, json};
 use tokio::time::Instant;
