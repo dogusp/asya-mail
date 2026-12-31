@@ -31,7 +31,7 @@ fn today() -> String {
     String::from_utf8(date.stdout).unwrap().trim().to_owned()
 }
 
-/// "today" or "tomorrow" as it is said: "Friday 18 December"; over the view it has its year.
+/// "today" or "tomorrow" as it is written over the view, or said: "Friday 18 December", with its year in another one than this.
 fn spoken(day: &str, year: &str) -> String {
     let date = std::process::Command::new("date")
         .env("LC_ALL", "C")
@@ -39,6 +39,13 @@ fn spoken(day: &str, year: &str) -> String {
         .output()
         .expect("date runs");
     String::from_utf8(date.stdout).unwrap().trim().to_owned()
+}
+
+/// What follows the month where tomorrow is said: on the last day of a year it is in the next one.
+fn year_of_tomorrow() -> &'static str {
+    let is_new_year = spoken("today", " %Y").split(' ').next_back()
+        != spoken("tomorrow", " %Y").split(' ').next_back();
+    if is_new_year { " %Y" } else { "" }
 }
 
 /// What a clock shows here when it is `time` in UTC, which the made-up events are in.
@@ -303,7 +310,7 @@ fn what_the_keys_take_away_can_come_back() {
     // To the next day, which is shown before it is said, and back with Escape: the server hears nothing of it.
     let there = format!(
         "{}, {} to {}. Overlaps nothing.",
-        spoken("tomorrow", ""),
+        spoken("tomorrow", year_of_tomorrow()),
         clock("09:00"),
         clock("10:00")
     );
