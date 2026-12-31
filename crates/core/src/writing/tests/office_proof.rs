@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use asya_mail_model::{InternetId, ServerId};
 use asya_mail_provider::imap::{
-    ImapMailbox, Kept, KeptDraft, OldDraft, OwnCopy, OwnMessage, StillThere,
+    ImapMailbox, Kept, KeptDraft, OldDraft, OwnCopy, OwnLook, OwnMessage, StillThere,
 };
 use asya_mail_provider::post::{Delivery, Envelope, MessageFacts, Sealed};
 use asya_mail_provider::{Client, ProviderError};
@@ -688,4 +688,43 @@ async fn the_disk_refuses_that_an_attempt_begins() {
 async fn asya_mail_begins_and_ends_there() {
     Desk::<Office<false>>::new().await.leave().await;
     Desk::<Office<true>>::new().await.leave().await;
+}
+
+/// Another device sends a draft whose upload was answered. Where that was written down it is known; where Asya Mail was killed right before
+/// that, only when it has looked for it since.
+#[tokio::test]
+async fn what_was_never_written_down_is_known_once_it_is_looked_for() {
+    for (is_noted, is_changed, is_looked_for) in [
+        (true, false, false),
+        (false, false, false),
+        (false, false, true),
+        (false, true, false),
+        (false, true, true),
+    ] {
+        let hand = Hand::<false>::new(EVERYTHING, Keeps::Nothing).await;
+        hand.saved(None, "one").await;
+        hand.office.ended(true);
+        if !is_noted {
+            hand.office.never_noted(vec!["one@example.org".to_owned()]);
+        }
+        let there = || hand.office.drafts().pop().unwrap();
+        if is_changed {
+            hand.office.act(&there().id, Act::Text, "theirs1");
+        }
+        if is_looked_for {
+            let name = InternetId::new("one@example.org").unwrap();
+            // It has our name, and another size.
+            let found = hand.mailbox.find_own(&hand.drafts, &name, 1).await;
+            assert_eq!(found.unwrap(), OwnLook::Unsure);
+        }
+        hand.office.act(&there().id, Act::Sent, "theirs2");
+        let record = hand.office.record();
+        assert!(record.went.len() == 1 && !record.went[0].0);
+        let is_excused = record.excused.contains(&record.went[0].1.id);
+        assert_eq!(
+            is_excused,
+            !is_noted && !is_looked_for,
+            "{is_noted} {is_changed} {is_looked_for}"
+        );
+    }
 }

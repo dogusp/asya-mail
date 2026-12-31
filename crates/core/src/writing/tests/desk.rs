@@ -1385,6 +1385,12 @@ impl<W: World> Desk<W> {
         self.is_mute = false;
         let rows = self.bench.store.drafts().await.unwrap();
         self.taken_back_unheard(&rows);
+        let copies = rows.iter().flat_map(|row| &row.copies);
+        let never_noted = copies.filter(|copy| {
+            copy.state == asya_mail_store::DraftCopyState::Asked && copy.remote.is_none()
+        });
+        let never_noted = never_noted.map(|copy| copy.internet_id.as_str().to_owned());
+        self.world.never_noted(never_noted.collect());
         // That another device's version became a draft of its own was written down, and may not have been said.
         let mails = self.world.mails();
         for letter in &mut self.letters {

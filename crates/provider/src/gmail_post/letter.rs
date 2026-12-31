@@ -122,8 +122,13 @@ impl GmailLetter {
         let Ok(mime) = Mime::read(message.headers.to_message_header()) else {
             return false;
         };
-        let view = mime.message();
-        view.date().map(seconds) == Some(self.written_at) && view.subject() == self.subject
+        mime.message().date().map(seconds) == Some(self.written_at)
+            && self.has_this_subject(message)
+    }
+
+    /// Whether a message Gmail describes may be this one or an earlier sealing of it, which has a date of its own.
+    pub(super) fn has_this_subject(&self, message: &Message) -> bool {
+        subject_of(message) == self.subject
     }
 
     /// Whether these headers name the same people in the same places.

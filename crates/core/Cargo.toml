@@ -134,6 +134,8 @@ asya-mail-smtp = { workspace = true, features = ["test-endpoints"] }
 # The same for the tests' Microsoft Graph.
 asya-mail-graph = { workspace = true, features = ["test-endpoints"] }
 proptest.workspace = true
+# An import that does not go on says in the test's output what it did.
+tracing-subscriber = { workspace = true, features = ["fmt"] }
 # A database of an earlier version is kept packed. The crates that read archives bring it in already.
 flate2 = "1.1.11"
 # The tests break the database behind the store's back.

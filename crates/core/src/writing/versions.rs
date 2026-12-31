@@ -963,8 +963,8 @@ impl Courier {
 
     // ----- Sending -----
 
-    /// How the draft there stands, whose mail is about to go. A version nobody answered for does not hold it, and one the server took and
-    /// does not have is gone.
+    /// How the draft there stands, whose mail is about to go. A version nobody answered for does not hold it. One the server took and
+    /// does not have is gone, and so is one another device had changed when it was looked for before, and has sent or taken away since.
     pub(super) async fn stands(&self, row: &DraftRow) -> Result<Stands, Trouble> {
         match &self.place {
             Place::Server(mailbox) => {
@@ -998,7 +998,8 @@ impl Courier {
                             there.await?;
                         }
                         OwnLook::Nothing if was_taken(copy) => gone.push(copy.id),
-                        OwnLook::Nothing | OwnLook::Unsure => {}
+                        OwnLook::Unsure => self.has_our_name(copy).await?,
+                        OwnLook::Nothing => {}
                     }
                 }
                 if gone.is_empty() {

@@ -27,6 +27,9 @@ allow Asya Mail once.
 
 ### Fixed
 
+- Asya Mail was killed while it saved a draft at a mail server, and another device changed that draft and sent it: the mail could go a second time from
+  here. The same could happen at Gmail with a draft that was sent from your phone as it was,
+  and when the connection came and went within the seconds before sending. You are asked now, or told that it is sent.
 - Mail from one of your own accounts to another is told of. Only what an account sends to itself stays quiet.
 - You renamed one event of a series and the connection broke off; meanwhile somebody else renamed the whole series. What you had changed in another event
   of it could then be written over theirs without asking you.

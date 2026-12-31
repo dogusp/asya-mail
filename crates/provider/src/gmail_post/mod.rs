@@ -516,20 +516,21 @@ impl GmailPost {
             }
             Settled::Gone(found) => found,
         };
-        Ok(match self.ours_of(letter, &found).await? {
+        let found = found.iter().filter(|message| letter.is_like(message));
+        Ok(match self.ours_of(letter, found).await? {
             Likeness::This(id) => GmailLook::Sent(id),
             Likeness::Another | Likeness::None => GmailLook::Unsure,
         })
     }
 
-    /// Whether one of these sent messages is this message, by its date, subject, people and content.
+    /// Whether one of these sent messages, whose header is like that of this one, is this message, by its people and content.
     async fn ours_of(
         &self,
         letter: &GmailLetter,
-        sent: &[Message],
+        sent: impl Iterator<Item = &Message>,
     ) -> Result<Likeness, GmailError> {
         let mut likeness = Likeness::None;
-        for message in sent.iter().filter(|message| letter.is_like(message)) {
+        for message in sent {
             // The form of a list has no Bcc, and several parcels of one mail differ in nothing else.
             let whole = self.client.full_message(&message.id).await?;
             let content = whole.and_then(|whole| whole.content);
@@ -564,9 +565,14 @@ impl GmailPost {
                 GmailPostError::Gone
             });
         }
-        match self.ours_of(letter, &sent).await? {
+        // A draft that was saved before Send was pressed has an earlier date, and the name it had is gone when Gmail gave it another.
+        let was_sealed_before = named.iter().any(|name| name != letter.internet_id());
+        let may_be_it = |message: &&Message| {
+            letter.is_like(message) || was_sealed_before && letter.has_this_subject(message)
+        };
+        match self.ours_of(letter, sent.iter().filter(may_be_it)).await? {
             Likeness::This(_) => Err(GmailPostError::SentElsewhere),
-            // Of the same second and to the same people: an earlier text of it, most likely. The user is asked before this one goes too.
+            // With this subject and to the same people: an earlier text of it, most likely. The user is asked before this one goes too.
             Likeness::Another => Err(GmailPostError::Gone),
             Likeness::None => Ok(()),
         }

@@ -53,7 +53,7 @@ impl Saving {
         times.into_iter().flatten()
     }
 
-    /// An attempt begins, or is over: until the next one, another device can send the draft.
+    /// An attempt begins, or is over, or has to wait: until the next one, another device can send the draft.
     pub(super) const fn has_to_look_again(&mut self) {
         self.stood_at = None;
     }

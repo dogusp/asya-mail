@@ -1271,6 +1271,9 @@ impl<M: Mailbox> Hub<M> {
                 return self.begin(id, What::Check);
             }
             self.begin_handing(id, now).await;
+        } else if is_paused && let Some(parcel) = self.parcels.get_mut(&id) {
+            // Whatever it waits for, another device can send the draft meanwhile.
+            parcel.saving.has_to_look_again();
         }
     }
 
@@ -2686,6 +2689,7 @@ impl<M: Mailbox> Hub<M> {
         for parcel in self.parcels.values_mut() {
             parcel.look_soon(now);
             parcel.copy_soon(now);
+            parcel.saving.has_to_look_again();
             if parcel.waits_for_connection() || parcel.waits_since_reached() {
                 parcel.lift();
                 parcel.trouble = None;

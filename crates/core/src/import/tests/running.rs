@@ -1728,6 +1728,7 @@ async fn the_sync_hears_where_something_came_in() {
         hub: tokio::spawn(opened.run),
         files: tempfile::tempdir().unwrap(),
         _data: data,
+        _log: logs(),
     };
     let import = bench.queued("a.mbox", &mails(2)).await;
     bench.ends(import, ImportState::Done).await;

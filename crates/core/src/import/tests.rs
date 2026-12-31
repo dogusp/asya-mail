@@ -213,6 +213,16 @@ struct Bench {
     hub: JoinHandle<()>,
     files: tempfile::TempDir,
     _data: tempfile::TempDir,
+    /// What the import logs is in the output of a test that fails.
+    _log: tracing::subscriber::DefaultGuard,
+}
+
+fn logs() -> tracing::subscriber::DefaultGuard {
+    let log = tracing_subscriber::fmt()
+        .with_max_level(tracing::Level::DEBUG)
+        .with_test_writer()
+        .finish();
+    tracing::subscriber::set_default(log)
 }
 
 fn start_hub(
@@ -259,6 +269,7 @@ impl Bench {
     }
 
     async fn on(shelf: Shelf, free_space: FreeSpace, network: Connectivity, clock: Clock) -> Self {
+        let log = logs();
         let data = tempfile::tempdir().unwrap();
         let store = Store::open(data.path().join("data")).await.unwrap();
         let accounts = [add_account(&store, 1).await, add_account(&store, 2).await];
@@ -285,6 +296,7 @@ impl Bench {
             hub,
             files: tempfile::tempdir().unwrap(),
             _data: data,
+            _log: log,
         }
     }
 

@@ -115,6 +115,9 @@ struct Book {
     crossed: Vec<(usize, usize, String)>,
     /// The drafts others made of one whose upload had no answer. By its name alone nobody can say whose it is.
     of_unheard: BTreeSet<String>,
+    /// The drafts, by their `Message-ID`, of which Asya Mail had not written down that the server took them when it was killed, and at which
+    /// line of the log that was.
+    never_noted: BTreeMap<String, usize>,
     /// Those of them that others sent: the side, how many had gone by then, and the sent message.
     strays: Vec<(usize, usize, String)>,
 }
@@ -517,7 +520,8 @@ impl Inner {
         let old = self.id(side, DRAFTS, uid);
         // Whatever else they made of it before they sent it.
         let was_sent = matches!(act, Act::Sent | Act::TextAndSent);
-        let is_unheard = Self::is_unheard(book, side, uid);
+        let is_unheard = Self::is_unheard(book, side, uid)
+            || Self::is_unheard_since_the_end(book, side, uid, mail.internet_id.as_deref());
         let is_of_unheard = is_unheard || book.of_unheard.contains(&old);
         // The server goes on while we look: it may have gone since.
         let mut new = None;
@@ -613,6 +617,17 @@ impl Inner {
             !line.contains("APPEND \"Drafts\"") && !line.contains("UID REPLACE")
         });
         !lines.any(|line| line.contains(&format!("UID FETCH {uid} (")))
+    }
+
+    /// The same of a draft Asya Mail had asked for when it was killed, and has not found again since.
+    fn is_unheard_since_the_end(book: &Book, side: usize, uid: u32, name: Option<&str>) -> bool {
+        let Some(at) = name.and_then(|name| book.never_noted.get(name)) else {
+            return false;
+        };
+        let look = format!("UID FETCH {uid} (");
+        let side = format!("{}: ", side + 1);
+        let mut since = book.log[*at..].iter();
+        !since.any(|line| line.starts_with(&side) && line.contains(&look))
     }
 
     fn id(&self, side: usize, folder: &str, uid: u32) -> String {
@@ -1370,6 +1385,13 @@ impl<const IS_MIXED: bool> World for Office<IS_MIXED> {
                 book.late_copies.insert(id.clone());
             }
         }
+    }
+
+    fn never_noted(&self, names: Vec<String>) {
+        let mut book = self.0.book();
+        let at = book.log.len();
+        book.never_noted
+            .extend(names.into_iter().map(|name| (name, at)));
     }
 
     fn keeps(&self, how: u8) {

@@ -390,6 +390,43 @@ async fn a_draft_sent_from_another_device_while_asya_mail_is_closed_is_the_mail(
     hand.bench.stop().await;
 }
 
+/// The same when it was only being saved, and Send was pressed a while later, right before Asya Mail ended: what went from the phone has another
+/// date than what was sealed here, and is not sent again.
+#[tokio::test]
+async fn a_draft_sent_from_another_device_while_it_was_being_saved_does_not_go_again() {
+    for keeps in [true, false] {
+        let mut hand = Hand::new().await;
+        hand.google.gmail(1).keep_message_ids(keeps);
+        let made = hand.google.hold(Moment::Make, true);
+        let compose = hand.bench.written(WORDS).await;
+        made.reached().await;
+        // A date has no parts of a second.
+        tokio::time::sleep(Duration::from_millis(1100)).await;
+        let draft = hand.bench.sends(compose).await;
+        hand.bench.kill().await;
+        made.open();
+        let there = hand.google.drafts().pop().unwrap();
+        hand.google.act(&there.id, Act::Sent, "theirs-0");
+        hand.bench.start();
+        let is_told = |notice: &Notice| {
+            matches!(
+                notice,
+                Notice::Sent { .. } | Notice::Unsure { .. } | Notice::Failed { .. }
+            )
+        };
+        let told = hand.bench.notice(is_told).await;
+        // By its name it is an earlier text, about which the user is asked; without it what is in it tells that it is this one.
+        match told {
+            Notice::Sent { draft: of } => assert!(of == draft && !keeps),
+            told => assert!(keeps && matches!(told, Notice::Unsure { .. }), "{told:?}"),
+        }
+        tokio::time::sleep(MOMENT).await;
+        let there = (hand.google.went().len(), hand.google.drafts().len());
+        assert_eq!(there, (1, 0));
+        hand.bench.stop().await;
+    }
+}
+
 /// An attempt had no answer, and by the next one the draft is somebody else's, or gone. The first can still come through, or did, so
 /// no second mail goes without the user.
 #[tokio::test]

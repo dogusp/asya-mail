@@ -84,6 +84,10 @@ pub(super) trait World: Sized {
     /// Asya Mail ended, or was killed. A request that was on its way then is still done, and nobody hears of it.
     fn ended(&self, _is_killed: bool) {}
 
+    /// Asya Mail was killed before it wrote down that the server took these drafts of its own, by their `Message-ID`: it can only find them by
+    /// that afterwards.
+    fn never_noted(&self, _names: Vec<String>) {}
+
     /// The first account leaves Asya Mail. What was on its way for it is given up, at once or a little later, and nobody hears of it either.
     fn account_left(&self) {}
 

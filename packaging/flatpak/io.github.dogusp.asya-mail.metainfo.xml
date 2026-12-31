@@ -98,6 +98,7 @@
         <p>Remove the version you have first, then add your accounts again: Asya Mail's folders and sign-ins have a new name, and nothing is taken over from the old ones.</p>
         <ul>
           <li>Mail from one of your own accounts to another is told of.</li>
+          <li>A draft that another device sent after Asya Mail was killed is asked about, not sent a second time.</li>
           <li>Holidays in Microsoft's calendars stand on one day, and wide pictures in a signature are shown whole while you write.</li>
           <li>Files made to keep Asya Mail busy for ever, or to take all memory, are refused.</li>
         </ul>

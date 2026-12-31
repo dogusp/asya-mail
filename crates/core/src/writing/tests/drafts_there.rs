@@ -7,6 +7,7 @@ use asya_mail_compose::{Recipient, Sender};
 use asya_mail_gmail::fake::Fault;
 use asya_mail_model::MessageId;
 use asya_mail_store::{Agreed, DraftCopyState, DraftRow, OutboxRow, Protection};
+use asya_mail_sync::Connectivity;
 
 use super::super::courier::Way;
 use super::super::*;
@@ -663,6 +664,59 @@ async fn one_that_was_never_heard_of_changed_and_sent_is_asked_about() {
         .notice(|notice| *notice == Notice::Sent { draft });
     sent.await;
     hand.is_nowhere().await;
+    hand.bench.stop().await;
+}
+
+/// The same when Asya Mail was killed before it was written down that the server has it, and Send was pressed. The changed one is seen before the
+/// first attempt, which the server refuses, and another device sends it before the second: that one is not made, and the user is asked.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn one_that_was_never_noted_changed_and_sent_between_two_attempts_is_asked_about() {
+    let mut hand = Hand::<Office<false>>::with(|config| config.late_patience = LONG).await;
+    let gate = hand.world.hold(Spot::Make, 0, true);
+    let compose = hand.bench.written(WORDS).await;
+    gate.reached().await;
+    let draft = hand.bench.sends(compose).await;
+    hand.bench.kill().await;
+    gate.open();
+    let ours = hand.world.drafts().remove(0);
+    hand.world.act(&ours.id, Act::Text, "theirs");
+    hand.world.fail(Moment::Send, Wrong::Conflict);
+    hand.world
+        .act_around(Moment::Send, true, Act::Sent, "theirs".to_owned());
+    hand.bench.start();
+    hand.bench.outbox(is_asked).await;
+    let went = hand.world.record().went;
+    assert!(went.len() == 1 && !went[0].0, "{went:?}");
+    hand.bench.send(WritingCommand::SendAgain { draft });
+    let sent = hand
+        .bench
+        .notice(|notice| *notice == Notice::Sent { draft });
+    sent.await;
+    hand.is_nowhere().await;
+    hand.bench.stop().await;
+}
+
+/// The draft was looked at right before the mail was to go, and then the connection was gone for a moment. Meanwhile another device sent the draft:
+/// it is looked at once more, and the user is asked.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn one_that_is_sent_while_there_is_no_connection_is_asked_about() {
+    let mut hand = Hand::<Office<false>>::new().await;
+    let compose = hand.bench.written(WORDS).await;
+    let mail = hand.alone(&[WORDS]).await;
+    hand.is_settled().await;
+    let gate = hand.world.hold(Spot::Look, 0, true);
+    hand.bench.sends(compose).await;
+    gate.reached().await;
+    hand.bench.network.send_replace(Connectivity::Offline);
+    let is_offline = |state: &OutboxState| *state == OutboxState::Offline;
+    hand.bench.outbox(is_offline).await;
+    gate.open();
+    tokio::time::sleep(MOMENT).await;
+    hand.world.act(&mail.id, Act::Sent, "theirs");
+    hand.bench.network.send_replace(Connectivity::Online);
+    hand.bench.outbox(is_asked).await;
+    let went = hand.world.record().went;
+    assert!(went.len() == 1 && !went[0].0, "{went:?}");
     hand.bench.stop().await;
 }
 

@@ -106,6 +106,8 @@ struct Book {
     has_left: bool,
     /// The drafts a request that had no answer can still write anew.
     late_writes: Vec<(usize, Place)>,
+    /// Those such a request can still take away.
+    late_bins: Vec<(usize, Place)>,
 }
 
 struct Inner {
@@ -343,8 +345,9 @@ impl Inner {
             name(side, message.as_str())
         ));
         book.record.acts.push((act, word.to_owned()));
-        if book.late_writes.contains(&(side, draft.clone())) {
-            // What is written over it was on its way before, and Gmail takes no condition along.
+        let place = (side, draft.clone());
+        if book.late_writes.contains(&place) || book.late_bins.contains(&place) {
+            // What is written over it, or takes it away, was on its way before, and Gmail takes no condition along.
             book.record.excused.push(word.to_owned());
         }
         if Self::was_cut_by_the_end(book, side) && !book.unheard.contains(&(side, draft.clone())) {
@@ -571,6 +574,12 @@ impl Ear {
             && let Some(draft) = inner.draft_of(self.side, book.about[self.side].as_deref())
         {
             book.late_writes.push((self.side, draft));
+        }
+        if at == Moment::Bin
+            && matches!(due.wrong, Some(Wrong::Late))
+            && let Some(draft) = inner.draft_of(self.side, book.about[self.side].as_deref())
+        {
+            book.late_bins.push((self.side, draft));
         }
         if at == Moment::Make && matches!(due.wrong, Some(Wrong::Late)) {
             book.late_makes.insert(self.side);

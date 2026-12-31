@@ -967,6 +967,51 @@ async fn an_earlier_version_of_the_same_second_is_not_this_one() {
     }
 }
 
+/// The draft was saved a while before Send was pressed, so it has another date, and Gmail gave what went another name. It is known by the rest,
+/// but only where an earlier sealing was asked for: otherwise it is another mail with this subject.
+#[tokio::test]
+async fn an_earlier_sealing_that_went_is_known_without_its_name_and_date() {
+    let earlier = |text: &str, people: &str| {
+        String::from_utf8(raw("older", people, "Lunch"))
+            .unwrap()
+            .replace("09:00:00", "08:59:20")
+            .replace("At one?", text)
+            .into_bytes()
+    };
+    for (sent, was_sealed_before, expected) in [
+        (earlier("At one?", PEOPLE), true, Some(true)),
+        (earlier("At two?", PEOPLE), true, Some(false)),
+        (earlier("At one?", "To: bo@example.org\r\n"), true, None),
+        (earlier("At one?", PEOPLE), false, None),
+    ] {
+        let bench = Bench::new().await;
+        bench.gmail.keep_message_ids(false);
+        let letter = letter("one");
+        let mut named = vec![letter.internet_id().clone()];
+        if was_sealed_before {
+            named.insert(0, InternetId::new("<older@example.com>").unwrap());
+        }
+        let asked = AtGmail(State::Asked {
+            since: bench.gmail.history_id(),
+            at: Timestamp::now(),
+            named,
+        });
+        bench.disk.write(&asked).unwrap();
+        let what = String::from_utf8_lossy(&sent).into_owned();
+        let made = bench.post.client.create_draft(sent, None, &|_| {});
+        made.await.unwrap();
+        bench.send_elsewhere().await;
+        let laid = bench.lay(&letter).await;
+        let known = match &laid {
+            Err(GmailPostError::SentElsewhere) => Some(true),
+            Err(GmailPostError::Gone) => Some(false),
+            Ok(_) => None,
+            Err(error) => panic!("{error}"),
+        };
+        assert_eq!(known, expected, "{was_sealed_before}: {what}");
+    }
+}
+
 /// Gmail sends what is in the draft at that moment. What another device put there right before is found out afterwards.
 #[tokio::test]
 async fn what_went_in_place_of_it_is_told_afterwards() {
